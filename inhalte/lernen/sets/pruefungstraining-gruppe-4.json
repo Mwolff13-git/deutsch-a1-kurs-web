@@ -1,0 +1,141 @@
+{
+  "id": "pruefungstraining-gruppe-4",
+  "title": "Gruppe 4 – Prüfungstraining",
+  "zh": "第 4 组 · 自主练习",
+  "area": "ueben",
+  "topic": "Prüfungstraining",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "g4-pr-h1",
+      "type": "listen",
+      "prompt": "Wann beginnt die Besprechung heute?",
+      "options": [
+        {
+          "text": "Um halb zehn."
+        },
+        {
+          "text": "Um acht Uhr."
+        },
+        {
+          "text": "Um zehn Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/7f9ff4474a0a7adcb64f5dd5db41e31f1e75b36d377cdf211e0193aae63d733b.wav",
+        "slow": "medien/lernen/3047b8e5431582766216a166935ad0737ec051cba6da02e16f671817dd680fd0.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Besprechung",
+      "sourceId": "a1-alltag-a02",
+      "feedback": {
+        "de": "Die Besprechung beginnt heute nicht um acht, sondern erst um halb zehn (9:30 Uhr).",
+        "zh": "今天的会议不是八点开始，而是九点半才开始。"
+      },
+      "transcript": "Hallo zusammen. Die Besprechung beginnt heute nicht um acht Uhr. Wir treffen uns erst um halb zehn im Büro."
+    },
+    {
+      "id": "g4-pr-h2",
+      "type": "listen",
+      "prompt": "Wo ist der Geldautomat, der funktioniert?",
+      "options": [
+        {
+          "text": "Drinnen."
+        },
+        {
+          "text": "Draußen rechts neben dem Eingang."
+        },
+        {
+          "text": "Draußen links neben dem Eingang."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/7b45e6eb009fb16b8755ac3866bffa089e08d8ffbc79e1fc90ea6a398f5af80d.wav",
+        "slow": "medien/lernen/e7e348ceddd850a24a2519d52d47a385e764549d0652c2bbb31a441c56fba076.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Geldautomat",
+      "sourceId": "a1-alltag-c04",
+      "feedback": {
+        "de": "Der Automat drinnen ist kaputt. Der draußen links neben dem Eingang funktioniert.",
+        "zh": "里面的自动取款机坏了，入口外左边的那台可以用。"
+      },
+      "transcript": "Der Geldautomat in der Halle funktioniert heute nicht. Der Automat draußen, links neben dem Eingang, funktioniert. Sie können dort Geld abheben."
+    },
+    {
+      "id": "g4-pr-r1",
+      "type": "choice",
+      "prompt": "Wo spielen Lena und Tim heute?",
+      "options": [
+        {
+          "text": "Im Park."
+        },
+        {
+          "text": "In der Sporthalle."
+        },
+        {
+          "text": "Zu Hause."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht vom Sportverein",
+      "passage": "Hallo Lena, heute regnet es. Wir spielen um 16 Uhr nicht im Park, sondern in der Sporthalle. Bring bitte Hallenschuhe mit. Bis später! Tim",
+      "feedback": {
+        "de": "Tim schreibt: heute in der Sporthalle, nicht im Park.",
+        "zh": "蒂姆说，今天在体育馆，不在公园。"
+      }
+    },
+    {
+      "id": "g4-pr-r2",
+      "type": "choice",
+      "prompt": "Was soll Frau Lin mitbringen?",
+      "options": [
+        {
+          "text": "Einen Brief."
+        },
+        {
+          "text": "Ihren Pass."
+        },
+        {
+          "text": "Ihre Gesundheitskarte."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht von der Arztpraxis",
+      "passage": "Guten Tag, Frau Lin. Ihr Termin ist am Donnerstag um 10 Uhr. Bitte kommen Sie zehn Minuten früher und bringen Sie Ihre Gesundheitskarte mit.",
+      "feedback": {
+        "de": "Die Praxis bittet Frau Lin, ihre Gesundheitskarte mitzubringen.",
+        "zh": "诊所请林女士带上医保卡。"
+      }
+    },
+    {
+      "id": "pruefungstraining-gruppe-4-schreiben",
+      "type": "self",
+      "prompt": "Sie können am Dienstag nicht zum Deutschkurs kommen. Schreiben Sie Ihrer Lehrerin Frau Roth. Sagen Sie, wann Sie fehlen. Fragen Sie nach den Hausaufgaben.",
+      "solution": "Guten Tag, Frau Roth. Am Dienstag kann ich nicht zum Deutschkurs kommen. Was sind die Hausaufgaben? Viele Grüße, Lin",
+      "sourceType": "original-test-exercise",
+      "criteria": [
+        {
+          "de": "Ich sage, dass ich am Dienstag nicht kommen kann.",
+          "zh": "我说明星期二不能来。"
+        },
+        {
+          "de": "Ich frage nach den Hausaufgaben.",
+          "zh": "我询问家庭作业是什么。"
+        }
+      ]
+    }
+  ]
+}

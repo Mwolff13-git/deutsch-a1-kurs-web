@@ -8,8 +8,8 @@
     {
       "id": "extra-m08-l01-counter-1",
       "type": "choice",
-      "prompt": "Drei verschiedene Situationen am Fahrkartenschalter. Wenn du möchtest, formuliere zuerst selbst einen Satz, leise oder laut. Es wird nichts aufgenommen. Wähle dann den passenden Satz.",
-      "zh": "售票窗口的三个独立情境。你可以先在心里想一句话，或说出来。不会录音。然后选出合适的说法。",
+      "prompt": "Drei Situationen am Fahrkartenschalter. Überlege zuerst eine Antwort und wähle dann den passenden Satz.",
+      "zh": "售票窗口的三个情景。先想一想怎么回答，再选择合适的句子。",
       "options": [
         {
           "text": "Was kostet die Fahrt für eine Person?"
@@ -39,8 +39,8 @@
     {
       "id": "extra-m08-l01-counter-2",
       "type": "choice",
-      "prompt": "Drei verschiedene Situationen am Fahrkartenschalter. Wenn du möchtest, formuliere zuerst selbst einen Satz, leise oder laut. Es wird nichts aufgenommen. Wähle dann den passenden Satz.",
-      "zh": "售票窗口的三个独立情境。你可以先在心里想一句话，或说出来。不会录音。然后选出合适的说法。",
+      "prompt": "Drei Situationen am Fahrkartenschalter. Überlege zuerst eine Antwort und wähle dann den passenden Satz.",
+      "zh": "售票窗口的三个情景。先想一想怎么回答，再选择合适的句子。",
       "options": [
         {
           "text": "Nur die Hinfahrt nach Bonn, bitte."
@@ -70,8 +70,8 @@
     {
       "id": "extra-m08-l01-counter-3",
       "type": "choice",
-      "prompt": "Drei verschiedene Situationen am Fahrkartenschalter. Wenn du möchtest, formuliere zuerst selbst einen Satz, leise oder laut. Es wird nichts aufgenommen. Wähle dann den passenden Satz.",
-      "zh": "售票窗口的三个独立情境。你可以先在心里想一句话，或说出来。不会录音。然后选出合适的说法。",
+      "prompt": "Drei Situationen am Fahrkartenschalter. Überlege zuerst eine Antwort und wähle dann den passenden Satz.",
+      "zh": "售票窗口的三个情景。先想一想怎么回答，再选择合适的句子。",
       "options": [
         {
           "text": "Sind noch zwei Plätze frei?"

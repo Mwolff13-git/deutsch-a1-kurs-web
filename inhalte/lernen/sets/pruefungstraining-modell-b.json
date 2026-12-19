@@ -1,0 +1,825 @@
+{
+  "id": "pruefungstraining-modell-b",
+  "title": "Modell B – Prüfungstraining",
+  "zh": "模拟题 B · 自主练习",
+  "area": "ueben",
+  "topic": "Prüfungstraining",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "exam-b-h01",
+      "type": "listen",
+      "prompt": "Welche Hausnummer hat Frau Wolf?",
+      "options": [
+        {
+          "text": "4."
+        },
+        {
+          "text": "14."
+        },
+        {
+          "text": "40."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/269368ef65b9e51cd882348d15a47651daf7e46e63b5c7c917997e8a9b99073f.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h01",
+      "feedback": {
+        "de": "Die Frau sagt ausdrücklich „Gartenstraße vierzig“."
+      },
+      "transcript": "Guten Tag, ich hole ein Paket für Frau Wolf ab. Hier ist die Karte.\nEinen Moment. Wohnt Frau Wolf in der Gartenstraße vierzehn?\nFast. Die Straße stimmt, aber die Hausnummer ist vierzig. Hier ist auch ihr Ausweis.\nDanke. Gartenstraße vierzig, jetzt habe ich das Paket gefunden."
+    },
+    {
+      "id": "exam-b-h02",
+      "type": "listen",
+      "prompt": "Wann treffen sich die beiden?",
+      "options": [
+        {
+          "text": "Um 19 Uhr."
+        },
+        {
+          "text": "Um 19.45 Uhr."
+        },
+        {
+          "text": "Um 20 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/d4be59aacbb1776dc54b15e4f8e75e1c1c4b95c97adf2873aa9dfbe41199b29c.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h02",
+      "feedback": {
+        "de": "Sie treffen sich um Viertel vor acht. Der Film beginnt erst um acht."
+      },
+      "transcript": "Hallo Eva, kommst du heute mit ins Kino? Wir haben noch eine Karte.\nGern, aber ich arbeite bis sieben. Wann beginnt denn der Film?\nUm acht. Treffen wir uns um Viertel vor acht vor dem Kino? Dann haben wir genug Zeit.\nJa, das passt. Ich komme direkt von der Arbeit."
+    },
+    {
+      "id": "exam-b-h03",
+      "type": "listen",
+      "prompt": "Welchen Kuchen bestellt der Gast?",
+      "options": [
+        {
+          "text": "Zitronenkuchen."
+        },
+        {
+          "text": "Apfelkuchen."
+        },
+        {
+          "text": "Schokoladenkuchen."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/639dee0564bd31a6d8ece5fedadbde14b05d8ab2742afb9d4e7bedcd423355a5.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h03",
+      "feedback": {
+        "de": "Apfelkuchen gibt es heute nicht. Der Gast wählt Zitronenkuchen."
+      },
+      "transcript": "Ich hätte gern ein Stück Apfelkuchen und einen Tee, bitte.\nTut mir leid, der Apfelkuchen ist schon aus. Wir haben noch Zitronenkuchen und Schokoladenkuchen.\nAch, schade. Was ist in dem Zitronenkuchen? Meine Tochter mag keine Nüsse.\nDa sind keine Nüsse drin.\nGut, dann nehme ich den Zitronenkuchen. Und der Tee bleibt, bitte."
+    },
+    {
+      "id": "exam-b-h04",
+      "type": "listen",
+      "prompt": "Wohin soll die Frau den Laptop bringen?",
+      "options": [
+        {
+          "text": "In den Kursraum."
+        },
+        {
+          "text": "Nach Hause."
+        },
+        {
+          "text": "Ins Büro."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/f40565f342174664979d1e6cd183037f454b952b1ed68e7a537a8eb39cc51e1b.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h04",
+      "feedback": {
+        "de": "Die Frau soll den Laptop ins Büro bringen."
+      },
+      "transcript": "Guten Tag. Haben Sie den Laptop für den Kurs dabei? Wir brauchen ihn erst morgen.\nJa, er ist hier in meiner Tasche. Soll ich ihn auf den Tisch im Kursraum stellen?\nNein, bitte bringen Sie ihn ins Büro. Die Tür gleich neben dem Eingang ist offen.\nGut, dann gehe ich kurz ins Büro."
+    },
+    {
+      "id": "exam-b-h05",
+      "type": "listen",
+      "prompt": "Wie fährt die Person morgen zur Arbeit?",
+      "options": [
+        {
+          "text": "Mit dem Bus."
+        },
+        {
+          "text": "Mit dem Auto."
+        },
+        {
+          "text": "Mit dem Fahrrad."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/1ba36dca35b511f7e3c80c96b8c8269f1c18ec2e5c6141a626293ba11163242b.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h05",
+      "feedback": {
+        "de": "Anna nimmt die Person morgen im Auto mit."
+      },
+      "transcript": "Wie fährst du morgen zur Arbeit? Dein Fahrrad ist doch noch kaputt, oder?\nJa. Normalerweise nehme ich dann den Bus. Aber morgen fährt Anna mit dem Auto und kann mich mitnehmen.\nDas ist ja praktisch. Holt sie dich zu Hause ab?\nJa, sie kommt um sieben vorbei."
+    },
+    {
+      "id": "exam-b-h06",
+      "type": "listen",
+      "prompt": "Bis wann darf der Gast im Zimmer bleiben?",
+      "options": [
+        {
+          "text": "Bis 11 Uhr."
+        },
+        {
+          "text": "Bis 14 Uhr."
+        },
+        {
+          "text": "Bis 15 Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/addf2bfa3671a6d41481d7eb49cae753af6633a868cedd8df358aa8187879a36.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h06",
+      "feedback": {
+        "de": "Der Gast muss das Zimmer bis elf Uhr verlassen."
+      },
+      "transcript": "Guten Morgen. Mein Zug fährt erst um drei. Wie lange kann ich im Zimmer bleiben?\nBis elf Uhr, bitte. Danach brauchen wir das Zimmer für die nächsten Gäste.\nGut. Kann ich meinen Koffer dann noch hierlassen? Ich möchte vorher etwas essen.\nNatürlich. Sie können ihn hier an der Rezeption um zwei Uhr abholen."
+    },
+    {
+      "id": "exam-b-h07",
+      "type": "listen",
+      "prompt": "Am Rathaus gibt es einen Bus zum Stadion.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/2d278d3de7bbcc220acb58a1d862330d63c19480955c45ca180381d3f4cfe08a.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h07",
+      "feedback": {
+        "de": "Die Fahrgäste können am Rathaus den Bus Nummer acht zum Stadion nehmen."
+      },
+      "transcript": "Liebe Fahrgäste, diese Straßenbahn endet heute am Rathaus. Wenn Sie zum Stadion möchten, steigen Sie bitte dort in den Bus Nummer acht um."
+    },
+    {
+      "id": "exam-b-h08",
+      "type": "listen",
+      "prompt": "Heute frühstücken die Gäste im Restaurant im ersten Stock.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/aaed8efa4d8be8d0c4e25181f35369bbdd3cc8fe55d49b9be424c9e49e22f1e8.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h08",
+      "feedback": {
+        "de": "Das Frühstück ist heute im kleinen Saal."
+      },
+      "transcript": "Liebe Gäste, unser Frühstück ist heute im kleinen Saal neben der Rezeption. Das Restaurant im ersten Stock ist erst heute Abend wieder geöffnet."
+    },
+    {
+      "id": "exam-b-h09",
+      "type": "listen",
+      "prompt": "Die Kunden sollen jetzt bezahlen gehen.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/5d5ba4711e11e977b40f86e4774812be40031e238d7675687b9e8de740802d49.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h09",
+      "feedback": {
+        "de": "Die Durchsage bittet die Kunden, zu den Kassen zu gehen."
+      },
+      "transcript": "Achtung, eine Information für unsere Kunden. Wir schließen in einer Viertelstunde. Bitte gehen Sie jetzt mit Ihren Waren zu den Kassen."
+    },
+    {
+      "id": "exam-b-h10",
+      "type": "listen",
+      "prompt": "Das Fußballspiel findet heute statt.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/0c2cb9963dbbc8eae851482ec357705e76dcf821987f9ea3a96ab2e6208c11b2.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h10",
+      "feedback": {
+        "de": "Wegen des Regens gibt es heute kein Spiel."
+      },
+      "transcript": "Liebe Sportfreunde, wegen des Regens fällt das Fußballspiel heute aus. Die Karten gelten für das Spiel am nächsten Sonntag."
+    },
+    {
+      "id": "exam-b-h11",
+      "type": "listen",
+      "prompt": "Was bringt Emma mit?",
+      "options": [
+        {
+          "text": "Getränke."
+        },
+        {
+          "text": "Kartoffelsalat."
+        },
+        {
+          "text": "Brot."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/9cee3b0d16dacc9c71951c40f2d15d9f94f75ea2d38069cadb885c7482041a60.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h11",
+      "feedback": {
+        "de": "Emma macht einen Kartoffelsalat für das gemeinsame Essen."
+      },
+      "transcript": "Hallo Lin, hier ist Emma. Danke für deine Einladung zum Essen. Ich mache einen Kartoffelsalat und bringe ihn mit. Brot und Getränke hast du ja schon. Ich freue mich auf heute Abend!"
+    },
+    {
+      "id": "exam-b-h12",
+      "type": "listen",
+      "prompt": "Was kann Herr Lang abholen?",
+      "options": [
+        {
+          "text": "Sein Auto."
+        },
+        {
+          "text": "Seinen Schlüssel."
+        },
+        {
+          "text": "Sein Fahrrad."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/2f6f88c640aa4cb87fea7e74ffa16a9d81c4ee557ef1bb095a34c53659007c88.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h12",
+      "feedback": {
+        "de": "Die Fahrradwerkstatt sagt, dass sein Fahrrad fertig ist."
+      },
+      "transcript": "Guten Tag, Herr Lang. Hier ist die Fahrradwerkstatt Roth. Ihr Fahrrad ist fertig. Heute schließen wir um eins. Morgen können Sie es zwischen neun und fünf Uhr abholen."
+    },
+    {
+      "id": "exam-b-h13",
+      "type": "listen",
+      "prompt": "Wo möchte Caro morgen mit den anderen essen?",
+      "options": [
+        {
+          "text": "In ihrer Küche."
+        },
+        {
+          "text": "Am See."
+        },
+        {
+          "text": "Im Restaurant."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/5c482b9decfd430895071e840daae2b9f694b9e5ddbbeb9c82fb82e1f3b7eb30.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h13",
+      "feedback": {
+        "de": "Caro lädt die anderen zum Essen in ihre Küche ein."
+      },
+      "transcript": "Hallo Niko, hier ist Caro. Für unser Picknick am See ist es morgen zu kalt. Kommt doch alle zu mir nach Hause. Wir essen einfach in meiner Küche. Die Uhrzeit bleibt wie geplant."
+    },
+    {
+      "id": "exam-b-h14",
+      "type": "listen",
+      "prompt": "An welchem Tag ist der Klavierkurs diese Woche?",
+      "options": [
+        {
+          "text": "Am Montag."
+        },
+        {
+          "text": "Am Dienstag."
+        },
+        {
+          "text": "Am Mittwoch."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/f1fcda2fc0761419f9376cb248d56649bc1e4ea3169bf314f57f7b781af0832c.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h14",
+      "feedback": {
+        "de": "In dieser Woche findet der Kurs am Mittwoch statt."
+      },
+      "transcript": "Guten Tag, hier spricht Jana Born von der Musikschule. Der Klavierkurs am Dienstag fällt diese Woche aus. Er findet am Mittwoch um sechs Uhr statt. Nächste Woche haben Sie wieder dienstags Unterricht."
+    },
+    {
+      "id": "exam-b-h15",
+      "type": "listen",
+      "prompt": "Warum kann Ben die Tür nicht öffnen?",
+      "options": [
+        {
+          "text": "Die Tür ist kaputt."
+        },
+        {
+          "text": "Sein Schlüssel ist bei seiner Mutter."
+        },
+        {
+          "text": "Seine Oma hat beide Schlüssel."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/6aceed5ddb62e33e93a89da2a9c77bca1d903b901eca9dca580110a619d6cfc4.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-h15",
+      "feedback": {
+        "de": "Ben hat den Schlüssel bei seiner Mutter gelassen."
+      },
+      "transcript": "Hallo Oma, hier ist Ben. Ich stehe schon vor deiner Tür, aber mein Schlüssel ist noch bei Mama. Ich warte jetzt im Café auf dich. Ruf mich bitte auf meinem Handy an, wenn du zurück bist."
+    },
+    {
+      "id": "exam-b-r01",
+      "type": "choice",
+      "prompt": "Frau Kern soll ihren Computer selbst einpacken.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r01",
+      "passage": "Liebe Frau Kern,\nam Freitag zieht unser Büro in die Mauerstraße 12. Bitte packen Sie am Donnerstag Ihre Bücher und Papiere in die Kisten neben der Tür. Den Computer lassen Sie bitte auf dem Tisch. Um den Computer kümmert sich unser Kollege Herr Mann. Am Freitag arbeiten wir alle zu Hause. Wir sehen uns am Montag im neuen Büro!\nViele Grüße\nMalik Stein",
+      "feedback": {
+        "de": "Frau Kern soll den Computer auf dem Tisch lassen. Herr Mann kümmert sich darum."
+      }
+    },
+    {
+      "id": "exam-b-r02",
+      "type": "choice",
+      "prompt": "Am Freitag arbeiten die Kollegen zu Hause.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r02",
+      "passage": "Liebe Frau Kern,\nam Freitag zieht unser Büro in die Mauerstraße 12. Bitte packen Sie am Donnerstag Ihre Bücher und Papiere in die Kisten neben der Tür. Den Computer lassen Sie bitte auf dem Tisch. Um den Computer kümmert sich unser Kollege Herr Mann. Am Freitag arbeiten wir alle zu Hause. Wir sehen uns am Montag im neuen Büro!\nViele Grüße\nMalik Stein",
+      "feedback": {
+        "de": "Herr Stein schreibt, dass alle am Freitag zu Hause arbeiten."
+      }
+    },
+    {
+      "id": "exam-b-r03",
+      "type": "choice",
+      "prompt": "Toni soll Pia am Bahnhof abholen.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r03",
+      "passage": "Hallo Toni,\ndanke für deine Nachricht. Ich kann dich gern am Samstag besuchen. Mein Zug kommt um 13.20 Uhr an. Du brauchst mich nicht abzuholen. Ich kenne den Weg zu deiner Wohnung. Nachmittags können wir zusammen spazieren gehen. Abends muss ich zurück, weil ich am Sonntag früh arbeite. Den letzten Zug nehme ich um 21 Uhr.\nBis Samstag\nPia",
+      "feedback": {
+        "de": "Pia kennt den Weg und braucht keine Hilfe am Bahnhof."
+      }
+    },
+    {
+      "id": "exam-b-r04",
+      "type": "choice",
+      "prompt": "Pia hat Zeit für einen Spaziergang mit Toni.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r04",
+      "passage": "Hallo Toni,\ndanke für deine Nachricht. Ich kann dich gern am Samstag besuchen. Mein Zug kommt um 13.20 Uhr an. Du brauchst mich nicht abzuholen. Ich kenne den Weg zu deiner Wohnung. Nachmittags können wir zusammen spazieren gehen. Abends muss ich zurück, weil ich am Sonntag früh arbeite. Den letzten Zug nehme ich um 21 Uhr.\nBis Samstag\nPia",
+      "feedback": {
+        "de": "Pia schlägt einen Spaziergang am Nachmittag vor."
+      }
+    },
+    {
+      "id": "exam-b-r05",
+      "type": "choice",
+      "prompt": "Pia übernachtet am Samstag bei Toni.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r05",
+      "passage": "Hallo Toni,\ndanke für deine Nachricht. Ich kann dich gern am Samstag besuchen. Mein Zug kommt um 13.20 Uhr an. Du brauchst mich nicht abzuholen. Ich kenne den Weg zu deiner Wohnung. Nachmittags können wir zusammen spazieren gehen. Abends muss ich zurück, weil ich am Sonntag früh arbeite. Den letzten Zug nehme ich um 21 Uhr.\nBis Samstag\nPia",
+      "feedback": {
+        "de": "Pia fährt am Samstagabend zurück und arbeitet am Sonntagmorgen."
+      }
+    },
+    {
+      "id": "exam-b-r06",
+      "type": "choice",
+      "prompt": "Sie haben noch nie Gitarre gespielt und möchten es lernen. Welche Anzeige passt?",
+      "options": [
+        {
+          "text": "Anzeige A."
+        },
+        {
+          "text": "Anzeige B."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r06",
+      "passage": "Anzeige A · Musikhaus Saitenklang\nGitarren und andere Instrumente neu und gebraucht. Wir kaufen auch Ihre alte Gitarre. Verkauf Montag bis Freitag.\n\nAnzeige B · Gitarre für Anfänger\nSie möchten Ihre ersten Lieder spielen? Sechs Stunden Unterricht in kleinen Gruppen. Donnerstags ab 18 Uhr. Instrumente sind da.",
+      "feedback": {
+        "de": "Im Anfängerkurs lernen Sie Gitarre spielen. Instrumente sind vorhanden."
+      }
+    },
+    {
+      "id": "exam-b-r07",
+      "type": "choice",
+      "prompt": "Sie müssen am Sonntag um 5.30 Uhr am Flughafen sein. Welche Anzeige passt?",
+      "options": [
+        {
+          "text": "Anzeige A."
+        },
+        {
+          "text": "Anzeige B."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r07",
+      "passage": "Anzeige A · Bus zum Flughafen\nAbfahrt täglich um 4.30 Uhr am Bahnhof. Ankunft am Flughafen um 5.10 Uhr. Auch am Wochenende.\n\nAnzeige B · Stadtbus 11\nVom Bahnhof direkt zum Flughafen in 45 Minuten. Erste Fahrt täglich um 7 Uhr.",
+      "feedback": {
+        "de": "Der Flughafenbus kommt schon um 5.10 Uhr an."
+      }
+    },
+    {
+      "id": "exam-b-r08",
+      "type": "choice",
+      "prompt": "Sie sind 32 Jahre alt und können noch nicht schwimmen. Welche Anzeige passt?",
+      "options": [
+        {
+          "text": "Anzeige A."
+        },
+        {
+          "text": "Anzeige B."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r08",
+      "passage": "Anzeige A · Kleine Schritte\nSchwimmkurs für Kinder von 5 bis 8 Jahren. Erste Übungen im kleinen Becken. Samstags um 10 Uhr.\n\nAnzeige B · Endlich schwimmen\nSie sind über 18 und möchten schwimmen lernen? Unser Anfängerkurs für Erwachsene beginnt im März.",
+      "feedback": {
+        "de": "Der Kurs Endlich schwimmen richtet sich an erwachsene Anfänger."
+      }
+    },
+    {
+      "id": "exam-b-r09",
+      "type": "choice",
+      "prompt": "Ihre neue Hose ist zu lang. Sie möchten sie kürzer machen lassen. Welche Anzeige passt?",
+      "options": [
+        {
+          "text": "Anzeige A."
+        },
+        {
+          "text": "Anzeige B."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r09",
+      "passage": "Anzeige A · Naht und Faden\nHose zu lang? Wir machen sie kürzer. Bringen Sie Ihre Hose vorbei und probieren Sie sie bei uns an.\n\nAnzeige B · Mode am Tor\nDiese Woche alle langen Hosen besonders günstig. Große Auswahl in allen Größen.",
+      "feedback": {
+        "de": "Naht und Faden kürzt Ihre eigene Hose."
+      }
+    },
+    {
+      "id": "exam-b-r10",
+      "type": "choice",
+      "prompt": "Sie brauchen ein neues Foto für Ihre Bewerbung und suchen jemanden, der Sie fotografiert. Welche Anzeige passt?",
+      "options": [
+        {
+          "text": "Anzeige A."
+        },
+        {
+          "text": "Anzeige B."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r10",
+      "passage": "Anzeige A · Druckerei Schnell\nWir drucken Ihre Fotos auf Papier oder Tassen. Schicken Sie uns Ihre fertigen Bilder per E-Mail.\n\nAnzeige B · Fotostudio Mitte\nSie brauchen ein Foto für Ihre Bewerbung? Wir fotografieren Sie in unserem Studio. Termine auch am Samstag.",
+      "feedback": {
+        "de": "Im Fotostudio Mitte können Sie ein Bewerbungsfoto machen lassen."
+      }
+    },
+    {
+      "id": "exam-b-r11",
+      "type": "choice",
+      "prompt": "Hier können Sie um 15 Uhr eine gefundene Tasche abgeben.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r11",
+      "passage": "An der Information\nFundsachen bitte hier abgeben. Geöffnet täglich von 10 bis 17 Uhr.",
+      "feedback": {
+        "de": "Die Information ist um 15 Uhr geöffnet und nimmt Fundsachen an."
+      }
+    },
+    {
+      "id": "exam-b-r12",
+      "type": "choice",
+      "prompt": "Bewohner dürfen um 22 Uhr noch Wäsche waschen.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r12",
+      "passage": "Vor dem Waschraum\nWaschmaschinen für Bewohner. Bitte nur zwischen 8 und 20 Uhr waschen.",
+      "feedback": {
+        "de": "Die erlaubte Zeit endet um 20 Uhr."
+      }
+    },
+    {
+      "id": "exam-b-r13",
+      "type": "choice",
+      "prompt": "Gäste der Hausbewohner dürfen in den Garten.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r13",
+      "passage": "Am Gartentor\nPrivatgarten. Eintritt nur für die Bewohner des Hauses und ihre Gäste.",
+      "feedback": {
+        "de": "Das Schild erlaubt den Bewohnern und ihren Gästen den Eintritt."
+      }
+    },
+    {
+      "id": "exam-b-r14",
+      "type": "choice",
+      "prompt": "Man kann am Kiosk eine Monatskarte für den Bus kaufen.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r14",
+      "passage": "Am Kiosk\nMonatskarten für den Bus erhalten Sie im Reisebüro nebenan. Hier verkaufen wir nur Einzelfahrkarten.",
+      "feedback": {
+        "de": "Monatskarten gibt es im Reisebüro neben dem Kiosk."
+      }
+    },
+    {
+      "id": "exam-b-r15",
+      "type": "choice",
+      "prompt": "Bei der Abreise um 6 Uhr soll der Schlüssel in den Kasten am Ausgang.",
+      "options": [
+        {
+          "text": "Richtig"
+        },
+        {
+          "text": "Falsch"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "sourceId": "B-r15",
+      "passage": "Am Hotelempfang\nSie reisen vor 7 Uhr ab? Legen Sie Ihren Zimmerschlüssel bitte in den Kasten am Ausgang.",
+      "feedback": {
+        "de": "Diese Regel gilt für die Abreise vor sieben Uhr."
+      }
+    },
+    {
+      "id": "modell-b-formular",
+      "type": "form",
+      "prompt": "Ihre Freundin Nela Novak bestellt einen Platz für einen Ausflug mit dem Bus. Auf dem Anmeldeblatt steht ihr Familienname schon. Sie wohnt in der Uferstraße 7 in Passau. Ihre Postleitzahl ist 94032. Als Ziel wählt sie Regensburg. Tragen Sie die fehlenden Angaben in das Formular ein.",
+      "sourceType": "original-test-exercise",
+      "passage": "Familienname: Novak",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Nela"
+          ]
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Uferstraße 7",
+            "Uferstrasse 7",
+            "Uferstr. 7",
+            "Uferstr.7"
+          ]
+        },
+        {
+          "label": "Postleitzahl",
+          "answers": [
+            "94032"
+          ]
+        },
+        {
+          "label": "Wohnort",
+          "answers": [
+            "Passau"
+          ]
+        },
+        {
+          "label": "Ziel der Fahrt",
+          "answers": [
+            "Regensburg"
+          ]
+        }
+      ],
+      "criteria": [
+        {
+          "de": "Vorname: Nela"
+        },
+        {
+          "de": "Straße und Hausnummer: Uferstraße 7 / Uferstrasse 7 / Uferstr. 7 / Uferstr.7"
+        },
+        {
+          "de": "Postleitzahl: 94032"
+        },
+        {
+          "de": "Wohnort: Passau"
+        },
+        {
+          "de": "Ziel der Fahrt: Regensburg"
+        }
+      ]
+    },
+    {
+      "id": "modell-b-schreiben",
+      "type": "self",
+      "prompt": "Sie können am Montag nicht zum Deutschkurs kommen. Schreiben Sie Ihrem Lehrer Herrn Kern eine kurze E-Mail (etwa 30 Wörter). Schreiben Sie zu allen drei Punkten. Beginnen und beenden Sie Ihre Nachricht passend.",
+      "solution": "Lieber Herr Kern,\nam Montag kann ich leider nicht zum Deutschkurs kommen. Meine Tochter ist krank und ich bleibe bei ihr. Können Sie mir bitte die Hausaufgaben schicken?\nViele Grüße\nLuca Meier",
+      "sourceType": "original-test-exercise",
+      "criteria": [
+        {
+          "de": "Sagen Sie, wann Sie fehlen."
+        },
+        {
+          "de": "Erklären Sie, warum Sie fehlen."
+        },
+        {
+          "de": "Fragen Sie nach den Hausaufgaben."
+        }
+      ]
+    }
+  ]
+}

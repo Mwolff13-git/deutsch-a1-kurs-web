@@ -2006,6 +2006,76 @@
       "track": "extra",
       "file": "themenwortschatz-abruf.json",
       "count": 21
+    },
+    {
+      "id": "pruefungstraining-modell-a",
+      "title": "Modell A – Prüfungstraining",
+      "zh": "模拟题 A · 自主练习",
+      "area": "ueben",
+      "topic": "Prüfungstraining",
+      "track": "extra",
+      "file": "pruefungstraining-modell-a.json",
+      "count": 32
+    },
+    {
+      "id": "pruefungstraining-modell-b",
+      "title": "Modell B – Prüfungstraining",
+      "zh": "模拟题 B · 自主练习",
+      "area": "ueben",
+      "topic": "Prüfungstraining",
+      "track": "extra",
+      "file": "pruefungstraining-modell-b.json",
+      "count": 32
+    },
+    {
+      "id": "pruefungstraining-gruppe-1",
+      "title": "Gruppe 1 – Prüfungstraining",
+      "zh": "第 1 组 · 自主练习",
+      "area": "ueben",
+      "topic": "Prüfungstraining",
+      "track": "extra",
+      "file": "pruefungstraining-gruppe-1.json",
+      "count": 5
+    },
+    {
+      "id": "pruefungstraining-gruppe-2",
+      "title": "Gruppe 2 – Prüfungstraining",
+      "zh": "第 2 组 · 自主练习",
+      "area": "ueben",
+      "topic": "Prüfungstraining",
+      "track": "extra",
+      "file": "pruefungstraining-gruppe-2.json",
+      "count": 5
+    },
+    {
+      "id": "pruefungstraining-gruppe-3",
+      "title": "Gruppe 3 – Prüfungstraining",
+      "zh": "第 3 组 · 自主练习",
+      "area": "ueben",
+      "topic": "Prüfungstraining",
+      "track": "extra",
+      "file": "pruefungstraining-gruppe-3.json",
+      "count": 5
+    },
+    {
+      "id": "pruefungstraining-gruppe-4",
+      "title": "Gruppe 4 – Prüfungstraining",
+      "zh": "第 4 组 · 自主练习",
+      "area": "ueben",
+      "topic": "Prüfungstraining",
+      "track": "extra",
+      "file": "pruefungstraining-gruppe-4.json",
+      "count": 5
+    },
+    {
+      "id": "pruefungstraining-gesamt",
+      "title": "A1 – abschließendes Prüfungstraining",
+      "zh": "A1 综合练习",
+      "area": "ueben",
+      "topic": "Prüfungstraining",
+      "track": "extra",
+      "file": "pruefungstraining-gesamt.json",
+      "count": 9
     }
   ]
 }

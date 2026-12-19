@@ -1,0 +1,145 @@
+{
+  "id": "pruefungstraining-gruppe-1",
+  "title": "Gruppe 1 – Prüfungstraining",
+  "zh": "第 1 组 · 自主练习",
+  "area": "ueben",
+  "topic": "Prüfungstraining",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "g1-exam-hear-call",
+      "type": "listen",
+      "prompt": "Wann soll man Mara zurückrufen?",
+      "options": [
+        {
+          "text": "Morgen um 16 Uhr."
+        },
+        {
+          "text": "Heute um 19 Uhr."
+        },
+        {
+          "text": "Heute um 16 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/03461c219649c797159bc8b5f5ae30d7b55946036504bac7f6a091b4cb1e1a56.wav",
+        "slow": "medien/lernen/841d96542058903ed01b388ad52d818a09a313056597988cb714364e82ad31f5.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht auf dem Handy",
+      "sourceId": "a1-alltag-n02",
+      "feedback": {
+        "de": "„Ruf mich bitte heute Abend um sieben Uhr zurück.“ Sieben Uhr abends ist 19 Uhr.",
+        "zh": "玛拉说请今天晚上七点回电话，即 19 点。"
+      },
+      "transcript": "Hallo, hier ist Mara. Ich bin bis vier Uhr bei der Arbeit. Ruf mich bitte heute Abend um sieben Uhr zurück. Morgen bin ich nicht da. Danke!"
+    },
+    {
+      "id": "g1-exam-hear-room",
+      "type": "listen",
+      "prompt": "Wo wartet man, bis man aufgerufen wird?",
+      "options": [
+        {
+          "text": "Im Raum 16."
+        },
+        {
+          "text": "Vor Raum 6."
+        },
+        {
+          "text": "Vor Raum 16."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/bca4ea370950c71238500b37433bf1d608749baa19373baa0b6321f808f4adb6.wav",
+        "slow": "medien/lernen/29d882c2582d496b55a15be00c086fcbfd52f74fb5d94830b168dc218f4c2064.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht zum Termin",
+      "sourceId": "a1-alltag-u02",
+      "feedback": {
+        "de": "Der Termin ist in Raum 16, aber man soll vor Raum 16 warten.",
+        "zh": "预约在 16 号房间，但要在门外等候。"
+      },
+      "transcript": "Guten Tag, hier ist das Bürgerbüro am Lindenplatz. Ihr Termin ist in Raum sechzehn. Bitte warten Sie vor Raum sechzehn. Wir rufen Sie dort auf."
+    },
+    {
+      "id": "g1-exam-read-family",
+      "type": "choice",
+      "prompt": "Wer wohnt in Bonn?",
+      "options": [
+        {
+          "text": "Noras Mutter."
+        },
+        {
+          "text": "Nora."
+        },
+        {
+          "text": "Noras Bruder."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht von Nora",
+      "passage": "Hallo, ich bin Nora. Mein Bruder Paul wohnt in Bonn. Ich wohne mit meiner Mutter in Köln.",
+      "feedback": {
+        "de": "„Mein Bruder Paul wohnt in Bonn.“",
+        "zh": "诺拉的哥哥或弟弟保罗住在波恩。"
+      }
+    },
+    {
+      "id": "g1-exam-read-home",
+      "type": "choice",
+      "prompt": "Was steht in der Anzeige?",
+      "options": [
+        {
+          "text": "Die Wohnung hat zwei Zimmer."
+        },
+        {
+          "text": "Die Wohnung hat einen Balkon."
+        },
+        {
+          "text": "Die Wohnung kostet 450 Euro im Monat."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Wohnungsanzeige",
+      "passage": "Kleine Wohnung in Leipzig: zwei Zimmer, Küche und Bad. Kein Balkon. Die Wohnung kostet 540 Euro im Monat.",
+      "feedback": {
+        "de": "Zwei Zimmer, kein Balkon und 540 Euro im Monat.",
+        "zh": "广告写的是两个房间、没有阳台、月租 540 欧元。"
+      }
+    },
+    {
+      "id": "pruefungstraining-gruppe-1-schreiben",
+      "type": "self",
+      "prompt": "Ben möchte dich am Dienstag um 15 Uhr besuchen. Du kannst dann nicht. Schreib Ben kurz: Sag ab und schlage Donnerstag um 17 Uhr vor.",
+      "solution": "Hallo Ben, am Dienstag kann ich leider nicht. Hast du am Donnerstag um 17 Uhr Zeit? Viele Grüße, Lea",
+      "sourceType": "original-test-exercise",
+      "criteria": [
+        {
+          "de": "Ich sage für Dienstag ab.",
+          "zh": "我说明周二不行。"
+        },
+        {
+          "de": "Ich schlage Donnerstag vor.",
+          "zh": "我建议改到周四。"
+        },
+        {
+          "de": "Ich nenne 17 Uhr.",
+          "zh": "我写明了 17 点。"
+        }
+      ]
+    }
+  ]
+}

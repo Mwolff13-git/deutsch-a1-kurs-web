@@ -8,8 +8,8 @@
     {
       "id": "extra-m12-l04-clarify-1",
       "type": "choice",
-      "prompt": "Drei erfundene Gespräche. Wenn du möchtest, überlege zuerst, was du sagen würdest, leise oder laut. Es wird nichts aufgenommen. Wähle dann deine Frage.",
-      "zh": "三段虚构的对话。你可以先想想你会怎么问，也可以说出来。不会录音。然后选择你的问题。",
+      "prompt": "Drei erfundene Gespräche. Wähle jeweils die passende Rückfrage.",
+      "zh": "三个虚构的对话。请为每个情景选择合适的追问。",
       "options": [
         {
           "text": "Können Sie Ihren Nachnamen bitte noch einmal sagen?"
@@ -39,8 +39,8 @@
     {
       "id": "extra-m12-l04-clarify-2",
       "type": "choice",
-      "prompt": "Drei erfundene Gespräche. Wenn du möchtest, überlege zuerst, was du sagen würdest, leise oder laut. Es wird nichts aufgenommen. Wähle dann deine Frage.",
-      "zh": "三段虚构的对话。你可以先想想你会怎么问，也可以说出来。不会录音。然后选择你的问题。",
+      "prompt": "Drei erfundene Gespräche. Wähle jeweils die passende Rückfrage.",
+      "zh": "三个虚构的对话。请为每个情景选择合适的追问。",
       "options": [
         {
           "text": "Können Sie mich hören?"
@@ -70,8 +70,8 @@
     {
       "id": "extra-m12-l04-clarify-3",
       "type": "choice",
-      "prompt": "Drei erfundene Gespräche. Wenn du möchtest, überlege zuerst, was du sagen würdest, leise oder laut. Es wird nichts aufgenommen. Wähle dann deine Frage.",
-      "zh": "三段虚构的对话。你可以先想想你会怎么问，也可以说出来。不会录音。然后选择你的问题。",
+      "prompt": "Drei erfundene Gespräche. Wähle jeweils die passende Rückfrage.",
+      "zh": "三个虚构的对话。请为每个情景选择合适的追问。",
       "options": [
         {
           "text": "Was bedeutet „Stichwort“?"

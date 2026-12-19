@@ -161,6 +161,11 @@
       "sha256": "08079b0a62d52a5966ca047aa91a8498eb99d0bfbc468a2fde975c5c34618085",
       "bytes": 36012
     },
+    "085e89e5bf09bb56b80114739a24006561e942c0e779c1c5be37b05b5c7bf9c6": {
+      "path": "medien/lernen/085e89e5bf09bb56b80114739a24006561e942c0e779c1c5be37b05b5c7bf9c6.wav",
+      "sha256": "085e89e5bf09bb56b80114739a24006561e942c0e779c1c5be37b05b5c7bf9c6",
+      "bytes": 442604
+    },
     "08814fc7ee4ae967b90ec6d997b5b0d61f73131d5a715214b9700b6cc0f8957d": {
       "path": "medien/lernen/08814fc7ee4ae967b90ec6d997b5b0d61f73131d5a715214b9700b6cc0f8957d.wav",
       "sha256": "08814fc7ee4ae967b90ec6d997b5b0d61f73131d5a715214b9700b6cc0f8957d",
@@ -245,6 +250,11 @@
       "path": "medien/lernen/0bb60be13f706515507798e8e9bbe7fd7e3317a955739c7f8b71707cfae0ed3e.wav",
       "sha256": "0bb60be13f706515507798e8e9bbe7fd7e3317a955739c7f8b71707cfae0ed3e",
       "bytes": 30800
+    },
+    "0c2cb9963dbbc8eae851482ec357705e76dcf821987f9ea3a96ab2e6208c11b2": {
+      "path": "medien/lernen/0c2cb9963dbbc8eae851482ec357705e76dcf821987f9ea3a96ab2e6208c11b2.wav",
+      "sha256": "0c2cb9963dbbc8eae851482ec357705e76dcf821987f9ea3a96ab2e6208c11b2",
+      "bytes": 332204
     },
     "0c38dc904f0020073f39488358fda6430d50bbd7c6ee9ff16729cc0840d6b489": {
       "path": "medien/lernen/0c38dc904f0020073f39488358fda6430d50bbd7c6ee9ff16729cc0840d6b489.wav",
@@ -616,6 +626,11 @@
       "sha256": "1b7bdf33ecf3526e2430a67823dc15b673350151f9ab41543142abaa3992e584",
       "bytes": 43308
     },
+    "1ba36dca35b511f7e3c80c96b8c8269f1c18ec2e5c6141a626293ba11163242b": {
+      "path": "medien/lernen/1ba36dca35b511f7e3c80c96b8c8269f1c18ec2e5c6141a626293ba11163242b.wav",
+      "sha256": "1ba36dca35b511f7e3c80c96b8c8269f1c18ec2e5c6141a626293ba11163242b",
+      "bytes": 650924
+    },
     "1ba819cca89c84ebcf0e684cc8307589efe4ee431ce43e9649a2119cac7dfd9f": {
       "path": "medien/lernen/1ba819cca89c84ebcf0e684cc8307589efe4ee431ce43e9649a2119cac7dfd9f.wav",
       "sha256": "1ba819cca89c84ebcf0e684cc8307589efe4ee431ce43e9649a2119cac7dfd9f",
@@ -731,6 +746,11 @@
       "sha256": "1fb55d5f987b02628c33dbf0c663a753f7d4e26658b369ea4956a5f8cc8c05b8",
       "bytes": 612044
     },
+    "209d910060732fb25b403dba9ff1b43113cf2f7a12a2273ec68983456559da47": {
+      "path": "medien/lernen/209d910060732fb25b403dba9ff1b43113cf2f7a12a2273ec68983456559da47.wav",
+      "sha256": "209d910060732fb25b403dba9ff1b43113cf2f7a12a2273ec68983456559da47",
+      "bytes": 313004
+    },
     "20a591cbcd0f340f61cca380e58decc31c07582d0324ab62e9450dac6334ca74": {
       "path": "medien/lernen/20a591cbcd0f340f61cca380e58decc31c07582d0324ab62e9450dac6334ca74.wav",
       "sha256": "20a591cbcd0f340f61cca380e58decc31c07582d0324ab62e9450dac6334ca74",
@@ -755,6 +775,11 @@
       "path": "medien/lernen/2125719f07387c46319dda00d68fb42aa5c9d6410958e49976dd56b8b1752ebc.wav",
       "sha256": "2125719f07387c46319dda00d68fb42aa5c9d6410958e49976dd56b8b1752ebc",
       "bytes": 238604
+    },
+    "212d3176dd74fd4d67204e6f15ff5928cc6c45cda7ec46dd14d43abfcbdf214f": {
+      "path": "medien/lernen/212d3176dd74fd4d67204e6f15ff5928cc6c45cda7ec46dd14d43abfcbdf214f.wav",
+      "sha256": "212d3176dd74fd4d67204e6f15ff5928cc6c45cda7ec46dd14d43abfcbdf214f",
+      "bytes": 749804
     },
     "215e23a1b9922faa2b2dbd13c82af263b73de3d9df4db88695cffc5e46cb93aa": {
       "path": "medien/lernen/215e23a1b9922faa2b2dbd13c82af263b73de3d9df4db88695cffc5e46cb93aa.wav",
@@ -895,6 +920,11 @@
       "path": "medien/lernen/2691c932af65b7f9f5869e30f2d0bd8c08ec59c19db0052ce0a98d7eae72f45b.wav",
       "sha256": "2691c932af65b7f9f5869e30f2d0bd8c08ec59c19db0052ce0a98d7eae72f45b",
       "bytes": 27372
+    },
+    "269368ef65b9e51cd882348d15a47651daf7e46e63b5c7c917997e8a9b99073f": {
+      "path": "medien/lernen/269368ef65b9e51cd882348d15a47651daf7e46e63b5c7c917997e8a9b99073f.wav",
+      "sha256": "269368ef65b9e51cd882348d15a47651daf7e46e63b5c7c917997e8a9b99073f",
+      "bytes": 856844
     },
     "26e83ad7ef2a3095a1ffb675090482ad52ef9b68133152b66c69cf818cd8e9e4": {
       "path": "medien/lernen/26e83ad7ef2a3095a1ffb675090482ad52ef9b68133152b66c69cf818cd8e9e4.wav",
@@ -1091,6 +1121,11 @@
       "sha256": "2cfa8dc60d1869aaa37144072437187da22049e57bf506214c3c08421dd7ee44",
       "bytes": 25900
     },
+    "2d278d3de7bbcc220acb58a1d862330d63c19480955c45ca180381d3f4cfe08a": {
+      "path": "medien/lernen/2d278d3de7bbcc220acb58a1d862330d63c19480955c45ca180381d3f4cfe08a.wav",
+      "sha256": "2d278d3de7bbcc220acb58a1d862330d63c19480955c45ca180381d3f4cfe08a",
+      "bytes": 390284
+    },
     "2dcafdbd5daeab6db7b5e457cd944a7a12536a72c3fdb346db217a6aa6d5d727": {
       "path": "medien/lernen/2dcafdbd5daeab6db7b5e457cd944a7a12536a72c3fdb346db217a6aa6d5d727.wav",
       "sha256": "2dcafdbd5daeab6db7b5e457cd944a7a12536a72c3fdb346db217a6aa6d5d727",
@@ -1120,6 +1155,11 @@
       "path": "medien/lernen/2f27e52ccf9d062bc14652084141c394258192ad289d3b6456821a9a5ca5dd92.wav",
       "sha256": "2f27e52ccf9d062bc14652084141c394258192ad289d3b6456821a9a5ca5dd92",
       "bytes": 36140
+    },
+    "2f6f88c640aa4cb87fea7e74ffa16a9d81c4ee557ef1bb095a34c53659007c88": {
+      "path": "medien/lernen/2f6f88c640aa4cb87fea7e74ffa16a9d81c4ee557ef1bb095a34c53659007c88.wav",
+      "sha256": "2f6f88c640aa4cb87fea7e74ffa16a9d81c4ee557ef1bb095a34c53659007c88",
+      "bytes": 443564
     },
     "2fafdc7aadf6dff6ed4a5a7e172e95772b7e7fbc344128dedb369a731b66dbad": {
       "path": "medien/lernen/2fafdc7aadf6dff6ed4a5a7e172e95772b7e7fbc344128dedb369a731b66dbad.wav",
@@ -1230,6 +1270,11 @@
       "path": "medien/lernen/34a45ce2f9e692cb73fc595d269f26943e090d634a381ccc0e4988ff1fba664d.wav",
       "sha256": "34a45ce2f9e692cb73fc595d269f26943e090d634a381ccc0e4988ff1fba664d",
       "bytes": 347564
+    },
+    "34e322df1f7fb0aca9d5aa5ea62266a3735c1d95c96c19fee262ab86bc8a13a6": {
+      "path": "medien/lernen/34e322df1f7fb0aca9d5aa5ea62266a3735c1d95c96c19fee262ab86bc8a13a6.wav",
+      "sha256": "34e322df1f7fb0aca9d5aa5ea62266a3735c1d95c96c19fee262ab86bc8a13a6",
+      "bytes": 660044
     },
     "3522ff9ad53dc4ef2b2eaa1b99aa839b785d452735972543050194b4130fe622": {
       "path": "medien/lernen/3522ff9ad53dc4ef2b2eaa1b99aa839b785d452735972543050194b4130fe622.wav",
@@ -1495,6 +1540,11 @@
       "path": "medien/lernen/3fa3c2f25ef4bf094f3e5ec19f5cc770a302d54862ef5a9a368aa084734183ff.wav",
       "sha256": "3fa3c2f25ef4bf094f3e5ec19f5cc770a302d54862ef5a9a368aa084734183ff",
       "bytes": 36140
+    },
+    "3fb6d1f7a44c58ed1af576ae9310f9ba3d98de523b64753fef32de890912fb0d": {
+      "path": "medien/lernen/3fb6d1f7a44c58ed1af576ae9310f9ba3d98de523b64753fef32de890912fb0d.wav",
+      "sha256": "3fb6d1f7a44c58ed1af576ae9310f9ba3d98de523b64753fef32de890912fb0d",
+      "bytes": 766604
     },
     "40046930afb1796a6c9b2a8ffde354f77d875004f4212af18bea6fb7cb341945": {
       "path": "medien/lernen/40046930afb1796a6c9b2a8ffde354f77d875004f4212af18bea6fb7cb341945.wav",
@@ -1835,6 +1885,11 @@
       "path": "medien/lernen/4d899a65ebe26d2d23861d0d729c82426445e28d7cfe07c6486c2f02c496d2a2.wav",
       "sha256": "4d899a65ebe26d2d23861d0d729c82426445e28d7cfe07c6486c2f02c496d2a2",
       "bytes": 540044
+    },
+    "4de6e87795e2010a41b8e3d6adf3c6234e5164b7e0c12ca1518e1efa8a13d96e": {
+      "path": "medien/lernen/4de6e87795e2010a41b8e3d6adf3c6234e5164b7e0c12ca1518e1efa8a13d96e.wav",
+      "sha256": "4de6e87795e2010a41b8e3d6adf3c6234e5164b7e0c12ca1518e1efa8a13d96e",
+      "bytes": 543404
     },
     "4df51f502b73212657f7b7ab65b7cba4ad77dc90d4ffe1c631430b43fa7c867f": {
       "path": "medien/lernen/4df51f502b73212657f7b7ab65b7cba4ad77dc90d4ffe1c631430b43fa7c867f.wav",
@@ -2226,6 +2281,11 @@
       "sha256": "5c3e688500eed213d01d6d53670d87f734088139f339f7435e115d1f93c45631",
       "bytes": 518444
     },
+    "5c482b9decfd430895071e840daae2b9f694b9e5ddbbeb9c82fb82e1f3b7eb30": {
+      "path": "medien/lernen/5c482b9decfd430895071e840daae2b9f694b9e5ddbbeb9c82fb82e1f3b7eb30.wav",
+      "sha256": "5c482b9decfd430895071e840daae2b9f694b9e5ddbbeb9c82fb82e1f3b7eb30",
+      "bytes": 536684
+    },
     "5cc7ecd5c5448365679a2baaf735c83d27bb617a1cb00eaab77445aec638f02f": {
       "path": "medien/lernen/5cc7ecd5c5448365679a2baaf735c83d27bb617a1cb00eaab77445aec638f02f.wav",
       "sha256": "5cc7ecd5c5448365679a2baaf735c83d27bb617a1cb00eaab77445aec638f02f",
@@ -2240,6 +2300,16 @@
       "path": "medien/lernen/5d0bb76e69097dead947f0d1590ee7c22c42de3971f331ada57dd41ac690bcaa.wav",
       "sha256": "5d0bb76e69097dead947f0d1590ee7c22c42de3971f331ada57dd41ac690bcaa",
       "bytes": 356204
+    },
+    "5d5ba4711e11e977b40f86e4774812be40031e238d7675687b9e8de740802d49": {
+      "path": "medien/lernen/5d5ba4711e11e977b40f86e4774812be40031e238d7675687b9e8de740802d49.wav",
+      "sha256": "5d5ba4711e11e977b40f86e4774812be40031e238d7675687b9e8de740802d49",
+      "bytes": 328364
+    },
+    "5d693c161374257d0bfc74669057d975c17f4248637e4ce4f210cb50b42e0536": {
+      "path": "medien/lernen/5d693c161374257d0bfc74669057d975c17f4248637e4ce4f210cb50b42e0536.wav",
+      "sha256": "5d693c161374257d0bfc74669057d975c17f4248637e4ce4f210cb50b42e0536",
+      "bytes": 687404
     },
     "5e01493b964ec628cbf2a81174b176d772ddfc0b7709b6a2070d37fbeedad0e1": {
       "path": "medien/lernen/5e01493b964ec628cbf2a81174b176d772ddfc0b7709b6a2070d37fbeedad0e1.wav",
@@ -2376,6 +2446,11 @@
       "sha256": "635a2d669536603ee3da79504d10efd9fcd7ea27366958ae2f3d854d99d3b211",
       "bytes": 27440
     },
+    "639dee0564bd31a6d8ece5fedadbde14b05d8ab2742afb9d4e7bedcd423355a5": {
+      "path": "medien/lernen/639dee0564bd31a6d8ece5fedadbde14b05d8ab2742afb9d4e7bedcd423355a5.wav",
+      "sha256": "639dee0564bd31a6d8ece5fedadbde14b05d8ab2742afb9d4e7bedcd423355a5",
+      "bytes": 896684
+    },
     "63ba62df7f91b03e58f4b8c76148927dab6ea69cfbc37a38e75ecc39c43619ca": {
       "path": "medien/lernen/63ba62df7f91b03e58f4b8c76148927dab6ea69cfbc37a38e75ecc39c43619ca.wav",
       "sha256": "63ba62df7f91b03e58f4b8c76148927dab6ea69cfbc37a38e75ecc39c43619ca",
@@ -2445,6 +2520,11 @@
       "path": "medien/lernen/66afac68dbf835b5ad61234ada42fc5f238a863dd85ea9bfa41e0544a01db928.wav",
       "sha256": "66afac68dbf835b5ad61234ada42fc5f238a863dd85ea9bfa41e0544a01db928",
       "bytes": 376364
+    },
+    "66d533006a9f7817646320cfa6cf2ff9360bdea69652415a015b0ad5e3df4fb5": {
+      "path": "medien/lernen/66d533006a9f7817646320cfa6cf2ff9360bdea69652415a015b0ad5e3df4fb5.wav",
+      "sha256": "66d533006a9f7817646320cfa6cf2ff9360bdea69652415a015b0ad5e3df4fb5",
+      "bytes": 499244
     },
     "66f44b117e4e1291c6a8044b0d9b8ffc5b966b39fbb826bd6453d4f4caa2c272": {
       "path": "medien/lernen/66f44b117e4e1291c6a8044b0d9b8ffc5b966b39fbb826bd6453d4f4caa2c272.wav",
@@ -2555,6 +2635,11 @@
       "path": "medien/lernen/6a90ea60065ba9cdf1e98780504feb2d6d26a0c9b614e12610defed9545b8dde.wav",
       "sha256": "6a90ea60065ba9cdf1e98780504feb2d6d26a0c9b614e12610defed9545b8dde",
       "bytes": 33612
+    },
+    "6aceed5ddb62e33e93a89da2a9c77bca1d903b901eca9dca580110a619d6cfc4": {
+      "path": "medien/lernen/6aceed5ddb62e33e93a89da2a9c77bca1d903b901eca9dca580110a619d6cfc4.wav",
+      "sha256": "6aceed5ddb62e33e93a89da2a9c77bca1d903b901eca9dca580110a619d6cfc4",
+      "bytes": 457004
     },
     "6ad6706ec0237c47e7e2dc4d70ac3c88a2d5a7d29a717d486a6c4b8b8706edcb": {
       "path": "medien/lernen/6ad6706ec0237c47e7e2dc4d70ac3c88a2d5a7d29a717d486a6c4b8b8706edcb.wav",
@@ -3086,6 +3171,11 @@
       "sha256": "8224997a28d7598c8638c691d8cd9f1c67cce71b4ab1aad015450116239486ec",
       "bytes": 24492
     },
+    "8234f36e5f04927925c1558bb58011b0bb0ea76f786817420e87442a243455ef": {
+      "path": "medien/lernen/8234f36e5f04927925c1558bb58011b0bb0ea76f786817420e87442a243455ef.wav",
+      "sha256": "8234f36e5f04927925c1558bb58011b0bb0ea76f786817420e87442a243455ef",
+      "bytes": 331244
+    },
     "8234fef9d5f9490ae806e6db4f9bf7cb04b1580b7e7018070259b921a68e0de0": {
       "path": "medien/lernen/8234fef9d5f9490ae806e6db4f9bf7cb04b1580b7e7018070259b921a68e0de0.wav",
       "sha256": "8234fef9d5f9490ae806e6db4f9bf7cb04b1580b7e7018070259b921a68e0de0",
@@ -3355,6 +3445,11 @@
       "path": "medien/lernen/8b933566f93f518ce85d37a11531a9d79291d793717c516eba3f49da4eb07930.wav",
       "sha256": "8b933566f93f518ce85d37a11531a9d79291d793717c516eba3f49da4eb07930",
       "bytes": 490604
+    },
+    "8ba8c575806da175bf6b89effcc58e907dc3997e786fc0369d864ac130ebf448": {
+      "path": "medien/lernen/8ba8c575806da175bf6b89effcc58e907dc3997e786fc0369d864ac130ebf448.wav",
+      "sha256": "8ba8c575806da175bf6b89effcc58e907dc3997e786fc0369d864ac130ebf448",
+      "bytes": 651884
     },
     "8c0870a504e70a9de78e4f1361e1be0a001a8bc7d5e4ec288204d8b60fd49bd7": {
       "path": "medien/lernen/8c0870a504e70a9de78e4f1361e1be0a001a8bc7d5e4ec288204d8b60fd49bd7.wav",
@@ -3851,6 +3946,11 @@
       "sha256": "9cd1ab3a970a4bed2ab36cd095b1a0a182101abf802ad53e6017c455f470d74f",
       "bytes": 304364
     },
+    "9cee3b0d16dacc9c71951c40f2d15d9f94f75ea2d38069cadb885c7482041a60": {
+      "path": "medien/lernen/9cee3b0d16dacc9c71951c40f2d15d9f94f75ea2d38069cadb885c7482041a60.wav",
+      "sha256": "9cee3b0d16dacc9c71951c40f2d15d9f94f75ea2d38069cadb885c7482041a60",
+      "bytes": 499244
+    },
     "9cfd216b09162958d603a6c328868f5cc48dd4ec51227be95d4c0b17f136ab1b": {
       "path": "medien/lernen/9cfd216b09162958d603a6c328868f5cc48dd4ec51227be95d4c0b17f136ab1b.wav",
       "sha256": "9cfd216b09162958d603a6c328868f5cc48dd4ec51227be95d4c0b17f136ab1b",
@@ -3870,6 +3970,11 @@
       "path": "medien/lernen/9d708ea0985306808fe8f5732470b2f25ccf3114ccecbb533c47e93cf64aa9c5.wav",
       "sha256": "9d708ea0985306808fe8f5732470b2f25ccf3114ccecbb533c47e93cf64aa9c5",
       "bytes": 21292
+    },
+    "9d797ced0e50baa390616b2ef0e3cfb8c778f8535c56ad88df012acfa1592b9d": {
+      "path": "medien/lernen/9d797ced0e50baa390616b2ef0e3cfb8c778f8535c56ad88df012acfa1592b9d.wav",
+      "sha256": "9d797ced0e50baa390616b2ef0e3cfb8c778f8535c56ad88df012acfa1592b9d",
+      "bytes": 864044
     },
     "9d907ee46cc4dce13d5081137e81c6f41ce041878c1f78daacf7600aa872bc35": {
       "path": "medien/lernen/9d907ee46cc4dce13d5081137e81c6f41ce041878c1f78daacf7600aa872bc35.wav",
@@ -4196,6 +4301,11 @@
       "sha256": "aadfebba53fc41c1f4d337726740a7cca3a16875f76914bfe1794b3ab86e298c",
       "bytes": 33068
     },
+    "aaed8efa4d8be8d0c4e25181f35369bbdd3cc8fe55d49b9be424c9e49e22f1e8": {
+      "path": "medien/lernen/aaed8efa4d8be8d0c4e25181f35369bbdd3cc8fe55d49b9be424c9e49e22f1e8.wav",
+      "sha256": "aaed8efa4d8be8d0c4e25181f35369bbdd3cc8fe55d49b9be424c9e49e22f1e8",
+      "bytes": 350924
+    },
     "ab78ee8b3f76708d07d61ff3be5301aea37f0cdffe3390565736d91074714e73": {
       "path": "medien/lernen/ab78ee8b3f76708d07d61ff3be5301aea37f0cdffe3390565736d91074714e73.wav",
       "sha256": "ab78ee8b3f76708d07d61ff3be5301aea37f0cdffe3390565736d91074714e73",
@@ -4255,6 +4365,11 @@
       "path": "medien/lernen/ada06ecd46b51e845b7b59dd1b5d86efa148cff4ab121d04c072a9890d14ec79.wav",
       "sha256": "ada06ecd46b51e845b7b59dd1b5d86efa148cff4ab121d04c072a9890d14ec79",
       "bytes": 73964
+    },
+    "addf2bfa3671a6d41481d7eb49cae753af6633a868cedd8df358aa8187879a36": {
+      "path": "medien/lernen/addf2bfa3671a6d41481d7eb49cae753af6633a868cedd8df358aa8187879a36.wav",
+      "sha256": "addf2bfa3671a6d41481d7eb49cae753af6633a868cedd8df358aa8187879a36",
+      "bytes": 757964
     },
     "adee8ca38f93765f8db881db4aec3cb950a0e752cb41ab0106648b4da226fe9a": {
       "path": "medien/lernen/adee8ca38f93765f8db881db4aec3cb950a0e752cb41ab0106648b4da226fe9a.wav",
@@ -4711,6 +4826,11 @@
       "sha256": "bf89e1e364d6c79ed3c512a3e9fc567147a5422cd9fe44f34df862e7765baa7c",
       "bytes": 67724
     },
+    "bf9efe405ad52127e4ebd30cb67ea3613aca1e5e7a2860818320cad9932b9573": {
+      "path": "medien/lernen/bf9efe405ad52127e4ebd30cb67ea3613aca1e5e7a2860818320cad9932b9573.wav",
+      "sha256": "bf9efe405ad52127e4ebd30cb67ea3613aca1e5e7a2860818320cad9932b9573",
+      "bytes": 721964
+    },
     "bfe4e1a156763e7569475aab981fd83959c9d85b2bd76f8739151fd4eade8fb8": {
       "path": "medien/lernen/bfe4e1a156763e7569475aab981fd83959c9d85b2bd76f8739151fd4eade8fb8.wav",
       "sha256": "bfe4e1a156763e7569475aab981fd83959c9d85b2bd76f8739151fd4eade8fb8",
@@ -4840,6 +4960,11 @@
       "path": "medien/lernen/c53677dedc95bbcab3f4acd4ad5fdbb9a997019a98efae10eb69fa4605f0496a.wav",
       "sha256": "c53677dedc95bbcab3f4acd4ad5fdbb9a997019a98efae10eb69fa4605f0496a",
       "bytes": 457964
+    },
+    "c54bd7e02d64381ed183c9b0d75a03d22ce4a766e3a955cddecb6da074948ec1": {
+      "path": "medien/lernen/c54bd7e02d64381ed183c9b0d75a03d22ce4a766e3a955cddecb6da074948ec1.wav",
+      "sha256": "c54bd7e02d64381ed183c9b0d75a03d22ce4a766e3a955cddecb6da074948ec1",
+      "bytes": 473324
     },
     "c54d0b1235106e2c268c42b52b01d49400fcfdff4971563ddeee9ba982efad32": {
       "path": "medien/lernen/c54d0b1235106e2c268c42b52b01d49400fcfdff4971563ddeee9ba982efad32.wav",
@@ -5246,6 +5371,11 @@
       "sha256": "d467555007327166c4f1836e5090e0837d018c9d505ab199c1b85bb88d8a5a41",
       "bytes": 63370
     },
+    "d4be59aacbb1776dc54b15e4f8e75e1c1c4b95c97adf2873aa9dfbe41199b29c": {
+      "path": "medien/lernen/d4be59aacbb1776dc54b15e4f8e75e1c1c4b95c97adf2873aa9dfbe41199b29c.wav",
+      "sha256": "d4be59aacbb1776dc54b15e4f8e75e1c1c4b95c97adf2873aa9dfbe41199b29c",
+      "bytes": 745484
+    },
     "d53ba9caedd80e53cffe3fcf9d8a28f46bb6cc40d3e6e640cd58f9c56c0d3054": {
       "path": "medien/lernen/d53ba9caedd80e53cffe3fcf9d8a28f46bb6cc40d3e6e640cd58f9c56c0d3054.wav",
       "sha256": "d53ba9caedd80e53cffe3fcf9d8a28f46bb6cc40d3e6e640cd58f9c56c0d3054",
@@ -5436,6 +5566,11 @@
       "sha256": "dd53edf26d92b1040542d8e6e2ab39c8cb2eb4dc552363b8fafad4886123c49a",
       "bytes": 77804
     },
+    "dd90ce5b75eeba6b4c6fe0fa124750e459d5d7794d558a9ee329c5d7dc6813f4": {
+      "path": "medien/lernen/dd90ce5b75eeba6b4c6fe0fa124750e459d5d7794d558a9ee329c5d7dc6813f4.wav",
+      "sha256": "dd90ce5b75eeba6b4c6fe0fa124750e459d5d7794d558a9ee329c5d7dc6813f4",
+      "bytes": 430604
+    },
     "dd9e4a0ad9c36dc39314f478f5795222f00a2cba33d1edfda4b8cf237a541b19": {
       "path": "medien/lernen/dd9e4a0ad9c36dc39314f478f5795222f00a2cba33d1edfda4b8cf237a541b19.wav",
       "sha256": "dd9e4a0ad9c36dc39314f478f5795222f00a2cba33d1edfda4b8cf237a541b19",
@@ -5620,6 +5755,11 @@
       "path": "medien/lernen/e3fb05d697345e4027c45af6d5bdd8ec940d1f1cd2725f1d667ea73670d45a73.wav",
       "sha256": "e3fb05d697345e4027c45af6d5bdd8ec940d1f1cd2725f1d667ea73670d45a73",
       "bytes": 247244
+    },
+    "e44281a81f7f139611ac0034cf1cd63bd6db0fb459ed466192806554f4ae9a60": {
+      "path": "medien/lernen/e44281a81f7f139611ac0034cf1cd63bd6db0fb459ed466192806554f4ae9a60.wav",
+      "sha256": "e44281a81f7f139611ac0034cf1cd63bd6db0fb459ed466192806554f4ae9a60",
+      "bytes": 468044
     },
     "e448d2d10a2ba8d1ed68aa08044ac4e78626b815fe742b18c35fb04c031bca5a": {
       "path": "medien/lernen/e448d2d10a2ba8d1ed68aa08044ac4e78626b815fe742b18c35fb04c031bca5a.wav",
@@ -5981,6 +6121,11 @@
       "sha256": "f1bd9ce3650286c3308d72a67c9f0159f78d8dc25fbbc9bcb952aaf740474b33",
       "bytes": 48770
     },
+    "f1fcda2fc0761419f9376cb248d56649bc1e4ea3169bf314f57f7b781af0832c": {
+      "path": "medien/lernen/f1fcda2fc0761419f9376cb248d56649bc1e4ea3169bf314f57f7b781af0832c.wav",
+      "sha256": "f1fcda2fc0761419f9376cb248d56649bc1e4ea3169bf314f57f7b781af0832c",
+      "bytes": 591884
+    },
     "f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006": {
       "path": "medien/lernen/f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006.wav",
       "sha256": "f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006",
@@ -6020,6 +6165,11 @@
       "path": "medien/lernen/f399d60456cd5f2fa9a6e187d39fb4ea7a2b820cb23f83bd0f5fe7d93cd9d974.wav",
       "sha256": "f399d60456cd5f2fa9a6e187d39fb4ea7a2b820cb23f83bd0f5fe7d93cd9d974",
       "bytes": 34092
+    },
+    "f40565f342174664979d1e6cd183037f454b952b1ed68e7a537a8eb39cc51e1b": {
+      "path": "medien/lernen/f40565f342174664979d1e6cd183037f454b952b1ed68e7a537a8eb39cc51e1b.wav",
+      "sha256": "f40565f342174664979d1e6cd183037f454b952b1ed68e7a537a8eb39cc51e1b",
+      "bytes": 716204
     },
     "f4273654ec48cf256171267ab7e94875f982e444ae24a6c47952e08cf2495b87": {
       "path": "medien/lernen/f4273654ec48cf256171267ab7e94875f982e444ae24a6c47952e08cf2495b87.wav",

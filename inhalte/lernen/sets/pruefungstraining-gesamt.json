@@ -1,0 +1,259 @@
+{
+  "id": "pruefungstraining-gesamt",
+  "title": "A1 – abschließendes Prüfungstraining",
+  "zh": "A1 综合练习",
+  "area": "ueben",
+  "topic": "Prüfungstraining",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-final-hear-1",
+      "type": "listen",
+      "prompt": "Wann kommt der Schrank?",
+      "options": [
+        {
+          "text": "Am Montag zwischen 10 und 12 Uhr."
+        },
+        {
+          "text": "Am Freitag ab 12 Uhr."
+        },
+        {
+          "text": "Am Freitag zwischen 10 und 12 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/aa9ac034fa7241e093b114e2cfbb3f207aa7c2a2fd35c064165c1250b6acc051.wav",
+        "slow": "medien/lernen/4df51f502b73212657f7b7ab65b7cba4ad77dc90d4ffe1c631430b43fa7c867f.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Möbellieferung",
+      "sourceId": "a1-alltag-g02",
+      "feedback": {
+        "de": "Der Schrank kommt am Freitag zwischen 10 und 12 Uhr. Am Montag kommt der Tisch.",
+        "zh": "柜子在星期五十点到十二点之间送到。星期一送到的是桌子。"
+      },
+      "transcript": "Guten Tag. Wir bringen Ihren Schrank am Freitag zwischen zehn und zwölf Uhr. Den Tisch liefern wir erst am Montag."
+    },
+    {
+      "id": "a1-final-hear-2",
+      "type": "listen",
+      "prompt": "Wie viel kostet der Einkauf?",
+      "options": [
+        {
+          "text": "3,02 €."
+        },
+        {
+          "text": "3,20 €."
+        },
+        {
+          "text": "3,50 €."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/e1d435088865ebf3371ea969769093661aef753fbccdbfaab1d61e3fb61d1f02.wav",
+        "slow": "medien/lernen/e4ab9fd4891edde3fbb70206eab6e19b7b2b9ec2b03e7e6be3bae2f4d47bfb8a.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "An der Kasse",
+      "sourceId": "a1-alltag-e04",
+      "feedback": {
+        "de": "„Drei Euro zwanzig“ bedeutet drei Euro und zwanzig Cent.",
+        "zh": "德语里说「drei Euro zwanzig」时省略了「Cent」，意思是 3 欧元 20 欧分。"
+      },
+      "transcript": "Das macht drei Euro zwanzig. Möchten Sie den Bon?"
+    },
+    {
+      "id": "a1-final-hear-3",
+      "type": "listen",
+      "prompt": "Zu welchem Gate sollen die Reisenden gehen?",
+      "options": [
+        {
+          "text": "Gate 12."
+        },
+        {
+          "text": "Gate 2."
+        },
+        {
+          "text": "Gate 15."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/7bccf4a64841d536a93e1629bd46f54b7033f7f6d2f414264d7ebf915167edaa.wav",
+        "slow": "medien/lernen/72f04e50c63746ad4a9a6829dfa5403e2cd01e188e6c73558d2e96f92f4de191.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Durchsage am Flughafen",
+      "sourceId": "a1-alltag-ac02",
+      "feedback": {
+        "de": "Der Flug geht jetzt von Gate 12, nicht von Gate 2. 15 Uhr ist die Abflugzeit.",
+        "zh": "航班改到 12 号登机口，不是 2 号。15 点是起飞时间。"
+      },
+      "transcript": "Achtung, eine Änderung für den Flug nach Sonnenstadt. Bitte gehen Sie zu Gate zwölf, nicht zu Gate zwei. Der Abflug bleibt um fünfzehn Uhr."
+    },
+    {
+      "id": "a1-final-hear-4",
+      "type": "listen",
+      "prompt": "In welchem Raum ist der Elternabend?",
+      "options": [
+        {
+          "text": "In Raum 40."
+        },
+        {
+          "text": "In Raum 18."
+        },
+        {
+          "text": "In Raum 14."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/f255f1c70188643e4f847de31aec2919ca0617f7afa4d1f30476814bd3ae8798.wav",
+        "slow": "medien/lernen/5c13460cf36d887d36846693bf1b1621af9e5f58e3d6d868b1cf4ce3a4822372.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht von der Schule",
+      "sourceId": "a1-alltag-i02",
+      "feedback": {
+        "de": "Der Elternabend ist in Raum 14, nicht in Raum 40. 18 Uhr ist die Uhrzeit.",
+        "zh": "家长会在 14 号教室举行，不是 40 号。18 点是开始时间。"
+      },
+      "transcript": "Guten Abend. Der Elternabend beginnt um achtzehn Uhr. Wir treffen uns in Raum vierzehn, nicht in Raum vierzig. Danke."
+    },
+    {
+      "id": "a1-final-read-1",
+      "type": "choice",
+      "prompt": "Wer soll den Schlüssel bekommen?",
+      "options": [
+        {
+          "text": "Anna."
+        },
+        {
+          "text": "Marie."
+        },
+        {
+          "text": "Niko."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht aus der WG",
+      "passage": "Hallo Niko, am Samstag bin ich nicht zu Hause. Marie ist ab 16 Uhr da. Bitte gib ihr den Schlüssel für die Wohnung. Danke! Anna",
+      "feedback": {
+        "de": "„Bitte gib ihr den Schlüssel“ meint Marie. Anna schreibt die Nachricht an Niko.",
+        "zh": "安娜给尼科发消息，请他把钥匙交给玛丽。"
+      }
+    },
+    {
+      "id": "a1-final-read-2",
+      "type": "choice",
+      "prompt": "Sie möchten nichts mit Käse oder Sahne essen. Welches Gericht passt laut Karte?",
+      "options": [
+        {
+          "text": "Reis mit Gemüse."
+        },
+        {
+          "text": "Nudeln mit Käse."
+        },
+        {
+          "text": "Tomatensuppe."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Speisekarte",
+      "passage": "Mittagessen\nGericht: Tomatensuppe · Zutaten: Tomaten, Sahne · Preis: 4,50 €\nGericht: Reis mit Gemüse · Zutaten: Reis, Karotten, Erbsen · Preis: 5,50 €\nGericht: Nudeln mit Käse · Zutaten: Nudeln, Käse · Preis: 5,90 €",
+      "feedback": {
+        "de": "Beim Reis mit Gemüse steht weder Käse noch Sahne. Die Suppe enthält Sahne, die Nudeln enthalten Käse.",
+        "zh": "菜单上没有注明蔬菜米饭含奶酪或奶油；汤里有奶油，面条里有奶酪。"
+      }
+    },
+    {
+      "id": "a1-final-read-3",
+      "type": "choice",
+      "prompt": "Sie kommen um 12 Uhr an. Was können Sie tun?",
+      "options": [
+        {
+          "text": "Schon ins Zimmer gehen."
+        },
+        {
+          "text": "Den Koffer im Zimmer lassen."
+        },
+        {
+          "text": "Den Koffer an der Rezeption lassen."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Nachricht vom Hotel",
+      "passage": "Guten Tag, Ihr Zimmer ist ab 14 Uhr frei. Wenn Sie früher kommen, können Sie Ihren Koffer an der Rezeption lassen.",
+      "feedback": {
+        "de": "Vor 14 Uhr ist das Zimmer noch nicht frei. Den Koffer können Sie an der Rezeption lassen.",
+        "zh": "下午两点前还不能入住，但可以把行李箱寄放在前台。"
+      }
+    },
+    {
+      "id": "a1-final-read-4",
+      "type": "choice",
+      "prompt": "Was sollen Sie zum Kurs mitbringen?",
+      "options": [
+        {
+          "text": "Das Kursbuch."
+        },
+        {
+          "text": "Einen Ausweis."
+        },
+        {
+          "text": "Das Wörterbuch."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Info vom Deutschkurs",
+      "passage": "Der Deutschkurs am Mittwoch fällt aus. Am Donnerstag treffen wir uns um 17 Uhr in Raum 6. Bitte bringen Sie das Kursbuch mit.",
+      "feedback": {
+        "de": "„Bitte bringen Sie das Kursbuch mit.“",
+        "zh": "通知要求带上课本。"
+      }
+    },
+    {
+      "id": "pruefungstraining-gesamt-schreiben",
+      "type": "self",
+      "prompt": "Schreiben Sie einer Freundin eine kurze Nachricht. Sie können am Samstag nicht zum gemeinsamen Frühstück kommen. Nennen Sie einen Grund und schlagen Sie einen anderen Tag und eine Uhrzeit vor.",
+      "solution": "Hallo Mira, am Samstag kann ich nicht zum Frühstück kommen. Ich muss arbeiten. Hast du am Sonntag um zehn Uhr Zeit? Viele Grüße, Sam",
+      "sourceType": "original-test-exercise",
+      "criteria": [
+        {
+          "de": "Ich sage, dass ich am Samstag nicht zum Frühstück kommen kann.",
+          "zh": "我说明星期六不能来一起吃早餐。"
+        },
+        {
+          "de": "Ich nenne einen Grund.",
+          "zh": "我说明原因。"
+        },
+        {
+          "de": "Ich schlage einen anderen Tag und eine Uhrzeit vor.",
+          "zh": "我提议另一天和一个具体时间。"
+        }
+      ]
+    }
+  ]
+}
