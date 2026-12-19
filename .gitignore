@@ -1,0 +1,5 @@
+node_modules/
+*.private.json
+*.private.tsv
+/qa-local/
+/build/

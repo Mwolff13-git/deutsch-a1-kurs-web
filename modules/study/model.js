@@ -1,0 +1,45 @@
+export const idOK = /^[a-z0-9][a-z0-9._-]{0,127}$/i;
+const kinds = new Set(['card','choice','text','self','listen','form','order','match']);
+const string = x => typeof x==='string' && x.trim().length>0;
+export const canon = s => String(s ?? '').normalize('NFC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('de');
+export function validateCatalogue(data){
+  if(data?.schemaVersion!==1 || !Array.isArray(data.sets)) throw Error('Invalid study catalogue');
+  const seen=new Set();
+  for(const s of data.sets){
+    if(!idOK.test(s.id??'') || seen.has(s.id) || !string(s.title) || !idOK.test(s.file??'') || !s.file.endsWith('.json')
+      || !['lernweg','ueben'].includes(s.area) || !Number.isSafeInteger(s.count) || s.count<1) throw Error('Invalid set: '+s.id);
+    seen.add(s.id);
+  }
+  return data.sets;
+}
+export function validateSet(s, expected) {
+  if(!s || s.id!==expected.id || !Array.isArray(s.entries) || s.entries.length!==expected.count) throw Error('Invalid set payload: '+expected.id);
+  const seen=new Set();
+  for(const e of s.entries){
+    if(!idOK.test(e.id??'') || seen.has(e.id) || !kinds.has(e.type) || !string(e.prompt)) throw Error('Invalid entry: '+e.id);
+    seen.add(e.id);
+    if(e.type==='choice' || e.type==='listen'&&!e.answers?.length&&!e.fields?.length){
+      if(!Array.isArray(e.options) || e.options.length<2 || e.options.some(o=>!string(o?.text)) ||
+        !Array.isArray(e.correct) || !e.correct.length || e.correct.some(x=>!Number.isInteger(x)||x<0||x>=e.options.length)
+        || e.correct.length!==new Set(e.correct).size) throw Error('Invalid choices: '+e.id);
+    }
+    if((e.type==='text'||e.type==='listen'&&e.answers?.length)&&(!Array.isArray(e.answers)||!e.answers.length||!e.answers.every(string))) throw Error('Invalid answers: '+e.id);
+    if((e.type==='form'||e.type==='listen'&&e.fields?.length)&&(!Array.isArray(e.fields)||!e.fields.length||!e.fields.every(f=>string(f?.label)))) throw Error('Invalid form: '+e.id);
+    if(e.type==='order'&&(!Array.isArray(e.options)||!e.options.every(o=>string(o?.text))||e.options.length<2||!Array.isArray(e.correct)||e.correct.length!==e.options.length||new Set(e.correct).size!==e.options.length||e.correct.some(x=>!Number.isInteger(x)||x<0||x>=e.options.length))) throw Error('Invalid order: '+e.id);
+    if(e.type==='match'&&(!Array.isArray(e.pairs)||e.pairs.length<2||!e.pairs.every(p=>string(p?.left)&&string(p?.right)))) throw Error('Invalid matching: '+e.id);
+    if(e.words!==undefined&&(!Array.isArray(e.words)||!e.words.every(w=>string(w?.text)))) throw Error('Invalid word tips: '+e.id);
+  }
+  return s.entries;
+}
+export function checkAnswer(e, given){
+  if(e.type==='listen'&&e.fields?.length) return Array.isArray(given)&&given.length===e.fields.length&&e.fields.every((f,i)=>canon(given[i])&&f.answers?.some(x=>canon(x)===canon(given[i])));
+  if(e.type==='text'||e.type==='listen'&&e.answers?.length) return Boolean(canon(given)) && e.answers.some(x=>canon(x)===canon(given));
+  if(e.type==='choice'||e.type==='listen') return e.correct.includes(given);
+  if(e.type==='order') return Array.isArray(given)&&given.length===e.correct.length&&[e.correct,...(e.orders??[])].some(seq=>seq.length===given.length&&seq.every((x,i)=>typeof x==='number'?e.options[x]?.text===e.options[given[i]]?.text:x===e.options[given[i]]?.text));
+  if(e.type==='match') return Array.isArray(given)&&given.length===e.pairs.length&&e.pairs.every((x,i)=>e.pairs[given[i]]?.right===x.right);
+  return null;
+}
+export function findSets(sets, area, query=''){
+  const terms = canon(query).split(' ').filter(Boolean);
+  return sets.filter(s=>s.area===area && terms.every(t=>canon([s.title,s.zh,s.topic].filter(Boolean).join(' ')).includes(t)));
+}

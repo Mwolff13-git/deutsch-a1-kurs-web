@@ -1,0 +1,10 @@
+{
+  "id": "beispiel",
+  "title": "Im Café",
+  "zh": "在咖啡馆",
+  "area": "lernweg",
+  "entries": [
+    {"id":"karte-1","type":"card","prompt":"Ein Glas Wasser, bitte.","zh":"请给我一杯水。","words":[{"text":"Wasser","zh":"水","ipa":"[ˈvasɐ]"}]},
+    {"id":"aufgabe-1","type":"choice","prompt":"Was bestellt die Person?","zh":"这个人点了什么？","options":[{"text":"Wasser","zh":"水"},{"text":"Tee","zh":"茶"}],"correct":[0]}
+  ]
+}
