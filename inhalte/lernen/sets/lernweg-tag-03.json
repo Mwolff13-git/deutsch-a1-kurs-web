@@ -1133,6 +1133,11 @@
           "label": "Telefonnummer",
           "zh": "电话号码",
           "sample": "0000 123456"
+        },
+        {
+          "label": "Satz zum Wohnort",
+          "zh": "说明居住地的句子",
+          "multiline": true
         }
       ]
     }

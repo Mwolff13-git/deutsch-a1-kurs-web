@@ -19,7 +19,7 @@ function parts(){
 function directory(area,move){
   const h=dual('h2',...labels[area]);const pane=node('section',null,'panel study-area');const ul=node('ul',null,'study-list');
   const label=dual('label','Thema suchen','搜索主题','study-field');const input=node('input');input.type='search';label.append(input);
-  const categories={all:['Alle','全部'],modul:['Themenmodule','主题模块'],kurs:['A1-Lektionen','A1 课程'],wissen:['Wortschatz','词汇'],extra:['Weitere Übungen','更多练习'],pruefung:['Prüfungstraining','考试练习']};
+  const categories={all:['Alle','全部'],modul:['Themenmodule','主题模块'],kurs:['A1-Lektionen','A1 课程'],wissen:['Wortschatz','词汇'],extra:['Weitere Übungen','更多练习'],schreiben:['Schreibtraining','写作训练'],pruefung:['Prüfungstraining','考试练习']};
   const classOf=s=>s.track||(/^module-/.test(s.id)?'modul':/^(course|a1)-/.test(s.id)?'kurs':/^vocab-/.test(s.id)?'wissen':/^exam-/.test(s.id)?'pruefung':'extra');
   const group=node('select');const groupLabel=dual('label','Bereich','学习类别','study-field');groupLabel.append(group);
   for(const [id,[de,zh]] of Object.entries(categories)){if(id==='all'||catalogue.some(s=>s.area===area&&classOf(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}}

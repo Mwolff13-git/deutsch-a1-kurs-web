@@ -4,7 +4,7 @@
   "zh": "模拟题 B · 自主练习",
   "area": "ueben",
   "topic": "Prüfungstraining",
-  "track": "extra",
+  "track": "pruefung",
   "entries": [
     {
       "id": "exam-b-h01",
@@ -755,7 +755,8 @@
           "label": "Vorname",
           "answers": [
             "Nela"
-          ]
+          ],
+          "zh": "名字"
         },
         {
           "label": "Straße und Hausnummer",
@@ -764,25 +765,29 @@
             "Uferstrasse 7",
             "Uferstr. 7",
             "Uferstr.7"
-          ]
+          ],
+          "zh": "街道及门牌号"
         },
         {
           "label": "Postleitzahl",
           "answers": [
             "94032"
-          ]
+          ],
+          "zh": "邮政编码"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Passau"
-          ]
+          ],
+          "zh": "居住城市"
         },
         {
           "label": "Ziel der Fahrt",
           "answers": [
             "Regensburg"
-          ]
+          ],
+          "zh": "旅行目的地"
         }
       ],
       "criteria": [
@@ -801,7 +806,8 @@
         {
           "de": "Ziel der Fahrt: Regensburg"
         }
-      ]
+      ],
+      "zh": "你的朋友 Nela Novak 要预订一次巴士旅行。报名表上已经写了她的姓氏。她住在帕绍的 Uferstraße 7，邮编 94032。她选择雷根斯堡作为目的地。填写表格中缺少的信息。"
     },
     {
       "id": "modell-b-schreiben",
@@ -809,15 +815,20 @@
       "prompt": "Sie können am Montag nicht zum Deutschkurs kommen. Schreiben Sie Ihrem Lehrer Herrn Kern eine kurze E-Mail (etwa 30 Wörter). Schreiben Sie zu allen drei Punkten. Beginnen und beenden Sie Ihre Nachricht passend.",
       "solution": "Lieber Herr Kern,\nam Montag kann ich leider nicht zum Deutschkurs kommen. Meine Tochter ist krank und ich bleibe bei ihr. Können Sie mir bitte die Hausaufgaben schicken?\nViele Grüße\nLuca Meier",
       "sourceType": "original-test-exercise",
-      "criteria": [
+      "zh": "星期一你不能来上德语课。给老师 Kern 先生写一封约 30 词的邮件，涵盖以下三点，并使用合适的开头和结尾。",
+      "solutionZh": "亲爱的 Kern 先生，抱歉，我周一无法来上德语课。我的女儿病了，我要留下来照顾她。您可以把家庭作业发给我吗？祝好，Luca Meier",
+      "goals": [
         {
-          "de": "Sagen Sie, wann Sie fehlen."
+          "de": "Sagen Sie, wann Sie fehlen.",
+          "zh": "说明你什么时候不能来。"
         },
         {
-          "de": "Erklären Sie, warum Sie fehlen."
+          "de": "Erklären Sie, warum Sie fehlen.",
+          "zh": "解释不能来的原因。"
         },
         {
-          "de": "Fragen Sie nach den Hausaufgaben."
+          "de": "Fragen Sie nach den Hausaufgaben.",
+          "zh": "询问家庭作业。"
         }
       ]
     }

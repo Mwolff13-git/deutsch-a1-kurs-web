@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {validateSet,validateCatalogue} from '../modules/study/model.js';
 const fields={
   set:['id','title','zh','area','topic','track'],
-  entry:['id','type','prompt','zh','words','options','correct','answers','solution','audio','image','imageAlt','ipa','sourceType','passageZh','solutionZh','examples','orders','title','titleZh','criteriaZh','sourceId','catalog','skill','readingFallback','passage','help','helpZh','feedback','fields','model','criteria','pairs','transcript'],
+  entry:['id','type','prompt','zh','words','options','correct','answers','solution','audio','image','imageAlt','ipa','sourceType','passageZh','solutionZh','examples','orders','title','titleZh','criteriaZh','sourceId','catalog','skill','readingFallback','passage','help','helpZh','feedback','fields','model','criteria','goals','pairs','transcript'],
   word:['text','zh','ipa','audio','start'],option:['text','zh','feedback'],form:['label','zh','multiline','hint','sample','answers'],pair:['left','right'],note:['de','zh']
 };
 const copy=(o,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(o,k)).map(k=>[k,o[k]]));
@@ -34,6 +34,7 @@ function transform(e,map){
   if(next.pairs)next.pairs=next.pairs.map(p=>copy(p,fields.pair));
   if(next.feedback&&typeof next.feedback!=='string')next.feedback=copy(next.feedback,fields.note);
   if(next.criteria)next.criteria=next.criteria.map(c=>typeof c==='string'?c:copy(c,fields.note));
+  if(next.goals)next.goals=next.goals.map(g=>copy(g,fields.note));
   const image=lookup(map,typeof e.image==='string'?e.image:e.image?.path,/\.(?:png|jpe?g|webp)$/i);
   next.image=image?{path:image,alt:String(e.image?.alt||e.imageAlt||'')}:undefined;
   return next;

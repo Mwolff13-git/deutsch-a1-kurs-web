@@ -4,7 +4,7 @@
   "zh": "模拟题 A · 自主练习",
   "area": "ueben",
   "topic": "Prüfungstraining",
-  "track": "extra",
+  "track": "pruefung",
   "entries": [
     {
       "id": "exam-a-h01",
@@ -754,13 +754,15 @@
           "label": "Familienname",
           "answers": [
             "Orlov"
-          ]
+          ],
+          "zh": "姓氏"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Bremen"
-          ]
+          ],
+          "zh": "居住城市"
         },
         {
           "label": "Geburtsdatum (Tag, Monat, Jahr)",
@@ -772,20 +774,23 @@
             "14.03.88",
             "14/03/1988",
             "14-03-1988"
-          ]
+          ],
+          "zh": "出生日期（日、月、年）"
         },
         {
           "label": "Anzahl der Personen insgesamt",
           "answers": [
             "3",
             "drei"
-          ]
+          ],
+          "zh": "总人数"
         },
         {
           "label": "E-Mail-Adresse",
           "answers": [
             "pavel@example.org"
-          ]
+          ],
+          "zh": "电子邮箱"
         }
       ],
       "criteria": [
@@ -804,7 +809,8 @@
         {
           "de": "E-Mail-Adresse: pavel@example.org"
         }
-      ]
+      ],
+      "zh": "你在帮助 Pavel Orlov 先生报名烹饪课。他住在不来梅，出生于 1988 年 3 月 14 日。他想和另外两人一起参加。他的邮箱是 pavel@example.org。把信息填写到表格中。"
     },
     {
       "id": "modell-a-schreiben",
@@ -812,15 +818,20 @@
       "prompt": "Sie möchten Ihre Kollegin Anna am Samstag zum Frühstück einladen. Schreiben Sie Anna eine kurze Nachricht (etwa 30 Wörter). Schreiben Sie zu allen drei Punkten. Beginnen und beenden Sie Ihre Nachricht passend.",
       "solution": "Liebe Anna,\nhast du am Samstag Zeit für ein Frühstück? Komm doch um zehn Uhr zu mir nach Hause. Kannst du bitte Brötchen vom Bäcker mitbringen? Ich mache Kaffee.\nLiebe Grüße\nKim",
       "sourceType": "original-test-exercise",
-      "criteria": [
+      "zh": "你想邀请同事 Anna 星期六来吃早餐。给她写一条约 30 词的短消息，涵盖以下三点，并使用合适的开头和结尾。",
+      "solutionZh": "亲爱的 Anna，星期六你有空一起吃早餐吗？十点来我家吧。请你从面包店带些小面包来，好吗？我来煮咖啡。祝好，Kim",
+      "goals": [
         {
-          "de": "Laden Sie Anna zum Frühstück ein."
+          "de": "Laden Sie Anna zum Frühstück ein.",
+          "zh": "邀请 Anna 一起吃早餐。"
         },
         {
-          "de": "Nennen Sie Ort und Uhrzeit."
+          "de": "Nennen Sie Ort und Uhrzeit.",
+          "zh": "说明地点和时间。"
         },
         {
-          "de": "Bitten Sie Anna, etwas mitzubringen."
+          "de": "Bitten Sie Anna, etwas mitzubringen.",
+          "zh": "请 Anna 带一样东西来。"
         }
       ]
     }

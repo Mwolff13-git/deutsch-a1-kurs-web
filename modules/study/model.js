@@ -2,6 +2,17 @@ export const idOK = /^[a-z0-9][a-z0-9._-]{0,127}$/i;
 const kinds = new Set(['card','choice','text','self','listen','form','order','match']);
 const string = x => typeof x==='string' && x.trim().length>0;
 export const canon = s => String(s ?? '').normalize('NFC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('de');
+// Fixed-answer fields are scored individually. Open fields remain self-checks.
+export function assessForm(fields,values){
+  const state=fields.map((f,i)=>{
+    const given=canon(values[i]);
+    if(!given) return 'blank';
+    if(!f.answers?.length) return 'open';
+    return f.answers.some(x=>canon(x)===given)?'correct':'incorrect';
+  });
+  const overall=state.includes('blank')?'incomplete':state.includes('incorrect')?'attempted':state.includes('open')?'reviewed':'correct';
+  return {state,overall};
+}
 export function validateCatalogue(data){
   if(data?.schemaVersion!==1 || !Array.isArray(data.sets)) throw Error('Invalid study catalogue');
   const seen=new Set();
@@ -24,7 +35,11 @@ export function validateSet(s, expected) {
         || e.correct.length!==new Set(e.correct).size) throw Error('Invalid choices: '+e.id);
     }
     if((e.type==='text'||e.type==='listen'&&e.answers?.length)&&(!Array.isArray(e.answers)||!e.answers.length||!e.answers.every(string))) throw Error('Invalid answers: '+e.id);
-    if((e.type==='form'||e.type==='listen'&&e.fields?.length)&&(!Array.isArray(e.fields)||!e.fields.length||!e.fields.every(f=>string(f?.label)))) throw Error('Invalid form: '+e.id);
+    if((e.type==='form'||e.fields!==undefined)&&(!Array.isArray(e.fields)||!e.fields.length||
+      !e.fields.every(f=>string(f?.label)&&(f.answers===undefined||
+        Array.isArray(f.answers)&&f.answers.length&&f.answers.every(string))))) throw Error('Invalid form: '+e.id);
+    if(e.goals!==undefined&&(!['self','form'].includes(e.type)||!Array.isArray(e.goals)||e.goals.length!==3||
+      !e.goals.every(g=>string(g?.de)&&string(g?.zh)))) throw Error('Invalid writing goals: '+e.id);
     if(e.type==='order'&&(!Array.isArray(e.options)||!e.options.every(o=>string(o?.text))||e.options.length<2||!Array.isArray(e.correct)||e.correct.length!==e.options.length||new Set(e.correct).size!==e.options.length||e.correct.some(x=>!Number.isInteger(x)||x<0||x>=e.options.length))) throw Error('Invalid order: '+e.id);
     if(e.type==='match'&&(!Array.isArray(e.pairs)||e.pairs.length<2||!e.pairs.every(p=>string(p?.left)&&string(p?.right)))) throw Error('Invalid matching: '+e.id);
     if(e.words!==undefined&&(!Array.isArray(e.words)||!e.words.every(w=>string(w?.text)))) throw Error('Invalid word tips: '+e.id);

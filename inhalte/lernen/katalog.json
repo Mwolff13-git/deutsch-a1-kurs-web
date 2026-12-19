@@ -2013,7 +2013,7 @@
       "zh": "模拟题 A · 自主练习",
       "area": "ueben",
       "topic": "Prüfungstraining",
-      "track": "extra",
+      "track": "pruefung",
       "file": "pruefungstraining-modell-a.json",
       "count": 32
     },
@@ -2023,7 +2023,7 @@
       "zh": "模拟题 B · 自主练习",
       "area": "ueben",
       "topic": "Prüfungstraining",
-      "track": "extra",
+      "track": "pruefung",
       "file": "pruefungstraining-modell-b.json",
       "count": 32
     },
@@ -2033,7 +2033,7 @@
       "zh": "第 1 组 · 自主练习",
       "area": "ueben",
       "topic": "Prüfungstraining",
-      "track": "extra",
+      "track": "pruefung",
       "file": "pruefungstraining-gruppe-1.json",
       "count": 5
     },
@@ -2043,7 +2043,7 @@
       "zh": "第 2 组 · 自主练习",
       "area": "ueben",
       "topic": "Prüfungstraining",
-      "track": "extra",
+      "track": "pruefung",
       "file": "pruefungstraining-gruppe-2.json",
       "count": 5
     },
@@ -2053,7 +2053,7 @@
       "zh": "第 3 组 · 自主练习",
       "area": "ueben",
       "topic": "Prüfungstraining",
-      "track": "extra",
+      "track": "pruefung",
       "file": "pruefungstraining-gruppe-3.json",
       "count": 5
     },
@@ -2063,7 +2063,7 @@
       "zh": "第 4 组 · 自主练习",
       "area": "ueben",
       "topic": "Prüfungstraining",
-      "track": "extra",
+      "track": "pruefung",
       "file": "pruefungstraining-gruppe-4.json",
       "count": 5
     },
@@ -2073,9 +2073,19 @@
       "zh": "A1 综合练习",
       "area": "ueben",
       "topic": "Prüfungstraining",
-      "track": "extra",
+      "track": "pruefung",
       "file": "pruefungstraining-gesamt.json",
       "count": 9
+    },
+    {
+      "id": "goethe-a1-schreiben-alltag",
+      "title": "Schreibtraining A1: Nachrichten und Formular",
+      "zh": "A1 写作专项：短消息与表格",
+      "area": "ueben",
+      "topic": "Schreiben",
+      "track": "schreiben",
+      "file": "goethe-a1-schreiben-alltag.json",
+      "count": 4
     }
   ]
 }

@@ -834,6 +834,11 @@
           "label": "Verlorener Gegenstand",
           "zh": "遗失物品",
           "sample": "blaue Tasche"
+        },
+        {
+          "label": "Deine Nachricht ans Fundbüro",
+          "zh": "给失物招领处的消息",
+          "multiline": true
         }
       ]
     }

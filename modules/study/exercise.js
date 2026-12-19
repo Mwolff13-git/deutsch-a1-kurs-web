@@ -1,4 +1,4 @@
-import {checkAnswer} from './model.js';
+import {checkAnswer,assessForm} from './model.js';
 import {node,dual,btn,shuffled,reveal} from './components.js';
 function field(label,zh,tag='input'){
   const parent=node('label',null,'study-field'),control=node(tag);
@@ -44,15 +44,77 @@ export function exercise(e,root,{unlocked=true,onResult}){
       feedback(checkAnswer(e,selects.map(s=>Number(s.value))));
     }));
   } else if(e.type==='self'||e.type==='form'){
-    const fields=e.type==='form'?e.fields:[{label:'Dein Text',zh:'你的答案',multiline:true}];
-    for(const f of fields){const {parent,control}=field(f.label,f.zh,f.multiline?'textarea':'input');if(f.hint)control.placeholder=f.hint;root.append(parent);}
-    append(btn('Selbst prüfen','自我检查',()=>{
-      result.replaceChildren(dual('p','Vergleiche deine Antwort. Es wird keine Note vergeben.','请对照答案。本练习不计分。'));
-      const sample=answer||e.model||(Array.isArray(e.examples)?e.examples.filter(x=>typeof x==='string').join('\n'):'');
-      if(sample)result.append(dual('h3','Beispiel','示例'),node('p',sample,'study-answer'));if(e.solutionZh)result.append(dual('p','',e.solutionZh,'study-answer'));
-      if(e.criteria?.length){const ul=node('ul');for(const c of e.criteria)ul.append(node('li',typeof c==='string'?c:(c.de||c.zh)));result.append(dual('h3','Darauf kommt es an','检查要点'),ul);}
-      onResult('reviewed');
-    }));
+    const form=node('form',null,'study-writing');
+    if(e.goals?.length){
+      const list=node('ul');
+      for(const g of e.goals)list.append(dual('li',g.de,g.zh));
+      const instructions=node('div',null,'study-writing-goals');
+      instructions.append(dual('h3','Deine drei Schreibaufträge','三个写作要点'),list);
+      form.append(instructions);
+    }
+    const fields=e.fields??[{label:'Dein Text',zh:'你的短文',multiline:true}];
+    const inputs=fields.map((f,i)=>{
+      const {parent,control}=field(f.label,f.zh,f.multiline?'textarea':'input');
+      if(f.hint)control.placeholder=f.hint;
+      control.autocomplete='off';
+      const status=node('small',null,'study-field-note');
+      status.id='writing-status-'+i;
+      control.setAttribute('aria-describedby',status.id);
+      parent.append(status);
+      form.append(parent);
+      control.addEventListener('input',()=>{
+        status.replaceChildren();
+        control.removeAttribute('aria-invalid');
+        result.replaceChildren();
+      });
+      return {control,status};
+    });
+    const objective=fields.some(f=>f.answers?.length);
+    const submit=btn(objective?'Prüfen':'Selbst prüfen',objective?'检查':'自我检查',()=>form.requestSubmit());
+    submit.disabled=lock;controls.push(submit);form.append(submit);root.append(form);
+    form.addEventListener('submit',ev=>{
+      ev.preventDefault();
+      if(lock)return;
+      const values=inputs.map(x=>x.control.value);
+      const {state,overall}=assessForm(fields,values);
+      const labels={blank:['Bitte ausfüllen.','请填写。'],correct:['Richtig.','答对了。'],incorrect:['Überprüfe diese Angabe.','请核对这一项。']};
+      inputs.forEach(({control,status},i)=>{
+        status.replaceChildren();
+        const tag=state[i],label=labels[tag];
+        if(label)status.append(dual('span',...label));
+        if(tag==='blank'||tag==='incorrect')control.setAttribute('aria-invalid','true');
+        else control.removeAttribute('aria-invalid');
+      });
+      if(overall==='incomplete'){
+        result.replaceChildren(dual('p','Bitte fülle alle Felder aus.','请填写所有项目。','feedback'));
+        inputs[state.indexOf('blank')].control.focus();return;
+      }
+      onResult(overall);
+      if(objective){
+        const scored=fields.filter(f=>f.answers?.length).length;
+        const correct=state.filter(x=>x==='correct').length;
+        result.replaceChildren(dual('p',correct+' von '+scored+' prüfbaren Angaben richtig.',scored+' 项可核对的信息中，'+correct+' 项正确。','feedback'));
+        if(state.includes('incorrect')){
+          const errors=node('ul');
+          fields.forEach((f,i)=>{if(state[i]==='incorrect')errors.append(node('li',f.label+': '+f.answers.join(' / ')));});
+          result.append(reveal('Lösungen zu diesen Eingaben','查看这些项目的答案',errors));
+        }
+      } else {
+        result.replaceChildren(dual('p','Vergleiche deinen Text mit dem Beispiel. Es wird keine Note vergeben.','请用示例检查你的内容，不评分。','feedback'));
+      }
+      if(state.includes('open')){
+        const sample=answer||e.model||(Array.isArray(e.examples)?e.examples.filter(x=>typeof x==='string').join('\n'):'');
+        const reference=fields.filter(f=>f.sample).map(f=>f.label+': '+f.sample);
+        if(reference.length)result.append(node('p',reference.join('\n'),'study-answer'));
+        if(sample)result.append(dual('h3','Beispiel','示例'),node('p',sample,'study-answer'));
+        if(e.solutionZh)result.append(dual('p','',e.solutionZh,'study-answer'));
+        if(e.criteria?.length){
+          const ul=node('ul');
+          for(const c of e.criteria)ul.append(typeof c==='string'?node('li',c):dual('li',c.de||'',c.zh));
+          result.append(dual('h3','Darauf kommt es an','检查要点'),ul);
+        }
+      }
+    });
   } else if(e.type==='card'){
     append(btn('Gelernt','已学习',()=>{onResult('learned');result.replaceChildren(dual('p','Als gelernt markiert.','已标记为学过。'));}));
   }
