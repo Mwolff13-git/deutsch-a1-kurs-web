@@ -420,10 +420,16 @@
       "prompt": "Frau Kern soll ihren Computer selbst einpacken.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确",
+          "feedback": {
+            "de": "Der Auftrag zum Einpacken nennt Bücher und Papiere. Lies danach den Satz zum Computer.",
+            "zh": "装箱的物品是书和文件。接着读关于电脑的那一句。"
+          }
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误"
         }
       ],
       "correct": [
@@ -433,8 +439,10 @@
       "sourceId": "B-r01",
       "passage": "Liebe Frau Kern,\nam Freitag zieht unser Büro in die Mauerstraße 12. Bitte packen Sie am Donnerstag Ihre Bücher und Papiere in die Kisten neben der Tür. Den Computer lassen Sie bitte auf dem Tisch. Um den Computer kümmert sich unser Kollege Herr Mann. Am Freitag arbeiten wir alle zu Hause. Wir sehen uns am Montag im neuen Büro!\nViele Grüße\nMalik Stein",
       "feedback": {
-        "de": "Frau Kern soll den Computer auf dem Tisch lassen. Herr Mann kümmert sich darum."
-      }
+        "de": "Frau Kern lässt den Computer auf dem Tisch. Herr Mann kümmert sich darum.",
+        "zh": "Kern 女士把电脑留在桌上。Mann 先生会处理。"
+      },
+      "zh": "Kern 女士要自己把电脑装箱。"
     },
     {
       "id": "exam-b-r02",
@@ -464,10 +472,16 @@
       "prompt": "Toni soll Pia am Bahnhof abholen.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确",
+          "feedback": {
+            "de": "Die Ankunftszeit sagt nur, wann der Zug kommt. Prüfe den Satz mit „nicht abzuholen“.",
+            "zh": "到达时间只说明火车几点到。请看含“nicht abzuholen”的那一句。"
+          }
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误"
         }
       ],
       "correct": [
@@ -477,8 +491,10 @@
       "sourceId": "B-r03",
       "passage": "Hallo Toni,\ndanke für deine Nachricht. Ich kann dich gern am Samstag besuchen. Mein Zug kommt um 13.20 Uhr an. Du brauchst mich nicht abzuholen. Ich kenne den Weg zu deiner Wohnung. Nachmittags können wir zusammen spazieren gehen. Abends muss ich zurück, weil ich am Sonntag früh arbeite. Den letzten Zug nehme ich um 21 Uhr.\nBis Samstag\nPia",
       "feedback": {
-        "de": "Pia kennt den Weg und braucht keine Hilfe am Bahnhof."
-      }
+        "de": "Pia schreibt, dass Toni sie nicht abzuholen braucht. Sie kennt den Weg.",
+        "zh": "Pia 说 Toni 不用来接她。她认识路。"
+      },
+      "zh": "Toni 应该到车站接 Pia。"
     },
     {
       "id": "exam-b-r04",

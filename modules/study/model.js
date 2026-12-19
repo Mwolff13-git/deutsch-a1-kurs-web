@@ -46,6 +46,14 @@ export function validateSet(s, expected) {
   }
   return s.entries;
 }
+// Only the selected option receives an explanation. Wrong answers without a
+// targeted hint must not display the correct answer automatically.
+export function answerFeedback(e,ok,index){
+  const detail=Number.isInteger(index)?e.options?.[index]?.feedback:undefined;
+  const usable=note=>string(note)||string(note?.de)||string(note?.zh);
+  if(usable(detail))return detail;
+  return ok&&usable(e.feedback)?e.feedback:null;
+}
 export function checkAnswer(e, given){
   if(e.type==='listen'&&e.fields?.length) return Array.isArray(given)&&given.length===e.fields.length&&e.fields.every((f,i)=>canon(given[i])&&f.answers?.some(x=>canon(x)===canon(given[i])));
   if(e.type==='text'||e.type==='listen'&&e.answers?.length) return Boolean(canon(given)) && e.answers.some(x=>canon(x)===canon(given));

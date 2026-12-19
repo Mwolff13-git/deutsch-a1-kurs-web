@@ -47,3 +47,26 @@ test('writing goals require exactly three bilingual instructions',()=>{
  assert.equal(validateSet({id:'s',entries:[entry]},{id:'s',count:1})[0],entry);
  assert.throws(()=>validateSet({id:'s',entries:[{...entry,goals:entry.goals.slice(0,2)}]},{id:'s',count:1}),/Invalid writing goals/);
 });
+
+test('only feedback for the chosen option appears, and no untargeted right-answer giveaway',async()=>{
+  const {answerFeedback}=await import('../modules/study/model.js');
+  const right={de:'Die Zeit bleibt gleich.',zh:'时间不变。'};
+  const wrong={de:'Sieh auf die Raumangabe.',zh:'请看教室的信息。'};
+  const e={feedback:right,options:[{text:'Richtig',feedback:wrong},{text:'Falsch'},{text:'Übergehen'}]};
+  assert.deepEqual(answerFeedback(e,false,0),wrong);
+  assert.equal(answerFeedback(e,false,2),null);
+  assert.deepEqual(answerFeedback(e,true,1),right);
+  assert.equal(answerFeedback({options:[{feedback:'Ein passender Hinweis.'}]},false,0),'Ein passender Hinweis.');
+});
+test('R2 has eight personal notes, signs and paired-ad exercises with reviewed bilingual hints',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const data=JSON.parse(await readFile(new URL('../inhalte/lernen/sets/goethe-a1-lesen-alltag.json',import.meta.url),'utf8'));
+  assert.deepEqual(data.entries.map(e=>e.correct[0]),[1,0,1,0,1,0,1,0]);
+  for(const [i,e] of data.entries.entries()){
+    assert.match(e.zh,/读|选择/);
+    assert.ok(e.passage&&e.feedback.de&&e.feedback.zh);
+    assert.ok(e.options[1-e.correct[0]].feedback.de&&e.options[1-e.correct[0]].feedback.zh);
+    assert.equal(e.passageZh,undefined);
+    if(i>=5)assert.match(e.passage,/^A · [\s\S]+\n\nB · /);
+  }
+});

@@ -2086,6 +2086,16 @@
       "track": "schreiben",
       "file": "goethe-a1-schreiben-alltag.json",
       "count": 4
+    },
+    {
+      "id": "goethe-a1-lesen-alltag",
+      "title": "Lesetraining A1: Notizen, Schilder und Anzeigen",
+      "zh": "A1 阅读练习：便条、告示和广告",
+      "area": "ueben",
+      "track": "lesen",
+      "topic": "Lesen · Alltag und Prüfungsvorbereitung",
+      "file": "goethe-a1-lesen-alltag.json",
+      "count": 8
     }
   ]
 }

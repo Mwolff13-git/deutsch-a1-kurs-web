@@ -22,3 +22,10 @@ test('absent sound can become an honestly labelled reading version only with sou
  assert.equal(transformed.type,'choice');assert.equal(transformed.passage,'Originaler Hörtext.');
  assert.equal(transformed.readingFallback,true);assert.equal('transcript' in transformed,false);
 });
+
+test('staging keeps selected-option bilingual and legacy text explanations but drops extra keys',()=>{
+  const e={id:'choice',type:'choice',prompt:'Lesen',options:[{text:'Richtig',feedback:{de:'A',zh:'甲',secret:'never'}},{text:'Falsch',feedback:'B'}],correct:[1]};
+  const result=stage(data([e]),{},rights,true).sets[0].payload.entries[0];
+  assert.deepEqual(result.options[0].feedback,{de:'A',zh:'甲'});
+  assert.equal(result.options[1].feedback,'B');
+});

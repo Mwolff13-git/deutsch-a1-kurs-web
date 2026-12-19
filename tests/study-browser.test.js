@@ -116,6 +116,31 @@ try{
  await fillWriting(['Samira','Yilmaz','A1-07','A1 09','samira.yilmaz@example.org']);
  await clickLabel('Prüfen');assert.equal(await stateOf(source,newForm),'correct');
  console.log('PASS Edge 320px: upfront bilingual goals, hidden model until nonempty submission, field-level forms with existing and new data.');
+
+ const readingSet=data.find(s=>s.id==='goethe-a1-lesen-alltag');
+ assert.equal(readingSet.track,'lesen');
+ const reading=JSON.parse(await fs.readFile(path.join(dir,'inhalte/lernen/sets',readingSet.file),'utf8'));
+ assert.equal(reading.entries.length,8);
+ for(const readingItem of reading.entries){
+   await move([readingSet,readingItem]);
+   assert.equal(await ev("document.querySelector('.study-option-feedback')===null"),true);
+   assert.equal(await ev('document.body.innerText.includes('+JSON.stringify(readingItem.feedback.de)+')'),false);
+   const idx=1-readingItem.correct[0];
+   await clickLabel(readingItem.options[idx].text);
+   assert.equal(await ev("document.querySelector('.feedback').textContent.includes('Noch nicht')"),true);
+   assert.equal(await ev('document.querySelector(".study-option-feedback").textContent.includes('+JSON.stringify(readingItem.options[idx].feedback.zh)+')'),true);
+   assert.equal(await stateOf(readingSet,readingItem),'attempted');
+   await clickLabel(readingItem.options[readingItem.correct[0]].text);
+   assert.equal(await ev('document.querySelector(".study-option-feedback").textContent.includes('+JSON.stringify(readingItem.feedback.de)+')'),true);
+   assert.equal(await stateOf(readingSet,readingItem),'correct');
+ }
+ const original=data.find(s=>s.id==='lernweg-tag-01');
+ const existing=JSON.parse(await fs.readFile(path.join(dir,'inhalte/lernen/sets',original.file),'utf8')).entries.find(x=>x.id==='d01-q2-transfer');
+ await move([original,existing]);
+ await clickLabel('Ich wohne in Bonn.');
+ assert.match(await ev("document.querySelector('.study-option-feedback').textContent"),/Wohnort/);
+ assert.equal(await ev("document.querySelector('.study-option-feedback').textContent.includes('Ali')"),false);
+ console.log('PASS Edge 320px: eight reading cases, no answer before selection, shuffled-option-specific feedback and both locales.');
  await ev("location.hash='#ueben'");
  await eventually("document.querySelectorAll('.study-list li').length>20",'exercise catalogue');
  assert.equal(await ev('window.mediaRequests'),0);assert.deepEqual(errors,[]);

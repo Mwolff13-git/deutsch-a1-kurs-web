@@ -420,10 +420,16 @@
       "prompt": "Alma feiert bei ihrem Bruder.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确"
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误",
+          "feedback": {
+            "de": "Die Adresse in der Einladung ist der Treffpunkt. Im ersten Satz steht, bei wem Alma feiert.",
+            "zh": "邀请函里的地址是见面地点。第一句说明 Alma 在谁家庆祝。"
+          }
         }
       ],
       "correct": [
@@ -433,8 +439,10 @@
       "sourceId": "A-r01",
       "passage": "Liebe Nele,\nich feiere meinen Geburtstag dieses Jahr bei meinem Bruder. Er hat einen großen Garten. Komm am Samstag um 16 Uhr in die Rosenstraße 8. Es gibt Suppe, Brot und Kuchen. Kannst du deine Gitarre mitbringen? Ich möchte nach dem Essen mit allen singen. Du kannst bei mir schlafen. Am Sonntag fahre ich dich zum Bahnhof.\nLiebe Grüße\nAlma",
       "feedback": {
-        "de": "Alma schreibt, dass sie im Garten ihres Bruders feiert."
-      }
+        "de": "Der erste Satz nennt den Ort: Alma feiert dieses Jahr bei ihrem Bruder.",
+        "zh": "第一句就说明了地点：Alma 今年在哥哥或弟弟家庆祝。"
+      },
+      "zh": "Alma 在哥哥或弟弟家庆祝生日。"
     },
     {
       "id": "exam-a-r02",
@@ -442,10 +450,16 @@
       "prompt": "Nele soll einen Kuchen mitbringen.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确",
+          "feedback": {
+            "de": "Kuchen steht bei den Speisen. Was bittet Alma Nele ausdrücklich mitzubringen?",
+            "zh": "蛋糕出现在食物清单里。Alma 明确请 Nele 带什么？"
+          }
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误"
         }
       ],
       "correct": [
@@ -455,8 +469,10 @@
       "sourceId": "A-r02",
       "passage": "Liebe Nele,\nich feiere meinen Geburtstag dieses Jahr bei meinem Bruder. Er hat einen großen Garten. Komm am Samstag um 16 Uhr in die Rosenstraße 8. Es gibt Suppe, Brot und Kuchen. Kannst du deine Gitarre mitbringen? Ich möchte nach dem Essen mit allen singen. Du kannst bei mir schlafen. Am Sonntag fahre ich dich zum Bahnhof.\nLiebe Grüße\nAlma",
       "feedback": {
-        "de": "Alma bittet Nele, ihre Gitarre mitzubringen. Kuchen gibt es schon."
-      }
+        "de": "Die Bitte betrifft die Gitarre. Kuchen gehört zu dem Essen, das es schon gibt.",
+        "zh": "Alma 请 Nele 带的是吉他。蛋糕是已经准备好的食物。"
+      },
+      "zh": "Nele 应该带一个蛋糕来。"
     },
     {
       "id": "exam-a-r03",

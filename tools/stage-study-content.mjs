@@ -29,7 +29,7 @@ function transform(e,map){
   const next=copy(e,fields.entry);
   next.audio=audioData(e.audio,map);
   if(next.words)next.words=next.words.map(w=>({...copy(w,fields.word),audio:audioData(w.audio,map)}));
-  if(next.options)next.options=next.options.map(o=>({...copy(o,fields.option),feedback:o.feedback&&copy(o.feedback,fields.note)}));
+  if(next.options)next.options=next.options.map(o=>({...copy(o,fields.option),feedback:typeof o.feedback==='string'?o.feedback:o.feedback&&copy(o.feedback,fields.note)}));
   if(next.fields)next.fields=next.fields.map(f=>copy(f,fields.form));
   if(next.pairs)next.pairs=next.pairs.map(p=>copy(p,fields.pair));
   if(next.feedback&&typeof next.feedback!=='string')next.feedback=copy(next.feedback,fields.note);
