@@ -1,0 +1,111 @@
+{
+  "id": "extra-m11-l02-guest-count",
+  "title": "Wie viele Gäste kommen?",
+  "zh": "会来几位客人？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m11-l02-guest-count-1",
+      "type": "choice",
+      "prompt": "Die Nachrichten gehören zu verschiedenen Feiern. Zähle für jede Nachricht nur die Gäste, die kommen.",
+      "zh": "这些消息来自不同的聚会。每条消息只算会来的客人。",
+      "options": [
+        {
+          "text": "1 Person",
+          "zh": "1 位客人"
+        },
+        {
+          "text": "3 Personen",
+          "zh": "3 位客人"
+        },
+        {
+          "text": "2 Personen",
+          "zh": "2 位客人"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我和妈妈会来。很遗憾，爸爸来不了。",
+      "title": "Wie viele Gäste kommen?",
+      "titleZh": "会来几位客人？",
+      "sourceId": "m11-l02",
+      "skill": "read",
+      "passage": "Meine Mutter und ich kommen. Mein Vater kann leider nicht kommen.",
+      "feedback": {
+        "de": "Die Mutter und die schreibende Person kommen. Der Vater kommt nicht.",
+        "zh": "妈妈和写消息的人会来。爸爸不来。"
+      }
+    },
+    {
+      "id": "extra-m11-l02-guest-count-2",
+      "type": "choice",
+      "prompt": "Die Nachrichten gehören zu verschiedenen Feiern. Zähle für jede Nachricht nur die Gäste, die kommen.",
+      "zh": "这些消息来自不同的聚会。每条消息只算会来的客人。",
+      "options": [
+        {
+          "text": "3 Personen",
+          "zh": "3 位客人"
+        },
+        {
+          "text": "2 Personen",
+          "zh": "2 位客人"
+        },
+        {
+          "text": "1 Person",
+          "zh": "1 位客人"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我们三个人会来：Lea、Ben 和我。",
+      "title": "Wie viele Gäste kommen?",
+      "titleZh": "会来几位客人？",
+      "sourceId": "m11-l02",
+      "skill": "read",
+      "passage": "Wir kommen zu dritt: Lea, Ben und ich.",
+      "feedback": {
+        "de": "„Zu dritt“ bedeutet insgesamt drei: Lea, Ben und die schreibende Person.",
+        "zh": "「zu dritt」表示一共三个人：Lea、Ben 和写消息的人。"
+      }
+    },
+    {
+      "id": "extra-m11-l02-guest-count-3",
+      "type": "choice",
+      "prompt": "Die Nachrichten gehören zu verschiedenen Feiern. Zähle für jede Nachricht nur die Gäste, die kommen.",
+      "zh": "这些消息来自不同的聚会。每条消息只算会来的客人。",
+      "options": [
+        {
+          "text": "2 Personen",
+          "zh": "2 位客人"
+        },
+        {
+          "text": "1 Person",
+          "zh": "1 位客人"
+        },
+        {
+          "text": "3 Personen",
+          "zh": "3 位客人"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我的两位朋友来不了。我一个人来。",
+      "title": "Wie viele Gäste kommen?",
+      "titleZh": "会来几位客人？",
+      "sourceId": "m11-l02",
+      "skill": "read",
+      "passage": "Meine beiden Freunde können nicht kommen. Ich komme allein.",
+      "feedback": {
+        "de": "Nur die schreibende Person kommt. „Allein“ bedeutet hier: eine Person.",
+        "zh": "只有写消息的人会来。「allein」在这里表示一个人。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "extra-m08-l04-postcard-time",
+  "title": "Wann war das?",
+  "zh": "那是哪一天？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m08-l04-postcard-time-1",
+      "type": "choice",
+      "prompt": "Lea schreibt am Montag. Du liest ihre Karte zwei Tage später, am Mittwoch.",
+      "zh": "Lea 星期一写了这张明信片。两天后，你在星期三读到了它。",
+      "options": [
+        {
+          "text": "Dienstag"
+        },
+        {
+          "text": "Sonntag"
+        },
+        {
+          "text": "Montag"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann war das?",
+      "titleZh": "那是哪一天？",
+      "sourceId": "m08-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Der Tag vor Montag ist Sonntag.",
+        "zh": "星期一的前一天是星期日。"
+      }
+    },
+    {
+      "id": "extra-m08-l04-postcard-time-2",
+      "type": "choice",
+      "prompt": "Lea schreibt am Montag. Du liest ihre Karte zwei Tage später, am Mittwoch.",
+      "zh": "Lea 星期一写了这张明信片。两天后，你在星期三读到了它。",
+      "options": [
+        {
+          "text": "Montag"
+        },
+        {
+          "text": "Mittwoch"
+        },
+        {
+          "text": "Sonntag"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann war das?",
+      "titleZh": "那是哪一天？",
+      "sourceId": "m08-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Für Lea ist der Tag, an dem sie schreibt, heute.",
+        "zh": "对 Lea 来说，写明信片的那天就是今天。"
+      }
+    },
+    {
+      "id": "extra-m08-l04-postcard-time-3",
+      "type": "choice",
+      "prompt": "Lea schreibt am Montag. Du liest ihre Karte zwei Tage später, am Mittwoch.",
+      "zh": "Lea 星期一写了这张明信片。两天后，你在星期三读到了它。",
+      "options": [
+        {
+          "text": "Donnerstag"
+        },
+        {
+          "text": "Mittwoch"
+        },
+        {
+          "text": "Dienstag"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann war das?",
+      "titleZh": "那是哪一天？",
+      "sourceId": "m08-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Dienstag kommt nach Montag. Das ist Leas Plan. Ob sie wirklich gefahren ist, wissen wir nicht.",
+        "zh": "星期一之后是星期二。这是 Lea 的计划。她是否真的回家了，我们不知道。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "id": "a1-m12-l04",
+  "title": "Fragen stellen und reagieren",
+  "zh": "提问、请求和回应",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m12-l04-read",
+      "type": "choice",
+      "prompt": "Was machen Sie im zweiten Teil?",
+      "options": [
+        {
+          "text": "Sie sagen Ihren Wohnort."
+        },
+        {
+          "text": "Sie geben jemandem etwas."
+        },
+        {
+          "text": "Sie stellen eine Frage zur Karte."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m12-l04-read",
+      "skill": "read",
+      "passage": "Gesprächsrunde • Teil 1: Sagen Sie Ihren Namen und Ihren Wohnort. • Teil 2: Ziehen Sie eine Karte und stellen Sie eine Frage. • Teil 3: Bitten Sie die Person neben Ihnen um etwas.",
+      "feedback": {
+        "de": "Im zweiten Teil ziehst du eine Karte und stellst dazu eine Frage.",
+        "zh": "第二部分要求抽一张卡并据此提问。自我介绍和提出请求分属另外两部分。"
+      }
+    },
+    {
+      "id": "m12-l04-listen",
+      "type": "listen",
+      "prompt": "Was buchstabiert Ari?",
+      "options": [
+        {
+          "text": "Den Familiennamen."
+        },
+        {
+          "text": "Den Vornamen."
+        },
+        {
+          "text": "Den Wohnort."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/6d50e6f2e6e6086ab2b7acaff94476a4605e7b4e5ce57fd63306e57ee40db9ae.wav",
+        "slow": "medien/lernen/e0b0d32f680631292ea41983e30adfb7d0d25651cde4ad9b5ecdc74cc3551be2.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m12-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Person fragt nach dem Vornamen. Ari buchstabiert A, R und I.",
+        "zh": "对方问 Vornamen，Ari 接着拼出了 A、R、I。"
+      },
+      "transcript": [
+        "Hallo, ich bin Ari Voß. Ich bin neu in der Gruppe.",
+        "Willkommen! Wie schreibt man Ihren Vornamen?",
+        "A – R – I.",
+        "Danke. Möchten Sie neben mir sitzen?"
+      ]
+    },
+    {
+      "id": "m12-l04-review",
+      "type": "choice",
+      "prompt": "Welche Antwort passt?",
+      "options": [
+        {
+          "text": "Ja, gern. Ich mache es auf."
+        },
+        {
+          "text": "Mein Name ist Paul."
+        },
+        {
+          "text": "Es kostet fünf Euro."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m12-l04-review",
+      "skill": "read",
+      "passage": "Ihr Partner sagt: „Können Sie bitte das Fenster öffnen?“",
+      "feedback": {
+        "de": "Die Person bittet darum, das Fenster zu öffnen. Mit dieser Antwort sagst du zu und machst es auf.",
+        "zh": "对方请你开窗，Ich mache es auf 是答应并执行请求。"
+      }
+    },
+    {
+      "id": "m12-l04-write",
+      "type": "self",
+      "prompt": "Sie leiten eine kleine Lerngruppe. Laden Sie Mia zum Üben ein. Schreiben Sie, wann Sie sich treffen und welches Thema Sie üben.",
+      "solution": "Hallo Mia, kommst du zu unserer Lerngruppe? Wir treffen uns am Freitag um 18 Uhr. Wir üben Fragen zum Thema Essen. Liebe Grüße, Ari",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m12-l04-write",
+      "skill": "write",
+      "criteria": [
+        "Mia einladen",
+        "Zeit nennen",
+        "Thema nennen"
+      ]
+    },
+    {
+      "id": "m12-l04-lh1",
+      "type": "listen",
+      "prompt": "Welches Wort buchstabiert die Person?",
+      "options": [
+        {
+          "text": "Leo."
+        },
+        {
+          "text": "Köln."
+        },
+        {
+          "text": "Klein."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/e9af3e0533e7d810b6badaacb330693fd76f053c324f48b8103a06ee10bddcae.wav",
+        "slow": "medien/lernen/5f58274e5bbc16d35938ca61e134206aaa4f801b91bbc8e1efb7368b4f7ad623.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m12-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Klein. 请对照听力原文。"
+      },
+      "transcript": [
+        "Guten Tag, ich heiße Leo Klein. Meinen Nachnamen schreibe ich K, L, E, I, N."
+      ]
+    },
+    {
+      "id": "m12-l04-lh2",
+      "type": "listen",
+      "prompt": "Welches Wort buchstabiert die Person?",
+      "options": [
+        {
+          "text": "Emi."
+        },
+        {
+          "text": "Roth."
+        },
+        {
+          "text": "Ema."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/36729216419775ec283ca51808ecb63125ed2dfcd2b5bb7d3305cf2c10babe7b.wav",
+        "slow": "medien/lernen/837895c0cee9ae3746787ada051690d373f8288b08e974bf640e9d80b3798b41.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m12-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Emi. 请对照听力原文。"
+      },
+      "transcript": [
+        "Mein Name ist Emi Roth. Ich buchstabiere meinen Vornamen: E, M, I."
+      ]
+    },
+    {
+      "id": "m12-l04-lr2",
+      "type": "choice",
+      "prompt": "Was machen Sie im zweiten Teil?",
+      "options": [
+        {
+          "text": "Um Hilfe bitten."
+        },
+        {
+          "text": "Fragen und antworten."
+        },
+        {
+          "text": "Sich vorstellen."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m12-l04-lr2",
+      "skill": "read",
+      "passage": "Teil 1: Stellen Sie sich vor. Teil 2: Stellen Sie eine Frage und antworten Sie. Teil 3: Bitten Sie um Hilfe.",
+      "feedback": {
+        "zh": "正确答案：Fragen und antworten. 请对照阅读材料。"
+      }
+    }
+  ]
+}

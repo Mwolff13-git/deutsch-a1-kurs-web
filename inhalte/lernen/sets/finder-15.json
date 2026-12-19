@@ -1,0 +1,194 @@
+{
+  "id": "finder-15",
+  "title": "Kleidung und Umtausch",
+  "zh": "服装与换货",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-z01",
+      "type": "choice",
+      "prompt": "Welche Farbe gibt es in Größe L?",
+      "options": [
+        {
+          "text": "Blau."
+        },
+        {
+          "text": "Schwarz."
+        },
+        {
+          "text": "Blau und Schwarz."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Die Jacke in Blau",
+      "titleZh": "蓝色外套",
+      "sourceId": "alltag-z01",
+      "skill": "read",
+      "passage": "Heute im Laden: Die blaue Jacke gibt es in Größe S und M. Die schwarze Jacke gibt es in M und L. Alle Jacken hängen im Erdgeschoss.",
+      "feedback": {
+        "de": "In Größe L gibt es nur die schwarze Jacke.",
+        "zh": "L 码只有黑色外套。"
+      }
+    },
+    {
+      "id": "a1-alltag-z02",
+      "type": "listen",
+      "prompt": "Wo kann die Person die Hose anprobieren?",
+      "options": [
+        {
+          "text": "Im ersten Stock."
+        },
+        {
+          "text": "Hier hinten im Erdgeschoss."
+        },
+        {
+          "text": "Draußen vor dem Laden."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/b74bdc43cf61dab6fe3323a6009efbf00538477ed65cf631251ec41c85d3e384.wav",
+        "slow": "medien/lernen/57c49fd102047121ed9315a4e45e97fb3e16e291d3edf9b9291e2f1a588ebc29.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wo kann ich die Hose anprobieren?",
+      "titleZh": "在哪里试穿裤子？",
+      "sourceId": "alltag-z02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Kabinen hier hinten sind zu. Man kann im ersten Stock anprobieren.",
+        "zh": "后面的试衣间暂时关着，可以到楼上试穿。"
+      },
+      "transcript": [
+        "Die Umkleidekabinen hier hinten sind gerade geschlossen. Gehen Sie bitte in den ersten Stock. Dort können Sie die Hose anprobieren."
+      ]
+    },
+    {
+      "id": "a1-alltag-z03",
+      "type": "choice",
+      "prompt": "Was hat die Person für das Hemd bezahlt?",
+      "options": [
+        {
+          "text": "9 Euro."
+        },
+        {
+          "text": "24 Euro."
+        },
+        {
+          "text": "33 Euro."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Was steht auf dem Kassenzettel?",
+      "titleZh": "小票上写了什么？",
+      "sourceId": "alltag-z03",
+      "skill": "read",
+      "passage": "Kassenzettel: Montag, 3. Mai. Ein Hemd, 24 Euro. Eine Mütze, 9 Euro. Zusammen: 33 Euro.",
+      "feedback": {
+        "de": "Das Hemd kostete 24 Euro. 33 Euro ist der Gesamtbetrag.",
+        "zh": "衬衫二十四欧元。三十三欧元是合计金额。"
+      }
+    },
+    {
+      "id": "a1-alltag-z04",
+      "type": "listen",
+      "prompt": "Welche Größe möchte die Person anprobieren?",
+      "options": [
+        {
+          "text": "38."
+        },
+        {
+          "text": "39."
+        },
+        {
+          "text": "40."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/116e21a06e76fea99af9c41cd8f23ef8445b1bda2e4492506e6f14507e5d1f14.wav",
+        "slow": "medien/lernen/d5d80a5ac1e29cce0180346339d5550e9f7232c03fcdbeb5cc9e75ab4985871a.wav"
+      },
+      "sourceType": "finder",
+      "title": "Eine Nummer größer",
+      "titleZh": "大一码",
+      "sourceId": "alltag-z04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Größe 38 ist zu klein. Die Person möchte Größe 39.",
+        "zh": "38 码太小，这个人想试穿 39 码。"
+      },
+      "transcript": [
+        "Die Schuhe in Größe achtunddreißig sind mir zu klein. Ich möchte dieselben Schuhe in Größe neununddreißig. Haben Sie sie auch in Schwarz?"
+      ]
+    },
+    {
+      "id": "a1-alltag-z05",
+      "type": "text",
+      "prompt": "Ergänzen Sie das passende Verb: Ich möchte das Hemd ___.",
+      "answers": [
+        "umtauschen",
+        "tauschen"
+      ],
+      "sourceType": "finder",
+      "title": "Das Hemd ist zu groß",
+      "titleZh": "衬衫太大了",
+      "sourceId": "alltag-z05",
+      "skill": "write",
+      "passage": "Das Hemd passt nicht. Sie möchten es gegen ein kleineres Hemd tauschen.",
+      "feedback": {
+        "de": "„Umtauschen“ heißt hier: das Hemd zurückgeben und dafür ein anderes bekommen.",
+        "zh": "这里的 umtauschen 指退回这件衬衫，换一件别的。"
+      }
+    },
+    {
+      "id": "a1-alltag-z06",
+      "type": "order",
+      "prompt": "Beginnen Sie mit „Haben Sie“. Bilden Sie eine höfliche Frage.",
+      "options": [
+        {
+          "text": "den Pulli"
+        },
+        {
+          "text": "auch in Blau"
+        },
+        {
+          "text": "Haben Sie"
+        }
+      ],
+      "correct": [
+        2,
+        0,
+        1
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "title": "Nach einer anderen Farbe fragen",
+      "titleZh": "询问有没有别的颜色",
+      "sourceId": "alltag-z06",
+      "skill": "write",
+      "passage": "Sie sehen einen roten Pulli. Sie möchten wissen, ob es den Pulli auch in Blau gibt.",
+      "feedback": {
+        "de": "„Haben Sie den Pulli auch in Blau?“ In dieser Ja-Nein-Frage steht das Verb „Haben“ vorn.",
+        "zh": "Haben Sie den Pulli auch in Blau?（这件毛衣还有蓝色的吗？）这种一般疑问句把动词 Haben 放在句首。"
+      }
+    }
+  ]
+}

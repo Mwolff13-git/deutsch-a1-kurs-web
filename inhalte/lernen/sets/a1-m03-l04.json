@@ -1,0 +1,206 @@
+{
+  "id": "a1-m03-l04",
+  "title": "Am Wochenende",
+  "zh": "周末安排",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m03-l04-read",
+      "type": "choice",
+      "prompt": "Es regnet am Samstag. Was macht die Gruppe?",
+      "options": [
+        {
+          "text": "Sie geht zum See."
+        },
+        {
+          "text": "Sie trifft sich am Tor."
+        },
+        {
+          "text": "Sie bleibt zu Hause."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m03-l04-read",
+      "skill": "read",
+      "passage": "Freizeitgruppe im Park. Wir treffen uns am Samstag um zwei am großen Tor. Wir gehen eine Stunde spazieren. Bei Regen bleiben wir zu Hause.",
+      "feedback": {
+        "de": "Im letzten Satz steht, was die Gruppe bei Regen macht. Sie bleibt dann zu Hause.",
+        "zh": "最后一句说明下雨时大家待在家里。"
+      }
+    },
+    {
+      "id": "m03-l04-listen",
+      "type": "listen",
+      "prompt": "Wann treffen sie sich vor dem Kino?",
+      "options": [
+        {
+          "text": "Samstag um 16 Uhr."
+        },
+        {
+          "text": "Sonntag um 15:30 Uhr."
+        },
+        {
+          "text": "Sonntag um 16 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/b6e9300df57b343c6608ce993383c07fb507eedafab731772331c667fc1a4c57.wav",
+        "slow": "medien/lernen/1effd45a251d435f0dffafb482486739caea7a46b4100fe1245952b7df77d872.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m03-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die beiden treffen sich am Sonntag um halb vier, also um 15:30 Uhr. Der Film beginnt erst um 16 Uhr.",
+        "zh": "两人最后约在周日 halb vier，也就是 15:30；电影 16 点才开始。"
+      },
+      "transcript": [
+        "Hast du am Samstag Lust aufs Kino?",
+        "Samstag besuche ich meine Eltern. Geht Sonntag auch?",
+        "Ja. Der Film beginnt um vier. Treffen wir uns um halb vier vor dem Kino?",
+        "Gut, bis Sonntag!"
+      ]
+    },
+    {
+      "id": "m03-l04-review",
+      "type": "choice",
+      "prompt": "Welcher Vorschlag passt zu Juri?",
+      "options": [
+        {
+          "text": "Gehen wir am Sonntag ins Kino?"
+        },
+        {
+          "text": "Treffen wir uns Samstag um fünf?"
+        },
+        {
+          "text": "Komm Samstag um sieben zu mir!"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m03-l04-review",
+      "skill": "read",
+      "passage": "Juri sagt: „Ich kann am Samstag nicht ins Kino. Ich muss bis acht arbeiten. Aber am Sonntag habe ich frei.“",
+      "feedback": {
+        "de": "Juri arbeitet am Samstag bis acht. Am Sonntag hat er Zeit für das Kino.",
+        "zh": "Juri 周六上班到八点，周日有空，适合约他周日看电影。"
+      }
+    },
+    {
+      "id": "m03-l04-write",
+      "type": "self",
+      "prompt": "Laden Sie eine Freundin für Sonntag ein. Schreiben Sie, was Sie machen möchten, wann und wo Sie sich treffen.",
+      "solution": "Hallo Rita, gehen wir am Sonntag spazieren? Wir können uns um elf am See treffen. Hast du Zeit? Liebe Grüße, Ana",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m03-l04-write",
+      "skill": "write",
+      "criteria": [
+        "ein Vorschlag",
+        "eine Uhrzeit",
+        "ein Treffpunkt"
+      ]
+    },
+    {
+      "id": "m03-l04-lh1",
+      "type": "listen",
+      "prompt": "Wann treffen sie sich?",
+      "options": [
+        {
+          "text": "Um fünf."
+        },
+        {
+          "text": "Um sieben."
+        },
+        {
+          "text": "Um sechs."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/c1ffb6a0c254b163e201badd92faba16408d1bfe009eec3a027f788b463370c5.wav",
+        "slow": "medien/lernen/8c0870a504e70a9de78e4f1361e1be0a001a8bc7d5e4ec288204d8b60fd49bd7.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m03-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Um sechs. 请对照听力原文。"
+      },
+      "transcript": [
+        "Treffen wir uns um fünf vor dem Café?",
+        "Lieber um sechs. Vor sechs bin ich noch zu Hause.",
+        "Gut, bis sechs!"
+      ]
+    },
+    {
+      "id": "m03-l04-lh2",
+      "type": "listen",
+      "prompt": "Wann treffen sie sich?",
+      "options": [
+        {
+          "text": "Um sieben."
+        },
+        {
+          "text": "Um halb acht."
+        },
+        {
+          "text": "Um halb sieben."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/1512415c4b840524ad47a873dee97a067550502785d607280e171bc0e534d5a5.wav",
+        "slow": "medien/lernen/0a43266984014b1a57a3150c47f0deeee4a56e69f67352d8ccdd1b6c6d55ea1d.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m03-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Um sieben. 请对照听力原文。"
+      },
+      "transcript": [
+        "Unser Film beginnt um halb acht. Treffen wir uns um sieben vor dem Kino?",
+        "Ja, um sieben ist gut."
+      ]
+    },
+    {
+      "id": "m03-l04-lr2",
+      "type": "choice",
+      "prompt": "Es regnet am Sonntag. Was macht die Gruppe?",
+      "options": [
+        {
+          "text": "Sie geht ins Kino."
+        },
+        {
+          "text": "Sie geht ins Schwimmbad."
+        },
+        {
+          "text": "Sie geht an den See."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m03-l04-lr2",
+      "skill": "read",
+      "passage": "Am Sonntag gehen wir bei Sonne an den See. Bei Regen gehen wir zusammen ins Schwimmbad.",
+      "feedback": {
+        "zh": "正确答案：Sie geht ins Schwimmbad. 请对照阅读材料。"
+      }
+    }
+  ]
+}

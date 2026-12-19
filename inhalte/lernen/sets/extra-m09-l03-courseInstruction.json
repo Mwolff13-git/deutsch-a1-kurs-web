@@ -1,0 +1,145 @@
+{
+  "id": "extra-m09-l03-courseInstruction",
+  "title": "Welche Seite, welche Aufgabe?",
+  "zh": "第几页，第几题？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m09-l03-courseInstruction-1",
+      "type": "choice",
+      "prompt": "Welche Seite, welche Aufgabe?",
+      "zh": "第几页，第几题？",
+      "options": [
+        {
+          "text": "Seite 3, Aufgabe 12",
+          "zh": "第3页第12题"
+        },
+        {
+          "text": "Seite 12, Aufgabe 3",
+          "zh": "第12页第3题"
+        },
+        {
+          "text": "Seite 12, Aufgabe 12",
+          "zh": "第12页第12题"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请做第12页的第3题。",
+      "title": "Welche Seite, welche Aufgabe?",
+      "titleZh": "第几页，第几题？",
+      "sourceId": "m09-l03",
+      "skill": "read",
+      "passage": "Machen Sie auf Seite 12 Aufgabe 3.",
+      "feedback": {
+        "de": "„Seite 12“ nennt die Seite. „Aufgabe 3“ nennt die Übung.",
+        "zh": "“Seite 12”指第12页，“Aufgabe 3”指第3题。"
+      }
+    },
+    {
+      "id": "extra-m09-l03-courseInstruction-2",
+      "type": "choice",
+      "prompt": "Welche Seite, welche Aufgabe?",
+      "zh": "第几页，第几题？",
+      "options": [
+        {
+          "text": "Seite 12, Aufgabe 3",
+          "zh": "第12页第3题"
+        },
+        {
+          "text": "Seite 3, Aufgabe 3",
+          "zh": "第3页第3题"
+        },
+        {
+          "text": "Seite 3, Aufgabe 12",
+          "zh": "第3页第12题"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请做第3页的第12题。",
+      "title": "Welche Seite, welche Aufgabe?",
+      "titleZh": "第几页，第几题？",
+      "sourceId": "m09-l03",
+      "skill": "read",
+      "passage": "Machen Sie Aufgabe 12 auf Seite 3.",
+      "feedback": {
+        "de": "„Aufgabe 12“ ist die Übung. „Auf Seite 3“ sagt, wo sie steht.",
+        "zh": "“Aufgabe 12”指第12题，“auf Seite 3”说明这道题在第3页。"
+      }
+    },
+    {
+      "id": "extra-m09-l03-courseInstruction-3",
+      "type": "choice",
+      "prompt": "Was machen Sie zuerst?",
+      "zh": "先做哪一页的哪一题？",
+      "options": [
+        {
+          "text": "Seite 8, Aufgabe 2",
+          "zh": "第8页第2题"
+        },
+        {
+          "text": "Seite 8, Aufgabe 4",
+          "zh": "第8页第4题"
+        },
+        {
+          "text": "Seite 2, Aufgabe 8",
+          "zh": "第2页第8题"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请先做第8页的第2题，再做第4题。",
+      "title": "Welche Seite, welche Aufgabe?",
+      "titleZh": "第几页，第几题？",
+      "sourceId": "m09-l03",
+      "skill": "read",
+      "passage": "Machen Sie auf Seite 8 zuerst Aufgabe 2, dann Aufgabe 4.",
+      "feedback": {
+        "de": "„Zuerst“ steht vor „Aufgabe 2“. Aufgabe 4 kommt erst danach.",
+        "zh": "“zuerst”后面是“Aufgabe 2”，所以先做第2题，再做第4题。"
+      }
+    },
+    {
+      "id": "extra-m09-l03-courseInstruction-4",
+      "type": "choice",
+      "prompt": "Welche Seite, welche Aufgabe?",
+      "zh": "第几页，第几题？",
+      "options": [
+        {
+          "text": "Seite 14, Aufgabe 2",
+          "zh": "第14页第2题"
+        },
+        {
+          "text": "Seite 5, Aufgabe 14",
+          "zh": "第5页第14题"
+        },
+        {
+          "text": "Seite 14, Aufgabe 5",
+          "zh": "第14页第5题"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "在第14页，请做第5题，不是第2题。",
+      "title": "Welche Seite, welche Aufgabe?",
+      "titleZh": "第几页，第几题？",
+      "sourceId": "m09-l03",
+      "skill": "read",
+      "passage": "Machen Sie auf Seite 14 nicht Aufgabe 2, sondern Aufgabe 5.",
+      "feedback": {
+        "de": "Auf Seite 14 machen Sie nur Aufgabe 5. „Nicht …, sondern …“ ersetzt die erste Angabe durch die zweite.",
+        "zh": "在第14页只做第5题。“nicht …, sondern …”表示不是前者，而是后者。"
+      }
+    }
+  ]
+}

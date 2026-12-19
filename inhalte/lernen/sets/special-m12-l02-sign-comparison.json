@@ -1,0 +1,29 @@
+{
+  "id": "special-m12-l02-sign-comparison",
+  "title": "Nur oder außer?",
+  "zh": "仅限还是除外？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m12-l02-sign-comparison-1",
+      "type": "card",
+      "prompt": "Nur montags geöffnet.",
+      "zh": "仅周一开放。",
+      "sourceType": "a1-instruction-example",
+      "passageZh": "周一：开放\n周二：关闭\n周三：关闭\n周四：关闭\n周五：关闭\n周六：关闭\n周日：关闭\n‘nur’指出唯一开放的日子：周一开放。",
+      "sourceId": "m12-l02",
+      "passage": "Montag: offen\nDienstag: zu\nMittwoch: zu\nDonnerstag: zu\nFreitag: zu\nSamstag: zu\nSonntag: zu\nNur nennt den einzigen Öffnungstag: Am Montag ist geöffnet."
+    },
+    {
+      "id": "special-m12-l02-sign-comparison-2",
+      "type": "card",
+      "prompt": "Täglich außer montags geöffnet.",
+      "zh": "每天开放，周一除外。",
+      "sourceType": "a1-instruction-example",
+      "passageZh": "周一：关闭\n周二：开放\n周三：开放\n周四：开放\n周五：开放\n周六：开放\n周日：开放\n‘außer’指出例外：周一关闭。",
+      "sourceId": "m12-l02",
+      "passage": "Montag: zu\nDienstag: offen\nMittwoch: offen\nDonnerstag: offen\nFreitag: offen\nSamstag: offen\nSonntag: offen\nAußer nennt die Ausnahme: Am Montag ist geschlossen."
+    }
+  ]
+}

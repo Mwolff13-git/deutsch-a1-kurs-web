@@ -1,0 +1,2011 @@
+{
+  "schemaVersion": 1,
+  "sets": [
+    {
+      "id": "lernweg-tag-01",
+      "title": "Tag 1 · Sich vorstellen",
+      "zh": "自我介绍",
+      "area": "lernweg",
+      "file": "lernweg-tag-01.json",
+      "count": 28
+    },
+    {
+      "id": "lernweg-tag-02",
+      "title": "Tag 2 · Alphabet und Namen",
+      "zh": "字母和姓名",
+      "area": "lernweg",
+      "file": "lernweg-tag-02.json",
+      "count": 32
+    },
+    {
+      "id": "lernweg-tag-03",
+      "title": "Tag 3 · Zahlen, Telefonnummer und Adresse",
+      "zh": "数字、电话号码和地址",
+      "area": "lernweg",
+      "file": "lernweg-tag-03.json",
+      "count": 23
+    },
+    {
+      "id": "lernweg-tag-04",
+      "title": "Tag 4 · Familie und Berufe",
+      "zh": "家庭和职业",
+      "area": "lernweg",
+      "file": "lernweg-tag-04.json",
+      "count": 20
+    },
+    {
+      "id": "lernweg-tag-05",
+      "title": "Tag 5 · Wochentage, Datum und Geburtstag",
+      "zh": "星期、日期和生日",
+      "area": "lernweg",
+      "file": "lernweg-tag-05.json",
+      "count": 26
+    },
+    {
+      "id": "lernweg-tag-06",
+      "title": "Tag 6 · Bestellen und Zutaten",
+      "zh": "点餐和询问配料",
+      "area": "lernweg",
+      "file": "lernweg-tag-06.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-07",
+      "title": "Tag 7 · Wochencheck 1",
+      "zh": "第一周小测",
+      "area": "lernweg",
+      "file": "lernweg-tag-07.json",
+      "count": 13
+    },
+    {
+      "id": "lernweg-tag-08",
+      "title": "Tag 8 · Uhrzeit: volle Stunden und Minuten",
+      "zh": "整点、分钟和24小时制",
+      "area": "lernweg",
+      "file": "lernweg-tag-08.json",
+      "count": 31
+    },
+    {
+      "id": "lernweg-tag-09",
+      "title": "Tag 9 · Uhrzeit: halb, vor und nach",
+      "zh": "半点、一刻钟和几点前后",
+      "area": "lernweg",
+      "file": "lernweg-tag-09.json",
+      "count": 31
+    },
+    {
+      "id": "lernweg-tag-10",
+      "title": "Tag 10 · Termine vereinbaren und verschieben",
+      "zh": "约时间、取消和改约",
+      "area": "lernweg",
+      "file": "lernweg-tag-10.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-11",
+      "title": "Tag 11 · Wege und Verkehr",
+      "zh": "问路和方向",
+      "area": "lernweg",
+      "file": "lernweg-tag-11.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-12",
+      "title": "Tag 12 · Bahnhof und Reise",
+      "zh": "车站、出发、到达、站台",
+      "area": "lernweg",
+      "file": "lernweg-tag-12.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-13",
+      "title": "Tag 13 · Mengen, Preise und Bezahlen",
+      "zh": "购物、价格、数量和付款",
+      "area": "lernweg",
+      "file": "lernweg-tag-13.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-14",
+      "title": "Tag 14 · Wochencheck 2",
+      "zh": "第二周小测",
+      "area": "lernweg",
+      "file": "lernweg-tag-14.json",
+      "count": 13
+    },
+    {
+      "id": "lernweg-tag-15",
+      "title": "Tag 15 · Wohnen und Möbel",
+      "zh": "住房、房间和家具",
+      "area": "lernweg",
+      "file": "lernweg-tag-15.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-16",
+      "title": "Tag 16 · Haushalt und Nachbarn",
+      "zh": "家务与邻里",
+      "area": "lernweg",
+      "file": "lernweg-tag-16.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-17",
+      "title": "Tag 17 · Freizeit und Einladungen",
+      "zh": "休闲、喜好和邀请",
+      "area": "lernweg",
+      "file": "lernweg-tag-17.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-18",
+      "title": "Tag 18 · Deutschkurs und Anmeldung",
+      "zh": "语言课、任务指令和报名",
+      "area": "lernweg",
+      "file": "lernweg-tag-18.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-19",
+      "title": "Tag 19 · Gesundheit, Termine und Hilfe",
+      "zh": "身体、简单不适和医生预约",
+      "area": "lernweg",
+      "file": "lernweg-tag-19.json",
+      "count": 31
+    },
+    {
+      "id": "lernweg-tag-20",
+      "title": "Tag 20 · Wetter und Ausflüge",
+      "zh": "天气与出游",
+      "area": "lernweg",
+      "file": "lernweg-tag-20.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-21",
+      "title": "Tag 21 · Wochencheck 3",
+      "zh": "第三周小测",
+      "area": "lernweg",
+      "file": "lernweg-tag-21.json",
+      "count": 13
+    },
+    {
+      "id": "lernweg-tag-22",
+      "title": "Tag 22 · Hotel und Urlaub",
+      "zh": "酒店、预订和早餐",
+      "area": "lernweg",
+      "file": "lernweg-tag-22.json",
+      "count": 25
+    },
+    {
+      "id": "lernweg-tag-23",
+      "title": "Tag 23 · Einkauf und Kleidung",
+      "zh": "购物与服装",
+      "area": "lernweg",
+      "file": "lernweg-tag-23.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-24",
+      "title": "Tag 24 · Fundbüro, Formulare und Nachrichten",
+      "zh": "失物招领、表格和短消息",
+      "area": "lernweg",
+      "file": "lernweg-tag-24.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-25",
+      "title": "Tag 25 · Sprechen, bitten und reagieren",
+      "zh": "口语对练：介绍、问答和请求",
+      "area": "lernweg",
+      "file": "lernweg-tag-25.json",
+      "count": 22
+    },
+    {
+      "id": "lernweg-tag-27",
+      "title": "Tag 27 · Transfer: Lesen und gezieltes Üben",
+      "zh": "针对性复习：听力和短文",
+      "area": "lernweg",
+      "file": "lernweg-tag-27.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-28",
+      "title": "Tag 28 · Transfer: Hören und Alltag",
+      "zh": "换场景综合练习",
+      "area": "lernweg",
+      "file": "lernweg-tag-28.json",
+      "count": 19
+    },
+    {
+      "id": "lernweg-tag-30",
+      "title": "Tag 30 · Abschluss und nächste Schritte",
+      "zh": "结课与下一步",
+      "area": "lernweg",
+      "file": "lernweg-tag-30.json",
+      "count": 13
+    },
+    {
+      "id": "finder-01",
+      "title": "Einkaufen",
+      "zh": "购物",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-01.json",
+      "count": 6
+    },
+    {
+      "id": "finder-02",
+      "title": "Termine",
+      "zh": "预约",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-02.json",
+      "count": 6
+    },
+    {
+      "id": "finder-03",
+      "title": "Wege finden",
+      "zh": "问路和出行",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-03.json",
+      "count": 6
+    },
+    {
+      "id": "finder-04",
+      "title": "Wohnen und Nachbarschaft",
+      "zh": "住房与邻里",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-04.json",
+      "count": 6
+    },
+    {
+      "id": "finder-05",
+      "title": "Arbeit und Tagesablauf",
+      "zh": "工作与日常作息",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-05.json",
+      "count": 6
+    },
+    {
+      "id": "finder-06",
+      "title": "Familie und Freizeit",
+      "zh": "家庭与休闲",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-06.json",
+      "count": 6
+    },
+    {
+      "id": "finder-07",
+      "title": "Deutschkurs und Lernen",
+      "zh": "德语课与学习",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-07.json",
+      "count": 6
+    },
+    {
+      "id": "finder-08",
+      "title": "Reisen und Hotel",
+      "zh": "旅行与酒店",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-08.json",
+      "count": 6
+    },
+    {
+      "id": "finder-09",
+      "title": "Stadtbibliothek",
+      "zh": "市立图书馆",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-09.json",
+      "count": 6
+    },
+    {
+      "id": "finder-10",
+      "title": "Post und Pakete",
+      "zh": "邮局与包裹",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-10.json",
+      "count": 6
+    },
+    {
+      "id": "finder-11",
+      "title": "Restaurant und Bezahlen",
+      "zh": "餐厅与结账",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-11.json",
+      "count": 6
+    },
+    {
+      "id": "finder-12",
+      "title": "Arztpraxis und Termine",
+      "zh": "诊所与预约",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-12.json",
+      "count": 6
+    },
+    {
+      "id": "finder-13",
+      "title": "Formulare und Bürgerservice",
+      "zh": "表格与市民服务",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-13.json",
+      "count": 6
+    },
+    {
+      "id": "finder-14",
+      "title": "Wetter und Ausflüge",
+      "zh": "天气与郊游",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-14.json",
+      "count": 6
+    },
+    {
+      "id": "finder-15",
+      "title": "Kleidung und Umtausch",
+      "zh": "服装与换货",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-15.json",
+      "count": 6
+    },
+    {
+      "id": "finder-16",
+      "title": "Haushalt und Zusammenleben",
+      "zh": "家务与合住",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-16.json",
+      "count": 6
+    },
+    {
+      "id": "finder-17",
+      "title": "Handy und Nachrichten",
+      "zh": "手机与消息",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-17.json",
+      "count": 6
+    },
+    {
+      "id": "finder-18",
+      "title": "Bank und Geldautomat",
+      "zh": "银行与取款机",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-18.json",
+      "count": 6
+    },
+    {
+      "id": "finder-19",
+      "title": "Fahrrad und Reparatur",
+      "zh": "自行车与维修",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-19.json",
+      "count": 6
+    },
+    {
+      "id": "finder-20",
+      "title": "Umzug und Möbel",
+      "zh": "搬家与家具",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-20.json",
+      "count": 6
+    },
+    {
+      "id": "finder-21",
+      "title": "Schule und Elternabend",
+      "zh": "学校与家长会",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-21.json",
+      "count": 6
+    },
+    {
+      "id": "finder-22",
+      "title": "Sport und Schwimmbad",
+      "zh": "运动与游泳馆",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-22.json",
+      "count": 6
+    },
+    {
+      "id": "finder-23",
+      "title": "Beim Friseur",
+      "zh": "在理发店",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-23.json",
+      "count": 6
+    },
+    {
+      "id": "finder-24",
+      "title": "Zugfahrt und Durchsagen",
+      "zh": "火车出行与站内广播",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-24.json",
+      "count": 6
+    },
+    {
+      "id": "finder-25",
+      "title": "Museum und Ausstellung",
+      "zh": "博物馆与展览",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-25.json",
+      "count": 6
+    },
+    {
+      "id": "finder-26",
+      "title": "Haustiere und Betreuung",
+      "zh": "宠物与照看",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-26.json",
+      "count": 6
+    },
+    {
+      "id": "finder-27",
+      "title": "Markt und Mengen",
+      "zh": "集市与数量",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-27.json",
+      "count": 6
+    },
+    {
+      "id": "finder-28",
+      "title": "Kino und Veranstaltungen",
+      "zh": "电影院与活动",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-28.json",
+      "count": 6
+    },
+    {
+      "id": "finder-29",
+      "title": "Flughafen und Gepäck",
+      "zh": "机场与行李",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-29.json",
+      "count": 6
+    },
+    {
+      "id": "finder-30",
+      "title": "Handwerker und Kundendienst",
+      "zh": "维修人员与客服",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-30.json",
+      "count": 6
+    },
+    {
+      "id": "finder-31",
+      "title": "Jobsuche und Bewerbung",
+      "zh": "找工作与求职",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-31.json",
+      "count": 6
+    },
+    {
+      "id": "finder-32",
+      "title": "Online-Bestellung und Abholung",
+      "zh": "网上下单与取货",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-32.json",
+      "count": 6
+    },
+    {
+      "id": "finder-33",
+      "title": "Wäscherei und Änderungsschneiderei",
+      "zh": "洗衣与改衣",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-33.json",
+      "count": 6
+    },
+    {
+      "id": "finder-34",
+      "title": "Barrierefrei unterwegs",
+      "zh": "无障碍出行",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-34.json",
+      "count": 6
+    },
+    {
+      "id": "finder-35",
+      "title": "Im Fundbüro",
+      "zh": "在失物招领处",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-35.json",
+      "count": 6
+    },
+    {
+      "id": "finder-36",
+      "title": "Im Copyshop",
+      "zh": "在复印店",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-36.json",
+      "count": 6
+    },
+    {
+      "id": "finder-37",
+      "title": "Im Baumarkt",
+      "zh": "在建材店",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-37.json",
+      "count": 6
+    },
+    {
+      "id": "finder-38",
+      "title": "Mülltrennung und Recyclinghof",
+      "zh": "垃圾分类与回收站",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-38.json",
+      "count": 6
+    },
+    {
+      "id": "finder-39",
+      "title": "An der Bushaltestelle",
+      "zh": "在公交车站",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-39.json",
+      "count": 6
+    },
+    {
+      "id": "finder-40",
+      "title": "Im Park und auf dem Spielplatz",
+      "zh": "在公园和游乐场",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-40.json",
+      "count": 6
+    },
+    {
+      "id": "finder-41",
+      "title": "Prüfung üben",
+      "zh": "考试练习",
+      "area": "ueben",
+      "track": "extra",
+      "file": "finder-41.json",
+      "count": 16
+    },
+    {
+      "id": "module-kennenlernen",
+      "title": "Kennenlernen und Vorstellen",
+      "zh": "认识与自我介绍",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-kennenlernen.json",
+      "count": 8
+    },
+    {
+      "id": "module-familie",
+      "title": "Familie und Freunde",
+      "zh": "家人和朋友",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-familie.json",
+      "count": 8
+    },
+    {
+      "id": "module-wohnen",
+      "title": "Wohnen und Haushalt",
+      "zh": "住房与家务",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-wohnen.json",
+      "count": 8
+    },
+    {
+      "id": "module-lebensmittel",
+      "title": "Lebensmittel und Mengen",
+      "zh": "食品与数量",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-lebensmittel.json",
+      "count": 8
+    },
+    {
+      "id": "module-bestellen",
+      "title": "Bestellen und Zutaten",
+      "zh": "点餐与食材",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-bestellen.json",
+      "count": 8
+    },
+    {
+      "id": "module-kleidung",
+      "title": "Kleidung und Einkaufen",
+      "zh": "衣服与购物",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-kleidung.json",
+      "count": 8
+    },
+    {
+      "id": "module-wege",
+      "title": "Orte und Wege",
+      "zh": "地点与问路",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-wege.json",
+      "count": 8
+    },
+    {
+      "id": "module-verkehr",
+      "title": "Bus, Bahn und Fahrkarten",
+      "zh": "公交、火车与车票",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-verkehr.json",
+      "count": 8
+    },
+    {
+      "id": "module-reisen",
+      "title": "Reisen und Übernachten",
+      "zh": "旅行与住宿",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-reisen.json",
+      "count": 8
+    },
+    {
+      "id": "module-freizeit",
+      "title": "Freizeit, Wetter und Einladungen",
+      "zh": "休闲、天气和邀请",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-freizeit.json",
+      "count": 8
+    },
+    {
+      "id": "module-arbeit",
+      "title": "Arbeit und Deutschkurs",
+      "zh": "工作和德语课",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-arbeit.json",
+      "count": 8
+    },
+    {
+      "id": "module-gesundheit",
+      "title": "Gesundheit und Hilfe",
+      "zh": "健康和求助",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-gesundheit.json",
+      "count": 8
+    },
+    {
+      "id": "module-dienste",
+      "title": "Post, Bank und Behörde",
+      "zh": "邮局、银行和政府办事处",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-dienste.json",
+      "count": 8
+    },
+    {
+      "id": "extra-m01-l01-duSie",
+      "title": "Du oder Sie?",
+      "zh": "用 du 还是 Sie？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m01-l01-duSie.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m01-l01-dialog-intent",
+      "title": "Was passt?",
+      "zh": "哪句回应合适？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m01-l01-dialog-intent.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m03-l04-counterproposal",
+      "title": "Was möchtest du ändern?",
+      "zh": "你想改哪一点？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m03-l04-counterproposal.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m07-l03-notice",
+      "title": "Was gilt jetzt?",
+      "zh": "现在该怎么做？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m07-l03-notice.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m12-l04-clarify",
+      "title": "Wie fragst du nach?",
+      "zh": "没听懂时怎么问？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m12-l04-clarify.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m12-l04-request-response",
+      "title": "Wie reagierst du auf eine Bitte?",
+      "zh": "你怎么回应请求？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m12-l04-request-response.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m03-l03-chores",
+      "title": "Wer macht was?",
+      "zh": "谁来做什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m03-l03-chores.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m04-l03-menuEvidence",
+      "title": "Ist da Fleisch drin?",
+      "zh": "里面有肉吗？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m04-l03-menuEvidence.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m04-l04-invitePromise",
+      "title": "Was ist schon zugesagt?",
+      "zh": "已经答应了什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m04-l04-invitePromise.json",
+      "count": 2
+    },
+    {
+      "id": "extra-m08-l01-counter",
+      "title": "Was sagst du am Schalter?",
+      "zh": "在售票窗口怎么说？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m08-l01-counter.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m09-l04-courseChoice",
+      "title": "Welcher Kurs passt?",
+      "zh": "哪个课程合适？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m09-l04-courseChoice.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m12-l01-questionFocus",
+      "title": "Wer, wo oder wann?",
+      "zh": "谁、在哪里还是何时？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m12-l01-questionFocus.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m02-l04-weeklyException",
+      "title": "Wie sonst oder nur diesmal?",
+      "zh": "和往常一样，还是只改这一次？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m02-l04-weeklyException.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m02-l04-shared-appointment",
+      "title": "Wann haben beide Zeit?",
+      "zh": "两个人什么时候都有空？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m02-l04-shared-appointment.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m04-l01-unitPrice",
+      "title": "Pro Stück oder pro Kilo?",
+      "zh": "按个还是按公斤？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m04-l01-unitPrice.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m10-l02-lostProperty",
+      "title": "Was gehört mir?",
+      "zh": "哪件是我的？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m10-l02-lostProperty.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m10-l03-bringNotice",
+      "title": "Was muss ich mitbringen?",
+      "zh": "我需要带什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m10-l03-bringNotice.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m11-l01-preference",
+      "title": "Gern oder lieber?",
+      "zh": "喜欢还是更喜欢？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m11-l01-preference.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m11-l01-shared-interests",
+      "title": "Was machen beide gern?",
+      "zh": "两个人都喜欢做什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m11-l01-shared-interests.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m11-l04-outingWeather",
+      "title": "Wie kommen wir zum See?",
+      "zh": "我们怎么去湖边？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m11-l04-outingWeather.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m12-l03-libraryIntent",
+      "title": "Fragen oder mitteilen?",
+      "zh": "提问还是告知？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m12-l03-libraryIntent.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m01-l03-addressCheck",
+      "title": "Was musst du ändern?",
+      "zh": "哪一项需要改？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m01-l03-addressCheck.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m02-l03-fixedAppointment",
+      "title": "Welcher Termin steht fest?",
+      "zh": "哪个预约已经确定了？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m02-l03-fixedAppointment.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m05-l02-bakery",
+      "title": "Wie viel bestellt die Kundin?",
+      "zh": "顾客实际点了多少？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m05-l02-bakery.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m06-l01-route",
+      "title": "Abbiegen oder schon da?",
+      "zh": "该转弯，还是已经到了？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m06-l01-route.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m06-l03-stationNotice",
+      "title": "Was ändert sich am Bahnhof?",
+      "zh": "车站通知改了什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m06-l03-stationNotice.json",
+      "count": 2
+    },
+    {
+      "id": "extra-m06-l03-train-timetable",
+      "title": "Ankunft oder Abfahrt?",
+      "zh": "到达还是发车？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m06-l03-train-timetable.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m06-l04-officeSlot",
+      "title": "Offen und ein Termin frei?",
+      "zh": "开门吗？还有预约名额吗？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m06-l04-officeSlot.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m09-l03-courseInstruction",
+      "title": "Welche Seite, welche Aufgabe?",
+      "zh": "第几页，第几题？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m09-l03-courseInstruction.json",
+      "count": 4
+    },
+    {
+      "id": "extra-m09-l03-course-packing",
+      "title": "Was fehlt in der Tasche?",
+      "zh": "书包里还缺什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m09-l03-course-packing.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m02-l01-numberCheck",
+      "title": "Stimmt die Nummer?",
+      "zh": "号码对吗？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m02-l01-numberCheck.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m03-l01-family",
+      "title": "Wer spricht?",
+      "zh": "谁在说话？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m03-l01-family.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m04-l02-cafe",
+      "title": "Mit oder ohne?",
+      "zh": "加还是不加？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m04-l02-cafe.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m04-l02-cafe-payment",
+      "title": "Was bezahlt Tom?",
+      "zh": "汤姆付哪一份的钱？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m04-l02-cafe-payment.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m07-l04-timeStart",
+      "title": "Seit wann? Ab wann?",
+      "zh": "从什么时候起？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m07-l04-timeStart.json",
+      "count": 2
+    },
+    {
+      "id": "extra-m09-l02-shift",
+      "title": "Arbeit, Pause oder Feierabend?",
+      "zh": "工作、休息还是下班？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m09-l02-shift.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m05-l01-market-quantity",
+      "title": "Was kommt in die Tüte?",
+      "zh": "袋子里该装什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m05-l01-market-quantity.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m05-l01-market-need",
+      "title": "Was fehlt noch?",
+      "zh": "还缺什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m05-l01-market-need.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m10-l04-repair-message",
+      "title": "Bringen, abholen oder vor Ort reparieren?",
+      "zh": "送去修、上门取，还是上门修？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m10-l04-repair-message.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m10-l04-repair-status",
+      "title": "Ist dein Gerät schon fertig?",
+      "zh": "你的电器修好了吗？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m10-l04-repair-status.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m01-l02-profile-gap",
+      "title": "Welche Information fehlt?",
+      "zh": "还缺什么信息？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m01-l02-profile-gap.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m01-l02-home-city",
+      "title": "Welche Stadt kommt ins Formular?",
+      "zh": "表格里该填哪个城市？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m01-l02-home-city.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m05-l03-size",
+      "title": "Welche Größe jetzt?",
+      "zh": "现在选哪个尺码？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m05-l03-size.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m05-l03-jacket",
+      "title": "Welche Jacke möchtest du?",
+      "zh": "你想要哪件外套？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m05-l03-jacket.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m05-l04-exchange",
+      "title": "Klappt der Umtausch?",
+      "zh": "能换货吗？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m05-l04-exchange.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m05-l04-cash",
+      "title": "An der Kasse: Was stimmt?",
+      "zh": "在收银台：哪句话对？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m05-l04-cash.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m07-l01-apartment-count",
+      "title": "Wie viele Zimmer?",
+      "zh": "算几间房？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m07-l01-apartment-count.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m07-l01-apartment-rent",
+      "title": "Warmmiete und Balkon",
+      "zh": "含暖气等费用的房租和阳台",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m07-l01-apartment-rent.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m07-l01-floor-path",
+      "title": "Wo bist du jetzt?",
+      "zh": "你现在在哪一层？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m07-l01-floor-path.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m11-l02-party-reply",
+      "title": "Wer kommt zur Feier?",
+      "zh": "谁会来参加聚会？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m11-l02-party-reply.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m11-l02-guest-count",
+      "title": "Wie viele Gäste kommen?",
+      "zh": "会来几位客人？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m11-l02-guest-count.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m06-l02-transit-direction",
+      "title": "Welche Richtung?",
+      "zh": "选哪个方向？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m06-l02-transit-direction.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m08-l02-hotel-nights",
+      "title": "Wie viele Nächte?",
+      "zh": "住几晚？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m08-l02-hotel-nights.json",
+      "count": 2
+    },
+    {
+      "id": "extra-m08-l02-hotel-breakfast",
+      "title": "Frühstück: Was steht im Angebot?",
+      "zh": "早餐：报价里怎么写？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m08-l02-hotel-breakfast.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m08-l04-postcard-gap",
+      "title": "Ein Satz fehlt auf der Postkarte",
+      "zh": "明信片还差一句话",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m08-l04-postcard-gap.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m08-l04-postcard-time",
+      "title": "Wann war das?",
+      "zh": "那是哪一天？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m08-l04-postcard-time.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m11-l03-cinema",
+      "title": "Welche Plätze passen?",
+      "zh": "哪些座位合适？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m11-l03-cinema.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m11-l03-cinema-meeting",
+      "title": "Wann treffen wir uns?",
+      "zh": "我们几点见面？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m11-l03-cinema-meeting.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m07-l02-room-position",
+      "title": "Links oder rechts?",
+      "zh": "左边还是右边？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m07-l02-room-position.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m08-l03-weather-temperature",
+      "title": "Wo ist es wärmer?",
+      "zh": "哪里更暖和？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m08-l03-weather-temperature.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m10-l01-parcel-pickup",
+      "title": "Wann kannst du das Paket abholen?",
+      "zh": "什么时候可以取包裹？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m10-l01-parcel-pickup.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m10-l01-postal-destination",
+      "title": "Wohin geht das Paket?",
+      "zh": "包裹寄往哪里？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m10-l01-postal-destination.json",
+      "count": 3
+    },
+    {
+      "id": "extra-m12-l02-museum-bag",
+      "title": "Muss ich meinen Rucksack abgeben?",
+      "zh": "我必须寄存背包吗？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "extra-m12-l02-museum-bag.json",
+      "count": 3
+    },
+    {
+      "id": "module-termine",
+      "title": "Tagesablauf und Termine",
+      "zh": "日常作息和预约",
+      "area": "ueben",
+      "track": "modul",
+      "file": "module-termine.json",
+      "count": 5
+    },
+    {
+      "id": "a1-m01-l01",
+      "title": "Guten Tag, ich bin neu",
+      "zh": "初次见面",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m01-l01.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m01-l02",
+      "title": "Woher kommen Sie?",
+      "zh": "谈家乡和语言",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m01-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m01-l03",
+      "title": "Adresse und E-Mail",
+      "zh": "留下联系方式",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m01-l03.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m01-l04",
+      "title": "Wie schreibt man das?",
+      "zh": "拼写与确认",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m01-l04.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m02-l01",
+      "title": "Nummern am Telefon",
+      "zh": "听记电话号码",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m02-l01.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m02-l02",
+      "title": "Wie spät ist es?",
+      "zh": "几点了？",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m02-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m02-l03",
+      "title": "Ein neuer Termin",
+      "zh": "改约时间",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m02-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m02-l04",
+      "title": "Welcher Tag passt?",
+      "zh": "哪天合适？",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m02-l04.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m03-l01",
+      "title": "Das ist meine Familie",
+      "zh": "介绍家人",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m03-l01.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m03-l02",
+      "title": "Mein Tag beginnt früh",
+      "zh": "我的一天",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m03-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m03-l03",
+      "title": "Zu Hause helfen",
+      "zh": "在家帮忙",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m03-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m03-l04",
+      "title": "Am Wochenende",
+      "zh": "周末安排",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m03-l04.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m04-l01",
+      "title": "Auf dem Markt",
+      "zh": "在集市买东西",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m04-l01.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m04-l02",
+      "title": "Frühstück im Café",
+      "zh": "在咖啡馆吃早餐",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m04-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m04-l03",
+      "title": "In der Kantine",
+      "zh": "在食堂就餐",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m04-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m04-l04",
+      "title": "Essen bei Freunden",
+      "zh": "到朋友家吃饭",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m04-l04.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m05-l01",
+      "title": "Auf dem Wochenmarkt",
+      "zh": "逛露天市场",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m05-l01.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m05-l02",
+      "title": "In der Bäckerei",
+      "zh": "在面包店",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m05-l02.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m05-l03",
+      "title": "Kleidung kaufen",
+      "zh": "买衣服",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m05-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m05-l04",
+      "title": "Bezahlen und umtauschen",
+      "zh": "付款和换货",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m05-l04.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m06-l01",
+      "title": "Nach dem Weg fragen",
+      "zh": "问路与指路",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m06-l01.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m06-l02",
+      "title": "Mit Bus und Bahn fahren",
+      "zh": "乘坐公交车和轨道交通工具",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m06-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m06-l03",
+      "title": "Am Bahnhof",
+      "zh": "在火车站",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m06-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m06-l04",
+      "title": "Öffnungszeiten und Termine",
+      "zh": "营业时间与预约",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m06-l04.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m07-l01",
+      "title": "Eine Wohnung suchen",
+      "zh": "找房",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m07-l01.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m07-l02",
+      "title": "Meine Wohnung einrichten",
+      "zh": "布置自己的家",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m07-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m07-l03",
+      "title": "Mit den Nachbarn sprechen",
+      "zh": "与邻居沟通",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m07-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m07-l04",
+      "title": "Ein Problem melden",
+      "zh": "报修与约上门时间",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m07-l04.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m08-l01",
+      "title": "Eine Reise planen",
+      "zh": "计划旅行",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m08-l01.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m08-l02",
+      "title": "Im Hotel",
+      "zh": "住酒店",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m08-l02.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m08-l03",
+      "title": "Wie wird das Wetter?",
+      "zh": "天气怎么样？",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m08-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m08-l04",
+      "title": "Ein Ausflug und eine Postkarte",
+      "zh": "短途出游和明信片",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m08-l04.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m09-l01",
+      "title": "Mein Arbeitsplatz",
+      "zh": "我的工作地点",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m09-l01.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m09-l02",
+      "title": "Mein Dienstplan",
+      "zh": "我的排班表",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m09-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m09-l03",
+      "title": "Im Deutschkurs",
+      "zh": "德语班里",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m09-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m09-l04",
+      "title": "Einen Kurs buchen",
+      "zh": "报名上课",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m09-l04.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m10-l01",
+      "title": "Am Postschalter",
+      "zh": "在邮局柜台",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m10-l01.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m10-l02",
+      "title": "Im Fundbüro",
+      "zh": "在失物招领处",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m10-l02.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m10-l03",
+      "title": "Ein Termin im Bürgerbüro",
+      "zh": "预约市民服务处",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m10-l03.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m10-l04",
+      "title": "Etwas reparieren lassen",
+      "zh": "找人维修",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m10-l04.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m11-l01",
+      "title": "Was machst du gern?",
+      "zh": "你有什么爱好？",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m11-l01.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m11-l02",
+      "title": "Zum Geburtstag einladen",
+      "zh": "邀请朋友过生日",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m11-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m11-l03",
+      "title": "Ein Abend im Kino",
+      "zh": "约好去看电影",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m11-l03.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m11-l04",
+      "title": "Ein Ausflug am Wochenende",
+      "zh": "周末郊游",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m11-l04.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m12-l01",
+      "title": "Hören und auswählen",
+      "zh": "听信息，选答案",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m12-l01.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m12-l02",
+      "title": "Schilder und Anzeigen lesen",
+      "zh": "读标牌和广告",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m12-l02.json",
+      "count": 7
+    },
+    {
+      "id": "a1-m12-l03",
+      "title": "Ein Formular und eine Nachricht",
+      "zh": "填表格，写留言",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m12-l03.json",
+      "count": 9
+    },
+    {
+      "id": "a1-m12-l04",
+      "title": "Fragen stellen und reagieren",
+      "zh": "提问、请求和回应",
+      "area": "ueben",
+      "track": "kurs",
+      "file": "a1-m12-l04.json",
+      "count": 7
+    },
+    {
+      "id": "special-m06-l03-walkthrough",
+      "title": "Was ändert sich am Bahnhof?",
+      "zh": "车站通知改了什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m06-l03-walkthrough.json",
+      "count": 1
+    },
+    {
+      "id": "special-m03-l02-word-order-illustration",
+      "title": "Was wandert im Satz?",
+      "zh": "句子里的哪些部分会移动？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m03-l02-word-order-illustration.json",
+      "count": 3
+    },
+    {
+      "id": "special-m01-l04-spelling-illustration",
+      "title": "Ein Buchstabe macht den Unterschied",
+      "zh": "一个字母就能改变拼写",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m01-l04-spelling-illustration.json",
+      "count": 3
+    },
+    {
+      "id": "special-m02-l02-clock-reveal",
+      "title": "Wie wandern die Zeiger?",
+      "zh": "时针和分针怎样转动？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m02-l02-clock-reveal.json",
+      "count": 5
+    },
+    {
+      "id": "special-m06-l02-transit-reveal",
+      "title": "Einsteigen, umsteigen, aussteigen",
+      "zh": "上车、换乘、下车",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m06-l02-transit-reveal.json",
+      "count": 3
+    },
+    {
+      "id": "special-m07-l02-room-reveal",
+      "title": "Wo steht was?",
+      "zh": "家具在哪里？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m07-l02-room-reveal.json",
+      "count": 2
+    },
+    {
+      "id": "special-m07-l02-room-gap",
+      "title": "Am Fenster, an der Tür?",
+      "zh": "am Fenster 还是 an der Tür？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m07-l02-room-gap.json",
+      "count": 2
+    },
+    {
+      "id": "special-m08-l03-weather-reveal",
+      "title": "Mein Tag bei jedem Wetter",
+      "zh": "不同天气下的一天",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m08-l03-weather-reveal.json",
+      "count": 2
+    },
+    {
+      "id": "special-m08-l03-weather-take",
+      "title": "Was kommt mit?",
+      "zh": "要带什么？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m08-l03-weather-take.json",
+      "count": 3
+    },
+    {
+      "id": "special-m09-l01-workplace-reveal",
+      "title": "Beruf oder Arbeitsort?",
+      "zh": "职业还是工作地点？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m09-l01-workplace-reveal.json",
+      "count": 4
+    },
+    {
+      "id": "special-m09-l01-workplace-person",
+      "title": "Über Ben und Mia sprechen",
+      "zh": "介绍 Ben 和 Mia",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m09-l01-workplace-person.json",
+      "count": 4
+    },
+    {
+      "id": "special-m10-l01-letter-reveal",
+      "title": "Wer schickt wem was?",
+      "zh": "谁给谁寄信？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m10-l01-letter-reveal.json",
+      "count": 2
+    },
+    {
+      "id": "special-m12-l02-sign-comparison",
+      "title": "Nur oder außer?",
+      "zh": "仅限还是除外？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "special-m12-l02-sign-comparison.json",
+      "count": 2
+    },
+    {
+      "id": "arzttermin-vertiefen",
+      "title": "Arzttermin verschieben",
+      "zh": "更改看诊预约",
+      "area": "ueben",
+      "track": "extra",
+      "file": "arzttermin-vertiefen.json",
+      "count": 8
+    },
+    {
+      "id": "kuchen-kueche",
+      "title": "Ähnlich klingende Wörter: Kuchen und Küche",
+      "zh": "听辨发音相近的词：蛋糕和厨房",
+      "area": "ueben",
+      "track": "extra",
+      "file": "kuchen-kueche.json",
+      "count": 4
+    },
+    {
+      "id": "ort-1",
+      "title": "Lage erkennen",
+      "zh": "辨认位置",
+      "area": "ueben",
+      "track": "extra",
+      "file": "ort-1.json",
+      "count": 6
+    },
+    {
+      "id": "ort-2",
+      "title": "Links, rechts und zwischen",
+      "zh": "左、右和中间",
+      "area": "ueben",
+      "track": "extra",
+      "file": "ort-2.json",
+      "count": 6
+    },
+    {
+      "id": "ort-3",
+      "title": "Wo oder wohin?",
+      "zh": "在哪里，还是到哪里去？",
+      "area": "ueben",
+      "track": "extra",
+      "file": "ort-3.json",
+      "count": 6
+    },
+    {
+      "id": "ort-4",
+      "title": "Alltag und Transfer",
+      "zh": "日常情景与运用",
+      "area": "ueben",
+      "track": "extra",
+      "file": "ort-4.json",
+      "count": 6
+    },
+    {
+      "id": "themenwortschatz-m01",
+      "title": "Erste Kontakte",
+      "zh": "初次交往",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m01.json",
+      "count": 6
+    },
+    {
+      "id": "themenwortschatz-m02",
+      "title": "Zahlen und Termine",
+      "zh": "数字与预约",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m02.json",
+      "count": 8
+    },
+    {
+      "id": "themenwortschatz-m03",
+      "title": "Familie und Alltag",
+      "zh": "家庭与日常生活",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m03.json",
+      "count": 7
+    },
+    {
+      "id": "themenwortschatz-m04",
+      "title": "Essen und Trinken",
+      "zh": "饮食与点餐",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m04.json",
+      "count": 6
+    },
+    {
+      "id": "themenwortschatz-m05",
+      "title": "Einkaufen",
+      "zh": "购物",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m05.json",
+      "count": 7
+    },
+    {
+      "id": "themenwortschatz-m06",
+      "title": "Stadt und Verkehr",
+      "zh": "城市与交通",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m06.json",
+      "count": 7
+    },
+    {
+      "id": "themenwortschatz-m07",
+      "title": "Wohnen",
+      "zh": "居住",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m07.json",
+      "count": 6
+    },
+    {
+      "id": "themenwortschatz-m08",
+      "title": "Reisen und Wetter",
+      "zh": "旅行与天气",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m08.json",
+      "count": 7
+    },
+    {
+      "id": "themenwortschatz-m09",
+      "title": "Arbeit und Lernen",
+      "zh": "工作与学习",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m09.json",
+      "count": 7
+    },
+    {
+      "id": "themenwortschatz-m10",
+      "title": "Dienste und Hilfe",
+      "zh": "日常服务与求助",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m10.json",
+      "count": 9
+    },
+    {
+      "id": "themenwortschatz-m11",
+      "title": "Freizeit und Einladungen",
+      "zh": "休闲与邀请",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m11.json",
+      "count": 6
+    },
+    {
+      "id": "themenwortschatz-m12",
+      "title": "Transfer und Prüfung",
+      "zh": "综合运用与考试练习",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-m12.json",
+      "count": 7
+    },
+    {
+      "id": "themenwortschatz-abruf",
+      "title": "Aktiver Wortabruf",
+      "zh": "主动回忆词汇",
+      "area": "ueben",
+      "track": "extra",
+      "file": "themenwortschatz-abruf.json",
+      "count": 21
+    }
+  ]
+}

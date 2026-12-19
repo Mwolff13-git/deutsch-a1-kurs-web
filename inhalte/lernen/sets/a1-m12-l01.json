@@ -1,0 +1,200 @@
+{
+  "id": "a1-m12-l01",
+  "title": "Hören und auswählen",
+  "zh": "听信息，选答案",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m12-l01-read",
+      "type": "choice",
+      "prompt": "Was machen Sie vor dem Hören?",
+      "options": [
+        {
+          "text": "Die Antworten lesen."
+        },
+        {
+          "text": "Eine Antwort ankreuzen."
+        },
+        {
+          "text": "Eine Nachricht schreiben."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m12-l01-read",
+      "skill": "read",
+      "passage": "Aufgabe: Lesen Sie zuerst die drei Antworten. Hören Sie dann die Nachricht. Kreuzen Sie eine Antwort an.",
+      "feedback": {
+        "de": "Zuerst liest du die Antworten. Dann hörst du die Nachricht und wählst eine Antwort aus.",
+        "zh": "zuerst 指第一步。先读三个选项，听完消息再选。"
+      }
+    },
+    {
+      "id": "m12-l01-listen",
+      "type": "listen",
+      "prompt": "Bis wann können Sie im kleinen Becken schwimmen?",
+      "options": [
+        {
+          "text": "Bis 17 Uhr."
+        },
+        {
+          "text": "Bis 18:30 Uhr."
+        },
+        {
+          "text": "Bis 18 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/2317719e3f314f61c750b6c0b4f33fd4cf118186f673523db6d12159ddb0ad00.wav",
+        "slow": "medien/lernen/2c5878d11fb4f8db24b7b8f318d98602a218773056e7463d88b92e0b82f2222a.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m12-l01-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Das kleine Becken bleibt bis 18 Uhr offen. Bis 18:30 Uhr kann man noch seine Sachen abholen.",
+        "zh": "题目问小泳池，可以游到十八点。十八点半是领取物品的截止时间。"
+      },
+      "transcript": [
+        "Liebe Gäste im Stadtbad, das große Becken schließt heute um fünf. Das kleine Becken bleibt bis sechs offen. Ihre Sachen können Sie bis halb sieben abholen."
+      ]
+    },
+    {
+      "id": "m12-l01-review",
+      "type": "choice",
+      "prompt": "Was tun Sie?",
+      "options": [
+        {
+          "text": "Sie schreiben einen Brief."
+        },
+        {
+          "text": "Sie wählen eine Antwort und markieren sie."
+        },
+        {
+          "text": "Sie sprechen alle Antworten laut."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m12-l01-review",
+      "skill": "read",
+      "passage": "Kreuzen Sie eine Antwort an.",
+      "feedback": {
+        "de": "„Ankreuzen“ bedeutet, dass du ein Kreuz bei deiner gewählten Antwort machst.",
+        "zh": "ankreuzen 是在对应的小框内做标记，此处只选一个答案。"
+      }
+    },
+    {
+      "id": "m12-l01-write",
+      "type": "self",
+      "prompt": "Ihre Freundin möchte um halb sechs ins große Becken. Schreiben Sie ihr, wann es schließt. Schlagen Sie das kleine Becken vor.",
+      "solution": "Hallo Ida, das große Becken schließt heute schon um fünf. Gehen wir um halb sechs ins kleine Becken? Es ist bis sechs offen.",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m12-l01-write",
+      "skill": "write",
+      "criteria": [
+        "Schließzeit des großen Beckens nennen",
+        "Kleines Becken vorschlagen",
+        "Zeit für das Treffen nennen"
+      ]
+    },
+    {
+      "id": "m12-l01-lh1",
+      "type": "listen",
+      "prompt": "Bis wann kann man im kleinen Becken schwimmen?",
+      "options": [
+        {
+          "text": "Bis acht."
+        },
+        {
+          "text": "Bis siebzehn."
+        },
+        {
+          "text": "Bis zwölf."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/c7ba1d4d18ae1e11905ff48c5513bfadc20b92a21f368e1393a405b8c769c3cd.wav",
+        "slow": "medien/lernen/2e64d0a499de9d3d82affe8faf1a5b491d3e1978739d225bd360f6649c0934a8.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m12-l01-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Bis zwölf. 请对照听力原文。"
+      },
+      "transcript": [
+        "Heute ist das kleine Becken von acht bis zwölf geöffnet. Das große Becken bleibt bis siebzehn Uhr offen."
+      ]
+    },
+    {
+      "id": "m12-l01-lh2",
+      "type": "listen",
+      "prompt": "Bis wann kann man im kleinen Becken schwimmen?",
+      "options": [
+        {
+          "text": "Bis vierzehn."
+        },
+        {
+          "text": "Bis neunzehn."
+        },
+        {
+          "text": "Bis zwanzig."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/9bd298d66a60c2956ea661f1e983d32e008aa212077646f83abb4c70e7e69916.wav",
+        "slow": "medien/lernen/69b235f9794c21dfd17a56468a23bbf8dccb4745e0152411ea72cb5da96898ff.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m12-l01-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Bis vierzehn. 请对照听力原文。"
+      },
+      "transcript": [
+        "Wegen eines Kurses schließt das kleine Becken heute schon um vierzehn Uhr. Das große bleibt bis neunzehn Uhr offen."
+      ]
+    },
+    {
+      "id": "m12-l01-lr2",
+      "type": "choice",
+      "prompt": "Was machen Sie vor dem Hören?",
+      "options": [
+        {
+          "text": "Den Text schreiben."
+        },
+        {
+          "text": "Die Frage lesen."
+        },
+        {
+          "text": "Eine Antwort wählen."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m12-l01-lr2",
+      "skill": "read",
+      "passage": "Anleitung: Lesen Sie zuerst die Frage. Hören Sie danach den Text. Wählen Sie dann eine Antwort.",
+      "feedback": {
+        "zh": "正确答案：Die Frage lesen. 请对照阅读材料。"
+      }
+    }
+  ]
+}

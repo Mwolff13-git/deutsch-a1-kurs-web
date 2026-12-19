@@ -1,0 +1,102 @@
+{
+  "id": "extra-m12-l04-request-response",
+  "title": "Wie reagierst du auf eine Bitte?",
+  "zh": "你怎么回应请求？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m12-l04-request-response-1",
+      "type": "choice",
+      "prompt": "Du möchtest helfen. Welche Antwort passt zur Bitte?",
+      "zh": "你愿意帮忙。哪句回答符合对方的请求？",
+      "options": [
+        {
+          "text": "Ja, ich mache es zu."
+        },
+        {
+          "text": "Ja, gern. Ich mache es auf."
+        },
+        {
+          "text": "Ja, hier bitte."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "一位朋友坐在你旁边。\n请打开窗户。",
+      "title": "Wie reagierst du auf eine Bitte?",
+      "titleZh": "你怎么回应请求？",
+      "sourceId": "m12-l04",
+      "skill": "read",
+      "passage": "Eine Freundin sitzt neben dir im Zimmer.\nBitte öffne das Fenster.",
+      "feedback": {
+        "de": "Aufmachen heißt öffnen. „Es“ steht für das Fenster. „Öffne“ ist die du-Form.",
+        "zh": "aufmachen 是打开。es 指窗户。öffne 是对熟人用的 du 命令式。"
+      }
+    },
+    {
+      "id": "extra-m12-l04-request-response-2",
+      "type": "choice",
+      "prompt": "Du möchtest helfen. Welche Antwort passt zur Bitte?",
+      "zh": "你愿意帮忙。哪句回答符合对方的请求？",
+      "options": [
+        {
+          "text": "Ja, ich mache sie zu."
+        },
+        {
+          "text": "Ja, ich mache sie auf."
+        },
+        {
+          "text": "Ja, hier bitte."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "你站在敞开的门旁，一位客人礼貌地对你说：\n您能把门关上吗？",
+      "title": "Wie reagierst du auf eine Bitte?",
+      "titleZh": "你怎么回应请求？",
+      "sourceId": "m12-l04",
+      "skill": "read",
+      "passage": "Du stehst an der offenen Tür. Ein Gast spricht dich höflich an.\nKönnen Sie bitte die Tür schließen?",
+      "feedback": {
+        "de": "Zumachen heißt schließen. „Sie“ in der Bitte ist höflich. „sie“ in der Antwort meint die Tür.",
+        "zh": "zumachen 是关上。请求中的 Sie 是敬称“您”，回答中的 sie 指门。"
+      }
+    },
+    {
+      "id": "extra-m12-l04-request-response-3",
+      "type": "choice",
+      "prompt": "Du möchtest helfen. Welche Antwort passt zur Bitte?",
+      "zh": "你愿意帮忙。哪句回答符合对方的请求？",
+      "options": [
+        {
+          "text": "Ja, ich mache das Fenster auf."
+        },
+        {
+          "text": "Ja, ich mache die Tür zu."
+        },
+        {
+          "text": "Ja, hier bitte."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "吃饭时，盐就在你面前，但你的朋友够不着。\n能把盐递给我吗？",
+      "title": "Wie reagierst du auf eine Bitte?",
+      "titleZh": "你怎么回应请求？",
+      "sourceId": "m12-l04",
+      "skill": "read",
+      "passage": "Beim Essen steht das Salz direkt vor dir. Dein Freund kann es nicht erreichen.\nKann ich bitte das Salz haben?",
+      "feedback": {
+        "de": "Du reichst deinem Freund das Salz und sagst „Hier bitte“. Er bittet dich, es ihm zu geben.",
+        "zh": "你把盐递给朋友，同时说“给你”。他是在请你递盐。"
+      }
+    }
+  ]
+}
