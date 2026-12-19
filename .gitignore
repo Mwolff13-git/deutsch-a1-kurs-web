@@ -3,3 +3,4 @@ node_modules/
 *.private.tsv
 /qa-local/
 /build/
+*.private.mjs

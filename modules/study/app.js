@@ -19,14 +19,19 @@ function parts(){
 function directory(area,move){
   const h=dual('h2',...labels[area]);const pane=node('section',null,'panel study-area');const ul=node('ul',null,'study-list');
   const label=dual('label','Thema suchen','搜索主题','study-field');const input=node('input');input.type='search';label.append(input);
+  const categories={all:['Alle','全部'],modul:['Themenmodule','主题模块'],kurs:['A1-Lektionen','A1 课程'],wissen:['Wortschatz','词汇'],extra:['Weitere Übungen','更多练习'],pruefung:['Prüfungstraining','考试练习']};
+  const classOf=s=>s.track||(/^module-/.test(s.id)?'modul':/^(course|a1)-/.test(s.id)?'kurs':/^vocab-/.test(s.id)?'wissen':/^exam-/.test(s.id)?'pruefung':'extra');
+  const group=node('select');const groupLabel=dual('label','Bereich','学习类别','study-field');groupLabel.append(group);
+  for(const [id,[de,zh]] of Object.entries(categories)){if(id==='all'||catalogue.some(s=>s.area===area&&classOf(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}}
+
   const counter=node('p');counter.setAttribute('aria-live','polite');
   function draw(){
-    const found=findSets(catalogue,area,input.value);ul.replaceChildren();
+    const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||group.value==='all'||classOf(s)===group.value);ul.replaceChildren();
     for(const s of found){const li=node('li'),a=link(s.title,s.zh,'#'+area+'/'+s.id);
       a.append(dual('small',s.count+' Einträge',s.count+' 项'));li.append(a);ul.append(li);}
     counter.textContent=found.length?String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
   }
-  input.addEventListener('input',draw);draw();pane.append(h,label,counter,ul);page.replaceChildren(pane);if(move)focus(h);
+  input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h,label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);page.replaceChildren(pane);if(move)focus(h);
 }
 function mediaFig(e){
   const path=assetURL(typeof e.image==='string'?e.image:e.image?.path);if(!path)return null;
@@ -36,11 +41,12 @@ function item(area,set,entries,k,move){
   const i=Math.max(0,entries.findIndex(e=>e.id===k)),e=entries[i];
   const view=node('section',null,'study-area');const panel=node('article',null,'panel');const h=dual('h2',set.title,set.zh,'study-set-title');
   const header=node('div',null,'study-toolbar');header.append(link('Alle Themen','所有主题','#'+area),dual('span',(i+1)+' / '+entries.length,'进度','counter'));
-  const lead=node('p',e.prompt,'phrase study-answer');view.append(header,h,panel);panel.append(lead);
+  const lead=node('p',e.prompt,'phrase study-answer');view.append(header,h,panel);const tips=e.type==='listen'?null:wordTips(e.words,screen,e.prompt);panel.append(tips?.inline?tips.el:lead);if(e.ipa)panel.append(node('p',e.ipa,'study-ipa'));
   if(e.zh){const tr=node('p',e.zh,'hint study-answer');tr.lang='zh-Hans';panel.append(tr);}
+  if(e.readingFallback)panel.append(dual('p','Lesefassung: Dieses Hörbeispiel steht noch nicht bereit.','阅读版：此听力音频暂不可用。','hint'));
   const img=mediaFig(e);if(img)panel.append(img);
   if(e.passage&&e.type!=='listen')panel.append(dual('p',e.passage,e.passageZh,'study-answer'));
-  const tips=e.type==='listen'?null:wordTips(e.words,screen);if(tips)panel.append(tips);
+  if(tips&&!tips.inline)panel.append(tips.el);
   let unlock=()=>{};
   const audio=audioControl(e.audio,screen,()=>unlock());
   if(audio)panel.append(audio);

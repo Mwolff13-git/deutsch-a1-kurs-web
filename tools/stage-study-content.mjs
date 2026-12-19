@@ -3,9 +3,9 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {validateSet,validateCatalogue} from '../modules/study/model.js';
 const fields={
-  set:['id','title','zh','area','topic'],
-  entry:['id','type','prompt','zh','words','options','correct','answers','solution','audio','image','imageAlt','sourceType','passageZh','solutionZh','examples','orders','title','titleZh','criteriaZh','sourceId','catalog','skill','passage','help','helpZh','feedback','fields','model','criteria','pairs','transcript'],
-  word:['text','zh','ipa','audio'],option:['text','zh','feedback'],form:['label','zh','multiline','hint','sample','answers'],pair:['left','right'],note:['de','zh']
+  set:['id','title','zh','area','topic','track'],
+  entry:['id','type','prompt','zh','words','options','correct','answers','solution','audio','image','imageAlt','ipa','sourceType','passageZh','solutionZh','examples','orders','title','titleZh','criteriaZh','sourceId','catalog','skill','readingFallback','passage','help','helpZh','feedback','fields','model','criteria','pairs','transcript'],
+  word:['text','zh','ipa','audio','start'],option:['text','zh','feedback'],form:['label','zh','multiline','hint','sample','answers'],pair:['left','right'],note:['de','zh']
 };
 const copy=(o,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(o,k)).map(k=>[k,o[k]]));
 const idsPattern=/^[a-z0-9][a-z0-9._-]{0,127}$/i;
@@ -23,7 +23,7 @@ function lookup(map,value,kind){
 }
 function audioData(o,map){
   const aud=/\.(?:ogg|wav|mp3|m4a)$/i,normal=lookup(map,typeof o==='string'?o:o?.normal,aud),slow=lookup(map,o?.slow,aud);
-  return normal?{normal,...(slow?{slow}:{})}:undefined;
+  return normal?{normal,...(slow?{slow}:{}),...(o?.slowRate>=0.65&&o?.slowRate<=1?{slowRate:o.slowRate}:{})}:undefined;
 }
 function transform(e,map){
   const next=copy(e,fields.entry);
@@ -56,8 +56,13 @@ export function stage(docs,map={},approval={},publicMode=false){
         if((raw.audio&&!e.audio)||e.type==='listen'&&!e.audio)missingAudio++;
         if(raw.image&&!e.image)missingImage++;
         if(publicMode&&(e.type==='listen'&&!e.audio || raw.image&&!e.image)){
-          withheld.push({set:candidate.id,id:raw.id,reason:e.type==='listen'&&!e.audio?'required-audio-unavailable':'required-image-unavailable'});
-          continue;
+          const script=Array.isArray(e.transcript)?e.transcript.filter(t=>typeof t==='string').join('\n'):e.transcript;
+          if(e.type==='listen'&&!e.audio&&!raw.image&&typeof script==='string'&&script.trim()&&(e.options?.length||e.answers?.length)){
+            e.type=e.options?.length?'choice':'text';e.passage=script;e.readingFallback=true;delete e.transcript;
+          }else{
+            withheld.push({set:candidate.id,id:raw.id,reason:e.type==='listen'&&!e.audio?'required-audio-unavailable':'required-image-unavailable'});
+            continue;
+          }
         }
         for(const a of [e.audio,...(e.words??[]).map(w=>w.audio)])if(a){usedPaths.add(a.normal);if(a.slow)usedPaths.add(a.slow);}
         if(e.image)usedPaths.add(e.image.path);

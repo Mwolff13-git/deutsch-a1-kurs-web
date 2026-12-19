@@ -15,3 +15,10 @@ test('explicit media paths are reused and outside assets rejected',()=>{
  assert.equal(r.report.entries,2);assert.equal(r.usedPaths.length,1);assert.equal(r.sets[0].payload.entries[1].audio.normal,map['private.ogg']);
  assert.equal(stage(data([card]),{'private.ogg':'medien/lernen/../priv.wav'},rights,true).usedPaths.length,0);
 });
+
+test('absent sound can become an honestly labelled reading version only with source transcript',()=>{
+ const r=stage(data([{...listen,transcript:['Originaler Hörtext.']}]),{},rights,true);
+ const transformed=r.sets[0].payload.entries[0];
+ assert.equal(transformed.type,'choice');assert.equal(transformed.passage,'Originaler Hörtext.');
+ assert.equal(transformed.readingFallback,true);assert.equal('transcript' in transformed,false);
+});

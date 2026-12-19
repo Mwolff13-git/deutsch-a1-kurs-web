@@ -24,3 +24,8 @@
 .study-audio [role=status]:empty{display:none}
 .study-audio audio{display:none}
 .study-area summary{cursor:pointer;min-height:44px;padding:.5rem .25rem}
+
+.study-inline-words{white-space:pre-wrap;overflow-wrap:anywhere}
+.study-inline-words .study-word{display:inline-block;vertical-align:baseline}
+.study-inline-words .study-word-button{font-weight:inherit;font-size:inherit;padding:.125rem .4rem}
+.study-inline-words .study-word-tip{font-size:1rem;font-weight:400;white-space:normal}

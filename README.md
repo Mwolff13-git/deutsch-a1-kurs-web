@@ -12,6 +12,6 @@ Eigenständige statische Webseite mit deutschen Inhalten und chinesischer Hilfe.
 
 ## Prüfen und bearbeiten
 
-`npm test` prüft Aufgabentypen und Inhaltsgrenzen. `npm run check` prüft die gebaute Seite und ihre lokalen Medienverweise. `npm run test:browser` benötigt Playwright plus Chromium oder Edge.
+`npm test` prüft Aufgabentypen und Inhaltsgrenzen. `npm run check` prüft die gebaute Seite und ihre lokalen Medienverweise. `npm run test:browser` verwendet Chromium oder Edge über die eingebaute DevTools-Schnittstelle (`EDGE_PATH` bei abweichendem Installationsort).
 
 Eine Vorlage liegt unter `inhalte/_vorlagen/set.json`. Eine neue Karte oder Übung wird in einer Themendatei ergänzt; danach den Zähler im Katalog anpassen. Nur neue Aufgabentypen brauchen JavaScript. Quellen für den Import bleiben getrennt: `tools/stage-study-content.mjs` übernimmt für einen öffentlichen Build nur explizit freigegebene Sets und aufgelöste lokale Medien. Android-Backups, Zugangsdaten und ungeklärte Originalquellen bleiben außerhalb dieses Repos.

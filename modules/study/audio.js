@@ -13,13 +13,14 @@ export function audioControl(audio, dispose, onEnd=()=>{}){
   function play(speed){
     stop();const current=playback;const src=speed==='slow'&&slow?slow:normal;
     if(player.src!==src)player.src=src;
-    player.playbackRate=speed==='slow'&&!slow?0.82:1;
+    player.playbackRate=speed==='slow'?(audio?.slowRate??(slow?1:0.82)):1;
     eligible=speed==='normal';
     Promise.resolve(player.play()).then(()=>{if(active&&current===playback)status.textContent='Audio läuft. · 正在播放。';})
       .catch(()=>{if(active&&current===playback){eligible=false;status.textContent='Audio konnte nicht abgespielt werden. · 无法播放音频。';}});
   }
   controls.append(btn('Anhören','播放',()=>play('normal')),btn('Langsam','慢速播放',()=>play('slow')),btn('Stopp','停止',()=>{stop();status.textContent='Gestoppt. · 已停止。';}));
   player.addEventListener('ended',()=>{if(active&&player.ended){status.textContent='Audio beendet. · 播放完毕。';if(eligible)onEnd();eligible=false;}});
+  for(const event of ['seeking','abort','emptied','ratechange'])player.addEventListener(event,()=>{if(event==='seeking'||(event==='ratechange'&&player.playbackRate!==1))eligible=false;});
   player.addEventListener('error',()=>{eligible=false;if(active)status.textContent='Audio konnte nicht geladen werden. · 无法加载音频。';});
   function hide(){if(document.hidden)stop();}
   // Stop another player on the same page when a new clip starts.
