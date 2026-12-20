@@ -110,3 +110,16 @@ svg:active{cursor:grabbing}
 #nearby-choices ul{list-style:none;padding:0;margin:0 0 .45rem;display:grid;gap:.35rem}
 #nearby-choices button{min-height:44px}
 #nearby-choices li button{width:100%;text-align:start;overflow-wrap:anywhere}
+
+.course-catalog{border:1px solid var(--border);border-radius:.8rem;padding:.6rem .8rem;margin-block:1rem}
+.course-catalog summary{min-height:44px;cursor:pointer;overflow-wrap:anywhere;padding:.55rem .1rem}
+.course-catalog>summary{font-weight:750;font-size:1.15rem}
+.course-catalog .zh{display:block}
+.course-catalog small{display:block;color:var(--muted);margin:.2rem 0 0}
+.course-catalog-group,.course-collection-list details{border:1px solid var(--border);border-radius:.55rem;padding:.25rem .6rem;margin:.4rem 0;background:var(--panel)}
+.course-collection-list{list-style:none;padding:0}
+.course-entry-list{padding-inline-start:1.25rem;margin:.35rem 0}
+.course-entry-list a{display:block;min-height:44px;overflow-wrap:anywhere;padding:.4rem 0;color:var(--accent)}
+.course-catalog input{color:inherit;background:#202a40;border:1px solid var(--border);border-radius:.5rem;font:inherit;padding:.55rem .75rem;min-height:44px;display:block;width:100%;max-width:26rem}
+.course-catalog label{display:block}
+.catalog-node-link{display:block;margin-top:.6rem}

@@ -109,7 +109,8 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{}){
 function item(area,set,entries,k,move){
   const i=Math.max(0,entries.findIndex(e=>e.id===k)),e=entries[i];
   const view=node('section',null,'study-area');const panel=node('article',null,'panel');const h=dual('h2',set.title,set.zh,'study-set-title');
-  const header=node('div',null,'study-toolbar');header.append(link('Alle Themen','所有主题','#'+area),dual('span',(i+1)+' / '+entries.length,'进度','counter'));
+  view.dataset.courseSet=set.id;view.dataset.courseEntry=e.id;
+  const header=node('div',null,'study-toolbar');header.append(link('Alle Themen','所有主题','#'+area),link('Kursinhalte im Lernnetz','学习网络课程目录','./faehigkeiten-baum.html#alle-kursinhalte'),dual('span',(i+1)+' / '+entries.length,'进度','counter'));
   view.append(header,h,panel);
   const p=node('p',null,'hint');
   const state=(result)=>{p.textContent=({learned:'Gelernt · 已学习',correct:'Richtig gelöst · 已答对',reviewed:'Selbst geprüft · 已自查',attempted:'Geübt · 已练习'})[result]??'';};

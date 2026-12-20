@@ -1,3 +1,4 @@
+import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz13-gesten1';
 import {readGraphContext,writeGraphContext} from './skill-network-context.js?v=netz12-design1';
 import {placeGraphLabels} from './skill-network-labels.js?v=netz13-spacing1';
@@ -205,6 +206,11 @@ function select(id, savedView = null){
    const anchor=renderBilingual(detail,'a',n.kind==='hub'?['Lernzweig öffnen','打开学习分支']:['Übung öffnen','打开练习']);
    anchor.href='./'+n.href;anchor.className='open-step';
  }
+ if(n.kind==='root'||n.kind==='hub'){
+   const catalogueLink=renderBilingual(detail,'button',n.group?['Kursinhalte dieses Lernzweigs','此分支的课程内容']:['Alle Kursinhalte','全部课程内容']);
+   catalogueLink.type='button';catalogueLink.className='catalog-node-link';
+   catalogueLink.addEventListener('click',()=>void courseCatalog.open(n.group));
+ }
  const sections=[
    ['before',['Empfohlen davor','建议先学']],
    ['after',['Empfohlen danach','建议接着学']],
@@ -327,6 +333,7 @@ function finishPointer(e,cancel=false){
 }
 svg.addEventListener('pointerup',e=>finishPointer(e));
 for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>finishPointer(e,true));
+const courseCatalog=mountCourseCatalog({network,add,bilingual:renderBilingual});
 const restored=readGraphContext(byId);
 if(restored){crossOnly.checked=restored.cross;groupPick.value=restored.group;repopulate(restored.group);select(restored.selected,restored.view);}
 else focusGroup('');
