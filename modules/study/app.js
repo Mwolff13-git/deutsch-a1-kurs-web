@@ -1,7 +1,7 @@
 import {validateCatalogue,validateSet,findSets,idOK} from './model.js';
 import {readJSON,assetURL} from './assets.js';
 import {node,dual,btn,focus,reveal} from './components.js';
-import {getProgress,saveProgress} from './progress.js';
+import {getProgress,saveProgress,readPerformance,starRating} from './progress.js?v=stars1';
 import {audioControl} from './audio.js';
 import {wordTips} from './words.js';
 import {exercise} from './exercise.js';
@@ -16,6 +16,16 @@ function parts(){
   const [area,id,key]=location.hash.slice(1).split('/');
   return {area:area==='ueben'?'ueben':'lernweg',id:idOK.test(id??'')?id:null,key:idOK.test(key??'')?key:null};
 }
+function ratingBadge(score){
+  const {correct,checked,stars}=starRating(score);
+  const row=node('small',null,'study-rating');row.dataset.stars=String(stars);
+  const icons=node('span','★'.repeat(stars)+'☆'.repeat(5-stars),'study-rating-icons');
+  icons.setAttribute('aria-hidden','true');
+  row.append(icons,dual('span',
+    checked?stars+'/5 Sterne: '+correct+' von '+checked+' richtig':'Noch nicht bewertet',
+    checked?stars+'/5 星：'+checked+' 题中答对 '+correct+' 题':'尚未评分'));
+  return row;
+}
 function directory(area,move){
   const h=dual('h2',...labels[area]);const pane=node('section',null,'panel study-area');const ul=node('ul',null,'study-list');
   const label=dual('label','Thema suchen','搜索主题','study-field');const input=node('input');input.type='search';label.append(input);
@@ -24,14 +34,16 @@ function directory(area,move){
   const group=node('select');const groupLabel=dual('label','Bereich','学习类别','study-field');groupLabel.append(group);
   for(const [id,[de,zh]] of Object.entries(categories)){if(id==='all'||catalogue.some(s=>s.area===area&&classOf(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}}
 
+  const ratings=area==='lernweg'?readPerformance(storage):null;
   const counter=node('p');counter.setAttribute('aria-live','polite');
   function draw(){
     const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||group.value==='all'||classOf(s)===group.value);ul.replaceChildren();
     for(const s of found){const li=node('li'),a=link(s.title,s.zh,'#'+area+'/'+s.id);
-      a.append(dual('small',s.count+' Einträge',s.count+' 项'));li.append(a);ul.append(li);}
+      a.append(dual('small',s.count+' Einträge',s.count+' 项'));
+      if(ratings)a.append(ratingBadge(ratings.get(s.id)));li.append(a);ul.append(li);}
     counter.textContent=found.length?String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
   }
-  input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h,label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);page.replaceChildren(pane);if(move)focus(h);
+  input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);if(ratings)pane.append(dual('p','Sterne zeigen den Anteil richtiger Antworten bei geprüften Aufgaben. Pro Aufgabe zählt das letzte Ergebnis.','星级根据已批改题目的正确率计算，每题以最近一次结果为准。','hint study-rating-help'));pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);page.replaceChildren(pane);if(move)focus(h);
 }
 function mediaFig(e){
   const path=assetURL(typeof e.image==='string'?e.image:e.image?.path);if(!path)return null;

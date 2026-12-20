@@ -36,3 +36,7 @@
 .study-writing-goals h3,.study-writing-goals ul{margin:.25rem 0}
 .study-field-note:empty{display:none}
 .study-field input[aria-invalid=true],.study-field textarea[aria-invalid=true]{border-color:#ffb4ab}
+
+.study-list .study-rating{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .55rem;margin-top:.25rem}
+.study-rating-icons{color:#ffd878;letter-spacing:.12em;white-space:nowrap;font-size:1.1em}
+.study-rating-help{margin:.35rem 0 .8rem}
