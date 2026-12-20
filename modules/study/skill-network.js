@@ -1,5 +1,6 @@
+import {pickBaseZoomTarget,focusNames} from './skill-network-exact-focus.js?v=netz24';
 import {sequenceFor,searchCourse} from './skill-network-workflow.js?v=netz23';
-import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz23';
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz24';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
@@ -41,7 +42,7 @@ let picked='a1-root',view={x:0,y:0,z:1},canSaveContext=false;
 let labelled=new Set(),focusedLabels=false;
 const displayTitles=new Map(), titleRequests=new Set();
 function namedNode(node){
- const [de,zh]=displayTitles.get(node.id)??guidanceTitle(node);
+ const [de,zh]=focusNames[node.id]??displayTitles.get(node.id)??guidanceTitle(node);
  const titleZH=node.position?('第 '+node.position+' 步 · '+(byId.get(node.group)?.title?.[1]??'')):'';
  return [de,zh||titleZH];
 }
@@ -150,18 +151,39 @@ function paint(){
  emphasizeMapLinks();
  paintLabels();
 }
-function enterCourseZoom(group=null,clientAnchor=null){
- closeNearby();
+function zoomCandidates(atView=view){
+ const matrix=layers.getScreenCTM();if(!matrix)return [];
+ const k=spreadAt(atView.z);
+ return nodes.filter(n=>labelled.has(n.id)&&(n.position||n.kind==='hub')).map(n=>{
+   const p=spreadPoint(n,k);
+   return {id:n.id,x:matrix.a*p.x+matrix.c*p.y+matrix.e,y:matrix.b*p.x+matrix.d*p.y+matrix.f};
+ });
+}
+function zoomTarget(point=null){
+ const candidates=zoomCandidates(),el=point&&document.elementFromPoint(point.x,point.y);
+ const direct=el&&(labelAt(el)??idByNode.get(el.closest('.graph-node')));
+ return pickBaseZoomTarget(point,candidates,{direct,selected:picked});
+}
+let transitionView=null,pinchTarget=null;
+function enterCourseZoom(group=null,clientAnchor=null,exact=null,prior=view){
+ closeNearby();transitionView={...prior};
  zoomReadout.classList.add('zoom-course-active');
  for(const id of pointers){gesture.end(id,{x:0,y:0},{cancel:true});starts.delete(id)}
  pointers.clear();livePoints.clear();
  const r=svg.getBoundingClientRect();
- courseZoom.open(group,null,{anchor:clientAnchor?{x:clientAnchor.x-r.left,y:clientAnchor.y-r.top}:null});
+ const n=byId.get(exact),anchor=clientAnchor?{x:clientAnchor.x-r.left,y:clientAnchor.y-r.top}:null;
+ if(n?.position){courseZoom.openSkill(n.id,{anchor});return;}
+ courseZoom.open(n?.kind==='hub'?n.id:group,null,{anchor});
 }
 function zoom(factor){
  if(courseZoom.isOpen()){if(factor>1)courseZoom.zoomAt();else courseZoom.back();return;}
  const target=view.z*factor;
- if(factor>1&&target>=4){enterCourseZoom(zoomBranch(network,picked,view));return;}
+ if(factor>1&&target>=4){
+   const exact=zoomTarget();
+   const dot=zoomCandidates().find(n=>n.id===exact),r=svg.getBoundingClientRect();
+   const anchor=dot&&dot.x>=r.left&&dot.x<=r.right&&dot.y>=r.top&&dot.y<=r.bottom?dot:null;
+   enterCourseZoom(zoomBranch(network,picked,view),anchor,exact);return;
+ }
  view.z=Math.max(.75,Math.min(4,target));paint();saveContext();
 }
 function focusGroup(id){
@@ -354,6 +376,8 @@ choices.addEventListener('change',()=>{const n=byId.get(choices.value);if(n?.pos
 document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.28));
 document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
 routeToggle.addEventListener('change',()=>{
+ const skill=courseZoom.currentSkill();
+ if(skill&&routeToggle.checked){crossOnly.checked=false;select(skill);return;}
  const scope=courseZoom.currentGroup();
  if(routeToggle.checked&&crossOnly.checked)crossOnly.checked=false;
  if(scope&&byId.has(scope)){focusGroup(scope);return;}
@@ -432,6 +456,8 @@ svg.addEventListener('pointerdown',e=>{
  const p=point(e), node=idByNode.get(e.target.closest('.graph-node'));
  starts.set(e.pointerId,{point:p,node,label:labelAt(e.target),edge:edgeByHit.get(e.target)});
  pointers.add(e.pointerId);livePoints.set(e.pointerId,p);
+ if(pointers.size===1)pinchTarget=null;
+ if(pointers.size===2){const [a,b]=livePoints.values();pinchTarget=zoomTarget({x:(a.x+b.x)/2,y:(a.y+b.y)/2});}
  gesture.begin(e.pointerId,p);
  try{svg.setPointerCapture(e.pointerId);}catch{/* still handles events over the map */}
 });
@@ -441,8 +467,15 @@ svg.addEventListener('pointermove',e=>{
  const next=gesture.move(e.pointerId,point(e),view,svg.getBoundingClientRect());
  if(next!==view){
    const deepen=pointers.size===2&&view.z<4&&next.z>=4;
+   const previous=view;
+   let pivot=null,exact=null;
+   if(deepen){const [a,b]=livePoints.values();pivot={x:(a.x+b.x)/2,y:(a.y+b.y)/2};exact=pinchTarget??zoomTarget(pivot);}
    closeNearby();view=next;paint();
-   if(deepen){const [a,b]=livePoints.values();saveContext();enterCourseZoom(zoomBranch(network,picked,view),{x:(a.x+b.x)/2,y:(a.y+b.y)/2});}
+   if(deepen){
+     const dot=zoomCandidates().find(n=>n.id===exact),r=svg.getBoundingClientRect();
+     const anchor=dot&&dot.x>=r.left&&dot.x<=r.right&&dot.y>=r.top&&dot.y<=r.bottom?dot:pivot;
+     enterCourseZoom(zoomBranch(network,picked,view),anchor,exact,previous);
+   }
  }
 });
 function finishPointer(e,cancel=false){
@@ -455,7 +488,7 @@ function finishPointer(e,cancel=false){
 }
 svg.addEventListener('pointerup',e=>finishPointer(e));
 for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>finishPointer(e,true));
-const courseZoom=mountCourseZoom({network,host:document.querySelector('#zoom-course'),graph:svg,base:layers,zoomReadout:zoomReadout,bilingual:renderBilingual,add,onExit:()=>{zoomReadout.classList.remove('zoom-course-active');if(view.z>=4)view.z=3.65;paint();saveContext()}});
+const courseZoom=mountCourseZoom({network,host:document.querySelector('#zoom-course'),graph:svg,base:layers,zoomReadout:zoomReadout,skillName:namedNode,bilingual:renderBilingual,add,onExit:()=>{zoomReadout.classList.remove('zoom-course-active');if(transitionView){view=transitionView;transitionView=null;}else if(view.z>=4)view.z=3.65;paint();saveContext()}});
 document.querySelector('#zoom-courses').addEventListener('click',()=>{
  closeNearby();zoomReadout.classList.add('zoom-course-active');courseZoom.switchView(zoomBranch(network,picked,view));
 });

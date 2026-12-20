@@ -50,6 +50,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  function node(data,p,index,hub=false){
    const tag=data.href?'a':'g';
    const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':data.title.join(' · ')+(hub?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
+   if(data.relation)g.dataset.courseRelation='related';
    if(data.id===marked)g.classList.add('course-map-found');
    if(data.href)g.setAttribute('href',data.href);else g.dataset.mapCourseChild=hub?'':data.id;
    const lines=wrap(data.title[0],p.w,'de'),zh=wrap(data.title[1]??'',p.w,'zh-Hans');
@@ -91,7 +92,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    layer.replaceChildren();hints.textContent='';
    for(const [i,p] of positions.entries()){
      const d=(p.y<root.y?-1:1)*Math.max(16,Math.abs(p.y-root.y)*.57);
-     svg(layer,'path',{class:'course-map-edge',d:`M ${root.x} ${root.y} C ${root.x} ${root.y+d}, ${p.x} ${p.y-d}, ${p.x} ${p.y}`,'aria-hidden':'true'});
+     svg(layer,'path',{class:'course-map-edge'+(children[i].relation?' course-map-related':''),d:`M ${root.x} ${root.y} C ${root.x} ${root.y+d}, ${p.x} ${p.y-d}, ${p.x} ${p.y}`,'aria-hidden':'true'});
    }
    node(item,root,0,true);
    children.forEach((child,i)=>node(child,positions[i],i));

@@ -1,4 +1,5 @@
-import {mountInMap} from './skill-network-course-detail-map.js?v=netz23';
+import {authoredRelated} from './skill-network-exact-focus.js?v=netz24';
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz24';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
@@ -9,15 +10,18 @@ const level={
  alias:['Verknüpfte Sammlungen','关联主题集合'],collection:['Einträge oder Teilbereiche','条目或分组'],
  page:['Einzelne Karten und Übungen','单张学习卡与练习']
 };
-export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,add,onExit}){
+export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,bilingual,add,onExit}){
  const breadcrumbs=host.querySelector('.zoom-course-crumbs'), title=host.querySelector('h3');
  const canvas=host.querySelector('.zoom-course-canvas'), status=host.querySelector('.zoom-course-status');
- const toggle=document.querySelector('#zoom-courses');
+ const toggle=document.querySelector('#zoom-courses'),crossButton=document.querySelector('#skill-related-toggle');
+ const skills=new Map(network.nodes.filter(n=>n.position).map(n=>[n.id,n]));
+ let skillId=null,skillStack=[],related=false;
+ crossButton.addEventListener('click',()=>{related=!related;save();void draw();});
  let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false,mode='map',highlight=null;
  let stopEdges=()=>{};
  const pending=new Map();
  const inMap=mountInMap(graph,base,{
-   choose:id=>pathTo([...ids,id],{anchor:inMap.anchorOf(id)}),back,openEntry:()=>{afterEntry=true;save()},zoomAt
+   choose:id=>choose(id,inMap.anchorOf(id)),back,openEntry:()=>{afterEntry=true;save()},zoomAt
  });
  function showMode(){
    const list=active&&mode==='list';
@@ -32,7 +36,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
  }
 
  const save=()=>{
-   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry,mode,highlight}));}catch{/* optional */}
+   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry,mode,highlight,skillId,skillStack,related}));}catch{/* optional */}
  };
  const setStatus=(de='',zh='')=>{status.textContent=[de,zh].filter(Boolean).join(' · ');};
  function load(){
@@ -59,6 +63,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
  function addNode(parent,item,{select=null,role='child',index=0,parentId=''}={}){
    const action=add(parent,item.href?'a':'button',null,'zoom-branch-node zoom-branch-'+role);
    action.dataset.courseNode=item.id;
+   if(item.relation)action.dataset.courseRelation='related';
    if(parentId)action.dataset.parentNode=parentId;
    if(item.href){
      action.href=item.href;action.dataset.zoomEntry=item.id;
@@ -83,7 +88,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
    root.firstElementChild.setAttribute('aria-label',parent.title.join(' · ')+' · Eine Ebene zurück · 返回上一级');
    const list=add(surface,'ul',null,'zoom-branch-children');
    const points=items.map((child,index)=>addNode(add(list,'li'),child,{
-     index,parentId:parent.id,select:()=>pathTo([...pathIds,child.id])
+     index,parentId:parent.id,select:()=>skillId?choose(child.id):pathTo([...pathIds,child.id])
    }));
    stopEdges=mountBranchEdges(surface,hub,points);
    const siblings=path.at(-2)?.children.filter(n=>n.id!==parent.id);
@@ -98,12 +103,34 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
    setStatus(...text);
    button(status,['Erneut laden','重新加载'],fn);
  }
+ function choose(id,anchor=null){
+   if(!skillId){pathTo([...ids,id],{anchor});return;}
+   if(!skills.has(id))return;
+   skillStack.push(skillId);skillId=id;afterEntry=false;save();void draw(false,anchor);
+ }
+ function drawSkill(focus,anchor){
+   const n=skills.get(skillId), neighbours=authoredRelated(network,n.id);
+   const item={id:n.id,title:skillName(n)};
+   const items=[{id:'open-'+n.id,title:['Übung öffnen','打开练习'],href:'./'+n.href},...(related?neighbours.map(p=>({
+     id:p.id,title:skillName(p),relation:true
+   })):[])];
+   crossButton.hidden=!neighbours.length;
+   crossButton.setAttribute('aria-pressed',String(related));
+   crossButton.textContent=related?'Querverbindungen ausblenden · 隐藏关联':'Querverbindungen zeigen · 显示关联';
+   title.textContent=item.title.join(' · ');
+   zoomReadout.textContent='Lernschritt im Fokus · 学习步骤';
+   setStatus('Lernschritt im Fokus','学习步骤');
+   button(breadcrumbs,['Zum selben Knoten im Netz','在学习网络中查看此节点'],switchView);
+   if(mode==='list')drawBranch([item],items);else inMap.show(item,items,{path:'skill:'+n.id,anchor,focus});
+ }
  async function draw(focus=false,anchor=null){
    const version=++serial;
    stopEdges();canvas.replaceChildren();canvas.scrollTop=0;
    breadcrumbs.replaceChildren();title.textContent='Kursinhalte · 课程内容';
    setStatus('Inhalte laden …','正在加载内容…');
    if(focus&&mode==='list')title.focus({preventScroll:true});
+   if(skillId){drawSkill(focus,anchor);return;}
+   crossButton.hidden=true;
    try{
      const root=await load();
      if(!active||version!==serial)return;
@@ -137,12 +164,17 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
    mode=view;highlight=found;showMode();
    save();void draw(focus,anchor);
  }
+ function openSkill(id,{anchor=null,view='map',stack=[],showRelated=false}={}){
+   if(!skills.has(id)||active)return;
+   active=true;ids=[];skillId=id;skillStack=stack.filter(x=>skills.has(x));related=showRelated;
+   afterEntry=false;mode=view;highlight=null;showMode();save();void draw(false,anchor);
+ }
  function close(){
    if(!active)return;
    active=false;serial++;stopEdges();showMode();
-   ids=[];highlight=null;afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
+   ids=[];highlight=null;skillId=null;skillStack=[];related=false;crossButton.hidden=true;afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
- function back(){if(ids.length)pathTo(ids.slice(0,-1));else close();}
+ function back(){if(skillId&&skillStack.length){skillId=skillStack.pop();save();void draw();}else if(ids.length)pathTo(ids.slice(0,-1));else close();}
  function zoomAt(point){
    if(!active)return;
    if(mode==='map'){
@@ -155,7 +187,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
      const focus=document.activeElement?.closest('[data-map-course-child]'), at=point&&document.elementFromPoint(x,y)?.closest('[data-map-course-child]');
      const dist=n=>{const p=n.querySelector('circle').getBoundingClientRect();return Math.hypot(x-p.left-p.width/2,y-p.top-p.height/2)};
      const next=(points.includes(at)?at:null)??(points.includes(focus)&&!point?focus:null)??points.sort((a,b)=>dist(a)-dist(b))[0];
-     pathTo([...ids,next.dataset.mapCourseChild],{anchor:inMap.anchorOf(next.dataset.mapCourseChild)});return;
+     choose(next.dataset.mapCourseChild,inMap.anchorOf(next.dataset.mapCourseChild));return;
    }
    const tiles=[...canvas.querySelectorAll('[data-zoom-child]')];
    if(!tiles.length){if(canvas.querySelector('a'))setStatus('Tipp auf einen Punkt öffnet den Inhalt.','点击节点即可打开内容。');return;}
@@ -164,7 +196,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
    const at=point&&document.elementFromPoint(x,y)?.closest('[data-zoom-child]');
    const dist=b=>{const t=b.getBoundingClientRect();return Math.hypot(x-t.left-t.width/2,y-t.top-t.height/2);};
    const selected=at||(tiles.includes(focused)&&!point?focused:null)||tiles.sort((a,b)=>dist(a)-dist(b))[0];
-   pathTo([...ids,selected.dataset.zoomChild]);
+   choose(selected.dataset.zoomChild);
  }
  host.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();back()}});
  canvas.addEventListener('wheel',e=>{
@@ -192,13 +224,17 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
  canvas.addEventListener('click',e=>{if(e.detail&&Date.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
  const restore=()=>{
    try{const saved=JSON.parse(sessionStorage.getItem(key)??'null');
-     if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')open(null,saved.ids,{focus:false,view:saved.mode==='list'?'list':'map',found:saved.highlight??null});
+     if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+       const view=saved.mode==='list'?'list':'map';
+       if(skills.has(saved.skillId))openSkill(saved.skillId,{view,stack:saved.skillStack??[],showRelated:Boolean(saved.related)});
+       else open(null,saved.ids,{focus:false,view,found:saved.highlight??null});
+     }
    }catch{/* optional */}
  };
  function reveal(path,id){
    if(!active){open(null,path,{found:id});return;}
    if(mode!=='map'){mode='map';showMode();}
-   pathTo(path,{found:id});
+   skillId=null;skillStack=[];related=false;pathTo(path,{found:id});
  }
- return {open,close,back,zoomAt,restore,switchView,reveal,currentGroup:()=>ids[0]??null,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
+ return {open,openSkill,close,back,zoomAt,restore,switchView,reveal,currentSkill:()=>skillId,currentGroup:()=>skills.get(skillId)?.group??ids[0]??null,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
 }

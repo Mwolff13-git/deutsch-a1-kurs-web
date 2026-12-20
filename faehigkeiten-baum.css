@@ -195,3 +195,11 @@ svg:active{cursor:grabbing}
 .route-steps li+a,.route-steps li{margin-block:.35rem}
 .course-map-found .course-map-dot{stroke:#ffe49e;stroke-width:3}
 .course-map-found .course-map-label{fill:#fff2c6}
+
+#skill-related-toggle[hidden]{display:none}
+#skill-related-toggle[aria-pressed="true"]{border-color:#dfbdff}
+.course-map-edge.course-map-related{stroke:#dfbdff;stroke-dasharray:6 5;opacity:1}
+[data-course-relation="related"] .course-map-dot{stroke:#dfbdff}
+[data-course-relation="related"] .zoom-branch-dot{outline:1px dashed #dfbdff;outline-offset:3px}
+
+.course-map-muted .edge-relation{visibility:hidden}
