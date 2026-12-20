@@ -1,5 +1,6 @@
 // Alltagstransfer: original bilingual scenarios, no audio or recordings.
 import {writingSteps} from './skill-writing.js';
+import {extraTransferSteps} from './skill-extra-transfers.js';
 const choice=(id,title,from,passage,question,options,correct,feedback)=>({
  id,from,transferTitle:title,entry:{
   type:'choice',prompt:question[0],zh:question[1],passage:passage[0],passageZh:passage[1],
@@ -62,5 +63,5 @@ export function withTransfers(path){
  const additions=transferSteps[path.id];
  if(!additions)return path;
  const {steps}=path;
- return {...path,steps:[...steps.slice(0,-1),...additions,writingSteps[path.id],steps.at(-1)]};
+ return {...path,steps:[...steps.slice(0,-1),...additions,...(extraTransferSteps[path.id]??[]),writingSteps[path.id],steps.at(-1)]};
 }
