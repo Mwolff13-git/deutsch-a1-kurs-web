@@ -185,3 +185,13 @@ svg:active{cursor:grabbing}
 [data-map-course-node]{outline:none;pointer-events:all;cursor:pointer}
 [data-map-course-node]:focus-visible .course-map-hit{stroke:#a7dbff;stroke-width:1.5}
 @media(hover:hover){[data-map-course-node]:hover .course-map-dot{stroke:#f2f8ff}}
+
+.sequence-toggle{display:flex;align-items:center;gap:.45rem;padding:.32rem .2rem;min-height:36px}
+#sequence-status:not(:empty){width:100%;padding:.1rem .2rem;color:#ffe09b;font-size:.9rem}
+.route-mode .edge:not(.route-selected){opacity:.15!important;animation:none}
+.route-mode .edge.route-selected{stroke:#ffd17e;stroke-width:2.2;opacity:.9!important;animation:none}
+.route-mode .graph-node.route-selected circle{stroke:#ffd17e;stroke-width:2}
+.route-steps ol{padding-left:1.45rem}
+.route-steps li+a,.route-steps li{margin-block:.35rem}
+.course-map-found .course-map-dot{stroke:#ffe49e;stroke-width:3}
+.course-map-found .course-map-label{fill:#fff2c6}

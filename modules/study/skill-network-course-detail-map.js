@@ -13,6 +13,10 @@ export function fanPositions(width,height,count){
    x:inset+(i%2)*column+(i%4<2?0:7),y:82+Math.floor(i/2)*Math.max(62,Math.round(height*.18))+(i%2)*6,w:column-18
  }))};
 }
+export function anchoredRoot(root,anchor,width){
+ if(!anchor)return root;
+ return {x:anchor.x,y:anchor.y,w:Math.max(32,width-anchor.x-32)};
+}
 export function canTap(pointer,priorTravel){
  return pointer&&!priorTravel&&Math.hypot(pointer.x-pointer.originX,pointer.y-pointer.originY)<7;
 }
@@ -20,7 +24,8 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  const camera=svg(graph,'g',{class:'course-map-camera'}), layer=svg(camera,'g',{class:'course-map-layer'});
  const hints=svg(camera,'text',{class:'course-map-hint',x:18,y:32});
  const pointers=new Map(), priorTabs=new Map();
- let item,children=[],active=false,dx=0,dy=0,distance=0,skip=false,block=0;
+ let item,children=[],active=false,dx=0,dy=0,distance=0,skip=false,block=0,rootAnchor=null,marked=null,currentPath='';
+ const poses=new Map();
  const ctx=document.createElement('canvas').getContext('2d');
  function wrap(text,width,lang){
    let formatted=[],line='';
@@ -45,6 +50,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  function node(data,p,index,hub=false){
    const tag=data.href?'a':'g';
    const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':data.title.join(' · ')+(hub?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
+   if(data.id===marked)g.classList.add('course-map-found');
    if(data.href)g.setAttribute('href',data.href);else g.dataset.mapCourseChild=hub?'':data.id;
    const lines=wrap(data.title[0],p.w,'de'),zh=wrap(data.title[1]??'',p.w,'zh-Hans');
    const right=p.w+15, height=Math.max(44,22+16*(lines.length+zh.length-1));
@@ -74,10 +80,17 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    cameraGeometry();
    const r=graph.getBoundingClientRect();
    if(!r.width||!r.height)return;
-   const {root,children:positions}=fanPositions(r.width,r.height,children.length);
+   const {root:normal,children:positions}=fanPositions(r.width,r.height,children.length);
+   const root=anchoredRoot(normal,rootAnchor,r.width);
+   // Preserve an exact zoom pivot; nudge only the children that would cover it.
+   if(rootAnchor)for(const p of positions)if(Math.abs(p.y-root.y)<62&&p.x<root.x+Math.min(root.w,180)+12&&p.x+p.w>root.x-12)
+     p.y+=root.y-p.y+72;
+   // Keep staggered children distinct when the anchored hub overlaps several rows.
+   for(const [i,p] of positions.entries())for(const q of positions.slice(0,i))
+     if(Math.abs(p.x-q.x)<60&&Math.abs(p.y-q.y)<57)p.y=q.y+62;
    layer.replaceChildren();hints.textContent='';
    for(const [i,p] of positions.entries()){
-     const d=Math.max(16,(p.y-root.y)*.57);
+     const d=(p.y<root.y?-1:1)*Math.max(16,Math.abs(p.y-root.y)*.57);
      svg(layer,'path',{class:'course-map-edge',d:`M ${root.x} ${root.y} C ${root.x} ${root.y+d}, ${p.x} ${p.y-d}, ${p.x} ${p.y}`,'aria-hidden':'true'});
    }
    node(item,root,0,true);
@@ -93,9 +106,33 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    if(!active){for(const [el,tab] of priorTabs)el.setAttribute('tabindex',tab??'-1');priorTabs.clear();}
    if(!active){layer.replaceChildren();hints.textContent='';pointers.clear();distance=0;}
  }
- function show(next,items){
-   if(item?.id!==next.id)dx=dy=0;
-   item=next;children=items;paint();
+ function centerFound(id){
+   const target=[...layer.querySelectorAll('[data-map-course-node]')].find(n=>n.dataset.mapCourseNode===id);
+   if(!target)return;
+   const r=graph.getBoundingClientRect(),b=target.querySelector('circle').getBoundingClientRect();
+   if(b.y<r.y+34||b.y>r.bottom-58)dy+=r.y+r.height*.48-b.y;
+   remember();cameraGeometry();
+   target.focus({preventScroll:true});
+ }
+ function remember(){
+   if(currentPath){poses.set(currentPath,{dx,dy,rootAnchor});if(poses.size>80)poses.delete(poses.keys().next().value)}
+ }
+ function show(next,items,{path,anchor,highlight,focus}={}){
+   if(path!==currentPath||anchor){
+     remember();currentPath=path;
+     const old=poses.get(path);
+     rootAnchor=anchor??old?.rootAnchor??null;
+     dx=anchor?0:old?.dx??0;dy=anchor?0:old?.dy??0;
+   }
+   item=next;children=items;marked=highlight;paint();
+   if(focus&&marked)centerFound(marked);
+ }
+ function anchorOf(id){
+   const target=[...layer.querySelectorAll('[data-map-course-node]')].find(n=>n.dataset.mapCourseNode===id);
+   const dot=target?.querySelector('circle');if(!dot)return null;
+   const r=graph.getBoundingClientRect(),b=dot.getBoundingClientRect();
+   const x=b.left+b.width/2-r.left,y=b.top+b.height/2-r.top;
+   return x>=0&&x<=r.width&&y>=0&&y<=r.height?{x,y}:null;
  }
  const point=e=>({x:e.clientX,y:e.clientY});
  function gap(){const [a,b]=pointers.values();return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0}
@@ -141,5 +178,5 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  graph.addEventListener('click',e=>{
    if(active&&e.detail&&Date.now()<block){e.preventDefault();e.stopImmediatePropagation()}
  },true);
- return {activeState,show,clear:(message='')=>{layer.replaceChildren();hints.textContent=message;cameraGeometry()},center:()=>{dx=dy=0;cameraGeometry()}};
+ return {activeState,show,anchorOf,clear:(message='')=>{layer.replaceChildren();hints.textContent=message;cameraGeometry()},center:()=>{dx=dy=0;rootAnchor=null;if(marked)centerFound(marked);paint()}};
 }

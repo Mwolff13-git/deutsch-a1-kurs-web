@@ -1,4 +1,5 @@
-import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz22';
+import {sequenceFor,searchCourse} from './skill-network-workflow.js?v=netz23';
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz23';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
@@ -15,6 +16,7 @@ import {focusLinks,focusView} from './skill-network-focus.js';
 import {readJSON} from './assets.js';
 const network=createNetwork(),{nodes,edges,groups}=network, byId=new Map(nodes.map(n=>[n.id,n]));
 const crossOnly=document.querySelector('#cross-only');
+const routeToggle=document.querySelector('#sequence-toggle'),routeStatus=document.querySelector('#sequence-status');
 const crossEdges=edges.filter(edge=>isCrossBranch(edge,byId));
 const crossNodes=new Set(crossEdges.flatMap(e=>[e.a,e.b]));
 const badges=new Map();
@@ -148,12 +150,13 @@ function paint(){
  emphasizeMapLinks();
  paintLabels();
 }
-function enterCourseZoom(group=null){
+function enterCourseZoom(group=null,clientAnchor=null){
  closeNearby();
  zoomReadout.classList.add('zoom-course-active');
  for(const id of pointers){gesture.end(id,{x:0,y:0},{cancel:true});starts.delete(id)}
- pointers.clear();
- courseZoom.open(group);
+ pointers.clear();livePoints.clear();
+ const r=svg.getBoundingClientRect();
+ courseZoom.open(group,null,{anchor:clientAnchor?{x:clientAnchor.x-r.left,y:clientAnchor.y-r.top}:null});
 }
 function zoom(factor){
  if(courseZoom.isOpen()){if(factor>1)courseZoom.zoomAt();else courseZoom.back();return;}
@@ -245,27 +248,35 @@ function select(id, savedView = null){
  const visibleEdges=cross?crossEdges:edges;
  const focused=Boolean(n.position), links=focusLinks(visibleEdges,id);
  const peers=[...new Set(Object.values(links).flat())];
- const direct=new Set([id,...peers]);
+ const route=routeToggle.checked&&!cross?sequenceFor(network,id):{nodes:[],edges:new Set()};
+ const hasRoute=route.edges.size>0,routeIds=new Set(route.nodes.map(n=>n.id));
+ const direct=new Set([id,...peers,...routeIds]);
+ box.classList.toggle('route-mode',hasRoute);
+ routeStatus.textContent=!routeToggle.checked?'':hasRoute?
+   'Empfohlene Reihenfolge: '+route.nodes.length+' Schritte · 建议顺序：'+route.nodes.length+' 步':
+   'Wähle einen Lernzweig oder einen Lernschritt. · 请选择学习分支或学习步骤。';
  box.classList.toggle('is-focused',focused);
  if(focused){
    groupPick.value=n.group;
    if(![...choices.options].some(o=>o.value===id))repopulate(n.group);
    choices.value=id;
  }
- const framing=focused?focusView(n,peers.map(other=>byId.get(other))):
+ const framing=hasRoute?focusView({x:route.nodes.reduce((v,p)=>v+p.x,0)/route.nodes.length,y:route.nodes.reduce((v,p)=>v+p.y,0)/route.nodes.length},route.nodes):focused?focusView(n,peers.map(other=>byId.get(other))):
    n.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1};
  view=savedView??{...framing,z:framing.z<=1?framing.z:fitSpreadZoom(framing.z)};
  labelled=new Set();focusedLabels=focused;
  for(const [e,el,hit] of lineRefs){
    const linked=e.a===id||e.b===id;
    el.classList.toggle('lit',linked);el.classList.toggle('faded',id!=='a1-root'&&!linked);
-   const hidden=(cross&&!isCrossBranch(e,byId))||(focused&&(!linked||!['sequence','relation'].includes(e.kind)));
+   el.classList.toggle('route-selected',route.edges.has(e));
+   const hidden=!route.edges.has(e)&&((cross&&!isCrossBranch(e,byId))||(focused&&(!linked||!['sequence','relation'].includes(e.kind))));
    el.classList.toggle('is-hidden',hidden);
    el.classList.remove('edge-active');
    hit.classList.toggle('is-hidden',hidden);
    if(linked&&!focused)direct.add(e.a===id?e.b:e.a);
  }
  for(const [other,g] of nodeRefs){
+   g.classList.toggle('route-selected',routeIds.has(other));
    const hidden=focused?!direct.has(other):cross&&!crossNodes.has(other)&&other!==id;
    g.classList.toggle('is-hidden',hidden);
    if(!hidden){labelled.add(other);if(focused)void fillGraphTitle(byId.get(other));}
@@ -283,6 +294,14 @@ function select(id, savedView = null){
    renderBilingual(detail,'p',[de,zh]).id='selected-progress';
  }
  if(n.description)renderBilingual(detail,'p',n.description);
+ if(hasRoute){
+   const block=add(detail,'details',null,'route-steps');block.open=true;
+   renderBilingual(block,'summary',['Empfohlene Reihenfolge · '+route.nodes.length+' Schritte','建议学习顺序 · '+route.nodes.length+' 步']);
+   const list=add(block,'ol');
+   for(const step of route.nodes){
+     const a=renderBilingual(add(list,'li'),'a',namedNode(step));a.href='./'+step.href;void lookupEdgeTitle(step,a,true);
+   }
+ }
  if(n.kind==='root')renderBilingual(detail,'p',['Wähle einen Knoten, um Ziel und Querverbindungen zu sehen.','选择一个节点，查看学习目标和相关练习。']);
  if(n.kind!=='root'){
    const anchor=renderBilingual(detail,'a',n.kind==='hub'?['Lernzweig öffnen','打开学习分支']:['Übung öffnen','打开练习']);
@@ -334,12 +353,18 @@ groupPick.addEventListener('change',()=>focusGroup(groupPick.value));
 choices.addEventListener('change',()=>{const n=byId.get(choices.value);if(n?.position)select(n.id);else if(n)openHub(n)});
 document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.28));
 document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
+routeToggle.addEventListener('change',()=>{
+ const scope=courseZoom.currentGroup();
+ if(routeToggle.checked&&crossOnly.checked)crossOnly.checked=false;
+ if(scope&&byId.has(scope)){focusGroup(scope);return;}
+ select(picked);
+});
 crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
 document.querySelector('#zoom-center').addEventListener('click',()=>courseZoom.isOpen()?courseZoom.center():select(picked));
-document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';repopulate('');select('a1-root',{x:0,y:0,z:1})});
+document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;routeToggle.checked=false;groupPick.value='';repopulate('');select('a1-root',{x:0,y:0,z:1})});
 const chooser=document.querySelector('#nearby-choices');
 const gesture=mapGesture(spreadAt), starts=new Map();
-const pointers=new Set();
+const pointers=new Set(), livePoints=new Map();
 function closeNearby(focusBack=false){
  if(!chooser||chooser.hidden)return;
  chooser.hidden=true;
@@ -406,21 +431,22 @@ svg.addEventListener('pointerdown',e=>{
  if(courseZoom.isOpen()||e.button!==0)return;
  const p=point(e), node=idByNode.get(e.target.closest('.graph-node'));
  starts.set(e.pointerId,{point:p,node,label:labelAt(e.target),edge:edgeByHit.get(e.target)});
- pointers.add(e.pointerId);
+ pointers.add(e.pointerId);livePoints.set(e.pointerId,p);
  gesture.begin(e.pointerId,p);
  try{svg.setPointerCapture(e.pointerId);}catch{/* still handles events over the map */}
 });
 svg.addEventListener('pointermove',e=>{
  if(!gesture.has(e.pointerId))return;
+ livePoints.set(e.pointerId,point(e));
  const next=gesture.move(e.pointerId,point(e),view,svg.getBoundingClientRect());
  if(next!==view){
    const deepen=pointers.size===2&&view.z<4&&next.z>=4;
    closeNearby();view=next;paint();
-   if(deepen){saveContext();enterCourseZoom(zoomBranch(network,picked,view));}
+   if(deepen){const [a,b]=livePoints.values();saveContext();enterCourseZoom(zoomBranch(network,picked,view),{x:(a.x+b.x)/2,y:(a.y+b.y)/2});}
  }
 });
 function finishPointer(e,cancel=false){
- pointers.delete(e.pointerId);
+ pointers.delete(e.pointerId);livePoints.delete(e.pointerId);
  const result=gesture.end(e.pointerId,point(e),{cancel});
  if(!result)return;
  const start=starts.get(e.pointerId);starts.delete(e.pointerId);
@@ -466,7 +492,17 @@ window.addEventListener('storage',refreshBadges);
 
 const searchForm=document.querySelector('#graph-search'), field=document.querySelector('#search-input'),
  searchStatus=document.querySelector('#search-status'), results=document.querySelector('#search-results');
-let searchIndex=null, searchVersion=0;
+let searchIndex=null, courseIndex=null, searchVersion=0;
+function courseRows(){
+ if(!courseIndex)courseIndex=readJSON('inhalte/lernen/lernnetz-suche.json').catch(()=>{courseIndex=null;return null});
+ return courseIndex;
+}
+function openCourseResult(row){
+ closeNearby();zoomReadout.classList.add('zoom-course-active');
+ courseZoom.reveal(row.path,row.id);
+ svg.scrollIntoView({behavior:'auto',block:'nearest'});
+}
+
 function titleFor(result){
  return result.node.title[1]?result.node.title:[result.entry?.prompt??result.node.title[0],result.entry?.zh??''];
 }
@@ -481,23 +517,29 @@ async function find({enter=false}={}){
  results.replaceChildren();searchStatus.textContent='';
  if(!q)return;
  searchStatus.textContent='Suche läuft … · 正在搜索…';
- const list=await (searchIndex??=indexSkills(nodes,loadSet));
+ const rows=await courseRows();
  if(token!==searchVersion)return;
- const matching=searchSkills(q,list);
- if(!matching.length){searchStatus.textContent='Keine Treffer · 未找到结果';return;}
- const shown=matching.slice(0,8);
- searchStatus.textContent=matching.length>shown.length
-   ? shown.length+' von '+matching.length+' Treffern · 显示 '+matching.length+' 项中的 '+shown.length+' 项'
-   : matching.length+' Treffer · '+matching.length+' 项结果';
- for(const hit of shown){
-   const item=add(results,'li');
-   const button=renderBilingual(item,'button',titleFor(hit));
+ const matches=rows?searchCourse(rows,q,8):{count:0,items:[]};
+ const direct=matches.items;
+ const fromSkills=direct.length?[]:searchSkills(await (searchIndex??=indexSkills(nodes,loadSet)),q).slice(0,6);
+ if(token!==searchVersion)return;
+ const total=matches.count||fromSkills.length;
+ if(!total){searchStatus.textContent=rows?'Keine Treffer · 未找到结果':'Kurssuche gerade nicht verfügbar · 课程搜索暂不可用';return;}
+ searchStatus.textContent=total+' Treffer · '+total+' 项结果'+(matches.count>direct.length?' · Erste '+direct.length+' angezeigt · 显示前 '+direct.length+' 项':'');
+ for(const row of direct){
+   const button=renderBilingual(add(results,'li'),'button',row.title);
+   button.type='button';button.dataset.courseSearchId=row.id;
+   add(button,'small',(row.context[0]??'')+(row.context[1]?' · '+row.context[1]:''));
+   button.addEventListener('click',()=>openCourseResult(row));
+ }
+ for(const hit of fromSkills){
+   const button=renderBilingual(add(results,'li'),'button',titleFor(hit));
    button.type='button';
-   const group=byId.get(hit.node.group);
-   add(button,'small',group.title.join(' · '));
+   const group=byId.get(hit.node.group);if(group)add(button,'small',group.title.join(' · '));
    button.addEventListener('click',()=>openResult(hit.node.id));
  }
- if(enter)openResult(shown[0].node.id);
+ if(enter){if(direct.length)openCourseResult(direct[0]);else openResult(fromSkills[0].node.id);}
+
 }
 searchForm.addEventListener('submit',event=>{event.preventDefault();void find({enter:true});});
 field.addEventListener('input',event=>{if(!event.isComposing)void find();});

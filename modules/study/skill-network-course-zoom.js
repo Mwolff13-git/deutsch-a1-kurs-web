@@ -1,4 +1,4 @@
-import {mountInMap} from './skill-network-course-detail-map.js?v=netz22';
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz23';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
@@ -13,11 +13,11 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
  const breadcrumbs=host.querySelector('.zoom-course-crumbs'), title=host.querySelector('h3');
  const canvas=host.querySelector('.zoom-course-canvas'), status=host.querySelector('.zoom-course-status');
  const toggle=document.querySelector('#zoom-courses');
- let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false,mode='map';
+ let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false,mode='map',highlight=null;
  let stopEdges=()=>{};
  const pending=new Map();
  const inMap=mountInMap(graph,base,{
-   choose:id=>pathTo([...ids,id]),back,openEntry:()=>{afterEntry=true;save()},zoomAt
+   choose:id=>pathTo([...ids,id],{anchor:inMap.anchorOf(id)}),back,openEntry:()=>{afterEntry=true;save()},zoomAt
  });
  function showMode(){
    const list=active&&mode==='list';
@@ -32,7 +32,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
  }
 
  const save=()=>{
-   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry,mode}));}catch{/* optional */}
+   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry,mode,highlight}));}catch{/* optional */}
  };
  const setStatus=(de='',zh='')=>{status.textContent=[de,zh].filter(Boolean).join(' · ');};
  function load(){
@@ -53,8 +53,8 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
    const b=bilingual(parent,'button',text);b.type='button';if(cls)b.classList.add(cls);
    b.addEventListener('click',handler);return b;
  }
- function pathTo(next,{focus=true}={}){
-   ids=next;afterEntry=false;save();void draw(focus);
+ function pathTo(next,{focus=true,anchor=null,found=null}={}){
+   ids=next;highlight=found;afterEntry=false;save();void draw(focus,anchor);
  }
  function addNode(parent,item,{select=null,role='child',index=0,parentId=''}={}){
    const action=add(parent,item.href?'a':'button',null,'zoom-branch-node zoom-branch-'+role);
@@ -98,7 +98,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
    setStatus(...text);
    button(status,['Erneut laden','重新加载'],fn);
  }
- async function draw(focus=false){
+ async function draw(focus=false,anchor=null){
    const version=++serial;
    stopEdges();canvas.replaceChildren();canvas.scrollTop=0;
    breadcrumbs.replaceChildren();title.textContent='Kursinhalte · 课程内容';
@@ -124,23 +124,23 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
        if(!active||version!==serial)return;
        items=entriesInZoom(item,entries);
      }
-     if(mode==='list')drawBranch(path,items);else inMap.show(item,items);
+     if(mode==='list')drawBranch(path,items);else inMap.show(item,items,{path:JSON.stringify(ids),anchor,highlight,focus});
      if(!items.length)setStatus('Keine Einträge in diesem Bereich.','此区域没有条目。');
    }catch{
      if(active&&version===serial&&mode==='map'){inMap.clear();zoomReadout.textContent='Inhalte konnten nicht geladen werden. + zum Neuladen. · 加载失败，按 + 重试。';}
      if(active&&version===serial&&mode==='list')retry(['Inhalte konnten nicht geladen werden.','无法加载内容。'],()=>draw(true));
    }
  }
- function open(group=null,restored=null,{focus=true,view='map'}={}){
+ function open(group=null,restored=null,{focus=true,view='map',anchor=null,found=null}={}){
    if(active)return;
    active=true;ids=restored??(group?[group]:[]);afterEntry=false;
-   mode=view;showMode();
-   save();void draw(focus);
+   mode=view;highlight=found;showMode();
+   save();void draw(focus,anchor);
  }
  function close(){
    if(!active)return;
    active=false;serial++;stopEdges();showMode();
-   ids=[];afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
+   ids=[];highlight=null;afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
  function back(){if(ids.length)pathTo(ids.slice(0,-1));else close();}
  function zoomAt(point){
@@ -155,7 +155,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
      const focus=document.activeElement?.closest('[data-map-course-child]'), at=point&&document.elementFromPoint(x,y)?.closest('[data-map-course-child]');
      const dist=n=>{const p=n.querySelector('circle').getBoundingClientRect();return Math.hypot(x-p.left-p.width/2,y-p.top-p.height/2)};
      const next=(points.includes(at)?at:null)??(points.includes(focus)&&!point?focus:null)??points.sort((a,b)=>dist(a)-dist(b))[0];
-     pathTo([...ids,next.dataset.mapCourseChild]);return;
+     pathTo([...ids,next.dataset.mapCourseChild],{anchor:inMap.anchorOf(next.dataset.mapCourseChild)});return;
    }
    const tiles=[...canvas.querySelectorAll('[data-zoom-child]')];
    if(!tiles.length){if(canvas.querySelector('a'))setStatus('Tipp auf einen Punkt öffnet den Inhalt.','点击节点即可打开内容。');return;}
@@ -192,8 +192,13 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,a
  canvas.addEventListener('click',e=>{if(e.detail&&Date.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
  const restore=()=>{
    try{const saved=JSON.parse(sessionStorage.getItem(key)??'null');
-     if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')open(null,saved.ids,{focus:false,view:saved.mode==='list'?'list':'map'});
+     if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')open(null,saved.ids,{focus:false,view:saved.mode==='list'?'list':'map',found:saved.highlight??null});
    }catch{/* optional */}
  };
- return {open,close,back,zoomAt,restore,switchView,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
+ function reveal(path,id){
+   if(!active){open(null,path,{found:id});return;}
+   if(mode!=='map'){mode='map';showMode();}
+   pathTo(path,{found:id});
+ }
+ return {open,close,back,zoomAt,restore,switchView,reveal,currentGroup:()=>ids[0]??null,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
 }
