@@ -125,3 +125,13 @@ svg:active{cursor:grabbing}
 .catalog-node-link{display:block;margin-top:.6rem}
 
 .map-label-leader{stroke:#c9d9ea;stroke-width:1.15;stroke-opacity:.86;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* Keep the overview calm; make the branch under the zoom center easier to trace. */
+.map-overview .edge:not(.edge-active),.map-zoomed .edge:not(.edge-active){animation:none}
+.map-overview .edge-member:not(.edge-active){opacity:.14}
+.map-overview .edge-sequence:not(.edge-active){opacity:.36}
+.map-overview .edge-relation:not(.edge-active){opacity:.16}
+.map-zoomed .edge:not(.edge-active):not(.edge-in-view):not(.edge-group){opacity:.12}
+.map-zoomed .edge-in-view.edge-sequence:not(.edge-active){opacity:.78;stroke-width:1.4}
+.map-zoomed .edge-in-view.edge-member:not(.edge-active){opacity:.38}
+.map-zoomed .edge-in-view.edge-relation:not(.edge-active){opacity:.57}

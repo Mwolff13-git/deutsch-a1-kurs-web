@@ -7,7 +7,7 @@ import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';
 import {statusLabel,progressSnapshot,progressState} from './skill-network-progress.js';
 import {isCrossBranch} from './skill-network-filter.js';
-import {createNetwork} from './skill-network-model.js?v=netz13-spacing1';
+import {createNetwork} from './skill-network-model.js?v=netz16-sectors1';
 import {focusLinks,focusView} from './skill-network-focus.js';
 import {readJSON} from './assets.js';
 const network=createNetwork(),{nodes,edges,groups}=network, byId=new Map(nodes.map(n=>[n.id,n]));
@@ -76,9 +76,32 @@ function repopulate(group) {
  if(!group){option(choices,'a1-root','A1 · Übersicht / 总览');for(const g of groups) option(choices,g.id,g.title.join(' · '))}
  else for(const n of nodes.filter(n=>n.group===group))option(choices,n.id,(n.position?n.position+'. ':'')+n.title.filter(Boolean).join(' · '));
 }
+let emphasizedGroup = null;
+function emphasizeMapLinks(){
+ const overview=picked==='a1-root'&&!crossOnly.checked;
+ const zoomed=overview&&view.z>=zoomLabelThreshold;
+ box.classList.toggle('map-overview',overview&&!zoomed);
+ box.classList.toggle('map-zoomed',zoomed);
+ let active=null;
+ if(zoomed){
+   let best=Infinity;
+   for(const n of nodes){
+     if(!n.position||!labelled.has(n.id))continue;
+     const distance=(view.x-n.x)**2+(view.y-n.y)**2;
+     if(distance<best){best=distance;active=n.group;}
+   }
+ }
+ if(active===emphasizedGroup)return;
+ emphasizedGroup=active;
+ for(const [edge,line] of lineRefs){
+   const a=byId.get(edge.a),b=byId.get(edge.b);
+   line.classList.toggle('edge-in-view',Boolean(active&&a.group===active&&b.group===active));
+ }
+}
 function paint(){
  const w=940/view.z,h=810/view.z;
  svg.setAttribute('viewBox',[view.x-w/2,view.y-h/2,w,h].join(' '));
+ emphasizeMapLinks();
  paintLabels();
 }
 function zoom(factor){view.z=Math.max(.75,Math.min(4,view.z*factor));paint();saveContext()}

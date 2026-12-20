@@ -12,7 +12,7 @@ test('the real overview spreads all learning nodes with no starting clipping',()
    assert.ok(Math.abs(a.x)<455&&Math.abs(a.y)<390,a.id);
    for(const b of graph.nodes.slice(i+1))min=Math.min(min,Math.hypot(a.x-b.x,a.y-b.y));
  }
- assert.ok(min>=33.9,'min clearance '+min);
+ assert.ok(min>=51.9,'min clearance '+min);
 });
 test('overview keeps six hub labels and zoom reveals small learning labels without focus',()=>{
  const overview=placeGraphLabels(graph.nodes,{focused:false,picked:'a1-root',view:root});
@@ -24,4 +24,10 @@ test('overview keeps six hub labels and zoom reveals small learning labels witho
  assert.deepEqual(zoomed,placeGraphLabels(graph.nodes,{focused:false,picked:'a1-root',view}));
  const bilingual=placeGraphLabels(graph.nodes.map(n=>({...n,displayTitle:[n.title[0],n.title[1]||'学习步骤']})),{focused:false,picked:'a1-root',view});
  assert.ok(bilingual.some(n=>graph.nodes.find(a=>a.id===n.id).kind==='step'&&n.label[1]));
+});
+test('the crowded test pair has more than 40px separation at 2x on a 360px screen',()=>{
+ const a=graph.nodes.find(n=>n.id==='zug-gleiswechsel-beispiel');
+ const b=graph.nodes.find(n=>n.id==='organisation-viertelstunde-lesen');
+ assert.ok(Math.hypot(a.x-b.x,a.y-b.y)*(334/940)*2>40);
+ assert.deepEqual([graph.nodes.length,graph.edges.length],[118,271]);
 });

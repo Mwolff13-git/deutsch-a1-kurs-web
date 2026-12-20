@@ -3,6 +3,15 @@ import {pilotSteps, pilotTitle, pilotRoute} from './rail-pilot-data.js';
 
 export const palette=['#86efd3','#f3a9c6','#ffc179','#8cbdff','#c6abff','#82e3ec'];
 const polar=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+const branchAngle=i=>-Math.PI/2+i*Math.PI/3;
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+function keepInBranch(n,angles){
+ const center=angles.get(n.group), a=Math.atan2(n.y,n.x);
+ const offset=Math.atan2(Math.sin(a-center),Math.cos(a-center));
+ const angle=center+clamp(offset,-.423,.423);
+ const maxRadius=Math.min(440/Math.abs(Math.cos(angle)),373/Math.abs(Math.sin(angle)));
+ [n.x,n.y]=polar(clamp(Math.hypot(n.x,n.y),117,maxRadius),angle);
+}
 const candidates=[
  ['grundlagen-wohnort','menschen-wohnort'],
  ['grundlagen-bitte','einkaufen-zutat-erfragen'],
@@ -17,12 +26,12 @@ const candidates=[
  ['organisation-geaenderten-termin-lesen','menschen-neuer-plan'],
  ['einkaufen-stueck-und-gewicht','einkaufen-transfer-marktbestellung']
 ];
-function spreadLearningNodes(nodes){
+function spreadLearningNodes(nodes,angles){
  const freeze=n=>n.kind==='root'||n.kind==='hub';
- const clearance=34;
+ const clearance=52;
  // Relax collisions between neighboring branches as well as within each ring;
  // keep the root and six hubs fixed to the radial overview.
- for(let pass=0;pass<18;pass++){
+ for(let pass=0;pass<140;pass++){
    let adjusted=false;
    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
      const a=nodes[i],b=nodes[j],fa=freeze(a),fb=freeze(b);
@@ -35,8 +44,7 @@ function spreadLearningNodes(nodes){
      adjusted=true;
    }
    for(const n of nodes)if(!freeze(n)){
-     n.x=Math.max(-439,Math.min(439,n.x));
-     n.y=Math.max(-381,Math.min(381,n.y));
+     keepInBranch(n,angles);
    }
    if(!adjusted)break;
  }
@@ -49,8 +57,8 @@ export function createNetwork(){
  const edges=[];
  const edge=(a,b,kind)=>edges.push({a,b,kind});
  groups.forEach((g,i)=>{
-   const angle=-Math.PI/2+i*Math.PI/3;
-   const [x,y]=polar(260,angle);
+   const angle=branchAngle(i);
+   const [x,y]=polar(252,angle);
    const hub={id:g.id,kind:'hub',title:g.title,description:g.description,x,y,color:palette[i],href:g.route(),group:g.id,order:i};
    nodes.push(hub);
    edge(g.id==='zug'?'unterwegs-zugpilot':'a1-root',g.id,'group');
@@ -72,6 +80,6 @@ export function createNetwork(){
  const ids=new Set(nodes.map(n=>n.id));
  const transfers=groups.flatMap(g=>g.steps.flatMap(step=>(step.from??[]).map(source=>[source,step.id])));
  for(const [a,b] of [...candidates,...transfers]){if(!ids.has(a)||!ids.has(b))throw Error('Missing linked skill: '+a+' / '+b);edge(a,b,'relation')}
- spreadLearningNodes(nodes);
+ spreadLearningNodes(nodes,new Map(groups.map((g,i)=>[g.id,branchAngle(i)])));
  return {nodes,edges,groups};
 }

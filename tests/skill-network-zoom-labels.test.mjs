@@ -23,7 +23,7 @@ for(const width of [360,390]){
      assert.ok(item,id+' missing');
      assert.ok(item.label[0]&&item.label[1]);
    }
-   assert.ok(wanted.some(id=>labels.find(l=>l.id===id).leader));
+   assert.ok(labels.find(l=>l.id===wanted[0]).x!==labels.find(l=>l.id===wanted[1]).x);
    assert.notEqual(labels.find(l=>l.id===wanted[0]).label[0],labels.find(l=>l.id===wanted[1]).label[0]);
  });
 }
