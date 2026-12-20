@@ -3,7 +3,7 @@ import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';
 import {statusLabel,progressSnapshot,progressState} from './skill-network-progress.js';
 import {isCrossBranch} from './skill-network-filter.js';
-import {createNetwork} from './skill-network-model.js?v=netz10';
+import {createNetwork} from './skill-network-model.js?v=netz11';
 import {focusLinks,focusView} from './skill-network-focus.js';
 import {readJSON} from './assets.js';
 const network=createNetwork(),{nodes,edges,groups}=network, byId=new Map(nodes.map(n=>[n.id,n]));

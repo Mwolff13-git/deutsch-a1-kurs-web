@@ -1,4 +1,4 @@
-import {withTransfers} from './skill-transfers.js?v=netz10';
+import {withTransfers} from './skill-transfers.js?v=netz11';
 import {people} from './skills-people.js';
 import {shopping} from './skills-shopping.js';
 import {organization} from './skills-organization.js';

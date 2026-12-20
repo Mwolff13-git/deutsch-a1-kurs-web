@@ -7,9 +7,9 @@ import {wordTips} from './words.js';
 import {exercise} from './exercise.js';
 import {practiceCategories,practiceGroup,groupPractice,moduleTile} from './module-directory.js';
 import {pilotId, loadPilotStep} from './rail-pilot-data.js';
-import {renderPilot} from './rail-pilot.js?v=netz10';
-import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js?v=netz10';
-import {renderSkills, skillsInvitation} from './skill-tree.js?v=netz10';
+import {renderPilot} from './rail-pilot.js?v=netz11';
+import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js?v=netz11';
+import {renderSkills, skillsInvitation} from './skill-tree.js?v=netz11';
 const page=document.querySelector('#inhalt'),nav=[...document.querySelectorAll('[data-area]')];
 let catalogue=[], storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
