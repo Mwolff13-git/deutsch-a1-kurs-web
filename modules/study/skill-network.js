@@ -1,3 +1,5 @@
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz19';
+import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
 import {spreadAt,spreadPoint,fitSpreadZoom} from './skill-network-spread.js?v=netz18-anchored1';
@@ -22,6 +24,7 @@ function loadSet(id){
  return setCache.get(id);
 }
 const box=document.querySelector('#graph'), svg=box.querySelector('svg'), detail=document.querySelector('#selection');
+const zoomReadout=document.querySelector('#graph-zoom-level');
 const choices=document.querySelector('#node-picker'), groupPick=document.querySelector('#group-picker');
 const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
 const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el};
@@ -138,12 +141,26 @@ function paintGeometry(k){
 }
 function paint(){
  const k=spreadAt(view.z),center=spreadPoint(view,k),w=940/view.z,h=810/view.z;
+ const stage=view.z>=zoomLabelThreshold?'2 · Fähigkeiten · 学习技能':'1 · Übersicht · 总览';
+ if(zoomReadout.textContent!==stage)zoomReadout.textContent=stage;
  paintGeometry(k);
  svg.setAttribute('viewBox',[center.x-w/2,center.y-h/2,w,h].join(' '));
  emphasizeMapLinks();
  paintLabels();
 }
-function zoom(factor){view.z=Math.max(.75,Math.min(4,view.z*factor));paint();saveContext()}
+function enterCourseZoom(group=null){
+ closeNearby();
+ zoomReadout.classList.add('zoom-course-active');
+ for(const id of pointers){gesture.end(id,{x:0,y:0},{cancel:true});starts.delete(id)}
+ pointers.clear();
+ courseZoom.open(group);
+}
+function zoom(factor){
+ if(courseZoom.isOpen()){if(factor>1)courseZoom.zoomAt();else courseZoom.back();return;}
+ const target=view.z*factor;
+ if(factor>1&&target>=4){enterCourseZoom(zoomBranch(network,picked,view));return;}
+ view.z=Math.max(.75,Math.min(4,target));paint();saveContext();
+}
 function focusGroup(id){
  const n=byId.get(id);
  groupPick.value=id;
@@ -222,7 +239,7 @@ async function lookupEdgeTitle(n,anchor,alwaysBilingual=false){
 }
 function select(id, savedView = null){
  closeNearby();
- const n=byId.get(id); if(!n)return;picked=id;
+ const n=byId.get(id); if(!n)return;if(courseZoom.isOpen())courseZoom.close();picked=id;
  if([...choices.options].some(o=>o.value===id))choices.value=id;
  const cross=crossOnly.checked;
  const visibleEdges=cross?crossEdges:edges;
@@ -322,6 +339,7 @@ document.querySelector('#zoom-center').addEventListener('click',()=>select(picke
 document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';focusGroup('')});
 const chooser=document.querySelector('#nearby-choices');
 const gesture=mapGesture(spreadAt), starts=new Map();
+const pointers=new Set();
 function closeNearby(focusBack=false){
  if(!chooser||chooser.hidden)return;
  chooser.hidden=true;
@@ -388,29 +406,41 @@ svg.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;
  const p=point(e), node=idByNode.get(e.target.closest('.graph-node'));
  starts.set(e.pointerId,{point:p,node,label:labelAt(e.target),edge:edgeByHit.get(e.target)});
+ pointers.add(e.pointerId);
  gesture.begin(e.pointerId,p);
  try{svg.setPointerCapture(e.pointerId);}catch{/* still handles events over the map */}
 });
 svg.addEventListener('pointermove',e=>{
  if(!gesture.has(e.pointerId))return;
  const next=gesture.move(e.pointerId,point(e),view,svg.getBoundingClientRect());
- if(next!==view){closeNearby();view=next;paint();}
+ if(next!==view){
+   const deepen=pointers.size===2&&view.z<4&&next.z>=4;
+   closeNearby();view=next;paint();
+   if(deepen){saveContext();enterCourseZoom(zoomBranch(network,picked,view));}
+ }
 });
 function finishPointer(e,cancel=false){
+ pointers.delete(e.pointerId);
  const result=gesture.end(e.pointerId,point(e),{cancel});
  if(!result)return;
  const start=starts.get(e.pointerId);starts.delete(e.pointerId);
- if(result.tap&&start)finishTap(e,start);
+ if(result.tap&&start&&!courseZoom.isOpen())finishTap(e,start);
  else if(!result.remaining)saveContext();
 }
 svg.addEventListener('pointerup',e=>finishPointer(e));
 for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>finishPointer(e,true));
+const courseZoom=mountCourseZoom({network,host:document.querySelector('#zoom-course'),graph:svg,bilingual:renderBilingual,add,onExit:()=>{zoomReadout.classList.remove('zoom-course-active');if(view.z>=4)view.z=3.65;paint();saveContext()}});
+document.querySelector('#zoom-courses').addEventListener('click',()=>{
+ if(courseZoom.isOpen())courseZoom.close();else enterCourseZoom();
+});
 const courseCatalog=mountCourseCatalog({network,add,bilingual:renderBilingual});
 const restored=readGraphContext(byId);
 if(restored){crossOnly.checked=restored.cross;groupPick.value=restored.group;repopulate(restored.group);select(restored.selected,restored.view);}
 else focusGroup('');
 canSaveContext=true;
 saveContext();
+courseZoom.restore();
+if(courseZoom.isOpen())zoomReadout.classList.add('zoom-course-active');
 if(typeof ResizeObserver==='function')new ResizeObserver(paintLabels).observe(svg);
 document.querySelector('.explore-link').addEventListener('click',event=>{
  event.preventDefault();document.querySelector('#explore-title').focus();
