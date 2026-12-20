@@ -3,19 +3,20 @@ const midpoint=([a,b])=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const samePoint=(a,b)=>a.x===b.x&&a.y===b.y;
 const bounded=(x,y,z)=>({x:clamp(x,-570,570),y:clamp(y,-570,570),z});
-const scaleFor=(frame,z)=>Math.min(frame.width/940,frame.height/810)*z;
-export function panMap(view,frame,from,to){
- const scale=scaleFor(frame,view.z);
+const noSpread=()=>1;
+const scaleFor=(frame,z,spread)=>Math.min(frame.width/940,frame.height/810)*z*spread(z);
+export function panMap(view,frame,from,to,spread=noSpread){
+ const scale=scaleFor(frame,view.z,spread);
  return scale>0?bounded(view.x-(to.x-from.x)/scale,view.y-(to.y-from.y)/scale,view.z):view;
 }
-export function pinchMap(view,frame,before,after){
- const scale=scaleFor(frame,view.z), d=distance(...before), next=distance(...after);
+export function pinchMap(view,frame,before,after,spread=noSpread){
+ const scale=scaleFor(frame,view.z,spread), d=distance(...before), next=distance(...after);
  if(scale<=0||d<1||next<1)return view;
- const z=clamp(view.z*next/d,.75,4), nextScale=scaleFor(frame,z);
+ const z=clamp(view.z*next/d,.75,4), nextScale=scaleFor(frame,z,spread);
  const a=midpoint(before),b=midpoint(after),cx=frame.left+frame.width/2,cy=frame.top+frame.height/2;
  return bounded(view.x+(a.x-cx)/scale-(b.x-cx)/nextScale,view.y+(a.y-cy)/scale-(b.y-cy)/nextScale,z);
 }
-export function mapGesture(){
+export function mapGesture(spread=noSpread){
  const points=new Map();
  let used=false,start=null;
  const firstTwo=()=>[...points.values()].slice(0,2);
@@ -32,7 +33,7 @@ export function mapGesture(){
      if(!used&&distance(point,start.point)<=6)return view;
      const before=firstTwo();
      points.set(id,point);used=true;
-     return points.size>1?pinchMap(view,frame,before,firstTwo()):panMap(view,frame,old,point);
+     return points.size>1?pinchMap(view,frame,before,firstTwo(),spread):panMap(view,frame,old,point,spread);
    },
    end(id,point,{cancel=false}={}){
      if(!points.has(id))return null;

@@ -1,5 +1,6 @@
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
-import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz13-gesten1';
+import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
+import {spreadAt,spreadPoint,fitSpreadZoom} from './skill-network-spread.js?v=netz17-spread1';
 import {readGraphContext,writeGraphContext} from './skill-network-context.js?v=netz12-design1';
 import {placeGraphLabels,zoomLabelThreshold} from './skill-network-labels.js?v=netz15-labels2';
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
@@ -43,11 +44,12 @@ function saveContext(){
  if(canSaveContext)writeGraphContext({selected:picked,group:byId.get(picked)?.group??'',cross:crossOnly.checked,view},byId);
 }
 function paintLabels(){
- const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({...n,displayTitle:namedNode(n)}));
+ const k=spreadAt(view.z);
+ const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({...n,...spreadPoint(n,k),displayTitle:namedNode(n)}));
  labelLayer.replaceChildren();
  const scale=Math.min(svg.clientWidth/940,svg.clientHeight/810)*view.z;
  const labelScale=Math.max(1,Math.min(2.45,scale>0?11/(12*scale):1));
- const labels=placeGraphLabels(visible,{picked,focused:focusedLabels,view,labelScale});
+ const labels=placeGraphLabels(visible,{picked,focused:focusedLabels,view:{...view,...spreadPoint(view,k)},labelScale});
  for(const {leader} of labels)if(leader)addSvg(labelLayer,'line',{...leader,class:'map-label-leader'});
  for(const {id,label,x,y} of labels){
    if(focusedLabels||view.z>=zoomLabelThreshold)void fillGraphTitle(byId.get(id));
@@ -98,9 +100,32 @@ function emphasizeMapLinks(){
    line.classList.toggle('edge-in-view',Boolean(active&&a.group===active&&b.group===active));
  }
 }
+let currentSpread=1;
+function paintGeometry(k){
+ if(k===currentSpread)return;
+ currentSpread=k;
+ for(const [id,g] of nodeRefs){
+   const n=spreadPoint(byId.get(id),k);
+   g.setAttribute('transform','translate('+n.x+' '+n.y+')');
+ }
+ edgeLayer.setAttribute('transform','scale('+k+')');
+ hitLayer.setAttribute('transform','scale('+k+')');
+ marker.setAttribute('markerWidth',9/k);
+ marker.setAttribute('markerHeight',9/k);
+ // Keep the arrows at the dot boundary while their layer grows.
+ for(const [e,line,hit] of lineRefs){
+   if(e.kind!=='sequence')continue;
+   const a=byId.get(e.a),b=byId.get(e.b),dx=b.x-a.x,dy=b.y-a.y;
+   const pad=9/(k*(Math.hypot(dx,dy)||1));
+   for(const el of [line,hit]){
+     el.setAttribute('x2',b.x-pad*dx);el.setAttribute('y2',b.y-pad*dy);
+   }
+ }
+}
 function paint(){
- const w=940/view.z,h=810/view.z;
- svg.setAttribute('viewBox',[view.x-w/2,view.y-h/2,w,h].join(' '));
+ const k=spreadAt(view.z),center=spreadPoint(view,k),w=940/view.z,h=810/view.z;
+ paintGeometry(k);
+ svg.setAttribute('viewBox',[center.x-w/2,center.y-h/2,w,h].join(' '));
  emphasizeMapLinks();
  paintLabels();
 }
@@ -196,8 +221,9 @@ function select(id, savedView = null){
    if(![...choices.options].some(o=>o.value===id))repopulate(n.group);
    choices.value=id;
  }
- view=savedView??(focused?focusView(n,peers.map(other=>byId.get(other))):
-   n.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1});
+ const framing=focused?focusView(n,peers.map(other=>byId.get(other))):
+   n.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1};
+ view=savedView??{...framing,z:framing.z<=1?framing.z:fitSpreadZoom(framing.z)};
  labelled=new Set();focusedLabels=focused;
  for(const [e,el,hit] of lineRefs){
    const linked=e.a===id||e.b===id;
@@ -281,7 +307,7 @@ crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
 document.querySelector('#zoom-center').addEventListener('click',()=>select(picked));
 document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';focusGroup('')});
 const chooser=document.querySelector('#nearby-choices');
-const gesture=mapGesture(), starts=new Map();
+const gesture=mapGesture(spreadAt), starts=new Map();
 function closeNearby(focusBack=false){
  if(!chooser||chooser.hidden)return;
  chooser.hidden=true;
@@ -315,11 +341,11 @@ function finishTap(e,start){
  if(!hit||!svg.contains(hit))return;
  const point={x:e.clientX,y:e.clientY}, matrix=layers.getScreenCTM();
  if(!matrix)return;
- const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({
-   id:n.id,
-   x:matrix.a*n.x+matrix.c*n.y+matrix.e,
-   y:matrix.b*n.x+matrix.d*n.y+matrix.f
- }));
+ const k=spreadAt(view.z);
+ const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>{
+   const p=spreadPoint(n,k);
+   return {id:n.id,x:matrix.a*p.x+matrix.c*p.y+matrix.e,y:matrix.b*p.x+matrix.d*p.y+matrix.f};
+ });
  const touch=e.pointerType==='touch'||e.pointerType==='pen';
  const matches=nearbyMapNodes(point,visible,{radius:touch?21:12,gap:touch?8:6});
  const actual=idByNode.get(hit.closest('.graph-node'));
