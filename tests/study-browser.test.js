@@ -161,7 +161,18 @@ try{
  await tap('a[data-area=lernweg]');
  await eventually("location.hash==='#lernweg'&&document.querySelector('a[data-area=lernweg][aria-current=page]')&&document.querySelectorAll('.study-list li').length>20",'learning catalogue via touch');
  await call('Page.navigate',{url:home+'#ueben'});
+ await eventually("location.hash==='#ueben'&&document.querySelector('a[data-area=ueben][aria-current=page]')",'exercise catalogue via direct link');
+ await ev("(()=>{const s=document.querySelector('.study-field select');s.value='all';s.dispatchEvent(new Event('change'));})()");
+ await eventually(exerciseDirectory,'all exercise areas after clearing filter');
+ assert.equal(await ev("document.querySelectorAll('.study-module').length"),14);
+ const moduleLink='.study-module a[href="#ueben/module-wege/wege-hear"]';
+ await tap('.study-module[data-module=module-wege] summary');
+ await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','module tasks loaded on open');
+ await tap(moduleLink);
+ await eventually("!!document.querySelector('.study-set-title')&&location.hash==='#ueben/module-wege/wege-hear'",'direct module hearing entry');
+ await tap('a[data-area=ueben]');
  await eventually(exerciseDirectory,'exercise catalogue via direct link');
+ await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','module restored on return');
  console.log('PASS Edge 320px: tapped both navigation links, opened filtered reading, and loaded direct exercise link.');
  await eventually("document.querySelectorAll('.study-list li').length>20",'exercise catalogue');
  assert.equal(await ev('window.mediaRequests'),0);assert.deepEqual(errors,[]);

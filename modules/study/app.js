@@ -5,10 +5,19 @@ import {getProgress,saveProgress,readPerformance,starRating} from './progress.js
 import {audioControl} from './audio.js';
 import {wordTips} from './words.js';
 import {exercise} from './exercise.js';
+import {practiceCategories,practiceGroup,groupPractice,moduleTile} from './module-directory.js';
 const page=document.querySelector('#inhalt'),nav=[...document.querySelectorAll('[data-area]')];
 let catalogue=[], storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
 const cache=new Map();
+const practiceDirectory={query:'',group:'all',opened:new Set()};
+async function loadSet(entry){
+  if(!cache.has(entry.id)){
+    const payload=await readJSON('inhalte/lernen/sets/'+entry.file);
+    cache.set(entry.id,validateSet(payload,entry));
+  }
+  return cache.get(entry.id);
+}
 const labels={lernweg:['Lernweg','学习路径'],ueben:['Gezielt üben','专项练习']};
 const link=(text,zh,href)=>{const a=dual('a',text,zh);a.href=href;return a;};
 function cleanup(){for(const f of screen.splice(0))f();}
@@ -29,21 +38,48 @@ function ratingBadge(score){
 function directory(area,move){
   const h=dual('h2',...labels[area]);const pane=node('section',null,'panel study-area');const ul=node('ul',null,'study-list');
   const label=dual('label','Thema suchen','搜索主题','study-field');const input=node('input');input.type='search';label.append(input);
-  const categories={all:['Alle','全部'],modul:['Themenmodule','主题模块'],kurs:['A1-Lektionen','A1 课程'],wissen:['Wortschatz','词汇'],extra:['Weitere Übungen','更多练习'],lesen:['Lesetraining','阅读练习'],schreiben:['Schreibtraining','写作训练'],pruefung:['Prüfungstraining','考试练习']};
-  const classOf=s=>s.track||(/^module-/.test(s.id)?'modul':/^(course|a1)-/.test(s.id)?'kurs':/^vocab-/.test(s.id)?'wissen':/^exam-/.test(s.id)?'pruefung':'extra');
   const group=node('select');const groupLabel=dual('label','Bereich','学习类别','study-field');groupLabel.append(group);
-  for(const [id,[de,zh]] of Object.entries(categories)){if(id==='all'||catalogue.some(s=>s.area===area&&classOf(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}}
+  for(const [id,[de,zh]] of Object.entries(practiceCategories)){
+    if(id==='all'||catalogue.some(s=>s.area===area&&practiceGroup(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}
+  }
+  if(area==='ueben'){input.value=practiceDirectory.query;group.value=practiceDirectory.group;}
 
   const ratings=area==='lernweg'?readPerformance(storage):null;
   const counter=node('p');counter.setAttribute('aria-live','polite');
+  const ordinary=s=>{
+    const li=node('li'),a=link(s.title,s.zh,'#'+area+'/'+s.id);
+    a.append(dual('small',s.count+' Einträge',s.count+' 项'));
+    if(ratings)a.append(ratingBadge(ratings.get(s.id)));li.append(a);return li;
+  };
   function draw(){
-    const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||group.value==='all'||classOf(s)===group.value);ul.replaceChildren();
-    for(const s of found){const li=node('li'),a=link(s.title,s.zh,'#'+area+'/'+s.id);
-      a.append(dual('small',s.count+' Einträge',s.count+' 项'));
-      if(ratings)a.append(ratingBadge(ratings.get(s.id)));li.append(a);ul.append(li);}
+    if(area==='ueben'){practiceDirectory.query=input.value;practiceDirectory.group=group.value;}
+    const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||group.value==='all'||practiceGroup(s)===group.value);
+    ul.replaceChildren();
+    if(area==='lernweg'){for(const s of found)ul.append(ordinary(s));}
+    else{
+      for(const [category,sets] of groupPractice(found)){
+        if(!sets.length)continue;
+        if(category==='modul'){
+          const heading=node('li',null,'study-group-heading');heading.append(dual('h3',...practiceCategories.modul));ul.append(heading);
+          for(const set of sets)ul.append(moduleTile(set,{opened:practiceDirectory.opened,load:loadSet,link}));
+        }else if(group.value!=='all'){
+          for(const set of sets)ul.append(ordinary(set));
+        }else{
+          const li=node('li'),details=node('details',null,'study-other-group');
+          details.open=!!input.value.trim();
+          const inside=node('ul',null,'study-module-items');for(const set of sets)inside.append(ordinary(set));
+          const heading=dual('summary',...practiceCategories[category]);
+          heading.append(dual('small',sets.length+' Themen',sets.length+' 个主题'));
+          details.append(heading,inside);li.append(details);ul.append(li);
+        }
+      }
+    }
     counter.textContent=found.length?String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
   }
-  input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);if(ratings)pane.append(dual('p','Sterne zeigen den Anteil richtiger Antworten bei geprüften Aufgaben. Pro Aufgabe zählt das letzte Ergebnis.','星级根据已批改题目的正确率计算，每题以最近一次结果为准。','hint study-rating-help'));pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);page.replaceChildren(pane);if(move)focus(h);
+  input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);
+  if(ratings)pane.append(dual('p','Sterne zeigen den Anteil richtiger Antworten bei geprüften Aufgaben. Pro Aufgabe zählt das letzte Ergebnis.','星级根据已批改题目的正确率计算，每题以最近一次结果为准。','hint study-rating-help'));
+  else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
+  pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);page.replaceChildren(pane);if(move)focus(h);
 }
 function mediaFig(e){
   const path=assetURL(typeof e.image==='string'?e.image:e.image?.path);if(!path)return null;
@@ -83,11 +119,8 @@ async function show(move=true){
   if(!entry){directory(area,move);return;}
   if(!cache.has(entry.id))page.replaceChildren(dual('p','Thema lädt …','正在加载主题…'));
   try{
-    if(!cache.has(entry.id)){
-      const payload=await readJSON('inhalte/lernen/sets/'+entry.file);
-      cache.set(entry.id,validateSet(payload,entry));
-    }
-    if(n===generation)item(area,entry,cache.get(entry.id),key,move);
+    const entries=await loadSet(entry);
+    if(n===generation)item(area,entry,entries,key,move);
   }catch{if(n===generation)page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),link('Alle Themen','所有主题','#'+area));}
 }
 try {

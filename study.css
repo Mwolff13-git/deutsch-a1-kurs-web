@@ -40,3 +40,11 @@
 .study-list .study-rating{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .55rem;margin-top:.25rem}
 .study-rating-icons{color:#ffd878;letter-spacing:.12em;white-space:nowrap;font-size:1.1em}
 .study-rating-help{margin:.35rem 0 .8rem}
+
+.study-group-heading h3{margin:.25rem 0 .1rem;font-size:1.04rem}
+.study-module,.study-other-group{border:1px solid var(--border);border-radius:.6rem}
+.study-module summary,.study-other-group summary{padding:.7rem;cursor:pointer;overflow-wrap:anywhere}
+.study-module summary:hover,.study-other-group summary:hover{background:rgba(255,255,255,.04)}
+.study-module-body,.study-other-group>ul{padding:0 .6rem .6rem}
+.study-module-items{display:grid;gap:.4rem;list-style:none;margin:0;padding:0}
+.study-module-items a{padding:.56rem;min-block-size:44px}
