@@ -173,4 +173,15 @@ svg:active{cursor:grabbing}
  .zoom-branch-surface{padding-inline:.65rem}
 }
 @media(max-width:540px){.zoom-course{padding:.55rem}}
-.graph-zoom-level{width:100%;padding:.15rem .2rem;color:#bcd2ed;font-size:.94rem}.graph-zoom-level.zoom-course-active{display:none}
+.graph-zoom-level{width:100%;padding:.15rem .2rem;color:#bcd2ed;font-size:.94rem}.graph-zoom-level.zoom-course-active{color:#a7dbff}
+
+.course-map-muted{opacity:.16;pointer-events:none}
+.course-map-layer{pointer-events:none}
+.course-map-edge{fill:none;stroke:#7798bc;stroke-width:1.35;opacity:.79}
+.course-map-dot{stroke:#19243b;stroke-width:2}
+.course-map-label,.course-map-hint{fill:#f1f6ff;font:650 14px system-ui;paint-order:stroke;stroke:#182239;stroke-width:3px;stroke-linejoin:round}
+.course-map-zh{fill:#c7dcf8;font:500 13px system-ui}
+.course-map-hit{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer}
+[data-map-course-node]{outline:none;pointer-events:all;cursor:pointer}
+[data-map-course-node]:focus-visible .course-map-hit{stroke:#a7dbff;stroke-width:1.5}
+@media(hover:hover){[data-map-course-node]:hover .course-map-dot{stroke:#f2f8ff}}

@@ -1,3 +1,4 @@
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz22';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
@@ -8,15 +9,30 @@ const level={
  alias:['Verknüpfte Sammlungen','关联主题集合'],collection:['Einträge oder Teilbereiche','条目或分组'],
  page:['Einzelne Karten und Übungen','单张学习卡与练习']
 };
-export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
+export function mountCourseZoom({network,host,graph,base,zoomReadout,bilingual,add,onExit}){
  const breadcrumbs=host.querySelector('.zoom-course-crumbs'), title=host.querySelector('h3');
  const canvas=host.querySelector('.zoom-course-canvas'), status=host.querySelector('.zoom-course-status');
  const toggle=document.querySelector('#zoom-courses');
- let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false;
+ let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false,mode='map';
  let stopEdges=()=>{};
  const pending=new Map();
+ const inMap=mountInMap(graph,base,{
+   choose:id=>pathTo([...ids,id]),back,openEntry:()=>{afterEntry=true;save()},zoomAt
+ });
+ function showMode(){
+   const list=active&&mode==='list';
+   host.hidden=!list;graph.toggleAttribute('hidden',list);
+   inMap.activeState(active&&!list);
+   toggle.setAttribute('aria-expanded',String(list));
+   toggle.textContent=list?'Zurück zum Netz · 返回学习网络':'Ast als Liste · 分支列表';
+ }
+ function switchView(group=null){
+   if(!active){open(typeof group==='string'?group:null,null,{view:'list'});return;}
+   mode=mode==='list'?'map':'list';showMode();save();void draw(mode==='list');
+ }
+
  const save=()=>{
-   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry}));}catch{/* optional */}
+   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry,mode}));}catch{/* optional */}
  };
  const setStatus=(de='',zh='')=>{status.textContent=[de,zh].filter(Boolean).join(' · ');};
  function load(){
@@ -87,7 +103,7 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
    stopEdges();canvas.replaceChildren();canvas.scrollTop=0;
    breadcrumbs.replaceChildren();title.textContent='Kursinhalte · 课程内容';
    setStatus('Inhalte laden …','正在加载内容…');
-   if(focus)title.focus({preventScroll:true});
+   if(focus&&mode==='list')title.focus({preventScroll:true});
    try{
      const root=await load();
      if(!active||version!==serial)return;
@@ -98,8 +114,9 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
      title.replaceChildren();
      title.append(document.createTextNode(item.title[0]+' · '));
      const zh=add(title,'span',item.title[1],'zh');zh.lang='zh-Hans';
-     button(breadcrumbs,['Karte','地图'],close);
+     button(breadcrumbs,['Zum selben Knoten im Netz','在学习网络中查看此节点'],switchView);
      for(const [index,ancestor] of path.slice(0,-1).entries())button(breadcrumbs,index===0?['Bereiche','课程领域']:ancestor.title,()=>pathTo(ids.slice(0,index)));
+     zoomReadout.textContent='Zoomstufe '+depth+' · '+stage[0]+' · '+stage[1];
      setStatus('Zoomstufe '+depth+' · '+stage[0],'缩放级别 '+depth+' · '+stage[1]);
      let items=item.children;
      if(item.range){
@@ -107,26 +124,39 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
        if(!active||version!==serial)return;
        items=entriesInZoom(item,entries);
      }
-     drawBranch(path,items);
+     if(mode==='list')drawBranch(path,items);else inMap.show(item,items);
      if(!items.length)setStatus('Keine Einträge in diesem Bereich.','此区域没有条目。');
    }catch{
-     if(active&&version===serial)retry(['Inhalte konnten nicht geladen werden.','无法加载内容。'],()=>draw(true));
+     if(active&&version===serial&&mode==='map'){inMap.clear();zoomReadout.textContent='Inhalte konnten nicht geladen werden. + zum Neuladen. · 加载失败，按 + 重试。';}
+     if(active&&version===serial&&mode==='list')retry(['Inhalte konnten nicht geladen werden.','无法加载内容。'],()=>draw(true));
    }
  }
- function open(group=null,restored=null,{focus=true}={}){
+ function open(group=null,restored=null,{focus=true,view='map'}={}){
    if(active)return;
    active=true;ids=restored??(group?[group]:[]);afterEntry=false;
-   host.hidden=false;graph.toggleAttribute('hidden',true);toggle.setAttribute('aria-expanded','true');
+   mode=view;showMode();
    save();void draw(focus);
  }
  function close(){
    if(!active)return;
-   active=false;serial++;stopEdges();host.hidden=true;graph.toggleAttribute('hidden',false);toggle.setAttribute('aria-expanded','false');
+   active=false;serial++;stopEdges();showMode();
    ids=[];afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
  function back(){if(ids.length)pathTo(ids.slice(0,-1));else close();}
  function zoomAt(point){
    if(!active)return;
+   if(mode==='map'){
+     const points=[...graph.querySelectorAll('[data-map-course-child]')].filter(n=>n.dataset.mapCourseChild);
+     if(!points.length){
+       if(!graph.querySelector('[data-map-course-node]'))void draw();
+       return;
+     }
+     const r=graph.getBoundingClientRect(), x=point?.x??r.left+r.width/2,y=point?.y??r.top+r.height/2;
+     const focus=document.activeElement?.closest('[data-map-course-child]'), at=point&&document.elementFromPoint(x,y)?.closest('[data-map-course-child]');
+     const dist=n=>{const p=n.querySelector('circle').getBoundingClientRect();return Math.hypot(x-p.left-p.width/2,y-p.top-p.height/2)};
+     const next=(points.includes(at)?at:null)??(points.includes(focus)&&!point?focus:null)??points.sort((a,b)=>dist(a)-dist(b))[0];
+     pathTo([...ids,next.dataset.mapCourseChild]);return;
+   }
    const tiles=[...canvas.querySelectorAll('[data-zoom-child]')];
    if(!tiles.length){if(canvas.querySelector('a'))setStatus('Tipp auf einen Punkt öffnet den Inhalt.','点击节点即可打开内容。');return;}
    const r=canvas.getBoundingClientRect(),x=point?.x??r.left+r.width/2,y=point?.y??r.top+r.height/2;
@@ -162,8 +192,8 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
  canvas.addEventListener('click',e=>{if(e.detail&&Date.now()<blockClickUntil){e.preventDefault();e.stopPropagation()}},true);
  const restore=()=>{
    try{const saved=JSON.parse(sessionStorage.getItem(key)??'null');
-     if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')open(null,saved.ids,{focus:false});
+     if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')open(null,saved.ids,{focus:false,view:saved.mode==='list'?'list':'map'});
    }catch{/* optional */}
  };
- return {open,close,back,zoomAt,restore,center:()=>{canvas.scrollTop=0;},isOpen:()=>active};
+ return {open,close,back,zoomAt,restore,switchView,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
 }

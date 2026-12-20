@@ -1,4 +1,4 @@
-import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz20';
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz22';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
@@ -142,7 +142,7 @@ function paintGeometry(k){
 function paint(){
  const k=spreadAt(view.z),center=spreadPoint(view,k),w=940/view.z,h=810/view.z;
  const stage=view.z>=zoomLabelThreshold?'2 · Fähigkeiten · 学习技能':'1 · Übersicht · 总览';
- if(zoomReadout.textContent!==stage)zoomReadout.textContent=stage;
+ if(!zoomReadout.classList.contains('zoom-course-active')&&zoomReadout.textContent!==stage)zoomReadout.textContent=stage;
  paintGeometry(k);
  svg.setAttribute('viewBox',[center.x-w/2,center.y-h/2,w,h].join(' '));
  emphasizeMapLinks();
@@ -336,7 +336,7 @@ document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.28));
 document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
 crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
 document.querySelector('#zoom-center').addEventListener('click',()=>courseZoom.isOpen()?courseZoom.center():select(picked));
-document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';focusGroup('')});
+document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';repopulate('');select('a1-root',{x:0,y:0,z:1})});
 const chooser=document.querySelector('#nearby-choices');
 const gesture=mapGesture(spreadAt), starts=new Map();
 const pointers=new Set();
@@ -401,9 +401,9 @@ chooser.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();c
 const point=e=>({x:e.clientX,y:e.clientY});
 // The map handles physical pointer clicks itself. Keyboard/assistive clicks
 // carry zero detail and remain free to reach the node's own click handler.
-svg.addEventListener('click',e=>{if(e.detail!==0){e.preventDefault();e.stopPropagation();}},true);
+svg.addEventListener('click',e=>{if(e.detail!==0&&!e.target.closest('[data-map-course-node]')){e.preventDefault();e.stopPropagation();}},true);
 svg.addEventListener('pointerdown',e=>{
- if(e.button!==0)return;
+ if(courseZoom.isOpen()||e.button!==0)return;
  const p=point(e), node=idByNode.get(e.target.closest('.graph-node'));
  starts.set(e.pointerId,{point:p,node,label:labelAt(e.target),edge:edgeByHit.get(e.target)});
  pointers.add(e.pointerId);
@@ -429,9 +429,9 @@ function finishPointer(e,cancel=false){
 }
 svg.addEventListener('pointerup',e=>finishPointer(e));
 for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>finishPointer(e,true));
-const courseZoom=mountCourseZoom({network,host:document.querySelector('#zoom-course'),graph:svg,bilingual:renderBilingual,add,onExit:()=>{zoomReadout.classList.remove('zoom-course-active');if(view.z>=4)view.z=3.65;paint();saveContext()}});
+const courseZoom=mountCourseZoom({network,host:document.querySelector('#zoom-course'),graph:svg,base:layers,zoomReadout:zoomReadout,bilingual:renderBilingual,add,onExit:()=>{zoomReadout.classList.remove('zoom-course-active');if(view.z>=4)view.z=3.65;paint();saveContext()}});
 document.querySelector('#zoom-courses').addEventListener('click',()=>{
- if(courseZoom.isOpen())courseZoom.close();else enterCourseZoom();
+ closeNearby();zoomReadout.classList.add('zoom-course-active');courseZoom.switchView(zoomBranch(network,picked,view));
 });
 const courseCatalog=mountCourseCatalog({network,add,bilingual:renderBilingual});
 const restored=readGraphContext(byId);
