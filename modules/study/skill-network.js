@@ -1,7 +1,7 @@
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz13-gesten1';
 import {readGraphContext,writeGraphContext} from './skill-network-context.js?v=netz12-design1';
-import {placeGraphLabels} from './skill-network-labels.js?v=netz13-spacing1';
+import {placeGraphLabels,zoomLabelThreshold} from './skill-network-labels.js?v=netz15-labels2';
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
 import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';
@@ -36,7 +36,7 @@ let labelled=new Set(),focusedLabels=false;
 const displayTitles=new Map(), titleRequests=new Set();
 function namedNode(node){
  const [de,zh]=displayTitles.get(node.id)??guidanceTitle(node);
- const titleZH=node.position?((byId.get(node.group)?.title?.[1]??'')+' · 第 '+node.position+' 步'):'';
+ const titleZH=node.position?('第 '+node.position+' 步 · '+(byId.get(node.group)?.title?.[1]??'')):'';
  return [de,zh||titleZH];
 }
 function saveContext(){
@@ -47,8 +47,10 @@ function paintLabels(){
  labelLayer.replaceChildren();
  const scale=Math.min(svg.clientWidth/940,svg.clientHeight/810)*view.z;
  const labelScale=Math.max(1,Math.min(2.45,scale>0?11/(12*scale):1));
- for(const {id,label,x,y} of placeGraphLabels(visible,{picked,focused:focusedLabels,view,labelScale})){
-   if(focusedLabels||view.z>=1.55)void fillGraphTitle(byId.get(id));
+ const labels=placeGraphLabels(visible,{picked,focused:focusedLabels,view,labelScale});
+ for(const {leader} of labels)if(leader)addSvg(labelLayer,'line',{...leader,class:'map-label-leader'});
+ for(const {id,label,x,y} of labels){
+   if(focusedLabels||view.z>=zoomLabelThreshold)void fillGraphTitle(byId.get(id));
    const positioned=addSvg(labelLayer,'g',{'data-label-node':id,transform:'translate('+x+' '+y+') scale('+labelScale+')'});
    drawText(positioned,label[0],{'text-anchor':'middle',class:'map-label'});
    if(label[1])drawText(positioned,label[1],{y:15,'text-anchor':'middle',lang:'zh-Hans',class:'map-label map-label-zh'});

@@ -123,3 +123,5 @@ svg:active{cursor:grabbing}
 .course-catalog input{color:inherit;background:#202a40;border:1px solid var(--border);border-radius:.5rem;font:inherit;padding:.55rem .75rem;min-height:44px;display:block;width:100%;max-width:26rem}
 .course-catalog label{display:block}
 .catalog-node-link{display:block;margin-top:.6rem}
+
+.map-label-leader{stroke:#c9d9ea;stroke-width:1.15;stroke-opacity:.86;vector-effect:non-scaling-stroke;pointer-events:none}
