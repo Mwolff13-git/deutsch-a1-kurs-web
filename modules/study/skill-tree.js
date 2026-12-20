@@ -40,6 +40,7 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
   const toolbar = node('nav', null, 'study-toolbar');
   toolbar.setAttribute('aria-label', 'Lernbereiche · 学习区域');
   toolbar.append(link('Lernweg', '学习路径', '#lernweg'), link('Gezielt üben', '专项练习', '#ueben'));
+  if (path) toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', './faehigkeiten-baum.html'));
   if (path) toolbar.append(link(...skillsTitle, skillsRoute()));
   if (step) toolbar.append(link('Abschnitt', '学习目录', skillsRoute(path.id)));
   const heading = dual('h2', ...(path?.title ?? skillsTitle));

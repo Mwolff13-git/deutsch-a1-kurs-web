@@ -27,6 +27,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry}) {
   const heading = dual('h2', ...(step?.title ?? pilotTitle));
   const toolbar = node('div', null, 'study-toolbar');
   toolbar.append(link('Lernweg', '学习路径', '#lernweg'));
+  toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', './faehigkeiten-baum.html'));
   if (step || key === 'abschluss') toolbar.append(link('Pilotübersicht', '试学目录', pilotRoute()));
   view.append(toolbar, heading, panel);
 

@@ -1,3 +1,5 @@
+import {readGraphContext,writeGraphContext,isGraphTap} from './skill-network-context.js?v=netz12-design1';
+import {placeGraphLabels} from './skill-network-labels.js?v=netz12-design1';
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
 import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';
@@ -20,14 +22,44 @@ const box=document.querySelector('#graph'), svg=box.querySelector('svg'), detail
 const choices=document.querySelector('#node-picker'), groupPick=document.querySelector('#group-picker');
 const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
 const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el};
-const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), hitLayer=addSvg(layers,'g',{'aria-hidden':'true'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'});
+const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), hitLayer=addSvg(layers,'g',{'aria-hidden':'true'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'}), labelLayer=addSvg(layers,'g',{class:'map-labels','aria-hidden':'true'});
 const lineRefs=[],edgeByHit=new Map(),nodeRefs=new Map();
 const defs=addSvg(svg,'defs');
 const marker=addSvg(defs,'marker',{id:'sequence-arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,markerUnits:'userSpaceOnUse',orient:'auto'});
 addSvg(marker,'path',{d:'M 1 1 L 9 5 L 1 9 Z',fill:'#a7dbff'});
 const drawText=(parent,text,attrs)=>{const n=addSvg(parent,'text',attrs);n.textContent=text;return n};
 function option(parent,value,label){const o=add(parent,'option',label);o.value=value;return o}
-let picked='a1-root',view={x:0,y:0,z:1};
+let picked='a1-root',view={x:0,y:0,z:1},canSaveContext=false;
+let labelled=new Set(),focusedLabels=false;
+const displayTitles=new Map(), titleRequests=new Set();
+function saveContext(){
+ if(canSaveContext)writeGraphContext({selected:picked,group:byId.get(picked)?.group??'',cross:crossOnly.checked,view},byId);
+}
+function paintLabels(){
+ const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({...n,displayTitle:displayTitles.get(n.id)}));
+ labelLayer.replaceChildren();
+ const scale=Math.min(svg.clientWidth/940,svg.clientHeight/810)*view.z;
+ const labelScale=Math.max(1,Math.min(2.45,scale>0?11/(12*scale):1));
+ for(const {label,x,y} of placeGraphLabels(visible,{picked,focused:focusedLabels,view,labelScale})){
+   const positioned=addSvg(labelLayer,'g',{transform:'translate('+x+' '+y+') scale('+labelScale+')'});
+   drawText(positioned,label[0],{'text-anchor':'middle',class:'map-label'});
+   if(label[1])drawText(positioned,label[1],{y:15,'text-anchor':'middle',lang:'zh-Hans',class:'map-label map-label-zh'});
+ }
+}
+async function fillGraphTitle(n){
+ if(!n.step?.source||titleRequests.has(n.id))return;
+ titleRequests.add(n.id);
+ try{
+   const [set,id]=n.step.source, entry=(await loadSet(set)).entries.find(e=>e.id===id);
+   if(entry?.prompt){
+     displayTitles.set(n.id,[entry.prompt,entry.zh??'']);
+     const [,de,zh]=statusLabel[progressState(progressSnapshot(),n.id)];
+     nodeRefs.get(n.id)?.setAttribute('aria-label',[entry.prompt,entry.zh,de,zh].filter(Boolean).join(' · '));
+     if(labelled.has(n.id))paintLabels();
+   }
+ }catch{/* existing description and route remain available */}
+}
+
 for(const g of groups)option(groupPick,g.id,g.title.join(' · '));
 function repopulate(group) {
  choices.replaceChildren();
@@ -37,12 +69,13 @@ function repopulate(group) {
 function paint(){
  const w=940/view.z,h=810/view.z;
  svg.setAttribute('viewBox',[view.x-w/2,view.y-h/2,w,h].join(' '));
+ paintLabels();
 }
-function zoom(factor){view.z=Math.max(.75,Math.min(4,view.z*factor));paint()}
+function zoom(factor){view.z=Math.max(.75,Math.min(4,view.z*factor));paint();saveContext()}
 function focusGroup(id){
  const n=byId.get(id);
- view=n?.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1};paint();
- repopulate(id);select(id||'a1-root');
+ groupPick.value=id;
+ repopulate(id);select(n?.id??'a1-root');
 }
 function openHub(n){groupPick.value=n.group??'';focusGroup(groupPick.value)}
 for(const [i,e] of edges.entries()){
@@ -63,8 +96,8 @@ for(const n of ordered){
  addSvg(g,'circle',{r:n.kind==='root'?27:n.kind==='hub'?20:13,class:'node-hit'});
  addSvg(g,'circle',{r:n.kind==='root'?19:n.kind==='hub'?13:n.kind==='pilot'?8:5.8,class:'node-dot'});
  const title=addSvg(g,'title');title.textContent=n.title.filter(Boolean).join(' · ');
- if(!n.position)drawText(g,n.kind==='root'?'A1':n.id==='zug'?'Zugpilot':n.title[0],{y:n.kind==='root'?5:-23,'text-anchor':'middle',class:'node-caption'});
- else {
+ if(n.kind==='root')drawText(g,'A1',{y:5,'text-anchor':'middle',class:'node-caption'});
+ if(n.position){
    drawText(g,String(n.position),{y:3.4,'text-anchor':'middle',class:'node-number'});
    badges.set(n.id,drawText(g,'',{x:10,y:-8,class:'node-progress','aria-hidden':'true'}));
  }
@@ -92,6 +125,7 @@ function showEdge(edge){
  for(const [e,line] of lineRefs)line.classList.toggle('edge-active',e===edge);
  let summary=detail.querySelector('.edge-summary');
  if(!summary){summary=add(detail,'section',null,'edge-summary');summary.tabIndex=-1;}
+ detail.querySelector('.selection-links')?.setAttribute('open','');
  summary.replaceChildren();
  renderBilingual(summary,'h3',label.label);
  renderBilingual(summary,'p',label.reason);
@@ -113,7 +147,7 @@ async function lookupEdgeTitle(n,anchor){
    }
  }catch{/* fallback still links to the step */}
 }
-function select(id){
+function select(id, savedView = null){
  const n=byId.get(id); if(!n)return;picked=id;
  if([...choices.options].some(o=>o.value===id))choices.value=id;
  const cross=crossOnly.checked;
@@ -126,8 +160,10 @@ function select(id){
    groupPick.value=n.group;
    if(![...choices.options].some(o=>o.value===id))repopulate(n.group);
    choices.value=id;
-   view=focusView(n,peers.map(other=>byId.get(other)));paint();
  }
+ view=savedView??(focused?focusView(n,peers.map(other=>byId.get(other))):
+   n.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1});
+ labelled=new Set();focusedLabels=focused;
  for(const [e,el,hit] of lineRefs){
    const linked=e.a===id||e.b===id;
    el.classList.toggle('lit',linked);el.classList.toggle('faded',id!=='a1-root'&&!linked);
@@ -140,13 +176,15 @@ function select(id){
  for(const [other,g] of nodeRefs){
    const hidden=focused?!direct.has(other):cross&&!crossNodes.has(other)&&other!==id;
    g.classList.toggle('is-hidden',hidden);
+   if(!hidden){labelled.add(other);if(focused)void fillGraphTitle(byId.get(other));}
    g.classList.toggle('selected',other===id);
    g.classList.toggle('faded',!focused&&id!=='a1-root'&&!direct.has(other)&&byId.get(other).group!==n.group);
    g.setAttribute('aria-pressed',String(other===id));
    g.setAttribute('tabindex',!hidden&&(focused||cross||['root','hub'].includes(byId.get(other).kind))?'0':'-1');
  }
+ paint();saveContext();
  detail.replaceChildren();
- const heading=renderBilingual(detail,'h2',n.title);lookup(n,heading);
+ const heading=renderBilingual(detail,'h2',displayTitles.get(n.id)??guidanceTitle(n));lookup(n,heading);
  if(n.group&&n.position)renderBilingual(detail,'p',[byId.get(n.group).title[0]+' · Schritt '+n.position,byId.get(n.group).title[1]+' · 第 '+n.position+' 步']);
  if(n.position){
    const [,de,zh]=statusLabel[progressState(progressSnapshot(),n.id)];
@@ -155,7 +193,7 @@ function select(id){
  if(n.description)renderBilingual(detail,'p',n.description);
  if(n.kind==='root')renderBilingual(detail,'p',['Wähle einen Knoten, um Ziel und Querverbindungen zu sehen.','选择一个节点，查看学习目标和相关练习。']);
  if(n.kind!=='root'){
-   const anchor=renderBilingual(detail,'a',n.kind==='hub'?['Lernzweig öffnen','打开学习分支']:['Lernschritt öffnen','打开学习步骤']);
+   const anchor=renderBilingual(detail,'a',n.kind==='hub'?['Lernzweig öffnen','打开学习分支']:['Übung öffnen','打开练习']);
    anchor.href='./'+n.href;anchor.className='open-step';
  }
  const sections=[
@@ -164,11 +202,14 @@ function select(id){
    ['reuseBefore',['Darauf baut dieser Schritt auf','这一步所用到的内容']],
    ['reuseAfter',['Hier wendest du es wieder an','在这里再次运用']]
  ];
+ const disclosure=add(detail,'details',null,'selection-links');
+ renderBilingual(disclosure,'summary',['Verbindungen anzeigen','查看连线']);
+ if(!Object.values(links).some(items=>items.length))disclosure.remove();
  for(const [key,label] of sections){
    if(!links[key].length)continue;
-   renderBilingual(detail,'h3',label);
+   renderBilingual(disclosure,'h3',label);
    for(const other of links[key]){
-     const target=byId.get(other),row=add(detail,'div',null,'edge-actions'),btn=renderBilingual(row,'button',target.title);
+     const target=byId.get(other),row=add(disclosure,'div',null,'edge-actions'),btn=renderBilingual(row,'button',displayTitles.get(other)??guidanceTitle(target));
      const kind=key.startsWith('reuse')?'relation':'sequence';
      const towards=key==='after'||key==='reuseAfter';
      const edge=visibleEdges.find(e=>e.kind===kind&&e.a===(towards?id:other)&&e.b===(towards?other:id));
@@ -197,18 +238,30 @@ choices.addEventListener('change',()=>{const n=byId.get(choices.value);if(n?.pos
 document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.28));
 document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
 crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
+document.querySelector('#zoom-center').addEventListener('click',()=>select(picked));
 document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';focusGroup('')});
-let drag=null;
+const touchToggle=document.querySelector('#touch-map-drag');
+touchToggle.addEventListener('click',()=>{
+ const enabled=box.classList.toggle('map-drag');
+ touchToggle.setAttribute('aria-pressed',String(enabled));
+ touchToggle.textContent=enabled?'Ziehen beenden · 结束拖动':'Karte ziehen · 拖动地图';
+});
+let drag=null, suppressClick=false;
+svg.addEventListener('click',e=>{if(suppressClick&&e.detail!==0){e.preventDefault();e.stopPropagation();}},true);
 svg.addEventListener('pointerdown',e=>{
- if(e.target.closest('.graph-node')||e.button!==0||drag)return;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,edge:edgeByHit.get(e.target),moved:false};
- svg.setPointerCapture(e.pointerId);
+ if(e.button!==0||drag)return;
+ const onNode=Boolean(e.target.closest('.graph-node'));
+ const capture=!onNode&&(e.pointerType!=='touch'||box.classList.contains('map-drag'));
+ suppressClick=false;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,edge:edgeByHit.get(e.target),moved:false,capture};
+ if(capture)svg.setPointerCapture(e.pointerId);
 });
 svg.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return;
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved&&Math.hypot(dx,dy)<6)return;
- drag.moved=true;
+ if(!drag.moved&&Math.hypot(dx,dy)<=6)return;
+ drag.moved=true;suppressClick=true;
+ if(!drag.capture)return;
  const r=svg.getBoundingClientRect(), scale=Math.min(r.width/940,r.height/810)*view.z;
  if(!scale)return;
  const bound=(v)=>Math.max(-570,Math.min(570,v));
@@ -217,11 +270,24 @@ svg.addEventListener('pointermove',e=>{
 });
 svg.addEventListener('pointerup',e=>{
  if(!drag||e.pointerId!==drag.id)return;
- const {edge,moved,x,y}=drag;drag=null;
- if(edge&&!moved&&Math.hypot(e.clientX-x,e.clientY-y)<6)showEdge(edge);
+ const done=drag;drag=null;
+ const hit=document.elementFromPoint(e.clientX,e.clientY);
+ if(done.edge&&isGraphTap(done,e,edgeByHit.get(hit)===done.edge))showEdge(done.edge);
+ if(done.moved&&done.capture)saveContext();
 });
-for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>{if(drag?.id===e.pointerId)drag=null});
-focusGroup('');
+for(const type of ['pointercancel','lostpointercapture','pointerleave'])svg.addEventListener(type,e=>{
+ if(drag?.id!==e.pointerId||(type==='pointerleave'&&drag.capture))return;
+ if(drag.moved&&drag.capture)saveContext();drag=null;
+});
+const restored=readGraphContext(byId);
+if(restored){crossOnly.checked=restored.cross;groupPick.value=restored.group;repopulate(restored.group);select(restored.selected,restored.view);}
+else focusGroup('');
+canSaveContext=true;
+saveContext();
+if(typeof ResizeObserver==='function')new ResizeObserver(paintLabels).observe(svg);
+document.querySelector('.explore-link').addEventListener('click',event=>{
+ event.preventDefault();document.querySelector('#explore-title').focus();
+});
 const refreshAdvice=mountGuidance({network,add,bilingual:renderBilingual,snapshot:progressSnapshot});
 
 function refreshBadges(){
@@ -231,7 +297,7 @@ function refreshBadges(){
    const state=progressState(snapshot,id), [icon,de,zh]=statusLabel[state];
    badge.textContent=icon;
    badge.setAttribute('data-state',state);
-   const name=byId.get(id).title.filter(Boolean).join(' · ');
+   const name=(displayTitles.get(id)??byId.get(id).title).filter(Boolean).join(' · ');
    nodeRefs.get(id).setAttribute('aria-label',name+' · '+de+' · '+zh);
  }
  const current=document.querySelector('#selected-progress');

@@ -90,3 +90,25 @@ svg:active{cursor:grabbing}
 .edge-actions{display:grid;gap:.15rem}
 #selection .edge-explain{font-size:.9rem;margin-top:0;background:transparent}
 .edge-summary{border-top:1px solid var(--border);margin-top:.8rem;padding-top:.6rem}
+
+#netz-erkunden>h2{font-size:1.2rem;margin:.8rem 0 .25rem}
+.explore-link{display:inline-flex;align-items:center;gap:.35em;flex-wrap:wrap;min-height:44px;color:var(--accent);margin-top:.15rem}
+.graph-options{max-width:54rem;border:1px solid var(--border);border-radius:.6rem;margin:.7rem 0;padding:.2rem .7rem}
+.graph-options>summary,.selection-links>summary{min-height:44px;cursor:pointer;padding:.55rem .1rem}
+.layout{grid-template-areas:"graph detail"}
+#selection{grid-area:detail}
+#graph{grid-area:graph}
+#graph svg{touch-action:pan-y pinch-zoom}
+#graph.map-drag svg{touch-action:none}
+#touch-map-drag{display:none}
+#touch-map-drag[aria-pressed="true"]{color:#152820;background:var(--accent)}
+.selection-links{margin-top:.4rem}
+.map-labels{pointer-events:none}
+.map-label{font:700 14px system-ui;fill:#fff;stroke:#0e1422;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+.map-label-zh{font-size:12px;font-weight:600;fill:#dceaff}
+@media(pointer:coarse),(any-pointer:coarse){
+ #touch-map-drag{display:inline-block}
+ #graph svg{cursor:auto}
+ #graph.map-drag svg{cursor:grab}
+}
+@media(max-width:47rem){.layout{grid-template-areas:"detail" "graph"}}
