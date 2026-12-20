@@ -124,7 +124,7 @@ svg:active{cursor:grabbing}
 .course-catalog label{display:block}
 .catalog-node-link{display:block;margin-top:.6rem}
 
-.map-label-leader{stroke:#c9d9ea;stroke-width:1.15;stroke-opacity:.86;vector-effect:non-scaling-stroke;pointer-events:none}
+.map-label-hit{fill:transparent;pointer-events:all;cursor:pointer}
 
 /* Keep the overview calm; make the branch under the zoom center easier to trace. */
 .map-overview .edge:not(.edge-active),.map-zoomed .edge:not(.edge-active){animation:none}

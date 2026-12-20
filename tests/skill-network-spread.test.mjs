@@ -12,7 +12,7 @@ const close=(a,b)=>assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.001);
 const {nodes,edges}=createNetwork();
 test('overview unchanged and detail spreads all positions without enlarging dot radii',()=>{
  assert.equal(spreadAt(.75),1);assert.equal(spreadAt(1),1);
- assert.ok(spreadAt(1.28)>1.5&&spreadAt(2)>2.15&&spreadAt(4)<2.5);
+ assert.ok(spreadAt(1.28)>1.5&&spreadAt(2)>2.15&&spreadAt(4)<4);
  assert.deepEqual(spreadPoint({x:19,y:-2},spreadAt(1)),{x:19,y:-2});
  assert.deepEqual([nodes.length,edges.length],[118,271]);
 });

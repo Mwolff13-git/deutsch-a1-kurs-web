@@ -1,8 +1,8 @@
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
-import {spreadAt,spreadPoint,fitSpreadZoom} from './skill-network-spread.js?v=netz17-spread1';
+import {spreadAt,spreadPoint,fitSpreadZoom} from './skill-network-spread.js?v=netz18-anchored1';
 import {readGraphContext,writeGraphContext} from './skill-network-context.js?v=netz12-design1';
-import {placeGraphLabels,zoomLabelThreshold} from './skill-network-labels.js?v=netz15-labels2';
+import {placeGraphLabels,zoomLabelThreshold,mapDotRadius} from './skill-network-labels.js?v=netz18-anchored1';
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
 import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';
@@ -43,19 +43,33 @@ function namedNode(node){
 function saveContext(){
  if(canSaveContext)writeGraphContext({selected:picked,group:byId.get(picked)?.group??'',cross:crossOnly.checked,view},byId);
 }
+const measureContext=document.createElement('canvas').getContext('2d');
+const labelWidths=new Map();
+function measureLabel(label){
+ const [de,zh='']=label;
+ const key=JSON.stringify([de,zh]);
+ if(labelWidths.has(key))return labelWidths.get(key);
+ if(!measureContext)return Math.max(Array.from(de).length*8.1,Array.from(zh).length*12.8);
+ measureContext.font='700 14px system-ui';
+ const first=measureContext.measureText(de).width;
+ measureContext.font='600 12px system-ui';
+ const width=Math.ceil(Math.max(first,measureContext.measureText(zh).width));
+ labelWidths.set(key,width);
+ return width;
+}
 function paintLabels(){
  const k=spreadAt(view.z);
  const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({...n,...spreadPoint(n,k),displayTitle:namedNode(n)}));
  labelLayer.replaceChildren();
  const scale=Math.min(svg.clientWidth/940,svg.clientHeight/810)*view.z;
  const labelScale=Math.max(1,Math.min(2.45,scale>0?11/(12*scale):1));
- const labels=placeGraphLabels(visible,{picked,focused:focusedLabels,view:{...view,...spreadPoint(view,k)},labelScale});
- for(const {leader} of labels)if(leader)addSvg(labelLayer,'line',{...leader,class:'map-label-leader'});
- for(const {id,label,x,y} of labels){
+ const labels=placeGraphLabels(visible,{picked,focused:focusedLabels,view:{...view,...spreadPoint(view,k)},labelScale,measure:measureLabel});
+ for(const {id,label,x,y,align,width} of labels){
    if(focusedLabels||view.z>=zoomLabelThreshold)void fillGraphTitle(byId.get(id));
    const positioned=addSvg(labelLayer,'g',{'data-label-node':id,transform:'translate('+x+' '+y+') scale('+labelScale+')'});
-   drawText(positioned,label[0],{'text-anchor':'middle',class:'map-label'});
-   if(label[1])drawText(positioned,label[1],{y:15,'text-anchor':'middle',lang:'zh-Hans',class:'map-label map-label-zh'});
+   addSvg(positioned,'rect',{x:align==='start'?-4:4-width,y:-15,width,height:label[1]?35:20,class:'map-label-hit'});
+   drawText(positioned,label[0],{'text-anchor':align,class:'map-label'});
+   if(label[1])drawText(positioned,label[1],{y:15,'text-anchor':align,lang:'zh-Hans',class:'map-label map-label-zh'});
  }
 }
 async function fillGraphTitle(n){
@@ -152,7 +166,7 @@ const ordered=[...nodes.filter(n=>n.kind==='step'||n.kind==='pilot'),...nodes.fi
 for(const n of ordered){
  const g=addSvg(nodeLayer,'g',{class:'graph-node '+n.kind,transform:'translate('+n.x+' '+n.y+')',role:'button',tabindex:n.kind==='root'||n.kind==='hub'?'0':'-1','aria-label':n.title.filter(Boolean).join(' · '),style:'--node:'+n.color});
  addSvg(g,'circle',{r:n.kind==='root'?27:n.kind==='hub'?20:13,class:'node-hit'});
- addSvg(g,'circle',{r:n.kind==='root'?19:n.kind==='hub'?13:n.kind==='pilot'?8:5.8,class:'node-dot'});
+ addSvg(g,'circle',{r:mapDotRadius(n),class:'node-dot'});
  const title=addSvg(g,'title');title.textContent=n.title.filter(Boolean).join(' · ');
  if(n.kind==='root')drawText(g,'A1',{y:5,'text-anchor':'middle',class:'node-caption'});
  if(n.position){
@@ -336,9 +350,16 @@ function offerNearby(matches){
  cancel.type='button';cancel.addEventListener('click',()=>closeNearby(true));
  title.focus();
 }
+const labelAt=el=>el?.closest('[data-label-node]')?.getAttribute('data-label-node');
 function finishTap(e,start){
  const hit=document.elementFromPoint(e.clientX,e.clientY);
  if(!hit||!svg.contains(hit))return;
+ const label=labelAt(hit);
+ if(label){
+   if(label===start.label)pickFromMap(label);
+   return;
+ }
+ if(start.label)return;
  const point={x:e.clientX,y:e.clientY}, matrix=layers.getScreenCTM();
  if(!matrix)return;
  const k=spreadAt(view.z);
@@ -366,7 +387,7 @@ svg.addEventListener('click',e=>{if(e.detail!==0){e.preventDefault();e.stopPropa
 svg.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;
  const p=point(e), node=idByNode.get(e.target.closest('.graph-node'));
- starts.set(e.pointerId,{point:p,node,edge:edgeByHit.get(e.target)});
+ starts.set(e.pointerId,{point:p,node,label:labelAt(e.target),edge:edgeByHit.get(e.target)});
  gesture.begin(e.pointerId,p);
  try{svg.setPointerCapture(e.pointerId);}catch{/* still handles events over the map */}
 });
