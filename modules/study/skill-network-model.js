@@ -1,4 +1,4 @@
-import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js';
+import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=transfer1';
 import {pilotSteps, pilotTitle, pilotRoute} from './rail-pilot-data.js';
 
 export const palette=['#86efd3','#f3a9c6','#ffc179','#8cbdff','#c6abff','#82e3ec'];
@@ -38,7 +38,7 @@ export function createNetwork(){
       const id=g.id==='zug'?'zug-'+step.id:step.id;
       const short=(g.id==='zug'?step.id:id.replace(g.id+'-','')).replace(/-/g,' ');
       const role=step.pilot?'pilot':'step';
-      nodes.push({id,kind:role,title:step.entry?[step.entry.prompt,step.entry.zh]:[short,''],x:x+dx,y:y+dy,
+      nodes.push({id,kind:role,title:step.transferTitle??(step.entry?[step.entry.prompt,step.entry.zh]:[short,'']),x:x+dx,y:y+dy,
          color:palette[i],href:step.pilot?pilotRoute():g.route(step.id),group:g.id,position:j+1,step});
       edge(g.id,id,'member');
       if(previous)edge(previous,id,'sequence');
@@ -46,6 +46,7 @@ export function createNetwork(){
    });
  });
  const ids=new Set(nodes.map(n=>n.id));
- for(const [a,b] of candidates){if(!ids.has(a)||!ids.has(b))throw Error('Missing linked skill: '+a+' / '+b);edge(a,b,'relation')}
+ const transfers=groups.flatMap(g=>g.steps.flatMap(step=>(step.from??[]).map(source=>[source,step.id])));
+ for(const [a,b] of [...candidates,...transfers]){if(!ids.has(a)||!ids.has(b))throw Error('Missing linked skill: '+a+' / '+b);edge(a,b,'relation')}
  return {nodes,edges,groups};
 }

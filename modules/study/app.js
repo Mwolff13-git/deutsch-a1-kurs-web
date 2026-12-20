@@ -8,8 +8,8 @@ import {exercise} from './exercise.js';
 import {practiceCategories,practiceGroup,groupPractice,moduleTile} from './module-directory.js';
 import {pilotId, loadPilotStep} from './rail-pilot-data.js';
 import {renderPilot} from './rail-pilot.js';
-import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js';
-import {renderSkills, skillsInvitation} from './skill-tree.js?v=baumansicht1';
+import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js?v=transfer1';
+import {renderSkills, skillsInvitation} from './skill-tree.js?v=transfer1';
 const page=document.querySelector('#inhalt'),nav=[...document.querySelectorAll('[data-area]')];
 let catalogue=[], storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}

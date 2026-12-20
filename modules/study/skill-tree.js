@@ -1,6 +1,6 @@
 import {node, dual, focus} from './components.js';
 import {pilotRoute} from './rail-pilot-data.js';
-import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js';
+import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=transfer1';
 
 function link(de, zh, href, primary = false) {
   const anchor = dual('a', de, zh, primary ? 'pilot-link pilot-primary' : 'pilot-link');
@@ -59,7 +59,14 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
     const panel = node('article', null, 'panel');
     panel.append(dual('p', ...path.description), link('Ersten Schritt öffnen', '打开第一步', skillsRoute(path.id, path.steps[0].id), true));
     if (path.id === 'unterwegs') panel.append(link('Direkt zum Zugpilot', '直接打开火车试学', pilotRoute()));
-    view.append(panel);
+    const transfers = path.steps.filter(item => item.transferTitle);
+    if (transfers.length) {
+      const extra = node('section', null, 'panel');
+      extra.append(dual('h3', 'Im Alltag anwenden', '学以致用'),
+        dual('p', 'Verbinde, was du aus anderen Lernzweigen schon kennst.', '把其他学习分支中学到的知识用起来。'));
+      for (const item of transfers) extra.append(link(...item.transferTitle, skillsRoute(path.id, item.id)));
+      view.append(panel, extra);
+    } else view.append(panel);
   } else {
     const index = path.steps.findIndex(candidate => candidate.id === step.id);
     const following = path.steps[index + 1];

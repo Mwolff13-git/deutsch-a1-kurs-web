@@ -1,3 +1,4 @@
+import {withTransfers} from './skill-transfers.js';
 import {people} from './skills-people.js';
 import {shopping} from './skills-shopping.js';
 import {organization} from './skills-organization.js';
@@ -73,7 +74,7 @@ const travel = {
   ],
 };
 
-export const skillPaths = [foundations, people, shopping, travel, organization];
+export const skillPaths = [foundations, people, shopping, travel, organization].map(withTransfers);
 
 export function skillsRoute(path, step) {
   return '#lernweg/' + skillsId + (path ? '/' + path : '') + (path && step ? '/' + step : '');
