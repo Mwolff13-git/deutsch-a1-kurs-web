@@ -1,4 +1,5 @@
 import {createNetwork} from './skill-network-model.js?v=2';
+import {focusLinks,focusView} from './skill-network-focus.js';
 import {readJSON} from './assets.js';
 const {nodes,edges,groups}=createNetwork(), byId=new Map(nodes.map(n=>[n.id,n]));
 const box=document.querySelector('#graph'), svg=box.querySelector('svg'), detail=document.querySelector('#selection');
@@ -7,6 +8,9 @@ const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)e
 const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el};
 const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'});
 const lineRefs=[],nodeRefs=new Map();
+const defs=addSvg(svg,'defs');
+const marker=addSvg(defs,'marker',{id:'sequence-arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,markerUnits:'userSpaceOnUse',orient:'auto'});
+addSvg(marker,'path',{d:'M 1 1 L 9 5 L 1 9 Z',fill:'#a7dbff'});
 const drawText=(parent,text,attrs)=>{const n=addSvg(parent,'text',attrs);n.textContent=text;return n};
 function option(parent,value,label){const o=add(parent,'option',label);o.value=value;return o}
 let picked='a1-root',view={x:0,y:0,z:1};
@@ -26,9 +30,13 @@ function focusGroup(id){
  view=n?.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1};paint();
  repopulate(id);select(id||'a1-root');
 }
+function openHub(n){groupPick.value=n.group??'';focusGroup(groupPick.value)}
 for(const [i,e] of edges.entries()){
  const a=byId.get(e.a),b=byId.get(e.b);
- const el=addSvg(edgeLayer,'line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'edge edge-'+e.kind,style:'--delay:'+((i%18)*28)+'ms'});
+ const span=Math.hypot(b.x-a.x,b.y-a.y), pad=e.kind==='sequence'?9:0;
+ const endX=b.x-(b.x-a.x)*pad/span,endY=b.y-(b.y-a.y)*pad/span;
+ const lineAttrs=e.kind==='sequence'?{'marker-end':'url(#sequence-arrow)'}:{};
+ const el=addSvg(edgeLayer,'line',{x1:a.x,y1:a.y,x2:endX,y2:endY,...lineAttrs,class:'edge edge-'+e.kind,style:'--delay:'+((i%18)*28)+'ms'});
  lineRefs.push([e,el]);
 }
 const ordered=[...nodes.filter(n=>n.kind==='step'||n.kind==='pilot'),...nodes.filter(n=>n.kind==='hub'||n.kind==='root')];
@@ -39,8 +47,8 @@ for(const n of ordered){
  const title=addSvg(g,'title');title.textContent=n.title.filter(Boolean).join(' · ');
  if(!n.position)drawText(g,n.kind==='root'?'A1':n.id==='zug'?'Zugpilot':n.title[0],{y:n.kind==='root'?5:-23,'text-anchor':'middle',class:'node-caption'});
  else drawText(g,String(n.position),{y:3.4,'text-anchor':'middle',class:'node-number'});
- g.addEventListener('click',()=>select(n.id));
- g.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(n.id)}});
+ g.addEventListener('click',()=>n.position?select(n.id):openHub(n));
+ g.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();if(n.position)select(n.id);else openHub(n)}});
  nodeRefs.set(n.id,g);
 }
 function renderBilingual(parent,tag,title){
@@ -61,13 +69,30 @@ async function lookup(n,h){
 function select(id){
  const n=byId.get(id); if(!n)return;picked=id;
  if([...choices.options].some(o=>o.value===id))choices.value=id;
- const direct=new Set([id]), related=[];
+ const focused=Boolean(n.position), links=focusLinks(edges,id);
+ const peers=[...new Set(Object.values(links).flat())];
+ const direct=new Set([id,...peers]);
+ box.classList.toggle('is-focused',focused);
+ if(focused){
+   groupPick.value=n.group;
+   if(![...choices.options].some(o=>o.value===id))repopulate(n.group);
+   choices.value=id;
+   view=focusView(n,peers.map(other=>byId.get(other)));paint();
+ }
  for(const [e,el] of lineRefs){
    const linked=e.a===id||e.b===id;
    el.classList.toggle('lit',linked);el.classList.toggle('faded',id!=='a1-root'&&!linked);
-   if(linked){const other=e.a===id?e.b:e.a;direct.add(other);if(e.kind==='relation')related.push(other);}
+   el.classList.toggle('is-hidden',focused&&(!linked||!['sequence','relation'].includes(e.kind)));
+   if(linked&&!focused)direct.add(e.a===id?e.b:e.a);
  }
- for(const [other,g] of nodeRefs){g.classList.toggle('selected',other===id);g.classList.toggle('faded',id!=='a1-root'&&!direct.has(other)&&byId.get(other).group!==n.group);g.setAttribute('aria-pressed',String(other===id));}
+ for(const [other,g] of nodeRefs){
+   const hidden=focused&&!direct.has(other);
+   g.classList.toggle('is-hidden',hidden);
+   g.classList.toggle('selected',other===id);
+   g.classList.toggle('faded',!focused&&id!=='a1-root'&&!direct.has(other)&&byId.get(other).group!==n.group);
+   g.setAttribute('aria-pressed',String(other===id));
+   g.setAttribute('tabindex',!hidden&&(focused||['root','hub'].includes(byId.get(other).kind))?'0':'-1');
+ }
  detail.replaceChildren();
  const heading=renderBilingual(detail,'h2',n.title);lookup(n,heading);
  if(n.group&&n.position)renderBilingual(detail,'p',[byId.get(n.group).title[0]+' · Schritt '+n.position,byId.get(n.group).title[1]+' · 第 '+n.position+' 步']);
@@ -77,17 +102,26 @@ function select(id){
    const anchor=renderBilingual(detail,'a',n.kind==='hub'?['Lernzweig öffnen','打开学习分支']:['Lernschritt öffnen','打开学习步骤']);
    anchor.href='./'+n.href;anchor.className='open-step';
  }
- if(related.length){
-   renderBilingual(detail,'h3',['Verwandte Lernschritte','相关学习步骤']);
-   for(const other of related){
+ const sections=[
+   ['before',['Empfohlen davor','建议先学']],
+   ['after',['Empfohlen danach','建议接着学']],
+   ['reuseBefore',['Hier hast du es schon geübt','之前练过的内容']],
+   ['reuseAfter',['Hier wendest du es wieder an','在这里再次运用']]
+ ];
+ for(const [key,label] of sections){
+   if(!links[key].length)continue;
+   renderBilingual(detail,'h3',label);
+   for(const other of links[key]){
      const target=byId.get(other),btn=renderBilingual(detail,'button',target.title);
-     btn.type='button';btn.addEventListener('click',()=>{groupPick.value=target.group;focusGroup(target.group);select(other);detail.querySelector('h2').focus()});
+     btn.type='button';
+     btn.addEventListener('click',()=>{select(other);detail.querySelector('h2').focus()});
    }
  }
+ if(focused&&!peers.length)renderBilingual(detail,'p',['Für diesen Schritt ist noch keine direkte Lernverbindung hinterlegt.','此步骤暂未标注直接关联。']);
  heading.tabIndex=-1;
 }
 groupPick.addEventListener('change',()=>focusGroup(groupPick.value));
-choices.addEventListener('change',()=>select(choices.value));
+choices.addEventListener('change',()=>{const n=byId.get(choices.value);if(n?.position)select(n.id);else if(n)openHub(n)});
 document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.28));
 document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
 document.querySelector('#zoom-reset').addEventListener('click',()=>{groupPick.value='';focusGroup('')});

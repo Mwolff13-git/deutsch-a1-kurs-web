@@ -48,3 +48,15 @@ svg:active{cursor:grabbing}
 @keyframes reveal{from{stroke-opacity:0}to{stroke-opacity:1}}
 @media(max-width:47rem){.layout{grid-template-columns:minmax(0,1fr)}svg{height:clamp(21rem,100vw,30rem)}label{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.edge{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.15rem;list-style:none;padding:0;margin:.15rem 0 .85rem;font-size:.9rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+.legend li>span:first-child{display:inline-block;width:1.65rem;flex:none}
+.key-sequence{font-weight:800;font-size:1.25rem;line-height:1;color:#a7dbff}
+.key-transfer{border-top:2px dashed #f3cb8f}
+.key-group{border-top:1px solid #8091a9}
+.edge-sequence{stroke:#a7dbff;opacity:.7}
+.edge-group,.edge-member{stroke:#8091a9}
+.edge-relation{stroke-dasharray:6 5}
+#graph .is-hidden{display:none}
+.is-focused .node-number{opacity:1}
+.is-focused .edge{animation:none}

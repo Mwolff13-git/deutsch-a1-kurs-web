@@ -4,26 +4,31 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Deutsch A1 · Lernnetz · 学习网络</title>
-<link rel="stylesheet" href="./faehigkeiten-baum.css?v=netz2">
-<script type="module" src="./modules/study/skill-network.js?v=2"></script>
+<link rel="stylesheet" href="./faehigkeiten-baum.css?v=fokus1">
+<script type="module" src="./modules/study/skill-network.js?v=3"></script>
 </head>
 <body><main>
 <nav aria-label="Lernbereiche · 学习区域"><a href="./#lernweg/faehigkeiten">Listenansicht · <span lang="zh-Hans">列表</span></a><a href="./#ueben">Gezielt üben · <span lang="zh-Hans">专项练习</span></a></nav>
 <header><p class="eyebrow">Deutsch A1 · <span lang="zh-Hans">德语入门</span></p><h1>Lernnetz <span lang="zh-Hans">学习网络</span></h1>
-<p>Große Knoten öffnen einen Lernzweig, kleine stehen für einzelne Lernschritte. Gestrichelte Linien verbinden verwandte Aufgaben.</p>
-<p lang="zh-Hans">大节点代表学习分支，小节点代表单个学习步骤。虚线连接相关练习。</p></header>
+<p>Wähle einen Lernschritt, um ihn mit seinen direkten Verbindungen zu sehen. Alle Übungen bleiben frei zugänglich.</p>
+<p lang="zh-Hans">选择一个学习步骤，查看与它直接相关的内容。所有练习均可自由打开。</p></header>
 <div class="filters">
 <label for="group-picker">Bereich · <span lang="zh-Hans">学习领域</span><select id="group-picker"><option value="">Gesamtes Netz · 全部</option></select></label>
 <label for="node-picker">Knoten · <span lang="zh-Hans">节点</span><select id="node-picker"></select></label>
 </div>
+<ul class="legend" aria-label="Verbindungen · 连线说明">
+<li><span class="key-sequence" aria-hidden="true">⟶</span> Empfohlene Lernreihenfolge · <span lang="zh-Hans">建议学习顺序</span></li>
+<li><span class="key-transfer" aria-hidden="true"></span> Wissen erneut anwenden · <span lang="zh-Hans">再次运用所学</span></li>
+<li><span class="key-group" aria-hidden="true"></span> Gehört zum Lernzweig · <span lang="zh-Hans">所属学习分支</span></li>
+</ul>
 <div class="layout">
 <section id="graph" aria-label="Interaktives Lernnetz · 互动学习网络">
  <div class="zoom" role="group" aria-label="Zoom · 缩放">
  <button type="button" id="zoom-in" aria-label="Vergrößern · 放大">+</button>
  <button type="button" id="zoom-out" aria-label="Verkleinern · 缩小">−</button>
- <button type="button" id="zoom-reset">Übersicht · 全部</button></div>
+ <button type="button" id="zoom-reset">Gesamtes Netz · 全部</button></div>
  <svg aria-label="Diagramm der verbundenen Lernschritte · 学习步骤关系图" role="group"></svg>
- <p class="graph-hint">Zum Verschieben die freie Fläche ziehen. Auf dem Handy kannst du über „Bereich“ heranzoomen. <span lang="zh-Hans">拖动空白处可移动图形；手机上可选择学习领域放大。</span></p>
+ <p class="graph-hint">Zum Verschieben die freie Fläche ziehen. Über „Bereich“ und „Knoten“ findest du jeden Lernschritt. <span lang="zh-Hans">拖动空白处可移动图形，也可通过领域和节点下拉菜单选择学习步骤。</span></p>
 </section>
 <aside id="selection" aria-live="polite"><h2>Lernschritt auswählen</h2></aside>
 </div>
