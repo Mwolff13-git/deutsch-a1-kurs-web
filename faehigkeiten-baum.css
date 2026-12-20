@@ -140,8 +140,9 @@ svg:active{cursor:grabbing}
 #graph svg[hidden],.zoom-course[hidden],#graph:has(.zoom-course:not([hidden]))>p.graph-hint{display:none}
 .zoom-course{padding:.8rem;border:1px solid var(--border);border-radius:1rem;background:#141d31}
 .zoom-course h3{margin:.1rem 0 .55rem;overflow-wrap:anywhere}
-.zoom-course-crumbs{display:flex;flex-wrap:wrap;gap:.4rem}
-.zoom-course-crumbs button{min-height:44px;padding:.42rem .65rem;text-align:left}
+.zoom-course-crumbs{display:flex;flex-wrap:wrap;gap:0 .65rem;margin:.3rem 0 0}
+.zoom-course-crumbs button{min-height:44px;padding:.24rem 0;text-align:left;background:transparent;color:#b9dcff;border:0;border-radius:0;font-size:.88rem;text-decoration:underline;text-underline-offset:.2em}
+.zoom-course-crumbs button .zh{color:inherit}
 .zoom-course-status{margin:.55rem 0;color:#c1d4ee;font-size:.9rem}
 .zoom-course-status button{margin:.35rem .5rem}
 .zoom-course-canvas{min-height:12rem;max-height:min(62vh,38rem);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:radial-gradient(ellipse at 50% 32%,#202e4b,#0e1425 84%);border-radius:.8rem;container-type:inline-size}
@@ -152,7 +153,8 @@ svg:active{cursor:grabbing}
 .zoom-branch-children{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.4rem;align-items:stretch;margin:1.15rem 0 0;padding:0;list-style:none}
 .zoom-branch-children li{display:flex;align-items:center;min-width:0;padding-inline-start:1rem}
 .zoom-branch-node{display:grid;grid-template-columns:.7rem minmax(0,1fr);align-items:start;column-gap:.6rem;max-width:100%;min-height:44px;min-width:0;padding:.52rem .35rem;border:1px solid transparent;border-radius:.45rem;background:transparent;color:#f1f6ff;text-align:left;text-decoration:none;white-space:normal;overflow-wrap:anywhere;font:inherit;cursor:pointer}
-.zoom-branch-node:hover,.zoom-branch-node:focus-visible{background:#263f62;border-color:#a7dbff}
+@media(hover:hover){.zoom-branch-node:hover{background:#263f62;border-color:#a7dbff}}
+.zoom-branch-node:focus-visible{outline:2px solid #a7dbff;outline-offset:1px}
 .zoom-branch-label{display:grid;line-height:1.35}
 .zoom-branch-de{font-weight:650}
 .zoom-branch-zh{font-size:.9rem;color:#c8ddf8}
