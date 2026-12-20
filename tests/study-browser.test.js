@@ -67,8 +67,9 @@ try{
  const locked=()=>ev('Array.from(document.querySelectorAll("button")).find(b=>b.textContent.startsWith('+JSON.stringify(hear.options[0].text)+')).disabled');
  assert.equal(await locked(),true);
  await clickLabel('Anhören');await eventually("!document.querySelector('audio').paused",'audio started');await clickLabel('Stopp');assert.equal(await locked(),true);
- await clickLabel('Anhören');await eventually("document.querySelector('audio').ended",'actual WAV ended',32000);
- assert.equal(await locked(),false);
+ await clickLabel('Anhören');
+ const choiceEnabled = 'Array.from(document.querySelectorAll("button")).some(b=>!b.disabled&&b.textContent.startsWith('+JSON.stringify(hear.options[0].text)+'))';
+ await eventually("document.querySelector('audio').ended && "+choiceEnabled,'actual WAV ended and unlocked the existing exercise',32000);
  await clickLabel(hear.options[hear.correct[0]].text);
  assert.equal(await ev("document.querySelector('.feedback').textContent.startsWith('Richtig')"),true);
 
@@ -175,6 +176,98 @@ try{
  await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','module restored on return');
  console.log('PASS Edge 320px: tapped both navigation links, opened filtered reading, and loaded direct exercise link.');
  await eventually("document.querySelectorAll('.study-list li').length>20",'exercise catalogue');
+ const {pilotId,pilotSteps,pilotRoute}=await import('../modules/study/rail-pilot-data.js');
+ const gap=await ev("JSON.stringify(localStorage)");
+ const openPilot=step=>eventually(
+  "location.hash==="+JSON.stringify(pilotRoute(step))+"&&document.querySelector('.rail-pilot')?.dataset.pilotStep==="+JSON.stringify(step||'uebersicht'),
+  'pilot route '+(step||'overview'));
+ const findSource=async([setId,entryId])=>{
+  const set=data.find(s=>s.id===setId);
+  assert.ok(set,'pilot source set '+setId);
+  const payload=JSON.parse(await fs.readFile(path.join(dir,'inhalte/lernen/sets',set.file),'utf8'));
+  const entry=payload.entries.find(e=>e.id===entryId);
+  assert.ok(entry,'pilot source entry '+entryId);
+  return entry;
+ };
+ const ending=pilotSteps.at(-1);
+ const finalSource=await findSource(ending.audioSource);
+ assert.match(finalSource.transcript.join(' '),/nach Köln.*Gleis sechs und nicht von Gleis zwei.*um elf Uhr/);
+ const finalAudio=finalSource.audio.normal;
+ assert.equal(new Set(pilotSteps.map(step=>step.id)).size,pilotSteps.length);
+ assert.ok(!data.some(s=>s.id===pilotId));
+ assert.equal(await ev("!!document.querySelector('.pilot-invitation')"),false);
+ await tap('a[data-area=lernweg]');
+ await eventually("!!document.querySelector('.pilot-invitation')",'pilot entry in Lernweg');
+ const ratingsBefore=await ev("Array.from(document.querySelectorAll('.study-rating')).map(x=>x.textContent)");
+ await tap('.pilot-invitation a');
+ await openPilot();
+ assert.equal(await ev("document.querySelectorAll('.pilot-sections li').length"),4);
+ await tap('.rail-pilot .panel .pilot-primary');
+ for(const step of pilotSteps.slice(0,-1)){
+  await openPilot(step.id);
+  assert.equal(await ev("document.documentElement.scrollWidth"),320,step.id);
+  const entry=step.source?await findSource(step.source):step.entry;
+  assert.ok(await ev("document.querySelector('.rail-pilot .panel .phrase').innerText.includes("+JSON.stringify(entry.prompt)+")"),step.id);
+  assert.ok(await ev("!!document.querySelector('.rail-pilot .panel [lang=zh-Hans]')"),step.id);
+  if(entry.type==='card')await clickLabel('Gelernt');
+  if(entry.type==='listen'){
+   assert.notEqual(entry.audio.normal,finalAudio);
+   assert.notEqual(entry.audio.slow,finalAudio);
+   await clickLabel('Anhören');
+   const choiceEnabled = 'Array.from(document.querySelectorAll("button")).some(b=>!b.disabled&&b.textContent.startsWith('+JSON.stringify(entry.options[0].text)+'))';
+   await eventually("document.querySelector('audio').ended && "+choiceEnabled,step.id+' WAV ended and unlocked',32000);
+  }
+  if(entry.correct){
+   await clickLabel(entry.options[entry.correct[0]].text);
+   assert.match(await ev("document.querySelector('.rail-pilot .feedback').textContent"),/^Richtig/);
+  }
+  await tap('.pilot-actions .pilot-primary');
+ }
+ await openPilot(ending.id);
+ const message=".rail-pilot textarea";
+ const model=ending.entry.solution;
+ const finish=".pilot-actions a[href='"+pilotRoute('abschluss')+"']";
+ const shown=selector=>ev("!!document.querySelector("+JSON.stringify(selector)+")?.getClientRects().length");
+ const modelShown=()=>ev("document.querySelector('.rail-pilot').textContent.includes("+JSON.stringify(model)+")");
+ assert.equal(await ev("document.documentElement.scrollWidth"),320);
+ assert.equal(await ev("document.querySelector('audio').getAttribute('src')"),null);
+ assert.equal(await ev("document.querySelector('textarea').disabled"),true);
+ assert.equal(await shown(finish),false);
+ assert.equal(await modelShown(),false);
+ await call('Page.reload');
+ await openPilot(ending.id);
+ await clickLabel('Anhören');
+ await eventually("!document.querySelector('audio').paused",'final WAV started');
+ assert.ok(await ev("document.querySelector('audio').currentSrc.endsWith("+JSON.stringify(finalAudio)+")"));
+ await clickLabel('Stopp');
+ assert.equal(await ev("document.querySelector('textarea').disabled"),true);
+ await clickLabel('Anhören');
+ await eventually("document.querySelector('audio').ended && !document.querySelector('textarea').disabled",'final WAV ended and unlocked the form',32000);
+ await clickLabel('Selbst prüfen');
+ assert.equal(await modelShown(),false);
+ assert.equal(await shown(finish),false);
+ await tap(message);
+ await call('Input.insertText',{text:'Hallo Mei, der Zug fährt um 10 Uhr.'});
+ await clickLabel('Selbst prüfen');
+ assert.equal(await modelShown(),true);
+ assert.match(await ev("document.querySelector('.rail-pilot .feedback').textContent"),/keine Note/);
+ assert.equal(await ev("document.querySelectorAll('.rail-pilot .study-area li').length"),3);
+ assert.equal(await shown(finish),true);
+ await tap(finish);
+ await openPilot('abschluss');
+ assert.equal(await ev("document.documentElement.scrollWidth"),320);
+ await call('Page.reload');
+ await openPilot('abschluss');
+ await ev('history.back()');
+ await openPilot(ending.id);
+ assert.equal(await modelShown(),false);
+ await tap('.pilot-actions a:first-child');
+ await openPilot('gleiswechsel-hoeren');
+ await tap('.rail-pilot .study-toolbar a:first-child');
+ await eventually("!!document.querySelector('.pilot-invitation')",'back to standard Lernweg');
+ assert.deepEqual(await ev("Array.from(document.querySelectorAll('.study-rating')).map(x=>x.textContent)"),ratingsBefore);
+ assert.equal(await ev("JSON.stringify(localStorage)"),gap);
+ console.log('PASS 320px: every pilot step, touch navigation, fresh final WAV, stop and replay, unguided self-check, completion, reload/back and unchanged stars/storage.');
  assert.equal(await ev('window.mediaRequests'),0);assert.deepEqual(errors,[]);
  console.log('PASS Edge 320px: catalogue/routing, inline ZH/IPA, persisted progress, wrong/correct options, real WAV stop/complete gating; no microphone or JS errors.');
 }finally{try{ws?.close();}catch{}child.kill();server.close();}

@@ -1,0 +1,95 @@
+import {node, dual, focus} from './components.js';
+import {audioControl} from './audio.js';
+import {exercise} from './exercise.js';
+import {pilotTitle, pilotSections, pilotSteps, pilotRoute} from './rail-pilot-data.js';
+
+function link(de, zh, href, className = 'pilot-link') {
+  const anchor = dual('a', de, zh, className);
+  anchor.href = href;
+  return anchor;
+}
+
+export function pilotInvitation() {
+  const section = node('aside', null, 'pilot-invitation');
+  section.append(
+    dual('p', 'Fähigkeitenbaum · Pilot', '技能树试学', 'eyebrow'),
+    dual('h3', ...pilotTitle),
+    link('Pilot öffnen', '开始试学', pilotRoute(), 'pilot-link pilot-primary'),
+  );
+  return section;
+}
+
+function overview() {
+  const list = node('ol', null, 'pilot-sections');
+  for (const section of pilotSections) {
+    const item = node('li');
+    item.append(link(...section.title, pilotRoute(section.steps[0].id)));
+    list.append(item);
+  }
+  return list;
+}
+
+export function renderPilot(page, {key, step, move, dispose, renderEntry}) {
+  const view = node('section', null, 'study-area rail-pilot');
+  view.dataset.pilotStep = step?.id ?? (key === 'abschluss' ? 'abschluss' : 'uebersicht');
+  const panel = node('article', null, 'panel');
+  const heading = dual('h2', ...(step?.title ?? pilotTitle));
+  const toolbar = node('div', null, 'study-toolbar');
+  toolbar.append(link('Lernweg', '学习路径', '#lernweg'));
+  if (step || key === 'abschluss') toolbar.append(link('Pilotübersicht', '试学目录', pilotRoute()));
+  view.append(toolbar, heading, panel);
+
+  if (key === 'abschluss') {
+    panel.append(
+      dual('h3', 'Abschluss des Piloten', '试学结束'),
+      dual('p', 'Wiederhole einen Abschnitt oder gehe zurück zum Lernweg.', '你可以复习某一部分，也可以返回学习路径。'),
+      overview(),
+    );
+  } else if (!step) {
+    panel.append(
+      dual('h3', 'Dein Lernpfad', '你的学习路径'),
+      dual('p', 'Übe erst Zahlen und Uhrzeiten. Lies dann einen Fahrplan und schreib zum Schluss eine Nachricht zu einer Durchsage.',
+        '先练习数字和时间，再读时刻表，最后听广播写一条消息。'),
+      link('Mit Zahlen beginnen', '从数字开始', pilotRoute(pilotSteps[0].id), 'pilot-link pilot-primary'),
+      overview(),
+    );
+  } else {
+    const index = pilotSteps.findIndex(candidate => candidate.id === key);
+    toolbar.append(dual('span', (index + 1) + ' / ' + pilotSteps.length, '进度', 'counter'));
+    const previous = link('Zurück', '上一步', pilotRoute(pilotSteps[index - 1]?.id));
+    const navigation = node('nav', null, 'pilot-actions');
+    navigation.setAttribute('aria-label', 'Schritte im Pilot · 试学步骤');
+    navigation.append(previous);
+    if (step.audioSource) {
+      panel.append(
+        dual('p', step.entry.prompt, step.entry.zh, 'study-answer phrase'),
+        dual('p', 'Hör die Ansage einmal in normalem Tempo bis zum Ende. Danach kannst du deine Nachricht eingeben.',
+          '请先用正常速度听完整段广播，然后输入你的消息。', 'hint'),
+      );
+      let enableWriting = () => {};
+      const player = audioControl(step.audio, dispose, () => enableWriting());
+      if (!player) throw Error('Invalid pilot audio');
+      panel.append(player);
+      const finish = link('Pilot abschließen', '完成试学', pilotRoute('abschluss'), 'pilot-link pilot-primary');
+      finish.hidden = true;
+      const unlock = exercise(step.entry, panel, {
+        unlocked: false,
+        onResult: result => { finish.hidden = result !== 'reviewed'; },
+      });
+      const message = panel.querySelector('textarea');
+      message.disabled = true;
+      enableWriting = () => {
+        message.disabled = false;
+        unlock();
+      };
+      message.addEventListener('input', () => { finish.hidden = true; });
+      navigation.append(finish);
+    } else {
+      renderEntry(panel, step.entry, dispose);
+      navigation.append(link('Weiter', '下一步', pilotRoute(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
+    }
+    view.append(navigation);
+  }
+  page.replaceChildren(view);
+  if (move) focus(heading);
+}

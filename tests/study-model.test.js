@@ -70,3 +70,34 @@ test('R2 has eight personal notes, signs and paired-ad exercises with reviewed b
     if(i>=5)assert.match(e.passage,/^A · [\s\S]+\n\nB · /);
   }
 });
+
+test('rail pilot reuses existing entries and reserves its final audio for ungraded writing',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const {pilotId,pilotSteps,loadPilotStep}=await import('../modules/study/rail-pilot-data.js');
+  const data=validateCatalogue(JSON.parse(await readFile(new URL('../inhalte/lernen/katalog.json',import.meta.url),'utf8')));
+  const entries=new Map();
+  async function findEntry(setId,entryId){
+    const set=data.find(candidate=>candidate.id===setId);
+    assert.ok(set,setId);
+    if(!entries.has(setId)){
+      const url=new URL('../inhalte/lernen/sets/'+set.file,import.meta.url);
+      entries.set(setId,validateSet(JSON.parse(await readFile(url,'utf8')),set));
+    }
+    const entry=entries.get(setId).find(candidate=>candidate.id===entryId);
+    assert.ok(entry,entryId);
+    return entry;
+  }
+  assert.ok(!data.some(set=>set.id===pilotId));
+  assert.equal(new Set(pilotSteps.map(step=>step.id)).size,pilotSteps.length);
+  const steps=await Promise.all(pilotSteps.map(step=>loadPilotStep(step.id,findEntry)));
+  const final=steps.at(-1);
+  assert.equal(final.entry.type,'self');
+  assert.equal(final.entry.options,undefined);
+  assert.deepEqual(assessForm(final.entry.fields??[{}],['Mein Entwurf.']).overall,'reviewed');
+  assert.match(assetURL(final.audio.normal),/\.wav$/);
+  for(const step of steps.slice(0,-1)){
+    assert.ok(!step.audioSource);
+    assert.notEqual(step.entry.audio?.normal,final.audio.normal);
+    assert.notEqual(step.entry.audio?.slow,final.audio.normal);
+  }
+});

@@ -48,3 +48,12 @@
 .study-module-body,.study-other-group>ul{padding:0 .6rem .6rem}
 .study-module-items{display:grid;gap:.4rem;list-style:none;margin:0;padding:0}
 .study-module-items a{padding:.56rem;min-block-size:44px}
+
+.pilot-invitation{display:grid;justify-items:start;gap:.45rem;padding:.85rem;background:#192d3d;border:1px solid var(--border);border-inline-start:3px solid var(--accent);border-radius:.6rem}
+.pilot-invitation h3,.rail-pilot h3{margin:0;font-size:1.12rem}
+.pilot-link{display:inline-block;min-height:44px;padding:.55rem .65rem;color:var(--accent);overflow-wrap:anywhere}
+.pilot-primary{justify-self:start;border-radius:.6rem;color:var(--ink);background:var(--accent);text-decoration:none;font-weight:700}
+.pilot-link[hidden]{display:none}
+.pilot-sections{display:grid;gap:.2rem;margin:0;padding-inline-start:1.55rem}
+.pilot-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:space-between}
+.rail-pilot textarea:disabled{opacity:.65}
