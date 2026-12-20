@@ -4,23 +4,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Deutsch A1 · Lernnetz · 学习网络</title>
-<link rel="stylesheet" href="./faehigkeiten-baum.css?v=fokus1">
-<script type="module" src="./modules/study/skill-network.js?v=schreiben1"></script>
+<link rel="stylesheet" href="./faehigkeiten-baum.css?v=netzfunktionen1">
+<script type="module" src="./modules/study/skill-network.js?v=netzfunktionen1"></script>
 </head>
 <body><main>
 <nav aria-label="Lernbereiche · 学习区域"><a href="./#lernweg/faehigkeiten">Listenansicht · <span lang="zh-Hans">列表</span></a><a href="./#ueben">Gezielt üben · <span lang="zh-Hans">专项练习</span></a></nav>
 <header><p class="eyebrow">Deutsch A1 · <span lang="zh-Hans">德语入门</span></p><h1>Lernnetz <span lang="zh-Hans">学习网络</span></h1>
 <p>Wähle einen Lernschritt, um ihn mit seinen direkten Verbindungen zu sehen. Alle Übungen bleiben frei zugänglich.</p>
 <p lang="zh-Hans">选择一个学习步骤，查看与它直接相关的内容。所有练习均可自由打开。</p></header>
+<form id="graph-search" class="graph-search" role="search">
+<label for="search-input">Lernschritt suchen · <span lang="zh-Hans">搜索学习步骤</span>
+<input type="search" id="search-input" placeholder="z. B. Gleis / 站台" maxlength="80" autocomplete="off"></label>
+<button type="submit">Suchen · 搜索</button>
+<p id="search-status" role="status"></p><ul id="search-results"></ul>
+</form>
 <div class="filters">
 <label for="group-picker">Bereich · <span lang="zh-Hans">学习领域</span><select id="group-picker"><option value="">Gesamtes Netz · 全部</option></select></label>
 <label for="node-picker">Knoten · <span lang="zh-Hans">节点</span><select id="node-picker"></select></label>
 </div>
+<label id="cross-filter"><input type="checkbox" id="cross-only"> Nur Verbindungen zwischen Zweigen · <span lang="zh-Hans">只显示跨分支连线</span></label>
 <ul class="legend" aria-label="Verbindungen · 连线说明">
 <li><span class="key-sequence" aria-hidden="true">⟶</span> Empfohlene Lernreihenfolge · <span lang="zh-Hans">建议学习顺序</span></li>
 <li><span class="key-transfer" aria-hidden="true"></span> Wissen erneut anwenden · <span lang="zh-Hans">再次运用所学</span></li>
 <li><span class="key-group" aria-hidden="true"></span> Gehört zum Lernzweig · <span lang="zh-Hans">所属学习分支</span></li>
 </ul>
+<p class="progress-legend" aria-label="Lernstand · 学习进度">
+<span>○ Neu · 未练习</span><span>✓ Geübt · 已练习</span><span>↻ Wiederholen · 待复习</span><span>◇ Selbst geprüft · 已自查</span>
+</p>
 <div class="layout">
 <section id="graph" aria-label="Interaktives Lernnetz · 互动学习网络">
  <div class="zoom" role="group" aria-label="Zoom · 缩放">

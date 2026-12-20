@@ -1,3 +1,4 @@
+import {saveSkillResult} from './skill-network-progress.js';
 import {node, dual, focus} from './components.js';
 import {pilotRoute} from './rail-pilot-data.js';
 import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=schreiben1';
@@ -88,6 +89,7 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
       const requiresSelfCheck = !following && step.entry.type === 'self';
       next.hidden = requiresSelfCheck;
       renderEntry(panel, step.entry, dispose, null, result => {
+        saveSkillResult(step.id,result);
         if (requiresSelfCheck) next.hidden = result !== 'reviewed';
       });
       if (requiresSelfCheck) panel.querySelector('textarea').addEventListener('input', () => { next.hidden = true; });

@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createNetwork} from '../modules/study/skill-network-model.js';
+import {indexSkills,searchSkills} from '../modules/study/skill-network-search.js';
+import {progressSnapshot,progressState,saveSkillResult,statusLabel} from '../modules/study/skill-network-progress.js';
+import {isCrossBranch} from '../modules/study/skill-network-filter.js';
+const {nodes,edges}=createNetwork(), byId=new Map(nodes.map(n=>[n.id,n]));
+test('Gleis and 站台 find the same exact pilot step; search excludes metadata answers',async()=>{
+ const records=await indexSkills(nodes,async()=>{throw Error('optional content offline');});
+ for(const q of ['Gleis',' 站台 '])assert.equal(searchSkills(q,records)[0].node.id,'zug-gleis');
+ assert.deepEqual(searchSkills('   ',records),[]);
+ assert.equal(searchSkills('unbekannterbegriffzz',records).length,0);
+ const n={position:1,id:'test',title:['Kurz','短']};
+ assert.equal(searchSkills('straße 约',[{node:n,entry:{prompt:'Straße',zh:'预约'}}]).length,1);
+ assert.equal(searchSkills('hiddenanswer',[{node:n,entry:{solution:'hiddenanswer'}}]).length,0);
+});
+test('the cross filter keeps only transfer edges across main branches',()=>{
+ const cross=edges.filter(e=>isCrossBranch(e,byId));
+ assert.ok(cross.some(e=>e.a==='zug-halb'&&e.b==='organisation-transfer-arztzeit'));
+ assert.ok(!cross.some(e=>e.a==='zug-gleiswechsel-hoeren'&&e.b==='unterwegs-transfer'));
+ assert.ok(cross.every(e=>e.kind==='relation'));
+ assert.equal(nodes.length,103);assert.equal(edges.length,216);
+});
+test('status markers persist locally without a written answer or numeric grade',()=>{
+ let raw;
+ const storage={getItem:()=>raw,setItem:(_,s)=>raw=s};
+ assert.equal(progressState(progressSnapshot(storage),'abc'),'neu');
+ assert.equal(saveSkillResult('abc','attempted',storage),true);
+ assert.equal(progressState(progressSnapshot(storage),'abc'),'attempted');
+ assert.equal(saveSkillResult('abc','correct',storage),true);
+ assert.equal(saveSkillResult('schreiben','reviewed',storage),true);
+ assert.equal(saveSkillResult('schreiben','80%',storage),false);
+ assert.equal(saveSkillResult('__proto__','correct',storage),false);
+ assert.equal(progressState(progressSnapshot(storage),'schreiben'),'reviewed');
+ assert.equal(statusLabel.reviewed[1],'Selbst geprüft');
+ assert.deepEqual(JSON.parse(raw),{abc:'correct',schreiben:'reviewed'});
+ const blocked={getItem(){throw Error()},setItem(){throw Error()}};
+ assert.equal(saveSkillResult('abc','correct',blocked),false);
+ assert.equal(progressState(progressSnapshot(blocked),'abc'),'neu');
+});

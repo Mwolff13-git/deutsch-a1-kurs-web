@@ -1,3 +1,4 @@
+import {saveSkillResult} from './skill-network-progress.js';
 import {node, dual, focus} from './components.js';
 import {audioControl} from './audio.js';
 import {exercise} from './exercise.js';
@@ -65,7 +66,11 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry}) {
       finish.hidden = true;
       const unlock = exercise(step.entry, panel, {
         unlocked: false,
-        onResult: result => { finish.hidden = result !== 'reviewed'; },
+        onResult: result => {
+          saveSkillResult('zug-'+step.id,result);
+          if(result==='reviewed')saveSkillResult('unterwegs-zugpilot','learned');
+          finish.hidden = result !== 'reviewed';
+        },
       });
       const message = panel.querySelector('textarea');
       message.disabled = true;
@@ -76,7 +81,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry}) {
       message.addEventListener('input', () => { finish.hidden = true; });
       navigation.append(finish);
     } else {
-      renderEntry(panel, step.entry, dispose);
+      renderEntry(panel, step.entry, dispose, null, result=>saveSkillResult('zug-'+step.id,result));
       navigation.append(link('Weiter', '下一步', pilotRoute(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
     }
     view.append(navigation);
