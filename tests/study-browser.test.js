@@ -60,7 +60,11 @@ try{
  await move(ordinary);
  const [_,choice]=ordinary;
  const wrong=choice.options.find((_,i)=>!choice.correct.includes(i)).text, right=choice.options[choice.correct[0]].text;
- const clickLabel=str=>ev('Array.from(document.querySelectorAll("button")).find(b=>b.textContent.startsWith('+JSON.stringify(str)+')).click()');
+ const clickLabel=async str=>{
+  const button='Array.from(document.querySelectorAll("button")).find(b=>!b.disabled&&b.textContent.startsWith('+JSON.stringify(str)+'))';
+  await eventually('!!('+button+')','enabled button '+str);
+  await ev('('+button+').click()');
+ };
  await clickLabel(wrong);assert.equal(await ev("document.querySelector('.feedback').textContent.includes('Noch nicht')"),true);
  await clickLabel(right);assert.equal(await ev("document.querySelector('.feedback').textContent.startsWith('Richtig')"),true);
  await move(listening);const [__,hear]=listening;
@@ -199,7 +203,7 @@ try{
  await tap('a[data-area=lernweg]');
  await eventually("!!document.querySelector('.pilot-invitation')",'pilot entry in Lernweg');
  const ratingsBefore=await ev("Array.from(document.querySelectorAll('.study-rating')).map(x=>x.textContent)");
- await tap('.pilot-invitation a');
+ await tap('.skills-invitation a[href="#lernweg/pilot-zug"]');
  await openPilot();
  assert.equal(await ev("document.querySelectorAll('.pilot-sections li').length"),4);
  await tap('.rail-pilot .panel .pilot-primary');
@@ -238,7 +242,7 @@ try{
  await openPilot(ending.id);
  await clickLabel('Anhören');
  await eventually("!document.querySelector('audio').paused",'final WAV started');
- assert.ok(await ev("document.querySelector('audio').currentSrc.endsWith("+JSON.stringify(finalAudio)+")"));
+ assert.ok(await ev(process.env.A1_SITES_TEST==='1' ? "document.querySelector('audio').currentSrc.startsWith('blob:')" : "document.querySelector('audio').currentSrc.endsWith("+JSON.stringify(finalAudio)+")"));
  await clickLabel('Stopp');
  assert.equal(await ev("document.querySelector('textarea').disabled"),true);
  await clickLabel('Anhören');
@@ -268,6 +272,79 @@ try{
  assert.deepEqual(await ev("Array.from(document.querySelectorAll('.study-rating')).map(x=>x.textContent)"),ratingsBefore);
  assert.equal(await ev("JSON.stringify(localStorage)"),gap);
  console.log('PASS 320px: every pilot step, touch navigation, fresh final WAV, stop and replay, unguided self-check, completion, reload/back and unchanged stars/storage.');
+
+ const {skillPaths,skillsRoute}=await import('../modules/study/skill-tree-data.js');
+ const showSkill=(screen)=>
+  eventually("document.querySelector('.skills-view')?.dataset.skillView==="+JSON.stringify(screen),'skill '+screen);
+ const nextSkill='.skills-view .pilot-actions .pilot-primary';
+ const openTree='.skills-invitation a[href="#lernweg/faehigkeiten"]';
+ const beforeTree=await ev('JSON.stringify(localStorage)');
+ assert.equal(await ev("document.querySelectorAll('.study-rating').length"),28);
+ await tap(openTree);
+ await showSkill('uebersicht');
+ assert.equal(await ev("document.documentElement.scrollWidth"),320);
+ for(const path of skillPaths){
+  await tap('.skill-path[data-skill-path="'+path.id+'"] a');
+  await showSkill(path.id);
+  await tap('.skills-view .panel .pilot-primary');
+  for(const step of path.steps){
+   await showSkill(step.id);
+   assert.equal(await ev("document.documentElement.scrollWidth"),320,step.id);
+   if(step.pilot){
+    await tap('.skills-view .panel a[href="#lernweg/pilot-zug"]');
+    await openPilot();
+    await ev('history.back()');
+    await showSkill(step.id);
+    await tap(nextSkill);
+    continue;
+   }
+   const entry=step.source?await findSource(step.source):step.entry;
+   if(entry.type==='listen'){
+    await clickLabel('Anhören');
+    await eventually("document.querySelector('.skills-view audio').ended && Array.from(document.querySelectorAll('.skills-view article button')).filter(x=>!x.disabled).length>3",step.id+' real WAV ended',35000);
+   }
+   if(entry.correct){
+    const choice=JSON.stringify(entry.options[entry.correct[0]].text);
+    await ev("Array.from(document.querySelectorAll('.skills-view article button')).find(b=>!b.disabled&&b.firstChild?.textContent==="+choice+").click()");
+    assert.match(await ev("document.querySelector('.skills-view .feedback').textContent"),/^Richtig/,step.id);
+   }else if(entry.type==='listen'&&entry.fields?.length){
+    const values=entry.fields.map(field=>field.answers[0]);
+    await ev("Array.from(document.querySelectorAll('.skills-view article form input')).forEach((e,i)=>e.value="+JSON.stringify(values)+"[i])");
+    await clickLabel('Prüfen');
+    assert.match(await ev("document.querySelector('.skills-view .feedback').textContent"),/^Richtig/);
+   }
+   if(step===path.steps.at(-1)){
+    if(path.id==='menschen'){
+     await call('Page.reload');
+     await showSkill(step.id);
+    }
+    const isShown=text=>ev("document.querySelector('.skills-view').textContent.includes("+JSON.stringify(text)+")");
+    assert.equal(await isShown(entry.solution),false);
+    await clickLabel('Selbst prüfen');
+    assert.equal(await isShown(entry.solution),false);
+    assert.equal(await shown(nextSkill),false);
+    await tap('.skills-view textarea');
+    await call('Input.insertText',{text:'Guten Tag, hier ist mein Entwurf.'});
+    await clickLabel('Selbst prüfen');
+    assert.equal(await isShown(entry.solution),true);
+    assert.match(await ev("document.querySelector('.skills-view .feedback').textContent"),/keine Note/);
+    assert.equal(await shown(nextSkill),true);
+   }
+   await tap(nextSkill);
+  }
+  await showSkill(path.id+'-abschluss');
+  assert.equal(await ev("location.hash"),skillsRoute(path.id,'abschluss'));
+  await tap('.skills-view .study-toolbar a[href="#lernweg/faehigkeiten"]');
+  await showSkill('uebersicht');
+ }
+ await tap('.skills-view .study-toolbar a[href="#ueben"]');
+ await eventually(exerciseDirectory,'free catalogue from the skill tree');
+ assert.equal(await ev("document.querySelectorAll('.study-module').length"),14);
+ await tap('a[data-area=lernweg]');
+ await eventually("document.querySelectorAll('.study-rating').length===28",'all 28 star rows');
+ assert.deepEqual(await ev("Array.from(document.querySelectorAll('.study-rating')).map(x=>x.textContent)"),ratingsBefore);
+ assert.equal(await ev("JSON.stringify(localStorage)"),beforeTree);
+ console.log('PASS 320px: common entry, all four skill branches and transfers, guided and real audio checks, preserved pilot, reload/back, 14 topic modules and 28 rating rows.');
  assert.equal(await ev('window.mediaRequests'),0);assert.deepEqual(errors,[]);
  console.log('PASS Edge 320px: catalogue/routing, inline ZH/IPA, persisted progress, wrong/correct options, real WAV stop/complete gating; no microphone or JS errors.');
 }finally{try{ws?.close();}catch{}child.kill();server.close();}

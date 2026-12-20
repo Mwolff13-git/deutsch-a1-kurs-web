@@ -101,3 +101,60 @@ test('rail pilot reuses existing entries and reserves its final audio for ungrad
     assert.notEqual(step.entry.audio?.slow,final.audio.normal);
   }
 });
+
+test('all fourteen topic modules feed the skill paths or the unchanged rail pilot',async()=>{
+  const {access,readFile}=await import('node:fs/promises');
+  const {skillPaths,loadSkillStep,skillsRoute}=await import('../modules/study/skill-tree-data.js');
+  const {pilotSteps}=await import('../modules/study/rail-pilot-data.js');
+  const {readPerformance,starRating}=await import('../modules/study/progress.js');
+  const root=new URL('../',import.meta.url);
+  const read=async path=>JSON.parse(await readFile(new URL(path,root),'utf8'));
+  const catalogue=validateCatalogue(await read('inhalte/lernen/katalog.json'));
+  const sets=new Map();
+  const used=new Set();
+  async function load(setId,id){
+    const set=catalogue.find(candidate=>candidate.id===setId);
+    assert.ok(set,setId);
+    used.add(setId);
+    if(!sets.has(setId))sets.set(setId,validateSet(await read('inhalte/lernen/sets/'+set.file),set));
+    const entry=sets.get(setId).find(candidate=>candidate.id===id);
+    assert.ok(entry,setId+'/'+id);
+    for(const media of [entry.audio?.normal,entry.audio?.slow].filter(Boolean))await access(new URL(media,root));
+    return entry;
+  }
+  assert.equal(catalogue.filter(set=>set.area==='lernweg').length,28);
+  const storage={getItem:()=>JSON.stringify({'lernweg-tag-01/old':'correct','lernweg-tag-01/old2':'attempted'})};
+  assert.equal(starRating(readPerformance(storage).get('lernweg-tag-01')).stars,3);
+  assert.deepEqual(skillPaths.map(path=>path.id),['grundlagen','menschen','einkaufen','unterwegs','organisation']);
+  const identifiers=new Set();
+  for(const path of skillPaths){
+    assert.ok(path.title.every(Boolean)&&path.description.every(Boolean));
+    for(const step of path.steps){
+      assert.ok(!identifiers.has(step.id),step.id);
+      identifiers.add(step.id);
+      assert.match(skillsRoute(path.id,step.id),new RegExp('/'+step.id+'$'));
+      const result=await loadSkillStep(step,load);
+      if(step.pilot){assert.equal(path.id,'unterwegs');continue;}
+      assert.ok(result.entry.prompt&&result.entry.zh,step.id);
+      if(!step.source)validateSet({id:path.id,entries:[{id:step.id,...step.entry}]},{id:path.id,count:1});
+    }
+    const last=path.steps.at(-1);
+    if(path.id==='grundlagen')continue;
+    assert.equal(last.entry.type,'self');
+    assert.equal(last.entry.fields,undefined);
+    assert.equal(last.entry.options,undefined);
+    assert.equal(last.entry.audio,undefined);
+    assert.ok(last.entry.solution&&last.entry.solutionZh&&last.entry.criteria.every(item=>item.de&&item.zh));
+    assert.equal(assessForm([{}],['  ']).overall,'incomplete');
+    assert.equal(assessForm([{}],['Mustertext']).overall,'reviewed');
+  }
+  for(const step of pilotSteps){
+    if(step.source)await load(...step.source);
+    if(step.audioSource)await load(...step.audioSource);
+  }
+  assert.deepEqual([...used].filter(id=>id.startsWith('module-')).sort(),
+    catalogue.filter(set=>set.track==='modul').map(set=>set.id).sort());
+  const appointments=skillPaths.at(-1).steps.map(step=>step.id);
+  assert.ok(appointments.indexOf('organisation-zusage-schreiben')<appointments.indexOf('organisation-terminstatus'));
+  assert.ok(appointments.indexOf('organisation-viertelstunde-lesen')<appointments.indexOf('organisation-termin-hoeren'));
+});

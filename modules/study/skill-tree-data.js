@@ -50,6 +50,11 @@ const travel = {
     {id: 'unterwegs-zugpilot', pilot: true},
     {id: 'unterwegs-zimmer', source: ['module-reisen', 'reisen-word-1']},
     {id: 'unterwegs-naechte', source: ['module-reisen', 'reisen-frame']},
+    {id: 'unterwegs-ab-und-bis', entry: {
+      type: 'card', prompt: 'Hotelzeiten mit ab und bis', zh: '酒店通知里的 ab 和 bis',
+      passage: 'Das Zimmer ist ab 15 Uhr frei. Du kannst also frühestens um 15 Uhr hinein. Gib den Schlüssel bis 11 Uhr ab. Du kannst ihn auch früher abgeben.',
+      passageZh: '15 点起房间可以入住，最早 15 点可以进去。请在 11 点前交还钥匙，也可以更早交。',
+    }},
     {id: 'unterwegs-hotelzeiten', source: ['module-reisen', 'reisen-read']},
     {id: 'unterwegs-transfer', entry: {
       type: 'self',
@@ -80,5 +85,6 @@ export async function loadSkillStep(step, loadEntry) {
   const criteria = entry.criteriaZh?.length && entry.criteria?.every(item => typeof item === 'string')
     ? entry.criteria.map((de, index) => ({de, zh: entry.criteriaZh[index]}))
     : entry.criteria;
-  return {...step, entry: {...entry, criteria}};
+  const [prompt, zh] = step.instruction ?? [entry.prompt, entry.zh];
+  return {...step, entry: {...entry, prompt, zh, criteria}};
 }

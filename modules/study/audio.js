@@ -9,7 +9,10 @@ export function audioControl(audio, dispose, onEnd=()=>{}){
   const status=node('p');status.setAttribute('role','status');
   const player=node('audio');player.preload='none';
   let active=true, playback=0, eligible=false;
-  function stop(){playback++;eligible=false;player.pause();try{player.currentTime=0;}catch{}}
+  function stop(){
+    playback++;eligible=false;player.pause();
+    try{if(player.currentTime!==0)player.currentTime=0;}catch{}
+  }
   function play(speed){
     stop();const current=playback;const src=speed==='slow'&&slow?slow:normal;
     if(player.src!==src)player.src=src;
@@ -20,7 +23,10 @@ export function audioControl(audio, dispose, onEnd=()=>{}){
   }
   controls.append(btn('Anhören','播放',()=>play('normal')),btn('Langsam','慢速播放',()=>play('slow')),btn('Stopp','停止',()=>{stop();status.textContent='Gestoppt. · 已停止。';}));
   player.addEventListener('ended',()=>{if(active&&player.ended){status.textContent='Audio beendet. · 播放完毕。';if(eligible)onEnd();eligible=false;}});
-  for(const event of ['seeking','abort','emptied','ratechange'])player.addEventListener(event,()=>{if(event==='seeking'||(event==='ratechange'&&player.playbackRate!==1))eligible=false;});
+  // stop() rewinds to zero. Its queued seeking event can arrive after a
+  // new play request, but a replay from the beginning still qualifies.
+  player.addEventListener('seeking',()=>{if(player.currentTime>0)eligible=false;});
+  player.addEventListener('ratechange',()=>{if(player.playbackRate!==1)eligible=false;});
   player.addEventListener('error',()=>{eligible=false;if(active)status.textContent='Audio konnte nicht geladen werden. · 无法加载音频。';});
   function hide(){if(document.hidden)stop();}
   // Stop another player on the same page when a new clip starts.
