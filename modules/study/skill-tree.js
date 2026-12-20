@@ -1,6 +1,6 @@
 import {node, dual, focus} from './components.js';
 import {pilotRoute} from './rail-pilot-data.js';
-import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=transfer1';
+import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=schreiben1';
 
 function link(de, zh, href, primary = false) {
   const anchor = dual('a', de, zh, primary ? 'pilot-link pilot-primary' : 'pilot-link');

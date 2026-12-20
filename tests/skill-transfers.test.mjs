@@ -20,7 +20,7 @@ test('each of four branches contains two bilingual original choices and preserve
  assert.equal(skillPaths[0].steps.filter(s=>s.transferTitle).length,0);
  const seen=new Set();
  for(const g of skillPaths.slice(1)){
-   const items=g.steps.filter(s=>s.transferTitle);
+   const items=g.steps.filter(s=>s.transferTitle&&s.entry.type==='choice');
    assert.equal(items.length,2);
    assert.equal(g.steps.at(-1).entry.type,'self');
    for(const s of items){
@@ -35,7 +35,7 @@ test('each of four branches contains two bilingual original choices and preserve
  assert.deepEqual([...seen].sort(),Object.keys(keys).sort());
 });
 test('each transfer has a real, reachable source and destination',()=>{
- assert.equal(nodes.length,99);assert.equal(edges.length,204);
+ assert.equal(nodes.length,103);assert.equal(edges.length,216);
  for(const g of skillPaths)for(const s of g.steps.filter(s=>s.transferTitle)){
    const destination=byId.get(s.id);
    assert.equal(destination.href,skillsRoute(g.id,s.id));

@@ -1,4 +1,4 @@
-import {createNetwork} from './skill-network-model.js?v=transfer1';
+import {createNetwork} from './skill-network-model.js?v=schreiben1';
 import {focusLinks,focusView} from './skill-network-focus.js';
 import {readJSON} from './assets.js';
 const {nodes,edges,groups}=createNetwork(), byId=new Map(nodes.map(n=>[n.id,n]));
