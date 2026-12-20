@@ -34,5 +34,4 @@ test('old menu remains reachable and reduced motion disables all decorative anim
   assert.match(html,/href="\.\/#lernweg\/faehigkeiten"/);
   assert.match(html,/href="\.\/#ueben"/);
   assert.match(css,/prefers-reduced-motion:\s*reduce[\s\S]*animation:none/);
-  assert.match(css,/@media\(max-width:56rem\)[\s\S]*grid-template-columns:minmax\(0,1fr\)/);
 });

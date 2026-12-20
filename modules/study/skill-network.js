@@ -1,0 +1,104 @@
+import {createNetwork} from './skill-network-model.js?v=2';
+import {readJSON} from './assets.js';
+const {nodes,edges,groups}=createNetwork(), byId=new Map(nodes.map(n=>[n.id,n]));
+const box=document.querySelector('#graph'), svg=box.querySelector('svg'), detail=document.querySelector('#selection');
+const choices=document.querySelector('#node-picker'), groupPick=document.querySelector('#group-picker');
+const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
+const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el};
+const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'});
+const lineRefs=[],nodeRefs=new Map();
+const drawText=(parent,text,attrs)=>{const n=addSvg(parent,'text',attrs);n.textContent=text;return n};
+function option(parent,value,label){const o=add(parent,'option',label);o.value=value;return o}
+let picked='a1-root',view={x:0,y:0,z:1};
+for(const g of groups)option(groupPick,g.id,g.title.join(' · '));
+function repopulate(group) {
+ choices.replaceChildren();
+ if(!group){option(choices,'a1-root','A1 · Übersicht / 总览');for(const g of groups) option(choices,g.id,g.title.join(' · '))}
+ else for(const n of nodes.filter(n=>n.group===group))option(choices,n.id,(n.position?n.position+'. ':'')+n.title.filter(Boolean).join(' · '));
+}
+function paint(){
+ const w=940/view.z,h=810/view.z;
+ svg.setAttribute('viewBox',[view.x-w/2,view.y-h/2,w,h].join(' '));
+}
+function zoom(factor){view.z=Math.max(.75,Math.min(4,view.z*factor));paint()}
+function focusGroup(id){
+ const n=byId.get(id);
+ view=n?.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1};paint();
+ repopulate(id);select(id||'a1-root');
+}
+for(const [i,e] of edges.entries()){
+ const a=byId.get(e.a),b=byId.get(e.b);
+ const el=addSvg(edgeLayer,'line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'edge edge-'+e.kind,style:'--delay:'+((i%18)*28)+'ms'});
+ lineRefs.push([e,el]);
+}
+const ordered=[...nodes.filter(n=>n.kind==='step'||n.kind==='pilot'),...nodes.filter(n=>n.kind==='hub'||n.kind==='root')];
+for(const n of ordered){
+ const g=addSvg(nodeLayer,'g',{class:'graph-node '+n.kind,transform:'translate('+n.x+' '+n.y+')',role:'button',tabindex:n.kind==='root'||n.kind==='hub'?'0':'-1','aria-label':n.title.filter(Boolean).join(' · '),style:'--node:'+n.color});
+ addSvg(g,'circle',{r:n.kind==='root'?27:n.kind==='hub'?20:13,class:'node-hit'});
+ addSvg(g,'circle',{r:n.kind==='root'?19:n.kind==='hub'?13:n.kind==='pilot'?8:5.8,class:'node-dot'});
+ const title=addSvg(g,'title');title.textContent=n.title.filter(Boolean).join(' · ');
+ if(!n.position)drawText(g,n.kind==='root'?'A1':n.id==='zug'?'Zugpilot':n.title[0],{y:n.kind==='root'?5:-23,'text-anchor':'middle',class:'node-caption'});
+ else drawText(g,String(n.position),{y:3.4,'text-anchor':'middle',class:'node-number'});
+ g.addEventListener('click',()=>select(n.id));
+ g.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(n.id)}});
+ nodeRefs.set(n.id,g);
+}
+function renderBilingual(parent,tag,title){
+ const item=add(parent,tag,title[0]);
+ if(title[1]){const zh=add(item,'span',title[1],'zh');zh.lang='zh-Hans'}return item;
+}
+async function lookup(n,h){
+ if(!n.step?.source)return;
+ try {
+   const [setId,entryId]=n.step.source;
+   const file=await readJSON('inhalte/lernen/sets/'+setId+'.json');
+   const e=file.entries.find(e=>e.id===entryId);
+   if(e&&picked===n.id&&h.isConnected){
+      h.textContent=e.prompt;if(e.zh){const z=add(h,'span',e.zh,'zh');z.lang='zh-Hans'}
+   }
+ }catch{/* the route and label stay usable */}
+}
+function select(id){
+ const n=byId.get(id); if(!n)return;picked=id;
+ if([...choices.options].some(o=>o.value===id))choices.value=id;
+ const direct=new Set([id]), related=[];
+ for(const [e,el] of lineRefs){
+   const linked=e.a===id||e.b===id;
+   el.classList.toggle('lit',linked);el.classList.toggle('faded',id!=='a1-root'&&!linked);
+   if(linked){const other=e.a===id?e.b:e.a;direct.add(other);if(e.kind==='relation')related.push(other);}
+ }
+ for(const [other,g] of nodeRefs){g.classList.toggle('selected',other===id);g.classList.toggle('faded',id!=='a1-root'&&!direct.has(other)&&byId.get(other).group!==n.group);g.setAttribute('aria-pressed',String(other===id));}
+ detail.replaceChildren();
+ const heading=renderBilingual(detail,'h2',n.title);lookup(n,heading);
+ if(n.group&&n.position)renderBilingual(detail,'p',[byId.get(n.group).title[0]+' · Schritt '+n.position,byId.get(n.group).title[1]+' · 第 '+n.position+' 步']);
+ if(n.description)renderBilingual(detail,'p',n.description);
+ if(n.kind==='root')renderBilingual(detail,'p',['Wähle einen Knoten, um Ziel und Querverbindungen zu sehen.','选择一个节点，查看学习目标和相关练习。']);
+ if(n.kind!=='root'){
+   const anchor=renderBilingual(detail,'a',n.kind==='hub'?['Lernzweig öffnen','打开学习分支']:['Lernschritt öffnen','打开学习步骤']);
+   anchor.href='./'+n.href;anchor.className='open-step';
+ }
+ if(related.length){
+   renderBilingual(detail,'h3',['Verwandte Lernschritte','相关学习步骤']);
+   for(const other of related){
+     const target=byId.get(other),btn=renderBilingual(detail,'button',target.title);
+     btn.type='button';btn.addEventListener('click',()=>{groupPick.value=target.group;focusGroup(target.group);select(other);detail.querySelector('h2').focus()});
+   }
+ }
+ heading.tabIndex=-1;
+}
+groupPick.addEventListener('change',()=>focusGroup(groupPick.value));
+choices.addEventListener('change',()=>select(choices.value));
+document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.28));
+document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
+document.querySelector('#zoom-reset').addEventListener('click',()=>{groupPick.value='';focusGroup('')});
+let drag=null;
+svg.addEventListener('pointerdown',e=>{if(e.target.closest('.graph-node')||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const r=svg.getBoundingClientRect(), scale=Math.min(r.width/940,r.height/810)*view.z;
+ const bound=(v)=>Math.max(-570,Math.min(570,v));
+ view.x=bound(view.x-(e.clientX-drag.x)/scale);view.y=bound(view.y-(e.clientY-drag.y)/scale);
+ drag.x=e.clientX;drag.y=e.clientY;paint();
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,()=>{drag=null});
+focusGroup('');
