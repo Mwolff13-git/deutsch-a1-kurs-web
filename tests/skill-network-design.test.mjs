@@ -37,3 +37,11 @@ test('model labels only hubs in overview and prioritizes selected in focus',()=>
  assert.equal(focused[0].id,step.id);
  assert.match(shortGraphText(step.title)[0],/…$/);
 });
+
+import {createNetwork} from '../modules/study/skill-network-model.js';
+test('real overview keeps all six bilingual branch labels in a narrow view',()=>{
+ const {nodes}=createNetwork();
+ const placed=placeGraphLabels(nodes,{picked:'a1-root',focused:false,view:{x:0,y:0,z:1},labelScale:2.45});
+ assert.equal(placed.length,6);
+ assert.ok(placed.every(x=>x.label[0]&&x.label[1]));
+});

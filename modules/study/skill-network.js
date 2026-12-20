@@ -1,5 +1,5 @@
 import {readGraphContext,writeGraphContext,isGraphTap} from './skill-network-context.js?v=netz12-design1';
-import {placeGraphLabels} from './skill-network-labels.js?v=netz12-design1';
+import {placeGraphLabels} from './skill-network-labels.js?v=netz12-design2';
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
 import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';

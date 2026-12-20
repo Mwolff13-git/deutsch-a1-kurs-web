@@ -111,4 +111,4 @@ svg:active{cursor:grabbing}
  #graph svg{cursor:auto}
  #graph.map-drag svg{cursor:grab}
 }
-@media(max-width:47rem){.layout{grid-template-areas:"detail" "graph"}}
+@media(max-width:47rem){.layout{grid-template-areas:"detail" "graph"}#touch-map-drag{display:inline-block}}
