@@ -98,17 +98,15 @@ svg:active{cursor:grabbing}
 .layout{grid-template-areas:"graph detail"}
 #selection{grid-area:detail}
 #graph{grid-area:graph}
-#graph svg{touch-action:pan-y pinch-zoom}
-#graph.map-drag svg{touch-action:none}
-#touch-map-drag{display:none}
-#touch-map-drag[aria-pressed="true"]{color:#152820;background:var(--accent)}
+#graph svg{touch-action:none}
 .selection-links{margin-top:.4rem}
 .map-labels{pointer-events:none}
 .map-label{font:700 14px system-ui;fill:#fff;stroke:#0e1422;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
 .map-label-zh{font-size:12px;font-weight:600;fill:#dceaff}
-@media(pointer:coarse),(any-pointer:coarse){
- #touch-map-drag{display:inline-block}
- #graph svg{cursor:auto}
- #graph.map-drag svg{cursor:grab}
-}
-@media(max-width:47rem){.layout{grid-template-areas:"detail" "graph"}#touch-map-drag{display:inline-block}}
+@media(max-width:47rem){.layout{grid-template-areas:"detail" "graph"}}
+
+#nearby-choices{padding:.65rem .8rem;border-block:1px solid var(--border);background:var(--panel)}
+#nearby-choices h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+#nearby-choices ul{list-style:none;padding:0;margin:0 0 .45rem;display:grid;gap:.35rem}
+#nearby-choices button{min-height:44px}
+#nearby-choices li button{width:100%;text-align:start;overflow-wrap:anywhere}

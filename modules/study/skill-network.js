@@ -1,11 +1,12 @@
-import {readGraphContext,writeGraphContext,isGraphTap} from './skill-network-context.js?v=netz12-design1';
-import {placeGraphLabels} from './skill-network-labels.js?v=netz12-design2';
+import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz13-gesten1';
+import {readGraphContext,writeGraphContext} from './skill-network-context.js?v=netz12-design1';
+import {placeGraphLabels} from './skill-network-labels.js?v=netz13-spacing1';
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
 import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';
 import {statusLabel,progressSnapshot,progressState} from './skill-network-progress.js';
 import {isCrossBranch} from './skill-network-filter.js';
-import {createNetwork} from './skill-network-model.js?v=netz11';
+import {createNetwork} from './skill-network-model.js?v=netz13-spacing1';
 import {focusLinks,focusView} from './skill-network-focus.js';
 import {readJSON} from './assets.js';
 const network=createNetwork(),{nodes,edges,groups}=network, byId=new Map(nodes.map(n=>[n.id,n]));
@@ -23,7 +24,7 @@ const choices=document.querySelector('#node-picker'), groupPick=document.querySe
 const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
 const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el};
 const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), hitLayer=addSvg(layers,'g',{'aria-hidden':'true'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'}), labelLayer=addSvg(layers,'g',{class:'map-labels','aria-hidden':'true'});
-const lineRefs=[],edgeByHit=new Map(),nodeRefs=new Map();
+const lineRefs=[],edgeByHit=new Map(),nodeRefs=new Map(),idByNode=new Map();
 const defs=addSvg(svg,'defs');
 const marker=addSvg(defs,'marker',{id:'sequence-arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,markerUnits:'userSpaceOnUse',orient:'auto'});
 addSvg(marker,'path',{d:'M 1 1 L 9 5 L 1 9 Z',fill:'#a7dbff'});
@@ -32,16 +33,22 @@ function option(parent,value,label){const o=add(parent,'option',label);o.value=v
 let picked='a1-root',view={x:0,y:0,z:1},canSaveContext=false;
 let labelled=new Set(),focusedLabels=false;
 const displayTitles=new Map(), titleRequests=new Set();
+function namedNode(node){
+ const [de,zh]=displayTitles.get(node.id)??guidanceTitle(node);
+ const titleZH=node.position?((byId.get(node.group)?.title?.[1]??'')+' · 第 '+node.position+' 步'):'';
+ return [de,zh||titleZH];
+}
 function saveContext(){
  if(canSaveContext)writeGraphContext({selected:picked,group:byId.get(picked)?.group??'',cross:crossOnly.checked,view},byId);
 }
 function paintLabels(){
- const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({...n,displayTitle:displayTitles.get(n.id)}));
+ const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({...n,displayTitle:namedNode(n)}));
  labelLayer.replaceChildren();
  const scale=Math.min(svg.clientWidth/940,svg.clientHeight/810)*view.z;
  const labelScale=Math.max(1,Math.min(2.45,scale>0?11/(12*scale):1));
- for(const {label,x,y} of placeGraphLabels(visible,{picked,focused:focusedLabels,view,labelScale})){
-   const positioned=addSvg(labelLayer,'g',{transform:'translate('+x+' '+y+') scale('+labelScale+')'});
+ for(const {id,label,x,y} of placeGraphLabels(visible,{picked,focused:focusedLabels,view,labelScale})){
+   if(focusedLabels||view.z>=1.55)void fillGraphTitle(byId.get(id));
+   const positioned=addSvg(labelLayer,'g',{'data-label-node':id,transform:'translate('+x+' '+y+') scale('+labelScale+')'});
    drawText(positioned,label[0],{'text-anchor':'middle',class:'map-label'});
    if(label[1])drawText(positioned,label[1],{y:15,'text-anchor':'middle',lang:'zh-Hans',class:'map-label map-label-zh'});
  }
@@ -103,7 +110,7 @@ for(const n of ordered){
  }
  g.addEventListener('click',()=>n.position?select(n.id):openHub(n));
  g.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();if(n.position)select(n.id);else openHub(n)}});
- nodeRefs.set(n.id,g);
+ nodeRefs.set(n.id,g);idByNode.set(g,n.id);
 }
 function renderBilingual(parent,tag,title){
  const item=add(parent,tag,title[0]);
@@ -137,17 +144,19 @@ function showEdge(edge){
  }
  summary.focus();
 }
-async function lookupEdgeTitle(n,anchor){
+async function lookupEdgeTitle(n,anchor,alwaysBilingual=false){
  if(!n.step?.source||n.title[1])return;
  try{
    const [setId,entryId]=n.step.source, file=await loadSet(setId), entry=file.entries.find(e=>e.id===entryId);
    if(entry&&anchor.isConnected){
       anchor.textContent=entry.prompt;
-      if(entry.zh){const z=add(anchor,'span',entry.zh,'zh');z.lang='zh-Hans'}
+      const headingZh=entry.zh||(alwaysBilingual?namedNode(n)[1]:'');
+      if(headingZh){const z=add(anchor,'span',headingZh,'zh');z.lang='zh-Hans'}
    }
  }catch{/* fallback still links to the step */}
 }
 function select(id, savedView = null){
+ closeNearby();
  const n=byId.get(id); if(!n)return;picked=id;
  if([...choices.options].some(o=>o.value===id))choices.value=id;
  const cross=crossOnly.checked;
@@ -240,45 +249,84 @@ document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
 crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
 document.querySelector('#zoom-center').addEventListener('click',()=>select(picked));
 document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';focusGroup('')});
-const touchToggle=document.querySelector('#touch-map-drag');
-touchToggle.addEventListener('click',()=>{
- const enabled=box.classList.toggle('map-drag');
- touchToggle.setAttribute('aria-pressed',String(enabled));
- touchToggle.textContent=enabled?'Ziehen beenden · 结束拖动':'Karte ziehen · 拖动地图';
-});
-let drag=null, suppressClick=false;
-svg.addEventListener('click',e=>{if(suppressClick&&e.detail!==0){e.preventDefault();e.stopPropagation();}},true);
+const chooser=document.querySelector('#nearby-choices');
+const gesture=mapGesture(), starts=new Map();
+function closeNearby(focusBack=false){
+ if(!chooser||chooser.hidden)return;
+ chooser.hidden=true;
+ chooser.replaceChildren();
+ if(focusBack)document.querySelector('#zoom-center').focus();
+}
+function pickFromMap(id){
+ const node=byId.get(id);
+ if(node?.position)select(id);else if(node)openHub(node);
+ detail.querySelector('h2').focus();
+}
+function offerNearby(matches){
+ closeNearby();
+ chooser.hidden=false;
+ const title=renderBilingual(chooser,'h3',['Welchen Lernschritt meinst du?','你想选择哪个学习步骤？']);
+ title.id='nearby-choices-title';title.tabIndex=-1;
+ const list=add(chooser,'ul');
+ for(const {id} of matches){
+   const node=byId.get(id),item=add(list,'li');
+   const button=renderBilingual(item,'button',namedNode(node));
+   button.type='button';
+   button.addEventListener('click',()=>pickFromMap(id));
+   if(node.step?.source)void lookupEdgeTitle(node,button,true);
+ }
+ const cancel=renderBilingual(chooser,'button',['Abbrechen','取消']);
+ cancel.type='button';cancel.addEventListener('click',()=>closeNearby(true));
+ title.focus();
+}
+function finishTap(e,start){
+ const hit=document.elementFromPoint(e.clientX,e.clientY);
+ if(!hit||!svg.contains(hit))return;
+ const point={x:e.clientX,y:e.clientY}, matrix=layers.getScreenCTM();
+ if(!matrix)return;
+ const visible=nodes.filter(n=>labelled.has(n.id)).map(n=>({
+   id:n.id,
+   x:matrix.a*n.x+matrix.c*n.y+matrix.e,
+   y:matrix.b*n.x+matrix.d*n.y+matrix.f
+ }));
+ const touch=e.pointerType==='touch'||e.pointerType==='pen';
+ const matches=nearbyMapNodes(point,visible,{radius:touch?21:12,gap:touch?8:6});
+ const actual=idByNode.get(hit.closest('.graph-node'));
+ if(matches.length>1){offerNearby(matches);return;}
+ if(actual&&actual===start.node){pickFromMap(actual);return;}
+ const edge=edgeByHit.get(hit);
+ if(edge&&edge===start.edge){showEdge(edge);return;}
+ if(!edge&&matches.length===1){
+   const n=matches[0], within=nearbyMapNodes(start.point,[n],{radius:touch?21:12});
+   if(within.length)pickFromMap(n.id);
+ }
+}
+chooser.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeNearby(true)}});
+const point=e=>({x:e.clientX,y:e.clientY});
+// The map handles physical pointer clicks itself. Keyboard/assistive clicks
+// carry zero detail and remain free to reach the node's own click handler.
+svg.addEventListener('click',e=>{if(e.detail!==0){e.preventDefault();e.stopPropagation();}},true);
 svg.addEventListener('pointerdown',e=>{
- if(e.button!==0||drag)return;
- const onNode=Boolean(e.target.closest('.graph-node'));
- const capture=!onNode&&(e.pointerType!=='touch'||box.classList.contains('map-drag'));
- suppressClick=false;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,edge:edgeByHit.get(e.target),moved:false,capture};
- if(capture)svg.setPointerCapture(e.pointerId);
+ if(e.button!==0)return;
+ const p=point(e), node=idByNode.get(e.target.closest('.graph-node'));
+ starts.set(e.pointerId,{point:p,node,edge:edgeByHit.get(e.target)});
+ gesture.begin(e.pointerId,p);
+ try{svg.setPointerCapture(e.pointerId);}catch{/* still handles events over the map */}
 });
 svg.addEventListener('pointermove',e=>{
- if(!drag||e.pointerId!==drag.id)return;
- const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved&&Math.hypot(dx,dy)<=6)return;
- drag.moved=true;suppressClick=true;
- if(!drag.capture)return;
- const r=svg.getBoundingClientRect(), scale=Math.min(r.width/940,r.height/810)*view.z;
- if(!scale)return;
- const bound=(v)=>Math.max(-570,Math.min(570,v));
- view.x=bound(view.x-dx/scale);view.y=bound(view.y-dy/scale);
- drag.x=e.clientX;drag.y=e.clientY;paint();
+ if(!gesture.has(e.pointerId))return;
+ const next=gesture.move(e.pointerId,point(e),view,svg.getBoundingClientRect());
+ if(next!==view){closeNearby();view=next;paint();}
 });
-svg.addEventListener('pointerup',e=>{
- if(!drag||e.pointerId!==drag.id)return;
- const done=drag;drag=null;
- const hit=document.elementFromPoint(e.clientX,e.clientY);
- if(done.edge&&isGraphTap(done,e,edgeByHit.get(hit)===done.edge))showEdge(done.edge);
- if(done.moved&&done.capture)saveContext();
-});
-for(const type of ['pointercancel','lostpointercapture','pointerleave'])svg.addEventListener(type,e=>{
- if(drag?.id!==e.pointerId||(type==='pointerleave'&&drag.capture))return;
- if(drag.moved&&drag.capture)saveContext();drag=null;
-});
+function finishPointer(e,cancel=false){
+ const result=gesture.end(e.pointerId,point(e),{cancel});
+ if(!result)return;
+ const start=starts.get(e.pointerId);starts.delete(e.pointerId);
+ if(result.tap&&start)finishTap(e,start);
+ else if(!result.remaining)saveContext();
+}
+svg.addEventListener('pointerup',e=>finishPointer(e));
+for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>finishPointer(e,true));
 const restored=readGraphContext(byId);
 if(restored){crossOnly.checked=restored.cross;groupPick.value=restored.group;repopulate(restored.group);select(restored.selected,restored.view);}
 else focusGroup('');
