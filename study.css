@@ -57,3 +57,12 @@
 .pilot-sections{display:grid;gap:.2rem;margin:0;padding-inline-start:1.55rem}
 .pilot-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:space-between}
 .rail-pilot textarea:disabled{opacity:.65}
+
+.skills-invitation{row-gap:.3rem}
+.skills-grid{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+.skill-path{gap:.45rem}
+.skill-path .pilot-link{justify-self:start}
+.skills-view .study-toolbar{justify-content:flex-start}
+.skills-view .study-toolbar .pilot-link{padding-inline:.35rem}
+.skills-view .study-toolbar .counter{margin-inline-start:auto}
+@media(min-width:40rem){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

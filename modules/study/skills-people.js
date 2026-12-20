@@ -1,0 +1,42 @@
+export const people = {
+  id: 'menschen',
+  title: ['Menschen & Alltag', '人际交往与日常生活'],
+  description: ['Familie vorstellen, Hinweise für zu Hause verstehen und einen neuen Treffpunkt vereinbaren.',
+    '介绍家人、看懂家里的便条，并商量新的见面地点。'],
+  steps: [
+    {id: 'menschen-schwester', source: ['module-familie', 'familie-word-2']},
+    {id: 'menschen-person-beschreiben', entry: {
+      type: 'card', prompt: 'Von „ich“ zu „er“ oder „sie“', zh: '从“我”换成“他”或“她”',
+      passage: 'Ich wohne in Bonn. Mein Bruder Jan wohnt in Mainz. Er wohnt in Mainz. Meine Schwester Nora wohnt in Köln. Sie wohnt in Köln.',
+      passageZh: '我住在波恩。我哥哥扬住在美因茨。他住在美因茨。我姐姐诺拉住在科隆。她住在科隆。',
+    }},
+    {id: 'menschen-vorstellen', source: ['module-familie', 'familie-frame']},
+    {id: 'menschen-wohnort', source: ['module-familie', 'familie-read']},
+    {id: 'menschen-wohnung', source: ['module-wohnen', 'wohnen-word-1']},
+    {id: 'menschen-anzeige', source: ['module-wohnen', 'wohnen-read']},
+    {id: 'menschen-haushalt', source: ['lernweg-tag-16', 'd16-m03-l03-review-quiz']},
+    {id: 'menschen-regen', source: ['module-freizeit', 'freizeit-word-3']},
+    {id: 'menschen-treffpunkt', source: ['module-freizeit', 'freizeit-word-4']},
+    {id: 'menschen-neuer-plan', entry: {
+      type: 'card', prompt: 'Erst war der Plan A. Jetzt gilt Plan B.', zh: '原来是计划 A，现在改成计划 B。',
+      passage: 'Wir wollten uns um 14 Uhr im Park treffen. Es regnet. Jetzt treffen wir uns um 15 Uhr bei mir zu Hause.',
+      passageZh: '我们原本打算14点在公园见面。现在下雨了。我们改到15点在我家见面。',
+    }},
+    {id: 'menschen-nachricht-lesen', source: ['module-freizeit', 'freizeit-read']},
+    {id: 'menschen-aenderung-hoeren', source: ['module-freizeit', 'freizeit-hear']},
+    {id: 'menschen-transfer', entry: {
+      type: 'self',
+      prompt: 'Schreib deinem Freund Ben eine kurze Nachricht auf Deutsch. Sag, wer mitkommt, warum ihr den Plan ändert und wann und wo ihr euch stattdessen trefft.',
+      zh: '给朋友 Ben 写一条简短的德语消息。说明谁会一起来、为什么要改计划，以及改到什么时候、在哪里见面。',
+      passage: 'Alter Plan: Sonntag, 15 Uhr, im Park. Es regnet. Neuer Plan: Sonntag, 16 Uhr, vor dem Kino. Deine Schwester Nora kommt mit.',
+      passageZh: '原计划：周日15点，在公园见。下雨了。新计划：周日16点，在电影院门口见。诺拉是你的姐妹，她也会来。',
+      solution: 'Hallo Ben! Es regnet. Wir treffen uns am Sonntag um 16 Uhr vor dem Kino. Meine Schwester Nora kommt mit. Bis dann!',
+      solutionZh: '嗨，Ben！下雨了。我们周日16点在电影院门口见。我的姐妹 Nora 也会来。到时候见！',
+      criteria: [
+        {de: 'Ich sage, dass meine Schwester Nora mitkommt.', zh: '我说明我的姐妹 Nora 也会来。'},
+        {de: 'Ich nenne den Regen als Grund.', zh: '我说明改计划是因为下雨。'},
+        {de: 'Ich nenne Sonntag um 16 Uhr und den Treffpunkt vor dem Kino.', zh: '我写明周日16点在电影院门口见。'},
+      ],
+    }},
+  ],
+};

@@ -9,16 +9,6 @@ function link(de, zh, href, className = 'pilot-link') {
   return anchor;
 }
 
-export function pilotInvitation() {
-  const section = node('aside', null, 'pilot-invitation');
-  section.append(
-    dual('p', 'Fähigkeitenbaum · Pilot', '技能树试学', 'eyebrow'),
-    dual('h3', ...pilotTitle),
-    link('Pilot öffnen', '开始试学', pilotRoute(), 'pilot-link pilot-primary'),
-  );
-  return section;
-}
-
 function overview() {
   const list = node('ol', null, 'pilot-sections');
   for (const section of pilotSections) {
@@ -42,7 +32,8 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry}) {
   if (key === 'abschluss') {
     panel.append(
       dual('h3', 'Abschluss des Piloten', '试学结束'),
-      dual('p', 'Wiederhole einen Abschnitt oder gehe zurück zum Lernweg.', '你可以复习某一部分，也可以返回学习路径。'),
+      dual('p', 'Wiederhole einen Abschnitt oder lerne im Reisezweig weiter.', '你可以复习某一部分，也可以继续学习旅行分支。'),
+      link('Weiter zum Hotel', '继续学习酒店场景', '#lernweg/faehigkeiten/unterwegs/unterwegs-zimmer', 'pilot-link pilot-primary'),
       overview(),
     );
   } else if (!step) {

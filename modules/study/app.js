@@ -7,7 +7,9 @@ import {wordTips} from './words.js';
 import {exercise} from './exercise.js';
 import {practiceCategories,practiceGroup,groupPractice,moduleTile} from './module-directory.js';
 import {pilotId, loadPilotStep} from './rail-pilot-data.js';
-import {pilotInvitation, renderPilot} from './rail-pilot.js';
+import {renderPilot} from './rail-pilot.js';
+import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js';
+import {renderSkills, skillsInvitation} from './skill-tree.js';
 const page=document.querySelector('#inhalt'),nav=[...document.querySelectorAll('[data-area]')];
 let catalogue=[], storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
@@ -24,8 +26,9 @@ const labels={lernweg:['Lernweg','学习路径'],ueben:['Gezielt üben','专项�
 const link=(text,zh,href)=>{const a=dual('a',text,zh);a.href=href;return a;};
 function cleanup(){for(const f of screen.splice(0))f();}
 function parts(){
-  const [area,id,key]=location.hash.slice(1).split('/');
-  return {area:area==='ueben'?'ueben':'lernweg',id:idOK.test(id??'')?id:null,key:idOK.test(key??'')?key:null};
+  const [area,id,key,stepId]=location.hash.slice(1).split('/');
+  return {area:area==='ueben'?'ueben':'lernweg',id:idOK.test(id??'')?id:null,
+    key:idOK.test(key??'')?key:null,stepId:idOK.test(stepId??'')?stepId:null};
 }
 function ratingBadge(score){
   const {correct,checked,stars}=starRating(score);
@@ -79,7 +82,7 @@ function directory(area,move){
     counter.textContent=found.length?String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
   }
   input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);
-  if(ratings)pane.append(pilotInvitation());
+  if(ratings)pane.append(skillsInvitation());
   if(ratings)pane.append(dual('p','Sterne zeigen den Anteil richtiger Antworten bei geprüften Aufgaben. Pro Aufgabe zählt das letzte Ergebnis.','星级根据已批改题目的正确率计算，每题以最近一次结果为准。','hint study-rating-help'));
   else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
   pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);page.replaceChildren(pane);if(move)focus(h);
@@ -119,25 +122,41 @@ function item(area,set,entries,k,move){
   controls.append(prev,next);view.append(controls);
   page.replaceChildren(view);if(move)focus(h);
 }
+async function loadEntry(setId,entryId){
+  const set=catalogue.find(candidate=>candidate.id===setId);
+  const entry=set&&(await loadSet(set)).find(candidate=>candidate.id===entryId);
+  if(!entry)throw Error('Unknown study entry');
+  return entry;
+}
 async function show(move=true){
   const n=++generation;cleanup();
-  const {area,id,key}=parts();
+  const {area,id,key,stepId}=parts();
   for(const a of nav){if(a.dataset.area===area)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   if(area==='lernweg'&&id===pilotId){
     if(key)page.replaceChildren(dual('p','Pilotschritt lädt …','正在加载试学步骤…'));
     try{
-      const step=await loadPilotStep(key,async(setId,entryId)=>{
-        const set=catalogue.find(candidate=>candidate.id===setId);
-        const entry=set&&(await loadSet(set)).find(candidate=>candidate.id===entryId);
-        if(!entry)throw Error('Unknown pilot reference');
-        return entry;
-      });
+      const step=await loadPilotStep(key,loadEntry);
       if(n===generation)renderPilot(page,{key,step,move,dispose:screen,renderEntry});
     }catch{
       if(n===generation)page.replaceChildren(
         dual('p','Der Pilotschritt konnte nicht geladen werden.','无法加载试学步骤。'),
         link('Zur Pilotübersicht','返回试学目录','#lernweg/'+pilotId),
         link('Zum Lernweg','返回学习路径','#lernweg'));
+    }
+    return;
+  }
+  if(area==='lernweg'&&id===skillsId){
+    const path=skillPaths.find(candidate=>candidate.id===key);
+    const planned=path?.steps.find(candidate=>candidate.id===stepId);
+    if(planned)page.replaceChildren(dual('p','Lernschritt lädt …','正在加载学习步骤…'));
+    try{
+      const step=await loadSkillStep(planned,loadEntry);
+      if(n===generation)renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry});
+    }catch{
+      if(n===generation)page.replaceChildren(
+        dual('p','Der Lernschritt konnte nicht geladen werden.','无法加载学习步骤。'),
+        link('Zum Fähigkeitenbaum','返回技能树',skillsRoute()),
+        link('Gezielt üben','专项练习','#ueben'));
     }
     return;
   }
