@@ -1,4 +1,4 @@
-import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz19';
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz20';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
@@ -335,7 +335,7 @@ choices.addEventListener('change',()=>{const n=byId.get(choices.value);if(n?.pos
 document.querySelector('#zoom-in').addEventListener('click',()=>zoom(1.28));
 document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
 crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
-document.querySelector('#zoom-center').addEventListener('click',()=>select(picked));
+document.querySelector('#zoom-center').addEventListener('click',()=>courseZoom.isOpen()?courseZoom.center():select(picked));
 document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';focusGroup('')});
 const chooser=document.querySelector('#nearby-choices');
 const gesture=mapGesture(spreadAt), starts=new Map();

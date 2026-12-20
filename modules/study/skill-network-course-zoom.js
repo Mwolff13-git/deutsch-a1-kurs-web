@@ -1,6 +1,7 @@
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
+import {mountBranchEdges} from './skill-network-course-branch.js?v=netz20';
 const key='a1-kurs-inhaltszoom-v1';
 const level={
  root:['Bereiche','课程领域'],group:['Themenpakete','主题包'],bundle:['Sammlungen','主题集合'],
@@ -12,6 +13,7 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
  const canvas=host.querySelector('.zoom-course-canvas'), status=host.querySelector('.zoom-course-status');
  const toggle=document.querySelector('#zoom-courses');
  let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false;
+ let stopEdges=()=>{};
  const pending=new Map();
  const save=()=>{
    try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry}));}catch{/* optional */}
@@ -38,21 +40,43 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
  function pathTo(next,{focus=true}={}){
    ids=next;afterEntry=false;save();void draw(focus);
  }
- function addTile(item,idx,path){
-   const cell=add(canvas,'li');
-   const action=bilingual(cell,item.href?'a':'button',item.title);
-   action.classList.add('zoom-course-tile');
+ function addNode(parent,item,{select=null,role='child',index=0,parentId=''}={}){
+   const action=add(parent,item.href?'a':'button',null,'zoom-branch-node zoom-branch-'+role);
+   action.dataset.courseNode=item.id;
+   if(parentId)action.dataset.parentNode=parentId;
    if(item.href){
      action.href=item.href;action.dataset.zoomEntry=item.id;
      action.addEventListener('click',()=>{afterEntry=true;save()});
    }else{
-     action.type='button';action.dataset.zoomChild=item.id;
-     action.addEventListener('click',()=>pathTo([...path,item.id]));
+     action.type='button';action.addEventListener('click',select);
+     if(role==='child')action.dataset.zoomChild=item.id;
    }
-   const dot=add(action,'span',null,'zoom-course-dot');dot.setAttribute('aria-hidden','true');action.prepend(dot);
-   const brief=item.href?['Nr. '+item.index,'第 '+item.index+' 项']:[item.count+' Einträge',item.count+' 项'];
-   const note=bilingual(action,'small',brief);note.setAttribute('aria-hidden','true');
-   action.style.setProperty('--tile-color',['#86efd3','#8cbdff','#ffc179','#c6abff'][idx%4]);
+   const dot=add(action,'span',null,'zoom-branch-dot');dot.setAttribute('aria-hidden','true');
+   const label=add(action,'span',null,'zoom-branch-label');
+   const de=add(label,'span',item.title[0],'zoom-branch-de');de.lang='de';
+   if(item.title[1]){const zh=add(label,'span',item.title[1],'zoom-branch-zh');zh.lang='zh-Hans';}
+   action.style.setProperty('--node-color',role==='hub'?'#a7dbff':['#86efd3','#8cbdff','#ffc179','#c6abff'][index%4]);
+   return dot;
+ }
+ function drawBranch(path,items){
+   const parent=path.at(-1), pathIds=path.slice(1).map(n=>n.id);
+   const surface=add(canvas,'div',null,'zoom-branch-surface');
+   surface.dataset.activeBranch=parent.id;
+   const root=add(surface,'div',null,'zoom-branch-anchor');
+   const hub=addNode(root,parent,{role:'hub',select:back,parentId:path.at(-2)?.id});
+   root.firstElementChild.setAttribute('aria-label',parent.title.join(' · ')+' · Eine Ebene zurück · 返回上一级');
+   const list=add(surface,'ul',null,'zoom-branch-children');
+   const points=items.map((child,index)=>addNode(add(list,'li'),child,{
+     index,parentId:parent.id,select:()=>pathTo([...pathIds,child.id])
+   }));
+   stopEdges=mountBranchEdges(surface,hub,points);
+   const siblings=path.at(-2)?.children.filter(n=>n.id!==parent.id);
+   if(siblings?.length){
+     const other=add(canvas,'div',null,'zoom-branch-siblings');
+     bilingual(other,'p',['Weitere Äste auf dieser Ebene','同一级的其他分支']);
+     const row=add(other,'div',null,'zoom-branch-sibling-row');
+     for(const sibling of siblings)addNode(row,sibling,{role:'sibling',select:()=>pathTo([...pathIds.slice(0,-1),sibling.id])});
+   }
  }
  function retry(text,fn){
    setStatus(...text);
@@ -60,7 +84,7 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
  }
  async function draw(focus=false){
    const version=++serial;
-   canvas.replaceChildren();canvas.scrollTop=0;
+   stopEdges();canvas.replaceChildren();canvas.scrollTop=0;
    breadcrumbs.replaceChildren();title.textContent='Kursinhalte · 课程内容';
    setStatus('Inhalte laden …','正在加载内容…');
    if(focus)title.focus({preventScroll:true});
@@ -83,7 +107,7 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
        if(!active||version!==serial)return;
        items=entriesInZoom(item,entries);
      }
-     for(const [i,child] of items.entries())addTile(child,i,ids);
+     drawBranch(path,items);
      if(!items.length)setStatus('Keine Einträge in diesem Bereich.','此区域没有条目。');
    }catch{
      if(active&&version===serial)retry(['Inhalte konnten nicht geladen werden.','无法加载内容。'],()=>draw(true));
@@ -97,7 +121,7 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
  }
  function close(){
    if(!active)return;
-   active=false;serial++;host.hidden=true;graph.toggleAttribute('hidden',false);toggle.setAttribute('aria-expanded','false');
+   active=false;serial++;stopEdges();host.hidden=true;graph.toggleAttribute('hidden',false);toggle.setAttribute('aria-expanded','false');
    ids=[];afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
  function back(){if(ids.length)pathTo(ids.slice(0,-1));else close();}
@@ -141,6 +165,5 @@ export function mountCourseZoom({network,host,graph,bilingual,add,onExit}){
      if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')open(null,saved.ids,{focus:false});
    }catch{/* optional */}
  };
- return {open,close,back,zoomAt,restore,isOpen:()=>active};
+ return {open,close,back,zoomAt,restore,center:()=>{canvas.scrollTop=0;},isOpen:()=>active};
 }
-

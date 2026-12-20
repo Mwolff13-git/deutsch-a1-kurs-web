@@ -144,12 +144,31 @@ svg:active{cursor:grabbing}
 .zoom-course-crumbs button{min-height:44px;padding:.42rem .65rem;text-align:left}
 .zoom-course-status{margin:.55rem 0;color:#c1d4ee;font-size:.9rem}
 .zoom-course-status button{margin:.35rem .5rem}
-.zoom-course-canvas{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:0;padding:.65rem;min-height:8rem;max-height:min(58vh,34rem);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;align-items:start;background:radial-gradient(ellipse at 50% 36%,#202e4b,#0e1425 84%);border-radius:.8rem}
-.zoom-course-canvas li{min-width:0;margin:0}
-.zoom-course-tile{display:grid;grid-template-columns:12px minmax(0,1fr);align-content:start;align-items:center;column-gap:.5rem;width:100%;min-height:52px;text-align:left;text-decoration:none;border:1px solid #4f6287;border-radius:.65rem;padding:.55rem .6rem;background:#18243c;color:#f1f6ff;overflow-wrap:anywhere;white-space:normal;font:inherit;cursor:pointer}
-.zoom-course-tile:hover,.zoom-course-tile:focus-visible{background:#263f62;border-color:#a7dbff}
-.zoom-course-tile .zh,.zoom-course-tile small{grid-column:2;display:block;line-height:1.25;color:#d4e4ff}
-.zoom-course-tile small{margin-top:.2rem;color:#98b4d9}
-.zoom-course-dot{display:block;grid-column:1;grid-row:1 / span 2;width:.62rem;height:.62rem;border-radius:50%;background:var(--tile-color);box-shadow:0 0 0 2px #101829}
-@media(max-width:540px){.zoom-course-canvas{grid-template-columns:minmax(0,1fr);gap:.58rem;padding:.5rem}.zoom-course{padding:.55rem}}
+.zoom-course-canvas{min-height:12rem;max-height:min(62vh,38rem);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:radial-gradient(ellipse at 50% 32%,#202e4b,#0e1425 84%);border-radius:.8rem;container-type:inline-size}
+.zoom-branch-surface{position:relative;isolation:isolate;padding:1rem .9rem 1.3rem}
+#graph .zoom-branch-edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zoom-branch-edges path{fill:none;stroke:#637c9d;stroke-width:1.35;stroke-linejoin:round;opacity:.78}
+.zoom-branch-anchor{display:flex;justify-content:center;position:relative}
+.zoom-branch-children{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.4rem;align-items:stretch;margin:1.15rem 0 0;padding:0;list-style:none}
+.zoom-branch-children li{display:flex;align-items:center;min-width:0;padding-inline-start:1rem}
+.zoom-branch-node{display:grid;grid-template-columns:.7rem minmax(0,1fr);align-items:start;column-gap:.6rem;max-width:100%;min-height:44px;min-width:0;padding:.52rem .35rem;border:1px solid transparent;border-radius:.45rem;background:transparent;color:#f1f6ff;text-align:left;text-decoration:none;white-space:normal;overflow-wrap:anywhere;font:inherit;cursor:pointer}
+.zoom-branch-node:hover,.zoom-branch-node:focus-visible{background:#263f62;border-color:#a7dbff}
+.zoom-branch-label{display:grid;line-height:1.35}
+.zoom-branch-de{font-weight:650}
+.zoom-branch-zh{font-size:.9rem;color:#c8ddf8}
+.zoom-branch-dot{display:block;width:.7rem;height:.7rem;border-radius:50%;background:var(--node-color);box-shadow:0 0 0 3px #18243a;margin-top:.33rem}
+.zoom-branch-hub{max-width:min(100%,29rem);font-size:1.06rem}
+.zoom-branch-hub .zoom-branch-dot{outline:1px solid #8ab8da;outline-offset:3px}
+.zoom-branch-siblings{border-top:1px solid #4f6287;padding:.65rem .8rem}
+.zoom-branch-siblings p{margin:0 0 .32rem;color:#c1d4ee;font-size:.9rem}
+.zoom-branch-sibling-row{display:flex;flex-wrap:wrap;gap:.15rem .65rem}
+.zoom-branch-sibling{font-size:.9rem;opacity:.88}
+.zoom-branch-sibling .zoom-branch-dot{background:#7e9bbb;width:.48rem;height:.48rem}
+@container(max-width:535px){
+ .zoom-branch-anchor{justify-content:flex-start}
+ .zoom-branch-children{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .zoom-branch-children li{padding-inline-start:1.2rem}
+ .zoom-branch-surface{padding-inline:.65rem}
+}
+@media(max-width:540px){.zoom-course{padding:.55rem}}
 .graph-zoom-level{width:100%;padding:.15rem .2rem;color:#bcd2ed;font-size:.94rem}.graph-zoom-level.zoom-course-active{display:none}
