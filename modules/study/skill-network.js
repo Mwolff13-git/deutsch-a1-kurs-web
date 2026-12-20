@@ -1,10 +1,12 @@
+import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
+import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {searchSkills,indexSkills} from './skill-network-search.js';
 import {statusLabel,progressSnapshot,progressState} from './skill-network-progress.js';
 import {isCrossBranch} from './skill-network-filter.js';
 import {createNetwork} from './skill-network-model.js?v=schreiben1';
 import {focusLinks,focusView} from './skill-network-focus.js';
 import {readJSON} from './assets.js';
-const {nodes,edges,groups}=createNetwork(), byId=new Map(nodes.map(n=>[n.id,n]));
+const network=createNetwork(),{nodes,edges,groups}=network, byId=new Map(nodes.map(n=>[n.id,n]));
 const crossOnly=document.querySelector('#cross-only');
 const crossEdges=edges.filter(edge=>isCrossBranch(edge,byId));
 const crossNodes=new Set(crossEdges.flatMap(e=>[e.a,e.b]));
@@ -18,8 +20,8 @@ const box=document.querySelector('#graph'), svg=box.querySelector('svg'), detail
 const choices=document.querySelector('#node-picker'), groupPick=document.querySelector('#group-picker');
 const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
 const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el};
-const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'});
-const lineRefs=[],nodeRefs=new Map();
+const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), hitLayer=addSvg(layers,'g',{'aria-hidden':'true'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'});
+const lineRefs=[],edgeByHit=new Map(),nodeRefs=new Map();
 const defs=addSvg(svg,'defs');
 const marker=addSvg(defs,'marker',{id:'sequence-arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,markerUnits:'userSpaceOnUse',orient:'auto'});
 addSvg(marker,'path',{d:'M 1 1 L 9 5 L 1 9 Z',fill:'#a7dbff'});
@@ -49,7 +51,11 @@ for(const [i,e] of edges.entries()){
  const endX=b.x-(b.x-a.x)*pad/span,endY=b.y-(b.y-a.y)*pad/span;
  const lineAttrs=e.kind==='sequence'?{'marker-end':'url(#sequence-arrow)'}:{};
  const el=addSvg(edgeLayer,'line',{x1:a.x,y1:a.y,x2:endX,y2:endY,...lineAttrs,class:'edge edge-'+e.kind,style:'--delay:'+((i%18)*28)+'ms'});
- lineRefs.push([e,el]);
+ const hit=addSvg(hitLayer,'line',{x1:a.x,y1:a.y,x2:endX,y2:endY,class:'edge-hit'});
+ edgeByHit.set(hit,e);
+ // Draw learning-link hit areas above membership when lines cross.
+ if(e.kind==='member'||e.kind==='group')hitLayer.prepend(hit);
+ lineRefs.push([e,el,hit]);
 }
 const ordered=[...nodes.filter(n=>n.kind==='step'||n.kind==='pilot'),...nodes.filter(n=>n.kind==='hub'||n.kind==='root')];
 for(const n of ordered){
@@ -81,6 +87,32 @@ async function lookup(n,h){
    }
  }catch{/* the route and label stay usable */}
 }
+function showEdge(edge){
+ const label=explainEdge(edge);
+ for(const [e,line] of lineRefs)line.classList.toggle('edge-active',e===edge);
+ let summary=detail.querySelector('.edge-summary');
+ if(!summary){summary=add(detail,'section',null,'edge-summary');summary.tabIndex=-1;}
+ summary.replaceChildren();
+ renderBilingual(summary,'h3',label.label);
+ renderBilingual(summary,'p',label.reason);
+ for(const id of [edge.a,edge.b]){
+   const n=byId.get(id);
+   const endpoint=renderBilingual(summary,'a',guidanceTitle(n));
+   endpoint.href='./'+n.href;endpoint.className='open-step';
+   lookupEdgeTitle(n,endpoint);
+ }
+ summary.focus();
+}
+async function lookupEdgeTitle(n,anchor){
+ if(!n.step?.source||n.title[1])return;
+ try{
+   const [setId,entryId]=n.step.source, file=await loadSet(setId), entry=file.entries.find(e=>e.id===entryId);
+   if(entry&&anchor.isConnected){
+      anchor.textContent=entry.prompt;
+      if(entry.zh){const z=add(anchor,'span',entry.zh,'zh');z.lang='zh-Hans'}
+   }
+ }catch{/* fallback still links to the step */}
+}
 function select(id){
  const n=byId.get(id); if(!n)return;picked=id;
  if([...choices.options].some(o=>o.value===id))choices.value=id;
@@ -96,10 +128,13 @@ function select(id){
    choices.value=id;
    view=focusView(n,peers.map(other=>byId.get(other)));paint();
  }
- for(const [e,el] of lineRefs){
+ for(const [e,el,hit] of lineRefs){
    const linked=e.a===id||e.b===id;
    el.classList.toggle('lit',linked);el.classList.toggle('faded',id!=='a1-root'&&!linked);
-   el.classList.toggle('is-hidden',(cross&&!isCrossBranch(e,byId))||(focused&&(!linked||!['sequence','relation'].includes(e.kind))));
+   const hidden=(cross&&!isCrossBranch(e,byId))||(focused&&(!linked||!['sequence','relation'].includes(e.kind)));
+   el.classList.toggle('is-hidden',hidden);
+   el.classList.remove('edge-active');
+   hit.classList.toggle('is-hidden',hidden);
    if(linked&&!focused)direct.add(e.a===id?e.b:e.a);
  }
  for(const [other,g] of nodeRefs){
@@ -126,19 +161,35 @@ function select(id){
  const sections=[
    ['before',['Empfohlen davor','建议先学']],
    ['after',['Empfohlen danach','建议接着学']],
-   ['reuseBefore',['Hier hast du es schon geübt','之前练过的内容']],
+   ['reuseBefore',['Darauf baut dieser Schritt auf','这一步所用到的内容']],
    ['reuseAfter',['Hier wendest du es wieder an','在这里再次运用']]
  ];
  for(const [key,label] of sections){
    if(!links[key].length)continue;
    renderBilingual(detail,'h3',label);
    for(const other of links[key]){
-     const target=byId.get(other),btn=renderBilingual(detail,'button',target.title);
+     const target=byId.get(other),row=add(detail,'div',null,'edge-actions'),btn=renderBilingual(row,'button',target.title);
+     const kind=key.startsWith('reuse')?'relation':'sequence';
+     const towards=key==='after'||key==='reuseAfter';
+     const edge=visibleEdges.find(e=>e.kind===kind&&e.a===(towards?id:other)&&e.b===(towards?other:id));
+     if(edge){const note=renderBilingual(row,'button',['Verbindung erklären','查看连线说明']);note.type='button';note.className='edge-explain';note.addEventListener('click',()=>showEdge(edge));}
      btn.type='button';
      btn.addEventListener('click',()=>{select(other);detail.querySelector('h2').focus()});
    }
  }
  if(focused&&!peers.length)renderBilingual(detail,'p',['Für diesen Schritt ist noch keine direkte Lernverbindung hinterlegt.','此步骤暂未标注直接关联。']);
+ if(!focused&&!cross){
+   const members=visibleEdges.filter(e=>(e.kind==='group'||e.kind==='member')&&(e.a===id||e.b===id));
+   if(members.length){
+     const disclosure=add(detail,'details');
+     renderBilingual(disclosure,'summary',['Zugehörige Verbindungen','所属关系']);
+     for(const edge of members){
+       const target=byId.get(edge.a===id?edge.b:edge.a);
+       const button=renderBilingual(disclosure,'button',guidanceTitle(target));
+       button.type='button';button.addEventListener('click',()=>showEdge(edge));
+     }
+   }
+ }
  heading.tabIndex=-1;
 }
 groupPick.addEventListener('change',()=>focusGroup(groupPick.value));
@@ -148,19 +199,34 @@ document.querySelector('#zoom-out').addEventListener('click',()=>zoom(1/1.28));
 crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
 document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;groupPick.value='';focusGroup('')});
 let drag=null;
-svg.addEventListener('pointerdown',e=>{if(e.target.closest('.graph-node')||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointerdown',e=>{
+ if(e.target.closest('.graph-node')||e.button!==0||drag)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,edge:edgeByHit.get(e.target),moved:false};
+ svg.setPointerCapture(e.pointerId);
+});
 svg.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+ drag.moved=true;
  const r=svg.getBoundingClientRect(), scale=Math.min(r.width/940,r.height/810)*view.z;
+ if(!scale)return;
  const bound=(v)=>Math.max(-570,Math.min(570,v));
- view.x=bound(view.x-(e.clientX-drag.x)/scale);view.y=bound(view.y-(e.clientY-drag.y)/scale);
+ view.x=bound(view.x-dx/scale);view.y=bound(view.y-dy/scale);
  drag.x=e.clientX;drag.y=e.clientY;paint();
 });
-for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,()=>{drag=null});
+svg.addEventListener('pointerup',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const {edge,moved,x,y}=drag;drag=null;
+ if(edge&&!moved&&Math.hypot(e.clientX-x,e.clientY-y)<6)showEdge(edge);
+});
+for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>{if(drag?.id===e.pointerId)drag=null});
 focusGroup('');
+const refreshAdvice=mountGuidance({network,add,bilingual:renderBilingual,snapshot:progressSnapshot});
 
 function refreshBadges(){
  const snapshot=progressSnapshot();
+ refreshAdvice();
  for(const [id,badge] of badges){
    const state=progressState(snapshot,id), [icon,de,zh]=statusLabel[state];
    badge.textContent=icon;
