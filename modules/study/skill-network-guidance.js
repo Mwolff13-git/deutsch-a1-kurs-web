@@ -1,10 +1,21 @@
 import {progressState} from './skill-network-progress.js';
 
 const examples={
+ "grundlagen-wochentage|menschen-transfer-geburtstag":["Wochentage helfen dir, den Geburtstag vom Tag der Feier zu unterscheiden.","看懂星期几，就能区分生日当天和聚会日期。"],
+ "grundlagen-ziffern|menschen-transfer-rueckruf":["Genaues Lesen der Ziffern hilft dir, die neue Nummer statt der alten zu wählen.","仔细核对数字，就能拨对新号码，而不是旧号码。"],
+ "grundlagen-bitte|einkaufen-transfer-ohne-milch":["Mit „bitte“ bestellst du höflich; mit „ohne Milch“ sagst du, was nicht in den Kaffee soll.","用 bitte 礼貌地点单，用 ohne Milch 说明咖啡不加奶。"],
+ "unterwegs-links|einkaufen-transfer-marktstand":["Mit „links“ und „rechts“ folgst du dem Weg zum Obststand.","看懂“向左”和“向右”，就能按照指示找到水果摊。"],
+ "unterwegs-rechts|einkaufen-transfer-marktstand":["Mit „links“ und „rechts“ folgst du dem Weg zum Obststand.","看懂“向左”和“向右”，就能按照指示找到水果摊。"],
+ "einkaufen-transfer-preis|unterwegs-transfer-hotelnaechte":["Wie beim Stückpreis rechnest du hier Preis pro Nacht mal Anzahl der Nächte.","像算单价一样，用每晚价格乘以住宿晚数。"],
+ "unterwegs-naechte|unterwegs-transfer-hotelnaechte":["Wer „pro Nacht“ versteht, kann den Gesamtpreis für zwei Nächte berechnen.","理解“每晚”的意思，就能算出住两晚的总价。"],
+ "grundlagen-wochentage|unterwegs-transfer-dienstag":["Mit den Wochentagen findest du die passende Zeile im Fahrplan.","认识星期几，就能找到时刻表里对应的一行。"],
+ "zug-gleis|unterwegs-transfer-dienstag":["Du brauchst aus derselben Fahrplanzeile die Abfahrtszeit und das Gleis.","要从时刻表的同一行找出发车时间和站台。"],
+ "grundlagen-wohnort|organisation-transfer-kursformular":["Beim Formular hilft dir der Unterschied zwischen Wohnort und Straße.","填表时要区分居住的城市和街道。"],
+ "grundlagen-bitte|organisation-transfer-schalter":["Eine höfliche Bitte hilft dir am Schalter, wenn du ein Wort nicht verstehst.","在柜台遇到不懂的词时，可以用礼貌的问句求助。"],
  'zug-halb|organisation-transfer-arztzeit':['Mit „halb elf“ kannst du die neue Uhrzeit beim Arzt richtig verstehen.','读懂“halb elf”（十点半），就能弄清改后的就诊时间。'],
  'organisation-zeitangaben|einkaufen-transfer-abholen':['Mit „ab“ und „bis“ erkennst du, ab wann und bis wann du eine Bestellung abholen kannst.','读懂 ab（从……起）和 bis（到……为止），就知道从几点起可以取货、最晚几点取。'],
- 'organisation-zeitangaben|unterwegs-transfer-bibliothek':['Mit „ab“ und „bis“ findest du heraus, wann die Bibliothek öffnet und schließt.','读懂 ab（从……起）和 bis（到……为止），就可以判断图书馆几点开门、几点关门。'],
- 'unterwegs-rechts|menschen-transfer-besuch':['Mit „rechts“ findest du beim Besuch die richtige Klingel.','读懂 rechts（右边），拜访时就能找到正确的门铃。'],
+ 'organisation-zeitangaben|unterwegs-transfer-bibliothek':['Mit „ab“ und „bis“ findest du heraus, ob du vor der Schließzeit an der Bibliothek ankommst.','读懂 ab（从……起）和 bis（到……为止），就能判断能否在图书馆关门前到达。'],
+ 'unterwegs-rechts|menschen-transfer-besuch':['Mit „rechts“ findest du nach dem Klingeln den richtigen Weg im Haus.','读懂 rechts（右边），拜访时按完门铃就能找到进门后的路线。'],
  'einkaufen-transfer-preis|unterwegs-transfer-fahrkarte':['Mit Stückpreis und Menge berechnest du, ob dein Geld für alle Fahrkarten reicht.','用单价和数量算一算，你的钱够不够买所有车票。'],
  'unterwegs-richtung-und-ziel|organisation-transfer-praxisweg':['Mit Richtungs- und Ortsangaben findest du den Weg zur Praxis.','读懂方向和位置说明，就能找到去诊所的路。'],
  'grundlagen-volle-stunde|zug-volle-stunde':['Volle Stunden wie „elf Uhr“ helfen dir später beim Lesen der Abfahrtszeit.','读懂“十一点”等整点时间，有助于之后看懂发车时间。']

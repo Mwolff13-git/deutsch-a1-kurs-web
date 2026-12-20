@@ -1,4 +1,4 @@
-import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=schreiben1';
+import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=netz10';
 import {pilotSteps, pilotTitle, pilotRoute} from './rail-pilot-data.js';
 
 export const palette=['#86efd3','#f3a9c6','#ffc179','#8cbdff','#c6abff','#82e3ec'];
