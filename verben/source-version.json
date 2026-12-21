@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "Mwolff13-git/a1-verben-web",
+    "ref": "refs/heads/main",
+    "commit": "d97e2cab646f8158e2d9ba59939781ac8474d6d3",
+    "version": 21
+  },
+  "deploymentScope": "A1-Kurs Pilot; unchanged standalone website",
+  "sourcePaths": ["index.html", "audio/", "audio-manifest.js", "audio-player.js", "data/", "modules/"],
+  "productionCounts": {
+    "verbs": 152,
+    "seinExpressions": 5,
+    "grammarTopics": 12,
+    "depthDrills": 56,
+    "spokenForms": 544,
+    "audioMappings": 795,
+    "audioFiles": 792
+  }
+}

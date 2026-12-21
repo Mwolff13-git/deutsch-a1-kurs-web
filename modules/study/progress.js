@@ -1,20 +1,18 @@
-const KEY = 'deutsch-a1-web.study.v1';
-const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+import {catalogueTaskId, createLearningProgress} from './learning-progress-v2.js';
+
 export function getProgress(storage,setId,id){
-  try {const d=JSON.parse(storage?.getItem(KEY)||'{}');const k=setId+'/'+id;return own(d,k)?d[k]:null;} catch{return null;}
+  return createLearningProgress({storage}).snapshot().records.get(catalogueTaskId(setId,id))?.result??null;
 }
 export function saveProgress(storage,setId,id,result){
-  try {const d=JSON.parse(storage?.getItem(KEY)||'{}');if(d===null||typeof d!=='object'||Array.isArray(d))return;
-    d[setId+'/'+id]=result;storage?.setItem(KEY,JSON.stringify(d));} catch {}
+  createLearningProgress({storage}).record(catalogueTaskId(setId,id),result);
 }
 
 // Count the latest stored result per auto-checked exercise, not views or self-assessment.
-export function readPerformance(storage){
+export function readPerformance(storage,records){
   const bySet=new Map();
   try{
-    const saved=JSON.parse(storage?.getItem(KEY)||'{}');
-    if(!saved||typeof saved!=='object'||Array.isArray(saved))return bySet;
-    for(const [key,result] of Object.entries(saved)){
+    const saved=records??createLearningProgress({storage}).snapshot().records;
+    for(const [key,{result}] of saved){
       if(result!=='correct'&&result!=='attempted')continue;
       const [setId,itemId,...rest]=key.split('/');
       if(!setId||!itemId||rest.length)continue;

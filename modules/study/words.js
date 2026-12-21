@@ -1,5 +1,5 @@
-import {node,dual,btn} from './components.js';
-import {audioControl} from './audio.js';
+import {node,dual,btn} from './components.js?v=skills-site3';
+import {audioControl} from './audio.js?v=skills-site3';
 export function wordTips(words,dispose,fullText){
   if(!words?.length)return null;
   const inline=typeof fullText==='string'&&words.every((w,i)=>Number.isInteger(w.start)&&w.start>=0&&fullText.slice(w.start,w.start+w.text.length)===w.text&&(i===0||words[i-1].start+words[i-1].text.length<=w.start));

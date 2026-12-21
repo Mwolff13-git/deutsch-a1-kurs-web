@@ -1,4 +1,6 @@
-import {node,dual} from './components.js';
+import {node,dual} from './components.js?v=skills-site3';
+import {studyTopicControls} from './learning-sequence-study-ui.js';
+import {buildTopicFilter} from './learning-topic-navigation.js';
 export const practiceCategories={
   all:['Alle Bereiche','所有类别'],modul:['Themenmodule','主题模块'],kurs:['A1-Lektionen','A1 课程'],
   wissen:['Wortschatz','词汇'],lesen:['Lesetraining','阅读练习'],schreiben:['Schreibtraining','写作训练'],
@@ -20,6 +22,8 @@ export function moduleTile(set,{opened,load,link}){
   const summary=dual('summary',set.title,set.zh);
   summary.append(dual('small',set.count+' Einträge',set.count+' 项'));
   const body=node('div',null,'study-module-body');details.append(summary,body);li.append(details);
+  const related=studyTopicControls(set.id);
+  if(related)details.insertBefore(related,body);
   let loaded=false,busy=false;
   async function fill(){
     if(loaded||busy)return;
@@ -28,14 +32,20 @@ export function moduleTile(set,{opened,load,link}){
     try{
       const rows=await load(set);
       const ul=node('ul',null,'study-module-items');
-      rows.forEach((e,i)=>{
-        const item=node('li');
-        const [de,zh]=types[e.type]??['Übung','练习'];
-        const a=link((i+1)+'. '+de,zh,'#ueben/'+set.id+'/'+e.id);
-        if(e.type==='card')a.append(dual('small',e.prompt,e.zh));
-        item.append(a);ul.append(item);
-      });
-      body.replaceChildren(ul);loaded=true;
+      const render=items=>{
+        ul.replaceChildren();
+        for(const {entry:e,index:i} of items){
+          const item=node('li');
+          const [de,zh]=types[e.type]??['Übung','练习'];
+          const a=link((i+1)+'. '+de,zh,'#ueben/'+set.id+'/'+e.id);
+          if(e.type==='card')a.append(dual('small',e.prompt,e.zh));
+          item.append(a);ul.append(item);
+        }
+      };
+      const append=(parent,child)=>{parent.append(child);return child;};
+      body.replaceChildren();
+      buildTopicFilter(body,rows,render,(parent,tag,copy)=>append(parent,node(tag,copy)),(parent,tag,copy)=>append(parent,dual(tag,...copy)));
+      body.append(ul);loaded=true;
     }catch{
       const retry=dual('button','Erneut versuchen','重试');retry.type='button';retry.addEventListener('click',fill);
       body.replaceChildren(dual('p','Aufgaben konnten nicht geladen werden.','无法加载练习。','hint'),retry);

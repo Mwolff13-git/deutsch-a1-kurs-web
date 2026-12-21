@@ -1,0 +1,531 @@
+{
+  "id": "lernweg-tag-30",
+  "title": "Tag 30 · Abschluss und nächste Schritte",
+  "zh": "结课与下一步",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d30-redaktion-01-a",
+      "type": "card",
+      "prompt": "Kannst du die Zeit noch einmal sagen?",
+      "zh": "你能再说一遍时间吗？",
+      "words": [
+        {
+          "text": "Kannst",
+          "zh": "能（和 du 连用）",
+          "ipa": "ˌkanst",
+          "start": 0
+        },
+        {
+          "text": "du",
+          "zh": "你",
+          "ipa": "duː",
+          "audio": {
+            "normal": "medien/lernen/56b64985d57f2645f719d503975ef89913d5bb80cdeca1f3777473787e004899.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 10
+        },
+        {
+          "text": "Zeit",
+          "zh": "时间",
+          "ipa": "tsaɪ̯t",
+          "audio": {
+            "normal": "medien/lernen/b9bf77dca6c42ca4a869a6d24fba0e27165f2698525182b824f6272aa6b6a256.wav"
+          },
+          "start": 14
+        },
+        {
+          "text": "noch",
+          "zh": "还；仍然",
+          "ipa": "ˈnɔx",
+          "start": 19
+        },
+        {
+          "text": "einmal",
+          "zh": "一次",
+          "ipa": "ˈaɪnmˌɑːl",
+          "start": 24
+        },
+        {
+          "text": "sagen",
+          "zh": "说",
+          "ipa": "ˈzɑːɡən",
+          "start": 31
+        }
+      ],
+      "ipa": "kanst duː diː t͡saɪ̯t nɔx ˈʔaɪ̯nmaːl ˈzaːɡən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-redaktion-01-b",
+      "type": "card",
+      "prompt": "Also, um halb zehn?",
+      "zh": "那么，是九点半吗？",
+      "words": [
+        {
+          "text": "Also",
+          "zh": "所以；那么",
+          "ipa": "ˈalzoː",
+          "start": 0
+        },
+        {
+          "text": "um",
+          "zh": "在（具体钟点）；大约；在……点（引出具体钟点）",
+          "ipa": "ʊm",
+          "audio": {
+            "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "halb",
+          "zh": "半",
+          "ipa": "ˈhalp",
+          "audio": {
+            "normal": "medien/lernen/ff8aa18008692aa78a589be358b49e50d5a1a665b0eb7d6f9b3f51168ca4b2fd.wav",
+            "slow": "medien/lernen/f4c9ea5c2739c4f36390b29c45065623f5cf4d688538d21fcb73da3677f64b42.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "zehn",
+          "zh": "十",
+          "ipa": "tseːn",
+          "audio": {
+            "normal": "medien/lernen/fa072cd5c789dcf22635c2b8bc631b4525dc0cee8129b683011e8b22145ed0f2.wav"
+          },
+          "start": 14
+        }
+      ],
+      "ipa": "ˈʔalzoː ʊm halp t͡seːn",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-redaktion-01-quiz",
+      "type": "choice",
+      "prompt": "Wann treffen sie sich?",
+      "zh": "注意时间、星期或日期。",
+      "options": [
+        {
+          "text": "10:00"
+        },
+        {
+          "text": "09:30"
+        },
+        {
+          "text": "10:30"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "„Der Ausflug ist am Samstag. Wir treffen uns um halb zehn vor dem Eingang.“",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Halb zehn“ liegt eine halbe Stunde vor zehn.",
+        "zh": "「Halb zehn」是十点前半小时，也就是九点半。"
+      }
+    },
+    {
+      "id": "d30-redaktion-02-a",
+      "type": "card",
+      "prompt": "Heute geht es leider nicht.",
+      "zh": "很抱歉，今天不行。",
+      "words": [
+        {
+          "text": "Heute",
+          "zh": "今天",
+          "ipa": "ˈhɔʏtə",
+          "audio": {
+            "normal": "medien/lernen/58459a76b6328a4c233b55194977aba342748dd2429fb8867c5350827007df26.wav",
+            "slow": "medien/lernen/5cfcaf3f6d188c4761605a613358908820d0331c3701635470b52d80f9adf8ea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "geht",
+          "zh": "可以；行得通",
+          "ipa": "ɡeːt",
+          "audio": {
+            "normal": "medien/lernen/c1510a3f23499499a3cbb174c51531323e502a06f4e4eb99c758f3cc587a34cc.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "es",
+          "zh": "它；也可作形式主语，具体含义由语境决定",
+          "ipa": "ɛs",
+          "audio": {
+            "normal": "medien/lernen/cf8d56ebb2408d1c5d741944d2eb79e37ebacb63b596fed0eeaf4f7ea3b3151d.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "leider",
+          "zh": "遗憾地；遗憾的是",
+          "ipa": "ˈlaɪdɜ",
+          "audio": {
+            "normal": "medien/lernen/3148b5777eab2240c56fabf008ae31a0a3a602499403d397b907f07784f7324a.wav",
+            "slow": "medien/lernen/8a1425d24150dd9388d79dd34e5d6b62e83aeff605ae3a3499fc71590a99c17f.wav"
+          },
+          "start": 14
+        },
+        {
+          "text": "nicht",
+          "zh": "不；没有；不",
+          "ipa": "nɪçt",
+          "audio": {
+            "normal": "medien/lernen/b4b57e74962104be0bf903578135fcb1fb44cd95326ccd29f509b78b245edac9.wav"
+          },
+          "start": 21
+        }
+      ],
+      "ipa": "ˈhɔʏ̯tə ɡeːt ʔɛs ˈlaɪ̯dɐ nɪçt",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-redaktion-02-b",
+      "type": "card",
+      "prompt": "Morgen um elf geht es.",
+      "zh": "明天十一点可以。",
+      "words": [
+        {
+          "text": "Morgen",
+          "zh": "明天；作名词 Morgen 时表示早晨；明天",
+          "ipa": "ˈmɔʁɡn̩",
+          "audio": {
+            "normal": "medien/lernen/4054bbe7525b245bd9c43fc6e5ab789dc8ea5a788a6b67397df4d831c5d44e94.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "um",
+          "zh": "在（具体钟点）；大约；在……点（引出具体钟点）",
+          "ipa": "ʊm",
+          "audio": {
+            "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "elf",
+          "zh": "十一",
+          "ipa": "ˈɛlf",
+          "start": 10
+        },
+        {
+          "text": "geht",
+          "zh": "可以；行得通",
+          "ipa": "ɡeːt",
+          "audio": {
+            "normal": "medien/lernen/c1510a3f23499499a3cbb174c51531323e502a06f4e4eb99c758f3cc587a34cc.wav"
+          },
+          "start": 14
+        },
+        {
+          "text": "es",
+          "zh": "它；也可作形式主语，具体含义由语境决定",
+          "ipa": "ɛs",
+          "audio": {
+            "normal": "medien/lernen/cf8d56ebb2408d1c5d741944d2eb79e37ebacb63b596fed0eeaf4f7ea3b3151d.wav"
+          },
+          "start": 19
+        }
+      ],
+      "ipa": "ˈmɔʁɡən ʊm ʔɛlf ɡeːt ʔɛs",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-redaktion-02-quiz",
+      "type": "choice",
+      "prompt": "Was bietet Mia an?",
+      "zh": "注意问题问的事物或行为。",
+      "options": [
+        {
+          "text": "Morgen zehn Uhr."
+        },
+        {
+          "text": "Heute elf Uhr."
+        },
+        {
+          "text": "Morgen elf Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Mia schreibt: „Heute kann ich nicht. Morgen um elf habe ich Zeit.“",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Mia sagt heute ab und nennt morgen elf Uhr.",
+        "zh": "米娅取消了今天的安排，给出的新时间是明天十一点。"
+      }
+    },
+    {
+      "id": "d30-redaktion-03-a",
+      "type": "card",
+      "prompt": "Mit Bargeld, bitte.",
+      "zh": "请用现金。",
+      "words": [
+        {
+          "text": "Mit",
+          "zh": "与；用；加",
+          "ipa": "mɪt",
+          "audio": {
+            "normal": "medien/lernen/5e5611195c5a376a131728e498a59d2f792c0f3ab8ab361dce7214ce06c37c9a.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Bargeld",
+          "zh": "现金",
+          "ipa": "ˈbaːɐ̯ˌɡɛlt",
+          "audio": {
+            "normal": "medien/lernen/394bfcaf7e6b6b514f860f5c68c57f358ff6647bde36528bd1468b0a30176b73.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "bitte",
+          "zh": "请；不客气；请",
+          "ipa": "ˈbɪtə",
+          "audio": {
+            "normal": "medien/lernen/aabcad96338b45504e90004a49fbba7a9a6167c6dedb15144ba107ec8fed8d4f.wav"
+          },
+          "start": 13
+        }
+      ],
+      "ipa": "mɪt ˈbaːɐ̯ˌɡɛlt ˈbɪtə",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-redaktion-03-b",
+      "type": "card",
+      "prompt": "Karte geht heute nicht.",
+      "zh": "今天不能刷卡。",
+      "words": [
+        {
+          "text": "Karte",
+          "zh": "卡（此处指银行卡）；票",
+          "ipa": "ˈkaʁtə",
+          "audio": {
+            "normal": "medien/lernen/14881146012ae8122f28b5c40c00f5db4ad20a04b5f2310a246adc8f8beb1f81.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "geht",
+          "zh": "可以；行得通",
+          "ipa": "ɡeːt",
+          "audio": {
+            "normal": "medien/lernen/c1510a3f23499499a3cbb174c51531323e502a06f4e4eb99c758f3cc587a34cc.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "heute",
+          "zh": "今天",
+          "ipa": "ˈhɔʏtə",
+          "audio": {
+            "normal": "medien/lernen/58459a76b6328a4c233b55194977aba342748dd2429fb8867c5350827007df26.wav",
+            "slow": "medien/lernen/5cfcaf3f6d188c4761605a613358908820d0331c3701635470b52d80f9adf8ea.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "nicht",
+          "zh": "不；没有；不",
+          "ipa": "nɪçt",
+          "audio": {
+            "normal": "medien/lernen/b4b57e74962104be0bf903578135fcb1fb44cd95326ccd29f509b78b245edac9.wav"
+          },
+          "start": 17
+        }
+      ],
+      "ipa": "ˈkaʁtə ɡeːt ˈhɔʏ̯tə nɪçt",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-redaktion-03-quiz",
+      "type": "choice",
+      "prompt": "Wie kannst du heute bezahlen?",
+      "zh": "注意方式或描述。",
+      "options": [
+        {
+          "text": "Mit Karte."
+        },
+        {
+          "text": "Gar nicht."
+        },
+        {
+          "text": "Mit Bargeld."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Schild: „Heute nur Barzahlung, Kartenzahlung morgen wieder.“",
+      "helpZh": "注意方式或描述。",
+      "feedback": {
+        "de": "„Nur Barzahlung“ heißt, heute ist ausschließlich Bargeld möglich.",
+        "zh": "「Nur Barzahlung」就是今天只收现金。"
+      }
+    },
+    {
+      "id": "d30-transfer-audio-a",
+      "type": "card",
+      "prompt": "Bei einer Änderung gilt die neue Information.",
+      "zh": "变更后要用新信息。",
+      "words": [
+        {
+          "text": "Bei",
+          "zh": "在……那里；在……情况下；对；在……那里",
+          "ipa": "baɪ̯",
+          "audio": {
+            "normal": "medien/lernen/e47e93ddef3668b7de38ac36eb3a8eb9f6db09b5101599269ca42c020ef4a205.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "einer",
+          "zh": "一个；对应一的变格形式",
+          "ipa": "ˌaɪnɜ",
+          "start": 4
+        },
+        {
+          "text": "Änderung",
+          "zh": "变更；改变",
+          "ipa": "ˈɛndərˌʊŋ",
+          "start": 10
+        },
+        {
+          "text": "gilt",
+          "zh": "有效；适用",
+          "ipa": "ˈɡɪlt",
+          "start": 19
+        },
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 24
+        },
+        {
+          "text": "neue",
+          "zh": "新的",
+          "ipa": "ˈnɔʏə",
+          "start": 28
+        },
+        {
+          "text": "Information",
+          "zh": "信息",
+          "ipa": "ˌɪnfɔɾmˌatsɪˈoːn",
+          "start": 33
+        }
+      ],
+      "ipa": "baɪ̯ ˈʔaɪ̯nɐ ˈʔɛndəʁʊŋ ɡɪlt diː ˈnɔʏ̯ə ʔɪnfɔʁmaˈt͡si̯oːn",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-transfer-audio-b",
+      "type": "card",
+      "prompt": "12-Stunden-Format und 24-Stunden-Format können dieselbe Zeit nennen.",
+      "zh": "12小时制和24小时制可以表示同一时间。",
+      "words": [
+        {
+          "text": "12-Stunden-Format",
+          "zh": "12小时制",
+          "start": 0
+        },
+        {
+          "text": "und",
+          "zh": "和；并且",
+          "ipa": "ˈʊnt",
+          "start": 18
+        },
+        {
+          "text": "24-Stunden-Format",
+          "zh": "24小时制",
+          "start": 22
+        },
+        {
+          "text": "können",
+          "zh": "能；可以",
+          "ipa": "ˈkœnən",
+          "start": 40
+        },
+        {
+          "text": "dieselbe",
+          "zh": "同一个（阴性）",
+          "start": 47
+        },
+        {
+          "text": "Zeit",
+          "zh": "时间",
+          "ipa": "tsaɪ̯t",
+          "audio": {
+            "normal": "medien/lernen/b9bf77dca6c42ca4a869a6d24fba0e27165f2698525182b824f6272aa6b6a256.wav"
+          },
+          "start": 56
+        },
+        {
+          "text": "nennen",
+          "zh": "说出；称作",
+          "ipa": "ˈnɛnən",
+          "start": 61
+        }
+      ],
+      "ipa": "ˈt͡svœlfˌʃtʊndənfɔʁˌmaːt ʊnt ˈfiːɐ̯ʊntˌt͡svant͡sɪçˌʃtʊndənfɔʁˌmaːt ˈkœnən diːˈzɛlbə t͡saɪ̯t ˈnɛnən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d30-transfer-audio-quiz",
+      "type": "listen",
+      "prompt": "Welche Uhrzeit hörst du?",
+      "zh": "你听到的是几点几分？",
+      "options": [
+        {
+          "text": "12:17"
+        },
+        {
+          "text": "07:12"
+        },
+        {
+          "text": "17:12"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/136e3277c5bd6983795ff552015de34598debff29ce9094cfb7fa8d4f418f5bd.wav",
+        "slow": "medien/lernen/136e3277c5bd6983795ff552015de34598debff29ce9094cfb7fa8d4f418f5bd.wav",
+        "slowRate": 0.82
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "听录音，选出正确的时间。",
+      "feedback": {
+        "de": "Du hörst „siebzehn Uhr zwölf“, also 17:12 Uhr.",
+        "zh": "你听到的是「十七点十二分」，也就是 17:12。"
+      },
+      "transcript": "Siebzehn Uhr zwölf."
+    },
+    {
+      "id": "d30-web-write",
+      "type": "self",
+      "prompt": "Schreibe ohne Hilfe eine kurze Terminänderung: Grund, neue Zeit und Rückfrage.",
+      "zh": "不借助提示写一条改约短信：原因、新时间和确认问题。",
+      "solution": "Ich muss heute arbeiten. Passt es morgen um neun Uhr? Bitte gib mir Bescheid.",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-import {checkAnswer,assessForm,answerFeedback} from './model.js';
-import {node,dual,btn,shuffled,reveal} from './components.js';
+import {checkAnswer,assessForm,answerFeedback} from './model.js?v=skills-site3';
+import {node,dual,btn,shuffled,reveal} from './components.js?v=skills-site3';
 function field(label,zh,tag='input'){
   const parent=node('label',null,'study-field'),control=node(tag);
   parent.append(dual('span',label,zh),control);return {parent,control};
@@ -114,6 +114,7 @@ export function exercise(e,root,{unlocked=true,onResult}){
           for(const c of e.criteria)ul.append(typeof c==='string'?node('li',c):dual('li',c.de||'',c.zh));
           result.append(dual('h3','Darauf kommt es an','检查要点'),ul);
         }
+        if(e.listeningSelfCheck===true)result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',e.transcript,'study-answer')));
       }
     });
   } else if(e.type==='card'){

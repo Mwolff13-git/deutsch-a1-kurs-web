@@ -1,0 +1,114 @@
+import {createHash} from 'node:crypto';
+import {mkdir, readdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {posix as path} from 'node:path';
+import {loadRelease} from './lernnetz-release-loader.mjs';
+
+const root = new URL(process.argv.includes('--pages-root') ? '../' : '../dist/', import.meta.url);
+const check = process.argv.includes('--check');
+const namespace = '_lernnetz';
+const marker = /<!-- lernnetz-release:start -->[\s\S]*?<!-- lernnetz-release:end -->\n?/g;
+const releaseToken = '{{lernnetz-release}}';
+const entryPages = ['index.html', 'faehigkeiten-baum.html', 'verben/index.html'];
+const sourceDirectories = ['modules/study', 'inhalte/lernen', 'verben/modules', 'verben/data'];
+const files = new Map();
+const pages = new Map();
+
+const read = file => readFile(new URL(file, root));
+
+async function collect(directory) {
+  const entries = await readdir(new URL(directory, root), {withFileTypes: true});
+  for (const entry of entries) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) await collect(file);
+    else if (/\.(?:js|css|json|txt)$/.test(file)) await add(file);
+  }
+}
+
+async function add(file) {
+  if (files.has(file)) return;
+  let data = await read(file);
+  if (file.endsWith('.js')) {
+    // A release has one module instance per path. Older query strings are redundant inside it.
+    const imports = /((?:\bfrom\s*|\bimport\s*|\bimport\(\s*)(['"])(?:\.\.?\/)[^\s'"?#]+\.js)\?[^\s'"]+\2/g;
+    data = Buffer.from(data.toString().replace(imports, '$1$2'));
+  }
+  files.set(file, data);
+}
+
+function sourcePath(page, relative) {
+  const file = path.join(path.dirname(page), relative.split(/[?#]/, 1)[0]);
+  if (!/^\.{1,2}\//.test(relative) || file.startsWith('../')) {
+    throw Error(`Unexpected asset URL in ${page}: ${relative}`);
+  }
+  return file;
+}
+
+for (const directory of sourceDirectories) await collect(directory);
+for (const file of ['verben/audio-player.js', 'verben/audio-manifest.js', 'verben/catalog-index.json']) {
+  await add(file);
+}
+
+for (const page of entryPages) {
+  const prefix = page.startsWith('verben/') ? '../' : './';
+  const css = new Set();
+  const scripts = new Set();
+  const template = (await read(page)).toString().replace(marker, '')
+    .replace(/<link rel="stylesheet" href="([^"]+)"(?: data-release-style="([^"]+)")?>/g, (_, href, previous) => {
+      const file = previous ?? sourcePath(page, href);
+      css.add(file);
+      return `<link rel="stylesheet" href="${prefix}${namespace}/${releaseToken}/${file}" data-release-style="${file}">`;
+    })
+    .replace(/<script\b([^>]*\bsrc="([^"]+)"[^>]*)><\/script>/g, (_, attributes, src) => {
+      const file = sourcePath(page, src);
+      const type = attributes.includes('type="module"') ? 'module' : 'script';
+      return `<script type="application/lernnetz-${type}" data-release-script="${file}"></script>`;
+    })
+    .replace(/data-release-script="([^"]+)"/g, (attribute, file) => {
+      scripts.add(file);
+      return attribute;
+    });
+  if (!css.size || !scripts.size) throw Error(`No release assets found in ${page}`);
+  for (const file of [...css, ...scripts]) await add(file);
+  pages.set(page, {prefix, template});
+}
+
+const loader = loadRelease.toString();
+const digest = createHash('sha256');
+function include(file, data) {
+  digest.update(file).update('\0').update(String(Buffer.byteLength(data))).update('\0').update(data);
+}
+for (const file of [...files.keys()].sort()) include(file, files.get(file));
+for (const [file, {template}] of pages) include(file, template);
+include('release-loader', loader);
+const version = digest.digest('hex').slice(0, 24);
+const manifestFile = 'lernnetz-release.json';
+const manifest = JSON.stringify({version}) + '\n';
+
+for (const [page, {prefix, template}] of pages) {
+  const bootstrap = `<!-- lernnetz-release:start -->\n<script type="module">\nconst loadRelease = ${loader};\n`
+    + `void loadRelease('${version}', new URL('${prefix}', import.meta.url));\n</script>\n<!-- lernnetz-release:end -->\n`;
+  files.set(page, Buffer.from(template.replaceAll(releaseToken, version).replace('</body>', bootstrap + '</body>')));
+}
+files.set(manifestFile, Buffer.from(manifest));
+
+async function save(file, data) {
+  if (check) {
+    const existing = await read(file).catch(() => null);
+    if (!existing?.equals(data)) throw Error(`Stale or missing release file: ${file}`);
+  } else {
+    const target = new URL(file, root);
+    await mkdir(new URL('./', target), {recursive: true});
+    await writeFile(target, data);
+  }
+}
+
+const canonical = new Set([...entryPages, manifestFile]);
+const previous = await read(manifestFile).then(data => JSON.parse(data).version).catch(() => null);
+for (const [file, data] of files) {
+  if (!canonical.has(file)) await save(`${namespace}/${version}/${file}`, data);
+}
+for (const file of canonical) await save(file, files.get(file));
+if (!check && typeof previous === 'string' && /^[a-f0-9]{24}$/.test(previous) && previous !== version) {
+  await rm(new URL(`${namespace}/${previous}/`, root), {recursive: true, force: true});
+}
+console.log(`Lernnetz ${version} (${check ? 'verified' : 'generated'})`);

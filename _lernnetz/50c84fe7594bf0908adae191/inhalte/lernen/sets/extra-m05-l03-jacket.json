@@ -1,0 +1,102 @@
+{
+  "id": "extra-m05-l03-jacket",
+  "title": "Welche Jacke möchtest du?",
+  "zh": "你想要哪件外套？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m05-l03-jacket-1",
+      "type": "choice",
+      "prompt": "Du probierst immer zuerst Größe M. Es gibt S, M und L. Welche Jacke probierst du als Nächstes?",
+      "zh": "你每次先试穿 M 码。可选尺码有 S、M、L。接下来你想试哪件外套？",
+      "options": [
+        {
+          "text": "Rot M"
+        },
+        {
+          "text": "Blau M"
+        },
+        {
+          "text": "Blau L"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "红色外套很合身。我想要蓝色的。",
+      "title": "Welche Jacke möchtest du?",
+      "titleZh": "你想要哪件外套？",
+      "sourceId": "m05-l03",
+      "skill": "read",
+      "passage": "Die rote Jacke passt. Ich möchte sie in Blau.",
+      "feedback": {
+        "de": "M passt. Nur die Farbe ändert sich.",
+        "zh": "M 码合身，只需要换颜色。"
+      }
+    },
+    {
+      "id": "extra-m05-l03-jacket-2",
+      "type": "choice",
+      "prompt": "Du probierst immer zuerst Größe M. Es gibt S, M und L. Welche Jacke probierst du als Nächstes?",
+      "zh": "你每次先试穿 M 码。可选尺码有 S、M、L。接下来你想试哪件外套？",
+      "options": [
+        {
+          "text": "Blau L"
+        },
+        {
+          "text": "Rot S"
+        },
+        {
+          "text": "Rot L"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "红色外套太小了。我喜欢红色。我还是想要红色。",
+      "title": "Welche Jacke möchtest du?",
+      "titleZh": "你想要哪件外套？",
+      "sourceId": "m05-l03",
+      "skill": "read",
+      "passage": "Die rote Jacke ist zu klein. Rot gefällt mir. Ich möchte wieder Rot.",
+      "feedback": {
+        "de": "M ist zu klein. Du brauchst eine größere Jacke in Rot.",
+        "zh": "M 码太小了。你需要一件大一号的红色外套。"
+      }
+    },
+    {
+      "id": "extra-m05-l03-jacket-3",
+      "type": "choice",
+      "prompt": "Du probierst immer zuerst Größe M. Es gibt S, M und L. Welche Jacke probierst du als Nächstes?",
+      "zh": "你每次先试穿 M 码。可选尺码有 S、M、L。接下来你想试哪件外套？",
+      "options": [
+        {
+          "text": "Blau S"
+        },
+        {
+          "text": "Rot S"
+        },
+        {
+          "text": "Blau M"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "红色外套太大了。我想要蓝色的。",
+      "title": "Welche Jacke möchtest du?",
+      "titleZh": "你想要哪件外套？",
+      "sourceId": "m05-l03",
+      "skill": "read",
+      "passage": "Die rote Jacke ist zu groß. Ich möchte sie in Blau.",
+      "feedback": {
+        "de": "S ist kleiner und die Farbe ist jetzt Blau.",
+        "zh": "S 码更小，颜色也换成了蓝色。"
+      }
+    }
+  ]
+}

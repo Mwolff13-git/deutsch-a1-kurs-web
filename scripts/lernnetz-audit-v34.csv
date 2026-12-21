@@ -1,0 +1,53 @@
+﻿Register-ID;Ursprung;Verbindungstyp;Quelle;Ziel;Lernziel (Deutsch);Lernziel (简体中文);Freigabekontext;Stand;Priorität der früheren Prüfung
+Kurs-01;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m07-l04/m07-l04-listen;a1-m10-l04/m10-l04-write;Störung verstehen und melden;听懂故障，再报修;Üben;In v34 hinterlegt;
+Kurs-02;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m08-l03/m08-l03-listen;a1-m11-l04/m11-l04-write;Wetter in einen Plan umsetzen;根据天气安排活动;Üben;In v34 hinterlegt;
+Kurs-03;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m12-l04/m12-l04-listen;a1-m01-l04/m01-l04-write;Namen buchstabieren und berichtigen;拼读并更正姓名;Üben;In v34 hinterlegt;
+Kurs-04;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m11-l02/m11-l02-read;a1-m04-l04/m04-l04-listen;Erkennen, was mitzubringen ist;分清需要带什么;Üben;In v34 hinterlegt;
+Kurs-05;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m07-l03/m07-l03-listen;a1-m09-l03/m09-l03-read;Eine Aufforderung richtig ausführen;按要求行动;Üben;In v34 hinterlegt;
+Kurs-06;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m05-l03/m05-l03-listen;a1-m10-l02/m10-l02-write;Gegenstände genau beschreiben;准确描述物品;Üben;In v34 hinterlegt;
+Kurs-07;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m02-l01/m02-l01-read;a1-m07-l04/m07-l04-write;Die richtige Stelle für eine Störung finden;找对报修渠道;Üben;In v34 hinterlegt;
+Kurs-08;Ältere Kursanalyse;Aufgabe → Aufgabe;extra-m04-l02-cafe/extra-m04-l02-cafe-2;pruefungstraining-gesamt/a1-final-read-2;Zutaten gezielt ausschließen;根据配料排除不合适的选择;Nur außerhalb einer laufenden Prüfung oder in der Nachbereitung;In v34 hinterlegt;
+Kurs-09;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m08-l01/m08-l01-listen;a1-m08-l02/m08-l02-write;Reise- und Hoteldaten auseinanderhalten;区分往返日期和入住离店日期;Üben;In v34 hinterlegt;
+Kurs-10;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m02-l03/m02-l03-listen;a1-m10-l03/m10-l03-write;Terminvorschlag verstehen und umplanen;听懂预约时间，再写信请求改期;Üben;In v34 hinterlegt;
+Kurs-11;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m06-l02/m06-l02-review;finder-24/a1-alltag-o05;Umstieg im Fahrplan und im Satz;查找换乘站，再补全句子;Üben;In v34 hinterlegt;
+Kurs-12;Ältere Kursanalyse;Aufgabe → Aufgabe;extra-m06-l03-train-timetable/extra-m06-l03-train-timetable-2;module-verkehr/verkehr-write;Ankunft und Abfahrt unterscheiden;分清到达与出发，再写乘车消息;Üben;In v34 hinterlegt;
+Kurs-13;Ältere Kursanalyse;Aufgabe → Aufgabe;a1-m10-l02/m10-l02-read;a1-m10-l02/m10-l02-write;Fundanzeige lesen und Verlust melden;辨认招领线索，再写失物登记;Üben;In v34 hinterlegt;
+Kurs-14;Ältere Kursanalyse;Aufgabe → Aufgabe;finder-24/a1-alltag-o04;goethe-a1-schreiben-alltag/r1-reparatur-verspaetung;Auf eine Verspätung reagieren;听懂交通延误，再给修车店留言;Üben;In v34 hinterlegt;
+Kurs-15;Ältere Kursanalyse;Aufgabe → Aufgabe;goethe-a1-lesen-alltag/a1-r2-anzeigen-zimmer;pruefungstraining-gruppe-3/pruefungstraining-gruppe-3-schreiben;Zimmerangebot lesen und Hotelanfrage schreiben;读懂住宿时长，再给酒店写询问信;Nur außerhalb einer laufenden Prüfung oder in der Nachbereitung;In v34 hinterlegt;
+Kurs-16;Ältere Kursanalyse;Aufgabe → Aufgabe;goethe-a1-lesen-alltag/a1-r2-anzeigen-kochkurs;pruefungstraining-modell-a/modell-a-formular;Kurs auswählen und Anmeldung ausfüllen;选合适的课程，再填写报名表;Nur außerhalb einer laufenden Prüfung oder in der Nachbereitung;In v34 hinterlegt;
+Kurs-17;Ältere Kursanalyse;Aufgabe → Aufgabe;finder-06/a1-alltag-f01;pruefungstraining-modell-a/modell-a-schreiben;Einladung verstehen und selbst schreiben;读懂邀请中的安排，再自己写邀请;Nur außerhalb einer laufenden Prüfung oder in der Nachbereitung;In v34 hinterlegt;
+Kurs-18;Ältere Kursanalyse;Aufgabe → Aufgabe;module-gesundheit/gesundheit-read;goethe-a1-schreiben-alltag/r1-bibliothek-abholung;Öffnungszeiten verstehen und erfragen;读懂开放时间，再询问取书条件;Üben;In v34 hinterlegt;
+Kurs-19;Ältere Kursanalyse;Aufgabe → Aufgabe;pruefungstraining-gruppe-1/pruefungstraining-gruppe-1-schreiben;pruefungstraining-modell-b/modell-b-schreiben;Privat und formell absagen;从私人取消短信过渡到正式请假邮件;Nur außerhalb einer laufenden Prüfung oder in der Nachbereitung;In v34 hinterlegt;
+V1;Terra/Astra;Lernschritt → Verb;grundlagen-profil-schreiben;verb:kommen;Herkunft im Profil ausdrücken;在自我介绍中说明来自哪里;Üben;In v34 hinterlegt;A
+V3;Terra/Astra;Lernschritt → Verb;menschen-nachricht-lesen;verb:treffen;Einen Treffpunkt aus einer Nachricht entnehmen;从消息中找出见面地点;Üben;In v34 hinterlegt;A
+V4;Terra/Astra;Lernschritt → Verb;organisation-passfrage;verb:mitbringen;Fragen, ob etwas mitzubringen ist;询问是否需要携带物品;Üben;In v34 hinterlegt;A
+V5;Terra/Astra;Lernschritt → Verb;unterwegs-hotelzeiten;verb:abgeben;Über das Zurückgeben des Zimmerschlüssels sprechen;练习说何时交还房间钥匙;Üben;In v34 hinterlegt;A
+G1;Terra/Astra;Lernschritt → Grammatik;grundlagen-wochentage;grammar:ort-zeit;Wochentag und Uhrzeit unterscheiden;区分星期和钟点;Üben;In v34 hinterlegt;A
+G5;Terra/Astra;Lernschritt → Grammatik;menschen-situation-besuch-mitbringen;grammar:modal;Mit einem Modalverb um etwas bitten;用情态动词提出请求;Üben;In v34 hinterlegt;A
+G8;Terra/Astra;Lernschritt → Grammatik;einkaufen-transfer-preis;grammar:artikel;Artikel im Satz beim Einkaufen unterscheiden;在购物句子中区分冠词;Üben;In v34 hinterlegt;A
+G11;Terra/Astra;Lernschritt → Grammatik;organisation-situation-unterlagen;grammar:bitten;Eine höfliche Aufforderung verstehen;读懂礼貌的正式指示;Üben;In v34 hinterlegt;A
+V2;Terra/Astra;Lernschritt → Verb;menschen-wohnort;verb:wohnen;Fragen, wo jemand wohnt;询问某人住在哪里;Üben;In v34 hinterlegt;B
+V6;Terra/Astra;Lernschritt → Verb;unterwegs-naechte;verb:schlafen;Über eine Übernachtung sprechen;谈论住宿;Üben;In v34 hinterlegt;B
+V7;Terra/Astra;Lernschritt → Verb;organisation-abholzeit;verb:holen;Nach der frühesten Abholzeit fragen;询问最早何时可以领取;Üben;In v34 hinterlegt;B
+V8;Terra/Astra;Lernschritt → Verb;organisation-viertelstunde-lesen;verb:beginnen;Erkennen, wann etwas beginnt;看懂某件事何时开始;Üben;In v34 hinterlegt;B
+V10;Terra/Astra;Lernschritt → Verb;einkaufen-zutat-erfragen;verb:bestellen;Zutaten erfragen und bestellen;询问配料并点餐;Üben;In v34 hinterlegt;B
+V11;Terra/Astra;Lernschritt → Verb;einkaufen-menge-hoeren;verb:möchten;Einen Mengenwunsch verstehen;听懂想要的数量;Üben;In v34 hinterlegt;B
+G2;Terra/Astra;Lernschritt → Grammatik;menschen-neuer-plan;grammar:ort-zeit;Ort und Uhrzeit bei einem neuen Plan unterscheiden;区分新安排的地点和时间;Üben;In v34 hinterlegt;B
+G4;Terra/Astra;Lernschritt → Grammatik;menschen-transfer-besuch;grammar:bitten;Eine Aufforderung unter Bekannten verstehen;听懂熟人之间的指示;Üben;In v34 hinterlegt;B
+G7;Terra/Astra;Lernschritt → Grammatik;einkaufen-zutat-unklar;grammar:ja-nein;Eine Ja-Nein-Frage zu Zutaten bilden;用一般疑问句询问配料;Üben;In v34 hinterlegt;B
+G9;Terra/Astra;Lernschritt → Grammatik;einkaufen-transfer-ohne-milch;grammar:negation;Verneinung bei einem Zutatenwunsch üben;在说明配料要求时练习否定;Üben;In v34 hinterlegt;B
+G10;Terra/Astra;Lernschritt → Grammatik;organisation-transfer-arztzeit;grammar:modal;Eine höfliche Frage mit einem Modalverb verstehen;听懂带情态动词的礼貌提问;Üben;In v34 hinterlegt;B
+G12;Terra/Astra;Lernschritt → Grammatik;organisation-schreiben-arzt;grammar:ja-nein;Eine mögliche direkte Rückfrage formulieren;练习写一句可用的直接问句;Üben;In v34 hinterlegt;B
+V12;Terra/Astra;Lernschritt → Verb;organisation-zusage-schreiben;verb:haben;Die Wendung „Zeit haben“ im Alltag üben;练习日常用语 Zeit haben;Üben;In v34 hinterlegt;Reserve
+G3;Terra/Astra;Lernschritt → Grammatik;menschen-transfer-treffzeit;grammar:ort-zeit;Wochentag und Treffzeit in einer Verabredung unterscheiden;区分约会的星期和见面时间;Üben;In v34 hinterlegt;Reserve
+G6;Terra/Astra;Lernschritt → Grammatik;einkaufen-zutat-unklar;grammar:negation;Eine fehlende Zutat als Anlass: nicht und kein vergleichen;借配料情境对比 nicht 和 kein;Üben;In v34 hinterlegt;Reserve
+T5;Terra/Astra;Aufgabe → Aufgabe;a1-m09-l02/m09-l02-listen;a1-m02-l02/m02-l02-write;Zwei Zeiten zwei Ereignissen zuordnen und getrennt schreiben;区分两件事的时间，再分别写明;Üben;In v34 hinterlegt;A
+T8;Terra/Astra;Aufgabe → Aufgabe;a1-m09-l04/m09-l04-read;a1-m11-l01/m11-l01-write;Verfügbarkeit erkennen und selbst mitteilen;先看懂时间安排，再说明自己何时有空;Üben;In v34 hinterlegt;A
+T1;Terra/Astra;Aufgabe → Aufgabe;a1-m03-l04/m03-l04-listen;a1-m11-l02/m11-l02-write;Treffzeiten verstehen und eine Einladung schreiben;听懂见面安排，再写邀请;Üben;In v34 hinterlegt;B
+T2;Terra/Astra;Aufgabe → Aufgabe;a1-m02-l02/m02-l02-listen;a1-m11-l03/m11-l03-write;Eine Uhrzeit verstehen und einen anderen Termin angeben;听懂钟点，再写明另一场安排的时间;Üben;In v34 hinterlegt;B
+T3;Terra/Astra;Aufgabe → Aufgabe;a1-m04-l02/m04-l02-listen;a1-m04-l03/m04-l03-write;Eine Bestellung verstehen und eine Essensauswahl mitteilen;听懂点餐内容，再写自己的用餐选择;Üben;In v34 hinterlegt;B
+T6;Terra/Astra;Aufgabe → Aufgabe;a1-m07-l01/m07-l01-listen;a1-m06-l04/m06-l04-write;Zwei Daten unterscheiden und einen Terminwunsch schreiben;区分两个日期，再写预约请求;Üben;In v34 hinterlegt;B
+T4;Terra/Astra;Aufgabe → Aufgabe;a1-m10-l02/m10-l02-listen;a1-m05-l02/m05-l02-write;Abholfrist und gewünschten Abholtermin vergleichen;区分领取截止时间与期望的领取时间;Üben;In v34 hinterlegt;Reserve
+T7;Terra/Astra;Aufgabe → Aufgabe;a1-m05-l04/m05-l04-read;a1-m07-l04/m07-l04-write;Servicehinweise lesen und ein anderes Anliegen schildern;阅读服务说明，再说明另一种需求;Üben;In v34 hinterlegt;Reserve
+V9;Terra/Astra;Lernschritt → Verb;zug-gleiswechsel-hoeren;verb:abfahren;Im Original stehen „fährt“ und „Abfahrt“. Ein Wortfamilien-Verweis bedarf eigener Prüfung.;原题使用 fährt 和 Abfahrt。词族关联需要另行审核。;Ausgeschlossen;Gestrichen;
+T9;Terra/Astra;Aufgabe → Aufgabe;a1-m11-l03/m11-l03-read;a1-m11-l02/m11-l02-write;Ausverkauften Film erkennen und Geburtstagseinladung schreiben teilen hier kein konkretes Lernziel.;判断电影票售罄与撰写生日邀请在这里没有共同的具体学习目标。;Ausgeschlossen;Gestrichen;

@@ -6395,6 +6395,16 @@
       "path": "medien/lernen/ffdcc99193789284ea92d623499ba71505b438badc2b51877021a140fb983c77.wav",
       "sha256": "ffdcc99193789284ea92d623499ba71505b438badc2b51877021a140fb983c77",
       "bytes": 433484
+    },
+    "f44eaff2e8d1a1f5b0369c5261a13dd9bcff0e9e1591058bdd4f1065f00fe657": {
+      "path": "medien/lernen/f44eaff2e8d1a1f5b0369c5261a13dd9bcff0e9e1591058bdd4f1065f00fe657.wav",
+      "sha256": "f44eaff2e8d1a1f5b0369c5261a13dd9bcff0e9e1591058bdd4f1065f00fe657",
+      "bytes": 337040
+    },
+    "e6e0d78d84b5ff1f526ca62f34403bda4e3c609906c66370492fe96faf59e55d": {
+      "path": "medien/lernen/e6e0d78d84b5ff1f526ca62f34403bda4e3c609906c66370492fe96faf59e55d.wav",
+      "sha256": "e6e0d78d84b5ff1f526ca62f34403bda4e3c609906c66370492fe96faf59e55d",
+      "bytes": 513200
     }
   }
 }

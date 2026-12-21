@@ -1,6 +1,7 @@
 export const idOK = /^[a-z0-9][a-z0-9._-]{0,127}$/i;
 const kinds = new Set(['card','choice','text','self','listen','form','order','match']);
 const string = x => typeof x==='string' && x.trim().length>0;
+const listeningClip = /^medien\/lernen\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:wav|mp3|ogg|m4a)$/i;
 export const canon = s => String(s ?? '').normalize('NFC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('de');
 // Fixed-answer fields are scored individually. Open fields remain self-checks.
 export function assessForm(fields,values){
@@ -29,6 +30,14 @@ export function validateSet(s, expected) {
   for(const e of s.entries){
     if(!idOK.test(e.id??'') || seen.has(e.id) || !kinds.has(e.type) || !string(e.prompt)) throw Error('Invalid entry: '+e.id);
     seen.add(e.id);
+    if(e.listeningSelfCheck!==undefined && (e.listeningSelfCheck!==true || e.type!=='self' ||
+      e.skill!=='listen' || e.readingFallback || !string(e.transcript) || !string(e.passage) ||
+      canon(e.passage).includes(canon(e.transcript)) || !string(e.solution) ||
+      !string(e.audio?.normal) || !listeningClip.test(e.audio.normal) ||
+      !string(e.audio?.slow) || !listeningClip.test(e.audio.slow) ||
+      e.audio.normal.toLowerCase()===e.audio.slow.toLowerCase() ||
+      e.audio.slowRate!==undefined && e.audio.slowRate!==1 ||
+      e.fields?.some(f=>f.answers!==undefined))) throw Error('Invalid listening self-check: '+e.id);
     if(e.type==='choice' || e.type==='listen'&&!e.answers?.length&&!e.fields?.length){
       if(!Array.isArray(e.options) || e.options.length<2 || e.options.some(o=>!string(o?.text)) ||
         !Array.isArray(e.correct) || !e.correct.length || e.correct.some(x=>!Number.isInteger(x)||x<0||x>=e.options.length)

@@ -2096,6 +2096,26 @@
       "topic": "Lesen · Alltag und Prüfungsvorbereitung",
       "file": "goethe-a1-lesen-alltag.json",
       "count": 8
+    },
+    {
+      "id": "lernnetz-transfer",
+      "title": "A1-Transfer · Kurze Nachrichten schreiben",
+      "zh": "A1 学以致用 · 写简短消息",
+      "area": "ueben",
+      "track": "extra",
+      "topic": "Schreiben und Lesen",
+      "file": "lernnetz-transfer.json",
+      "count": 7
+    },
+    {
+      "id": "lernnetz-transfer-vertiefung",
+      "title": "A1-Transfer · Andere Situationen",
+      "zh": "A1 学以致用 · 换个情境练习",
+      "area": "ueben",
+      "track": "extra",
+      "topic": "Schreiben und Lesen",
+      "file": "lernnetz-transfer-vertiefung.json",
+      "count": 10
     }
   ]
 }
