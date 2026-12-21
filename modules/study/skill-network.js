@@ -35,7 +35,7 @@ function loadSet(id){
  if(!setCache.has(id))setCache.set(id,readJSON('inhalte/lernen/sets/'+id+'.json'));
  return setCache.get(id);
 }
-const box=document.querySelector('#graph'), svg=box.querySelector('svg'), detail=document.querySelector('#selection');
+const box=document.querySelector('#graph'), svg=box.querySelector(':scope > svg'), detail=document.querySelector('#selection');
 const zoomReadout=document.querySelector('#graph-zoom-level');
 const choices=document.querySelector('#node-picker'), groupPick=document.querySelector('#group-picker');
 const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
@@ -465,7 +465,7 @@ function closeNearby(focusBack=false){
 function pickFromMap(id){
  const node=byId.get(id);
  if(node?.position)select(id);else if(node)openHub(node);
- detail.querySelector('h2').focus();
+ detail.querySelector('h2').focus({preventScroll:true});
 }
 function offerNearby(matches){
  closeNearby();

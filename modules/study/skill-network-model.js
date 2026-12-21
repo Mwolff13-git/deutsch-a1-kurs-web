@@ -1,7 +1,7 @@
 import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=netz11';
 import {pilotSteps, pilotTitle, pilotRoute} from './rail-pilot-data.js';
 
-export const palette=['#86efd3','#f3a9c6','#ffc179','#8cbdff','#c6abff','#82e3ec'];
+export const palette=['#91ff00','#ff83bc','#ffb958','#75b4ff','#c59cff','#5aecf8'];
 const polar=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
 const branchAngle=i=>-Math.PI/2+i*Math.PI/3;
 const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
