@@ -37,7 +37,29 @@ function rank(n,picked,expanded){
 }
 export const mapDotRadius=n=>n.kind==='root'?19:n.kind==='hub'?13:n.kind==='pilot'?8:5.8;
 const estimate=(label)=>Math.max(Array.from(label[0]).length*8.1,Array.from(label[1]??'').length*12.8);
-export function placeGraphLabels(nodes,{picked,focused,view,labelScale=1,measure=estimate}){
+export function focusLabelLines(label,max,measure){
+ return label.flatMap((text,i)=>{
+   const zh=i===1, width=t=>measure(zh?['',t]:[t,'']);
+   if(!text)return [];
+   if(width(text)<=max)return [{text,zh}];
+   const chars=Array.from(text);
+   let cut=chars.length;
+   while(cut>0&&width(chars.slice(0,cut).join(''))>max)cut--;
+   if(!cut)return [];
+   const first=chars.slice(0,cut).join('').trimEnd();
+   const space=first.lastIndexOf(' ');
+   if(!zh&&space>cut*.55&&chars[cut]!==' '&&chars[cut-1]!==' ')cut=space;
+   const head=chars.slice(0,cut).join('').trimEnd();
+   const rest=chars.slice(cut).join('').trimStart();
+   let tail=Array.from(rest);
+   if(width(rest)>max){
+     while(tail.length&&width(tail.join('')+'…')>max)tail.pop();
+     tail.push('…');
+   }
+   return [{text:head,zh},{text:tail.join(''),zh}].filter(line=>line.text);
+ });
+}
+export function placeGraphLabels(nodes,{picked,focused,view,labelScale=1,measure=estimate,radius=mapDotRadius}){
  const bounds={left:view.x-470/view.z,right:view.x+470/view.z,top:view.y-405/view.z,bottom:view.y+405/view.z};
  const expanded=focused||view.z>=zoomLabelThreshold;
  const visible=nodes.filter(n=>n.x>=bounds.left&&n.x<=bounds.right&&n.y>=bounds.top&&n.y<=bounds.bottom);
@@ -47,26 +69,31 @@ export function placeGraphLabels(nodes,{picked,focused,view,labelScale=1,measure
  const placed=[],results=[],s=labelScale;
  for(const n of candidates){
    const label=formatNode(n,focused);
-   const width=(measure(label)+8)*s;
-   if(!(width>0))continue;
-   const gap=mapDotRadius(n)+4*s;
-   const y=n.y-(label[1]?3:-5)*s;
-   const roomRight=n.x+gap+width<=bounds.right;
-   // Keep the same side while zooming through a cluster. Use the left only
-   // at the right edge, or to keep the selected node's name visible.
-   const choices=roomRight?(n.id===picked?[true,false]:[true]):[false];
+   const gap=radius(n)+4*s;
+   const selected=focused&&n.id===picked;
+   const room=[bounds.right-n.x-gap,n.x-gap-bounds.left];
+   // Reserve enough room next to the selected dot on a narrow screen:
+   // split the title instead of dropping the label at the map edge.
+   const choices=selected?(room[0]>=room[1]?[true,false]:[false,true])
+     :(n.x+gap+(measure(label)+8)*s<=bounds.right?(focused?[true,false]:[true]):[false]);
    for(const right of choices){
+     const maxWidth=room[right?0:1]/s-8;
+     if(maxWidth<=0)continue;
+     const lines=selected?focusLabelLines(label,maxWidth,measure):label.map((text,i)=>({text,zh:i===1})).filter(l=>l.text);
+     const width=(Math.max(...lines.map(({text,zh})=>measure(zh?['',text]:[text,''])))+8)*s;
+     if(!lines.length||!(width>0)||width>(maxWidth+8)*s)continue;
+     const y=n.y+(6-(lines.length-1)*7.5)*s;
      const left=right?n.x+gap:n.x-gap-width;
-     const rect={left,right:left+width,top:y-15*s,bottom:y+(label[1]?20:5)*s};
-     if(rect.left<bounds.left||rect.top<bounds.top||rect.bottom>bounds.bottom)continue;
+     const rect={left,right:left+width,top:y-15*s,bottom:y+(15*(lines.length-1)+5)*s};
+     if(rect.left<bounds.left||rect.right>bounds.right||rect.top<bounds.top||rect.bottom>bounds.bottom)continue;
      if(placed.some(p=>overlaps(rect,p)))continue;
      if(obstacles.some(other=>{
        if(other.id===n.id)return false;
-       const r=mapDotRadius(other)+3;
+       const r=radius(other)+3;
        return overlaps(rect,{left:other.x-r,right:other.x+r,top:other.y-r,bottom:other.y+r});
      }))continue;
      placed.push(rect);
-     results.push({id:n.id,label,x:right?rect.left+4*s:rect.right-4*s,y,align:right?'start':'end',width:width/s});
+     results.push({id:n.id,label,lines,x:right?rect.left+4*s:rect.right-4*s,y,align:right?'start':'end',width:width/s});
      break;
    }
  }
