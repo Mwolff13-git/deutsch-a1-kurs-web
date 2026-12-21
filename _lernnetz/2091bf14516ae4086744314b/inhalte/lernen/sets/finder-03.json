@@ -1,0 +1,176 @@
+{
+  "id": "finder-03",
+  "title": "Wege finden",
+  "zh": "问路和出行",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-w01",
+      "type": "choice",
+      "prompt": "Wo sind die Toiletten?",
+      "options": [
+        {
+          "text": "Rechts neben dem Aufzug."
+        },
+        {
+          "text": "Am Ausgang."
+        },
+        {
+          "text": "Links neben dem Aufzug."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Hinweis am Bahnhof",
+      "titleZh": "火车站提示",
+      "sourceId": "alltag-w01",
+      "skill": "read",
+      "passage": "Zum Ausgang gehen Sie geradeaus. Die Toiletten sind links neben dem Aufzug.",
+      "feedback": {
+        "de": "Das Schild sagt ausdrücklich „links neben dem Aufzug“.",
+        "zh": "路牌写明“在电梯左边”。"
+      }
+    },
+    {
+      "id": "a1-alltag-w02",
+      "type": "listen",
+      "prompt": "Was sollst du an der Ampel machen?",
+      "options": [
+        {
+          "text": "Links abbiegen."
+        },
+        {
+          "text": "Rechts abbiegen."
+        },
+        {
+          "text": "Stehen bleiben."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/9cd1ab3a970a4bed2ab36cd095b1a0a182101abf802ad53e6017c455f470d74f.wav",
+        "slow": "medien/lernen/2bb5d1abccecdecb75222c2d3e2705af7b76a650e4b55718763bde1a2ed2028d.wav"
+      },
+      "sourceType": "finder",
+      "title": "Weg zur Post",
+      "titleZh": "去邮局怎么走",
+      "sourceId": "alltag-w02",
+      "skill": "hear",
+      "feedback": {
+        "de": "An der Ampel gehst du links. Erst danach liegt die Post rechts.",
+        "zh": "在红绿灯处向左转。转弯后邮局在右边。"
+      },
+      "transcript": [
+        "Gehen Sie zuerst geradeaus. An der Ampel gehen Sie links. Die Post ist dann auf der rechten Seite."
+      ]
+    },
+    {
+      "id": "a1-alltag-w03",
+      "type": "choice",
+      "prompt": "Welche Linie fährt zum Bahnhof?",
+      "options": [
+        {
+          "text": "Die Linie 7."
+        },
+        {
+          "text": "Die Linie 18."
+        },
+        {
+          "text": "Beide Linien."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Bushaltestelle",
+      "titleZh": "公交车站",
+      "sourceId": "alltag-w03",
+      "skill": "read",
+      "passage": "Linie 7 zum Rathaus: Abfahrt 10:10 Uhr. Linie 18 zum Bahnhof: Abfahrt 10:15 Uhr.",
+      "feedback": {
+        "de": "Die Linie 18 fährt zum Bahnhof, die Linie 7 zum Rathaus.",
+        "zh": "18 路去火车站，7 路去市政厅。"
+      }
+    },
+    {
+      "id": "a1-alltag-w04",
+      "type": "listen",
+      "prompt": "Von welchem Gleis fährt der Zug nach Bonn? Schreib nur die Gleisnummer.",
+      "answers": [
+        "4",
+        "vier",
+        "Gleis 4",
+        "Gleis vier"
+      ],
+      "audio": {
+        "normal": "medien/lernen/52555289af3f57baecf1ec139066d53ad2c37edee6346a76fc67c9086c1543b1.wav",
+        "slow": "medien/lernen/57b7178d3465a1ed62e6e6d5ad882c8b38b119170344e58fae587f6ee3b2569b.wav"
+      },
+      "sourceType": "finder",
+      "title": "Ansage am Bahnhof",
+      "titleZh": "火车站广播",
+      "sourceId": "alltag-w04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Zug fährt heute von Gleis vier. Gleis zwei ist ausdrücklich nicht richtig.",
+        "zh": "列车今天从 4 号轨道发车，不是 2 号。"
+      },
+      "transcript": [
+        "Achtung, der Zug nach Bonn fährt heute von Gleis vier. Bitte gehen Sie nicht zu Gleis zwei."
+      ]
+    },
+    {
+      "id": "a1-alltag-w05",
+      "type": "choice",
+      "prompt": "Welches Fragewort passt?",
+      "options": [
+        {
+          "text": "Wo"
+        },
+        {
+          "text": "Wann"
+        },
+        {
+          "text": "Wer"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Nach einem Ort fragen",
+      "titleZh": "询问地点",
+      "sourceId": "alltag-w05",
+      "skill": "write",
+      "passage": "Entschuldigung, ___ ist die nächste Bushaltestelle?",
+      "feedback": {
+        "de": "„Wo“ fragt nach einem Ort. „Wann“ fragt nach der Zeit.",
+        "zh": "Wo 问地点，Wann 问时间。"
+      }
+    },
+    {
+      "id": "a1-alltag-w06",
+      "type": "text",
+      "prompt": "Ergänze ein Wort: das Gegenteil von „links“.",
+      "answers": [
+        "rechts"
+      ],
+      "sourceType": "finder",
+      "title": "Eine Richtung nennen",
+      "titleZh": "说明方向",
+      "sourceId": "alltag-w06",
+      "skill": "write",
+      "passage": "Geh nicht nach links. Geh nach ___.",
+      "feedback": {
+        "de": "Rechts ist das Gegenteil von links.",
+        "zh": "rechts（右）与 links（左）相对。"
+      }
+    }
+  ]
+}

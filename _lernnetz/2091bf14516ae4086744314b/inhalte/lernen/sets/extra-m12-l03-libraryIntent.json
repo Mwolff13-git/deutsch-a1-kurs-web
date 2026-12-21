@@ -1,0 +1,102 @@
+{
+  "id": "extra-m12-l03-libraryIntent",
+  "title": "Fragen oder mitteilen?",
+  "zh": "提问还是告知？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m12-l03-libraryIntent-1",
+      "type": "choice",
+      "prompt": "Du schreibst der Bücherei. Welcher Satz passt jeweils?",
+      "zh": "你正在给图书馆写信。每次选出符合要求的一句话。",
+      "options": [
+        {
+          "text": "Ich möchte eine Lesekarte."
+        },
+        {
+          "text": "Ich habe eine Lesekarte."
+        },
+        {
+          "text": "Was kostet eine Lesekarte?"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "表达你想办借书证。",
+      "title": "Fragen oder mitteilen?",
+      "titleZh": "提问还是告知？",
+      "sourceId": "m12-l03",
+      "skill": "read",
+      "passage": "Sag, dass du eine Lesekarte möchtest.",
+      "feedback": {
+        "de": "„möchte“ drückt deinen Wunsch aus.",
+        "zh": "“möchte”表达愿望。"
+      }
+    },
+    {
+      "id": "extra-m12-l03-libraryIntent-2",
+      "type": "choice",
+      "prompt": "Du schreibst der Bücherei. Welcher Satz passt jeweils?",
+      "zh": "你正在给图书馆写信。每次选出符合要求的一句话。",
+      "options": [
+        {
+          "text": "Wann kann ich die Karte abholen?"
+        },
+        {
+          "text": "Wann haben Sie geöffnet?"
+        },
+        {
+          "text": "Ich komme um zehn Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "询问图书馆平时的开放时间。",
+      "title": "Fragen oder mitteilen?",
+      "titleZh": "提问还是告知？",
+      "sourceId": "m12-l03",
+      "skill": "read",
+      "passage": "Frag nach den allgemeinen Öffnungszeiten.",
+      "feedback": {
+        "de": "Du fragst die Bücherei, wann sie offen ist.",
+        "zh": "你问的是图书馆什么时候开放。"
+      }
+    },
+    {
+      "id": "extra-m12-l03-libraryIntent-3",
+      "type": "choice",
+      "prompt": "Du schreibst der Bücherei. Welcher Satz passt jeweils?",
+      "zh": "你正在给图书馆写信。每次选出符合要求的一句话。",
+      "options": [
+        {
+          "text": "Haben Sie am Freitag geöffnet?"
+        },
+        {
+          "text": "Am Freitag um zehn Uhr kann ich nicht kommen."
+        },
+        {
+          "text": "Ich kann am Freitag um zehn Uhr kommen."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "说明你什么时候能来。",
+      "title": "Fragen oder mitteilen?",
+      "titleZh": "提问还是告知？",
+      "sourceId": "m12-l03",
+      "skill": "read",
+      "passage": "Sag, wann du kommen kannst.",
+      "feedback": {
+        "de": "„Ich kann“ zeigt, dass der Termin für dich möglich ist. Du nennst Tag und Uhrzeit.",
+        "zh": "“Ich kann”说明你能来，还给出了星期和时间。"
+      }
+    }
+  ]
+}

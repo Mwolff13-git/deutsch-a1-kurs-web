@@ -1,0 +1,111 @@
+{
+  "id": "extra-m09-l02-shift",
+  "title": "Arbeit, Pause oder Feierabend?",
+  "zh": "工作、休息还是下班？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m09-l02-shift-1",
+      "type": "choice",
+      "prompt": "Lies Mias erfundenen Schichtplan. Was macht Mia gerade?",
+      "zh": "请阅读米娅的虚构排班表。她现在在做什么？",
+      "options": [
+        {
+          "text": "Mia macht Pause.",
+          "zh": "米娅在休息。"
+        },
+        {
+          "text": "Mia arbeitet.",
+          "zh": "米娅在工作。"
+        },
+        {
+          "text": "Mia hat Feierabend.",
+          "zh": "米娅下班了。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "现在是11:45。",
+      "title": "Arbeit, Pause oder Feierabend?",
+      "titleZh": "工作、休息还是下班？",
+      "sourceId": "m09-l02",
+      "skill": "read",
+      "passage": "Mias Schicht: 08:00–16:00 Uhr. Pause: 12:00–12:30 Uhr.\nEs ist 11:45 Uhr.",
+      "feedback": {
+        "de": "Um 11:45 Uhr arbeitet Mia. Ihre Pause beginnt erst um 12:00 Uhr.",
+        "zh": "11:45米娅在工作。她的休息时间到12:00才开始。"
+      }
+    },
+    {
+      "id": "extra-m09-l02-shift-2",
+      "type": "choice",
+      "prompt": "Lies Mias erfundenen Schichtplan. Was macht Mia gerade?",
+      "zh": "请阅读米娅的虚构排班表。她现在在做什么？",
+      "options": [
+        {
+          "text": "Mia hat Feierabend.",
+          "zh": "米娅下班了。"
+        },
+        {
+          "text": "Mia arbeitet.",
+          "zh": "米娅在工作。"
+        },
+        {
+          "text": "Mia macht Pause.",
+          "zh": "米娅在休息。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "现在是12:15。",
+      "title": "Arbeit, Pause oder Feierabend?",
+      "titleZh": "工作、休息还是下班？",
+      "sourceId": "m09-l02",
+      "skill": "read",
+      "passage": "Mias Schicht: 08:00–16:00 Uhr. Pause: 12:00–12:30 Uhr.\nEs ist 12:15 Uhr.",
+      "feedback": {
+        "de": "12:15 Uhr liegt zwischen 12:00 und 12:30 Uhr. Mia macht Pause.",
+        "zh": "12:15在12:00到12:30之间，米娅在休息。"
+      }
+    },
+    {
+      "id": "extra-m09-l02-shift-3",
+      "type": "choice",
+      "prompt": "Lies Mias erfundenen Schichtplan. Was macht Mia gerade?",
+      "zh": "请阅读米娅的虚构排班表。她现在在做什么？",
+      "options": [
+        {
+          "text": "Mia hat Feierabend.",
+          "zh": "米娅下班了。"
+        },
+        {
+          "text": "Mia macht Pause.",
+          "zh": "米娅在休息。"
+        },
+        {
+          "text": "Mia arbeitet.",
+          "zh": "米娅在工作。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "现在是16:15。",
+      "title": "Arbeit, Pause oder Feierabend?",
+      "titleZh": "工作、休息还是下班？",
+      "sourceId": "m09-l02",
+      "skill": "read",
+      "passage": "Mias Schicht: 08:00–16:00 Uhr. Pause: 12:00–12:30 Uhr.\nEs ist 16:15 Uhr.",
+      "feedback": {
+        "de": "16:15 Uhr ist nach 16:00 Uhr. Mia hat Feierabend.",
+        "zh": "16:15已经过了16:00，米娅下班了。"
+      }
+    }
+  ]
+}

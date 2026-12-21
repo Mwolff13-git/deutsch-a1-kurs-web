@@ -1,0 +1,181 @@
+{
+  "id": "module-verkehr",
+  "title": "Bus, Bahn und Fahrkarten",
+  "zh": "公交、火车与车票",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "verkehr-word-1",
+      "type": "card",
+      "prompt": "die Fahrkarte",
+      "zh": "车票",
+      "words": [
+        {
+          "text": "die Fahrkarte",
+          "zh": "车票",
+          "ipa": "ˈfaːɐ̯ˌkaʁtə"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich brauche eine Fahrkarte."
+    },
+    {
+      "id": "verkehr-word-2",
+      "type": "card",
+      "prompt": "das Gleis",
+      "zh": "站台轨道",
+      "words": [
+        {
+          "text": "das Gleis",
+          "zh": "站台轨道",
+          "ipa": "ɡlaɪ̯s"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Der Zug fährt von Gleis vier."
+    },
+    {
+      "id": "verkehr-word-3",
+      "type": "card",
+      "prompt": "die Haltestelle",
+      "zh": "公交站",
+      "words": [
+        {
+          "text": "die Haltestelle",
+          "zh": "公交站",
+          "ipa": "ˈhaltəˌʃtɛlə"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Die Haltestelle ist vor dem Museum."
+    },
+    {
+      "id": "verkehr-word-4",
+      "type": "card",
+      "prompt": "umsteigen",
+      "zh": "换乘",
+      "words": [
+        {
+          "text": "umsteigen",
+          "zh": "换乘",
+          "ipa": "ˈʊmˌʃtaɪ̯ɡn̩"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "In Bonn muss ich umsteigen."
+    },
+    {
+      "id": "verkehr-frame",
+      "type": "choice",
+      "prompt": "Du willst von hier nach Dresden fahren. Ergänze die Bitte am Schalter.",
+      "zh": "你想从这里去德累斯顿。请补全在售票窗口说的话。",
+      "options": [
+        {
+          "text": "nach"
+        },
+        {
+          "text": "aus"
+        },
+        {
+          "text": "seit"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "verkehr-frame",
+      "skill": "write",
+      "passage": "Eine Fahrkarte ___ Dresden, bitte.",
+      "feedback": {
+        "de": "„Nach Dresden“ nennt das Ziel. „Aus Dresden“ nennt die Herkunft.",
+        "zh": "「nach Dresden」表示目的地；「aus Dresden」表示来自德累斯顿。"
+      }
+    },
+    {
+      "id": "verkehr-read",
+      "type": "choice",
+      "prompt": "Wann fährt die Linie am Samstag zum ersten Mal?",
+      "zh": "周六这条公交线路的首班车几点发车？",
+      "options": [
+        {
+          "text": "Um 8 Uhr."
+        },
+        {
+          "text": "Um 9 Uhr."
+        },
+        {
+          "text": "Am Samstag fährt sie nicht."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-read",
+      "sourceId": "verkehr-read",
+      "skill": "read",
+      "passage": "Fahrplan – Linie 6 zum Zoo\nTag | Erste Abfahrt\nMontag bis Freitag | 08:00 Uhr\nSamstag | 09:00 Uhr\nSonntag | Keine Fahrt",
+      "feedback": {
+        "de": "Samstag ab 9 Uhr. Nur am Sonntag fährt die Linie nicht.",
+        "zh": "周六从 9 点开始发车；只有周日不运营。"
+      }
+    },
+    {
+      "id": "verkehr-write",
+      "type": "self",
+      "prompt": "Schreib eine Nachricht: Du nimmst Bus 8 um 16 Uhr.",
+      "zh": "写一条消息：你下午四点坐 8 路公交车。",
+      "solution": "Ich nehme um 16 Uhr den Bus 8.",
+      "sourceType": "module-write",
+      "examples": [
+        "Ich nehme um 16 Uhr den Bus 8.",
+        "Um vier Uhr nachmittags fahre ich mit Bus 8."
+      ],
+      "criteriaZh": [
+        "写了 8 路公交车",
+        "写了下午四点"
+      ],
+      "sourceId": "verkehr-write",
+      "skill": "write",
+      "criteria": [
+        "Bus 8 genannt",
+        "16 Uhr genannt"
+      ]
+    },
+    {
+      "id": "verkehr-hear",
+      "type": "listen",
+      "prompt": "Von welchem Gleis fährt der Zug nach Neustadt heute?",
+      "zh": "去 Neustadt 的火车今天从几号站台发车？",
+      "options": [
+        {
+          "text": "Von Gleis vier."
+        },
+        {
+          "text": "Von Gleis zehn."
+        },
+        {
+          "text": "Von Gleis sieben."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/0c38dc904f0020073f39488358fda6430d50bbd7c6ee9ff16729cc0840d6b489.wav",
+        "slow": "medien/lernen/7b9624d744e7f2f32d608375398f462923177cf4ac09f1a8b169e08101121d5b.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-o02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Ansage sagt „von Gleis sieben statt von Gleis vier“. Zehn Uhr zwanzig ist die Abfahrtszeit.",
+        "zh": "广播说改为 7 号站台，不是 4 号站台。10:20 是发车时间。"
+      },
+      "transcript": [
+        "Achtung, eine Änderung. Der Zug nach Neustadt fährt heute von Gleis sieben statt von Gleis vier. Die Abfahrt ist um zehn Uhr zwanzig."
+      ]
+    }
+  ]
+}

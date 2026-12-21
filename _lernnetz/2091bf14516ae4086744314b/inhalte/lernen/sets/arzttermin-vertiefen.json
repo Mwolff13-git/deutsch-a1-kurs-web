@@ -1,0 +1,223 @@
+{
+  "id": "arzttermin-vertiefen",
+  "title": "Arzttermin verschieben",
+  "zh": "更改看诊预约",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "arzttermin-nachricht",
+      "type": "listen",
+      "prompt": "Abgesagt oder angeboten?",
+      "zh": "是取消了，还是提出了新时间？",
+      "options": [
+        {
+          "text": "Dienstag, 09:00: abgesagt. Dienstag, 11:00: angeboten.",
+          "zh": "星期二 09:00 取消；星期二 11:00 是诊所提出的新时间。"
+        },
+        {
+          "text": "Dienstag, 11:00: abgesagt. Dienstag, 09:00: angeboten.",
+          "zh": "星期二 11:00 取消；星期二 09:00 是诊所提出的新时间。"
+        },
+        {
+          "text": "Dienstag, 11:00: bereits fest gebucht.",
+          "zh": "星期二 11:00 已经正式约好。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/eafc567a1d3876dc6680e02d48b014cc538dbbb6205e7e4a12c0db39fb7c9b37.wav",
+        "slow": "medien/lernen/c77cae91e11bf348814c86777326b124a35aaa9739288b1b903b99356e993c78.wav"
+      },
+      "sourceType": "arzttermin",
+      "sourceId": "arzttermin-nachricht",
+      "skill": "hear",
+      "feedback": {
+        "de": "Dienstag, 09:00: abgesagt. Dienstag, 11:00: angeboten, noch nicht bestätigt.",
+        "zh": "星期二 09:00 取消；星期二 11:00 是新提议，预约还没有确认。"
+      },
+      "transcript": [
+        "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück."
+      ]
+    },
+    {
+      "id": "arzttermin-textalternative",
+      "type": "choice",
+      "prompt": "Abgesagt oder angeboten?",
+      "zh": "是取消了，还是提出了新时间？",
+      "options": [
+        {
+          "text": "Dienstag, 09:00: abgesagt. Dienstag, 11:00: angeboten.",
+          "zh": "星期二 09:00 取消；星期二 11:00 是诊所提出的新时间。"
+        },
+        {
+          "text": "Dienstag, 11:00: abgesagt. Dienstag, 09:00: angeboten.",
+          "zh": "星期二 11:00 取消；星期二 09:00 是诊所提出的新时间。"
+        },
+        {
+          "text": "Dienstag, 11:00: bereits fest gebucht.",
+          "zh": "星期二 11:00 已经正式约好。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "arzttermin",
+      "passageZh": "陈女士，您好！这里是市场旁的诊所。您星期二上午九点的预约取消了。同一个星期二上午十一点我们有空。请给我们回电话。",
+      "sourceId": "arzttermin-textalternative",
+      "skill": "read",
+      "passage": "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück.",
+      "feedback": {
+        "de": "Dienstag, 09:00: abgesagt. Dienstag, 11:00: angeboten, noch nicht bestätigt.",
+        "zh": "星期二 09:00 取消；星期二 11:00 是新提议，预约还没有确认。"
+      }
+    },
+    {
+      "id": "arzttermin-antwort-a",
+      "type": "choice",
+      "prompt": "Du hast am Dienstag um elf Uhr Zeit. Was sagst du der Praxis?",
+      "zh": "星期二上午十一点你有空。你怎样回复诊所？",
+      "options": [
+        {
+          "text": "Dienstag um elf Uhr passt mir.",
+          "zh": "星期二上午十一点我有空。"
+        },
+        {
+          "text": "Dienstag um neun Uhr passt mir.",
+          "zh": "星期二上午九点我有空。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "solution": "Guten Tag, Dienstag um elf Uhr passt mir. Können Sie mir den Termin bitte bestätigen?",
+      "sourceType": "arzttermin",
+      "sourceId": "arzttermin-antwort-a",
+      "skill": "read",
+      "feedback": {
+        "de": "Die Praxis muss den Termin noch bestätigen.",
+        "zh": "预约还需要诊所确认。"
+      }
+    },
+    {
+      "id": "arzttermin-antwort-b",
+      "type": "choice",
+      "prompt": "Am Dienstag kannst du nicht um elf. Du hast ab zwölf Uhr Zeit, also auch genau um 12:00. Was sagst du?",
+      "zh": "星期二十一点你没空。你从中午十二点起有空，十二点整也可以。你怎么说？",
+      "options": [
+        {
+          "text": "Ich kann erst ab zwölf Uhr. Haben Sie später noch einen Termin frei?",
+          "zh": "我从中午十二点起才有空。还有晚一些的时间吗？"
+        },
+        {
+          "text": "Danke. Dann ist mein Termin um zwölf Uhr bestätigt.",
+          "zh": "谢谢。那我的预约就确认是十二点了。"
+        },
+        {
+          "text": "Ich nehme den Termin um elf Uhr.",
+          "zh": "我接受十一点的预约。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "solution": "Um elf Uhr kann ich leider nicht. Ich kann erst ab zwölf Uhr. Haben Sie später noch einen Termin frei?",
+      "sourceType": "arzttermin",
+      "sourceId": "arzttermin-antwort-b",
+      "skill": "read",
+      "feedback": {
+        "de": "Noch kein fester Termin. „Ab zwölf“ beschreibt deine Verfügbarkeit, nicht die Buchung. Es schließt 12:00 ein.",
+        "zh": "还没有确定的预约。“ab zwölf”说的是你从十二点起有空，包括十二点整，并不表示已经预约。"
+      }
+    },
+    {
+      "id": "arzttermin-spaeter",
+      "type": "text",
+      "prompt": "Welche Uhrzeit hat die Praxis jetzt angeboten?",
+      "zh": "诊所现在提出的是几点？",
+      "answers": [
+        "13:30",
+        "13.30",
+        "13:30 Uhr",
+        "13.30 Uhr",
+        "13 Uhr 30",
+        "13 Uhr dreißig",
+        "dreizehn Uhr dreißig",
+        "halb zwei nachmittags",
+        "halb zwei am Nachmittag",
+        "halb zwei Uhr nachmittags",
+        "halb zwei Uhr am Nachmittag"
+      ],
+      "solution": "Dienstag, 13:30 Uhr (halb zwei nachmittags).",
+      "sourceType": "arzttermin",
+      "passageZh": "诊所：“同一个星期二，下午一点半有空位。这个时间您方便吗？”",
+      "sourceId": "arzttermin-spaeter",
+      "skill": "write",
+      "passage": "Praxis: „Am selben Dienstag hätten wir um halb zwei nachmittags einen Termin. Passt Ihnen das?“",
+      "feedback": {
+        "de": "13:30 ist angeboten, noch nicht bestätigt",
+        "zh": "诊所提出 13:30，但还没有确认预约"
+      }
+    },
+    {
+      "id": "arzttermin-transfer-freitag",
+      "type": "choice",
+      "prompt": "Wann kannst du das Buch frühestens holen?",
+      "zh": "最早可以几点去取书？",
+      "options": [
+        {
+          "text": "Am Freitag um 10:00 Uhr.",
+          "zh": "星期五上午 10:00。"
+        },
+        {
+          "text": "Am Freitag um 09:30 Uhr.",
+          "zh": "星期五上午 09:30。"
+        },
+        {
+          "text": "Erst am Freitag ab 13:00 Uhr.",
+          "zh": "星期五下午 13:00 起才可以。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "arzttermin",
+      "passageZh": "市图书馆留言：“您的书到了。您可以在星期五上午十点起领取。”",
+      "sourceId": "arzttermin-transfer-freitag",
+      "skill": "read",
+      "passage": "Nachricht aus der Stadtbücherei: „Ihr Buch ist da. Sie können es am Freitag ab zehn Uhr abholen.“",
+      "feedback": {
+        "de": "Genau. Zehn Uhr ist eingeschlossen. Das ist eine Abholzeit, kein bestätigter Arzttermin.",
+        "zh": "对。上午十点整也可以。这是取书的起始时间，不是已经确认的看诊预约。"
+      }
+    },
+    {
+      "id": "arzttermin-bestaetigung-a",
+      "type": "self",
+      "prompt": "Schreibe erst, wenn der Termin feststeht: bedanken, Tag und Uhrzeit bestätigen, fragen, was du mitbringen sollst.",
+      "zh": "预约确定以后再写：先道谢，确认星期和时间，再问需要带什么。",
+      "solution": "Guten Tag, vielen Dank. Ich bestätige meinen Termin am Dienstag um elf Uhr. Was soll ich mitbringen? Viele Grüße",
+      "sourceType": "arzttermin",
+      "passageZh": "诊所：“是的，您的预约确定在星期二上午十一点。”",
+      "solutionZh": "您好，谢谢您。我确认星期二上午十一点的预约。请问我需要带什么？祝好！",
+      "sourceId": "arzttermin-bestaetigung-a",
+      "skill": "write",
+      "passage": "Praxis: „Ja, Sie haben jetzt am Dienstag um elf Uhr einen Termin.“"
+    },
+    {
+      "id": "arzttermin-bestaetigung-b",
+      "type": "self",
+      "prompt": "Schreibe erst, wenn der Termin feststeht: bedanken, Tag und Uhrzeit bestätigen, fragen, was du mitbringen sollst.",
+      "zh": "预约确定以后再写：先道谢，确认星期和时间，再问需要带什么。",
+      "solution": "Guten Tag, vielen Dank. Ich bestätige meinen Termin am Dienstag um halb zwei nachmittags. Was soll ich mitbringen? Viele Grüße",
+      "sourceType": "arzttermin",
+      "passageZh": "诊所：“是的，您的预约确定在星期二下午一点半。”",
+      "solutionZh": "您好，谢谢您。我确认星期二下午一点半的预约。请问我需要带什么？祝好！",
+      "sourceId": "arzttermin-bestaetigung-b",
+      "skill": "write",
+      "passage": "Praxis: „Ja, Sie haben jetzt am Dienstag um halb zwei nachmittags einen Termin.“"
+    }
+  ]
+}

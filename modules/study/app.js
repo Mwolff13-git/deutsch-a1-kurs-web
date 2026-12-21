@@ -12,6 +12,7 @@ import {pilotId, loadPilotStep} from './rail-pilot-data.js?v=skills-site3';
 import {renderPilot} from './rail-pilot.js?v=netz35';
 import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js?v=netz11';
 import {renderSkills, skillsInvitation} from './skill-tree.js?v=netz35';
+import {chineseExerciseInstruction} from './exercise-instructions-zh.js';
 import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
@@ -151,11 +152,17 @@ function trackEntry(taskId,afterSave){
   };
   return {box,onResult,sequence};
 }
-function renderEntry(panel,e,dispose,progress,onResult=()=>{}){
+function renderEntry(panel,e,dispose,progress,onResult=()=>{},set){
   const listenToWrite=e.listeningSelfCheck===true, requiresAudio=e.type==='listen'||listenToWrite;
   const lead=node('p',e.prompt,'phrase study-answer');const tips=requiresAudio?null:wordTips(e.words,dispose,e.prompt);panel.append(tips?.inline?tips.el:lead);if(e.ipa&&!listenToWrite)panel.append(node('p',e.ipa,'study-ipa'));
   if(e.zh){const tr=node('p',e.zh,'hint study-answer');tr.lang='zh-Hans';panel.append(tr);}
   if(e.readingFallback)panel.append(dual('p','Lesevariante: Lies die Durchsage, statt sie anzuhören.','阅读版：请阅读广播文字，不需要播放音频。','hint'));
+  const instruction=chineseExerciseInstruction(e,set);
+  if(instruction&&canOpenNetworkTarget(e)){
+    const hint=node('p',instruction,'hint study-instruction-zh');hint.lang='zh-Hans';
+    const disclosure=reveal('Chinesische Aufgabenhilfe','中文提示',hint);
+    disclosure.className='study-instruction';panel.append(disclosure);
+  }
   const img=mediaFig(e);if(img)panel.append(img);
   if(e.passage&&e.type!=='listen')panel.append(dual('p',e.passage,e.passageZh,'study-answer'));
   if(tips&&!tips.inline)panel.append(tips.el);
@@ -181,7 +188,7 @@ function item(area,set,entries,k,move){
   const related=studyTopicControls(set.id);
   if(related)view.insertBefore(related,panel);
   panel.append(sequence.before);
-  renderEntry(panel,e,screen,box,onResult);
+  renderEntry(panel,e,screen,box,onResult,set);
   panel.append(sequence.after);
   const controls=node('div',null,'controls');
   const route=j=>'#'+area+'/'+set.id+'/'+entries[j].id;

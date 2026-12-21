@@ -1,0 +1,775 @@
+{
+  "id": "lernweg-tag-15",
+  "title": "Tag 15 · Wohnen und Möbel",
+  "zh": "住房、房间和家具",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d15-m07-l01-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d15-m07-l01-listen-wort1",
+      "type": "card",
+      "prompt": "die Wohnung",
+      "zh": "公寓，住房",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Wohnung",
+          "zh": "公寓，住房；公寓；住房",
+          "ipa": "ˈvoːnʊŋ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/0b6c214868a89439b1a3ff5ed499c7bf643472e1f0696266d10767651fcf7608.wav",
+        "slow": "medien/lernen/1f8b27dedaee6c6e3b2e3de05fa99752c97a874553d22565d9b0cea5ee316315.wav"
+      },
+      "ipa": "diː ˈvoːnʊŋ",
+      "sourceType": "lernweg-karte",
+      "help": "Wir suchen eine Wohnung in der Stadt.",
+      "helpZh": "我们在城里找一套公寓。"
+    },
+    {
+      "id": "d15-m07-l01-listen-quiz",
+      "type": "listen",
+      "prompt": "Wann ist die Besichtigung?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是；这里问活动的时间",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Besichtigung",
+          "ipa": "diː",
+          "start": 9
+        },
+        {
+          "text": "Besichtigung",
+          "zh": "看房；参观",
+          "ipa": "bəˈzɪçtɪɡʊŋ",
+          "start": 13
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Freitag um 17 Uhr."
+        },
+        {
+          "text": "Am Montag um 17 Uhr."
+        },
+        {
+          "text": "Am ersten Juni um 17 Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/e2130ba2704117dc5a0fd9890d864aa107fa51b09a7f16b06b88b6e462ecd9da.wav",
+        "slow": "medien/lernen/c6f966966ebec4ade32628d0573dbe1a19fb887b133c792f2b6fbc036c180f36.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Beide vereinbaren Freitag um 17 Uhr für die Besichtigung. Der erste Juni ist der früheste Einzugstermin.",
+        "zh": "两人约好星期五十七点看房，最早六月一日入住。"
+      },
+      "transcript": "Guten Tag, ich rufe wegen Ihrer Zwei-Zimmer-Wohnung an. Ist sie noch frei? Ja. Sie können ab dem ersten Juni einziehen. Hat die Wohnung einen Balkon? Ja, einen kleinen Balkon. Möchten Sie die Wohnung am Freitag sehen? Gern. Geht es um 17 Uhr? Ja, das passt. Wir treffen uns vor dem Haus."
+    },
+    {
+      "id": "d15-m07-l01-read-wort1",
+      "type": "card",
+      "prompt": "das Zimmer",
+      "zh": "房间",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Zimmer",
+          "zh": "房间",
+          "ipa": "ˈtsɪmɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/38a9a045ecfade5e4c54cf615efe1e93b4773740196db3def9dddb5e5f9c89d5.wav",
+        "slow": "medien/lernen/46ffcc3c8408a7d5ae7f7ce9da19c64e41d4cf7c3d878394fce1bcdda2d20658.wav"
+      },
+      "ipa": "das ˈtsɪmɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Die Wohnung hat drei Zimmer.",
+      "helpZh": "这套公寓有三个房间。"
+    },
+    {
+      "id": "d15-m07-l01-read-wort2",
+      "type": "card",
+      "prompt": "der Balkon",
+      "zh": "阳台",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Balkon",
+          "zh": "阳台",
+          "ipa": "balkˈoːn",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/0c87e1cedd5586abebcecadfbd961420c42b1266034a8de498d4a46605e0dd5a.wav",
+        "slow": "medien/lernen/ef523a487deda63ff9e25c0347ffa819a25e8f01ccf886581236fa2ed7a1ac0b.wav"
+      },
+      "ipa": "dɛɾ balkˈoːn",
+      "sourceType": "lernweg-karte",
+      "help": "Auf dem Balkon stehen zwei Stühle.",
+      "helpZh": "阳台上有两把椅子。"
+    },
+    {
+      "id": "d15-m07-l01-read-quiz",
+      "type": "choice",
+      "prompt": "Welche Aussage stimmt?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一条（修饰 Aussage）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Aussage",
+          "zh": "说法",
+          "ipa": "ˈaʊ̯sˌzaːɡə",
+          "start": 7
+        },
+        {
+          "text": "stimmt",
+          "zh": "正确；符合事实",
+          "start": 15
+        }
+      ],
+      "options": [
+        {
+          "text": "Sie können die Wohnung am Mittwochabend sehen."
+        },
+        {
+          "text": "Die Wohnung ist ab August frei."
+        },
+        {
+          "text": "Die Wohnung hat einen Balkon."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Wohnung am Stadtpark\n2 Zimmer, 52 m², Küche und Bad\n1. Stock, kein Balkon\n680 € warm. Frei ab 1. September.\nBesichtigung mittwochs nach 17 Uhr.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "„Mittwochs nach 17 Uhr“ passt zu Mittwochabend.",
+        "zh": "「每周三十七点以后」包括星期三晚上。"
+      }
+    },
+    {
+      "id": "d15-m07-l01-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d15-m07-l01-review-wort1",
+      "type": "card",
+      "prompt": "frei ab …",
+      "zh": "从……起可入住",
+      "words": [
+        {
+          "text": "frei",
+          "zh": "空着的；可预约的；有空位的，有空档的",
+          "ipa": "fʁaɪ̯",
+          "audio": {
+            "normal": "medien/lernen/24492275eaac796c6c472e543e28de3141989bd8957790fdfb2f02ef28c7e917.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ab",
+          "zh": "可分动词 abbiegen 的前缀；与 biegen 一起表示“转弯”，这里不单独翻译。；从……起",
+          "ipa": "ap",
+          "audio": {
+            "normal": "medien/lernen/14f7f5d4f0c4a6da53d28d856d42f7d233d399c5fd68697098406073e661437b.wav"
+          },
+          "start": 5
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/d14a11b7d5f6ab382a1d8848ba9c97a230cc49b98c034999a0e075a28d16bc5d.wav",
+        "slow": "medien/lernen/06342aaeedae421949292273905af22d44d1964159ac13bea06dd27d43ff6c46.wav"
+      },
+      "ipa": "ˈfraɪ ˈap",
+      "sourceType": "lernweg-karte",
+      "help": "Die Wohnung ist frei ab dem ersten März.",
+      "helpZh": "这套公寓从三月一日起可以入住。"
+    },
+    {
+      "id": "d15-m07-l01-review-quiz",
+      "type": "choice",
+      "prompt": "Ab wann können Sie einziehen?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Ab",
+          "zh": "从……起",
+          "ipa": "ap",
+          "audio": {
+            "normal": "medien/lernen/2ebedd2b2819ee53a7d1fc80a93405dff3a89bc6d486fc8e59bbdc7ac033e9b4.wav",
+            "slow": "medien/lernen/4df9bbd29bdb5cc97b9ee98749e829988e5f78b962272519a093dfa2f6095958.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "wann",
+          "zh": "什么时候（Ab wann：从什么时候起）",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "können",
+          "zh": "可以；能够",
+          "ipa": "ˈkœnən",
+          "start": 8
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 15
+        },
+        {
+          "text": "einziehen",
+          "zh": "搬进去；入住",
+          "ipa": "ˈaɪ̯nˌt͡siːən",
+          "start": 19
+        }
+      ],
+      "options": [
+        {
+          "text": "Ab dem ersten Mai."
+        },
+        {
+          "text": "Ab dem ersten Juni."
+        },
+        {
+          "text": "Ab dem ersten Juli."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Drei Zimmer, 70 m², mit Balkon. Frei ab 1. Juli.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Frei ab 1. Juli“ bedeutet, dass man frühestens am ersten Juli einziehen kann.",
+        "zh": "「七月一日起可入住」表示七月一日之前不能入住。"
+      }
+    },
+    {
+      "id": "d15-m07-l02-listen-frage",
+      "type": "card",
+      "prompt": "Wo?",
+      "zh": "在哪里？",
+      "words": [
+        {
+          "text": "Wo",
+          "zh": "哪里；在哪里",
+          "ipa": "voː",
+          "audio": {
+            "normal": "medien/lernen/1eb73d7ce401d94938893606e6236d9c5e4c6ec47992ec8fbdc8e0cdad978ff6.wav"
+          },
+          "start": 0
+        }
+      ],
+      "ipa": "voː",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den Ort.",
+      "helpZh": "找出地点。"
+    },
+    {
+      "id": "d15-m07-l02-listen-wort1",
+      "type": "card",
+      "prompt": "das Wohnzimmer",
+      "zh": "客厅",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Wohnzimmer",
+          "zh": "客厅",
+          "ipa": "ˈvoːntsɪmɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/cf18072aef86a11aa8c9952c70d6e99f1197df46c435705f7b2dec1e6606f058.wav",
+        "slow": "medien/lernen/e89b64b8827d7408242605bff27637308a580a835bd1f1f715b903d06922c9a9.wav"
+      },
+      "ipa": "das ˈvoːntsɪmɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Im Wohnzimmer steht ein Sofa.",
+      "helpZh": "客厅里有一张沙发。"
+    },
+    {
+      "id": "d15-m07-l02-listen-quiz",
+      "type": "listen",
+      "prompt": "Wo steht die Lampe?",
+      "zh": "注意地点。",
+      "words": [
+        {
+          "text": "Wo",
+          "zh": "在哪里",
+          "ipa": "voː",
+          "audio": {
+            "normal": "medien/lernen/1eb73d7ce401d94938893606e6236d9c5e4c6ec47992ec8fbdc8e0cdad978ff6.wav",
+            "slow": "medien/lernen/e900b3f001397d72ab9677e014037ff76bd6d072a799c324a45a1363ddb3f6ac.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "steht",
+          "zh": "摆放；位于",
+          "ipa": "ʃteːt",
+          "start": 3
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Lampe",
+          "ipa": "diː",
+          "start": 9
+        },
+        {
+          "text": "Lampe",
+          "zh": "灯",
+          "ipa": "ˈlampə",
+          "start": 13
+        }
+      ],
+      "options": [
+        {
+          "text": "Im Schlafzimmer."
+        },
+        {
+          "text": "Im Flur."
+        },
+        {
+          "text": "Im Wohnzimmer."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/3894b30e3514ea29e26c643aac4c5c595df42e9e9d270fef34abf6ca2cb07bab.wav",
+        "slow": "medien/lernen/bafd677bf4ee850e8e01d506134b46eca4292ab5aed6489ce019f820fcf31614.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意地点。",
+      "feedback": {
+        "de": "„Die“ meint die Lampe. Sie steht im Schlafzimmer neben dem Bett.",
+        "zh": "「Die」指的是那盏灯。灯在卧室里，放在床旁边。"
+      },
+      "transcript": "Wo steht jetzt der kleine Tisch? Im Wohnzimmer, neben dem Fenster. Und die Lampe? Die steht im Schlafzimmer, neben dem Bett. Gut. Dann brauche ich noch einen Stuhl fürs Wohnzimmer. Einen Stuhl haben wir noch im Flur."
+    },
+    {
+      "id": "d15-m07-l02-read-wort1",
+      "type": "card",
+      "prompt": "der Tisch",
+      "zh": "桌子",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Tisch",
+          "zh": "桌子",
+          "ipa": "ˈtɪʃ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/5931c78ee77dcd408b5f6d0844dfaf6a34cea3a63c0e6b7d525e0a4bde125d55.wav",
+        "slow": "medien/lernen/7284454ebab6addb6453dc68c2e1ec5debf0cf627ae83778d189746c9164e1bc.wav"
+      },
+      "ipa": "dɛɾ ˈtɪʃ",
+      "sourceType": "lernweg-karte",
+      "help": "Der Tisch steht am Fenster.",
+      "helpZh": "桌子在窗边。"
+    },
+    {
+      "id": "d15-m07-l02-read-wort2",
+      "type": "card",
+      "prompt": "das Schlafzimmer",
+      "zh": "卧室",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Schlafzimmer",
+          "zh": "卧室",
+          "ipa": "ˈʃlaftsɪmɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/bc7cf5387c607b39fcf69db3957a3e41e9a9777c18494a5a4a39c447afb6d9ce.wav",
+        "slow": "medien/lernen/067850fe49deddb5a45d36edebc0c3eaa1a7402ca7f5fe063e34222f7d4498c5.wav"
+      },
+      "ipa": "das ˈʃlaftsɪmɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Mein Schlafzimmer ist klein.",
+      "helpZh": "我的卧室很小。"
+    },
+    {
+      "id": "d15-m07-l02-read-quiz",
+      "type": "choice",
+      "prompt": "Sie möchten den Tisch holen. Was sollen Sie zuerst tun?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "möchten",
+          "zh": "想要",
+          "ipa": "ˈmœçtn̩",
+          "audio": {
+            "normal": "medien/lernen/942492a80b0e5fd923c0a8b3306c9429ec017132e4e0b6581ba40937886d084a.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "den",
+          "zh": "阳性宾格定冠词，修饰 Tisch",
+          "ipa": "deːn",
+          "audio": {
+            "normal": "medien/lernen/95cae0764292bf76c5660cea02d36e6fbba9d43d16d2376986e2cbff392faa87.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "Tisch",
+          "zh": "桌子",
+          "ipa": "tɪʃ",
+          "start": 16
+        },
+        {
+          "text": "holen",
+          "zh": "取；去拿",
+          "start": 22
+        },
+        {
+          "text": "Was",
+          "zh": "什么（Was … tun：做什么）",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 29
+        },
+        {
+          "text": "sollen",
+          "zh": "应该",
+          "ipa": "ˈzɔlən",
+          "start": 33
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 40
+        },
+        {
+          "text": "zuerst",
+          "zh": "先；首先",
+          "ipa": "t͡suːˈʔeːɐ̯st",
+          "audio": {
+            "normal": "medien/lernen/110332b9088781b5227f5572b7e1be6f15249374f86a4fbe61dd5bd12f115741.wav"
+          },
+          "start": 44
+        },
+        {
+          "text": "tun",
+          "zh": "做",
+          "start": 51
+        }
+      ],
+      "options": [
+        {
+          "text": "Den Tisch in den zweiten Stock tragen."
+        },
+        {
+          "text": "Frau Becker anrufen."
+        },
+        {
+          "text": "Am Montag kommen."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Kleinanzeige: Tisch zu verschenken\nKleiner Holztisch, 80 × 60 cm. Abholung am Dienstag ab 17 Uhr. Der Tisch steht bei Frau Becker im Erdgeschoss. Bitte vorher anrufen.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "„Bitte vorher anrufen“ heißt, dass du vor der Abholung Frau Becker anrufst.",
+        "zh": "「请提前打电话」表示去取东西之前，要先给贝克女士打电话。"
+      }
+    },
+    {
+      "id": "d15-m07-l02-review-frage",
+      "type": "card",
+      "prompt": "Wo?",
+      "zh": "在哪里？",
+      "words": [
+        {
+          "text": "Wo",
+          "zh": "哪里；在哪里",
+          "ipa": "voː",
+          "audio": {
+            "normal": "medien/lernen/1eb73d7ce401d94938893606e6236d9c5e4c6ec47992ec8fbdc8e0cdad978ff6.wav"
+          },
+          "start": 0
+        }
+      ],
+      "ipa": "voː",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den Ort.",
+      "helpZh": "找出地点。"
+    },
+    {
+      "id": "d15-m07-l02-review-wort1",
+      "type": "card",
+      "prompt": "das Bett",
+      "zh": "床",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Bett",
+          "zh": "床",
+          "ipa": "ˈbɛt",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/f6eae5154795046ad29b1c910d8402cc120ca8f0fee31281c5b5097c486aba8a.wav",
+        "slow": "medien/lernen/16f17e56d4a2431f8ae4258b6e6f3d55fab73fe869f0b95844c8fe31cb000aaa.wav"
+      },
+      "ipa": "das ˈbɛt",
+      "sourceType": "lernweg-karte",
+      "help": "Das Bett ist zwei Meter lang.",
+      "helpZh": "床有两米长。"
+    },
+    {
+      "id": "d15-m07-l02-review-quiz",
+      "type": "choice",
+      "prompt": "Wo finden Sie das Regal?",
+      "zh": "注意地点。",
+      "words": [
+        {
+          "text": "Wo",
+          "zh": "在哪里",
+          "ipa": "voː",
+          "audio": {
+            "normal": "medien/lernen/1eb73d7ce401d94938893606e6236d9c5e4c6ec47992ec8fbdc8e0cdad978ff6.wav",
+            "slow": "medien/lernen/e900b3f001397d72ab9677e014037ff76bd6d072a799c324a45a1363ddb3f6ac.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "finden",
+          "zh": "找到",
+          "ipa": "ˈfɪndn̩",
+          "audio": {
+            "normal": "medien/lernen/87427077b69966407fdd74de4704b82ae759d516c2237a3851280d87040fa4e1.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 10
+        },
+        {
+          "text": "das",
+          "zh": "定冠词，修饰 Regal",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 14
+        },
+        {
+          "text": "Regal",
+          "zh": "架子；搁板架",
+          "start": 18
+        }
+      ],
+      "options": [
+        {
+          "text": "Neben dem Bett."
+        },
+        {
+          "text": "Im Flur."
+        },
+        {
+          "text": "Im Wohnzimmer."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Der Schrank steht im Flur. Das Regal steht im Wohnzimmer. Die Lampe steht neben dem Bett.",
+      "helpZh": "注意地点。",
+      "feedback": {
+        "de": "Im zweiten Satz steht, dass das Regal im Wohnzimmer steht.",
+        "zh": "第二句话说架子在客厅里。"
+      }
+    },
+    {
+      "id": "d15-web-write",
+      "type": "self",
+      "prompt": "Schreibe zwei Bedingungen für eine Wohnung und eine Frage an die vermietende Person.",
+      "zh": "写出两个住房条件，并向出租方提问。",
+      "solution": "Ich suche zwei Zimmer. Ich brauche einen Balkon. Was kostet die Wohnung?",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

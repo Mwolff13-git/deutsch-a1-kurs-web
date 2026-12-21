@@ -1,0 +1,818 @@
+{
+  "id": "lernweg-tag-10",
+  "title": "Tag 10 · Termine vereinbaren und verschieben",
+  "zh": "约时间、取消和改约",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d10-m02-l03-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d10-m02-l03-listen-wort1",
+      "type": "card",
+      "prompt": "der Termin",
+      "zh": "预约",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Termin",
+          "zh": "预约；约定的时间；预约",
+          "ipa": "tɛʁˈmiːn",
+          "audio": {
+            "normal": "medien/lernen/ed2560323636f89db65f29d058fc4bd9a84de5c5acc39dfaa0f189d3ba5aa327.wav"
+          },
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7b35143bbba1e4d09d51341df59a73cc28c09adaa1e123d86edf1507a044f67d.wav",
+        "slow": "medien/lernen/eaed71a5eeff62836e16f5b56d5aac54deb418a0f4db6125efd5e40594dc56b5.wav"
+      },
+      "ipa": "dɛɾ tɛʁˈmiːn",
+      "sourceType": "lernweg-karte",
+      "help": "Ich habe am Montag einen Termin.",
+      "helpZh": "我星期一有个预约。"
+    },
+    {
+      "id": "d10-m02-l03-listen-quiz",
+      "type": "listen",
+      "prompt": "Welche Uhrzeit bietet die Praxis an?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个（修饰 Uhrzeit）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Uhrzeit",
+          "zh": "几点；具体时间",
+          "start": 7
+        },
+        {
+          "text": "bietet",
+          "zh": "提出；bietet … an 表示提供",
+          "start": 15
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Praxis",
+          "ipa": "diː",
+          "start": 22
+        },
+        {
+          "text": "Praxis",
+          "zh": "诊所",
+          "ipa": "ˈpʁaksɪs",
+          "start": 26
+        },
+        {
+          "text": "an",
+          "zh": "anbieten 的可分部分，表示提供",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 33
+        }
+      ],
+      "options": [
+        {
+          "text": "Donnerstag um 11 Uhr."
+        },
+        {
+          "text": "Dienstag um 11 Uhr."
+        },
+        {
+          "text": "Dienstag um 9 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/eafc567a1d3876dc6680e02d48b014cc538dbbb6205e7e4a12c0db39fb7c9b37.wav",
+        "slow": "medien/lernen/c77cae91e11bf348814c86777326b124a35aaa9739288b1b903b99356e993c78.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Der Termin um neun fällt aus. Die Praxis bietet am selben Dienstag elf Uhr an.",
+        "zh": "九点的预约取消了。诊所给的是同一个星期二的十一点。"
+      },
+      "transcript": "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück."
+    },
+    {
+      "id": "d10-m02-l03-read-wort1",
+      "type": "card",
+      "prompt": "die Praxis",
+      "zh": "诊所",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Praxis",
+          "zh": "诊所",
+          "ipa": "ˈpɾaksɪs",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/024be97552189498b22c77226c60e125efd4791aa9925b166721a8dc7f122e2f.wav",
+        "slow": "medien/lernen/0bafe430021b875f80fa952c582f0e591e760eec036e4651cc081a1b60879dc8.wav"
+      },
+      "ipa": "diː ˈpɾaksɪs",
+      "sourceType": "lernweg-karte",
+      "help": "Die Praxis ist heute offen.",
+      "helpZh": "诊所今天开门。"
+    },
+    {
+      "id": "d10-m02-l03-read-wort2",
+      "type": "card",
+      "prompt": "der Dienstag",
+      "zh": "星期二",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Dienstag",
+          "zh": "星期二",
+          "ipa": "ˈdiːnsˌtaːk",
+          "audio": {
+            "normal": "medien/lernen/8cfd2c6a15131f6f99a32a1e282bebda32ecc3507856fce75776529f33ce4f47.wav"
+          },
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/61b9e1ce267935ee19d2baadd2f5fbd1c1e2e742c34b54de9916a3d5d12f2a24.wav",
+        "slow": "medien/lernen/43b8c12da19afc128b77ac66536e593d6d7fa4eed157df04b97ac00fb6cbb420.wav"
+      },
+      "ipa": "dɛɾ ˈdiːnstɑːk",
+      "sourceType": "lernweg-karte",
+      "help": "Am Dienstag habe ich Zeit.",
+      "helpZh": "我星期二有空。"
+    },
+    {
+      "id": "d10-m02-l03-read-quiz",
+      "type": "choice",
+      "prompt": "Sie möchten am Nachmittag zur Anmeldung kommen. Wann geht das?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "möchten",
+          "zh": "想要",
+          "ipa": "ˈmœçtn̩",
+          "audio": {
+            "normal": "medien/lernen/942492a80b0e5fd923c0a8b3306c9429ec017132e4e0b6581ba40937886d084a.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "am",
+          "zh": "在（an dem 的缩合，用于时段）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "Nachmittag",
+          "zh": "下午",
+          "ipa": "ˈnaːxmɪtaːk",
+          "start": 15
+        },
+        {
+          "text": "zur",
+          "zh": "到……去（zu der 的缩合）",
+          "start": 26
+        },
+        {
+          "text": "Anmeldung",
+          "zh": "登记；报到",
+          "ipa": "ˈanmɛldʊŋ",
+          "start": 30
+        },
+        {
+          "text": "kommen",
+          "zh": "来",
+          "ipa": "ˈkɔmən",
+          "audio": {
+            "normal": "medien/lernen/6a5f83fbc23eb423cd63d1e38321d4708562567b508bb52e2cf9887c27ee2c6b.wav",
+            "slow": "medien/lernen/f5136148254f8bca00d5d9571beb40bfcbba9024dee0106976063b32080aa3e1.wav"
+          },
+          "start": 40
+        },
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 48
+        },
+        {
+          "text": "geht",
+          "zh": "可行；Wann geht das? 是问什么时候可以",
+          "ipa": "ɡeːt",
+          "audio": {
+            "normal": "medien/lernen/c1510a3f23499499a3cbb174c51531323e502a06f4e4eb99c758f3cc587a34cc.wav"
+          },
+          "start": 53
+        },
+        {
+          "text": "das",
+          "zh": "这件事；指来登记",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 58
+        }
+      ],
+      "options": [
+        {
+          "text": "Freitag um 14 Uhr."
+        },
+        {
+          "text": "Dienstag um 16 Uhr."
+        },
+        {
+          "text": "Mittwoch um 15 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Praxis am Markt · Öffnungszeiten: Montag und Dienstag 8–12 Uhr und 14–17 Uhr. Mittwoch 8–12 Uhr. Donnerstag und Freitag 8–13 Uhr.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Am Dienstag ist von 14 bis 17 Uhr geöffnet. Die beiden anderen Zeiten liegen außerhalb der Öffnungszeiten.",
+        "zh": "星期二十四点到十七点开放，另外两个时间都不在开放时间内。"
+      }
+    },
+    {
+      "id": "d10-m02-l03-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d10-m02-l03-review-wort1",
+      "type": "card",
+      "prompt": "verschieben",
+      "zh": "改期",
+      "words": [
+        {
+          "text": "verschieben",
+          "zh": "改期",
+          "ipa": "fɛɾʃˈiːbən",
+          "audio": {
+            "normal": "medien/lernen/7c358d71e872138c26b0a9420a065ee558116cf39bc4f82d814ebbf08127c429.wav",
+            "slow": "medien/lernen/8c32fe8232532d920134cce48f6ada82cc37ffc013440145e7a8e28928adf789.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7c358d71e872138c26b0a9420a065ee558116cf39bc4f82d814ebbf08127c429.wav",
+        "slow": "medien/lernen/8c32fe8232532d920134cce48f6ada82cc37ffc013440145e7a8e28928adf789.wav"
+      },
+      "ipa": "fɛɾʃˈiːbən",
+      "sourceType": "lernweg-karte",
+      "help": "Können wir den Termin verschieben?",
+      "helpZh": "我们可以改一下预约时间吗？"
+    },
+    {
+      "id": "d10-m02-l03-review-quiz",
+      "type": "choice",
+      "prompt": "Wann kann Frau Chen das Buch holen?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "kann",
+          "zh": "可以",
+          "ipa": "kan",
+          "audio": {
+            "normal": "medien/lernen/988cb736417ac5e897fa9b31c063b158426e5a614efd5ee83cef3da9cb771a2d.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "Frau",
+          "zh": "女士；用于姓氏前",
+          "start": 10
+        },
+        {
+          "text": "Chen",
+          "zh": "陈（姓氏）",
+          "start": 15
+        },
+        {
+          "text": "das",
+          "zh": "定冠词，修饰 Buch",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 20
+        },
+        {
+          "text": "Buch",
+          "zh": "书",
+          "start": 24
+        },
+        {
+          "text": "holen",
+          "zh": "取；来拿",
+          "start": 29
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Dienstag um elf."
+        },
+        {
+          "text": "Am Freitag ab zehn."
+        },
+        {
+          "text": "Am Freitag vor zehn."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Am nächsten Tag bekommt Frau Chen eine andere Nachricht: „Hier ist die Stadtbücherei. Ihr Buch ist da. Sie können es am Freitag ab zehn Uhr abholen.“",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Die Bibliothek nennt Freitag. „Ab zehn“ heißt ab 10 Uhr.",
+        "zh": "图书馆说的是星期五。「Ab zehn」就是从十点开始。"
+      }
+    },
+    {
+      "id": "d10-m10-l03-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d10-m10-l03-listen-wort1",
+      "type": "card",
+      "prompt": "der Termin",
+      "zh": "预约",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Termin",
+          "zh": "预约；约定的时间；预约",
+          "ipa": "tɛʁˈmiːn",
+          "audio": {
+            "normal": "medien/lernen/ed2560323636f89db65f29d058fc4bd9a84de5c5acc39dfaa0f189d3ba5aa327.wav"
+          },
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7b35143bbba1e4d09d51341df59a73cc28c09adaa1e123d86edf1507a044f67d.wav",
+        "slow": "medien/lernen/eaed71a5eeff62836e16f5b56d5aac54deb418a0f4db6125efd5e40594dc56b5.wav"
+      },
+      "ipa": "dɛɾ tɛʁˈmiːn",
+      "sourceType": "lernweg-karte",
+      "help": "Am Dienstag habe ich einen Termin.",
+      "helpZh": "我星期二有个预约。"
+    },
+    {
+      "id": "d10-m10-l03-listen-quiz",
+      "type": "listen",
+      "prompt": "Wann ist der neue Termin?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是；这里指安排在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Termin",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "neue",
+          "zh": "新的",
+          "start": 13
+        },
+        {
+          "text": "Termin",
+          "zh": "约定时间；预约",
+          "ipa": "tɛʁˈmiːn",
+          "audio": {
+            "normal": "medien/lernen/ed2560323636f89db65f29d058fc4bd9a84de5c5acc39dfaa0f189d3ba5aa327.wav"
+          },
+          "start": 18
+        }
+      ],
+      "options": [
+        {
+          "text": "Freitag um 15 Uhr."
+        },
+        {
+          "text": "Donnerstag um 15 Uhr."
+        },
+        {
+          "text": "Freitag um 11 Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/f1fd8f19bcc2151be1dea71293473224daaf7d217bace7c6577d37c6a64f1006.wav",
+        "slow": "medien/lernen/4341f9e1755f1cf553ea2ca61455eb4364b56dd2a8c4496e657f73bdedc80360.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Freitag um elf passt nicht. Beide vereinbaren Freitag um 15 Uhr.",
+        "zh": "星期五十一点不合适。两人约好星期五十五点见。"
+      },
+      "transcript": "Ich möchte meinen Termin verschieben. Donnerstag kann ich nicht. Freitag um elf ist noch frei. Am Vormittag arbeite ich. Geht es auch um drei? Ja. Ihr neuer Termin ist Freitag um fünfzehn Uhr."
+    },
+    {
+      "id": "d10-m10-l03-read-wort1",
+      "type": "card",
+      "prompt": "die Nummer",
+      "zh": "号码",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Nummer",
+          "zh": "号码",
+          "ipa": "ˈnʊmɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/3a083a3ec2898f579c74764e112f969cf5cf923ad1b4e82a045093bd94da446f.wav",
+        "slow": "medien/lernen/7dd9d2d814f1b8d99b45ebf2c2ca123742363cf1e07ebcca3e6bb699a122dca9.wav"
+      },
+      "ipa": "diː ˈnʊmɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Ihre Nummer ist zwölf.",
+      "helpZh": "您的号码是十二。"
+    },
+    {
+      "id": "d10-m10-l03-read-wort2",
+      "type": "card",
+      "prompt": "der Eingang",
+      "zh": "入口",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Eingang",
+          "zh": "入口",
+          "ipa": "ˈaɪnɡˌaŋ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/666c7977d19057952668177f765627062228fefc1f3f3622126fe93dcb657755.wav",
+        "slow": "medien/lernen/bedfccdb2e0722638526ec2618aeff794b107a6b43ca18ae45195eb378448bce.wav"
+      },
+      "ipa": "dɛɾ ˈaɪnɡˌaŋ",
+      "sourceType": "lernweg-karte",
+      "help": "Der Eingang ist links.",
+      "helpZh": "入口在左边。"
+    },
+    {
+      "id": "d10-m10-l03-read-quiz",
+      "type": "choice",
+      "prompt": "Was machen Sie zuerst?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "machen",
+          "zh": "做",
+          "ipa": "ˈmaxn̩",
+          "audio": {
+            "normal": "medien/lernen/ddfae502b79fd19978158b5b6b55ce94a2c8812230048c86838908a13fd047a9.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "zuerst",
+          "zh": "首先；最先",
+          "ipa": "t͡suːˈʔeːɐ̯st",
+          "audio": {
+            "normal": "medien/lernen/110332b9088781b5227f5572b7e1be6f15249374f86a4fbe61dd5bd12f115741.wav"
+          },
+          "start": 15
+        }
+      ],
+      "options": [
+        {
+          "text": "In Raum 8 warten."
+        },
+        {
+          "text": "Sich am Eingang melden."
+        },
+        {
+          "text": "Ein Foto machen."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Ihr Termin am 12. Mai: 10 Uhr, Raum 8. Bitte melden Sie sich zuerst am Eingang. Dort bekommen Sie eine Nummer.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Zuerst am Eingang“ heißt, dass du dich vor allem anderen am Eingang meldest.",
+        "zh": "「先到入口处」表示在做别的事情之前，先到入口处报到。"
+      }
+    },
+    {
+      "id": "d10-m10-l03-review-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d10-m10-l03-review-wort1",
+      "type": "card",
+      "prompt": "absagen",
+      "zh": "取消",
+      "words": [
+        {
+          "text": "absagen",
+          "zh": "取消",
+          "ipa": "ˈapzˌɑːɡən",
+          "audio": {
+            "normal": "medien/lernen/e7ba3cc4f2ba7c56c372a5f693a9ff0ec4032a7aac61d8cfce71fc8048124e89.wav",
+            "slow": "medien/lernen/7e717131bfe1d2a786f1f4bf2793cb4329e9212bad3475ba14c6455b655b628a.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/e7ba3cc4f2ba7c56c372a5f693a9ff0ec4032a7aac61d8cfce71fc8048124e89.wav",
+        "slow": "medien/lernen/7e717131bfe1d2a786f1f4bf2793cb4329e9212bad3475ba14c6455b655b628a.wav"
+      },
+      "ipa": "ˈapzˌɑːɡən",
+      "sourceType": "lernweg-karte",
+      "help": "Ich muss den Termin absagen.",
+      "helpZh": "我得取消预约。"
+    },
+    {
+      "id": "d10-m10-l03-review-quiz",
+      "type": "choice",
+      "prompt": "Was soll die Person tun?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "soll",
+          "zh": "应该；要",
+          "ipa": "zɔl",
+          "audio": {
+            "normal": "medien/lernen/a1329f0be96a8c7ca3e64ec8b1718c92d22fd8862dddf27f752ee28584260e8c.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Person",
+          "ipa": "diː",
+          "start": 9
+        },
+        {
+          "text": "Person",
+          "zh": "这个人",
+          "ipa": "pɛʁˈzoːn",
+          "start": 13
+        },
+        {
+          "text": "tun",
+          "zh": "做",
+          "start": 20
+        }
+      ],
+      "options": [
+        {
+          "text": "Den Termin absagen."
+        },
+        {
+          "text": "Den Ausweis zum Termin mitnehmen."
+        },
+        {
+          "text": "Den Ausweis zu Hause lassen."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Bitte bringen Sie Ihren Ausweis mit.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Wenn du den Ausweis mitbringen sollst, musst du ihn zum Termin dabeihaben.",
+        "zh": "如果要求带身份证件，赴约时就要随身带上它。"
+      }
+    },
+    {
+      "id": "d10-web-write",
+      "type": "self",
+      "prompt": "Sage einen Termin ab und schlage einen anderen Tag mit Uhrzeit vor.",
+      "zh": "取消一个约会，并提出新的日期与时间。",
+      "solution": "Am Montag kann ich leider nicht. Geht Dienstag um zehn Uhr?",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

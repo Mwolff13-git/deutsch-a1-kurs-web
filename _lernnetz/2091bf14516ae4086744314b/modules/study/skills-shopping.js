@@ -1,0 +1,43 @@
+export const shopping = {
+  id: 'einkaufen',
+  title: ['Einkaufen & Essen', '购物与餐饮'],
+  description: ['Nach Größe und Anprobe fragen, Mengen bestellen und Zutaten klären.',
+    '询问尺码和试穿，按数量购买食品，并确认配料。'],
+  steps: [
+    {id: 'einkaufen-groesse', source: ['module-kleidung', 'kleidung-word-1']},
+    {id: 'einkaufen-anprobe', source: ['module-kleidung', 'kleidung-word-2']},
+    {id: 'einkaufen-kleidungsschild', source: ['module-kleidung', 'kleidung-read']},
+    {id: 'einkaufen-broetchen', source: ['module-lebensmittel', 'lebensmittel-word-2']},
+    {id: 'einkaufen-gramm', source: ['module-lebensmittel', 'lebensmittel-word-3']},
+    {id: 'einkaufen-stueck-und-gewicht', entry: {
+      type: 'card', prompt: 'Stück zählen oder nach Gewicht bestellen', zh: '按个数或重量购买',
+      passage: 'Stück: zwei Äpfel oder drei Brötchen. Gewicht: 200 Gramm Käse oder ein halbes Kilo Birnen. 500 g = 500 Gramm = ein halbes Kilo.',
+      passageZh: '按个数：两个苹果或三个小面包。按重量：200 克奶酪或半公斤梨。500 g = 500 克 = 半公斤。',
+    }},
+    {id: 'einkaufen-menge-hoeren', source: ['module-lebensmittel', 'lebensmittel-hear']},
+    {id: 'einkaufen-obst-bestellen', source: ['module-lebensmittel', 'lebensmittel-write']},
+    {id: 'einkaufen-ohne', source: ['module-bestellen', 'bestellen-word-2']},
+    {id: 'einkaufen-zutat-unklar', entry: {
+      type: 'card', prompt: 'Mit, ohne oder nachfragen?', zh: '含有、不含，还是需要询问？',
+      passage: '„Mit Käse“: Käse ist drin. „Ohne Käse“: Käse ist nicht drin. Steht eine Zutat nicht auf der Karte, frage nach: „Ist Milch in der Suppe?“',
+      passageZh: '「mit Käse」表示含奶酪，「ohne Käse」表示不含奶酪。菜单上没写某种配料时，可以问：「汤里有牛奶吗？」',
+    }},
+    {id: 'einkaufen-speisekarte', source: ['module-bestellen', 'bestellen-read']},
+    {id: 'einkaufen-zutat-erfragen', source: ['module-bestellen', 'bestellen-write']},
+    {id: 'einkaufen-transfer-marktbestellung', entry: {
+      type: 'self',
+      prompt: 'Schreib dem Marktstand eine kurze Nachricht. Bestelle 250 g Kartoffelsalat ohne Zwiebeln und zwei Brötchen. Frage auch, ob Milch im Kartoffelsalat ist.',
+      zh: '请用德语给市场摊位写一条短消息。预订 250 克不加洋葱的土豆沙拉和两个小面包，并问土豆沙拉里是否有牛奶。',
+      passage: 'Angebot: Kartoffelsalat mit Zwiebeln, auf Wunsch auch ohne Zwiebeln. Dazu gibt es frische Brötchen.',
+      passageZh: '摊位供应加洋葱的土豆沙拉，也可以按要求不加洋葱。另外还有新鲜的小面包。',
+      solution: 'Guten Tag, ich hätte gern 250 Gramm Kartoffelsalat ohne Zwiebeln und zwei Brötchen. Ist Milch im Kartoffelsalat? Danke!',
+      solutionZh: '您好，我想要 250 克不加洋葱的土豆沙拉和两个小面包。土豆沙拉里有牛奶吗？谢谢！',
+      criteria: [
+        {de: '250 Gramm Kartoffelsalat bestellt.', zh: '写明要 250 克土豆沙拉。'},
+        {de: 'Um Kartoffelsalat ohne Zwiebeln gebeten.', zh: '说明土豆沙拉不要加洋葱。'},
+        {de: 'Zwei Brötchen bestellt.', zh: '写明要两个小面包。'},
+        {de: 'Gefragt, ob Milch im Kartoffelsalat ist.', zh: '询问土豆沙拉里是否有牛奶。'},
+      ],
+    }},
+  ],
+};

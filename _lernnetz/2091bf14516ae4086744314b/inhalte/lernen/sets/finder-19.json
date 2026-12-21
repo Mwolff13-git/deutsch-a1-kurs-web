@@ -1,0 +1,193 @@
+{
+  "id": "finder-19",
+  "title": "Fahrrad und Reparatur",
+  "zh": "自行车与维修",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-d01",
+      "type": "choice",
+      "prompt": "An welchem Tag öffnet die Werkstatt wieder?",
+      "options": [
+        {
+          "text": "Am Dienstag."
+        },
+        {
+          "text": "Am Mittwoch."
+        },
+        {
+          "text": "Am Donnerstag."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Schild an der Fahrradwerkstatt",
+      "titleZh": "自行车修理店的告示",
+      "sourceId": "alltag-d01",
+      "skill": "read",
+      "passage": "Am Mittwoch bleibt die Werkstatt geschlossen. Ab Donnerstag sind wir wieder von 10 bis 18 Uhr für Sie da.",
+      "feedback": {
+        "de": "Die Werkstatt öffnet am Donnerstag wieder. Am Mittwoch ist sie geschlossen.",
+        "zh": "修理店星期三休息，星期四重新营业。"
+      }
+    },
+    {
+      "id": "a1-alltag-d02",
+      "type": "listen",
+      "prompt": "Wie viel kostet die Reparatur?",
+      "options": [
+        {
+          "text": "15 Euro."
+        },
+        {
+          "text": "30 Euro."
+        },
+        {
+          "text": "50 Euro."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/52e9a380018ee54648958ceb1219349f4c4be8c63082bf39a97ebf9d727007ee.wav",
+        "slow": "medien/lernen/8a292ba7c2806802fa4a765e54f8378c5b2d1e8867dceb9f7dcae838159a854a.wav"
+      },
+      "sourceType": "finder",
+      "title": "Was kostet die Reparatur?",
+      "titleZh": "修理要花多少钱？",
+      "sourceId": "alltag-d02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Reparatur kostet 30 Euro. 15 ist die Uhrzeit, nicht der Preis.",
+        "zh": "修理费用是三十欧元。十五点是时间，不是价格。"
+      },
+      "transcript": [
+        "Die Reparatur kostet dreißig Euro. Ihr Fahrrad ist um fünfzehn Uhr fertig. Sie können es dann abholen."
+      ]
+    },
+    {
+      "id": "a1-alltag-d03",
+      "type": "choice",
+      "prompt": "Was soll Niko mitbringen?",
+      "options": [
+        {
+          "text": "Den Abholschein."
+        },
+        {
+          "text": "Das Fahrrad."
+        },
+        {
+          "text": "Einen neuen Reifen."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Eine Nachricht aus der Werkstatt",
+      "titleZh": "修理店发来的消息",
+      "sourceId": "alltag-d03",
+      "skill": "read",
+      "passage": "Hallo Niko, Ihr Fahrrad ist fertig. Bitte kommen Sie vor 17 Uhr. Bringen Sie bitte den Abholschein mit. Danke, Ihr Werkstatt-Team",
+      "feedback": {
+        "de": "Niko soll den Abholschein mitbringen. Das Fahrrad ist bereits in der Werkstatt.",
+        "zh": "Niko 要带上取车凭条。自行车已经在修理店了。"
+      }
+    },
+    {
+      "id": "a1-alltag-d04",
+      "type": "listen",
+      "prompt": "Wann kann die Person ihr Fahrrad frühestens abholen?",
+      "options": [
+        {
+          "text": "Heute ab zwölf Uhr."
+        },
+        {
+          "text": "Morgen ab zwölf Uhr."
+        },
+        {
+          "text": "Morgen erst ab fünfzehn Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/a55e1b4d818d0c00bb220f575c0faa403c88776c0fe72ca51ba0a89e6e0dd0f0.wav",
+        "slow": "medien/lernen/36c1cd2773f643e0eec6c1c6006d4b1742cb6e0ef3dcb9852698c655e7bc812c.wav"
+      },
+      "sourceType": "finder",
+      "title": "Ein Anruf wegen des Fahrrads",
+      "titleZh": "关于自行车的电话",
+      "sourceId": "alltag-d04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Das Fahrrad ist morgen ab zwölf Uhr fertig, nicht heute.",
+        "zh": "自行车明天十二点才修好，今天不能取。"
+      },
+      "transcript": [
+        "Guten Tag. Ihr Reifen ist noch nicht da. Wir können das Fahrrad heute nicht reparieren. Morgen ist es ab zwölf Uhr fertig."
+      ]
+    },
+    {
+      "id": "a1-alltag-d05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich hole mein Fahrrad am Samstag ___.",
+      "answers": [
+        "ab"
+      ],
+      "sourceType": "finder",
+      "title": "Das Fahrrad abholen",
+      "titleZh": "取回自行车",
+      "sourceId": "alltag-d05",
+      "skill": "write",
+      "passage": "Das Fahrrad ist fertig. Sie wollen es am Samstag bei der Werkstatt abholen.",
+      "feedback": {
+        "de": "„Abholen“ ist trennbar: „Ich hole mein Fahrrad am Samstag ab.“",
+        "zh": "abholen 是可分动词。在这个句子里，ab 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-d06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wann“.",
+      "options": [
+        {
+          "text": "mein Fahrrad abholen"
+        },
+        {
+          "text": "kann ich"
+        },
+        {
+          "text": "Wann"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach dem Abholtag fragen",
+      "titleZh": "询问哪天能取车",
+      "sourceId": "alltag-d06",
+      "skill": "write",
+      "passage": "Ihr Fahrrad steht in der Werkstatt. Sie möchten wissen, wann es fertig ist.",
+      "feedback": {
+        "de": "„Wann kann ich mein Fahrrad abholen?“ „Kann“ steht nach „Wann“, „abholen“ am Ende.",
+        "zh": "Wann kann ich mein Fahrrad abholen?（我什么时候能取自行车？）kann 紧跟在 Wann 后面，abholen 放在句末。"
+      }
+    }
+  ]
+}

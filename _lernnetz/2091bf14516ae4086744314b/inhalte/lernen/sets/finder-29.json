@@ -1,0 +1,193 @@
+{
+  "id": "finder-29",
+  "title": "Flughafen und Gepäck",
+  "zh": "机场与行李",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-ac01",
+      "type": "choice",
+      "prompt": "An welchem Band kommt das Gepäck aus Linden an?",
+      "options": [
+        {
+          "text": "An Band 6."
+        },
+        {
+          "text": "An Band 9."
+        },
+        {
+          "text": "An Band 11."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Die Anzeige bei der Gepäckausgabe",
+      "titleZh": "行李提取处的显示屏",
+      "sourceId": "alltag-ac01",
+      "skill": "read",
+      "passage": "Gepäckausgabe: Flug aus Sonnenstadt, Band 6. Flug aus Linden, Band 9. Flug aus Westheim, Band 11.",
+      "feedback": {
+        "de": "Für den Flug aus Linden steht Band 9 auf der Anzeige.",
+        "zh": "显示屏上写着：来自 Linden 的航班在九号转盘提取行李。"
+      }
+    },
+    {
+      "id": "a1-alltag-ac02",
+      "type": "listen",
+      "prompt": "Zu welchem Gate sollen die Reisenden gehen?",
+      "options": [
+        {
+          "text": "Zu Gate 2."
+        },
+        {
+          "text": "Zu Gate 12."
+        },
+        {
+          "text": "Zu Gate 15."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/7bccf4a64841d536a93e1629bd46f54b7033f7f6d2f414264d7ebf915167edaa.wav",
+        "slow": "medien/lernen/72f04e50c63746ad4a9a6829dfa5403e2cd01e188e6c73558d2e96f92f4de191.wav"
+      },
+      "sourceType": "finder",
+      "title": "Eine Änderung beim Abflug",
+      "titleZh": "登机口变更",
+      "sourceId": "alltag-ac02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Das neue Gate ist Gate 12. Die Abflugzeit bleibt 15 Uhr.",
+        "zh": "新的登机口是十二号，起飞时间仍是十五点。"
+      },
+      "transcript": [
+        "Achtung, eine Änderung für den Flug nach Sonnenstadt. Bitte gehen Sie zu Gate zwölf, nicht zu Gate zwei. Der Abflug bleibt um fünfzehn Uhr."
+      ]
+    },
+    {
+      "id": "a1-alltag-ac03",
+      "type": "choice",
+      "prompt": "Wo wartet Sam?",
+      "options": [
+        {
+          "text": "Am Gepäckband."
+        },
+        {
+          "text": "Am Ausgang A."
+        },
+        {
+          "text": "Am Ausgang B."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Die Nachricht am Flughafen",
+      "titleZh": "机场里收到的消息",
+      "sourceId": "alltag-ac03",
+      "skill": "read",
+      "passage": "Hallo Elif, ich habe meinen Koffer schon. Ich warte am Ausgang B, neben dem Café. Bitte komm dorthin, wenn du fertig bist. Bis gleich, Sam",
+      "feedback": {
+        "de": "Sam wartet am Ausgang B neben dem Café. Er wartet nicht mehr am Gepäckband.",
+        "zh": "Sam 在咖啡馆旁边的 B 出口等，不再在行李转盘那里等。"
+      }
+    },
+    {
+      "id": "a1-alltag-ac04",
+      "type": "listen",
+      "prompt": "Welche Treffzeit schlägt die Person vor?",
+      "options": [
+        {
+          "text": "Um 8:30 Uhr."
+        },
+        {
+          "text": "Um 9:00 Uhr."
+        },
+        {
+          "text": "Um 9:30 Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/adee8ca38f93765f8db881db4aec3cb950a0e752cb41ab0106648b4da226fe9a.wav",
+        "slow": "medien/lernen/c53677dedc95bbcab3f4acd4ad5fdbb9a997019a98efae10eb69fa4605f0496a.wav"
+      },
+      "sourceType": "finder",
+      "title": "Treffpunkt vor dem Einchecken",
+      "titleZh": "办理值机前的集合安排",
+      "sourceId": "alltag-ac04",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Halb neun“ bedeutet 8:30 Uhr. Um 9 Uhr möchten sie schon eingecheckt haben.",
+        "zh": "halb neun 是八点半。到九点他们希望已经办好值机。"
+      },
+      "transcript": [
+        "Hallo, ich bringe den großen Koffer mit. Treffen wir uns um halb neun am Schalter? Um neun wollen wir schon eingecheckt haben."
+      ]
+    },
+    {
+      "id": "a1-alltag-ac05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich gebe meinen Koffer hier ___.",
+      "answers": [
+        "ab"
+      ],
+      "sourceType": "finder",
+      "title": "Gepäck abgeben",
+      "titleZh": "托运行李",
+      "sourceId": "alltag-ac05",
+      "skill": "write",
+      "passage": "Sie möchten Ihren Koffer am Schalter abgeben. Das Verb heißt „abgeben“.",
+      "feedback": {
+        "de": "„Abgeben“ ist trennbar: „Ich gebe meinen Koffer hier ab.“",
+        "zh": "abgeben 是可分动词。在这句话里，ab 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-ac06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wo“.",
+      "options": [
+        {
+          "text": "Schalter fünf"
+        },
+        {
+          "text": "ist"
+        },
+        {
+          "text": "Wo"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach dem Schalter fragen",
+      "titleZh": "询问柜台在哪里",
+      "sourceId": "alltag-ac06",
+      "skill": "write",
+      "passage": "Sie sind am Flughafen und suchen Schalter fünf.",
+      "feedback": {
+        "de": "„Wo ist Schalter fünf?“ Das Verb „ist“ steht nach „Wo“.",
+        "zh": "Wo ist Schalter fünf?（五号柜台在哪里？）动词 ist 紧跟在 Wo 后面。"
+      }
+    }
+  ]
+}

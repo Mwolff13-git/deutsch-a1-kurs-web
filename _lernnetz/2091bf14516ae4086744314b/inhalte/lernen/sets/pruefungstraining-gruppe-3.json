@@ -1,0 +1,145 @@
+{
+  "id": "pruefungstraining-gruppe-3",
+  "title": "Gruppe 3 – Prüfungstraining",
+  "zh": "第 3 组 · 自主练习",
+  "area": "ueben",
+  "topic": "Prüfungstraining",
+  "track": "pruefung",
+  "entries": [
+    {
+      "id": "g3-exam-hear-stop",
+      "type": "listen",
+      "prompt": "Wo hält die Linie 8 heute?",
+      "options": [
+        {
+          "text": "Vor der Apotheke."
+        },
+        {
+          "text": "Vor der Bäckerei."
+        },
+        {
+          "text": "Vor dem Bahnhof."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/0076fa8578b425ef9b9ad26be4ca2095954a9515567579489cf9368e6889e6c5.wav",
+        "slow": "medien/lernen/c30e73828d912d423a58763c299341632237980b15f0701158ef8f21cd7c44d4.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Durchsage zum Bus",
+      "sourceId": "a1-alltag-am02",
+      "feedback": {
+        "de": "„Der Bus hält heute vor der Apotheke.“ Die Abfahrtszeit bleibt gleich.",
+        "zh": "今天 8 路公交车停在药店门口，不停在面包店门口。发车时间不变。"
+      },
+      "transcript": "Achtung. Die Linie acht hält heute nicht vor der Bäckerei. Der Bus hält heute vor der Apotheke. Die Abfahrtszeit bleibt gleich."
+    },
+    {
+      "id": "g3-exam-hear-breakfast",
+      "type": "listen",
+      "prompt": "Ab wann gibt es am Sonntag Frühstück?",
+      "options": [
+        {
+          "text": "Ab 7 Uhr."
+        },
+        {
+          "text": "Ab 10 Uhr."
+        },
+        {
+          "text": "Ab 8 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/79d6433de64aab83d6a572032b9a921abe9bc19df231207d6ac15e7aa7321d5e.wav",
+        "slow": "medien/lernen/8e67d9f314738e6afd21dddc1cbb10368e5c2a4cb07661429ea94083ba35718a.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Frühstück im Hotel",
+      "sourceId": "a1-alltag-r04",
+      "feedback": {
+        "de": "„Am Sonntag beginnt es erst um acht Uhr.“ Sieben Uhr gilt von Montag bis Samstag. Zehn Uhr ist das Ende.",
+        "zh": "周日早餐从 8 点开始；周一到周六从 7 点开始；早餐到 10 点结束。"
+      },
+      "transcript": "Unser Frühstück beginnt von Montag bis Samstag um sieben Uhr. Am Sonntag beginnt es erst um acht Uhr. Sie können bis zehn Uhr frühstücken."
+    },
+    {
+      "id": "g3-exam-read-route",
+      "type": "choice",
+      "prompt": "Wo ist heute der Eingang zur Bibliothek?",
+      "options": [
+        {
+          "text": "Neben dem Café."
+        },
+        {
+          "text": "Neben der Bank."
+        },
+        {
+          "text": "Im Café."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Ein Aushang",
+      "passage": "Die Bibliothek hat heute einen anderen Eingang. Gehen Sie zur Lindenstraße. Der Eingang ist neben der Bank, nicht neben dem Café.",
+      "feedback": {
+        "de": "„Der Eingang ist neben der Bank, nicht neben dem Café.“",
+        "zh": "告示写明，图书馆今天的入口在银行旁边，不在咖啡馆旁边。"
+      }
+    },
+    {
+      "id": "g3-exam-read-ticket",
+      "type": "choice",
+      "prompt": "Sie möchten um 12:30 Uhr oder später ohne Umstieg fahren. Von welchem Gleis fährt Ihr Zug?",
+      "options": [
+        {
+          "text": "Gleis 6."
+        },
+        {
+          "text": "Gleis 3."
+        },
+        {
+          "text": "Gleis 2."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Fahrplan",
+      "passage": "Züge nach Kiel\nAbfahrt: 12:20 Uhr · Gleis: 3 · Verbindung: Direkt\nAbfahrt: 12:45 Uhr · Gleis: 6 · Verbindung: Mit Umstieg\nAbfahrt: 13:10 Uhr · Gleis: 2 · Verbindung: Direkt",
+      "feedback": {
+        "de": "12:20 ist zu früh; die Verbindung um 12:45 hat einen Umstieg. Der direkte Zug um 13:10 fährt von Gleis 2.",
+        "zh": "12:20 太早，12:45 的车要换乘；13:10 的直达车从 2 号站台出发。"
+      }
+    },
+    {
+      "id": "pruefungstraining-gruppe-3-schreiben",
+      "type": "self",
+      "prompt": "Schreiben Sie dem Hotel eine kurze Nachricht. Sie möchten ein Zimmer für zwei Personen vom 12. bis zum 13. Juni. Fragen Sie auch nach dem Frühstück.",
+      "solution": "Guten Tag, haben Sie vom 12. bis zum 13. Juni ein Zimmer für zwei Personen frei? Gibt es Frühstück? Vielen Dank!",
+      "sourceType": "original-test-exercise",
+      "criteria": [
+        {
+          "de": "Ich frage nach einem Zimmer für zwei Personen.",
+          "zh": "我询问是否有双人入住的房间。"
+        },
+        {
+          "de": "Ich nenne beide Daten: 12. bis 13. Juni.",
+          "zh": "我写明日期：6 月 12 日到 13 日。"
+        },
+        {
+          "de": "Ich frage nach dem Frühstück.",
+          "zh": "我问了有没有早餐。"
+        }
+      ]
+    }
+  ]
+}

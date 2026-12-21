@@ -1,0 +1,183 @@
+{
+  "id": "module-kennenlernen",
+  "title": "Kennenlernen und Vorstellen",
+  "zh": "认识与自我介绍",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "kennenlernen-word-1",
+      "type": "card",
+      "prompt": "heißen",
+      "zh": "叫作",
+      "words": [
+        {
+          "text": "heißen",
+          "zh": "叫作",
+          "ipa": "ˈhaɪ̯sn̩"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich heiße Lina."
+    },
+    {
+      "id": "kennenlernen-word-2",
+      "type": "card",
+      "prompt": "kommen aus",
+      "zh": "来自",
+      "words": [
+        {
+          "text": "kommen aus",
+          "zh": "来自",
+          "ipa": "ˈkɔmən aʊ̯s"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich komme aus China."
+    },
+    {
+      "id": "kennenlernen-word-3",
+      "type": "card",
+      "prompt": "die Stadt",
+      "zh": "城市",
+      "words": [
+        {
+          "text": "die Stadt",
+          "zh": "城市",
+          "ipa": "ʃtat"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Bonn ist eine Stadt."
+    },
+    {
+      "id": "kennenlernen-word-4",
+      "type": "card",
+      "prompt": "buchstabieren",
+      "zh": "逐字母拼读",
+      "words": [
+        {
+          "text": "buchstabieren",
+          "zh": "逐字母拼读",
+          "ipa": "buːxʃtaˈbiːʁən"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Kannst du deinen Namen buchstabieren?"
+    },
+    {
+      "id": "kennenlernen-frame",
+      "type": "choice",
+      "prompt": "Name: Mei. Herkunft: China. Wohnort: Köln. Ergänze den Satz.",
+      "zh": "名字 Mei，来自中国，住在科隆。请补全句子。",
+      "options": [
+        {
+          "text": "Köln"
+        },
+        {
+          "text": "China"
+        },
+        {
+          "text": "Mei"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "kennenlernen-frame",
+      "skill": "write",
+      "passage": "Ich komme aus ___.",
+      "feedback": {
+        "de": "„Ich komme aus …“ nennt die Herkunft. Köln ist hier der Wohnort.",
+        "zh": "「Ich komme aus …」表示来自哪里；科隆是现在的居住地。"
+      }
+    },
+    {
+      "id": "kennenlernen-read",
+      "type": "choice",
+      "prompt": "Wo wohnt Hana jetzt?",
+      "zh": "Hana 现在住在哪里？",
+      "options": [
+        {
+          "text": "In Japan."
+        },
+        {
+          "text": "In Leipzig."
+        },
+        {
+          "text": "In Köln."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-read",
+      "sourceId": "kennenlernen-read",
+      "skill": "read",
+      "passage": "Mein Name ist Hana. Ich komme aus Japan. Seit Mai wohne ich in Leipzig.",
+      "feedback": {
+        "de": "„Seit Mai wohne ich in Leipzig“ nennt ihren Wohnort.",
+        "zh": "她说从五月起住在莱比锡。"
+      }
+    },
+    {
+      "id": "kennenlernen-write",
+      "type": "self",
+      "prompt": "Du bist Alex. Du kommst aus Österreich und wohnst in Bremen. Stell dich in zwei oder drei Sätzen vor.",
+      "zh": "你叫 Alex，来自奥地利，住在不来梅。请用两三句话自我介绍。",
+      "solution": "Hallo, ich heiße Alex. Ich komme aus Österreich und wohne in Bremen.",
+      "sourceType": "module-write",
+      "examples": [
+        "Hallo, ich heiße Alex. Ich komme aus Österreich und wohne in Bremen.",
+        "Ich bin Alex. Ich komme aus Österreich. Jetzt wohne ich in Bremen."
+      ],
+      "criteriaZh": [
+        "说出名字",
+        "说出来自哪里",
+        "说出住在哪里"
+      ],
+      "sourceId": "kennenlernen-write",
+      "skill": "write",
+      "criteria": [
+        "Name genannt",
+        "Herkunft genannt",
+        "Wohnort genannt"
+      ]
+    },
+    {
+      "id": "kennenlernen-hear",
+      "type": "listen",
+      "prompt": "Wie schreibt man den Nachnamen?",
+      "zh": "这个姓怎么拼写？",
+      "options": [
+        {
+          "text": "Maier"
+        },
+        {
+          "text": "Meyer"
+        },
+        {
+          "text": "Meier"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/5aa7fab273ab62b731c8aeca210cb2bac04e799f21042a1876ff7be7d46cb2dc.wav",
+        "slow": "medien/lernen/81181817d4cf0ecd7d2477ec94f7a876400b3671899039dd0de381e451ea4aa9.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-k04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Person buchstabiert M–E–I–E–R: Meier.",
+        "zh": "这个人逐字母说出 M–E–I–E–R，所以是 Meier。"
+      },
+      "transcript": [
+        "Mein Nachname ist Meier. Ich buchstabiere: M wie Montag. E wie Essen. I wie Insel. E wie Essen. R wie Radio."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "extra-m01-l03-addressCheck",
+  "title": "Was musst du ändern?",
+  "zh": "哪一项需要改？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m01-l03-addressCheck-1",
+      "type": "choice",
+      "prompt": "Drei erfundene Nachrichten. Vergleiche jede Nachricht mit dem Formular. Wähle das eine Feld, das nicht stimmt.",
+      "zh": "三条虚构的消息。请逐条对照表格，选出唯一填错的一项。",
+      "options": [
+        {
+          "text": "Straße",
+          "zh": "街道"
+        },
+        {
+          "text": "Hausnummer",
+          "zh": "门牌号"
+        },
+        {
+          "text": "Wohnort",
+          "zh": "城市"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was musst du ändern?",
+      "titleZh": "哪一项需要改？",
+      "sourceId": "m01-l03",
+      "skill": "read",
+      "passage": "Ich wohne in der Gartenstraße zwölf in Kiel.",
+      "feedback": {
+        "de": "„Zwölf“ ist 12, nicht 21. Hausnummer: 12.",
+        "zh": "zwölf 是12，不是21。门牌号应为12。"
+      }
+    },
+    {
+      "id": "extra-m01-l03-addressCheck-2",
+      "type": "choice",
+      "prompt": "Drei erfundene Nachrichten. Vergleiche jede Nachricht mit dem Formular. Wähle das eine Feld, das nicht stimmt.",
+      "zh": "三条虚构的消息。请逐条对照表格，选出唯一填错的一项。",
+      "options": [
+        {
+          "text": "Hausnummer",
+          "zh": "门牌号"
+        },
+        {
+          "text": "Wohnort",
+          "zh": "城市"
+        },
+        {
+          "text": "Postleitzahl",
+          "zh": "邮编"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was musst du ändern?",
+      "titleZh": "哪一项需要改？",
+      "sourceId": "m01-l03",
+      "skill": "read",
+      "passage": "Meine Adresse: Parkweg 5, 04109 Leipzig.",
+      "feedback": {
+        "de": "Die Null am Anfang gehört dazu. Postleitzahl: 04109.",
+        "zh": "开头的0不能省略。邮编应为04109。"
+      }
+    },
+    {
+      "id": "extra-m01-l03-addressCheck-3",
+      "type": "choice",
+      "prompt": "Drei erfundene Nachrichten. Vergleiche jede Nachricht mit dem Formular. Wähle das eine Feld, das nicht stimmt.",
+      "zh": "三条虚构的消息。请逐条对照表格，选出唯一填错的一项。",
+      "options": [
+        {
+          "text": "E-Mail",
+          "zh": "电子邮箱"
+        },
+        {
+          "text": "Wohnort",
+          "zh": "城市"
+        },
+        {
+          "text": "Hausnummer",
+          "zh": "门牌号"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was musst du ändern?",
+      "titleZh": "哪一项需要改？",
+      "sourceId": "m01-l03",
+      "skill": "read",
+      "passage": "Meine E-Mail-Adresse: lina Punkt berg at example Punkt org. Ich wohne in Bonn, Marktweg 8.",
+      "feedback": {
+        "de": "Zwischen „lina“ und „berg“ fehlt der Punkt. Richtig: lina.berg@example.org",
+        "zh": "lina 和 berg 之间少了一个点。应为 lina.berg@example.org。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "finder-37",
+  "title": "Im Baumarkt",
+  "zh": "在建材店",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-ak01",
+      "type": "choice",
+      "prompt": "Was kostet eine Dose weiße Wandfarbe?",
+      "options": [
+        {
+          "text": "9 Euro."
+        },
+        {
+          "text": "12 Euro."
+        },
+        {
+          "text": "2 Euro."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Das Schild am Farbregal",
+      "titleZh": "油漆货架上的标签",
+      "sourceId": "alltag-ak01",
+      "skill": "read",
+      "passage": "Weiße Wandfarbe: 2 Liter pro Dose, 12 Euro. Blaue Wandfarbe: 1 Liter pro Dose, 9 Euro.",
+      "feedback": {
+        "de": "Die Dose mit weißer Farbe kostet 12 Euro. Die blaue Farbe kostet 9 Euro.",
+        "zh": "一罐白色墙漆十二欧元。一罐蓝色墙漆九欧元。"
+      }
+    },
+    {
+      "id": "a1-alltag-ak02",
+      "type": "listen",
+      "prompt": "In welchem Gang stehen die Pinsel?",
+      "options": [
+        {
+          "text": "In Gang 13."
+        },
+        {
+          "text": "In Gang 3."
+        },
+        {
+          "text": "In Gang 30."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/2714b1c6ef4ca1041a86d87f0da480b7ddd4594b0595b2154cda22a8ab581a3c.wav",
+        "slow": "medien/lernen/3d2ca099afd9ba03168cf5b0656058315bd97eb81c0a9e601e2fec6a1cde539b.wav"
+      },
+      "sourceType": "finder",
+      "title": "Der richtige Gang",
+      "titleZh": "该去哪条过道？",
+      "sourceId": "alltag-ak02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Pinsel sind in Gang 13. In Gang 30 steht die Farbe.",
+        "zh": "刷子在十三号过道。油漆在三十号过道。"
+      },
+      "transcript": [
+        "Die Pinsel finden Sie in Gang dreizehn. Die Farbe steht in Gang dreißig. An der Kasse können Sie einen Beutel kaufen."
+      ]
+    },
+    {
+      "id": "a1-alltag-ak03",
+      "type": "choice",
+      "prompt": "Wie breit ist das Brett?",
+      "options": [
+        {
+          "text": "5 Zentimeter."
+        },
+        {
+          "text": "80 Zentimeter."
+        },
+        {
+          "text": "20 Zentimeter."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Ein Schild am Holzregal",
+      "titleZh": "木材货架上的标签",
+      "sourceId": "alltag-ak03",
+      "skill": "read",
+      "passage": "Holzbrett: 80 Zentimeter lang, 20 Zentimeter breit. Preis: 5 Euro pro Stück.",
+      "feedback": {
+        "de": "Das Brett ist 20 Zentimeter breit und 80 Zentimeter lang.",
+        "zh": "这块木板宽二十厘米，长八十厘米。"
+      }
+    },
+    {
+      "id": "a1-alltag-ak04",
+      "type": "listen",
+      "prompt": "Wie viele Dosen Farbe kauft die Person?",
+      "options": [
+        {
+          "text": "Zwei Dosen."
+        },
+        {
+          "text": "Eine Dose."
+        },
+        {
+          "text": "Drei Dosen."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/c91df63d370de913dc2ab41a0c3641211e61c9b95bfbcbbf43c313e30517fef6.wav",
+        "slow": "medien/lernen/67d07467f50445578a8a36bbbb61124fff97d3c52ae1f5889d4dc14e1587ec1b.wav"
+      },
+      "sourceType": "finder",
+      "title": "Die Bestellung an der Kasse",
+      "titleZh": "结账时听到的商品数量",
+      "sourceId": "alltag-ak04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Es bleibt bei einer Dose Farbe. Die Zahl drei bezieht sich auf die Pinsel.",
+        "zh": "最后只买一罐油漆。三指的是刷子的数量。"
+      },
+      "transcript": [
+        "Sie haben eine Dose Farbe und drei Pinsel. Möchten Sie noch eine zweite Dose? Nein? Gut, dann bleibt es bei einer Dose."
+      ]
+    },
+    {
+      "id": "a1-alltag-ak05",
+      "type": "text",
+      "prompt": "Ergänzen Sie: Das Brett ist 80 Zentimeter ___.",
+      "answers": [
+        "lang"
+      ],
+      "sourceType": "finder",
+      "title": "Die Länge nennen",
+      "titleZh": "说出长度",
+      "sourceId": "alltag-ak05",
+      "skill": "write",
+      "passage": "Auf dem Zettel steht: „Länge: 80 Zentimeter“. Benutzen Sie das passende Wort zu „Länge“.",
+      "feedback": {
+        "de": "Zu „Länge“ passt „lang“. Für die Breite benutzt man „breit“.",
+        "zh": "Länge（长度）对应 lang（长）。说宽度用 breit（宽）。"
+      }
+    },
+    {
+      "id": "a1-alltag-ak06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wo“.",
+      "options": [
+        {
+          "text": "die Pinsel"
+        },
+        {
+          "text": "Wo"
+        },
+        {
+          "text": "ich"
+        },
+        {
+          "text": "finde"
+        }
+      ],
+      "correct": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          1,
+          3,
+          2,
+          0
+        ]
+      ],
+      "title": "Nach Pinseln fragen",
+      "titleZh": "询问刷子在哪里",
+      "sourceId": "alltag-ak06",
+      "skill": "write",
+      "passage": "Sie suchen Pinsel und möchten wissen, wo sie stehen.",
+      "feedback": {
+        "de": "„Wo finde ich die Pinsel?“ In dieser Frage steht „finde“ direkt nach „Wo“.",
+        "zh": "Wo finde ich die Pinsel?（我在哪里能找到刷子？）动词 finde 紧跟 Wo。"
+      }
+    }
+  ]
+}

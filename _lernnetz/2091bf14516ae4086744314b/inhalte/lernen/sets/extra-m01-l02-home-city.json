@@ -1,0 +1,111 @@
+{
+  "id": "extra-m01-l02-home-city",
+  "title": "Welche Stadt kommt ins Formular?",
+  "zh": "表格里该填哪个城市？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m01-l02-home-city-1",
+      "type": "choice",
+      "prompt": "Im Formular steht „Wohnort“. Welche Stadt trägst du für jede Vorstellung ein?",
+      "zh": "表格里有一栏「现居城市」。根据每段自我介绍，你会填哪个城市？",
+      "options": [
+        {
+          "text": "Aachen",
+          "zh": "亚琛"
+        },
+        {
+          "text": "Kassel",
+          "zh": "卡塞尔"
+        },
+        {
+          "text": "Dresden",
+          "zh": "德累斯顿"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我来自亚琛。现在住在卡塞尔。今天我去德累斯顿看妈妈。",
+      "title": "Welche Stadt kommt ins Formular?",
+      "titleZh": "表格里该填哪个城市？",
+      "sourceId": "m01-l02",
+      "skill": "read",
+      "passage": "Ich komme aus Aachen. Jetzt wohne ich in Kassel. Heute besuche ich meine Mutter in Dresden.",
+      "feedback": {
+        "de": "„Jetzt wohne ich in Kassel“ nennt deinen Wohnort.",
+        "zh": "「Jetzt wohne ich in Kassel」说明你现在住在卡塞尔。"
+      }
+    },
+    {
+      "id": "extra-m01-l02-home-city-2",
+      "type": "choice",
+      "prompt": "Im Formular steht „Wohnort“. Welche Stadt trägst du für jede Vorstellung ein?",
+      "zh": "表格里有一栏「现居城市」。根据每段自我介绍，你会填哪个城市？",
+      "options": [
+        {
+          "text": "Rostock",
+          "zh": "罗斯托克"
+        },
+        {
+          "text": "Hamburg",
+          "zh": "汉堡"
+        },
+        {
+          "text": "Lübeck",
+          "zh": "吕贝克"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "今天我在汉堡。我来自吕贝克，住在罗斯托克。",
+      "title": "Welche Stadt kommt ins Formular?",
+      "titleZh": "表格里该填哪个城市？",
+      "sourceId": "m01-l02",
+      "skill": "read",
+      "passage": "Heute bin ich in Hamburg. Ich komme aus Lübeck und wohne in Rostock.",
+      "feedback": {
+        "de": "„Ich … wohne in Rostock“ nennt deinen Wohnort.",
+        "zh": "「Ich … wohne in Rostock」说明你住在罗斯托克。"
+      }
+    },
+    {
+      "id": "extra-m01-l02-home-city-3",
+      "type": "choice",
+      "prompt": "Im Formular steht „Wohnort“. Welche Stadt trägst du für jede Vorstellung ein?",
+      "zh": "表格里有一栏「现居城市」。根据每段自我介绍，你会填哪个城市？",
+      "options": [
+        {
+          "text": "Essen",
+          "zh": "埃森"
+        },
+        {
+          "text": "Trier",
+          "zh": "特里尔"
+        },
+        {
+          "text": "Mainz",
+          "zh": "美因茨"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我住在美因茨。我的父母住在埃森。我来自特里尔。",
+      "title": "Welche Stadt kommt ins Formular?",
+      "titleZh": "表格里该填哪个城市？",
+      "sourceId": "m01-l02",
+      "skill": "read",
+      "passage": "Ich wohne in Mainz. Meine Eltern wohnen in Essen. Ich komme aus Trier.",
+      "feedback": {
+        "de": "„Ich wohne in Mainz“ nennt deinen eigenen Wohnort.",
+        "zh": "「Ich wohne in Mainz」说明你自己住在美因茨。"
+      }
+    }
+  ]
+}
