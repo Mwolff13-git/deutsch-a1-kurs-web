@@ -1,44 +1,62 @@
 import {contextualIPA} from './v18-word-ipa.js';
 import {contextualGloss} from './v18-word-gloss.js';
+import {bindWordTipDismissal} from '../../modules/study/course-learning-ui.js';
 
 /** One anchored, non-modal word hint at a time. */
 export function wordTips(mount){
   let current=null;
   const close=()=>{
     if(!current)return;
-    current.button.setAttribute('aria-expanded','false');
-    current.button.removeAttribute('aria-controls');
-    current.tip.remove();current=null;
+    const {button,tip,release,onClose}=current;current=null;
+    release();
+    button.setAttribute('aria-expanded','false');
+    button.removeAttribute('aria-controls');
+    tip.remove();onClose?.();
   };
-  const open=(button,spoken,meaning,table=null)=>{
+  const open=(button,spoken,meaning,{table=false,play,onClose}={})=>{
     if(current?.button===button){close();return false;}
     close();
     const holder=button.closest('.gv-tip-shell');
     if(!holder||!mount.contains(holder))return false;
-    const tip=document.createElement('span');tip.className='gv-word-tip';tip.id='gv-word-tip-current';tip.setAttribute('role','status');
+    const tip=document.createElement('span');tip.className='gv-word-tip';tip.id='gv-word-tip-current';
+    tip.setAttribute('role','group');tip.setAttribute('aria-label','Wortdetails · 单词详情');
     const sentence=button.dataset.wordSentence;
     const zh=document.createElement('span');zh.lang='zh-Hans';
     zh.textContent=(table?meaning:contextualGloss(spoken,sentence)||meaning)||'暂无这个词在本句中的释义';
     const de=document.createElement('strong');de.lang='de';de.textContent=button.textContent||spoken;
-    const pronunciation=document.createElement('span');
+    tip.append(de);
     const ipa=contextualIPA(spoken,sentence);
     if(ipa){
+      const pronunciation=document.createElement('span');
       pronunciation.lang='de-fonipa';
-      pronunciation.textContent='/'+ipa+'/';
-    }else{
-      pronunciation.lang='zh-Hans';
-      pronunciation.textContent='暂无音标';
+      pronunciation.textContent='/'+ipa+'/';tip.append(pronunciation);
     }
-    tip.append(de,document.createTextNode(' · '),pronunciation,document.createTextNode(' · '),zh);
-    if(table&&!table.audio){
-      const missing=document.createElement('span');missing.className='gv-tip-no-audio';missing.lang='zh-Hans';
-      missing.append(document.createTextNode(' · 暂无此形式的录音。 '));
+    tip.append(zh);
+    if(play){
+      const audio=document.createElement('button');audio.type='button';audio.className='gv-tip-audio';
+      const label=document.createElement('span');label.lang='de';label.textContent='Anhören';
+      const translated=document.createElement('span');translated.lang='zh-Hans';translated.textContent='播放';
+      audio.append(label,' · ',translated);
+      audio.addEventListener('click',play);
+      tip.append(audio);
+    }else if(table){
+      const missing=document.createElement('span');missing.className='gv-tip-no-audio';
       const deMissing=document.createElement('span');deMissing.lang='de';deMissing.textContent='Keine Aufnahme dieser Form.';
-      missing.append(deMissing);tip.append(missing);
+      const zhMissing=document.createElement('span');zhMissing.lang='zh-Hans';zhMissing.textContent='暂无此形式的录音。';
+      missing.append(deMissing,' · ',zhMissing);tip.append(missing);
     }
     holder.append(tip);
     button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',tip.id);
-    current={button,tip,holder};
+    const viewport=window.visualViewport;
+    const dismiss=bindWordTipDismissal(holder,button,close);
+    window.addEventListener('resize',adjust,{passive:true});
+    viewport?.addEventListener('resize',adjust,{passive:true});
+    viewport?.addEventListener('scroll',adjust,{passive:true});
+    const release=()=>{
+      dismiss();window.removeEventListener('resize',adjust);
+      viewport?.removeEventListener('resize',adjust);viewport?.removeEventListener('scroll',adjust);
+    };
+    current={button,tip,holder,release,onClose};
     adjust();
     return true;
   };
@@ -56,10 +74,5 @@ export function wordTips(mount){
     if(placed.left+shift<left)shift+=left-(placed.left+shift);
     tip.style.setProperty('--gv-tip-shift',shift+'px');
   }
-  window.addEventListener('resize',adjust,{passive:true});
-  window.visualViewport?.addEventListener('resize',adjust,{passive:true});
-  window.visualViewport?.addEventListener('scroll',adjust,{passive:true});
-  mount.addEventListener('keydown',e=>{if(e.key==='Escape'&&current){e.preventDefault();close();}});
-  mount.addEventListener('click',e=>{if(current&&!e.target.closest('.gv-tip-shell'))close();});
   return {open,close};
 }

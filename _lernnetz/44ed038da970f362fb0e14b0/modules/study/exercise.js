@@ -1,3 +1,4 @@
+import {answerResultCopy} from './course-learning-ui.js';
 import {checkAnswer,assessForm,answerFeedback} from './model.js';
 import {node,dual,btn,shuffled,reveal} from './components.js';
 function field(label,zh,tag='input'){
@@ -10,7 +11,10 @@ export function exercise(e,root,{unlocked=true,onResult}){
   const result=node('div',null,'study-area');result.setAttribute('aria-live','polite');
   const answer=typeof e.solution==='string'?e.solution:null;
   function feedback(ok,index){
-    onResult(ok?'correct':'attempted');result.replaceChildren(dual('p',ok?'Richtig.':'Noch nicht richtig.',ok?'答对了。':'还不正确。','feedback'));
+    onResult(ok?'correct':'attempted');
+    const message=dual('p',...answerResultCopy(ok),'feedback');
+    message.dataset.correct=String(ok);
+    result.replaceChildren(message);
     const note=answerFeedback(e,ok,index);
     if(note)result.append(dual('p',typeof note==='string'?note:note.de||'',note.zh,'study-option-feedback'));
     if(e.type==='listen'&&e.transcript){const t=Array.isArray(e.transcript)?e.transcript.join('\n'):e.transcript;result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',t,'study-answer')));}
@@ -18,7 +22,15 @@ export function exercise(e,root,{unlocked=true,onResult}){
   }
   function append(b){b.disabled=lock;controls.push(b);choices.append(b);}
   if(e.type==='choice'||e.type==='listen'&&!e.answers?.length&&!e.fields?.length){
-    for(const [i,o] of shuffled(e.options.map((o,i)=>[i,o])))append(btn(o.text,o.zh,()=>feedback(checkAnswer(e,i),i)));
+    for(const [i,o] of shuffled(e.options.map((o,i)=>[i,o]))){
+      const choice=btn(o.text,o.zh,()=>{
+        const verdict=checkAnswer(e,i);
+        for(const b of controls)b.removeAttribute('data-choice-result');
+        choice.dataset.choiceResult=verdict?'correct':'incorrect';
+        feedback(verdict,i);
+      });
+      append(choice);
+    }
   } else if(e.type==='text'||e.type==='listen'&&e.answers?.length){
     const {parent,control}=field('Antwort','答案');control.autocomplete='off';
     const form=node('form');form.append(parent);const submit=btn('Prüfen','检查',()=>form.requestSubmit());submit.disabled=lock;controls.push(submit);form.append(submit);

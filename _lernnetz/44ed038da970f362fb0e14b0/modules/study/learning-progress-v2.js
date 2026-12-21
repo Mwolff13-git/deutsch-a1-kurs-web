@@ -378,10 +378,10 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     return write(state, 'sequence:' + id, 'null');
   }
 
-  function exportBackup() {
-    const view = snapshot();
+  function exportBackup({include = () => true} = {}) {
+    const view = read().view;
     if (view.warnings.includes('storage')) return {ok: false, reason: 'storage'};
-    const records = [...view.records.values()].sort((a, b) => compareText(a.taskId, b.taskId));
+    const records = [...view.records.values()].filter(include).sort((a, b) => compareText(a.taskId, b.taskId));
     const exportedAt = records.reduce((at, record) => Math.max(at, record.at ?? 0), now());
     const json = JSON.stringify({format, version: schema, exportedAt, records});
     if (byteLength(json) > maxBackupBytes) return {ok: false, reason: 'size'};
@@ -389,14 +389,14 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
       warnings: view.warnings};
   }
 
-  function checkImport(json) {
+  function checkImport(json, include = () => true) {
     const backup = readBackup(json, now() + futureTolerance);
     if (!backup) return {ok: false, reason: 'backup'};
     const state = read();
     if (state.view.warnings.includes('storage')) return {ok: false, reason: 'storage'};
     const incoming = backup.records.filter(record => {
       const current = state.view.records.get(record.taskId);
-      return !current || (record.at ?? -1) > (current.at ?? -1);
+      return include(record) && (!current || (record.at ?? -1) > (current.at ?? -1));
     });
     return {ok: true, exportedAt: backup.exportedAt, total: backup.records.length, changes: incoming.length, incoming, state};
   }
@@ -415,6 +415,23 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
       if (!saved.ok) return saved;
     }
     return {ok: true, changes: preview.changes};
+  }
+
+  // A course+verbs import may need to roll back as a unit. It appends one
+  // ordinary import event, without compacting or migrating existing records.
+  function stageBackup(json, include) {
+    const preview = checkImport(json, include);
+    if (!preview.ok) return preview;
+    const {generation} = preview.state;
+    if (!generation) return {ok: false, reason: 'storage'};
+    if (preview.changes) {
+      const id = 'event:' + token();
+      const key = namespace + generation + ':' + id;
+      if (storage.getItem(key) !== null) return {ok: false, reason: 'changed'};
+      const saved = write(preview.state, id, JSON.stringify(preview.incoming));
+      if (!saved.ok) return saved;
+    }
+    return {ok: true, total: preview.total, changes: preview.changes};
   }
 
   function reset() {
@@ -442,7 +459,7 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
   }
 
   return {snapshot, record, chooseSkill, suggestEntry, startSequence, finishSequence, observeLegacyChange,
-    exportBackup, previewImport, importBackup, reset};
+    exportBackup, previewImport, importBackup, stageBackup, reset};
 }
 
 export const learningResult = (snapshot, id) => snapshot?.records.get(canonicalTaskId(id))?.result ?? 'neu';

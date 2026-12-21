@@ -7,3 +7,10 @@
   min-height:44px; color:#bdeeff; text-decoration:underline; text-underline-offset:.18em;
 }
 .course-verb-links a:focus-visible { outline:2px solid #8ff0d6; outline-offset:3px; }
+
+.course-verbs .verb-progress-settings{margin-block:1rem .6rem;padding-inline:.75rem;border:1px solid var(--course-border);border-radius:var(--course-control-radius);background:var(--course-card)}
+.course-verbs .verb-progress-settings summary{display:list-item;min-block-size:44px;padding-block:.65rem;cursor:pointer;color:var(--course-text)}
+.course-verbs .verb-progress-settings[open]{padding-block-end:.75rem}
+.course-verbs .verb-progress-settings .toolbar{margin-block:.35rem 0}
+.course-verbs .verb-progress-settings .toolbar a{display:inline-flex;flex-wrap:wrap;align-items:center;min-height:44px;gap:.25rem}
+.course-verbs .verb-progress-settings [lang="zh-Hans"]{color:var(--course-muted)}

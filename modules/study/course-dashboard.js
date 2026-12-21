@@ -1,6 +1,6 @@
 import {dual,node,focus,reveal} from './components.js';
 import {courseIcon} from './course-navigation.js';
-import {moduleDefinitions} from './course-dashboard-model.js';
+import {courseModuleVariants,moduleDefinitions} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
 import {examRoute} from './exam-attempt-ui.js';
 import {canon} from './model.js';
@@ -37,7 +37,7 @@ function progressLine(id,count){
   row.dataset.moduleAccent=id;
   const label=stackedCopy(...progressLabels[id]);
   const bar=progressMeter(progressLabels[id],count);
-  const numbers=dual('span',count.done+' / '+count.total+' abgeschlossen',
+  const numbers=dual('span',count.done+' / '+count.total+' bearbeitet',
     '已完成 '+count.done+' / '+count.total,'hint');
   row.append(label,bar,numbers);
   return row;
@@ -45,22 +45,38 @@ function progressLine(id,count){
 function dashboardHeading(de,zh){
   return dual('h2',de,zh,'course-screen-heading');
 }
+export function courseStartResumeCopy(href,module){
+  const kind=href.match(/#(lernweg|ueben)\//)?.[1];
+  if(kind==='ueben'){
+    const action=({
+      hoeren:['Hörübung fortsetzen','继续听力练习'],
+      satzbau:['Satzbauübung fortsetzen','继续句子结构练习'],
+      wortschatz:['Wortschatz weiterlernen','继续学习词汇'],
+    })[module]??['Übung fortsetzen','继续练习'];
+    return {kind,kicker:['FREIES ÜBEN','自由练习'],title:action,action};
+  }
+  if(kind==='lernweg'){
+    const action=['Lernweg fortsetzen','继续学习路径'];
+    return {kind,kicker:['DEIN LERNWEG','学习路径'],title:action,action};
+  }
+  return {kind:null,kicker:['DEIN LERNWEG','学习路径'],title:['Mit dem Lernweg starten','开始学习'],action:['Lernweg öffnen','打开学习路径']};
+}
 export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   const home=node('section',null,'course-home');
   const heading=dashboardHeading('Dein Lernweg','学习路径');heading.classList.add('course-sr');
   const hero=node('section',null,'study-resume course-hero');
   const hasHistory=!!overview?.latest||!!snapshot?.lastPracticed||!!snapshot?.activeSequence;
   const resume=hasHistory?courseResumeTarget(snapshot,catalogue):null;
-  hero.append(dual('p','DEIN LERNWEG','学习路径','course-kicker'),
-    dual('h3',hasHistory?'Weiterlernen':'Mit dem Lernweg starten',hasHistory?'继续学习':'开始学习'));
+  const href=overview?.latest?.href||resume?.href||'#lernweg';
+  const copy=courseStartResumeCopy(href,overview?.latest?.module);
+  hero.append(dual('p',...copy.kicker,'course-kicker'),dual('h3',...copy.title));
   if(overview?.latest){
     const {set,title,titleZh}=overview.latest;
     hero.append(dual('p','Zuletzt: '+(title||set.title),'上次：'+(titleZh||set.zh),'hint'));
   } else if(resume) hero.append(dual('p',...resume.title,'hint'));
   else hero.append(dual('p','Von der ersten Lernkarte zur passenden Übung.','从第一张学习卡开始，再做配套练习。','hint'));
-  if(overview?.counts.get('lernweg')?.done)hero.append(progressLine('lernweg',overview.counts.get('lernweg')));
-  hero.append(makeLink(overview?.latest?.href||resume?.href||'#lernweg',
-    hasHistory?'Fortsetzen':'Lernweg öffnen',hasHistory?'继续学习':'打开学习路径','study-resume-action'));
+  if(copy.kind==='lernweg'&&overview?.counts.get('lernweg')?.done)hero.append(progressLine('lernweg',overview.counts.get('lernweg')));
+  hero.append(makeLink(href,...copy.action,'study-resume-action'));
   const modules=node('div',null,'course-module-grid');
   modules.append(...moduleDefinitions.map(m=>{
     const card=tile(m),count=overview?.counts.get(m.id);
@@ -69,7 +85,8 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   }));
   const destinations=node('div',null,'course-wide-grid');destinations.append(...wide.map(m=>tile(m,'course-wide-tile')));
   home.append(heading,hero,dashboardHeading('Freies Üben','自由练习'),modules,
-    makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'),destinations);
+    makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'),destinations,
+    makeLink('#einstellungen','Einstellungen','设置','course-text-link'));
   page.replaceChildren(home);
   if(move)focus(heading);
 }
@@ -83,7 +100,7 @@ export function renderCourseProgress(page,{overview,move,examState}){
     ring.setAttribute('aria-hidden','true');ring.style.setProperty('--course-done',percent+'%');
     ring.append(node('strong',percent+'%'));
     const text=node('div',null,'course-progress-hero-copy');
-    text.append(progressLine('kurs',count),dual('p','Gezählt sind gelernte Karten, richtige Aufgaben und selbst geprüfte Aufgaben.',
+    text.append(progressLine('kurs',count),dual('p','Als bearbeitet zählen gelernte Karten, richtig gelöste Aufgaben und selbst geprüfte Aufgaben.',
       '统计已学习的卡片、答对的练习和已自查的任务。','hint'));
     chart.append(ring,text);summary.append(chart);
     for(const id of ['lernweg','wortschatz','hoeren','satzbau'])summary.append(progressLine(id,overview.counts.get(id)));
@@ -122,6 +139,7 @@ export function renderCourseModule(page,{id,index,move}){
     input.type='search';field.append(input);
     const result=node('p',null,'hint');result.setAttribute('role','status');
     const groups=node('ul',null,'study-list');
+    const variants=courseModuleVariants(rows);
     function draw(){
       const terms=canon(input.value).split(' ').filter(Boolean);
       const found=rows.filter(row=>{
@@ -138,8 +156,10 @@ export function renderCourseModule(page,{id,index,move}){
         const li=node('li'), set=entries[0].set;
         const ul=node('ul',null,'study-list study-module-items');
         for(const row of entries){
-          const item=node('li'), no=row.index;
-          item.append(makeLink(row.href,row.title||m.label[0]+' '+no,row.titleZh||m.label[1]+' '+no));
+          const item=node('li'), number=variants.get(row.key);
+          const link=makeLink(row.href,row.title||m.label[0],row.titleZh||m.label[1]);
+          if(number)link.append(dual('small','Variante '+number,'第 '+number+' 项','hint course-variant'));
+          item.append(link);
           ul.append(item);
         }
         const box=reveal(set.title,set.zh,ul);
