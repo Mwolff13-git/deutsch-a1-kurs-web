@@ -3,8 +3,8 @@ import {directVerbAssignment} from './skill-network-direct-verb-data.js?v=netz31
 import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
 import {pickBaseZoomTarget,focusNames,authoredRelated} from './skill-network-exact-focus.js?v=netz26';
 import {sequenceFor,searchCourse} from './skill-network-workflow.js?v=netz23';
-import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz33';
-import {findVerbEntries,loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz30';
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz34';
+import {findVerbEntries,loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz34';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz31';
@@ -38,18 +38,23 @@ const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://w
 const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), hitLayer=addSvg(layers,'g',{'aria-hidden':'true'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'}), labelLayer=addSvg(layers,'g',{class:'map-labels','aria-hidden':'true'});
 const lineRefs=[],edgeByHit=new Map(),nodeRefs=new Map(),idByNode=new Map();
 const directVerbLayer=mountDirectVerbs(svg,layers);
-let directVerbs=null,verbFocus=null,highlightedVerb=null,notedSkill=null;
+let directVerbs=null,knownVerbIndex=null,verbFocus=null,highlightedVerb=null,notedSkill=null;
 const directRelated=document.querySelector('#direct-node-cross-links');
 function paintDirectNotes(id){
  if(id===notedSkill)return;notedSkill=id;directRelated.hidden=true;directRelated.replaceChildren();
  if(!id)return;
  const peers=focusedCrossLinks(network,id,authoredRelated(network,id));
- if(!peers.length)return;
+ const studyLinks=verbNodes(knownVerbIndex,id).filter(item=>item.priority);
+ if(!peers.length&&!studyLinks.length)return;
  directRelated.hidden=false;renderBilingual(directRelated,'h3',['Querverbindungen','关联练习']);
  const ul=add(directRelated,'ul');
  for(const peer of peers){
    const li=add(ul,'li'),a=renderBilingual(li,'a',namedNode(peer));a.href='./'+peer.href;
    if(peer.reason)renderBilingual(li,'p',peer.reason);
+ }
+ for(const item of studyLinks){
+   const li=add(ul,'li'),link=renderBilingual(li,'a',item.title);link.href=item.href;link.dataset.reviewedLink=item.id;
+   if(item.reason)renderBilingual(li,'p',item.reason);
  }
 }
 const hasDirectVerbs=id=>Object.hasOwn(directVerbAssignment,id);
@@ -560,7 +565,7 @@ saveContext();
 courseZoom.restore();
 if(courseZoom.isOpen())zoomReadout.classList.add('zoom-course-active');
 if(typeof ResizeObserver==='function')new ResizeObserver(()=>{paintLabels();paintDirectVerbs();}).observe(svg);
-const directVerbReady=loadVerbIndex().then(index=>{directVerbs=verbAssignment(index,directVerbAssignment);paint();return directVerbs;}).catch(()=>null);
+const directVerbReady=loadVerbIndex().then(index=>{knownVerbIndex=index;directVerbs=verbAssignment(index,directVerbAssignment);notedSkill=null;paint();return directVerbs;}).catch(()=>null);
 async function showVerbAtLearningStep(id){
  const parentId=(directVerbs??await directVerbReady)?.byVerb.get(id);
  const parent=byId.get(parentId);

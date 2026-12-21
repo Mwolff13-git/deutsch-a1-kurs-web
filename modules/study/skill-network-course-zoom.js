@@ -1,12 +1,12 @@
-import {loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz30';
-import {verbBacklinks,referenceAt} from './skill-network-reference-zoom.js?v=netz33';
+import {loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz34';
+import {verbBacklinks,referenceAt} from './skill-network-reference-zoom.js?v=netz34';
 import {directVerbAssignment} from './skill-network-direct-verb-data.js?v=netz31';
 import {attachVerbBranches,verbBranches} from './skill-network-verb-tree.js?v=netz30';
 import {authoredRelated} from './skill-network-exact-focus.js?v=netz26';
 import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
-import {entryBranch,hasEntryLinks} from './skill-network-entry-links.js?v=netz28';
+import {entryBranch,hasEntryLinks} from './skill-network-entry-links.js?v=netz34';
 import {directEntryHref} from './skill-network-catalog-model.js?v=netz14';
-import {mountInMap} from './skill-network-course-detail-map.js?v=netz33';
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz34';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
@@ -78,7 +78,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    const action=add(parent,item.href?'a':'button',null,'zoom-branch-node zoom-branch-'+role);
    action.dataset.courseNode=item.id;
    if(item.relation)action.dataset.courseRelation='related';
-   if(role!=='hub'&&(item.relation||item.verbRelation)&&(!item.href||item.kind==='verb'))action.dataset.referenceZoom=item.id;
+   if(role!=='hub'&&(item.relation||item.verbRelation)&&(!item.href||['verb','grammar'].includes(item.kind)))action.dataset.referenceZoom=item.id;
    if(item.type==='entry')action.dataset.catalogueLeaf='';
    if(item.reason)action.setAttribute('aria-label',[...item.title,...item.reason].join(' · '));
    if(parentId)action.dataset.parentNode=parentId;
@@ -128,7 +128,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  }
  function focusReference(id){
    if(!active||!id||id===skillId||id===entryId||id===verbId)return false;
-   const isVerb=id.startsWith('verb:'),isSkill=skills.has(id),isEntry=hasEntryLinks(id);
+   const isVerb=/^(?:verb|grammar):/u.test(id),isSkill=skills.has(id),isEntry=hasEntryLinks(id);
    if(!isVerb&&!isSkill&&!isEntry)return false;
    reverseFrames.push({ids:[...ids],skillId,skillStack:[...skillStack],entryId,entryStack:[...entryStack],verbId,highlight,focus:id});
    verbId=isVerb?id:null;skillId=isSkill?id:null;entryId=isEntry?id:null;
@@ -153,7 +153,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    if(Object.hasOwn(verbRecommendations,n.id)){
      const verbIndex=await loadVerbIndex().catch(()=>null);
      if(!active||version!==serial)return;
-     items.push(...verbNodes(verbIndex,n.id).map(item=>({...item,relation:true,reason:[item.kind==='verb'?'Verbkarte öffnen':'Grammatikübung öffnen',item.kind==='verb'?'打开动词卡':'打开语法练习']})));
+     items.push(...verbNodes(verbIndex,n.id).map(item=>({...item,relation:true,reason:item.reason??[item.kind==='verb'?'Verbkarte öffnen':'Grammatikübung öffnen',item.kind==='verb'?'打开动词卡':'打开语法练习']})));
    }
    const explained=neighbours.filter(p=>p.reason);
    notes.hidden=!explained.length;notes.replaceChildren();
@@ -208,8 +208,8 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    }));
    const center={...card,id:'center-'+card.id,type:'verb-focus'};
    title.textContent=center.title.join(' · ');
-   zoomReadout.textContent='Verb im Mittelpunkt · 动词在中心';
-   setStatus('Verb im Mittelpunkt','动词在中心');
+   const label=card.kind==='grammar'?['Grammatik im Mittelpunkt','语法在中心']:['Verb im Mittelpunkt','动词在中心'];
+   zoomReadout.textContent=label.join(' · ');setStatus(...label);
    button(breadcrumbs,['Eine Ebene zurück','返回上一级'],back);
    if(mode==='list')drawBranch([center],items);
    else inMap.show(center,items,{path:'reverse:'+id});

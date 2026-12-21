@@ -12,7 +12,7 @@ test('the verb being practiced can become the center with original and additiona
  const links=verbBacklinks('verb:bestellen',skills,directVerbAssignment,verbRecommendations,'einkaufen-transfer-marktbestellung');
  assert.deepEqual(links.slice(0,2),[{id:'einkaufen-obst-bestellen',kind:'fixed'},{id:'einkaufen-transfer-marktbestellung',kind:'reference'}]);
  assert.equal(new Set(links.map(x=>x.id)).size,links.length);
- assert.deepEqual(verbBacklinks('grammar:ort-zeit',skills,directVerbAssignment,verbRecommendations),[]);
+ assert.ok(verbBacklinks('grammar:ort-zeit',skills,directVerbAssignment,verbRecommendations).every(x=>x.kind==='reference'));
 });
 test('only a targeted cross reference triggers zoom, not background or outside UI',()=>{
  const n={dataset:{referenceZoom:'verb:bestellen'}},scope={contains:x=>x===n};

@@ -51,7 +51,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    const tag=data.href?'a':'g';
    const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':[...data.title,...(data.reason??[])].join(' · ')+(hub&&!data.href?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
    if(data.relation)g.dataset.courseRelation='related';
-   if(!hub&&(data.relation||data.verbRelation)&&(!data.href||data.kind==='verb'))g.dataset.referenceZoom=data.id;
+   if(!hub&&(data.relation||data.verbRelation)&&(!data.href||['verb','grammar'].includes(data.kind)))g.dataset.referenceZoom=data.id;
    const verb=data.kind==='verb'||data.type==='verb';
    if(verb){g.classList.add('graph-verb');g.dataset.verbKind=data.relation?'reference':'fixed';}
    if(data.type==='entry')g.dataset.catalogueLeaf='';

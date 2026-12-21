@@ -1,7 +1,8 @@
+import {reviewedEntries} from './skill-network-reviewed-round2.js?v=netz34';
 import {entryKey} from './skill-network-catalog-model.js?v=netz14';
 
 // Reviewed links between exact catalogue entries, independent of skill prerequisites.
-export const entryLinks=[
+export const originalEntryLinks=[
  [["a1-m07-l04", "m07-l04-listen"], ["a1-m10-l04", "m10-l04-write"], "Störung verstehen und melden", "听懂故障，再报修", false],
  [["a1-m08-l03", "m08-l03-listen"], ["a1-m11-l04", "m11-l04-write"], "Wetter in einen Plan umsetzen", "根据天气安排活动", false],
  [["a1-m12-l04", "m12-l04-listen"], ["a1-m01-l04", "m01-l04-write"], "Namen buchstabieren und berichtigen", "拼读并更正姓名", false],
@@ -22,13 +23,14 @@ export const entryLinks=[
  [["module-gesundheit", "gesundheit-read"], ["goethe-a1-schreiben-alltag", "r1-bibliothek-abholung"], "Öffnungszeiten verstehen und erfragen", "读懂开放时间，再询问取书条件", false],
  [["pruefungstraining-gruppe-1", "pruefungstraining-gruppe-1-schreiben"], ["pruefungstraining-modell-b", "modell-b-schreiben"], "Privat und formell absagen", "从私人取消短信过渡到正式请假邮件", true],
  ];
+export const entryLinks=[...originalEntryLinks,...reviewedEntries.map(([,priority,a,b,de,zh])=>[a.split('/'),b.split('/'),de,zh,false,priority])];
 const limit=3;
 const neighbours=new Map();
-for(const [a,b,de,zh,review] of entryLinks){
+for(const [a,b,de,zh,review,priority] of entryLinks){
  for(const [source,target] of [[a,b],[b,a]]){
    const key=entryKey(...source);
    const links=neighbours.get(key)??[];
-   links.push({id:entryKey(...target),title:[de,zh],review});
+   links.push({id:entryKey(...target),title:[de,zh],review,...(priority?{priority}:{})});
    neighbours.set(key,links);
  }
 }

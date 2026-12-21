@@ -21,8 +21,8 @@ const entriesBySet=new Map(await Promise.all([...new Set(entryLinks.flatMap(([a,
  const {entries}=await load('sets/'+set.file);
  return [name,nodes.get(name).flatMap(node=>entriesInZoom(node,entries))];
 })));
-test('all 19 reviewed pairs are unique and each endpoint is an exact reachable course leaf',()=>{
- assert.equal(entryLinks.length,19);
+test('all 27 reviewed pairs are unique and each endpoint is an exact reachable course leaf',()=>{
+ assert.equal(entryLinks.length,27);
  const seen=new Set();
  for(const [a,b,de,zh] of entryLinks){
    const k=[a.join('/'),b.join('/')].sort().join('→');

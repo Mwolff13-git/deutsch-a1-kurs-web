@@ -1,8 +1,9 @@
+import {reviewedSkills} from './skill-network-reviewed-round2.js?v=netz34';
 // The course uses a pinned, same-origin copy, not the standalone site.
 const indexURL=new URL('../../verben/catalog-index.json', import.meta.url);
 const slug=/^[\p{L}\p{N}][\p{L}\p{N}-]{0,63}$/u;
 
-export const verbRecommendations=Object.freeze({
+export const originalVerbRecommendations=Object.freeze({
  grundlagen:[['verb','sein'],['verb','heißen']],
  'grundlagen-herkunft':[['verb','kommen'],['grammar','w-fragen']],
  'grundlagen-bitte':[['grammar','bitten'],['verb','helfen']],
@@ -32,6 +33,17 @@ export const verbRecommendations=Object.freeze({
  'zug-gleiswechsel-hoeren':[['verb','aussteigen'],['verb','einsteigen']],
  'zug-nachricht-schreiben':[['verb','schreiben'],['grammar','aussage']],
 });
+
+const reviewedBySkill=new Map();
+const combined=Object.fromEntries(Object.entries(originalVerbRecommendations).map(([id,rows])=>[id,[...rows]]));
+for(const [,priority,source,kind,target,de,zh] of reviewedSkills){
+ const key=kind+':'+target;
+ const rows=combined[source]??(combined[source]=[]);
+ rows.push([kind,target]);
+ const byTarget=reviewedBySkill.get(source)??new Map();
+ byTarget.set(key,{priority,reason:[de,zh]});reviewedBySkill.set(source,byTarget);
+}
+export const verbRecommendations=Object.freeze(combined);
 
 export function parseVerbIndex(raw){
  const items=[],byId=new Map();
@@ -66,7 +78,11 @@ export function loadVerbIndex(){
 }
 export function verbNodes(index,skillId){
  return (Object.hasOwn(verbRecommendations,skillId)?verbRecommendations[skillId]:[])
-   .map(([kind,id])=>index?.byId.get(kind+':'+id)).filter(Boolean);
+   .map(([kind,id])=>{
+     const key=kind+':'+id,item=index?.byId.get(key);
+     const reviewed=reviewedBySkill.get(skillId)?.get(key);
+     return item&&reviewed?{...item,...reviewed}:item;
+   }).filter(Boolean);
 }
 const fold=value=>(value??'').toLowerCase().normalize('NFKC').replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')
  .normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
