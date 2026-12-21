@@ -41,7 +41,10 @@ jobs:
           git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'Temporary generated-file test'
           node tools/kurs-qualitaet.mjs --fix
           test -s "$KURS_QA_BERICHT_DIR/sichere-korrekturen.patch"
-          git diff --exit-code HEAD~1 --
+          # Restored files were untracked relative to the temporary deletion commit.
+          git add -A -- .
+          git diff --cached --exit-code HEAD~1 --
+          git diff --exit-code --
           test -z "$(git ls-files --others --exclude-standard)"
       - name: Prüfberichte in Laufzusammenfassung anzeigen
         if: always()
