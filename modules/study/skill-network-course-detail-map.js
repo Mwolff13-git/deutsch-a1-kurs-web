@@ -24,7 +24,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  const camera=svg(graph,'g',{class:'course-map-camera'}), layer=svg(camera,'g',{class:'course-map-layer'});
  const hints=svg(camera,'text',{class:'course-map-hint',x:18,y:32});
  const pointers=new Map(), priorTabs=new Map();
- let item,children=[],active=false,dx=0,dy=0,distance=0,skip=false,block=0,rootAnchor=null,marked=null,currentPath='';
+ let item,children=[],active=false,dx=0,dy=0,distance=0,pinchOrigin=null,skip=false,block=0,rootAnchor=null,marked=null,currentPath='';
  const poses=new Map();
  const ctx=document.createElement('canvas').getContext('2d');
  function wrap(text,width,lang){
@@ -49,8 +49,9 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  }
  function node(data,p,index,hub=false){
    const tag=data.href?'a':'g';
-   const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':[...data.title,...(data.reason??[])].join(' · ')+(hub?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
+   const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':[...data.title,...(data.reason??[])].join(' · ')+(hub&&!data.href?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
    if(data.relation)g.dataset.courseRelation='related';
+   if(!hub&&(data.relation||data.verbRelation)&&(!data.href||data.kind==='verb'))g.dataset.referenceZoom=data.id;
    const verb=data.kind==='verb'||data.type==='verb';
    if(verb){g.classList.add('graph-verb');g.dataset.verbKind=data.relation?'reference':'fixed';}
    if(data.type==='entry')g.dataset.catalogueLeaf='';
@@ -63,7 +64,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    lines.forEach((l,i)=>svg(g,'text',{x:13,y:4+i*16,class:'course-map-label'+(verb?' graph-verb-label':''),lang:'de'},l));
    zh.forEach((l,i)=>svg(g,'text',{x:13,y:4+(lines.length+i)*16,class:'course-map-label course-map-zh'+(verb?' graph-verb-label graph-verb-zh':''),lang:'zh-Hans'},l));
    const act=e=>{if(e.detail&&Date.now()<block){e.preventDefault();return}
-     if(hub)back();else if(data.href)openEntry();else choose(data.id);};
+     if(data.href)openEntry();else if(hub)back();else choose(data.id);};
    g.addEventListener('click',act);
    g.addEventListener('keydown',e=>{
      if(e.key!==' '&&e.key!=='Enter')return;
@@ -85,9 +86,11 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    const r=graph.getBoundingClientRect();
    if(!r.width||!r.height)return;
    const {root:normal,children:positions}=fanPositions(r.width,r.height,children.length);
-   const root=anchoredRoot(normal,rootAnchor,r.width);
+   const centered=item.type==='verb-focus'||item.centered;
+   const root=centered?{x:Math.round(r.width*.45),y:Math.round(r.height*.41),w:Math.round(r.width*.49)}:anchoredRoot(normal,rootAnchor,r.width);
+   if(centered)for(const [i,p] of positions.entries())p.y=Math.round(r.height*([.13,.65,.81,.27][Math.floor(i/2)]??.81))+(i%2)*5;
    // Preserve an exact zoom pivot; nudge only the children that would cover it.
-   if(rootAnchor)for(const p of positions)if(Math.abs(p.y-root.y)<62&&p.x<root.x+Math.min(root.w,180)+12&&p.x+p.w>root.x-12)
+   if(!centered&&rootAnchor)for(const p of positions)if(Math.abs(p.y-root.y)<62&&p.x<root.x+Math.min(root.w,180)+12&&p.x+p.w>root.x-12)
      p.y+=root.y-p.y+72;
    // Keep staggered children distinct when the anchored hub overlaps several rows.
    for(const [i,p] of positions.entries())for(const q of positions.slice(0,i))
@@ -96,8 +99,9 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    for(const [i,p] of positions.entries()){
      const d=(p.y<root.y?-1:1)*Math.max(16,Math.abs(p.y-root.y)*.57);
      const verb=children[i].kind==='verb'||children[i].type==='verb';
-     const verbEdge=verb?{'data-verb-edge':children[i].relation?'reference':'fixed'}:{};
-     svg(layer,'path',{...verbEdge,class:'course-map-edge'+(children[i].relation?' course-map-related':'')+(verb?' graph-verb-edge':''),d:`M ${root.x} ${root.y} C ${root.x} ${root.y+d}, ${p.x} ${p.y-d}, ${p.x} ${p.y}`,'aria-hidden':'true'});
+     const linkKind=children[i].verbRelation??(verb?(children[i].relation?'reference':'fixed'):null);
+     const verbEdge=linkKind?{'data-verb-edge':linkKind}:{};
+     svg(layer,'path',{...verbEdge,class:'course-map-edge'+(children[i].relation?' course-map-related':'')+(linkKind?' graph-verb-edge':''),d:`M ${root.x} ${root.y} C ${root.x} ${root.y+d}, ${p.x} ${p.y-d}, ${p.x} ${p.y}`,'aria-hidden':'true'});
    }
    node(item,root,0,true);
    children.forEach((child,i)=>node(child,positions[i],i));
@@ -110,7 +114,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    base.setAttribute('aria-hidden',active?'true':'false');
    if(active&&!priorTabs.size)for(const el of base.querySelectorAll('.graph-node')){priorTabs.set(el,el.getAttribute('tabindex'));el.setAttribute('tabindex','-1')}
    if(!active){for(const [el,tab] of priorTabs)el.setAttribute('tabindex',tab??'-1');priorTabs.clear();}
-   if(!active){layer.replaceChildren();hints.textContent='';pointers.clear();distance=0;}
+   if(!active){layer.replaceChildren();hints.textContent='';pointers.clear();distance=0;pinchOrigin=null;}
  }
  function centerFound(id){
    const target=[...layer.querySelectorAll('[data-map-course-node]')].find(n=>n.dataset.mapCourseNode===id);
@@ -147,7 +151,11 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    const p=point(e);
    if(!pointers.size)skip=false;
    pointers.set(e.pointerId,{...p,originX:p.x,originY:p.y});
-   if(pointers.size===2){distance=gap();skip=true;for(const id of pointers.keys())try{graph.setPointerCapture(id)}catch{}}
+   if(pointers.size===2){
+     const [a,b]=pointers.values(),x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+     pinchOrigin={x,y,hit:document.elementFromPoint(x,y)};
+     distance=gap();skip=true;for(const id of pointers.keys())try{graph.setPointerCapture(id)}catch{}
+   }
  });
  graph.addEventListener('pointermove',e=>{
    const last=pointers.get(e.pointerId);
@@ -156,7 +164,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    if(pointers.size===2){
      const [a,b]=pointers.values(), ratio=distance>0?gap()/distance:1;
      if(ratio>1.22||ratio<.82){distance=0;block=Date.now()+420;
-       if(ratio>1)zoomAt({x:(a.x+b.x)/2,y:(a.y+b.y)/2});else back();}
+       if(ratio>1)zoomAt(pinchOrigin??{x:(a.x+b.x)/2,y:(a.y+b.y)/2});else back();}
      return;
    }
    if(distance||pointers.size!==1)return;
@@ -171,7 +179,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  for(const type of ['pointerup','pointercancel','lostpointercapture'])graph.addEventListener(type,e=>{
    if(!pointers.delete(e.pointerId))return;
    if(skip)block=Date.now()+420;
-   if(!pointers.size)distance=0;
+   if(!pointers.size){distance=0;pinchOrigin=null;}
  });
  let lastWheel=0;
  graph.addEventListener('wheel',e=>{
@@ -184,5 +192,8 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  graph.addEventListener('click',e=>{
    if(active&&e.detail&&Date.now()<block){e.preventDefault();e.stopImmediatePropagation()}
  },true);
- return {activeState,show,anchorOf,clear:(message='')=>{layer.replaceChildren();hints.textContent=message;cameraGeometry()},center:()=>{dx=dy=0;rootAnchor=null;if(marked)centerFound(marked);paint()}};
+ function focusNode(id){
+   for(const n of layer.querySelectorAll('[data-map-course-node]'))if(n.dataset.mapCourseNode===id){n.focus({preventScroll:true});break;}
+ }
+ return {activeState,show,anchorOf,focusNode,clear:(message='')=>{layer.replaceChildren();hints.textContent=message;cameraGeometry()},center:()=>{dx=dy=0;rootAnchor=null;if(marked)centerFound(marked);paint()}};
 }

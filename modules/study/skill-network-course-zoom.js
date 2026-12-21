@@ -1,10 +1,12 @@
 import {loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz30';
+import {verbBacklinks,referenceAt} from './skill-network-reference-zoom.js?v=netz33';
+import {directVerbAssignment} from './skill-network-direct-verb-data.js?v=netz31';
 import {attachVerbBranches,verbBranches} from './skill-network-verb-tree.js?v=netz30';
 import {authoredRelated} from './skill-network-exact-focus.js?v=netz26';
 import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
 import {entryBranch,hasEntryLinks} from './skill-network-entry-links.js?v=netz28';
 import {directEntryHref} from './skill-network-catalog-model.js?v=netz14';
-import {mountInMap} from './skill-network-course-detail-map.js?v=netz32';
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz33';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
@@ -23,6 +25,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  const toggle=document.querySelector('#zoom-courses');
  const skills=new Map(network.nodes.filter(n=>n.position).map(n=>[n.id,n]));
  let skillId=null,skillStack=[],entryId=null,entryStack=[],setsById=new Map();
+ let verbId=null,reverseFrames=[],returnFocus=null;
  let tree=null,loading=null,verbPaths=null,active=false,ids=[],serial=0,afterEntry=false,mode='map',highlight=null;
  let stopEdges=()=>{};
  const pending=new Map();
@@ -69,12 +72,13 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    b.addEventListener('click',handler);return b;
  }
  function pathTo(next,{focus=true,anchor=null,found=null}={}){
-   ids=next;entryId=null;entryStack=[];highlight=found;afterEntry=false;save();void draw(focus,anchor);
+   ids=next;entryId=null;entryStack=[];verbId=null;reverseFrames=[];highlight=found;afterEntry=false;save();void draw(focus,anchor);
  }
  function addNode(parent,item,{select=null,role='child',index=0,parentId=''}={}){
    const action=add(parent,item.href?'a':'button',null,'zoom-branch-node zoom-branch-'+role);
    action.dataset.courseNode=item.id;
    if(item.relation)action.dataset.courseRelation='related';
+   if(role!=='hub'&&(item.relation||item.verbRelation)&&(!item.href||item.kind==='verb'))action.dataset.referenceZoom=item.id;
    if(item.type==='entry')action.dataset.catalogueLeaf='';
    if(item.reason)action.setAttribute('aria-label',[...item.title,...item.reason].join(' · '));
    if(parentId)action.dataset.parentNode=parentId;
@@ -98,7 +102,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    surface.dataset.activeBranch=parent.id;
    const root=add(surface,'div',null,'zoom-branch-anchor');
    const hub=addNode(root,parent,{role:'hub',select:back,parentId:path.at(-2)?.id});
-   root.firstElementChild.setAttribute('aria-label',parent.title.join(' · ')+' · Eine Ebene zurück · 返回上一级');
+   if(!parent.href)root.firstElementChild.setAttribute('aria-label',parent.title.join(' · ')+' · Eine Ebene zurück · 返回上一级');
    const list=add(surface,'ul',null,'zoom-branch-children');
    const points=items.map((child,index)=>addNode(add(list,'li'),child,{
      index,parentId:parent.id,select:()=>choose(child.id)
@@ -116,7 +120,22 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    setStatus(...text);
    button(status,['Erneut laden','重新加载'],fn);
  }
+ function finishFocus(){
+   if(!returnFocus)return;
+   const id=returnFocus;returnFocus=null;
+   if(mode==='map')inMap.focusNode(id);
+   else for(const n of canvas.querySelectorAll('[data-course-node]'))if(n.dataset.courseNode===id){n.focus({preventScroll:true});break;}
+ }
+ function focusReference(id){
+   if(!active||!id||id===skillId||id===entryId||id===verbId)return false;
+   const isVerb=id.startsWith('verb:'),isSkill=skills.has(id),isEntry=hasEntryLinks(id);
+   if(!isVerb&&!isSkill&&!isEntry)return false;
+   reverseFrames.push({ids:[...ids],skillId,skillStack:[...skillStack],entryId,entryStack:[...entryStack],verbId,highlight,focus:id});
+   verbId=isVerb?id:null;skillId=isSkill?id:null;entryId=isEntry?id:null;
+   highlight=null;returnFocus=null;afterEntry=false;save();void draw(false);return true;
+ }
  function choose(id,anchor=null){
+   if((verbId||reverseFrames.length)&&focusReference(id))return;
    if(!skillId&&hasEntryLinks(id)){
      if(entryId&&entryId!==id)entryStack.push(entryId);
      entryId=id;afterEntry=false;save();void draw(true,anchor);return;
@@ -127,7 +146,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  }
  async function drawSkill(focus,anchor,version){
    const n=skills.get(skillId), neighbours=focusedCrossLinks(network,n.id,authoredRelated(network,n.id));
-   const item={id:n.id,title:skillName(n)};
+   const item={id:n.id,title:skillName(n),centered:reverseFrames.length>0};
    const items=[{id:'open-'+n.id,title:['Übung öffnen','打开练习'],href:'./'+n.href},...neighbours.map(p=>({
      id:p.id,title:skillName(p),relation:true,reason:p.reason
    }))];
@@ -151,6 +170,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    setStatus('Lernschritt im Fokus','学习步骤');
    button(breadcrumbs,['Zum selben Knoten im Netz','在学习网络中查看此节点'],switchView);
    if(mode==='list')drawBranch([item],items);else inMap.show(item,items,{path:'skill:'+n.id,anchor,focus});
+   finishFocus();
  }
  async function drawEntry(id,version,focus,anchor){
    await load();
@@ -160,6 +180,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    if(!active||version!==serial)return;
    if(!entry)throw Error('Missing linked exercise');
    const {item,items}=entryBranch({id,title:[entry.prompt,entry.zh||set.zh||'课程练习'],href:directEntryHref(set,entry)});
+   item.centered=reverseFrames.length>0;
    title.textContent=item.title.join(' · ');
    zoomReadout.textContent='Aufgabe im Fokus · 练习详情';
    setStatus('Aufgabe im Fokus','练习详情');
@@ -172,6 +193,27 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
      drawBranch([item],items);
      if(focus)canvas.querySelector('a')?.focus({preventScroll:true});
    }else inMap.show(item,items,{path:'entry:'+id,anchor,highlight:items[0].id,focus});
+   finishFocus();
+ }
+ async function drawVerb(id,version){
+   const index=await loadVerbIndex();
+   if(!active||version!==serial)return;
+   const card=index.byId.get(id);
+   if(!card)throw Error('Unknown verb');
+   const origin=reverseFrames.at(-1)?.skillId;
+   const items=verbBacklinks(id,skills,directVerbAssignment,verbRecommendations,origin).map(link=>({
+     id:link.id,title:skillName(skills.get(link.id)),
+     verbRelation:link.kind,relation:link.kind==='reference',
+     reason:link.kind==='fixed'?['Fest zugeordnet','固定关联']:['Querverweis','补充关联']
+   }));
+   const center={...card,id:'center-'+card.id,type:'verb-focus'};
+   title.textContent=center.title.join(' · ');
+   zoomReadout.textContent='Verb im Mittelpunkt · 动词在中心';
+   setStatus('Verb im Mittelpunkt','动词在中心');
+   button(breadcrumbs,['Eine Ebene zurück','返回上一级'],back);
+   if(mode==='list')drawBranch([center],items);
+   else inMap.show(center,items,{path:'reverse:'+id});
+   finishFocus();
  }
  async function draw(focus=false,anchor=null){
    const version=++serial;
@@ -182,6 +224,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    if(skillId){void drawSkill(focus,anchor,version);return;}
    notes.hidden=true;notes.replaceChildren();
    try{
+     if(verbId){await drawVerb(verbId,version);return;}
      if(entryId){if(mode==='map')inMap.clear('Aufgabe lädt … · 正在加载练习…');await drawEntry(entryId,version,focus,anchor);return;}
      const root=await load();
      if(!active||version!==serial)return;
@@ -203,6 +246,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
        items=entriesInZoom(item,entries).map(entry=>hasEntryLinks(entry.id)?{...entry,href:null}:entry);
      }
      if(mode==='list')drawBranch(path,items);else inMap.show(item,items,{path:JSON.stringify(ids),anchor,highlight,focus});
+     finishFocus();
      if(!items.length)setStatus('Keine Einträge in diesem Bereich.','此区域没有条目。');
    }catch{
      if(active&&version===serial&&mode==='map'){inMap.clear();zoomReadout.textContent='Inhalte konnten nicht geladen werden. + zum Neuladen. · 加载失败，按 + 重试。';}
@@ -223,9 +267,14 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  function close(){
    if(!active)return;
    active=false;serial++;stopEdges();showMode();notes.hidden=true;notes.replaceChildren();
-   ids=[];highlight=null;entryId=null;entryStack=[];skillId=null;skillStack=[];afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
+   ids=[];highlight=null;entryId=null;entryStack=[];skillId=null;skillStack=[];verbId=null;reverseFrames=[];returnFocus=null;afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
  function back(){
+   const previous=reverseFrames.pop();
+   if(previous){
+     ({ids,skillId,skillStack,entryId,entryStack,verbId,highlight}=previous);
+     returnFocus=previous.focus;afterEntry=false;save();void draw(false);return;
+   }
    if(entryId){
      const previous=entryId;
      entryId=entryStack.pop()??null;highlight=entryId?null:previous;
@@ -233,8 +282,12 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    }
    if(skillId&&skillStack.length){skillId=skillStack.pop();save();void draw();}else if(ids.length)pathTo(ids.slice(0,-1));else close();}
  function zoomAt(point){
-   // In an exact skill, only explicit activation may follow an optional relation.
-   if(!active||skillId||entryId)return;
+   if(!active)return;
+   if(skillId||entryId||verbId){
+     const scope=mode==='map'?graph:canvas;
+     const hit=point?(point.hit??document.elementFromPoint(point.x,point.y)):document.activeElement;
+     focusReference(referenceAt(hit,scope));return;
+   }
    if(mode==='map'){
      const points=[...graph.querySelectorAll('[data-map-course-child]')].filter(n=>n.dataset.mapCourseChild);
      if(!points.length){
@@ -242,7 +295,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
        return;
      }
      const r=graph.getBoundingClientRect(), x=point?.x??r.left+r.width/2,y=point?.y??r.top+r.height/2;
-     const target=document.elementFromPoint(x,y);
+     const target=point?.hit??document.elementFromPoint(x,y);
      const focus=document.activeElement?.closest('[data-map-course-child]'), at=target?.closest('[data-map-course-child]');
      if(graph.querySelector('[data-catalogue-leaf]')){
        const leaf=point?at:(points.includes(focus)?focus:at);
@@ -275,6 +328,13 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    wheelFrame=e.timeStamp; if(e.deltaY<0)zoomAt({x:e.clientX,y:e.clientY});else back();
  },{passive:false});
  let wheelFrame=0,touch=null,blockClickUntil=0;
+ function zoomReferenceKey(e,scope){
+   if(e.key!=='+'&&e.key!=='Add')return;
+   const id=referenceAt(e.target,scope);
+   if(id&&focusReference(id)){e.preventDefault();e.stopPropagation();}
+ }
+ graph.addEventListener('keydown',e=>zoomReferenceKey(e,graph));
+ canvas.addEventListener('keydown',e=>zoomReferenceKey(e,canvas));
  const pair=e=>[...e.touches].slice(0,2);
  const span=([a,b])=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
  canvas.addEventListener('touchstart',e=>{if(e.touches.length===2){
@@ -315,7 +375,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  function reveal(path,id){
    if(!active){open(null,path,{found:id});return;}
    if(mode!=='map'){mode='map';showMode();}
-   skillId=null;skillStack=[];pathTo(path,{found:id});
+   skillId=null;skillStack=[];verbId=null;reverseFrames=[];pathTo(path,{found:id});
  }
  return {open,openSkill,close,back,zoomAt,restore,switchView,reveal,revealVerb,listVerbBranches:async()=>verbBranches(await ensureVerbPaths()),currentSkill:()=>skillId,currentGroup:()=>skills.get(skillId)?.group??ids[0]??null,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
 }
