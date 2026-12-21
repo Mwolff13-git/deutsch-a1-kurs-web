@@ -19,7 +19,7 @@ export function verbAssignment(index,assignments){
 export function verbFan(anchor,width,height,count){
  if(!count||width<100||height<100||anchor.x<0||anchor.x>width||anchor.y<0||anchor.y>height)return [];
  const rows=Math.ceil(count/2),direction=height-anchor.y>=anchor.y?1:-1;
- const candidates=[54,106,158,-54,-106,-158].map(y=>Math.round(anchor.y+y*direction)).filter(y=>y>=20&&y+22<=height);
+ const candidates=[54,106,158,-54,-106,-158].map(y=>Math.round(anchor.y+y*direction)).filter(y=>y>=20&&y+31<=height);
  const heights=candidates.length>=rows?candidates:[28,80,132].map(y=>Math.min(height-26,y));
  const center=Math.max(width*.32,Math.min(width*.68,anchor.x));
  const separation=Math.max(86,Math.min(166,width*.4));
@@ -56,15 +56,17 @@ export function mountDirectVerbs(svg,base){
    if(!layout.length){clear();return 0;}
    if(current!==id){
      layer.replaceChildren();layer.dataset.verbParent=id;current=id;
+     const lines=append(layer,'g',{'aria-hidden':true});
+     const nodes=append(layer,'g');
      items=cards.map(card=>{
-       const a=append(layer,'a',{href:card.href,tabindex:0,'data-direct-verb':card.id,'aria-label':card.title.join(' · '),class:'direct-verb-node'});
+       const a=append(nodes,'a',{href:card.href,tabindex:0,'data-direct-verb':card.id,'data-verb-kind':'fixed','aria-label':[...card.title,'Fest zugeordnet','固定关联'].join(' · '),class:'direct-verb-node graph-verb'});
        append(a,'title',{},card.title.join(' · '));
-       const line=append(a,'line',{class:'direct-verb-link','aria-hidden':true});
+       const line=append(lines,'line',{class:'direct-verb-link graph-verb-edge','data-verb-edge':'fixed'});
        const group=append(a,'g');
-       const hit=append(group,'rect',{x:-13,y:-20,height:42,rx:5,class:'direct-verb-hit'});
-       append(group,'circle',{r:7,class:'direct-verb-dot'});
-       const de=append(group,'text',{x:12,y:-1,lang:'de',class:'direct-verb-de'});
-       const zh=append(group,'text',{x:12,y:14,lang:'zh-Hans',class:'direct-verb-zh'});
+       const hit=append(group,'rect',{x:-13,y:-13,height:44,rx:5,class:'direct-verb-hit graph-verb-hit'});
+       append(group,'circle',{r:6,class:'direct-verb-dot graph-verb-dot'});
+       const de=append(group,'text',{x:12,y:4,lang:'de',class:'direct-verb-de graph-verb-label'});
+       const zh=append(group,'text',{x:12,y:20,lang:'zh-Hans',class:'direct-verb-zh graph-verb-label graph-verb-zh'});
        return {a,line,group,hit,de,zh,card};
      });
    }

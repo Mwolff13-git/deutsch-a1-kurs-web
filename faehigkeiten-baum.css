@@ -224,10 +224,16 @@ svg:active{cursor:grabbing}
 .verb-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr);gap:.35rem;align-items:stretch}
 .verb-search-row:not(.verb-search-map){grid-template-columns:minmax(0,1fr)}
 
-.direct-verb-link{stroke:#86efd3;stroke-width:1.35;opacity:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* The same glyph is used in the base graph and the focused branch. */
+#graph .graph-verb .graph-verb-dot{fill:#86efd3;stroke:#182239;stroke-width:2}
+#graph .graph-verb .graph-verb-label{font:650 14px system-ui;fill:#f1f6ff;paint-order:stroke;stroke:#182239;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+#graph .graph-verb .graph-verb-zh{font:550 12px system-ui;fill:#c5e6e0}
+#graph .graph-verb .graph-verb-hit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+#graph .graph-verb:focus-visible .graph-verb-dot,#graph .graph-verb:hover .graph-verb-dot,#graph .graph-verb.direct-verb-found .graph-verb-dot,#graph .graph-verb.course-map-found .graph-verb-dot{stroke:#f1fff8;stroke-width:2.5}
+#graph .graph-verb-edge{fill:none;stroke:#86efd3;stroke-width:1.35;opacity:.8;pointer-events:none;vector-effect:non-scaling-stroke}
+#graph .graph-verb-edge[data-verb-edge="reference"]{stroke-dasharray:6 5}
+#graph .graph-verb-edge[data-verb-edge="fixed"]{stroke-dasharray:none}
 .direct-verb-node{cursor:pointer;text-decoration:none}
-.direct-verb-hit{fill:#152b34;stroke:#4b827f;stroke-width:.7;opacity:.96}
-.direct-verb-dot{fill:#86efd3;stroke:#142132;stroke-width:1.4}
-.direct-verb-node:focus-visible .direct-verb-hit,.direct-verb-node:hover .direct-verb-hit,.direct-verb-found .direct-verb-hit{stroke:#e2fff5;stroke-width:2}
-.direct-verb-node .direct-verb-de{font:700 14px system-ui;fill:#f0fffa;pointer-events:none}
-.direct-verb-node .direct-verb-zh{font:550 12px system-ui;fill:#bde8de;pointer-events:none}
+.key-verb-fixed,.key-verb-reference{border-top:2px solid #86efd3}
+.key-verb-reference{border-top-style:dashed}

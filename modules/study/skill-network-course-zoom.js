@@ -4,7 +4,7 @@ import {authoredRelated} from './skill-network-exact-focus.js?v=netz26';
 import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
 import {entryBranch,hasEntryLinks} from './skill-network-entry-links.js?v=netz28';
 import {directEntryHref} from './skill-network-catalog-model.js?v=netz14';
-import {mountInMap} from './skill-network-course-detail-map.js?v=netz28';
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz32';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';

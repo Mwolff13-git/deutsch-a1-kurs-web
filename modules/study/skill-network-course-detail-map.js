@@ -51,15 +51,17 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    const tag=data.href?'a':'g';
    const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':[...data.title,...(data.reason??[])].join(' · ')+(hub?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
    if(data.relation)g.dataset.courseRelation='related';
+   const verb=data.kind==='verb'||data.type==='verb';
+   if(verb){g.classList.add('graph-verb');g.dataset.verbKind=data.relation?'reference':'fixed';}
    if(data.type==='entry')g.dataset.catalogueLeaf='';
    if(data.id===marked)g.classList.add('course-map-found');
    if(data.href)g.setAttribute('href',data.href);else g.dataset.mapCourseChild=hub?'':data.id;
    const lines=wrap(data.title[0],p.w,'de'),zh=wrap(data.title[1]??'',p.w,'zh-Hans');
    const right=p.w+15, height=Math.max(44,22+16*(lines.length+zh.length-1));
-   svg(g,'rect',{x:-13,y:-18,width:right+10,height,rx:5,class:'course-map-hit'});
-   svg(g,'circle',{r:hub?9:6,fill:hub?'#a7dbff':colours[index%4],class:'course-map-dot'});
-   lines.forEach((l,i)=>svg(g,'text',{x:13,y:4+i*16,class:'course-map-label',lang:'de'},l));
-   zh.forEach((l,i)=>svg(g,'text',{x:13,y:4+(lines.length+i)*16,class:'course-map-label course-map-zh',lang:'zh-Hans'},l));
+   svg(g,'rect',{x:-13,y:-18,width:right+10,height,rx:5,class:'course-map-hit'+(verb?' graph-verb-hit':'')});
+   svg(g,'circle',{r:hub?9:6,fill:hub?'#a7dbff':colours[index%4],class:'course-map-dot'+(verb?' graph-verb-dot':'')});
+   lines.forEach((l,i)=>svg(g,'text',{x:13,y:4+i*16,class:'course-map-label'+(verb?' graph-verb-label':''),lang:'de'},l));
+   zh.forEach((l,i)=>svg(g,'text',{x:13,y:4+(lines.length+i)*16,class:'course-map-label course-map-zh'+(verb?' graph-verb-label graph-verb-zh':''),lang:'zh-Hans'},l));
    const act=e=>{if(e.detail&&Date.now()<block){e.preventDefault();return}
      if(hub)back();else if(data.href)openEntry();else choose(data.id);};
    g.addEventListener('click',act);
@@ -93,7 +95,9 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    layer.replaceChildren();hints.textContent='';
    for(const [i,p] of positions.entries()){
      const d=(p.y<root.y?-1:1)*Math.max(16,Math.abs(p.y-root.y)*.57);
-     svg(layer,'path',{class:'course-map-edge'+(children[i].relation?' course-map-related':''),d:`M ${root.x} ${root.y} C ${root.x} ${root.y+d}, ${p.x} ${p.y-d}, ${p.x} ${p.y}`,'aria-hidden':'true'});
+     const verb=children[i].kind==='verb'||children[i].type==='verb';
+     const verbEdge=verb?{'data-verb-edge':children[i].relation?'reference':'fixed'}:{};
+     svg(layer,'path',{...verbEdge,class:'course-map-edge'+(children[i].relation?' course-map-related':'')+(verb?' graph-verb-edge':''),d:`M ${root.x} ${root.y} C ${root.x} ${root.y+d}, ${p.x} ${p.y-d}, ${p.x} ${p.y}`,'aria-hidden':'true'});
    }
    node(item,root,0,true);
    children.forEach((child,i)=>node(child,positions[i],i));
