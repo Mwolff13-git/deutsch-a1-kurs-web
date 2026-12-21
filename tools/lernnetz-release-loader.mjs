@@ -3,7 +3,7 @@ export async function loadRelease(version, base, browser = window, importModule 
   const retryParam = 'lernnetz-neu';
   const current = new URL(location.href);
   const retried = current.searchParams.has(retryParam);
-  const snapshot = new URL('_lernnetz/' + version + '/', base);
+  const guarded = Boolean(document.querySelector('[data-exam-shield]'));
   let recovering = false;
 
   function reload() {
@@ -15,6 +15,7 @@ export async function loadRelease(version, base, browser = window, importModule 
   function recover() {
     if (recovering) return;
     recovering = true;
+    if (guarded) document.body.setAttribute('data-exam-blocked', '');
     if (!retried) {
       reload();
       return;
@@ -53,28 +54,42 @@ export async function loadRelease(version, base, browser = window, importModule 
     });
   }
 
-  async function checkVersion() {
-    const response = await browser.fetch(new URL('lernnetz-release.json', base), {
-      cache: 'no-store', credentials: 'same-origin', redirect: 'error',
-    });
-    if (!response.ok || (await response.json()).version !== version) {
-      throw Error('Lernnetz release mismatch');
-    }
-  }
-
   browser.addEventListener('lernnetz-release-unavailable', recover);
   try {
-    await checkVersion();
-    for (const link of document.querySelectorAll('[data-release-style]')) {
-      if (!link.sheet) throw Error('Lernnetz stylesheet unavailable');
+    // HTML already names its immutable version. The mutable deployment pointer
+    // is diagnostic only: do not gate a coherent cached document on it.
+    if (!/^[a-f0-9]{24}$/.test(version) || base.origin !== current.origin) {
+      throw Error('Invalid Lernnetz release');
     }
-    if (retried) {
-      current.searchParams.delete(retryParam);
-      history.replaceState(history.state, '', current.href);
+    const snapshot = new URL('_lernnetz/' + version + '/', base);
+    function releaseAsset(path) {
+      if (typeof path !== 'string' || !path.split('/').every(part =>
+        /^[a-zA-Z0-9_.-]+$/.test(part) && part !== '.' && part !== '..')) {
+        throw Error('Invalid Lernnetz asset path');
+      }
+      return new URL(path, snapshot).href;
     }
-    for (const entry of document.querySelectorAll('[data-release-script]')) {
-      const url = new URL(entry.dataset.releaseScript, snapshot).href;
-      if (entry.type === 'application/lernnetz-module') {
+    const styles = [...document.querySelectorAll('[data-release-style]')];
+    if (!styles.length || styles.some(link => !link.sheet ||
+      link.href !== releaseAsset(link.dataset.releaseStyle))) {
+      throw Error('Lernnetz stylesheet unavailable or mismatched');
+    }
+    const moduleType = 'application/lernnetz-module';
+    const classicType = 'application/lernnetz-script';
+    const entries = [...document.querySelectorAll('[data-release-script]')];
+    const first = entries[0];
+    if (!first || (guarded && (first.type !== moduleType ||
+      first.dataset.releaseScript !== 'modules/study/exam-page-shield.js'))) {
+      throw Error('Mandatory Lernnetz entry unavailable');
+    }
+    const scripts = entries.map(entry => {
+      if (entry.type !== moduleType && entry.type !== classicType) {
+        throw Error('Invalid Lernnetz entry type');
+      }
+      return {type: entry.type, url: releaseAsset(entry.dataset.releaseScript)};
+    });
+    for (const {type, url} of scripts) {
+      if (type === moduleType) {
         const loaded = await importModule(url);
         await loaded.startup;
       } else {
@@ -82,9 +97,12 @@ export async function loadRelease(version, base, browser = window, importModule 
       }
       if (recovering) return;
     }
-    browser.addEventListener('pageshow', event => {
-      if (event.persisted) void checkVersion().catch(recover);
-    });
+    if (retried) {
+      current.searchParams.delete(retryParam);
+      try { history.replaceState(history.state, '', current.href); } catch { /* optional URL cleanup */ }
+    }
+    // On a bfcache restore, retain the document and its pinned dependencies;
+    // the exam shield owns its own pageshow/focus/storage revalidation.
   } catch {
     recover();
   }

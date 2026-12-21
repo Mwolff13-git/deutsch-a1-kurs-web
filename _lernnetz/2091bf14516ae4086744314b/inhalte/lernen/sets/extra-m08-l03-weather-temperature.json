@@ -1,0 +1,111 @@
+{
+  "id": "extra-m08-l03-weather-temperature",
+  "title": "Wo ist es wärmer?",
+  "zh": "哪里更暖和？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m08-l03-weather-temperature-1",
+      "type": "choice",
+      "prompt": "Vergleiche die Temperaturen am Nachmittag. Die drei Vorhersagen sind unabhängig voneinander.",
+      "zh": "比较下午的气温。三份天气预报互不相关。",
+      "options": [
+        {
+          "text": "In Bonn",
+          "zh": "波恩更暖和"
+        },
+        {
+          "text": "In Kiel",
+          "zh": "基尔更暖和"
+        },
+        {
+          "text": "In beiden Städten ist es gleich warm",
+          "zh": "两座城市一样暖和"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "波恩18度，下雨。基尔15度，晴。",
+      "title": "Wo ist es wärmer?",
+      "titleZh": "哪里更暖和？",
+      "sourceId": "m08-l03",
+      "skill": "read",
+      "passage": "Bonn: 18 Grad, Regen. Kiel: 15 Grad, Sonne.",
+      "feedback": {
+        "de": "In Bonn sind es 18 Grad. Das sind 3 Grad mehr als in Kiel.",
+        "zh": "波恩18度，比基尔高3度。"
+      }
+    },
+    {
+      "id": "extra-m08-l03-weather-temperature-2",
+      "type": "choice",
+      "prompt": "Vergleiche die Temperaturen am Nachmittag. Die drei Vorhersagen sind unabhängig voneinander.",
+      "zh": "比较下午的气温。三份天气预报互不相关。",
+      "options": [
+        {
+          "text": "In Bonn",
+          "zh": "波恩更暖和"
+        },
+        {
+          "text": "In Kiel",
+          "zh": "基尔更暖和"
+        },
+        {
+          "text": "In beiden Städten ist es gleich warm",
+          "zh": "两座城市一样暖和"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "波恩14度，晴。基尔17度，多云。",
+      "title": "Wo ist es wärmer?",
+      "titleZh": "哪里更暖和？",
+      "sourceId": "m08-l03",
+      "skill": "read",
+      "passage": "Bonn: 14 Grad, Sonne. Kiel: 17 Grad, Wolken.",
+      "feedback": {
+        "de": "In Kiel sind es 17 Grad. Das sind 3 Grad mehr als in Bonn.",
+        "zh": "基尔17度，比波恩高3度。"
+      }
+    },
+    {
+      "id": "extra-m08-l03-weather-temperature-3",
+      "type": "choice",
+      "prompt": "Vergleiche die Temperaturen am Nachmittag. Die drei Vorhersagen sind unabhängig voneinander.",
+      "zh": "比较下午的气温。三份天气预报互不相关。",
+      "options": [
+        {
+          "text": "In Bonn",
+          "zh": "波恩更暖和"
+        },
+        {
+          "text": "In Kiel",
+          "zh": "基尔更暖和"
+        },
+        {
+          "text": "In beiden Städten ist es gleich warm",
+          "zh": "两座城市一样暖和"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "波恩16度，晴。基尔16度，下雨。",
+      "title": "Wo ist es wärmer?",
+      "titleZh": "哪里更暖和？",
+      "sourceId": "m08-l03",
+      "skill": "read",
+      "passage": "Bonn: 16 Grad, Sonne. Kiel: 16 Grad, Regen.",
+      "feedback": {
+        "de": "In beiden Städten sind es 16 Grad. Das Wetter ist verschieden, die Temperatur ist gleich.",
+        "zh": "两地都是16度。天气不同，气温相同。"
+      }
+    }
+  ]
+}

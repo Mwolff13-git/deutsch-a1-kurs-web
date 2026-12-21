@@ -82,7 +82,16 @@ for (const [file, {template}] of pages) include(file, template);
 include('release-loader', loader);
 const version = digest.digest('hex').slice(0, 24);
 const manifestFile = 'lernnetz-release.json';
-const manifest = JSON.stringify({version}) + '\n';
+const versionName = /^[a-f0-9]{24}$/;
+const deployed = await read(manifestFile).then(data => JSON.parse(data), () => null).catch(() => null);
+const snapshots = await readdir(new URL(namespace + '/', root), {withFileTypes: true})
+  .catch(error => { if (error.code === 'ENOENT') return []; throw error; });
+const existing = new Set(snapshots.filter(entry => entry.isDirectory() && versionName.test(entry.name))
+  .map(entry => entry.name));
+const predecessor = deployed?.version === version ? deployed.previous : deployed?.version;
+const previous = typeof predecessor === 'string' && predecessor !== version
+  && versionName.test(predecessor) && existing.has(predecessor) ? predecessor : null;
+const manifest = JSON.stringify(previous ? {version, previous} : {version}) + '\n';
 
 for (const [page, {prefix, template}] of pages) {
   const bootstrap = `<!-- lernnetz-release:start -->\n<script type="module">\nconst loadRelease = ${loader};\n`
@@ -103,12 +112,13 @@ async function save(file, data) {
 }
 
 const canonical = new Set([...entryPages, manifestFile]);
-const previous = await read(manifestFile).then(data => JSON.parse(data).version).catch(() => null);
 for (const [file, data] of files) {
   if (!canonical.has(file)) await save(`${namespace}/${version}/${file}`, data);
 }
 for (const file of canonical) await save(file, files.get(file));
-if (!check && typeof previous === 'string' && /^[a-f0-9]{24}$/.test(previous) && previous !== version) {
-  await rm(new URL(`${namespace}/${previous}/`, root), {recursive: true, force: true});
+for (const id of existing) {
+  if (id === version || id === previous) continue;
+  if (check) throw Error(`Stale release snapshot: ${id}`);
+  await rm(new URL(`${namespace}/${id}/`, root), {recursive: true, force: true});
 }
 console.log(`Lernnetz ${version} (${check ? 'verified' : 'generated'})`);

@@ -1,0 +1,108 @@
+{
+  "id": "extra-m01-l02-profile-gap",
+  "title": "Welche Information fehlt?",
+  "zh": "还缺什么信息？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m01-l02-profile-gap-1",
+      "type": "choice",
+      "prompt": "Drei erfundene Personen stellen sich vor. Welche Information fehlt jeweils: Herkunft, Wohnort oder Sprachen? Wähle die passende Frage.",
+      "zh": "三位虚构人物在做自我介绍。每段介绍缺少哪方面的信息：来自哪里、现在住在哪里，还是会说什么语言？请选择合适的问题。",
+      "options": [
+        {
+          "text": "Wo wohnen Sie jetzt?",
+          "zh": "您现在住在哪里？"
+        },
+        {
+          "text": "Woher kommen Sie?",
+          "zh": "您来自哪里？"
+        },
+        {
+          "text": "Welche Sprachen sprechen Sie?",
+          "zh": "您会说哪些语言？"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Information fehlt?",
+      "titleZh": "还缺什么信息？",
+      "sourceId": "m01-l02",
+      "skill": "read",
+      "passage": "Ich wohne jetzt in Bonn. Ich spreche Chinesisch.",
+      "feedback": {
+        "de": "„Ich wohne jetzt in Bonn“ nennt den Wohnort. „Ich spreche Chinesisch“ nennt eine Sprache, nicht die Herkunft.",
+        "zh": "“Ich wohne jetzt in Bonn”说的是现居地。“Ich spreche Chinesisch”说的是会说的语言，不是来自哪里。"
+      }
+    },
+    {
+      "id": "extra-m01-l02-profile-gap-2",
+      "type": "choice",
+      "prompt": "Drei erfundene Personen stellen sich vor. Welche Information fehlt jeweils: Herkunft, Wohnort oder Sprachen? Wähle die passende Frage.",
+      "zh": "三位虚构人物在做自我介绍。每段介绍缺少哪方面的信息：来自哪里、现在住在哪里，还是会说什么语言？请选择合适的问题。",
+      "options": [
+        {
+          "text": "Woher kommen Sie?",
+          "zh": "您来自哪里？"
+        },
+        {
+          "text": "Welche Sprachen sprechen Sie?",
+          "zh": "您会说哪些语言？"
+        },
+        {
+          "text": "Wo wohnen Sie jetzt?",
+          "zh": "您现在住在哪里？"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Information fehlt?",
+      "titleZh": "还缺什么信息？",
+      "sourceId": "m01-l02",
+      "skill": "read",
+      "passage": "Ich komme aus Italien. Ich spreche Deutsch.",
+      "feedback": {
+        "de": "„Ich komme aus Italien“ nennt die Herkunft, nicht den heutigen Wohnort.",
+        "zh": "“Ich komme aus Italien”说的是来自哪里，不是现在住在哪里。"
+      }
+    },
+    {
+      "id": "extra-m01-l02-profile-gap-3",
+      "type": "choice",
+      "prompt": "Drei erfundene Personen stellen sich vor. Welche Information fehlt jeweils: Herkunft, Wohnort oder Sprachen? Wähle die passende Frage.",
+      "zh": "三位虚构人物在做自我介绍。每段介绍缺少哪方面的信息：来自哪里、现在住在哪里，还是会说什么语言？请选择合适的问题。",
+      "options": [
+        {
+          "text": "Welche Sprachen sprechen Sie?",
+          "zh": "您会说哪些语言？"
+        },
+        {
+          "text": "Wo wohnen Sie jetzt?",
+          "zh": "您现在住在哪里？"
+        },
+        {
+          "text": "Woher kommen Sie?",
+          "zh": "您来自哪里？"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Information fehlt?",
+      "titleZh": "还缺什么信息？",
+      "sourceId": "m01-l02",
+      "skill": "read",
+      "passage": "Ich komme aus Peru. Ich wohne jetzt in Wien.",
+      "feedback": {
+        "de": "„Ich komme aus Peru“ und „Ich wohne jetzt in Wien“ nennen Herkunft und Wohnort, aber keine Sprache.",
+        "zh": "“Ich komme aus Peru”和“Ich wohne jetzt in Wien”说明了来自哪里、现在住在哪里，但没说会说什么语言。"
+      }
+    }
+  ]
+}

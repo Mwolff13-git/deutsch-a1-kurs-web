@@ -1,0 +1,194 @@
+{
+  "id": "finder-27",
+  "title": "Markt und Mengen",
+  "zh": "集市与数量",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-aa01",
+      "type": "choice",
+      "prompt": "Was kostet ein Kilo Birnen?",
+      "options": [
+        {
+          "text": "3 Euro."
+        },
+        {
+          "text": "4 Euro."
+        },
+        {
+          "text": "7 Euro."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Eine Preistafel am Marktstand",
+      "titleZh": "集市摊位的价目表",
+      "sourceId": "alltag-aa01",
+      "skill": "read",
+      "passage": "Äpfel: 3 Euro pro Kilo. Birnen: 4 Euro pro Kilo. Erdbeeren: 3 Euro pro Schale.",
+      "feedback": {
+        "de": "Für Birnen steht auf der Tafel: 4 Euro pro Kilo.",
+        "zh": "价目表上写着：梨每公斤四欧元。"
+      }
+    },
+    {
+      "id": "a1-alltag-aa02",
+      "type": "listen",
+      "prompt": "Wie viel Käse möchte der Kunde?",
+      "options": [
+        {
+          "text": "2 Gramm."
+        },
+        {
+          "text": "200 Gramm."
+        },
+        {
+          "text": "1 Kilo."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/b46b12ecd29db7cca2b9486b5648045b3a3cce09a8b097d5f089c6082fe8e0c2.wav",
+        "slow": "medien/lernen/5bde43bfe2f915606529d21182a201b91fae834206cfa4a866fcc0140ddea614.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wie viel Käse möchte der Kunde?",
+      "titleZh": "顾客想买多少奶酪？",
+      "sourceId": "alltag-aa02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Er möchte 200 Gramm Käse. Die Zahl zwei bezieht sich auf die Brötchen.",
+        "zh": "顾客想要两百克奶酪。数字二说的是两个小面包。"
+      },
+      "transcript": [
+        "Guten Morgen. Ich hätte gern zweihundert Gramm Käse. Nicht ein ganzes Kilo, bitte. Und dazu zwei Brötchen."
+      ]
+    },
+    {
+      "id": "a1-alltag-aa03",
+      "type": "choice",
+      "prompt": "Wo kann man heute Gemüse kaufen?",
+      "options": [
+        {
+          "text": "Vor der Markthalle."
+        },
+        {
+          "text": "In der Markthalle."
+        },
+        {
+          "text": "Hinter der Markthalle."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Wo ist der Gemüsestand?",
+      "titleZh": "蔬菜摊在哪里？",
+      "sourceId": "alltag-aa03",
+      "skill": "read",
+      "passage": "Wegen der Baustelle steht der Gemüsestand heute hinter der Markthalle. Der Brotstand bleibt vor der Markthalle.",
+      "feedback": {
+        "de": "Der Gemüsestand ist heute hinter der Markthalle. Vor der Markthalle ist der Brotstand.",
+        "zh": "今天蔬菜摊在市场大厅后面，面包摊在大厅前面。"
+      }
+    },
+    {
+      "id": "a1-alltag-aa04",
+      "type": "listen",
+      "prompt": "Wie viel wiegen die Tomaten?",
+      "options": [
+        {
+          "text": "500 Gramm."
+        },
+        {
+          "text": "200 Gramm."
+        },
+        {
+          "text": "1 Kilo."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/180ef124563cfabe65200169ce6270395c99764c6ff75e1e5ebe4a29b35ded54.wav",
+        "slow": "medien/lernen/ed57d1901e68109c30f593945647e4aadb0bf87afbc6574b61dc10f72511b730.wav"
+      },
+      "sourceType": "finder",
+      "title": "Die Menge an der Waage",
+      "titleZh": "秤上的重量",
+      "sourceId": "alltag-aa04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Auf der Waage liegen 500 Gramm. Ein Kilo wird nur beim Preis pro Kilo genannt.",
+        "zh": "秤上有五百克番茄。一公斤只是用来说明每公斤的价格。"
+      },
+      "transcript": [
+        "Das sind fünfhundert Gramm Tomaten. Sie kosten zwei Euro. Ein Kilo kostet vier Euro. Möchten Sie noch etwas?"
+      ]
+    },
+    {
+      "id": "a1-alltag-aa05",
+      "type": "text",
+      "prompt": "Ergänzen Sie die höfliche Wendung: Ich hätte ___ ein halbes Kilo Tomaten.",
+      "answers": [
+        "gern",
+        "gerne"
+      ],
+      "sourceType": "finder",
+      "title": "Ein halbes Kilo bestellen",
+      "titleZh": "买半公斤",
+      "sourceId": "alltag-aa05",
+      "skill": "write",
+      "passage": "Sie möchten ein halbes Kilo Tomaten am Markt kaufen.",
+      "feedback": {
+        "de": "„Ich hätte gern …“ ist eine höfliche Bestellung. „Gerne“ ist hier ebenfalls richtig.",
+        "zh": "Ich hätte gern … 是礼貌的购买用语。这里也可以用 gerne。"
+      }
+    },
+    {
+      "id": "a1-alltag-aa06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Was“.",
+      "options": [
+        {
+          "text": "ein Kilo Äpfel"
+        },
+        {
+          "text": "kostet"
+        },
+        {
+          "text": "Was"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach dem Kilopreis fragen",
+      "titleZh": "询问每公斤的价格",
+      "sourceId": "alltag-aa06",
+      "skill": "write",
+      "passage": "Am Stand sehen Sie Äpfel, aber kein Preisschild.",
+      "feedback": {
+        "de": "„Was kostet ein Kilo Äpfel?“ Das Verb „kostet“ steht gleich nach „Was“.",
+        "zh": "Was kostet ein Kilo Äpfel?（苹果每公斤多少钱？）动词 kostet 紧跟在 Was 后面。"
+      }
+    }
+  ]
+}

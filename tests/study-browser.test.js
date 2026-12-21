@@ -57,6 +57,26 @@ try{
   if(ordinary&&listening)break;
  }
  const move=async([s,e])=>{await ev('location.hash='+JSON.stringify('#'+s.area+'/'+s.id+'/'+e.id));await eventually("document.querySelector('.phrase')?.textContent.trim()==="+JSON.stringify(e.prompt),'open entry '+e.id);};
+ // Regular tasks keep optional Chinese directions collapsed and free of solutions.
+ const readFinder=async(setId,entryId)=>{
+   const set=data.find(s=>s.id===setId);
+   const payload=JSON.parse(await fs.readFile(path.join(dir,'inhalte/lernen/sets',set.file),'utf8'));
+   return [set,payload.entries.find(item=>item.id===entryId)];
+ };
+ const orderHint=await readFinder('finder-06','a1-alltag-f05');
+ await move(orderHint);
+ assert.equal(await ev("document.querySelector('.study-instruction').open"),false);
+ assert.equal(await ev("document.body.innerText.includes('留意谁去拜访')"),false);
+ await ev("document.querySelector('.study-instruction summary').click()");
+ assert.equal(await ev("document.body.innerText.includes('留意谁去拜访')"),true);
+ assert.equal(await ev("document.querySelector('.study-instruction-zh').lang"),'zh-Hans');
+ assert.equal(await ev("document.querySelectorAll('.study-order select').length"),orderHint[1].options.length);
+ const writingHint=await readFinder('finder-41','a1-d-w2-01');
+ await move(writingHint);
+ await ev("document.querySelector('.study-instruction summary').click()");
+ assert.match(await ev("document.querySelector('.study-instruction-zh').textContent"),/30 词.*住几晚.*早餐/);
+ assert.equal(await ev('document.body.textContent.includes('+JSON.stringify(writingHint[1].solution.split('\n')[1])+')'),false);
+ console.log('PASS 320px: optional Chinese order and writing guidance without early answers.');
  await move(ordinary);
  const [_,choice]=ordinary;
  const wrong=choice.options.find((_,i)=>!choice.correct.includes(i)).text, right=choice.options[choice.correct[0]].text;

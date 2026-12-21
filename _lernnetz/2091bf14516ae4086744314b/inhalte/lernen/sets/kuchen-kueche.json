@@ -1,0 +1,95 @@
+{
+  "id": "kuchen-kueche",
+  "title": "Ähnlich klingende Wörter: Kuchen und Küche",
+  "zh": "听辨发音相近的词：蛋糕和厨房",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "kuchen-kueche-hoeren-1",
+      "type": "listen",
+      "prompt": "Hör das Wort bis zum Ende. Wähle dann die passende Bedeutung.",
+      "zh": "先完整听单词，再选择正确的中文意思。",
+      "options": [
+        {
+          "text": "🍰 蛋糕"
+        },
+        {
+          "text": "🍳 厨房"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "solution": "Kuchen",
+      "audio": {
+        "normal": "medien/lernen/8236dcf7061978278a6427d5543a4c96686e12abe12ee3440453318553783e45.wav"
+      },
+      "sourceType": "kuchen-kueche-diskrimination",
+      "solutionZh": "蛋糕",
+      "sourceId": "kuchen-kueche-hoeren-1",
+      "skill": "hear",
+      "feedback": {
+        "de": "Kuchen [ˈkuːxən]\nHör auf das lange u und den Laut wie in „Bach“.",
+        "zh": "蛋糕\n注意长元音 u 和 Bach 里的 ch 音。"
+      },
+      "transcript": [
+        "Kuchen"
+      ]
+    },
+    {
+      "id": "kuchen-kueche-satz-1",
+      "type": "card",
+      "prompt": "Wo ist der Kuchen?",
+      "zh": "蛋糕在哪里？",
+      "audio": {
+        "normal": "medien/lernen/6798462b8e61b556355524a7ee67f12dab5fe2d02c5f6014b02fa66ae084caeb.wav"
+      },
+      "sourceType": "kuchen-kueche-hoerbeispiel",
+      "sourceId": "kuchen-kueche-satz-1"
+    },
+    {
+      "id": "kuchen-kueche-hoeren-2",
+      "type": "listen",
+      "prompt": "Hör das Wort bis zum Ende. Wähle dann die passende Bedeutung.",
+      "zh": "先完整听单词，再选择正确的中文意思。",
+      "options": [
+        {
+          "text": "🍰 蛋糕"
+        },
+        {
+          "text": "🍳 厨房"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "solution": "Küche",
+      "audio": {
+        "normal": "medien/lernen/ba65331ab4fae0c148272ccbfe3004edbbdbb957d51aad0ae1a9a34bff2abe62.wav"
+      },
+      "sourceType": "kuchen-kueche-diskrimination",
+      "solutionZh": "厨房",
+      "sourceId": "kuchen-kueche-hoeren-2",
+      "skill": "hear",
+      "feedback": {
+        "de": "Küche [ˈkʏçə]\nHör auf das kurze ü und den Laut wie in „ich“.",
+        "zh": "厨房\n注意短元音 ü 和 ich 里的 ch 音。"
+      },
+      "transcript": [
+        "Küche"
+      ]
+    },
+    {
+      "id": "kuchen-kueche-satz-2",
+      "type": "card",
+      "prompt": "Wo ist die Küche?",
+      "zh": "厨房在哪里？",
+      "audio": {
+        "normal": "medien/lernen/1abddd021afe4b138c79eb34f0cc9facb3b77786c9f8ce7821509f7f4460deb9.wav"
+      },
+      "sourceType": "kuchen-kueche-hoerbeispiel",
+      "sourceId": "kuchen-kueche-satz-2"
+    }
+  ]
+}

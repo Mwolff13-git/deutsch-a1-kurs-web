@@ -1,0 +1,108 @@
+{
+  "id": "extra-m11-l01-preference",
+  "title": "Gern oder lieber?",
+  "zh": "喜欢还是更喜欢？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m11-l01-preference-1",
+      "type": "choice",
+      "prompt": "Was macht die Person lieber?",
+      "zh": "这人更喜欢做什么？",
+      "options": [
+        {
+          "text": "Lesen",
+          "zh": "读书"
+        },
+        {
+          "text": "Schwimmen",
+          "zh": "游泳"
+        },
+        {
+          "text": "Das sagt die Person nicht.",
+          "zh": "这人没说。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Gern oder lieber?",
+      "titleZh": "喜欢还是更喜欢？",
+      "sourceId": "m11-l01",
+      "skill": "read",
+      "passage": "Ich lese gern. Ich schwimme aber lieber.",
+      "feedback": {
+        "de": "„Lieber“ bezieht sich auf Schwimmen. Lesen macht der Person auch Spaß.",
+        "zh": "lieber 指的是游泳。这人也喜欢读书。"
+      }
+    },
+    {
+      "id": "extra-m11-l01-preference-2",
+      "type": "choice",
+      "prompt": "Was macht die Person lieber?",
+      "zh": "这人更喜欢做什么？",
+      "options": [
+        {
+          "text": "Tanzen",
+          "zh": "跳舞"
+        },
+        {
+          "text": "Musik hören",
+          "zh": "听音乐"
+        },
+        {
+          "text": "Das sagt die Person nicht.",
+          "zh": "这人没说。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Gern oder lieber?",
+      "titleZh": "喜欢还是更喜欢？",
+      "sourceId": "m11-l01",
+      "skill": "read",
+      "passage": "Ich tanze gern und höre gern Musik.",
+      "feedback": {
+        "de": "Beides macht der Person Spaß. Was sie lieber macht, sagt sie nicht.",
+        "zh": "两件事这人都喜欢，但没说更喜欢哪一件。"
+      }
+    },
+    {
+      "id": "extra-m11-l01-preference-3",
+      "type": "choice",
+      "prompt": "Was macht die Person lieber?",
+      "zh": "这人更喜欢做什么？",
+      "options": [
+        {
+          "text": "Rad fahren",
+          "zh": "骑自行车"
+        },
+        {
+          "text": "Schwimmen",
+          "zh": "游泳"
+        },
+        {
+          "text": "Das sagt die Person nicht.",
+          "zh": "这人没说。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Gern oder lieber?",
+      "titleZh": "喜欢还是更喜欢？",
+      "sourceId": "m11-l01",
+      "skill": "read",
+      "passage": "Ich schwimme gern. Noch lieber fahre ich Rad.",
+      "feedback": {
+        "de": "„Noch lieber“ steht hier beim Radfahren. Schwimmen macht der Person auch Spaß.",
+        "zh": "noch lieber 指的是骑自行车。这人也喜欢游泳。"
+      }
+    }
+  ]
+}
