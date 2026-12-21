@@ -1,6 +1,6 @@
-import {authoredRelated} from './skill-network-exact-focus.js?v=netz25';
-import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz25';
-import {mountInMap} from './skill-network-course-detail-map.js?v=netz25';
+import {authoredRelated} from './skill-network-exact-focus.js?v=netz26';
+import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz26';
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz26';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
@@ -15,10 +15,9 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  const breadcrumbs=host.querySelector('.zoom-course-crumbs'), title=host.querySelector('h3');
  const notes=document.querySelector('#skill-related-notes');
  const canvas=host.querySelector('.zoom-course-canvas'), status=host.querySelector('.zoom-course-status');
- const toggle=document.querySelector('#zoom-courses'),crossButton=document.querySelector('#skill-related-toggle');
+ const toggle=document.querySelector('#zoom-courses');
  const skills=new Map(network.nodes.filter(n=>n.position).map(n=>[n.id,n]));
- let skillId=null,skillStack=[],related=false;
- crossButton.addEventListener('click',()=>{related=!related;save();void draw();});
+ let skillId=null,skillStack=[];
  let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false,mode='map',highlight=null;
  let stopEdges=()=>{};
  const pending=new Map();
@@ -38,7 +37,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  }
 
  const save=()=>{
-   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry,mode,highlight,skillId,skillStack,related}));}catch{/* optional */}
+   try{sessionStorage.setItem(key,JSON.stringify({ids,afterEntry,mode,highlight,skillId,skillStack}));}catch{/* optional */}
  };
  const setStatus=(de='',zh='')=>{status.textContent=[de,zh].filter(Boolean).join(' · ');};
  function load(){
@@ -114,13 +113,10 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  function drawSkill(focus,anchor){
    const n=skills.get(skillId), neighbours=focusedCrossLinks(network,n.id,authoredRelated(network,n.id));
    const item={id:n.id,title:skillName(n)};
-   const items=[{id:'open-'+n.id,title:['Übung öffnen','打开练习'],href:'./'+n.href},...(related?neighbours.map(p=>({
+   const items=[{id:'open-'+n.id,title:['Übung öffnen','打开练习'],href:'./'+n.href},...neighbours.map(p=>({
      id:p.id,title:skillName(p),relation:true,reason:p.reason
-   })):[])];
-   crossButton.hidden=!neighbours.length;
-   crossButton.setAttribute('aria-pressed',String(related));
-   crossButton.textContent=related?'Querverbindungen ausblenden · 隐藏关联':'Querverbindungen zeigen · 显示关联';
-   const explained=related?neighbours.filter(p=>p.reason):[];
+   }))];
+   const explained=neighbours.filter(p=>p.reason);
    notes.hidden=!explained.length;notes.replaceChildren();
    if(explained.length){
      bilingual(notes,'h3',['Wozu diese Querverbindungen?','为什么推荐这些关联练习？']);
@@ -144,7 +140,6 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    if(focus&&mode==='list')title.focus({preventScroll:true});
    if(skillId){drawSkill(focus,anchor);return;}
    notes.hidden=true;notes.replaceChildren();
-   crossButton.hidden=true;
    try{
      const root=await load();
      if(!active||version!==serial)return;
@@ -178,15 +173,15 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    mode=view;highlight=found;showMode();
    save();void draw(focus,anchor);
  }
- function openSkill(id,{anchor=null,view='map',stack=[],showRelated=false}={}){
+ function openSkill(id,{anchor=null,view='map',stack=[]}={}){
    if(!skills.has(id)||active)return;
-   active=true;ids=[];skillId=id;skillStack=stack.filter(x=>skills.has(x));related=showRelated;
+   active=true;ids=[];skillId=id;skillStack=stack.filter(x=>skills.has(x));
    afterEntry=false;mode=view;highlight=null;showMode();save();void draw(false,anchor);
  }
  function close(){
    if(!active)return;
    active=false;serial++;stopEdges();showMode();notes.hidden=true;notes.replaceChildren();
-   ids=[];highlight=null;skillId=null;skillStack=[];related=false;crossButton.hidden=true;afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
+   ids=[];highlight=null;skillId=null;skillStack=[];afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
  function back(){if(skillId&&skillStack.length){skillId=skillStack.pop();save();void draw();}else if(ids.length)pathTo(ids.slice(0,-1));else close();}
  function zoomAt(point){
@@ -241,7 +236,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    try{const saved=JSON.parse(sessionStorage.getItem(key)??'null');
      if(saved?.afterEntry&&Array.isArray(saved.ids)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
        const view=saved.mode==='list'?'list':'map';
-       if(skills.has(saved.skillId))openSkill(saved.skillId,{view,stack:saved.skillStack??[],showRelated:Boolean(saved.related)});
+       if(skills.has(saved.skillId))openSkill(saved.skillId,{view,stack:saved.skillStack??[]});
        else open(null,saved.ids,{focus:false,view,found:saved.highlight??null});
      }
    }catch{/* optional */}
