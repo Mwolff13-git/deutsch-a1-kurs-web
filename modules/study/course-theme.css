@@ -183,3 +183,11 @@
 }
 
 .course-site .course-variant{display:block;margin-block-start:.3rem;font-size:.82em}
+
+/* Stack only menu/card labels; keep inline words, expressions and audio unaltered. */
+.course-verbs .course-verb-title>small{display:block;font-size:.65em;margin-block-start:.18em}
+.course-verbs :is(.gv-nav button,.tabs button,.gv-actions button,.gv-home>button,[data-gv-focus],.gv-card h3,.gv-card caption,.gv-card th)>span[lang]{display:block}
+.course-verbs :is(.gv-nav button,.tabs button,.gv-actions button,.gv-home>button,[data-gv-focus],.gv-card h3,.gv-card caption,.gv-card th)>span[lang="zh-Hans"]{font-size:.88em}
+.course-verbs .gv-word-tip{display:grid;gap:.26rem}
+.course-verbs .gv-tip-audio{justify-self:start;min-block-size:44px}
+.course-site :is(.study-rating,.gv-performance)[data-scored="false"] :is(.study-rating-icons,.gv-stars){color:var(--course-muted)}

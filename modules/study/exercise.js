@@ -1,3 +1,4 @@
+import {answerResultCopy} from './course-learning-ui.js';
 import {checkAnswer,assessForm,answerFeedback} from './model.js?v=skills-site3';
 import {node,dual,btn,shuffled,reveal} from './components.js?v=skills-site3';
 function field(label,zh,tag='input'){
@@ -11,7 +12,7 @@ export function exercise(e,root,{unlocked=true,onResult}){
   const answer=typeof e.solution==='string'?e.solution:null;
   function feedback(ok,index){
     onResult(ok?'correct':'attempted');
-    const message=dual('p',ok?'Richtig.':'Noch nicht richtig.',ok?'答对了。':'还不正确。','feedback');
+    const message=dual('p',...answerResultCopy(ok),'feedback');
     message.dataset.correct=String(ok);
     result.replaceChildren(message);
     const note=answerFeedback(e,ok,index);

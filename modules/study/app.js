@@ -1,3 +1,4 @@
+import {accuracyCopy} from './course-learning-ui.js';
 import {validateCatalogue,validateSet,findSets} from './model.js?v=skills-site3';
 import {readJSON,assetURL} from './assets.js?v=skills-site3';
 import {node,dual,btn,focus,reveal} from './components.js?v=skills-site3';
@@ -56,12 +57,10 @@ async function getMenuIndex(){
 }
 function ratingBadge(score){
   const {correct,checked,stars}=starRating(score);
-  const row=node('small',null,'study-rating');row.dataset.stars=String(stars);
-  const icons=node('span','★'.repeat(stars)+'☆'.repeat(5-stars),'study-rating-icons');
+  const row=node('small',null,'study-rating');row.dataset.stars=String(stars);row.dataset.scored=String(checked>0);
+  const icons=node('span',checked?'★'.repeat(stars)+'☆'.repeat(5-stars):'—','study-rating-icons');
   icons.setAttribute('aria-hidden','true');
-  row.append(icons,dual('span',
-    checked?stars+'/5 Sterne: '+correct+' von '+checked+' richtig':'Noch nicht bewertet',
-    checked?stars+'/5 星：'+checked+' 题中答对 '+correct+' 题':'尚未评分'));
+  row.append(icons,dual('span',...accuracyCopy(stars,correct,checked)));
   return row;
 }
 function directory(area,move){
@@ -107,7 +106,7 @@ function directory(area,move){
   }
   input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);
   if(ratings)pane.append(skillsInvitation());
-  if(ratings)pane.append(dual('p','Sterne zeigen den Anteil richtiger Antworten bei geprüften Aufgaben. Pro Aufgabe zählt das letzte Ergebnis.','星级根据已批改题目的正确率计算，每题以最近一次结果为准。','hint study-rating-help'));
+  if(ratings)pane.append(dual('p','Treffsicherheit: Die Sterne zählen nur bewertete Aufgaben. Pro Aufgabe gilt das letzte Ergebnis.','答题准确率：星级只统计已评分的题目，每题以最近一次结果为准。','hint study-rating-help'));
   else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
   pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);
   if(area==='ueben')pane.prepend(link('Freies Üben','自由练习','#start'));

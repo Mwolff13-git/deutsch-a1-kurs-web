@@ -5,6 +5,9 @@ import {createLearningProgress} from '../modules/study/learning-progress-v2.js';
 import {createCourseSiteBackup,loadVerbBackupCorpus} from '../modules/study/course-site-backup.js';
 import {courseRoute,courseNavPosition} from '../modules/study/course-dashboard-model.js';
 import {examStateKey} from '../modules/study/exam-attempts.js';
+import {importScopeCopy} from '../modules/study/course-settings.js';
+import {blank} from '../verben/modules/learning-model.js';
+import {blankMixed} from '../verben/modules/v18-mixed.js';
 
 const NOW=Date.parse('2026-12-22T02:00:00Z');
 const prefix='a1-kurs:verben:', mastery='a1-verben-v2', epoch='a1-verben-navigation-epoch-v16';
@@ -120,4 +123,80 @@ test('write failure after course writes rolls back both subdocuments',async()=>{
   store.setItem=(key,value)=>{if(key===prefix+epoch)throw Error('quota');set(key,value);};
   assert.deepEqual(await plan.apply(),{ok:false,reason:'storage'});
   assert.deepEqual(store.dump(),initial);
+});
+
+test('combined export works both on a clean device and with partially readable old course records',async()=>{
+  const clean=fixture();
+  const first=await clean.transfer.exportBackup();
+  assert.ok(first.ok);
+  assert.equal(first.partialCourse,false);
+  assert.deepEqual(JSON.parse(first.json).course.records,[]);
+  const storage=browserStorage({'deutsch-a1-web.study.v1':'{"finder-01/good":"correct","finder-01/unknown":"unreadable"}',
+    [prefix+mastery]:'{"sein":true}'});
+  const target=fixture(storage), before=storage.dump();
+  const backup=await target.transfer.exportBackup();
+  assert.ok(backup.ok);
+  assert.equal(backup.partialCourse,true);
+  assert.deepEqual(JSON.parse(backup.json).course.records.map(r=>r.taskId),['finder-01/good']);
+  assert.deepEqual(JSON.parse(backup.json).verbs.payload.mastered,{sein:true});
+  assert.deepEqual(storage.dump(),before);
+  const plan=await clean.transfer.previewImport(backup.json);
+  assert.deepEqual(await plan.apply(),{ok:true,course:1,verbs:1});
+});
+
+test('unreadable verb slots offer only a clearly named course backup, with no changes to verb storage',async()=>{
+  const inputs=[
+    ['a1-verben-mixed-v18','{"version":99}'],
+    ['a1-verben-v2','null'],
+    ['a1-verben-guided-v15','not-json'],
+    ['a1-verben-round-v16','{"main":[]}'],
+  ];
+  for(const [key,value] of inputs){
+    const target=fixture(browserStorage({[prefix+key]:value}));
+    record(target,'finder-01/good');
+    const before=target.storage.dump();
+    const result=await target.transfer.exportBackup();
+    assert.equal(result.ok,true,key);
+    assert.equal(result.scope,'course',key);
+    assert.equal(result.reason,'verb-storage',key);
+    assert.match(result.filename,/ohne-verben/,key);
+    assert.equal(JSON.parse(result.json).format,'a1-kurs-lernstand',key);
+    assert.equal(JSON.parse(result.json).verbs,undefined,key);
+    assert.deepEqual(target.storage.dump(),before,key);
+    assert.equal(target.storage.getItem(prefix+key),value);
+  }
+});
+
+test('fully valid empty and reset legacy verb data are included, not treated as damaged', async()=>{
+  // Exact empty shapes emitted by reset() and the legacy save().
+  const target=fixture(browserStorage({
+    [prefix+'a1-verben-guided-v15']:JSON.stringify(blank()),
+    [prefix+'a1-verben-mixed-v18']:JSON.stringify(blankMixed()),
+    [prefix+'a1-verben-v2']:'{}',
+    [prefix+'a1-verben-errors-v3']:'{}',
+    [prefix+'a1-verben-success-v1']:'{}',
+    [prefix+'a1-grammar-history-v1']:'{"attempts":0,"best":0}',
+    [prefix+epoch]:'0',
+  }));
+  const snapshot=target.storage.dump();
+  const result=await target.transfer.exportBackup();
+  assert.equal(result.scope,'whole');
+  assert.deepEqual(JSON.parse(result.json).verbs.payload.mixed,blankMixed());
+  assert.deepEqual(JSON.parse(result.json).verbs.payload.grammar,{attempts:0,best:0});
+  assert.deepEqual(target.storage.dump(),snapshot);
+});
+
+test('confirmation explains both domains for a whole file, including empty but included sections',async()=>{
+  const destination=fixture(), combined=await packed(sample());
+  const whole=await destination.transfer.previewImport(combined);
+  const lines=importScopeCopy(whole);
+  assert.match(lines[0][0],/Kurs: 1 Einträge.*neuere/);
+  assert.match(lines[0][1],/课程：.*更新|课程：.*较新/);
+  assert.match(lines[1][0],/Verben: 1 gelernte.*ersetzt/);
+  assert.match(lines[1][1],/动词：.*替换/);
+  assert.match(importScopeCopy({course:0,verbs:0})[1][0],/Verben: 0 gelernte/);
+  const courseOnly=await destination.transfer.previewImport(JSON.stringify(JSON.parse(combined).course));
+  assert.match(importScopeCopy(courseOnly)[1][0],/Verben-Lernstand bleibt unverändert/);
+  const verbsOnly=await destination.transfer.previewImport(JSON.stringify(JSON.parse(combined).verbs));
+  assert.match(importScopeCopy(verbsOnly)[0][0],/Kurs-Lernstand bleibt unverändert/);
 });

@@ -37,7 +37,7 @@ function progressLine(id,count){
   row.dataset.moduleAccent=id;
   const label=stackedCopy(...progressLabels[id]);
   const bar=progressMeter(progressLabels[id],count);
-  const numbers=dual('span',count.done+' / '+count.total+' abgeschlossen',
+  const numbers=dual('span',count.done+' / '+count.total+' bearbeitet',
     '已完成 '+count.done+' / '+count.total,'hint');
   row.append(label,bar,numbers);
   return row;
@@ -100,7 +100,7 @@ export function renderCourseProgress(page,{overview,move,examState}){
     ring.setAttribute('aria-hidden','true');ring.style.setProperty('--course-done',percent+'%');
     ring.append(node('strong',percent+'%'));
     const text=node('div',null,'course-progress-hero-copy');
-    text.append(progressLine('kurs',count),dual('p','Gezählt sind gelernte Karten, richtige Aufgaben und selbst geprüfte Aufgaben.',
+    text.append(progressLine('kurs',count),dual('p','Als bearbeitet zählen gelernte Karten, richtig gelöste Aufgaben und selbst geprüfte Aufgaben.',
       '统计已学习的卡片、答对的练习和已自查的任务。','hint'));
     chart.append(ring,text);summary.append(chart);
     for(const id of ['lernweg','wortschatz','hoeren','satzbau'])summary.append(progressLine(id,overview.counts.get(id)));

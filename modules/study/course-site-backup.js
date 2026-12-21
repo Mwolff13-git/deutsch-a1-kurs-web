@@ -5,20 +5,25 @@ import {readReleaseFile} from './release-files.js';
 import {createBackup as makeVerbBackup,readBackup as parseVerbBackup} from '../../verben/modules/v18-backup.js';
 import {createProgressTransfer} from '../../verben/modules/v18-progress-store.js';
 import {corpus} from '../../verben/modules/verb-data.js';
-import {practiceCorpus,sanitizeRound} from '../../verben/modules/v16-round-model.js';
+import {practiceCorpus} from '../../verben/modules/v16-round-model.js';
 import {extendGoethe} from '../../verben/modules/v17-goethe.js';
-import {MIXED_KEY,validateMixed} from '../../verben/modules/v18-mixed.js';
+import {MIXED_KEY} from '../../verben/modules/v18-mixed.js';
 
 export const MAX_SITE_BACKUP_BYTES=4*1024*1024;
 const format='a1-kurs-website-lernstand', version=1;
 const courseFormat='a1-kurs-lernstand', verbFormat='a1-verben-lernstand';
 const prefix='a1-kurs:verben:';
 const guidedKey='a1-verben-guided-v15', roundKey='a1-verben-round-v16';
-const statesWithRound=new Set(['task','feedback','review','reviewFeedback']);
 const ownVerbKeys=[guidedKey,roundKey,MIXED_KEY,'a1-verben-v2','a1-verben-errors-v3',
   'a1-verben-success-v1','a1-grammar-history-v1','a1-verben-navigation-epoch-v16'];
 const verbValueKey=key=>prefix+key;
-const readJSON=(store,key)=>JSON.parse(store.getItem(key)??'null');
+function readStoredVerbRecord(storage,key){
+  const source=storage.getItem(key);
+  if(source===null)return null;
+  const value=JSON.parse(source);
+  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid verb record');
+  return value;
+}
 const fail=reason=>({ok:false,reason});
 
 export async function loadVerbBackupCorpus(read=readReleaseFile){
@@ -43,13 +48,11 @@ function verbTransfer(store, corpusData) {
     removeItem:key=>store.removeItem(verbValueKey(key)),
   };
   return createProgressTransfer({storage,...corpusData,live(){
-    // Invalid stored JSON must not silently export as an empty state.
-    for(const key of ownVerbKeys)readJSON(storage,key);
-    const guided=readJSON(storage,guidedKey);
-    const round=guided?.cursor&&statesWithRound.has(guided.cursor.kind)
-      ? sanitizeRound(readJSON(storage,roundKey),guided.cursor.id) : null;
-    const mixed=validateMixed(readJSON(storage,MIXED_KEY),corpusData.verbs.map(verb=>verb.id));
-    return {guided,round,mixed};
+    // Do not recover a damaged slot as empty for export. Reuse the canonical
+    // validator on the actual round/mixed state, not the UI's salvage defaults.
+    for(const key of ownVerbKeys.slice(0,-1))readStoredVerbRecord(storage,key);
+    return {guided:readStoredVerbRecord(storage,guidedKey),
+      round:readStoredVerbRecord(storage,roundKey),mixed:readStoredVerbRecord(storage,MIXED_KEY)};
   }});
 }
 
@@ -126,18 +129,27 @@ export function createCourseSiteBackup({
   }
   async function exportBackup(){
     if(!mayStart())return fail('exam');
+    let course,verbs;
+    try {course=createLearningProgress({storage,now}).exportBackup({include:allowed});}
+    catch{return fail('course-storage');}
+    if(!course.ok)return fail(course.reason==='size'?'size':'course-storage');
+    const partialCourse=course.warnings.length>0;
+    const fallback=reason=>({
+      ok:true,scope:'course',partialCourse,reason,json:course.json,
+      filename:course.filename.replace('lernstand-', 'lernstand-ohne-verben-'),
+    });
     let corpusData;
-    try {corpusData=await catalogue();}catch{return fail('catalogue');}
+    try {corpusData=await catalogue();}catch{return mayStart()?fallback('catalogue'):fail('exam');}
+    if(!mayStart())return fail('exam');
     try {
-      if(!mayStart())return fail('exam');
-      const course=createLearningProgress({storage,now}).exportBackup({include:allowed});
-      if(!course.ok)return course;
-      if(course.warnings.length)return fail('storage');
       const transfer=verbTransfer(storage,corpusData);
-      const verbs=makeVerbBackup(transfer.read(),transfer.validate,new Date(now()));
+      verbs=makeVerbBackup(transfer.read(),transfer.validate,new Date(now()));
+    } catch {return fallback('verb-storage');}
+    try {
       const json=JSON.stringify({format,version,course:JSON.parse(course.json),verbs:JSON.parse(verbs.json)});
       if(new TextEncoder().encode(json).length>MAX_SITE_BACKUP_BYTES)return fail('size');
-      return {ok:true,json,filename:'a1-kurs-gesamter-lernstand-'+new Date(now()).toISOString().slice(0,10)+'.json'};
+      return {ok:true,scope:'whole',json,partialCourse,
+        filename:'a1-kurs-gesamter-lernstand-'+new Date(now()).toISOString().slice(0,10)+'.json'};
     } catch {return fail('storage');}
   }
   async function previewImport(json){

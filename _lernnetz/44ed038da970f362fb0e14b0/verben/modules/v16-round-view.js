@@ -1,3 +1,4 @@
+import {answerResultCopy} from '../../modules/study/course-learning-ui.js';
 import {persons,splitSlot} from './v16-round-model.js';
 import {wrongFormExplanation} from './v19-form-feedback.js';
 export function roundMarkup(verb, item, route, ui, manual){
@@ -15,7 +16,7 @@ export function roundMarkup(verb, item, route, ui, manual){
   const diagnosis=fb&&!fb.ok?wrongFormExplanation(verb,item,fb.choice):null;
   const followUp=diagnosis&&!review&&item.transferAvailable?'<p data-round-transfer>'+words('本轮结束后，用新句子练习同一个动词形式。','Am Ende der Runde übst du dieselbe Verbform in einem neuen Satz.')+'</p>':'';
   const feedback=fb?'<div class="feedback" role="status" tabindex="-1" data-round-feedback><strong>'+
-    words(fb.ok?'正确':'还不正确',fb.ok?'Richtig':'Noch nicht richtig')+'</strong>'+
+    words(...answerResultCopy(fb.ok).reverse())+'</strong>'+
     '<p>'+(diagnosis?words(diagnosis.zh,diagnosis.de):words('这里的主语对应「'+persons[item.person]+'」，用 '+item.answer+'。','Das Subjekt steht hier für „'+persons[item.person]+'“. Dazu passt „'+item.answer+'“.') )+'</p>'+followUp+
     '<p lang="de">'+esc(before)+'<strong>'+esc(item.answer)+'</strong>'+esc(after)+'</p><p lang="zh-Hans" class="gv-translation">'+esc(item.zh)+'</p></div>':'';
   return '<article class="card">'+title(review?'错题复习':'练习',review?(item.reused?'Antwort noch einmal üben':'Mit einem neuen Satz wiederholen'):'Üben')+

@@ -6,6 +6,10 @@ const description={
   exam:['Beende oder verlasse zuerst die laufende Probeprüfung.','请先完成或退出正在进行的模拟考试。'],
   changed:['Der Lernstand hat sich seit der Vorschau geändert. Bitte wähle die Datei erneut.','预览后学习进度已改变，请重新选择文件。'],
   catalogue:['Die Verben-Daten konnten nicht geladen werden.','无法加载动词数据。'],
+  'course-storage':['Der gespeicherte Kurs-Lernstand ist nicht lesbar. Es wurde keine Datei erstellt.',
+    '无法读取已保存的课程进度，未创建文件。'],
+  'verb-storage':['Der gespeicherte Verben-Lernstand ist nicht vollständig lesbar. Es wurde keine Datei erstellt.',
+    '无法完整读取已保存的动词进度，未创建文件。'],
   coordination:['Speichern ist in diesem Browser gerade nicht möglich.','此浏览器目前无法保存。'],
   rollback:['Speichern und vollständiges Wiederherstellen sind fehlgeschlagen. Bitte prüfe den Lernstand.','保存与完整恢复失败，请检查学习进度。'],
   size:['Die Datei ist leer oder größer als 4 MiB.','文件为空或超过 4 MiB。'],
@@ -19,6 +23,20 @@ function readFileText(file){
     reader.onerror=reader.onabort=()=>reject(reader.error);
     reader.readAsText(file,'UTF-8');
   });
+}
+export function importScopeCopy(result){
+  const lines=[];
+  if(result.course!==null)lines.push(
+    ['Kurs: '+result.course+' Einträge in der Datei. Übernommen werden nur fehlende oder neuere Ergebnisse.',
+     '课程：备份文件包含 '+result.course+' 条记录，只导入缺少或较新的学习结果。']);
+  else lines.push(['Keine Kursdaten in dieser Datei. Der Kurs-Lernstand bleibt unverändert.',
+    '此文件不含课程数据，原课程进度不会改变。']);
+  if(result.verbs!==null)lines.push(
+    ['Verben: '+result.verbs+' gelernte Einträge in der Datei. Der bisherige Stand der integrierten Verben wird ersetzt. Exportiere ihn zuerst, wenn du ihn behalten möchtest.',
+     '动词：备份文件包含 '+result.verbs+' 个已学习的条目。导入会替换此设备上的动词进度。如需保留，请先导出。']);
+  else lines.push(['Keine Verben in dieser Datei. Der Verben-Lernstand bleibt unverändert.',
+    '此文件不含动词进度，原动词进度不会改变。']);
+  return lines;
 }
 export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
   const view=node('section',null,'course-home'), heading=dual('h2','Einstellungen','设置','course-screen-heading');
@@ -50,21 +68,40 @@ export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
     preview.replaceChildren(prompt,...lines.map(copy=>dual('p',...copy)),actions);
     preview.hidden=false;focus(prompt);
   }
+  function download(result){
+    let url, link;
+    try {
+      url=URL.createObjectURL(new Blob([result.json],{type:'application/json'}));
+      link=node('a');link.href=url;link.download=result.filename;link.hidden=true;
+      view.append(link);link.click();
+      if(result.scope==='course')announce(
+        result.partialCourse?'Nur lesbare Kursdaten exportiert. Verben sind nicht enthalten.':'Kursdaten exportiert. Verben sind nicht enthalten.',
+        result.partialCourse?'只导出了可读取的课程数据，不含动词进度。':'已导出课程数据，不含动词进度。');
+      else if(result.partialCourse)announce(
+        'Export gestartet. Die Sicherung enthält alle lesbaren Kursdaten und den Verben-Lernstand; einzelne alte Kursdaten waren nicht lesbar.',
+        '已开始导出。备份包含可读取的课程记录和动词进度，部分旧课程记录无法读取。');
+      else announce('Export gestartet. Die Datei bleibt bei dir.','已开始导出，文件仅保存在你的设备上。');
+    } finally {
+      link?.remove();
+      if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }
+  }
   const save=btn('Lernstand exportieren','导出学习进度',()=>{
     if(busy)return;
     clear();
     void run(backup.exportBackup,result=>{
       if(!result.ok)return error(result.reason);
-      let url, link;
-      try {
-        url=URL.createObjectURL(new Blob([result.json],{type:'application/json'}));
-        link=node('a');link.href=url;link.download=result.filename;link.hidden=true;
-        view.append(link);link.click();
-        announce('Export gestartet. Die Datei bleibt bei dir.','已开始导出，文件仅保存在你的设备上。');
-      } finally {
-        link?.remove();
-        if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);
+      if(result.scope==='course'){
+        const lines=[['Der Verben-Lernstand konnte nicht geprüft werden. Diese Datei enthält keine Verben-Daten. Dein bisheriger Verben-Lernstand bleibt unverändert.',
+          '无法验证动词学习进度。此文件不含动词数据，原动词进度不会改变。']];
+        if(result.partialCourse)lines.push(['Auch einige alte Kursdaten waren nicht lesbar.','部分旧课程记录也无法读取。']);
+        confirm(['Nur Kursdaten exportieren?','只导出课程数据吗？'],lines,
+          ['Nur Kursdaten exportieren','只导出课程数据'],save,
+          ()=>backup.mayStart()?result:{ok:false,reason:'exam'},
+          ready=>ready.ok?download(ready):error(ready.reason));
+        return;
       }
+      download(result);
     });
   });
   const choose=btn('Lernstand importieren','导入学习进度',()=>{
@@ -80,14 +117,7 @@ export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
     const result=await readFileText(file).then(json=>backup.previewImport(json)).catch(()=>({ok:false,reason:'storage'}));
     if(!here()||ticket!==selection||busy)return;
     if(!result.ok)return error(result.reason);
-    const lines=[];
-    if(result.course!==null)lines.push(
-      ['Kurs: '+result.course+' Einträge in der Datei. Übernommen werden nur fehlende oder neuere Ergebnisse.',
-       '课程：备份文件包含 '+result.course+' 条记录，只导入缺少或较新的学习结果。']);
-    if(result.verbs!==null)lines.push(
-      ['Verben: '+result.verbs+' gelernte Einträge in der Datei. Der bisherige Stand der integrierten Verben wird ersetzt. Exportiere ihn zuerst, wenn du ihn behalten möchtest.',
-       '动词：备份文件包含 '+result.verbs+' 个已学习的条目。导入会替换此设备上的动词进度。如需保留，请先导出。']);
-    confirm(['Lernstand importieren?','要导入学习进度吗？'],lines,
+    confirm(['Lernstand importieren?','要导入学习进度吗？'],importScopeCopy(result),
       ['Import bestätigen','确认导入'],choose,()=>result.apply(here),outcome=>{
         if(!outcome.ok)return error(outcome.reason);
         announce('Lernstand importiert.','学习进度已导入。');
