@@ -181,3 +181,5 @@
 @media(prefers-reduced-motion:reduce){
  .course-site :is(a,button,summary){scroll-behavior:auto!important;transition:none!important}
 }
+
+.course-site .course-variant{display:block;margin-block-start:.3rem;font-size:.82em}

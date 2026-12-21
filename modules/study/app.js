@@ -3,7 +3,9 @@ import {readJSON,assetURL} from './assets.js?v=skills-site3';
 import {node,dual,btn,focus,reveal} from './components.js?v=skills-site3';
 import {readPerformance,starRating} from './progress.js?v=netz35';
 import {catalogueTaskId,createLearningProgress,learningResult} from './learning-progress-v2.js?v=netz35';
-import {courseProgressControls} from './learning-progress-backup-ui.js?v=netz35';
+import {createCourseSiteBackup} from './course-site-backup.js';
+import {renderCourseSettings} from './course-settings.js';
+import {examStorageCoordinator} from './exam-storage-coordination.js';
 import {audioControl} from './audio.js?v=skills-site3';
 import {wordTips} from './words.js?v=skills-site3';
 import {exercise} from './exercise.js?v=skills-site3';
@@ -26,6 +28,10 @@ let catalogue=[], catalogueById=new Map(), storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
 const learningProgress=createLearningProgress({storage});
 const examAttempts=createExamAttempts({storage});
+const withExamGuard=(stillHere,operation)=>examStorageCoordinator()(()=>{
+  const state=examAttempts.snapshot();
+  return stillHere()&&state.ok&&!state.current?operation():{ok:false,reason:'exam'};
+});
 const examSignature=state=>JSON.stringify([state.ok,state.reason,state.current?.id,state.current?.revision,Object.values(state.completed).map(attempt=>attempt.id)]);
 let seenExamState;
 const cache=new Map();
@@ -262,6 +268,14 @@ async function show(move=true){
   if(route.page==='pruefungen'){
     renderCourseExams(page,{sets:catalogue.filter(isExamSet),examState,move});return;
   }
+  if(route.page==='einstellungen'){
+    const backup=createCourseSiteBackup({storage,examState:examAttempts.snapshot,
+      examIds:new Set(catalogue.filter(isExamSet).map(set=>set.id))});
+    renderCourseSettings(page,{backup,move,
+      resetCourse:stillHere=>withExamGuard(stillHere,learningProgress.reset),
+      resetExams:stillHere=>clearExamAttempts({storage,coordinate:operation=>withExamGuard(stillHere,operation)})});
+    return;
+  }
   if(['start','modul','fortschritt'].includes(route.page)){
     if(!menuIndex)page.replaceChildren(dual('p','Übersicht lädt …','正在加载概览…'));
     const index=await getMenuIndex();
@@ -271,14 +285,10 @@ async function show(move=true){
     const snapshot=learningProgress.snapshot();
     const overview=index?courseOverview(index,snapshot):null;
     if(route.page==='start'){renderCourseStart(page,{overview,snapshot,catalogue:catalogueById,move});return;}
-    const progressContent=node('div');
-    const wrapper=node('div',null,'course-home');
-    function refreshProgress(shouldFocus){
-      const data=index?courseOverview(index,learningProgress.snapshot()):null;
-      renderCourseProgress(progressContent,{overview:data,examState:examAttempts.snapshot(),move:shouldFocus});
-    }
-    const progressControls=courseProgressControls(learningProgress,()=>refreshProgress(false),{resetExam:clearExamAttempts});
-    wrapper.append(progressContent,progressControls);page.replaceChildren(wrapper);refreshProgress(move);
+    renderCourseProgress(page,{overview,examState:examAttempts.snapshot(),move});
+    const settings=link('Einstellungen','设置','#einstellungen');
+    settings.className='course-text-link';
+    page.firstElementChild.append(settings);
     return;
   }
   if(area==='lernweg'&&id===pilotId){

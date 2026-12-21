@@ -13,8 +13,6 @@ import {pilot} from './v20-grammar-pilot.js?v=20';
 import {more} from './v20-grammar-more.js?v=20';
 const newGrammar=[...pilot,...more];
 import {wordTips} from './v16-wordtip.js?v=21';
-import {attachBackup} from './v18-backup.js?v=18';
-import {createProgressTransfer} from './v18-progress-store.js?v=21-stars';
 import {createSatzumbau,applySatzumbau,satzumbauMarkup} from './v18-satzumbau.js?v=18';
 import {MIXED_KEY,blankMixed,validateMixed,nextMixed,scoreMixedMain} from './v18-mixed.js?v=18';
 const key='a1-verben-guided-v15', roundKey='a1-verben-round-v16', epochKey='a1-verben-navigation-epoch-v16';
@@ -376,16 +374,18 @@ export async function boot(legacy){
     legacy.header(view==='flow'&&current().cursor.kind!=='complete'?verbs.findIndex(v=>v.id===current().cursor.id)+1:verbs.filter(v=>status(s,v.id)==='learned').length,verbs.length);
     if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
   }
-  const backupSlot=document.createElement('div');
-  backupSlot.className='gv-learner-backup';
-  const toolbar=document.getElementById('reset')?.closest('.toolbar');
-  if(toolbar)toolbar.after(backupSlot);else anchors.before(backupSlot);
-  const transfer=createProgressTransfer({storage:window.A1CourseVerbsStorage,verbs,groups,exercises,live:()=>({
-    guided:s,round:guided&&s.cursor?.id===guided.id&&roundModes.has(s.cursor.kind)?guided:null,mixed
-  })});
-  attachBackup({mount:backupSlot,...transfer,after:()=>setTimeout(()=>window.location.reload(),120)});
   window.A1Flow={isActive:()=>view!=='legacy',onZh:()=>translations(mount,legacy.zh()),reset,learned:id=>status(s,id)==='learned',
     audioInventory:()=>spokenTexts(verbs,groups,true)};
+  // A combined import from the settings page invalidates this tab's old verb run.
+  const refreshImportedProgress=()=>{
+    if((Number(read(epochKey))||0)!==epoch)window.location.reload();
+  };
+  window.addEventListener('storage',event=>{
+    if(event.key==='a1-kurs:verben:'+epochKey)refreshImportedProgress();
+  });
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted)refreshImportedProgress();
+  });
   const previous=window.history.state?.[ROUTE_HISTORY_SLOT];
   const linked=resolveCourseEntry(window.location.search,byId,grammarById);
   if(linked?.type==='verb'){

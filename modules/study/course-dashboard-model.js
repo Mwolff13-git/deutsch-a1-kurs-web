@@ -1,5 +1,6 @@
 import {idOK} from './model.js';
 import {isExamSet} from './exam-network-policy.js';
+import {courseModuleTitle} from './course-module-titles.js';
 
 export const moduleDefinitions=[
   {id:'wortschatz',label:['Wortschatz','词汇'],href:'#modul/wortschatz'},
@@ -18,13 +19,14 @@ export function courseRoute(hash){
   const [route,id,key,stepId]=hash.replace(/^#/,'').split('/');
   const area=route==='ueben'||route==='nachbereitung'?'ueben':'lernweg';
   if(route==='modul'&&indexedModules.includes(id))return {page:'modul',area:'ueben',moduleId:id};
-  if(route===''||route==='start'||route==='fortschritt'||route==='pruefungen'){
+  if(route===''||route==='start'||route==='fortschritt'||route==='pruefungen'||route==='einstellungen'){
     return {page:route||'start',area};
   }
   return {area,review:route==='nachbereitung',id:valid(id),key:valid(key),stepId:valid(stepId),page:'directory'};
 }
 export function courseNavPosition(route){
   if(route.page==='fortschritt')return ['fortschritt',true];
+  if(route.page==='einstellungen')return ['fortschritt',false];
   if(route.page==='directory'&&route.area==='lernweg')return ['lernweg',!route.id];
   return ['start',route.page==='start'];
 }
@@ -39,7 +41,11 @@ export function entryModule(area,entry){
 // stored here. Full exercise text and answer keys are still loaded by the original route.
 export function courseEntryIndex(catalogue,entrySets){
   return catalogue.filter(set=>!isExamSet(set)).map(set=>[
-    set.id,entrySets.get(set.id).map((entry,i)=>[entry.id,entryModule(set.area,entry),entry.title||'',entry.titleZh||'',i+1]),
+    set.id,entrySets.get(set.id).map((entry,i)=>{
+      const module=entryModule(set.area,entry);
+      const [de,zh]=courseModuleTitle(module,set.id,entry.id);
+      return [entry.id,module,entry.title?.trim()?entry.title:de,entry.titleZh?.trim()?entry.titleZh:zh,i+1];
+    }),
   ]);
 }
 export function resolveCourseIndex(payload,catalogue){
@@ -60,6 +66,17 @@ export function resolveCourseIndex(payload,catalogue){
   }
   if(seen.size!==[...catalogue.values()].filter(set=>!isExamSet(set)).length)throw Error('Incomplete course menu index');
   return {all,byModule};
+}
+// Give otherwise identical labels within a topic a stable variant number.
+export function courseModuleVariants(rows){
+  const groups=new Map(), numbers=new Map();
+  for(const row of rows){
+    const key=JSON.stringify([row.set.id,row.title,row.titleZh]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(row.key);
+  }
+  for(const keys of groups.values())if(keys.length>1)keys.forEach((key,i)=>numbers.set(key,i+1));
+  return numbers;
 }
 export function courseOverview(index,snapshot){
   const counts=new Map([['kurs',{done:0,total:0,repeat:0}],['lernweg',{done:0,total:0,repeat:0}],
