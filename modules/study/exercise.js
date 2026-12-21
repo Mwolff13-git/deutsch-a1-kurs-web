@@ -76,6 +76,7 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
     }
     const fields=e.fields??[{label:'Dein Text',zh:'你的短文',multiline:true}];
     const previous=writingDraft?.read();
+    let pendingComparison=null;
     const inputs=fields.map((f,i)=>{
       const {parent,control}=field(f.label,f.zh,f.multiline?'textarea':'input');
       if(f.hint)control.placeholder=f.hint;
@@ -87,6 +88,7 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
       parent.append(status);
       form.append(parent);
       control.addEventListener('input',()=>{
+        pendingComparison=null;
         writingDraft?.write(inputs.map(x=>x.control.value));
         status.replaceChildren();
         control.removeAttribute('aria-invalid');
@@ -100,6 +102,7 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
     form.addEventListener('submit',ev=>{
       ev.preventDefault();
       if(lock)return;
+      pendingComparison=null;
       const values=inputs.map(x=>x.control.value);
       const {state,overall}=assessForm(fields,values);
       const labels={blank:['Bitte ausfüllen.','请填写。'],correct:['Richtig.','答对了。'],incorrect:['Überprüfe diese Angabe.','请核对这一项。']};
@@ -114,8 +117,10 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
         result.replaceChildren(dual('p','Bitte fülle alle Felder aus.','请填写所有项目。','feedback'));
         inputs[state.indexOf('blank')].control.focus();return;
       }
-      onResult(overall);
       if(objective){
+        // A future mixed form can report scored fields now, but a reviewed
+        // result still means the learner checked the open part explicitly.
+        if(overall!=='reviewed')onResult(overall);
         const scored=fields.filter(f=>f.answers?.length).length;
         const correct=state.filter(x=>x==='correct').length;
         result.replaceChildren(dual('p',correct+' von '+scored+' prüfbaren Angaben richtig.',scored+' 项可核对的信息中，'+correct+' 项正确。','feedback'));
@@ -125,7 +130,7 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
           result.append(reveal('Lösungen zu diesen Eingaben','查看这些项目的答案',errors));
         }
       } else {
-        result.replaceChildren(dual('p','Vergleiche deinen Text mit dem Beispiel. Es wird keine Note vergeben.','请用示例检查你的内容，不评分。','feedback'));
+        result.replaceChildren(dual('p','Vergleiche deine Antwort mit den Hinweisen unten. Es wird keine Note vergeben.','请对照下方的示例或要点核对你的答案。不评分。','feedback'));
       }
       if(state.includes('open')){
         const sample=answer||e.model||(Array.isArray(e.examples)?e.examples.filter(x=>typeof x==='string').join('\n'):'');
@@ -139,6 +144,18 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
           result.append(dual('h3','Darauf kommt es an','检查要点'),ul);
         }
         if(e.listeningSelfCheck===true)result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',e.transcript,'study-answer')));
+      }
+      if(overall==='reviewed'){
+        const comparison=values;
+        pendingComparison=comparison;
+        const confirm=btn('Vergleich bestätigen','确认已核对',()=>{
+          if(lock||pendingComparison!==comparison||inputs.some(({control},i)=>control.value!==comparison[i]))return;
+          pendingComparison=null;
+          confirm.disabled=true;
+          onResult('reviewed');
+          result.append(dual('p','Vergleich bestätigt.','已确认核对。','feedback'));
+        });
+        result.append(confirm);
       }
     });
   } else if(e.type==='card'){

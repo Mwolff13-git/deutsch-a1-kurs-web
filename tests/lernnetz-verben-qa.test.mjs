@@ -4,10 +4,12 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {createRouteHistory,ROUTE_HISTORY_SLOT} from '../verben/modules/v16-history.js';
 import {resolveCourseEntry,restorableCourseRoute} from '../verben/modules/course-entry.js';
-import {blank,availableExtras,finishExtra,settleExtra} from '../verben/modules/learning-model.js';
+import {blank,normalizeState,availableExtras,finishExtra,settleExtra,recordVerbPerformance,verbPerformance} from '../verben/modules/learning-model.js';
 import {cardMarkup} from '../verben/modules/v16-card.js';
 import {ruleMarkup} from '../verben/modules/v20-grammar-view.js';
 import {pilot} from '../verben/modules/v20-grammar-pilot.js';
+import {blankMixed,pickMixed,scoreMixedMain,validateMixed} from '../verben/modules/v18-mixed.js';
+import {contextualGloss} from '../verben/modules/v18-word-gloss.js';
 const read=p=>readFile(new URL('../verben/'+p,import.meta.url),'utf8');
 
 test('matching internal history wins after deep-link reload; fresh, wrong URL and stale epoch do not',()=>{
@@ -49,13 +51,15 @@ test('incorrect or missed extras stay in retry list without looping the guided r
   settleExtra(s,{kind:'dialogueFeedback',extra:'test-dialogue'},{ok:true});
   assert.equal(availableExtras(s,[group],true).length,1);
 });
-function element(){return {dataset:{},style:{},textContent:'',replaceChildren(){},appendChild(){},setAttribute(k,v){this[k]=v;}};}
+function element(){return {dataset:{},style:{},textContent:'',classList:new Set(),replaceChildren(){},appendChild(){},setAttribute(k,v){this[k]=v;}};}
 function legacyFixture(source,exp){
-  const elements=new Map(),storage=new Map();let body='',choices=[],scope='';
+  const elements=new Map(),storage=new Map();let body='',choices=[],grammarChoices=[],scope='';
   const get=k=>{if(!elements.has(k))elements.set(k,element());return elements.get(k);};
   const content={get innerHTML(){return body;},set innerHTML(value){body=value;scope='';
-    choices=[...value.matchAll(/data-value="([^"]+)"/g)].map(([,val])=>({...element(),dataset:{value:val}}));},
-    querySelectorAll:s=>s==='[data-value]'?choices:[],
+    choices=[...value.matchAll(/data-value="([^"]+)"/g)].map(([,val])=>({...element(),dataset:{value:val}}));
+    grammarChoices=[...value.matchAll(/data-choice="([^"]+)"/g)].map(([,val])=>({...element(),dataset:{choice:val}}));},
+    querySelectorAll:s=>s==='[data-value]'?choices:s==='[data-choice]'?grammarChoices:
+      s==='.zh, .gv-translation'?[get('legacy-translation'),get('detail-translation')]:[],
     querySelector:s=>s==='article'?{insertAdjacentHTML(_,v){scope=v;}}:get(s)};
   const window={A1CourseVerbsStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}};
   const document={querySelector:s=>s==='#content'?content:get(s),querySelectorAll:()=>[],createElement:element};
@@ -63,7 +67,7 @@ function legacyFixture(source,exp){
   runInNewContext(source,{window,document,console,Math:Object.create(Math,{random:{value:()=>.5}}),confirm:()=>true});
   const legacy=window.A1Legacy;
   legacy.extend(exp.verbs);
-  return {legacy,get,status:()=>({body,choices,scope}),storage};
+  return {legacy,get,status:()=>({body,choices,grammarChoices,scope}),storage};
 }
 const legacySource=await read('modules/legacy.js');
 const exp=JSON.parse(await read('data/verb-expansion.json'));
@@ -103,4 +107,90 @@ test('embedded verb help provides German and Chinese',async()=>{
     const excerpt=index.slice(start,start+420);
     assert.match(excerpt,/<span lang="de">/);assert.match(excerpt,/<span lang="zh-Hans">/);
   }
+});
+test('mixed draws use latest complete first passes from list redo, preserving old archive and fresh turns',()=>{
+  const ids=['sein','haben','fragen'], verbs=ids.map(id=>({id}));
+  const s=blank(),mixed=blankMixed();
+  scoreMixedMain(mixed,'sein',Array(6).fill(false),'normal');
+  scoreMixedMain(mixed,'haben',Array(6).fill(true),'normal');
+  const draw=(archive,performance)=>pickMixed(archive,ids,{latestScores:performance,random:()=>.5});
+  assert.equal(draw(mixed,undefined),'sein');
+  assert.equal(recordVerbPerformance(s,'sein',Array(6).fill(true)),true);
+  assert.equal(recordVerbPerformance(s,'haben',Array(6).fill(false)),true);
+  assert.equal(draw(mixed,s.performance),'haben');
+  assert.equal(recordVerbPerformance(s,'haben',[true,true]),false,'two retry responses cannot re-score');
+  const restored=normalizeState(JSON.parse(JSON.stringify(s)),{},verbs);
+  const restoredArchive=validateMixed(JSON.parse(JSON.stringify(mixed)),ids);
+  assert.deepEqual(restoredArchive.scores,{sein:0,haben:6});
+  assert.equal(draw(restoredArchive,restored.performance),'haben');
+  assert.equal(verbPerformance(restored,'haben',restoredArchive.scores).stars,0);
+  assert.equal(pickMixed({...mixed,turn:2,recent:['sein'],visited:['sein']},ids,{latestScores:restored.performance,random:()=>.5}),'fragen');
+  const onlyList=blank();recordVerbPerformance(onlyList,'haben',Array(6).fill(false));
+  assert.equal(draw(blankMixed(),onlyList.performance),'haben','list-only reports are known to the mixer');
+});
+test('legacy expansion gaps use the reviewed abfahren choices and retain the intended answer',()=>{
+  const {legacy,get,status}=legacyFixture(legacySource,exp);
+  legacy.open('gap');
+  const offset=exp.verbs.findIndex(v=>v.de==='abfahren');
+  for(let i=0;i<20+offset;i++)get('#nextQ').onclick();
+  const {body,choices}=status();
+  assert.match(body,/<h2 lang="de">Der Bus ___ um neun Uhr ab\.<\/h2>/);
+  assert.deepEqual(choices.map(c=>c.dataset.value).sort(),['abfährt','fahrt','fährt']);
+  choices.find(x=>x.dataset.value==='fährt').onclick();
+  assert.match(get('#feedback').innerHTML,/<span lang="de">✅ Richtig!<\/span> · <span lang="zh-Hans">回答正确！<\/span>/);
+  assert.match(get('#feedback').innerHTML,/<strong lang="de">Der Bus fährt um neun Uhr ab\.<\/strong>/);
+});
+test('bilingual legacy German prompts, actions and feedback are semantically tagged',()=>{
+  const {legacy,get,status}=legacyFixture(legacySource,exp);
+  legacy.open('conj');
+  assert.match(status().body,/<span lang="de">Wähle die Verbform zu/);
+  assert.match(status().body,/<span lang="zh-Hans">继续<\/span>/);
+  status().choices.find(x=>x.dataset.value==='bin').onclick();
+  assert.match(get('#feedback').innerHTML,/<span lang="de">ich bin<\/span>/);
+  legacy.open('order');
+  assert.match(status().body,/<span lang="de">Antwort prüfen ✓<\/span> · <span lang="zh-Hans">检查答案<\/span>/);
+  get('#check').onclick();
+  assert.match(get('#feedback').innerHTML,/<span lang="de">Bitte alle Wörter auswählen\.<\/span>/);
+  legacy.open('practice');
+  for(let i=0;i<3;i++)get('#nextGrammar').onclick();
+  assert.match(status().body,/<span lang="de">Wähle die richtige deutsche Wortstellung\.<\/span> · <span lang="zh-Hans">请选择正确的德语语序。<\/span>/);
+  status().grammarChoices[0].onclick();
+  assert.match(get('#feedback').innerHTML,/<p lang="de">Im normalen Aussagesatz/);
+  for(let i=3;i<12;i++)get('#nextGrammar').onclick();
+  assert.match(status().body,/<span lang="de">Noch einmal üben ↻<\/span>/);
+  legacy.open('test');
+  for(let i=0;i<10;i++){status().choices[0].onclick();get('#advance').onclick();}
+  assert.match(status().body,/<span lang="de">🏆 Verben-Quiz abgeschlossen!<\/span> · <span lang="zh-Hans">小测验完成！<\/span>/);
+});
+test('legacy translation checkbox updates old and extended translations but preserves instructions',()=>{
+  const {legacy,get}=legacyFixture(legacySource,exp);
+  legacy.open('grammar');
+  get('instruction').hidden=false;
+  get('#showZh').checked=false;get('#showZh').onchange();
+  assert.equal(get('legacy-translation').hidden,true);
+  assert.equal(get('detail-translation').hidden,true);
+  assert.equal(get('instruction').hidden,false);
+  get('#showZh').checked=true;get('#showZh').onchange();
+  assert.equal(get('legacy-translation').hidden,false);
+  assert.equal(get('detail-translation').hidden,false);
+});
+test('a fresh final-list verb still shows zero learned and the aria label distinguishes the meter',()=>{
+  const {legacy,get}=legacyFixture(legacySource,exp);
+  legacy.header(0,152,'learned');
+  assert.equal(get('#counter').textContent,'0 / 152');
+  assert.equal(get('#bar').style.width,'0%');
+  assert.equal(get('#taskProgress')['aria-label'],'Gelernte Verben · 已学动词');
+  assert.equal(get('#taskProgress')['aria-valuetext'],'0 von 152 Verben · 已学 0 / 152 个动词');
+  assert.equal(get('#counterKind').hidden,false);
+  legacy.open('test');
+  assert.equal(get('#taskProgress')['aria-valuemax'],10);
+  assert.equal(get('#counterKind').hidden,true);
+});
+test('only the two exact ein sentences get a contextual separable-particle gloss',()=>{
+  assert.match(contextualGloss('ein','Wir steigen hier in den Bus ein.'),/einsteigen（上车）/);
+  assert.match(contextualGloss('ein','Ich kaufe im Supermarkt ein.'),/einkaufen（购物）/);
+  assert.equal(contextualGloss('ein','Ich kaufe ein Buch.'),null);
+  assert.equal(contextualGloss('ein','Wir steigen hier in den Bus ein!'),null);
+  const {legacy}=legacyFixture(legacySource,exp);
+  assert.equal(legacy.wordMeaning('ein','Ich kaufe ein Buch.'),'一个');
 });

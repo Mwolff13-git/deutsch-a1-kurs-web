@@ -148,14 +148,25 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    button(retryArea,['Inhalte erneut laden','重新加载内容'],()=>void draw(true));
    offerPageReload();
  }
- function optionalVerbs(version,read){
+ function optionalVerbs(version,read,refresh){
    if(verbUnavailable){showVerbRetry();return;}
    // Draw course nodes first. A missing or slow optional index never owns '+'.
    void read().then(()=>{
-     if(active&&version===serial)void draw();
+     if(active&&version===serial)refresh();
    },()=>{
      if(active&&version===serial)showVerbRetry();
    });
+ }
+ function refreshBranch(render){
+   const list=mode==='list',scope=list?canvas:graph;
+   const key=list?'courseNode':'mapCourseNode';
+   const selector=list?'[data-course-node]':'[data-map-course-node]';
+   const scroll=list?canvas.scrollTop:0;
+   const focused=[...scope.querySelectorAll(selector)].find(n=>n===document.activeElement)?.dataset[key];
+   if(list){stopEdges();canvas.replaceChildren();}
+   render();
+   if(list)canvas.scrollTop=scroll;
+   if(focused)[...scope.querySelectorAll(selector)].find(n=>n.dataset[key]===focused)?.focus({preventScroll:true});
  }
  function showInMap(item,items,options){
    inMap.show(item,items,{...options,pose:savedPose});savedPose=null;
@@ -200,7 +211,8 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
      id:p.id,title:skillName(p),relation:true,reason:p.reason
    }))];
    const needsVerbs=Object.hasOwn(verbRecommendations,n.id);
-   if(needsVerbs)items.push(...verbNodes(verbCatalogue,n.id).map(item=>({...item,relation:true,reason:item.reason??[item.kind==='verb'?'Verbkarte öffnen':'Grammatikübung öffnen',item.kind==='verb'?'打开动词卡':'打开语法练习']})));
+   const appendVerbs=()=>items.push(...verbNodes(verbCatalogue,n.id).map(item=>({...item,relation:true,reason:item.reason??[item.kind==='verb'?'Verbkarte öffnen':'Grammatikübung öffnen',item.kind==='verb'?'打开动词卡':'打开语法练习']})));
+   if(needsVerbs&&verbCatalogue)appendVerbs();
    const explained=neighbours.filter(p=>p.reason);
    notes.hidden=!explained.length;notes.replaceChildren();
    if(explained.length){
@@ -217,7 +229,10 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    setStatus('Lernschritt im Fokus','学习步骤');
    button(breadcrumbs,['Zum selben Knoten im Netz','在学习网络中查看此节点'],switchView);
    if(mode==='list')drawBranch([item],items);else showInMap(item,items,{path:'skill:'+n.id,anchor,focus});
-   if(needsVerbs&&!verbCatalogue)optionalVerbs(version,readVerbCatalogue);
+   if(needsVerbs&&!verbCatalogue)optionalVerbs(version,readVerbCatalogue,()=>{
+     appendVerbs();
+     refreshBranch(()=>{if(mode==='list')drawBranch([item],items);else showInMap(item,items,{path:'skill:'+n.id});});
+   });
    finishFocus();
  }
  async function drawEntry(id,version,focus,anchor){
@@ -311,7 +326,10 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
      if(mode==='list')drawBranch(path,items);else showInMap(item,items,{path:JSON.stringify(ids),anchor,highlight,focus});
      finishFocus();
      if(!items.length)setStatus('Keine Einträge in diesem Bereich.','此区域没有条目。');
-     if(!verbPaths)optionalVerbs(version,ensureVerbPaths);
+     if(!verbPaths)optionalVerbs(version,ensureVerbPaths,()=>{
+       if(item.range||items===item.children)return;
+       refreshBranch(()=>{if(mode==='list')drawBranch(path,item.children);else showInMap(item,item.children,{path:JSON.stringify(ids),highlight});});
+     });
    }catch{
      if(active&&version===serial)showCourseRetry();
    }

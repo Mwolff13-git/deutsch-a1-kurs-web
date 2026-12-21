@@ -68,6 +68,9 @@
 .course-screen-heading{font-size:clamp(1.18rem,4.2vw,1.6rem)}
 .course-screen-heading>span{font-size:.78em;color:var(--course-muted)}
 .course-home :is(h2,h3){margin:0}
+.course-settings-status[data-pending]{padding:.55rem .7rem;border:1px solid var(--course-border);border-radius:var(--course-control-radius)}
+.course-settings-status p{margin:.3rem 0}
+.course-site .course-home .controls[aria-busy=true] button[aria-disabled=true]{opacity:.6;cursor:wait}
 .study-resume.course-hero{gap:.5rem;padding:1rem;background:#10241d;border-color:#19865e;border-radius:var(--course-card-radius)}
 .course-hero h3{font-size:clamp(1.3rem,5vw,1.75rem);line-height:1.2}
 .course-hero .course-kicker{color:var(--course-neon);font-size:.78rem;font-weight:760;letter-spacing:.045em}
@@ -157,6 +160,9 @@
 }
 .course-verbs .gv-nav [aria-current=page]{outline:none;border-color:var(--accent);color:var(--accent)}
 .course-verbs .gv-nav button:focus-visible{outline:2px solid var(--course-focus)}
+.course-verbs :is(.gv-nav,.tabs:not([hidden])) [aria-current=page]>span[lang]{
+ text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.18em;
+}
 .course-verbs .card{background:var(--course-card);border-color:var(--course-border);min-inline-size:0;overflow-wrap:anywhere}
 .course-verbs .progress{background:var(--course-raised)}
 .course-verbs .progress div{background:var(--accent)}
@@ -172,6 +178,10 @@
 .course-verbs .gv-conjugation td{color:var(--course-neon)}
 .course-verbs .gv-conjugation mark{background:var(--course-clock);color:var(--course-ink)}
 .course-verbs :is(.stat,.badge,.feedback,.word-help){background:var(--course-raised)}
+/* Ordinary verb test: retain the selection without revealing correctness. */
+.course-verbs #content .option[data-value][aria-pressed="true"]:disabled{
+ outline:2px dashed currentColor;outline-offset:-4px;font-weight:750;
+}
 .course-verbs .correct{background:#153d2c!important;border-color:var(--course-neon)}
 .course-verbs .wrong{background:#52232d!important;border-color:var(--course-error)}
 .course-verbs :is(.gv20-choices [data-v20-pick=true],.gv-word[aria-expanded=true]){outline-color:var(--accent)}

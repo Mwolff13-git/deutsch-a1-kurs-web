@@ -15,14 +15,20 @@ const done=new Set(['correct','learned','reviewed']);
 const knownResults=new Set([...done,'attempted']);
 const valid=id=>idOK.test(id??'')?id:null;
 
+export const courseRepeatHref=(href,repeating)=>repeating?href+'?wiederholen=1':href;
+export function courseFinishReady(priorResult,{repeating=false,sequenceContext=false}={}){
+  return priorResult==='reviewed'&&!repeating&&!sequenceContext;
+}
 export function courseRoute(hash){
-  const [route,id,key,stepId]=hash.replace(/^#/,'').split('/');
+  const repeated=/^(#lernweg\/(?:faehigkeiten\/[a-z0-9._-]+(?:\/[a-z0-9._-]+)?|pilot-zug\/[a-z0-9._-]+))\?wiederholen=1$/.exec(hash);
+  const moduleHash=/^(#ueben\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=[a-z]+$/.exec(hash);
+  const [route,id,key,stepId]=(repeated?.[1]??moduleHash?.[1]??hash).replace(/^#/,'').split('/');
   const area=route==='ueben'||route==='nachbereitung'?'ueben':'lernweg';
   if(route==='modul'&&indexedModules.includes(id))return {page:'modul',area:'ueben',moduleId:id};
   if(route===''||route==='start'||route==='fortschritt'||route==='pruefungen'||route==='einstellungen'){
     return {page:route||'start',area};
   }
-  return {area,review:route==='nachbereitung',id:valid(id),key:valid(key),stepId:valid(stepId),page:'directory'};
+  return {area,review:route==='nachbereitung',id:valid(id),key:valid(key),stepId:valid(stepId),page:'directory',...(repeated?{repeating:true}:{})};
 }
 // Ordinary catalogue routes may omit the entry completely, never silently
 // substitute another entry when an explicit entry is invalid.
@@ -31,6 +37,17 @@ export function courseEntryPosition(hash,entries){
   if(parts.length===2)return entries.length?0:-1;
   if(parts.length!==3||!valid(parts[2]))return -1;
   return entries.findIndex(entry=>entry.id===parts[2]);
+}
+export const courseModuleEntryHref=(href,module)=>indexedModules.includes(module)?href+'?modul='+module:href;
+export function courseModuleScope(hash,area,set,entries,{inSequence=false}={}){
+  const match=/^(#ueben\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=([a-z]+)$/.exec(hash);
+  if(!match)return {hash,entries,module:null};
+  const [,target,module]=match;
+  const current=entries[courseEntryPosition(target,entries)];
+  if(inSequence||area!=='ueben'||!target.startsWith('#ueben/'+set.id+'/')||isExamSet(set)||!indexedModules.includes(module)||!current||entryModule(area,current)!==module){
+    return {hash:target,entries,module:null};
+  }
+  return {hash:target,entries:entries.filter(entry=>entryModule(area,entry)===module),module};
 }
 export function courseNavPosition(route){
   if(route.page==='fortschritt')return ['fortschritt',true];
@@ -102,10 +119,10 @@ export function courseModuleVariants(rows){
   for(const keys of groups.values())if(keys.length>1)keys.forEach((key,i)=>numbers.set(key,i+1));
   return numbers;
 }
-export function courseOverview(index,snapshot){
+export function courseOverview(index,snapshot,now=Date.now()){
   const counts=new Map([['kurs',{done:0,total:0,repeat:0}],['lernweg',{done:0,total:0,repeat:0}],
     ...indexedModules.map(m=>[m,{done:0,total:0,repeat:0}])]);
-  let latest=null, revisit=null;
+  let latest=null, revisit=null, due=null;
   function add(key,result){
     const count=counts.get(key);
     if(!count)return;
@@ -123,6 +140,9 @@ export function courseOverview(index,snapshot){
       latest={...row,at:record.at};
     }
     if(result==='attempted'&&(!revisit||(record.at??-1)>(revisit.at??-1)))revisit={...row,at:record.at};
+    if(knownResults.has(result)&&Number.isSafeInteger(record.dueAt)&&record.dueAt<=now&&(!due||record.dueAt<due.dueAt)){
+      due={...row,at:record.at,dueAt:record.dueAt};
+    }
   }
-  return {counts,latest,revisit};
+  return {counts,latest,revisit:due??revisit};
 }

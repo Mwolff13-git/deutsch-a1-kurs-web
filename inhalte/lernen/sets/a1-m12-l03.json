@@ -28,8 +28,8 @@
       "skill": "read",
       "passage": "Für eine neue Lesekarte brauchen wir Ihren Namen, Ihr Geburtsdatum und Ihren Wohnort. Bringen Sie bitte Ihren Ausweis mit. Die erste Karte ist kostenlos.",
       "feedback": {
-        "de": "Für den Ausweis braucht die Bücherei den Wohnort. Schuhgröße und Beruf spielen keine Rolle.",
-        "zh": "办借书证要填居住城市 Wohnort，文中没有要求鞋码或职业。"
+        "de": "Für die Lesekarte braucht die Bücherei den Wohnort. Schuhgröße und Beruf spielen keine Rolle.",
+        "zh": "办理借书证需要填写居住地，不需要鞋码或职业。"
       }
     },
     {

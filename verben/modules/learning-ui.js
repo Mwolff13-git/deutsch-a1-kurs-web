@@ -51,7 +51,7 @@ export async function boot(legacy){
   const mixedIds=[...byId.keys()];
   let mixed=validateMixed(read(MIXED_KEY),mixedIds)??blankMixed(), mixedRoute=false;
   function newMixedCard(){
-    return nextMixed(mixed,mixedIds,{review:s.review,freshPriority:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id)});
+    return nextMixed(mixed,mixedIds,{review:s.review,latestScores:s.performance,freshPriority:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id)});
   }
   const save=()=>{try{window.A1CourseVerbsStorage.setItem(key,JSON.stringify(s));
     if(guided&&s.cursor?.id===guided.id&&roundModes.has(s.cursor.kind))window.A1CourseVerbsStorage.setItem(roundKey,JSON.stringify(guided));
@@ -372,7 +372,9 @@ export async function boot(legacy){
       overviewRows();
     }
     translations(mount,legacy.zh());
-    legacy.header(view==='flow'&&current().cursor.kind!=='complete'?verbs.findIndex(v=>v.id===current().cursor.id)+1:verbs.filter(v=>status(s,v.id)==='learned').length,verbs.length);
+    // A card's catalogue position is already inside the card; it is not progress.
+    const learned=verbs.filter(v=>status(s,v.id)==='learned').length;
+    legacy.header(learned,verbs.length,'learned');
     if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
   }
   window.A1Flow={isActive:()=>view!=='legacy',onZh:()=>translations(mount,legacy.zh()),reset,learned:id=>status(s,id)==='learned',

@@ -14,7 +14,7 @@ import {placeGraphLabels,zoomLabelThreshold,mapDotRadius} from './skill-network-
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
 import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
 import {createLearningProgress, isLearningProgressKey} from './learning-progress-v2.js';
-import {searchSkills,indexSkills} from './skill-network-search.js';
+import {searchSkills,indexSkills,resolveSearchSubmit} from './skill-network-search.js';
 import {findCapabilities} from './skill-network-capabilities-ui.js?v=netz35';
 import {capabilityBacklinks} from './learning-sequence-navigation.js';
 import {findTopics,learningRelatedInto} from './learning-topic-navigation.js';
@@ -280,7 +280,7 @@ for(const [i,e] of edges.entries()){
  const endX=b.x-(b.x-a.x)*pad/span,endY=b.y-(b.y-a.y)*pad/span;
  const lineAttrs=e.kind==='sequence'?{'marker-end':'url(#sequence-arrow)'}:{};
  const el=addSvg(edgeLayer,'line',{x1:a.x,y1:a.y,x2:endX,y2:endY,...lineAttrs,class:'edge edge-'+e.kind,style:'--delay:'+((i%18)*28)+'ms'});
- const hit=addSvg(hitLayer,'line',{x1:a.x,y1:a.y,x2:endX,y2:endY,class:'edge-hit'});
+ const hit=addSvg(hitLayer,'line',{x1:a.x,y1:a.y,x2:endX,y2:endY,class:'edge-hit','data-edge-kind':e.kind});
  edgeByHit.set(hit,e);
  // Draw learning-link hit areas above membership when lines cross.
  if(e.kind==='member'||e.kind==='group')hitLayer.prepend(hit);
@@ -318,7 +318,7 @@ async function lookup(n,h){
 }
 function showEdge(edge){
  const label=explainEdge(edge);
- for(const [e,line] of lineRefs)line.classList.toggle('edge-active',e===edge);
+ for(const [e,line,hit] of lineRefs)for(const target of [line,hit])target.classList.toggle('edge-active',e===edge);
  let summary=detail.querySelector('.edge-summary');
  const disclosure=detail.querySelector('.focus-disclosure');
  if(disclosure)disclosure.open=true;
@@ -396,7 +396,7 @@ function select(id, savedView = null){
    el.classList.toggle('route-selected',route.edges.has(e));
    const hidden=!route.edges.has(e)&&((cross&&!isCrossBranch(e,byId))||(focused&&(!linked||!['sequence','relation'].includes(e.kind))));
    el.classList.toggle('is-hidden',hidden);
-   el.classList.remove('edge-active');
+   el.classList.remove('edge-active');hit.classList.remove('edge-active');
    hit.classList.toggle('is-hidden',hidden);
    for(const element of [el,hit])element.classList.toggle('focus-reuse-edge',e.kind==='relation');
    if(linked&&!focused)direct.add(e.a===id?e.b:e.a);
@@ -814,15 +814,16 @@ async function find({enter=false,coursePage=0,focusPage=false}={}){
    const group=byId.get(hit.node.group);if(group)add(button,'small',group.title.join(' · '));
    button.addEventListener('click',()=>openResult(hit.node.id));
  }
- if(enter&&!unavailable){
-   const [verb]=verbHits.items, [cap]=capabilityHits.items, [topic]=topicHits.items;
-   if(cap?.rank===0)location.hash=cap.href;
-   else if(topic?.title.some(title=>title.toLocaleLowerCase('de')===q.toLocaleLowerCase('de')))location.hash=topic.href;
-   else if(verb?.exact)location.assign(verb.href);
-   else if(direct.length)openCourseResult(direct[0]);
-   else if(fromSkills.length)openResult(fromSkills[0].node.id);
-   else if(cap||topic)location.hash=(cap??topic).href;
-   else if(verb)location.assign(verb.href);
+ if(enter){
+   const target=resolveSearchSubmit(q,[
+     {kind:'cap',...capabilityHits},{kind:'topic',...topicHits},{kind:'verb',...verbHits},{kind:'course',...matches},
+     {kind:'skill',count:skillMatches.length,items:fromSkills.map(hit=>({id:hit.node.id,title:titleFor(hit)}))}
+   ],unavailable);
+   if(target?.kind==='cap'||target?.kind==='topic')location.hash=target.row.href;
+   else if(target?.kind==='verb')location.assign(target.row.href);
+   else if(target?.kind==='course')openCourseResult(target.row);
+   else if(target?.kind==='skill')openResult(target.row.id);
+   else{searchStatus.tabIndex=-1;searchStatus.focus();}
  }
 
 }

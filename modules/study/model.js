@@ -51,7 +51,7 @@ export function validateSet(s, expected) {
       !e.goals.every(g=>string(g?.de)&&string(g?.zh)))) throw Error('Invalid writing goals: '+e.id);
     if(e.type==='order'&&(!Array.isArray(e.options)||!e.options.every(o=>string(o?.text))||e.options.length<2||!Array.isArray(e.correct)||e.correct.length!==e.options.length||new Set(e.correct).size!==e.options.length||e.correct.some(x=>!Number.isInteger(x)||x<0||x>=e.options.length))) throw Error('Invalid order: '+e.id);
     if(e.type==='match'&&(!Array.isArray(e.pairs)||e.pairs.length<2||!e.pairs.every(p=>string(p?.left)&&string(p?.right)))) throw Error('Invalid matching: '+e.id);
-    if(e.words!==undefined&&(!Array.isArray(e.words)||!e.words.every(w=>string(w?.text)))) throw Error('Invalid word tips: '+e.id);
+    if(e.words!==undefined&&(!Array.isArray(e.words)||!e.words.every(w=>string(w?.text)&&(w.ipaScope===undefined||w.ipaScope==='noun'&&string(w.ipa))))) throw Error('Invalid word tips: '+e.id);
   }
   return s.entries;
 }

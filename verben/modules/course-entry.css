@@ -14,3 +14,7 @@
 .course-verbs .verb-progress-settings .toolbar{margin-block:.35rem 0}
 .course-verbs .verb-progress-settings .toolbar a{display:inline-flex;flex-wrap:wrap;align-items:center;min-height:44px;gap:.25rem}
 .course-verbs .verb-progress-settings [lang="zh-Hans"]{color:var(--course-muted)}
+
+.course-verbs .course-verb-counter {text-align:center; flex:0 1 auto}
+.course-verbs .course-verb-counter small:not([hidden]) {display:block}
+.course-verbs .course-verb-counter #counter {white-space:nowrap}

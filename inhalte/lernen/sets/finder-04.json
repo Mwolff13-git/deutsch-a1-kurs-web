@@ -72,16 +72,19 @@
     {
       "id": "a1-alltag-h03",
       "type": "choice",
-      "prompt": "Was sollst du am Sonntagabend tun?",
+      "prompt": "Was sollst du am Sonntagabend beachten?",
       "options": [
         {
-          "text": "Die Schuhe in die Wohnung stellen."
+          "text": "Keine Schuhe vor die Tür stellen.",
+          "zh": "不要把鞋放在门外。"
         },
         {
-          "text": "Das Treppenhaus putzen."
+          "text": "Das Treppenhaus putzen.",
+          "zh": "打扫楼梯间。"
         },
         {
-          "text": "Die Schuhe vor die Tür stellen."
+          "text": "Die Schuhe vor die Tür stellen.",
+          "zh": "把鞋放在门外。"
         }
       ],
       "correct": [
@@ -96,7 +99,8 @@
       "feedback": {
         "de": "Die Schuhe sollen nicht vor der Tür stehen.",
         "zh": "周日晚上不要把鞋放在门外。"
-      }
+      },
+      "zh": "周日晚上要注意什么？"
     },
     {
       "id": "a1-alltag-h04",

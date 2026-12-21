@@ -1,3 +1,4 @@
+import {courseFinishReady,courseRepeatHref} from './course-dashboard-model.js';
 import {saveSkillResult} from './skill-network-progress.js';
 import {node, dual, focus} from './components.js?v=skills-site3';
 import {audioControl} from './audio.js?v=skills-site3';
@@ -10,17 +11,18 @@ function link(de, zh, href, className = 'pilot-link') {
   return anchor;
 }
 
-function overview() {
+function overview(repeating=false) {
   const list = node('ol', null, 'pilot-sections');
   for (const section of pilotSections) {
     const item = node('li');
-    item.append(link(...section.title, pilotRoute(section.steps[0].id)));
+    item.append(link(...section.title, courseRepeatHref(pilotRoute(section.steps[0].id),repeating)));
     list.append(item);
   }
   return list;
 }
 
-export function renderPilot(page, {key, step, move, dispose, renderEntry, trackEntry}) {
+export function renderPilot(page, {key, step, move, dispose, renderEntry, trackEntry, repeating=false, sequenceContext=false}) {
+  const stepHref=id=>courseRepeatHref(pilotRoute(id),!!id&&repeating);
   const view = node('section', null, 'study-area rail-pilot');
   view.dataset.pilotStep = step?.id ?? (key === 'abschluss' ? 'abschluss' : 'uebersicht');
   const panel = node('article', null, 'panel');
@@ -36,7 +38,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       dual('h3', 'Abschluss des Piloten', '试学结束'),
       dual('p', 'Wiederhole einen Abschnitt oder lerne im Reisezweig weiter.', '你可以复习某一部分，也可以继续学习旅行分支。'),
       link('Weiter zum Hotel', '继续学习酒店场景', '#lernweg/faehigkeiten/unterwegs/unterwegs-zimmer', 'pilot-link pilot-primary'),
-      overview(),
+      overview(true),
     );
   } else if (!step) {
     panel.append(
@@ -49,7 +51,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
   } else {
     const index = pilotSteps.findIndex(candidate => candidate.id === key);
     toolbar.append(dual('span', (index + 1) + ' / ' + pilotSteps.length, '进度', 'counter'));
-    const previous = link('Zurück', '上一步', pilotRoute(pilotSteps[index - 1]?.id));
+    const previous = link('Zurück', '上一步', stepHref(pilotSteps[index - 1]?.id));
     const navigation = node('nav', null, 'pilot-actions');
     navigation.setAttribute('aria-label', 'Schritte im Pilot · 试学步骤');
     navigation.append(previous);
@@ -68,7 +70,10 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       if (!player) throw Error('Invalid pilot audio');
       panel.append(player, progress.box);
       const finish = link('Pilot abschließen', '完成试学', pilotRoute('abschluss'), 'pilot-link pilot-primary');
-      finish.hidden = true;
+      finish.hidden = !courseFinishReady(progress.priorResult,{repeating,sequenceContext});
+      if(repeating||sequenceContext)panel.append(dual('p',
+        'Prüfe deine neue Nachricht, um diesen Durchgang abzuschließen.',
+        '请自查新写的消息，以完成本轮练习。','hint'));
       const unlock = exercise(step.entry, panel, {
         unlocked: false,
         onResult: result => {
@@ -86,7 +91,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       navigation.append(finish);
     } else {
       renderEntry(panel, step.entry, dispose, progress.box, progress.onResult);
-      navigation.append(link('Weiter', '下一步', pilotRoute(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
+      navigation.append(link('Weiter', '下一步', stepHref(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
     }
     panel.append(progress.sequence.after);
     view.append(navigation);

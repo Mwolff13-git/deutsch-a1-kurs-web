@@ -36,8 +36,20 @@ const hearingFields = {
   id: 'test-hoer-form', type: 'listen', prompt: 'Notiere Name und Uhrzeit.', audio: task.audio,
   fields: [{label: 'Name', zh: '姓名', answers: ['Liu']}, {label: 'Uhrzeit', zh: '时间', answers: ['17:00']}],
 };
-const expandedSet = {...set, count: 5};
-const expandedPayload = {...payload, entries: [...payload.entries, listening, text, hearingFields]};
+const exactWord = {id: 'exact-card', type: 'card', prompt:'die Stadt', words:[
+  {text:'die Stadt', zh:'城市', ipa:'ʃtat', ipaScope:'noun'},
+]};
+const ambiguousWord = {id:'ambiguous-card', type:'card', prompt:'Das ist eine Stadt.', words:[
+  {text:'Stadt', zh:'城市', ipa:'ʃtat'},
+]};
+const goalsExercise = {id:'goals-exercise', type:'self', prompt:'Schreib der Schule eine Nachricht.',
+  passage:'Schreib der Schule eine Nachricht.', zh:'给学校写一条消息。', passageZh:'请用德语写。',
+  solution:'Guten Tag, hier ist meine Nachricht.',
+  goals:[{de:'Sag Hallo.',zh:'打招呼。'},{de:'Nenne deinen Namen.',zh:'写出你的名字。'},{de:'Sag Danke.',zh:'表示感谢。'}]};
+const expandedPayload = {...payload, entries: [
+  ...payload.entries, listening, text, hearingFields, exactWord, ambiguousWord, goalsExercise,
+]};
+const expandedSet = {...set, count: expandedPayload.entries.length};
 
 test('listening-to-writing requires distinct sound files, an unrevealed transcript, and self-check data', () => {
   assert.deepEqual(validateSet(payload, set), [task, reading]);
@@ -105,7 +117,7 @@ test('the exact course route unlocks only after a full recording and reveals the
   const window = new EventTarget(), document = new EventTarget();
   document.querySelector = selector => selector === '#inhalt' ? page : navigation;
   document.querySelectorAll = () => [];
-  document.createElement = tag => new Element(tag);
+  document.createElement = tag => Object.assign(new Element(tag), {ownerDocument:document});
   const saved = new Map();
   const storage = {
     get length() { return saved.size; },
@@ -180,6 +192,18 @@ test('the exact course route unlocks only after a full recording and reveals the
   assert.ok(!page.text.includes(transcript));
   page.find('textarea').value = 'Bonn, 14:40, Gleis 4.';
   submit.click();
+  assert.equal(result(task.id), 'neu', 'first submit reveals the comparison but does not finish the task');
+  const oldConfirm = page.find('button','Vergleich bestätigen');
+  assert.ok(page.text.includes(solution));
+  assert.ok(oldConfirm);
+  page.find('textarea').value = 'Der Zug fährt von Gleis 4.';
+  page.find('textarea').dispatchEvent(new Event('input'));
+  assert.equal(page.find('button','Vergleich bestätigen'), null, 'editing discards the pending comparison');
+  assert.ok(!page.text.includes(solution));
+  oldConfirm.click();
+  assert.equal(result(task.id), 'neu', 'a stale confirmation cannot record new input');
+  submit.click();
+  page.find('button','Vergleich bestätigen').click();
   assert.equal(result(task.id), 'reviewed');
   assert.equal(result(reading.id), 'neu');
   assert.equal(page.find('details', 'Hörtext anzeigen').open, false);
@@ -201,6 +225,8 @@ test('the exact course route unlocks only after a full recording and reveals the
   assert.equal(page.find('textarea').value, 'Meine Antwort zur Leseübung.');
   assert.ok(!JSON.stringify([...saved]).includes('Meine Antwort zur Leseübung.'));
   page.find('button', 'Selbst prüfen').click();
+  assert.equal(result(reading.id), 'neu');
+  page.find('button','Vergleich bestätigen').click();
   assert.equal(result(reading.id), 'reviewed');
 
   await open(task.id);
@@ -268,6 +294,27 @@ test('the exact course route unlocks only after a full recording and reveals the
     check.click();
     assert.equal(result(example.id),'attempted');
   }
+  await open(exactWord.id);
+  assert.ok(!page.find('p', exactWord.prompt).className.includes('study-answer'));
+  const wordButton = page.find('button', exactWord.prompt);
+  wordButton.click();
+  assert.equal(wordButton.text, exactWord.prompt);
+  assert.match(page.text,/IPA des Nomens.*名词的音标.*ʃtat/);
+  await open(ambiguousWord.id);
+  assert.match(page.find('p', ambiguousWord.prompt).className,/study-answer/);
+  assert.ok(page.find('button','Stadt'), 'the tip still appears without guessing its location');
+  await open(goalsExercise.id);
+  assert.equal(page.text.split(goalsExercise.prompt).length, 2, 'exact duplicate prompt rendered once');
+  assert.equal(page.find('p',goalsExercise.passageZh).lang, 'zh-Hans', 'distinct translation retained');
+  assert.ok(page.find('form').find('li','Sag Hallo.'));
+  assert.ok(page.find('form').find('li','Sag Danke.'));
+  assert.ok(!page.text.includes(goalsExercise.solution), 'goals are not the model solution');
+  page.find('textarea').value='Meine Antwort.';
+  page.find('button','Selbst prüfen').click();
+  assert.ok(page.text.includes(goalsExercise.solution));
+  assert.equal(result(goalsExercise.id),'neu');
+  page.find('button','Vergleich bestätigen').click();
+  assert.equal(result(goalsExercise.id),'reviewed');
   window.dispatchEvent(new Event('pagehide'));
   await open(reading.id);
   assert.equal(page.find('textarea').value, '', 'leaving the document clears writing drafts');

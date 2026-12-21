@@ -14,7 +14,8 @@
         {
           "text": "der Bruder",
           "zh": "兄弟（哥哥或弟弟）",
-          "ipa": "ˈbʁuːdɐ"
+          "ipa": "ˈbʁuːdɐ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",

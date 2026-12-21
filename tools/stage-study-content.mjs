@@ -5,7 +5,7 @@ import {validateSet,validateCatalogue} from '../modules/study/model.js';
 const fields={
   set:['id','title','zh','area','topic','track'],
   entry:['id','type','prompt','zh','words','options','correct','answers','solution','audio','image','imageAlt','ipa','sourceType','passageZh','solutionZh','examples','orders','title','titleZh','criteriaZh','sourceId','catalog','skill','readingFallback','passage','help','helpZh','feedback','fields','model','criteria','goals','pairs','transcript'],
-  word:['text','zh','ipa','audio','start'],option:['text','zh','feedback'],form:['label','zh','multiline','hint','sample','answers'],pair:['left','right'],note:['de','zh']
+  word:['text','zh','ipa','ipaScope','audio','start'],option:['text','zh','feedback'],form:['label','zh','multiline','hint','sample','answers'],pair:['left','right'],note:['de','zh']
 };
 const copy=(o,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(o,k)).map(k=>[k,o[k]]));
 const idsPattern=/^[a-z0-9][a-z0-9._-]{0,127}$/i;

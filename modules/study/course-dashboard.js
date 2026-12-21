@@ -1,6 +1,6 @@
 import {dual,node,focus,reveal} from './components.js';
 import {courseIcon} from './course-navigation.js';
-import {courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions} from './course-dashboard-model.js';
+import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
 import {examRoute} from './exam-attempt-ui.js';
 import {canon} from './model.js';
@@ -65,7 +65,8 @@ export function courseStartResumeCopy(href,module){
 }
 export function courseStartActions({overview,snapshot,catalogue}){
   const hasHistory=!!overview?.latest||!!snapshot?.lastPracticed||!!snapshot?.activeSequence;
-  const resume=hasHistory?courseResumeTarget(snapshot,catalogue):null;
+  const recommendation=hasHistory||snapshot?.entrySuggestion?courseResumeTarget(snapshot,catalogue):null;
+  const resume=hasHistory||recommendation?.kind==='entry'?recommendation:null;
   const latest=overview?.latest;
   const sequenceId=resume?.kind==='sequence'&&resume.href.match(/^\.\/\?folge=([^#]+)#/)?.[1];
   const active=sequenceId&&sequenceForTask(snapshot,resume.taskId,sequenceId)?resume:null;
@@ -82,7 +83,9 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   const heading=dashboardHeading('Dein Lernweg','学习路径');heading.classList.add('course-sr');
   const hero=node('section',null,'study-resume course-hero');
   const {href,resume,sequence}=courseStartActions({overview,snapshot,catalogue});
-  const copy=courseStartResumeCopy(href,overview?.latest?.module);
+  const copy=resume?.kind==='entry'&&href===resume.href&&!overview?.latest
+    ?{kind:'lernweg',kicker:['DEIN LERNWEG','学习路径'],title:['Empfohlener Einstieg','推荐学习起点'],action:['Vorschlag öffnen','打开推荐内容']}
+    :courseStartResumeCopy(href,overview?.latest?.module);
   hero.append(dual('p',...copy.kicker,'course-kicker'),dual('h3',...copy.title));
   if(overview?.latest){
     const {set,title,titleZh}=overview.latest;
@@ -180,7 +183,7 @@ export function renderCourseModule(page,{id,index,move,state=createCourseModuleV
         for(const row of entries){
           const item=node('li'), number=variants.get(row.key);
           const [de,zh]=courseModuleEntryLabel(row);
-          const link=makeLink(row.href,de||m.label[0],zh||m.label[1]);
+          const link=makeLink(courseModuleEntryHref(row.href,id),de||m.label[0],zh||m.label[1]);
           if(number)link.append(dual('small','Variante '+number,'第 '+number+' 项','hint course-variant'));
           item.append(link);
           ul.append(item);

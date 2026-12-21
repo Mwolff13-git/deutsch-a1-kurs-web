@@ -23,6 +23,14 @@ export function centerOffset(viewport,dot) {
    y:viewport.top+viewport.height/2-(dot.top+dot.height/2)
  };
 }
+export function visibleOffset(view,node,pad=8){
+ const axis=(start,extent,from,length)=>{
+   const lo=start+pad,hi=start+extent-pad;
+   if(length>hi-lo)return (lo+hi)/2-(from+length/2);
+   return from<lo?lo-from:from+length>hi?hi-from-length:0;
+ };
+ return {x:axis(view.left,view.width,node.left,node.width),y:axis(view.top,view.height,node.top,node.height)};
+}
 export function canTap(pointer,priorTravel){
  return pointer&&!priorTravel&&Math.hypot(pointer.x-pointer.originX,pointer.y-pointer.originY)<7;
 }
@@ -71,6 +79,11 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    zh.forEach((l,i)=>svg(g,'text',{x:13,y:4+(lines.length+i)*16,class:'course-map-label course-map-zh'+(verb?' graph-verb-label graph-verb-zh':''),lang:'zh-Hans'},l));
    const act=e=>{if(e.detail&&Date.now()<block){e.preventDefault();return}
      if(data.href)openEntry();else if(hub)back();else choose(data.id);};
+   g.addEventListener('focus',()=>{
+     if(!active||!g.matches(':focus-visible'))return;
+     const {x,y}=visibleOffset(graph.getBoundingClientRect(),g.querySelector('rect').getBoundingClientRect());
+     if(x||y){dx+=x;dy+=y;remember();cameraGeometry();}
+   });
    g.addEventListener('click',act);
    g.addEventListener('keydown',e=>{
      if(e.key!==' '&&e.key!=='Enter')return;

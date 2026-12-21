@@ -13,6 +13,8 @@ Mia holt ihr Kind um vier Uhr ab.|holt:接（某人，与 ab 连用）|ab:abhole
 Ich fahre jeden Tag Rad.|fahre:骑（自行车，与 Rad 连用）|rad:自行车
 Er fährt am Sonntag Rad.|fährt:骑（自行车，与 Rad 连用）|rad:自行车
 Ich steige am Bahnhof aus.|steige:下车（与 aus 连用）|aus:aussteigen 的可分前缀
+Wir steigen hier in den Bus ein.|ein:einsteigen（上车）的可分前缀
+Ich kaufe im Supermarkt ein.|ein:einkaufen（购物）的可分前缀
 Ich fülle das Formular aus.|fülle:填写（与 aus 连用）|aus:ausfüllen 的可分前缀
 Mia füllt den Zettel zu Hause aus.|füllt:填写（与 aus 连用）|aus:ausfüllen 的可分前缀
 Ich mache den Fernseher aus.|mache:关掉（与 aus 连用）|aus:ausmachen 的可分前缀

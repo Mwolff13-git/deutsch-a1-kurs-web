@@ -20,8 +20,8 @@ import {chineseExerciseInstruction} from './exercise-instructions-zh.js';
 import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
-import {studySequenceControls,studyTopicControls} from './learning-sequence-study-ui.js';
-import {courseEntryPosition,courseNavPosition,courseOverview,courseRoute,resolveCourseIndex} from './course-dashboard-model.js';
+import {studySequenceControls} from './learning-sequence-study-ui.js';
+import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
 import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
 const page=document.querySelector('#inhalt'),navigation=document.querySelector('[data-course-nav]');
@@ -40,6 +40,7 @@ const cache=new Map();
 const writingDrafts=createWritingDrafts();
 const practiceDirectory={query:'',group:'all',opened:new Set(),filters:new Map()};
 const courseModuleViews=new Map();
+let learningDirectoryQuery="";
 async function loadSet(entry){
   if(!cache.has(entry.id)){
     const payload=await readJSON('inhalte/lernen/sets/'+entry.file);
@@ -74,6 +75,7 @@ function directory(area,move){
     if(id==='all'||catalogue.some(s=>s.area===area&&practiceGroup(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}
   }
   if(area==='ueben'){input.value=practiceDirectory.query;group.value=practiceDirectory.group;}
+  else input.value=learningDirectoryQuery;
 
   let ratings=area==='lernweg'?readPerformance(storage,learningProgress.snapshot().records):null;
   const counter=node('p');counter.setAttribute('aria-live','polite');
@@ -84,6 +86,7 @@ function directory(area,move){
   };
   function draw(){
     if(area==='ueben'){practiceDirectory.query=input.value;practiceDirectory.group=group.value;}
+    else learningDirectoryQuery=input.value;
     const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||group.value==='all'||practiceGroup(s)===group.value);
     ul.replaceChildren();
     if(area==='lernweg'){for(const s of found)ul.append(ordinary(s));}
@@ -125,20 +128,21 @@ const taskProgressLabels={
   reviewed:['Selbst geprüft','已自查'],
   attempted:['Wiederholen','待复习'],
 };
-function trackEntry(taskId,afterSave){
+function trackEntry(taskId,afterSave,topicId){
   const box=node('div',null,'hint');
   const label=node('p');
   const notice=node('div');
   box.setAttribute('role','status');
   box.append(label,notice);
   const snapshot=learningProgress.snapshot();
-  const sequence=studySequenceControls(taskId,{snapshot:learningProgress.snapshot,catalogue:catalogueById,screen});
+  const sequence=studySequenceControls(taskId,{snapshot:learningProgress.snapshot,catalogue:catalogueById,screen,topicId});
   const showStatus=result=>{
     const copy=taskProgressLabels[result];
     label.replaceChildren(...(copy?[dual('span',...copy)]:[]));
     label.hidden=!copy;
   };
-  showStatus(learningResult(snapshot,taskId));
+  const priorResult=learningResult(snapshot,taskId);
+  showStatus(priorResult);
   if(snapshot.warnings.includes('damaged'))notice.append(dual('p',
     'Ein Teil des gespeicherten Lernstands konnte nicht gelesen werden.','部分已保存的学习进度无法读取。'));
   const onResult=result=>{
@@ -154,11 +158,11 @@ function trackEntry(taskId,afterSave){
         '无法保存学习进度。你可以继续做这道题。'));
     }
   };
-  return {box,onResult,sequence};
+  return {box,onResult,sequence,priorResult};
 }
 function renderEntry(panel,e,dispose,progress,onResult=()=>{},set){
   const listenToWrite=e.listeningSelfCheck===true, requiresAudio=e.type==='listen'||listenToWrite;
-  const lead=node('p',e.prompt,'phrase study-answer');const tips=requiresAudio?null:wordTips(e.words,dispose,e.prompt);panel.append(tips?.inline?tips.el:lead);if(e.ipa&&!listenToWrite)panel.append(node('p',e.ipa,'study-ipa'));
+  const lead=node('p',e.prompt,'phrase study-answer');const tips=requiresAudio?null:wordTips(e.words,dispose,e.prompt,{allowExactCard:e.type==='card'});panel.append(tips?.inline?tips.el:lead);if(e.ipa&&!listenToWrite)panel.append(node('p',e.ipa,'study-ipa'));
   if(e.zh){const tr=node('p',e.zh,'hint study-answer');tr.lang='zh-Hans';panel.append(tr);}
   if(e.readingFallback)panel.append(dual('p','Lesevariante: Lies die Durchsage, statt sie anzuhören.','阅读版：请阅读广播文字，不需要播放音频。','hint'));
   const instruction=chineseExerciseInstruction(e,set);
@@ -168,7 +172,12 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set){
     disclosure.className='study-instruction';panel.append(disclosure);
   }
   const img=mediaFig(e);if(img)panel.append(img);
-  if(e.passage&&e.type!=='listen')panel.append(dual('p',e.passage,e.passageZh,'study-answer'));
+  if(e.passage&&e.type!=='listen'){
+    if(e.passage!==e.prompt)panel.append(dual('p',e.passage,e.passageZh,'study-answer'));
+    else if(e.passageZh&&e.passageZh!==e.zh){
+      const translation=node('p',e.passageZh,'study-answer');translation.lang='zh-Hans';panel.append(translation);
+    }
+  }
   if(tips&&!tips.inline)panel.append(tips.el);
   if(listenToWrite)panel.append(dual('p','Höre zuerst die ganze Durchsage. Danach kannst du deinen Text selbst prüfen.',
     '请先听完整段广播，再自行检查你写的内容。','hint'));
@@ -182,8 +191,10 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set){
     ?writingDrafts.forTask(set.id,e.id):undefined;
   unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult,writingDraft});
 }
-function item(area,set,entries,hash,move){
-  const i=courseEntryPosition(hash,entries);
+function item(area,set,allEntries,hash,move){
+  const scope=courseModuleScope(hash,area,set,allEntries,{inSequence:new URLSearchParams(location.search).has('folge')});
+  const {entries,module}=scope;
+  const i=courseEntryPosition(scope.hash,entries);
   if(i<0){
     const h=dual('h2','Eintrag nicht gefunden','未找到此条目');
     page.replaceChildren(h,dual('p','Dieser Link führt zu keinem Eintrag in diesem Thema.','此链接未指向该主题中的条目。'),
@@ -197,20 +208,22 @@ function item(area,set,entries,hash,move){
   if(e.type==='listen'||e.listeningSelfCheck===true)view.dataset.moduleAccent='hoeren';
   else if(e.type==='order')view.dataset.moduleAccent='satzbau';
   else if(e.type==='card')view.dataset.moduleAccent='wortschatz';
-  const header=node('div',null,'study-toolbar');header.append(link('Alle Themen','所有主题','#'+area));
+  const header=node('div',null,'study-toolbar');
+  const moduleLabel=moduleDefinitions.find(candidate=>candidate.id===module)?.label;
+  const returnHref=module?'#modul/'+module:'#'+area;
+  const returnCopy=moduleLabel?['Zur Auswahl: '+moduleLabel[0],'返回'+moduleLabel[1]+'列表']:['Zur Themenliste','返回主题列表'];
+  header.append(moduleLabel?link(...returnCopy,returnHref):link('Alle Themen','所有主题',returnHref));
   if(canOpenNetworkTarget(set))header.append(link('Kursinhalte im Lernnetz','学习网络课程目录','./faehigkeiten-baum.html#alle-kursinhalte'));
   header.append(dual('span',(i+1)+' / '+entries.length,'进度','counter'));
   view.append(header,h,panel);
-  const {box,onResult,sequence}=trackEntry(catalogueTaskId(set.id,e.id));
-  const related=studyTopicControls(set.id);
-  if(related)view.insertBefore(related,panel);
+  const {box,onResult,sequence}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
   panel.append(sequence.before);
   renderEntry(panel,e,screen,box,onResult,set);
   panel.append(sequence.after);
   const controls=node('div',null,'controls');
-  const route=j=>'#'+area+'/'+set.id+'/'+entries[j].id;
+  const route=j=>courseModuleEntryHref('#'+area+'/'+set.id+'/'+entries[j].id,module);
   const prev=btn('Zurück','上一项',()=>{location.hash=route(i-1);});prev.disabled=i===0;
-  const next=btn(i===entries.length-1?'Zur Themenliste':'Weiter',i===entries.length-1?'返回主题列表':'下一项',()=>{location.hash=i===entries.length-1?'#'+area:route(i+1);},'primary');
+  const next=btn(...(i===entries.length-1?returnCopy:['Weiter','下一项']),()=>{location.hash=i===entries.length-1?returnHref:route(i+1);},'primary');
   controls.append(prev,next);view.append(controls);
   appendExamReviewLinks(view,set,e);
   page.replaceChildren(view);if(move)focus(h);
@@ -307,11 +320,12 @@ async function show(move=true){
     page.firstElementChild.append(settings);
     return;
   }
+  const sequenceContext=new URLSearchParams(location.search).has('folge');
   if(area==='lernweg'&&id===pilotId){
     if(key)page.replaceChildren(dual('p','Pilotschritt lädt …','正在加载试学步骤…'));
     try{
       const step=await loadPilotStep(key,loadEntry);
-      if(n===generation)renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry});
+      if(n===generation)renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
     }catch{
       if(n===generation)page.replaceChildren(
         dual('p','Der Pilotschritt konnte nicht geladen werden.','无法加载试学步骤。'),
@@ -326,7 +340,7 @@ async function show(move=true){
     if(planned)page.replaceChildren(dual('p','Lernschritt lädt …','正在加载学习步骤…'));
     try{
       const step=await loadSkillStep(planned,loadEntry);
-      if(n===generation)renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry});
+      if(n===generation)renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
     }catch{
       if(n===generation)page.replaceChildren(
         dual('p','Der Lernschritt konnte nicht geladen werden.','无法加载学习步骤。'),

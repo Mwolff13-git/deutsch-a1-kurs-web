@@ -10,7 +10,15 @@ const anchor = (copy, href) => {
   return link;
 };
 
-export function studySequenceControls(taskId, {snapshot, catalogue, screen}) {
+export function studyRelatedLinks(taskId,topicId){
+  const exact=capabilityBacklinks(taskId);
+  const topic=topicId?topicNavigation(topicId):null;
+  const links=new Map(exact.map(link=>[link.id,link]));
+  for(const link of topic?.capabilities??[])if(!links.has(link.id))links.set(link.id,link);
+  return {topic,links:[...links.values()]};
+}
+
+export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId}) {
   const requestedSkill = new URLSearchParams(location.search).get('folge');
   const before = node('aside', null, 'study-learning-context');
   const after = node('div', null, 'study-learning-context');
@@ -20,9 +28,9 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen}) {
     before.hidden = true;
     after.hidden = true;
     if (!canOpenNetworkTarget(taskId)) return;
-    const links = capabilityBacklinks(taskId);
+    const {links,topic}=studyRelatedLinks(taskId,topicId);
     const sequence = studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue);
-    if (!links.length && !sequence) return;
+    if (!links.length && !topic && !sequence) return;
     if (sequence) {
       const {overview, ability, step, index, continuation} = sequence;
       if (requestedSkill) {
@@ -40,9 +48,10 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen}) {
         after.hidden = false;
       }
     }
-    if (links.length) {
+    if (links.length||topic) {
       const related = node('details');
       related.append(dual('summary', 'Passende Fähigkeiten', '相关学习技能'));
+      if(topic)related.append(anchor(["Themenmodul im Lernnetz", "学习网络中的主题模块"],network+topicHref(topicId)));
       for (const link of links) related.append(anchor(link.title, network + link.href));
       before.append(related);
     }
