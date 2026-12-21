@@ -1,6 +1,7 @@
 import {pickBaseZoomTarget,focusNames} from './skill-network-exact-focus.js?v=netz26';
 import {sequenceFor,searchCourse} from './skill-network-workflow.js?v=netz23';
-import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz28';
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz29';
+import {findVerbEntries,loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz29';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
@@ -262,6 +263,17 @@ async function lookupEdgeTitle(n,anchor,alwaysBilingual=false){
    }
  }catch{/* fallback still links to the step */}
 }
+async function showVerbLinks(panel,id){
+ if(!Object.hasOwn(verbRecommendations,id))return;
+ try{
+   const links=verbNodes(await loadVerbIndex(),id);
+   if(!panel.isConnected||!links.length)return;
+   panel.hidden=false;
+   renderBilingual(panel,'h3',['Passende Verben und Grammatik','相关动词与语法']);
+   const list=add(panel,'ul');
+   for(const link of links)renderBilingual(add(list,'li'),'a',link.title).href=link.href;
+ }catch{/* the course remains usable if the optional catalogue cannot load */}
+}
 function select(id, savedView = null){
  closeNearby();
  const n=byId.get(id); if(!n)return;if(courseZoom.isOpen())courseZoom.close();picked=id;
@@ -334,6 +346,7 @@ function select(id, savedView = null){
    catalogueLink.type='button';catalogueLink.className='catalog-node-link';
    catalogueLink.addEventListener('click',()=>void courseCatalog.open(n.group));
  }
+ const verbPanel=add(detail,'section',null,'selection-verb-links');verbPanel.hidden=true;void showVerbLinks(verbPanel,n.id);
  const sections=[
    ['before',['Empfohlen davor','建议先学']],
    ['after',['Empfohlen danach','建议接着学']],
@@ -550,15 +563,22 @@ async function find({enter=false}={}){
  results.replaceChildren();searchStatus.textContent='';
  if(!q)return;
  searchStatus.textContent='Suche läuft … · 正在搜索…';
- const rows=await courseRows();
+ const [rows,verbIndex]=await Promise.all([courseRows(),loadVerbIndex().catch(()=>null)]);
  if(token!==searchVersion)return;
  const matches=rows?searchCourse(rows,q,8):{count:0,items:[]};
  const direct=matches.items;
- const fromSkills=direct.length?[]:searchSkills(await (searchIndex??=indexSkills(nodes,loadSet)),q).slice(0,6);
+ const verbHits=findVerbEntries(verbIndex,q);
+ const fromSkills=direct.length?[]:searchSkills(q,await (searchIndex??=indexSkills(nodes,loadSet))).slice(0,6);
  if(token!==searchVersion)return;
- const total=matches.count||fromSkills.length;
+ const total=(matches.count||fromSkills.length)+verbHits.count;
  if(!total){searchStatus.textContent=rows?'Keine Treffer · 未找到结果':'Kurssuche gerade nicht verfügbar · 课程搜索暂不可用';return;}
- searchStatus.textContent=total+' Treffer · '+total+' 项结果'+(matches.count>direct.length?' · Erste '+direct.length+' angezeigt · 显示前 '+direct.length+' 项':'');
+ const displayed=direct.length+fromSkills.length+verbHits.items.length;
+ searchStatus.textContent=total+' Treffer · '+total+' 项结果'+(total>displayed?' · '+displayed+' angezeigt · 显示 '+displayed+' 项':'');
+ for(const row of verbHits.items){
+   const link=renderBilingual(add(results,'li'),'a',row.title);
+   link.href=row.href;link.className='verb-search-result';link.dataset.verbSearchId=row.id;
+   add(link,'small',row.kind==='verb'?'Verbkarte · 动词卡':'Grammatikübung · 语法练习');
+ }
  for(const row of direct){
    const button=renderBilingual(add(results,'li'),'button',row.title);
    button.type='button';button.dataset.courseSearchId=row.id;
@@ -571,7 +591,7 @@ async function find({enter=false}={}){
    const group=byId.get(hit.node.group);if(group)add(button,'small',group.title.join(' · '));
    button.addEventListener('click',()=>openResult(hit.node.id));
  }
- if(enter){if(direct.length)openCourseResult(direct[0]);else openResult(fromSkills[0].node.id);}
+ if(enter){const verb=verbHits.items[0];if(verb?.exact)location.assign(verb.href);else if(direct.length)openCourseResult(direct[0]);else if(fromSkills.length)openResult(fromSkills[0].node.id);else if(verb)location.assign(verb.href);}
 
 }
 searchForm.addEventListener('submit',event=>{event.preventDefault();void find({enter:true});});

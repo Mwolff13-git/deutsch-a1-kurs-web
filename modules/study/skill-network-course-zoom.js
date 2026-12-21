@@ -1,3 +1,4 @@
+import {loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz29';
 import {authoredRelated} from './skill-network-exact-focus.js?v=netz26';
 import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
 import {entryBranch,hasEntryLinks} from './skill-network-entry-links.js?v=netz28';
@@ -117,12 +118,17 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    if(!skills.has(id))return;
    skillStack.push(skillId);skillId=id;afterEntry=false;save();void draw(false,anchor);
  }
- function drawSkill(focus,anchor){
+ async function drawSkill(focus,anchor,version){
    const n=skills.get(skillId), neighbours=focusedCrossLinks(network,n.id,authoredRelated(network,n.id));
    const item={id:n.id,title:skillName(n)};
    const items=[{id:'open-'+n.id,title:['Übung öffnen','打开练习'],href:'./'+n.href},...neighbours.map(p=>({
      id:p.id,title:skillName(p),relation:true,reason:p.reason
    }))];
+   if(Object.hasOwn(verbRecommendations,n.id)){
+     const verbIndex=await loadVerbIndex().catch(()=>null);
+     if(!active||version!==serial)return;
+     items.push(...verbNodes(verbIndex,n.id).map(item=>({...item,relation:true,reason:[item.kind==='verb'?'Verbkarte öffnen':'Grammatikübung öffnen',item.kind==='verb'?'打开动词卡':'打开语法练习']})));
+   }
    const explained=neighbours.filter(p=>p.reason);
    notes.hidden=!explained.length;notes.replaceChildren();
    if(explained.length){
@@ -166,10 +172,10 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    breadcrumbs.replaceChildren();title.textContent='Kursinhalte · 课程内容';
    setStatus('Inhalte laden …','正在加载内容…');
    if(focus&&mode==='list')title.focus({preventScroll:true});
-   if(skillId){drawSkill(focus,anchor);return;}
+   if(skillId){void drawSkill(focus,anchor,version);return;}
    notes.hidden=true;notes.replaceChildren();
    try{
-     if(entryId){await drawEntry(entryId,version,focus,anchor);return;}
+     if(entryId){if(mode==='map')inMap.clear('Aufgabe lädt … · 正在加载练习…');await drawEntry(entryId,version,focus,anchor);return;}
      const root=await load();
      if(!active||version!==serial)return;
      const path=zoomPath(root,ids),item=path.at(-1);
