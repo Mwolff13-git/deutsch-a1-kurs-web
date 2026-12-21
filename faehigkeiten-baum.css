@@ -465,3 +465,17 @@ svg:active{cursor:grabbing}
  .zoom-actions{display:grid;grid-template-columns:repeat(4,44px) minmax(0,7.5rem)}
  #graph #zoom-courses{width:100%;min-width:0;font-size:.72rem;padding-inline:.12rem}
 }
+
+/* The focus view prioritizes the selected step and its immediate learning path. */
+#graph.focus-core .focus-context-node,#graph.focus-core .focus-reuse-edge{display:none}
+#graph.is-focused .node-dot{vector-effect:non-scaling-stroke}
+#graph.is-focused .graph-node.selected .node-dot{stroke:#f4ffd9;stroke-width:2px}
+#graph.is-focused .edge-sequence.lit{stroke:#75b4ff}
+#graph.is-focused .edge-relation.lit{stroke:#ffcd85;stroke-dasharray:6 5}
+.map-quick-step:not([hidden]){display:flex;gap:.5rem .75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.55rem .65rem;border-top:1px solid var(--border);background:var(--course-card)}
+#graph:has(>svg[hidden]) .map-quick-step{display:none}
+.map-quick-step>span{color:var(--muted);font-size:.82rem;line-height:1.2;text-align:end}
+.focus-open-step{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.15rem .4rem;min-height:44px;border-radius:.55rem;padding:.3rem .65rem;background:var(--course-neon);color:var(--course-ink);font-weight:750;text-decoration:none;font-size:.93rem}
+.focus-open-step:hover{text-decoration:underline}
+.focus-disclosure>summary{cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--muted)}
+.focus-disclosure>summary .zh{display:inline;margin-inline-start:.3rem;font-size:.85em}
