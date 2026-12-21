@@ -31,3 +31,15 @@ test('steps with only transfer links do not become isolated',()=>{
  const n=byId.get('grundlagen-wohnort'),focus=stepFocus(n,{before:[],after:[],reuseBefore:[],reuseAfter:['menschen-wohnort']},byId);
  assert.equal(showFocusRelations(focus,focus.view.z),true);
 });
+
+test('a narrow selected label wraps next to the dot instead of disappearing', async ()=>{
+ const {focusLabelLines,placeGraphLabels}=await import('../modules/study/skill-network-labels.js');
+ const measure=label=>Math.max(label[0].length*8,label[1].length*12);
+ const label=['Wo wohnt Hana jetzt?','Hana 现在住在哪里？'];
+ assert.deepEqual(focusLabelLines(label,116,measure).filter(l=>!l.zh).map(l=>l.text),['Wo wohnt Hana','jetzt?']);
+ const [placed]=placeGraphLabels([{id:'grundlagen-wohnort',group:'grundlagen',position:3,kind:'step',x:0,y:0,title:label}],{
+  picked:'grundlagen-wohnort',focused:true,view:{x:0,y:0,z:1.6},labelScale:2.9,measure,radius:()=>20
+ });
+ assert.equal(placed.id,'grundlagen-wohnort');
+ assert.ok(placed.lines.some(l=>l.zh));
+});

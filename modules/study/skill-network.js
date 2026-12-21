@@ -114,12 +114,11 @@ function paintLabels(){
  const scale=Math.min(svg.clientWidth/940,svg.clientHeight/810)*view.z;
  const labelScale=Math.max(1,Math.min(focusedLabels?3.25:2.45,scale>0?(focusedLabels?13:11)/(12*scale):1));
  const labels=placeGraphLabels(visible,{picked,focused:focusedLabels,view:{...view,...spreadPoint(view,k)},labelScale,measure:measureLabel,radius:n=>viewDotRadius(n,scale)});
- for(const {id,label,x,y,align,width} of labels){
+ for(const {id,lines,x,y,align,width} of labels){
    if(focusedLabels||view.z>=zoomLabelThreshold)void fillGraphTitle(byId.get(id));
    const positioned=addSvg(labelLayer,'g',{'data-label-node':id,transform:'translate('+x+' '+y+') scale('+labelScale+')'});
-   addSvg(positioned,'rect',{x:align==='start'?-4:4-width,y:-15,width,height:label[1]?35:20,class:'map-label-hit'});
-   drawText(positioned,label[0],{'text-anchor':align,class:'map-label'});
-   if(label[1])drawText(positioned,label[1],{y:15,'text-anchor':align,lang:'zh-Hans',class:'map-label map-label-zh'});
+   addSvg(positioned,'rect',{x:align==='start'?-4:4-width,y:-15,width,height:20+15*(lines.length-1),class:'map-label-hit'});
+   for(const [index,line] of lines.entries())drawText(positioned,line.text,{y:15*index,'text-anchor':align,...(line.zh?{lang:'zh-Hans',class:'map-label map-label-zh'}:{class:'map-label'})});
  }
 }
 let badgesSnapshot;
