@@ -1,4 +1,5 @@
-import {loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz29';
+import {loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz30';
+import {attachVerbBranches,verbBranches} from './skill-network-verb-tree.js?v=netz30';
 import {authoredRelated} from './skill-network-exact-focus.js?v=netz26';
 import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
 import {entryBranch,hasEntryLinks} from './skill-network-entry-links.js?v=netz28';
@@ -12,7 +13,8 @@ const key='a1-kurs-inhaltszoom-v1';
 const level={
  root:['Bereiche','课程领域'],group:['Themenpakete','主题包'],bundle:['Sammlungen','主题集合'],
  alias:['Verknüpfte Sammlungen','关联主题集合'],collection:['Einträge oder Teilbereiche','条目或分组'],
- page:['Einzelne Karten und Übungen','单张学习卡与练习']
+ page:['Einzelne Karten und Übungen','单张学习卡与练习'], verbRoot:['Verbthemen','动词主题'],
+ verbTopic:['Verben des Themas','主题动词'],verbPage:['Einzelne Verben','单个动词']
 };
 export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,bilingual,add,onExit}){
  const breadcrumbs=host.querySelector('.zoom-course-crumbs'), title=host.querySelector('h3');
@@ -21,7 +23,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  const toggle=document.querySelector('#zoom-courses');
  const skills=new Map(network.nodes.filter(n=>n.position).map(n=>[n.id,n]));
  let skillId=null,skillStack=[],entryId=null,entryStack=[],setsById=new Map();
- let tree=null,loading=null,active=false,ids=[],serial=0,afterEntry=false,mode='map',highlight=null;
+ let tree=null,loading=null,verbPaths=null,active=false,ids=[],serial=0,afterEntry=false,mode='map',highlight=null;
  let stopEdges=()=>{};
  const pending=new Map();
  const inMap=mountInMap(graph,base,{
@@ -46,7 +48,12 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  function load(){
    if(tree)return Promise.resolve(tree);
    if(!loading)loading=readJSON('inhalte/lernen/katalog.json').then(validateCatalogue)
-     .then(sets=>{setsById=new Map(sets.map(set=>[set.id,set]));return tree=createCourseZoom(sets,network)}).finally(()=>{loading=null});
+     .then(async sets=>{
+       setsById=new Map(sets.map(set=>[set.id,set]));
+       const fresh=createCourseZoom(sets,network),verbs=await loadVerbIndex().catch(()=>null);
+       if(verbs)verbPaths=attachVerbBranches(fresh,verbs);
+       return tree=fresh;
+     }).finally(()=>{loading=null});
    return loading;
  }
  function loadSet(set){
@@ -293,10 +300,22 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
      }
    }catch{/* optional */}
  };
+ async function ensureVerbPaths(){
+   const root=await load();
+   if(!verbPaths)verbPaths=attachVerbBranches(root,await loadVerbIndex());
+   return root;
+ }
+ async function revealVerb(id){
+   await ensureVerbPaths();
+   const path=verbPaths.get(id);
+   if(!path)return false;
+   reveal(path,id);
+   return true;
+ }
  function reveal(path,id){
    if(!active){open(null,path,{found:id});return;}
    if(mode!=='map'){mode='map';showMode();}
    skillId=null;skillStack=[];pathTo(path,{found:id});
  }
- return {open,openSkill,close,back,zoomAt,restore,switchView,reveal,currentSkill:()=>skillId,currentGroup:()=>skills.get(skillId)?.group??ids[0]??null,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
+ return {open,openSkill,close,back,zoomAt,restore,switchView,reveal,revealVerb,listVerbBranches:async()=>verbBranches(await ensureVerbPaths()),currentSkill:()=>skillId,currentGroup:()=>skills.get(skillId)?.group??ids[0]??null,center:()=>{if(mode==='map')inMap.center();else canvas.scrollTop=0;},isOpen:()=>active};
 }

@@ -1,7 +1,7 @@
 import {pickBaseZoomTarget,focusNames} from './skill-network-exact-focus.js?v=netz26';
 import {sequenceFor,searchCourse} from './skill-network-workflow.js?v=netz23';
-import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz29';
-import {findVerbEntries,loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz29';
+import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz30';
+import {findVerbEntries,loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz30';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
 import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
@@ -549,6 +549,28 @@ function openCourseResult(row){
  svg.scrollIntoView({behavior:'auto',block:'nearest'});
 }
 
+const verbDirectory=document.querySelector('#verb-map-shortcuts');
+function enterVerbMap(path,id=null){
+ closeNearby();zoomReadout.classList.add('zoom-course-active');
+ courseZoom.reveal(path,id);
+ svg.scrollIntoView({behavior:'auto',block:'nearest'});
+}
+let directoryLoading=false;
+verbDirectory.addEventListener('toggle',async()=>{
+ const list=verbDirectory.querySelector('.verb-map-groups'),status=verbDirectory.querySelector('.verb-map-status');
+ if(!verbDirectory.open||directoryLoading||list.children.length)return;
+ directoryLoading=true;status.textContent='Verben werden geladen … · 正在加载动词…';
+ try{
+   const branches=await courseZoom.listVerbBranches();
+   status.textContent=branches.reduce((n,b)=>n+b.count,0)+' Verben in der Netzansicht · 网络图中的动词';
+   for(const row of branches){
+     const button=renderBilingual(add(list,'li'),'button',row.title);
+     button.type='button';add(button,'small',row.count+' Verben · '+row.count+' 个动词');
+     button.addEventListener('click',()=>enterVerbMap(row.path));
+   }
+ }catch{status.textContent='Nicht verfügbar. Schließe die Liste und öffne sie erneut. · 暂不可用，请关闭后重新打开。';}
+ finally{directoryLoading=false;}
+});
 function titleFor(result){
  return result.node.title[1]?result.node.title:[result.entry?.prompt??result.node.title[0],result.entry?.zh??''];
 }
@@ -575,9 +597,23 @@ async function find({enter=false}={}){
  const displayed=direct.length+fromSkills.length+verbHits.items.length;
  searchStatus.textContent=total+' Treffer · '+total+' 项结果'+(total>displayed?' · '+displayed+' angezeigt · 显示 '+displayed+' 项':'');
  for(const row of verbHits.items){
-   const link=renderBilingual(add(results,'li'),'a',row.title);
+   const li=add(results,'li',null,row.kind==='verb'?'verb-search-row verb-search-map':'verb-search-row');
+   const link=renderBilingual(li,'a',row.title);
    link.href=row.href;link.className='verb-search-result';link.dataset.verbSearchId=row.id;
    add(link,'small',row.kind==='verb'?'Verbkarte · 动词卡':'Grammatikübung · 语法练习');
+   if(row.kind==='verb'){
+     const show=renderBilingual(li,'button',['Im Netz zeigen','在网络图中显示']);
+     show.type='button';show.dataset.showVerbInMap=row.id;
+     show.setAttribute('aria-label',row.title[0]+' im Netz zeigen · 在网络图中显示 '+row.title[1]);
+     show.addEventListener('click',async()=>{
+       try{
+         if(await courseZoom.revealVerb(row.id)){
+           closeNearby();zoomReadout.classList.add('zoom-course-active');
+           svg.scrollIntoView({behavior:'auto',block:'nearest'});
+         }
+       }catch{searchStatus.textContent='Netzansicht gerade nicht verfügbar. · 网络图暂不可用。';}
+     });
+   }
  }
  for(const row of direct){
    const button=renderBilingual(add(results,'li'),'button',row.title);

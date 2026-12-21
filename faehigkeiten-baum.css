@@ -216,3 +216,10 @@ svg:active{cursor:grabbing}
 .selection-verb-links h3{font-size:1rem}
 .selection-verb-links ul{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}
 .selection-verb-links a{display:inline-flex;min-height:44px;align-items:center;gap:.25rem;padding:.25rem .65rem;border:1px solid #435977;border-radius:.55rem;color:var(--accent)}
+
+#verb-map-shortcuts{margin:.75rem 0}
+.verb-map-groups{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.4rem}
+.verb-map-groups button,.verb-search-row>button{min-height:44px;width:100%;text-align:start}
+.verb-map-groups small{display:block;color:var(--muted)}
+.verb-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr);gap:.35rem;align-items:stretch}
+.verb-search-row:not(.verb-search-map){grid-template-columns:minmax(0,1fr)}

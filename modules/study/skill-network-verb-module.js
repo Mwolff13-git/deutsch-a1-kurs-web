@@ -43,11 +43,17 @@ export function parseVerbIndex(raw){
      if(byId.has(key))throw Error('Duplicate verb entry');
      const param=kind==='verb'?'verb':'grammatik';
      const aliases=Array.isArray(row.aliases)?row.aliases.filter(x=>typeof x==='string').slice(0,24):[];
-     const item={id:key,kind,title:[row.de,row.zh],aliases,href:'./verben/?'+param+'='+encodeURIComponent(row.id)};
+     const item={id:key,kind,group:kind==='verb'&&typeof row.group==='string'?row.group:null,title:[row.de,row.zh],aliases,href:'./verben/?'+param+'='+encodeURIComponent(row.id)};
      items.push(item);byId.set(key,item);
    }
  }
- return {items,byId};
+ const groups=[];
+ const seen=new Set();
+ for(const row of Array.isArray(raw?.groups)?raw.groups:[]){
+   if(!row||typeof row.id!=='string'||!slug.test(row.id)||typeof row.de!=='string'||!row.de.trim()||typeof row.zh!=='string'||!row.zh.trim()||seen.has(row.id)||row.id==='weitere')throw Error('Invalid verb topic');
+   seen.add(row.id);groups.push({id:row.id,de:row.de,zh:row.zh});
+ }
+ return {items,byId,groups};
 }
 
 let cached;
