@@ -459,3 +459,9 @@ svg:active{cursor:grabbing}
  .network-nav{font-size:.88rem}
  .network-nav + header>.eyebrow{font-size:.75rem;margin-bottom:.12rem}
 }
+
+/* Keep every control in the same row even with a narrow viewport or a scrollbar. */
+@media(max-width:30rem){
+ .zoom-actions{display:grid;grid-template-columns:repeat(4,44px) minmax(0,7.5rem)}
+ #graph #zoom-courses{width:100%;min-width:0;font-size:.72rem;padding-inline:.12rem}
+}
