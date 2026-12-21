@@ -1,0 +1,90 @@
+{
+  "id": "extra-m11-l03-cinema-meeting",
+  "title": "Wann treffen wir uns?",
+  "zh": "我们几点见面？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m11-l03-cinema-meeting-1",
+      "type": "choice",
+      "prompt": "Lies die drei Kinopläne. Wähle jeweils die Treffzeit, nicht den Filmbeginn.",
+      "zh": "请阅读三个看电影的安排。每次选出见面时间，不是开场时间。",
+      "options": [
+        {
+          "text": "16:15"
+        },
+        {
+          "text": "16:30"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann treffen wir uns?",
+      "titleZh": "我们几点见面？",
+      "sourceId": "m11-l03",
+      "skill": "read",
+      "passage": "Der Film beginnt um 16:30 Uhr. Wir treffen uns 15 Minuten vorher.",
+      "feedback": {
+        "de": "Vorher heißt früher. 15 Minuten vor 16:30 Uhr ist es 16:15 Uhr.",
+        "zh": "vorher 表示提前。比 16:30 早 15 分钟，就是 16:15。"
+      }
+    },
+    {
+      "id": "extra-m11-l03-cinema-meeting-2",
+      "type": "choice",
+      "prompt": "Lies die drei Kinopläne. Wähle jeweils die Treffzeit, nicht den Filmbeginn.",
+      "zh": "请阅读三个看电影的安排。每次选出见面时间，不是开场时间。",
+      "options": [
+        {
+          "text": "18:45"
+        },
+        {
+          "text": "18:20"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann treffen wir uns?",
+      "titleZh": "我们几点见面？",
+      "sourceId": "m11-l03",
+      "skill": "read",
+      "passage": "Wir treffen uns um 18:20 Uhr. Der Film beginnt um 18:45 Uhr.",
+      "feedback": {
+        "de": "Wir treffen uns um 18:20 Uhr. Um 18:45 Uhr beginnt erst der Film.",
+        "zh": "我们 18:20 见面，电影 18:45 才开场。"
+      }
+    },
+    {
+      "id": "extra-m11-l03-cinema-meeting-3",
+      "type": "choice",
+      "prompt": "Lies die drei Kinopläne. Wähle jeweils die Treffzeit, nicht den Filmbeginn.",
+      "zh": "请阅读三个看电影的安排。每次选出见面时间，不是开场时间。",
+      "options": [
+        {
+          "text": "15:30"
+        },
+        {
+          "text": "14:50"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann treffen wir uns?",
+      "titleZh": "我们几点见面？",
+      "sourceId": "m11-l03",
+      "skill": "read",
+      "passage": "Der Film beginnt um 15:10 Uhr. Wir treffen uns 20 Minuten vorher.",
+      "feedback": {
+        "de": "Vorher heißt früher: 10 Minuten zurück bis 15 Uhr, dann noch 10 bis 14:50 Uhr.",
+        "zh": "vorher 表示提前。先往前推 10 分钟到 15 点，再往前推 10 分钟到 14:50。"
+      }
+    }
+  ]
+}

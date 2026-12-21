@@ -1,0 +1,182 @@
+{
+  "id": "finder-05",
+  "title": "Arbeit und Tagesablauf",
+  "zh": "工作与日常作息",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-a01",
+      "type": "choice",
+      "prompt": "Wer arbeitet am Dienstag um 14 Uhr?",
+      "options": [
+        {
+          "text": "Sophie."
+        },
+        {
+          "text": "Ali."
+        },
+        {
+          "text": "Mia."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Dienstplan am Dienstag",
+      "titleZh": "星期二的排班",
+      "sourceId": "alltag-a01",
+      "skill": "read",
+      "passage": "Dienstag: Sophie arbeitet von 8 bis 12 Uhr. Ali arbeitet von 12 bis 16 Uhr. Mia hat am Dienstag frei.",
+      "feedback": {
+        "de": "Ali arbeitet von zwölf bis sechzehn Uhr. Vierzehn Uhr liegt in dieser Zeit.",
+        "zh": "Ali 从十二点工作到十六点。十四点在这个时间段内。"
+      }
+    },
+    {
+      "id": "a1-alltag-a02",
+      "type": "listen",
+      "prompt": "Wann beginnt die Besprechung jetzt? Schreib die Uhrzeit in Ziffern, zum Beispiel 08:15.",
+      "answers": [
+        "9:30",
+        "09:30",
+        "9.30",
+        "09.30",
+        "9:30 Uhr",
+        "09:30 Uhr",
+        "9.30 Uhr",
+        "09.30 Uhr",
+        "9 Uhr 30",
+        "09 Uhr 30"
+      ],
+      "audio": {
+        "normal": "medien/lernen/7f9ff4474a0a7adcb64f5dd5db41e31f1e75b36d377cdf211e0193aae63d733b.wav",
+        "slow": "medien/lernen/3047b8e5431582766216a166935ad0737ec051cba6da02e16f671817dd680fd0.wav"
+      },
+      "sourceType": "finder",
+      "title": "Besprechung am Morgen",
+      "titleZh": "早晨的会议",
+      "sourceId": "alltag-a02",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Halb zehn“ bedeutet 09:30 Uhr; acht Uhr war der alte Termin.",
+        "zh": "halb zehn 指九点半；八点是原来的时间。"
+      },
+      "transcript": [
+        "Hallo zusammen. Die Besprechung beginnt heute nicht um acht Uhr. Wir treffen uns erst um halb zehn im Büro."
+      ]
+    },
+    {
+      "id": "a1-alltag-a03",
+      "type": "choice",
+      "prompt": "Was kannst du um 15 Uhr kaufen?",
+      "options": [
+        {
+          "text": "Warmes Mittagessen und Brötchen."
+        },
+        {
+          "text": "Nur warmes Mittagessen."
+        },
+        {
+          "text": "Belegte Brötchen."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Schild in der Kantine",
+      "titleZh": "食堂公告",
+      "sourceId": "alltag-a03",
+      "skill": "read",
+      "passage": "Warmes Mittagessen gibt es von 11 bis 13 Uhr. Belegte Brötchen bekommst du von 11 bis 16 Uhr.",
+      "feedback": {
+        "de": "Um 15 Uhr gibt es noch belegte Brötchen, aber kein warmes Mittagessen mehr.",
+        "zh": "十五点还有夹心小面包，但已经没有热午餐了。"
+      }
+    },
+    {
+      "id": "a1-alltag-a04",
+      "type": "listen",
+      "prompt": "Wann beginnt die Pause?",
+      "options": [
+        {
+          "text": "Um zwölf Uhr."
+        },
+        {
+          "text": "Um vier Uhr."
+        },
+        {
+          "text": "Um sieben Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/fcd8d95277a4a90aec5a0726dd08b4b4bc287a8ca657341ce91cc7d4d4eaf461.wav",
+        "slow": "medien/lernen/53f83ab4d48d69eec48555571a52004f080be6facd6e7c350a506d97eb867467.wav"
+      },
+      "sourceType": "finder",
+      "title": "Eine Pause machen",
+      "titleZh": "休息时间",
+      "sourceId": "alltag-a04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Pause beginnt um zwölf. Sieben Uhr ist der Arbeitsbeginn.",
+        "zh": "休息从十二点开始。七点是上班时间。"
+      },
+      "transcript": [
+        "Ich bin heute schon um sieben Uhr bei der Arbeit. Meine Pause beginnt um zwölf Uhr. Um vier Uhr gehe ich nach Hause."
+      ]
+    },
+    {
+      "id": "a1-alltag-a05",
+      "type": "text",
+      "prompt": "Ergänze nur den fehlenden Teil von „anfangen“.",
+      "answers": [
+        "an"
+      ],
+      "sourceType": "finder",
+      "title": "Wann beginnt die Arbeit?",
+      "titleZh": "什么时候开始工作？",
+      "sourceId": "alltag-a05",
+      "skill": "write",
+      "passage": "Morgen fange ich um acht Uhr ___.",
+      "feedback": {
+        "de": "„Anfangen“ ist trennbar: Ich fange um acht Uhr an.",
+        "zh": "anfangen 是可分动词：Ich fange um acht Uhr an。"
+      }
+    },
+    {
+      "id": "a1-alltag-a06",
+      "type": "choice",
+      "prompt": "Welche Form von „haben“ passt zu „ich“?",
+      "options": [
+        {
+          "text": "hat"
+        },
+        {
+          "text": "haben"
+        },
+        {
+          "text": "habe"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Ein freier Tag",
+      "titleZh": "休息日",
+      "sourceId": "alltag-a06",
+      "skill": "write",
+      "passage": "Arbeitest du heute? Nein, heute ___ ich frei.",
+      "feedback": {
+        "de": "Zu „ich“ gehört „habe“: Heute habe ich frei.",
+        "zh": "ich 对应 habe：Heute habe ich frei。"
+      }
+    }
+  ]
+}

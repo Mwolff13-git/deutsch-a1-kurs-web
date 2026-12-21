@@ -29,7 +29,8 @@ test('local media remains inside the web folder and cannot load remote/private p
  assert.match(assetURL('medien/lernen/a.wav'),/medien\/lernen\/a.wav$/);
 });
 test('storage progress does not touch the Uhr key and denial is nonfatal',()=>{
- const data=new Map([['deutsch-a1-web.clock.v1','unchanged']]);const store={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+ const data=new Map([['deutsch-a1-web.clock.v1','unchanged'],['deutsch-a1-web.study.v1','{"l1/legacy":"correct"}']]);const store={get length(){return data.size;},key:i=>[...data.keys()][i]??null,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+ assert.equal(getProgress(store,'l1','legacy'),'correct');
  saveProgress(store,'l1','c1','learned');assert.equal(getProgress(store,'l1','c1'),'learned');assert.equal(getProgress(store,'l2','c1'),null);
  assert.equal(data.get('deutsch-a1-web.clock.v1'),'unchanged');assert.doesNotThrow(()=>saveProgress({getItem(){throw Error();}},'l1','c1','learned'));
 });

@@ -1,0 +1,193 @@
+{
+  "id": "finder-20",
+  "title": "Umzug und Möbel",
+  "zh": "搬家与家具",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-g01",
+      "type": "choice",
+      "prompt": "Was sollen die Nachbarn tun?",
+      "options": [
+        {
+          "text": "Den Platz vor der Haustür frei lassen."
+        },
+        {
+          "text": "Die Haustür abschließen."
+        },
+        {
+          "text": "Am Samstag die Treppe putzen."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Ein Zettel im Treppenhaus",
+      "titleZh": "楼道里的告示",
+      "sourceId": "alltag-g01",
+      "skill": "read",
+      "passage": "Liebe Nachbarn, am Samstag ziehe ich um. Bitte lassen Sie den Platz vor der Haustür von 8 bis 11 Uhr frei. Der Umzugswagen braucht dort Platz. Danke, Lina",
+      "feedback": {
+        "de": "Sie sollen vor der Haustür Platz lassen, damit der Umzugswagen dort stehen kann.",
+        "zh": "请把楼门前的地方空出来，方便搬家车停靠。"
+      }
+    },
+    {
+      "id": "a1-alltag-g02",
+      "type": "listen",
+      "prompt": "Wann kommt der Schrank?",
+      "options": [
+        {
+          "text": "Am Freitag zwischen 8 und 10 Uhr."
+        },
+        {
+          "text": "Am Freitag zwischen 10 und 12 Uhr."
+        },
+        {
+          "text": "Am Montag zwischen 10 und 12 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/aa9ac034fa7241e093b114e2cfbb3f207aa7c2a2fd35c064165c1250b6acc051.wav",
+        "slow": "medien/lernen/4df51f502b73212657f7b7ab65b7cba4ad77dc90d4ffe1c631430b43fa7c867f.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wann kommen die Möbel?",
+      "titleZh": "家具什么时候送到？",
+      "sourceId": "alltag-g02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Schrank kommt am Freitag zwischen 10 und 12 Uhr. Am Montag kommt der Tisch.",
+        "zh": "柜子星期五十点到十二点之间送到，桌子星期一送到。"
+      },
+      "transcript": [
+        "Guten Tag. Wir bringen Ihren Schrank am Freitag zwischen zehn und zwölf Uhr. Den Tisch liefern wir erst am Montag."
+      ]
+    },
+    {
+      "id": "a1-alltag-g03",
+      "type": "choice",
+      "prompt": "Was muss die Käuferin tun?",
+      "options": [
+        {
+          "text": "Auf eine Lieferung warten."
+        },
+        {
+          "text": "Am Samstag den Tisch abholen."
+        },
+        {
+          "text": "Am Sonntag den Tisch abholen."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Ein Tisch zur Abholung",
+      "titleZh": "一张需要自提的桌子",
+      "sourceId": "alltag-g03",
+      "skill": "read",
+      "passage": "Kleiner Holztisch, 25 Euro. Abholung am Sonntag in der Gartenstraße. Ich kann den Tisch nicht bringen.",
+      "feedback": {
+        "de": "„Abholung“ heißt hier: Die Käuferin muss selbst kommen und den Tisch mitnehmen.",
+        "zh": "这里的 Abholung 指自提：买家要自己来把桌子取走。"
+      }
+    },
+    {
+      "id": "a1-alltag-g04",
+      "type": "listen",
+      "prompt": "Wohin sollen die Kartons?",
+      "options": [
+        {
+          "text": "Vor die Wohnungstür im dritten Stock."
+        },
+        {
+          "text": "Unten in den Flur."
+        },
+        {
+          "text": "Vor die Wohnungstür im zweiten Stock."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/1bf590701c09c6a3c98919946886bb3d0a76fb2e83af4ee2d2abba0cc2e4e4ef.wav",
+        "slow": "medien/lernen/531e2293fe7158cd79b16342a7a21bfe243355dca9253eedaf9b99be22b4c8dc.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wo sollen die Kartons hin?",
+      "titleZh": "纸箱要搬到哪里？",
+      "sourceId": "alltag-g04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Sie sollen vor die Wohnungstür im dritten Stock, nicht unten in den Flur.",
+        "zh": "纸箱要放在 im dritten Stock（德国楼层编号的三楼，在中国通常叫四楼）的住户门前，不是楼下的过道里。"
+      },
+      "transcript": [
+        "Die Kartons sind für Frau Berger. Sie wohnt im dritten Stock. Bitte stellen Sie die Kartons vor ihre Wohnungstür, nicht unten in den Flur."
+      ]
+    },
+    {
+      "id": "a1-alltag-g05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich ziehe am Samstag ___.",
+      "answers": [
+        "um"
+      ],
+      "sourceType": "finder",
+      "title": "In die neue Wohnung ziehen",
+      "titleZh": "搬进新家",
+      "sourceId": "alltag-g05",
+      "skill": "write",
+      "passage": "Am Samstag beginnt Ihr Umzug. Das Verb heißt „umziehen“.",
+      "feedback": {
+        "de": "„Umziehen“ ist trennbar: „Ich ziehe am Samstag um.“",
+        "zh": "umziehen 是可分动词。在这个句子里，um 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-g06",
+      "type": "order",
+      "prompt": "Bilden Sie eine höfliche Frage. Beginnen Sie mit „Können Sie“.",
+      "options": [
+        {
+          "text": "beim Tragen helfen"
+        },
+        {
+          "text": "mir bitte"
+        },
+        {
+          "text": "Können Sie"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Um Hilfe beim Tragen bitten",
+      "titleZh": "请人帮忙搬东西",
+      "sourceId": "alltag-g06",
+      "skill": "write",
+      "passage": "Der Karton ist schwer. Sie möchten Ihren Nachbarn höflich um Hilfe bitten.",
+      "feedback": {
+        "de": "„Können Sie mir bitte beim Tragen helfen?“ „Können“ steht am Anfang, „helfen“ am Ende.",
+        "zh": "Können Sie mir bitte beim Tragen helfen?（您能帮我搬一下吗？）Können 在句首，helfen 在句末。"
+      }
+    }
+  ]
+}

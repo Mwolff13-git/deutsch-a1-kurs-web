@@ -1,0 +1,102 @@
+{
+  "id": "extra-m03-l01-family",
+  "title": "Wer spricht?",
+  "zh": "谁在说话？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m03-l01-family-1",
+      "type": "choice",
+      "prompt": "Schau nur auf diese drei Personen: Rita ist die Mutter von Eva und Leo. Eva ist ihre Tochter, Leo ihr Sohn.",
+      "zh": "只看这三个人：Rita 是 Eva 和 Leo 的妈妈。Eva 是她的女儿，Leo 是她的儿子。",
+      "options": [
+        {
+          "text": "Eva"
+        },
+        {
+          "text": "Rita"
+        },
+        {
+          "text": "Leo"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我的女儿叫 Eva。",
+      "title": "Wer spricht?",
+      "titleZh": "谁在说话？",
+      "sourceId": "m03-l01",
+      "skill": "read",
+      "passage": "Meine Tochter heißt Eva.",
+      "feedback": {
+        "de": "Eva ist Ritas Tochter.",
+        "zh": "Eva 是 Rita 的女儿。"
+      }
+    },
+    {
+      "id": "extra-m03-l01-family-2",
+      "type": "choice",
+      "prompt": "Schau nur auf diese drei Personen: Rita ist die Mutter von Eva und Leo. Eva ist ihre Tochter, Leo ihr Sohn.",
+      "zh": "只看这三个人：Rita 是 Eva 和 Leo 的妈妈。Eva 是她的女儿，Leo 是她的儿子。",
+      "options": [
+        {
+          "text": "Leo"
+        },
+        {
+          "text": "Rita"
+        },
+        {
+          "text": "Eva"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我的哥哥或弟弟叫 Leo。",
+      "title": "Wer spricht?",
+      "titleZh": "谁在说话？",
+      "sourceId": "m03-l01",
+      "skill": "read",
+      "passage": "Mein Bruder heißt Leo.",
+      "feedback": {
+        "de": "Leo ist Evas Bruder.",
+        "zh": "Leo 是 Eva 的哥哥或弟弟。"
+      }
+    },
+    {
+      "id": "extra-m03-l01-family-3",
+      "type": "choice",
+      "prompt": "Schau nur auf diese drei Personen: Rita ist die Mutter von Eva und Leo. Eva ist ihre Tochter, Leo ihr Sohn.",
+      "zh": "只看这三个人：Rita 是 Eva 和 Leo 的妈妈。Eva 是她的女儿，Leo 是她的儿子。",
+      "options": [
+        {
+          "text": "Leo"
+        },
+        {
+          "text": "Eva"
+        },
+        {
+          "text": "Rita"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我的姐姐或妹妹叫 Eva。",
+      "title": "Wer spricht?",
+      "titleZh": "谁在说话？",
+      "sourceId": "m03-l01",
+      "skill": "read",
+      "passage": "Meine Schwester heißt Eva.",
+      "feedback": {
+        "de": "Eva ist Leos Schwester.",
+        "zh": "Eva 是 Leo 的姐姐或妹妹。"
+      }
+    }
+  ]
+}

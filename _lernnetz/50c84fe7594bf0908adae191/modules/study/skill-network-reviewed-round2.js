@@ -1,0 +1,37 @@
+// Independently reviewed optional learning links. Priority is rollout order only;
+// reserve links are optional and never change the course's prerequisites.
+export const reviewedSkills=[
+ ['V1','A','grundlagen-profil-schreiben','verb','kommen','Herkunft im Profil ausdrücken','在自我介绍中说明来自哪里'],
+ ['V3','A','menschen-nachricht-lesen','verb','treffen','Einen Treffpunkt aus einer Nachricht entnehmen','从消息中找出见面地点'],
+ ['V4','A','organisation-passfrage','verb','mitbringen','Fragen, ob etwas mitzubringen ist','询问是否需要携带物品'],
+ ['V5','A','unterwegs-hotelzeiten','verb','abgeben','Über das Zurückgeben des Zimmerschlüssels sprechen','练习说何时交还房间钥匙'],
+ ['G1','A','grundlagen-wochentage','grammar','ort-zeit','Wochentag und Uhrzeit unterscheiden','区分星期和钟点'],
+ ['G5','A','menschen-situation-besuch-mitbringen','grammar','modal','Mit einem Modalverb um etwas bitten','用情态动词提出请求'],
+ ['G8','A','einkaufen-transfer-preis','grammar','artikel','Artikel im Satz beim Einkaufen unterscheiden','在购物句子中区分冠词'],
+ ['G11','A','organisation-situation-unterlagen','grammar','bitten','Eine höfliche Aufforderung verstehen','读懂礼貌的正式指示'],
+ ['V2','B','menschen-wohnort','verb','wohnen','Fragen, wo jemand wohnt','询问某人住在哪里'],
+ ['V6','B','unterwegs-naechte','verb','schlafen','Über eine Übernachtung sprechen','谈论住宿'],
+ ['V7','B','organisation-abholzeit','verb','holen','Nach der frühesten Abholzeit fragen','询问最早何时可以领取'],
+ ['V8','B','organisation-viertelstunde-lesen','verb','beginnen','Erkennen, wann etwas beginnt','看懂某件事何时开始'],
+ ['V10','B','einkaufen-zutat-erfragen','verb','bestellen','Zutaten erfragen und bestellen','询问配料并点餐'],
+ ['V11','B','einkaufen-menge-hoeren','verb','möchten','Einen Mengenwunsch verstehen','听懂想要的数量'],
+ ['G2','B','menschen-neuer-plan','grammar','ort-zeit','Ort und Uhrzeit bei einem neuen Plan unterscheiden','区分新安排的地点和时间'],
+ ['G4','B','menschen-transfer-besuch','grammar','bitten','Eine Aufforderung unter Bekannten verstehen','听懂熟人之间的指示'],
+ ['G7','B','einkaufen-zutat-unklar','grammar','ja-nein','Eine Ja-Nein-Frage zu Zutaten bilden','用一般疑问句询问配料'],
+ ['G9','B','einkaufen-transfer-ohne-milch','grammar','negation','Verneinung bei einem Zutatenwunsch üben','在说明配料要求时练习否定'],
+ ['G10','B','organisation-transfer-arztzeit','grammar','modal','Eine höfliche Frage mit einem Modalverb verstehen','听懂带情态动词的礼貌提问'],
+ ['G12','B','organisation-schreiben-arzt','grammar','ja-nein','Eine mögliche direkte Rückfrage formulieren','练习写一句可用的直接问句'],
+ ['V12','Reserve','organisation-zusage-schreiben','verb','haben','Die Wendung „Zeit haben“ im Alltag üben','练习日常用语 Zeit haben'],
+ ['G3','Reserve','menschen-transfer-treffzeit','grammar','ort-zeit','Wochentag und Treffzeit in einer Verabredung unterscheiden','区分约会的星期和见面时间'],
+ ['G6','Reserve','einkaufen-zutat-unklar','grammar','negation','Eine fehlende Zutat als Anlass: nicht und kein vergleichen','借配料情境对比 nicht 和 kein'],
+];
+export const reviewedEntries=[
+ ['T5','A','a1-m09-l02/m09-l02-listen','a1-m02-l02/m02-l02-write','Zwei Zeiten zwei Ereignissen zuordnen und getrennt schreiben','区分两件事的时间，再分别写明'],
+ ['T8','A','a1-m09-l04/m09-l04-read','a1-m11-l01/m11-l01-write','Verfügbarkeit erkennen und selbst mitteilen','先看懂时间安排，再说明自己何时有空'],
+ ['T1','B','a1-m03-l04/m03-l04-listen','a1-m11-l02/m11-l02-write','Treffzeiten verstehen und eine Einladung schreiben','听懂见面安排，再写邀请'],
+ ['T2','B','a1-m02-l02/m02-l02-listen','a1-m11-l03/m11-l03-write','Eine Uhrzeit verstehen und einen anderen Termin angeben','听懂钟点，再写明另一场安排的时间'],
+ ['T3','B','a1-m04-l02/m04-l02-listen','a1-m04-l03/m04-l03-write','Eine Bestellung verstehen und eine Essensauswahl mitteilen','听懂点餐内容，再写自己的用餐选择'],
+ ['T6','B','a1-m07-l01/m07-l01-listen','a1-m06-l04/m06-l04-write','Zwei Daten unterscheiden und einen Terminwunsch schreiben','区分两个日期，再写预约请求'],
+ ['T4','Reserve','a1-m10-l02/m10-l02-listen','a1-m05-l02/m05-l02-write','Abholfrist und gewünschten Abholtermin vergleichen','区分领取截止时间与期望的领取时间'],
+ ['T7','Reserve','a1-m05-l04/m05-l04-read','a1-m07-l04/m07-l04-write','Servicehinweise lesen und ein anderes Anliegen schildern','阅读服务说明，再说明另一种需求'],
+];

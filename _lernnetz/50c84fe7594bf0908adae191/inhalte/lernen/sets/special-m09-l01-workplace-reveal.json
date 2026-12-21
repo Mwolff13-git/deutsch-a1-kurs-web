@@ -1,0 +1,77 @@
+{
+  "id": "special-m09-l01-workplace-reveal",
+  "title": "Beruf oder Arbeitsort?",
+  "zh": "职业还是工作地点？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m09-l01-workplace-reveal-1",
+      "type": "self",
+      "prompt": "Was sind Sie von Beruf?",
+      "zh": "您的职业是什么？",
+      "solution": "Ich bin Koch.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "请替 Ben 写下回答。\n职业：厨师\n工作地点：厨房",
+      "solutionZh": "我是厨师。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Schreib die Antwort für Ben.\nBeruf: Koch\nArbeitsort: Küche",
+      "feedback": {
+        "de": "Beruf fragt nach der Tätigkeit. Wo fragt nach dem Ort.",
+        "zh": "职业问的是做什么工作，哪里问的是工作地点。"
+      }
+    },
+    {
+      "id": "special-m09-l01-workplace-reveal-2",
+      "type": "self",
+      "prompt": "Was sind Sie von Beruf?",
+      "zh": "您的职业是什么？",
+      "solution": "Ich bin Verkäuferin.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "请替 Mia 写下回答。\n职业：售货员\n工作地点：商店",
+      "solutionZh": "我是售货员。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Schreib die Antwort für Mia.\nBeruf: Verkäuferin\nArbeitsort: Laden",
+      "feedback": {
+        "de": "Beruf fragt nach der Tätigkeit. Wo fragt nach dem Ort.",
+        "zh": "职业问的是做什么工作，哪里问的是工作地点。"
+      }
+    },
+    {
+      "id": "special-m09-l01-workplace-reveal-3",
+      "type": "self",
+      "prompt": "Wo arbeiten Sie?",
+      "zh": "您在哪里工作？",
+      "solution": "Ich arbeite in einer Küche.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "请替 Ben 写下回答。\n职业：厨师\n工作地点：厨房",
+      "solutionZh": "我在厨房工作。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Schreib die Antwort für Ben.\nBeruf: Koch\nArbeitsort: Küche",
+      "feedback": {
+        "de": "Beruf fragt nach der Tätigkeit. Wo fragt nach dem Ort.",
+        "zh": "职业问的是做什么工作，哪里问的是工作地点。"
+      }
+    },
+    {
+      "id": "special-m09-l01-workplace-reveal-4",
+      "type": "self",
+      "prompt": "Wo arbeiten Sie?",
+      "zh": "您在哪里工作？",
+      "solution": "Ich arbeite in einem Laden.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "请替 Mia 写下回答。\n职业：售货员\n工作地点：商店",
+      "solutionZh": "我在商店工作。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Schreib die Antwort für Mia.\nBeruf: Verkäuferin\nArbeitsort: Laden",
+      "feedback": {
+        "de": "Beruf fragt nach der Tätigkeit. Wo fragt nach dem Ort.",
+        "zh": "职业问的是做什么工作，哪里问的是工作地点。"
+      }
+    }
+  ]
+}

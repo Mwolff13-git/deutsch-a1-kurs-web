@@ -1,0 +1,111 @@
+{
+  "id": "extra-m10-l03-bringNotice",
+  "title": "Was muss ich mitbringen?",
+  "zh": "我需要带什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m10-l03-bringNotice-1",
+      "type": "choice",
+      "prompt": "Termin am Montag",
+      "zh": "星期一的预约",
+      "options": [
+        {
+          "text": "Nur ein Foto",
+          "zh": "只带一张照片"
+        },
+        {
+          "text": "Nur den Ausweis",
+          "zh": "只带身份证件"
+        },
+        {
+          "text": "Den Ausweis und ein Foto",
+          "zh": "身份证件和一张照片都带"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请带上您的身份证件。不需要带照片。",
+      "title": "Was muss ich mitbringen?",
+      "titleZh": "我需要带什么？",
+      "sourceId": "m10-l03",
+      "skill": "read",
+      "passage": "Bringen Sie bitte Ihren Ausweis mit. Ein Foto brauchen Sie nicht.",
+      "feedback": {
+        "de": "Du brauchst den Ausweis, aber kein Foto.",
+        "zh": "你需要带身份证件，不需要带照片。"
+      }
+    },
+    {
+      "id": "extra-m10-l03-bringNotice-2",
+      "type": "choice",
+      "prompt": "Termin am Mittwoch",
+      "zh": "星期三的预约",
+      "options": [
+        {
+          "text": "Nur ein Foto",
+          "zh": "只带一张照片"
+        },
+        {
+          "text": "Nur den Ausweis",
+          "zh": "只带身份证件"
+        },
+        {
+          "text": "Den Ausweis und ein Foto",
+          "zh": "身份证件和一张照片都带"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请带上您的身份证件和一张照片。",
+      "title": "Was muss ich mitbringen?",
+      "titleZh": "我需要带什么？",
+      "sourceId": "m10-l03",
+      "skill": "read",
+      "passage": "Bitte bringen Sie Ihren Ausweis und ein Foto mit.",
+      "feedback": {
+        "de": "„Und“ heißt hier: Du brauchst beides.",
+        "zh": "这里的“und”表示两样都要带。"
+      }
+    },
+    {
+      "id": "extra-m10-l03-bringNotice-3",
+      "type": "choice",
+      "prompt": "Termin am Freitag",
+      "zh": "星期五的预约",
+      "options": [
+        {
+          "text": "Nur ein Foto",
+          "zh": "只带一张照片"
+        },
+        {
+          "text": "Nur den Ausweis",
+          "zh": "只带身份证件"
+        },
+        {
+          "text": "Den Ausweis und ein Foto",
+          "zh": "身份证件和一张照片都带"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请只带一张照片。不需要带身份证件。",
+      "title": "Was muss ich mitbringen?",
+      "titleZh": "我需要带什么？",
+      "sourceId": "m10-l03",
+      "skill": "read",
+      "passage": "Bitte bringen Sie nur ein Foto mit. Ihren Ausweis brauchen Sie nicht.",
+      "feedback": {
+        "de": "„Nur ein Foto“ bedeutet hier: ohne Ausweis.",
+        "zh": "这里“nur ein Foto”表示只带一张照片，不用带身份证件。"
+      }
+    }
+  ]
+}

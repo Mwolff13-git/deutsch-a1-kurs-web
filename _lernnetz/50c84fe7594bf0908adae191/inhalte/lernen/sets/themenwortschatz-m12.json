@@ -1,0 +1,149 @@
+{
+  "id": "themenwortschatz-m12",
+  "title": "Transfer und Prüfung",
+  "zh": "综合运用与考试练习",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-39997b9cd40a3d22e674",
+      "type": "card",
+      "prompt": "mitmachen",
+      "zh": "参加",
+      "words": [
+        {
+          "text": "mitmachen",
+          "zh": "参加",
+          "ipa": "ˈmɪtmˌaxən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/beaf3d11e0649516737b273e500f6876d1f1d65dffb9a7737f0b6ba79d04c53b.wav",
+        "slow": "medien/lernen/b1f1aed341038be0c586d7af277f1e5600228e4d0a982a05d58e89ca7185c1e2.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-39997b9cd40a3d22e674",
+      "passage": "Wer möchte bei der nächsten Übung mitmachen?"
+    },
+    {
+      "id": "orig-88d476a25c4b708958ae",
+      "type": "card",
+      "prompt": "verboten",
+      "zh": "禁止的",
+      "words": [
+        {
+          "text": "verboten",
+          "zh": "禁止的",
+          "ipa": "fɛɾbˈoːtən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/6a90ea60065ba9cdf1e98780504feb2d6d26a0c9b614e12610defed9545b8dde.wav",
+        "slow": "medien/lernen/8612e19d92c8524caf05d89c9eb9829ddc811c3e905b037b8c99601d073726d1.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-88d476a25c4b708958ae",
+      "passage": "Rauchen ist im ganzen Haus verboten."
+    },
+    {
+      "id": "orig-77a92b89c7a21d0c9136",
+      "type": "card",
+      "prompt": "der Text",
+      "zh": "文本；短文",
+      "words": [
+        {
+          "text": "der Text",
+          "zh": "文本；短文",
+          "ipa": "dɛɾ ˈtɛkst"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/e6f8cde6bc15df30460f15fac26e3d4cc3410b5bbab060016c63ec28a349b64c.wav",
+        "slow": "medien/lernen/85f05983ee36b97f736220e46844f306abbe7cd0c11e507b553edc3fc37e1a70.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-77a92b89c7a21d0c9136",
+      "passage": "Lesen Sie zuerst den Text auf der linken Seite."
+    },
+    {
+      "id": "orig-37b10dfdfa7848206c6f",
+      "type": "card",
+      "prompt": "die Aufgabe",
+      "zh": "题目；任务",
+      "words": [
+        {
+          "text": "die Aufgabe",
+          "zh": "题目；任务",
+          "ipa": "diː ˈaʊfɡˌɑːbə"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/b00bf43617aaec2d07c3a02ea11830b0223b3b28c6d6c9fbac80183cbdfdb4d4.wav",
+        "slow": "medien/lernen/cc904a3de1c79c0e1f385ec0ac89a802d1bc34b32f026ba95d815f7e7879ce94.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-37b10dfdfa7848206c6f",
+      "passage": "Auf der nächsten Seite beginnt die zweite Aufgabe."
+    },
+    {
+      "id": "orig-74250918296e60276ebe",
+      "type": "card",
+      "prompt": "markieren",
+      "zh": "标出",
+      "words": [
+        {
+          "text": "markieren",
+          "zh": "标出",
+          "ipa": "maɾkˈiːrən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/ea1176e8283958c87f1a7e96bc231919ed3d176594f0c022bd8828b8684b2848.wav",
+        "slow": "medien/lernen/1015561e9467d1246d22e5b714999350bbde9a75e91514ddb96f25621d555740.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-74250918296e60276ebe",
+      "passage": "Markieren Sie das richtige Wort."
+    },
+    {
+      "id": "orig-44edf012890550bbab37",
+      "type": "card",
+      "prompt": "die Prüfung",
+      "zh": "考试",
+      "words": [
+        {
+          "text": "die Prüfung",
+          "zh": "考试",
+          "ipa": "diː ˈpɾyːfʊŋ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/75b6d8cd7da22a32b185a3871018072c121b68419e389dc2bc6409c17f51699c.wav",
+        "slow": "medien/lernen/c0a5d412b40244dcb4f869b2a573c215181dbe54eaae2de535b062356b3d0b6d.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-44edf012890550bbab37",
+      "passage": "Die Prüfung beginnt um neun Uhr."
+    },
+    {
+      "id": "orig-0287e1379358f39e09c6",
+      "type": "card",
+      "prompt": "abgeben",
+      "zh": "交上",
+      "words": [
+        {
+          "text": "abgeben",
+          "zh": "交上",
+          "ipa": "ˈapɡˌeːbən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7ee73fcb6d035704d985c4fb83eb02cdee84f98a4ce0ffe37f7b322f0535ca18.wav",
+        "slow": "medien/lernen/8b309880cba7b6db383ce8fd219b9f13ec0bd67a2b69973bf661a8fc31c32d62.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-0287e1379358f39e09c6",
+      "passage": "Geben Sie das Formular bitte am Eingang ab."
+    }
+  ]
+}

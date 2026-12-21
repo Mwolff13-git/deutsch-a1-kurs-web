@@ -1,0 +1,102 @@
+{
+  "id": "extra-m03-l04-counterproposal",
+  "title": "Was möchtest du ändern?",
+  "zh": "你想改哪一点？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m03-l04-counterproposal-1",
+      "type": "choice",
+      "prompt": "Zwei Dinge passen. Schlage nur für den dritten Punkt etwas anderes vor.",
+      "zh": "有两点合适。只对另外一点提出新建议。",
+      "options": [
+        {
+          "text": "Geht es am Samstag um vier im Park?"
+        },
+        {
+          "text": "Geht es am Sonntag um vier am See?"
+        },
+        {
+          "text": "Geht es am Samstag um vier am See?"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "“周六三点在湖边见面吗？”周六在湖边可以。你四点才有空。",
+      "title": "Was möchtest du ändern?",
+      "titleZh": "你想改哪一点？",
+      "sourceId": "m03-l04",
+      "skill": "read",
+      "passage": "„Treffen wir uns am Samstag um drei am See?“ Samstag und der See passen. Du kannst erst um vier.",
+      "feedback": {
+        "de": "Nur die Uhrzeit ändert sich. Samstag und der See bleiben.",
+        "zh": "只改了时间，仍然是周六在湖边。"
+      }
+    },
+    {
+      "id": "extra-m03-l04-counterproposal-2",
+      "type": "choice",
+      "prompt": "Zwei Dinge passen. Schlage nur für den dritten Punkt etwas anderes vor.",
+      "zh": "有两点合适。只对另外一点提出新建议。",
+      "options": [
+        {
+          "text": "Können wir uns morgen um elf am Bahnhof treffen?"
+        },
+        {
+          "text": "Können wir uns morgen um zwölf am Bahnhof treffen?"
+        },
+        {
+          "text": "Können wir uns morgen um elf am Markt treffen?"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "“明天十一点在电影院门口见面吗？”明天十一点可以。你想在火车站见面。",
+      "title": "Was möchtest du ändern?",
+      "titleZh": "你想改哪一点？",
+      "sourceId": "m03-l04",
+      "skill": "read",
+      "passage": "„Treffen wir uns morgen um elf vor dem Kino?“ Morgen um elf passt. Du möchtest dich am Bahnhof treffen.",
+      "feedback": {
+        "de": "Du schlägst den Bahnhof vor. Morgen um elf bleibt.",
+        "zh": "你提议在火车站见面，时间仍是明天十一点。"
+      }
+    },
+    {
+      "id": "extra-m03-l04-counterproposal-3",
+      "type": "choice",
+      "prompt": "Zwei Dinge passen. Schlage nur für den dritten Punkt etwas anderes vor.",
+      "zh": "有两点合适。只对另外一点提出新建议。",
+      "options": [
+        {
+          "text": "Wollen wir am Samstag um zehn spazieren gehen?"
+        },
+        {
+          "text": "Wollen wir am Sonntag um zehn spazieren gehen?"
+        },
+        {
+          "text": "Wollen wir am Sonntag um zehn Rad fahren?"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "“周日十点去游泳吗？”周日十点可以。你更想去散步。",
+      "title": "Was möchtest du ändern?",
+      "titleZh": "你想改哪一点？",
+      "sourceId": "m03-l04",
+      "skill": "read",
+      "passage": "„Gehen wir am Sonntag um zehn schwimmen?“ Sonntag um zehn passt. Du möchtest lieber spazieren gehen.",
+      "feedback": {
+        "de": "Nur die Aktivität ändert sich. Es bleibt bei Sonntag um zehn.",
+        "zh": "只改了活动，时间仍是周日十点。"
+      }
+    }
+  ]
+}

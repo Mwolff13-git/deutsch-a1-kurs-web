@@ -1,0 +1,41 @@
+{
+  "id": "special-m10-l01-letter-reveal",
+  "title": "Wer schickt wem was?",
+  "zh": "谁给谁寄信？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m10-l01-letter-reveal-1",
+      "type": "self",
+      "prompt": "Wer bekommt den Brief? Schreib die Antwort.",
+      "zh": "谁收到这封信？请写下答案。",
+      "solution": "Mia schickt Noah einen Brief. Mia ist die Absenderin. Noah ist der Empfänger.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "寄件： Mia\n收件： Noah",
+      "sourceId": "m10-l01",
+      "skill": "write",
+      "passage": "Von: Mia\nAn: Noah",
+      "feedback": {
+        "de": "Wer den Brief schickt, ist der Absender oder die Absenderin. Wer ihn bekommt, ist der Empfänger oder die Empfängerin.",
+        "zh": "Mia 是寄件人，Noah 是收件人。"
+      }
+    },
+    {
+      "id": "special-m10-l01-letter-reveal-2",
+      "type": "self",
+      "prompt": "Wer bekommt den Brief? Schreib die Antwort.",
+      "zh": "谁收到这封信？请写下答案。",
+      "solution": "Noah schickt Mia einen Brief. Noah ist der Absender. Mia ist die Empfängerin.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "寄件： Noah\n收件： Mia",
+      "sourceId": "m10-l01",
+      "skill": "write",
+      "passage": "Von: Noah\nAn: Mia",
+      "feedback": {
+        "de": "Wer den Brief schickt, ist der Absender oder die Absenderin. Wer ihn bekommt, ist der Empfänger oder die Empfängerin.",
+        "zh": "Noah 是寄件人，Mia 是收件人。"
+      }
+    }
+  ]
+}

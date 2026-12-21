@@ -1,4 +1,7 @@
 .study-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}
+.study-nav[hidden]{display:none}
+.study-exam-options{display:grid;gap:.3rem;border:1px solid var(--border);border-radius:.6rem;padding:.65rem}
+.study-exam-options label{display:flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer}
 .study-nav a{min-height:44px;display:inline-flex;flex:1 1 7rem;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap;color:inherit;background:#252f4e;border:1px solid var(--border);border-radius:.6rem;padding:.4rem .65rem;text-decoration:none;font-weight:700}
 .study-nav a[aria-current=page]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .study-list{display:grid;gap:.6rem;list-style:none;padding:0;margin:0}
@@ -48,3 +51,27 @@
 .study-module-body,.study-other-group>ul{padding:0 .6rem .6rem}
 .study-module-items{display:grid;gap:.4rem;list-style:none;margin:0;padding:0}
 .study-module-items a{padding:.56rem;min-block-size:44px}
+.study-module-body select{margin:.35rem 0 .6rem}
+.study-learning-context{padding:.55rem .7rem;border:1px solid var(--border);border-radius:.6rem}
+.study-module>.study-learning-context{margin:0 .6rem .6rem}
+.study-learning-context[hidden]{display:none}
+.learning-related-link{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem;min-height:44px;color:var(--accent);overflow-wrap:anywhere}
+.study-learning-context .learning-related-link{padding:.45rem .25rem}
+
+.pilot-invitation{display:grid;justify-items:start;gap:.45rem;padding:.85rem;background:#192d3d;border:1px solid var(--border);border-inline-start:3px solid var(--accent);border-radius:.6rem}
+.pilot-invitation h3,.rail-pilot h3{margin:0;font-size:1.12rem}
+.pilot-link{display:inline-block;min-height:44px;padding:.55rem .65rem;color:var(--accent);overflow-wrap:anywhere}
+.pilot-primary{justify-self:start;border-radius:.6rem;color:var(--ink);background:var(--accent);text-decoration:none;font-weight:700}
+.pilot-link[hidden]{display:none}
+.pilot-sections{display:grid;gap:.2rem;margin:0;padding-inline-start:1.55rem}
+.pilot-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:space-between}
+.rail-pilot textarea:disabled{opacity:.65}
+
+.skills-invitation{row-gap:.3rem}
+.skills-grid{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+.skill-path{gap:.45rem}
+.skill-path .pilot-link{justify-self:start}
+.skills-view .study-toolbar{justify-content:flex-start}
+.skills-view .study-toolbar .pilot-link{padding-inline:.35rem}
+.skills-view .study-toolbar .counter{margin-inline-start:auto}
+@media(min-width:40rem){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
