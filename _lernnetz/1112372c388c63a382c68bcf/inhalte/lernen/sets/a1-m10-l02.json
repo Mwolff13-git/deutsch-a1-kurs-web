@@ -1,0 +1,319 @@
+{
+  "id": "a1-m10-l02",
+  "title": "Im Fundbüro",
+  "zh": "在失物招领处",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m10-l02-read",
+      "type": "choice",
+      "prompt": "Sie suchen eine blaue Tasche. In welchem Bus hat man sie gefunden?",
+      "options": [
+        {
+          "text": "Im Bus 6."
+        },
+        {
+          "text": "Im Bus 8."
+        },
+        {
+          "text": "Im Bus 18."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m10-l02-read",
+      "skill": "read",
+      "passage": "Gefunden im Bus 8: ein schwarzer Rucksack mit einem grünen Heft. Information beim Fahrer. Gefunden im Bus 6: eine blaue Sporttasche.",
+      "feedback": {
+        "de": "Die blaue Sporttasche wurde im Bus sechs gefunden. Der Rucksack war im Bus acht.",
+        "zh": "蓝色运动包对应 Bus 6。Bus 8 里找到的是黑色双肩包。"
+      }
+    },
+    {
+      "id": "m10-l02-listen",
+      "type": "listen",
+      "prompt": "Was kann die Person abholen?",
+      "options": [
+        {
+          "text": "Die Tasche."
+        },
+        {
+          "text": "Die Brille."
+        },
+        {
+          "text": "Den Schlüssel."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/04c4978798c2091ab5359baf41e2ba3a0af36f346b9b7367f4df69eb0c118775.wav",
+        "slow": "medien/lernen/5c3e688500eed213d01d6d53670d87f734088139f339f7435e115d1f93c45631.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m10-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Das Fundbüro hat die Brille gefunden. Die Tasche ist noch nicht da.",
+        "zh": "失物处已经找到了红色眼镜。包还没有找到。"
+      },
+      "transcript": [
+        "Guten Tag, hier ist das Fundbüro. Ihre rote Brille ist bei uns. Sie können sie heute bis fünf Uhr abholen. Ihre Tasche haben wir noch nicht."
+      ]
+    },
+    {
+      "id": "m10-l02-review",
+      "type": "choice",
+      "prompt": "Wessen Handy ist das?",
+      "options": [
+        {
+          "text": "Das Handy der Fahrerin."
+        },
+        {
+          "text": "Mein Handy."
+        },
+        {
+          "text": "Das Handy von Herrn Wolf."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m10-l02-review",
+      "skill": "read",
+      "passage": "Das Handy gehört Herrn Wolf.",
+      "feedback": {
+        "de": "„Gehören“ zeigt, wem etwas gehört. Das Handy gehört Herrn Wolf.",
+        "zh": "gehören 表示属于，Herr Wolf 是手机主人。"
+      }
+    },
+    {
+      "id": "m10-l02-write",
+      "type": "self",
+      "prompt": "Melden Sie einen Verlust. Sie heißen Ben Kunz. Gestern haben Sie im Bus 3 einen roten Rucksack verloren. Schreiben Sie dem Fundbüro.",
+      "solution": "Guten Tag, ich habe gestern im Bus 3 meinen roten Rucksack verloren. Haben Sie ihn gefunden? Viele Grüße, Ben Kunz",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m10-l02-write",
+      "skill": "write",
+      "passage": "Verlustmeldung von Ben Kunz: ein roter Rucksack, verloren im Bus 3.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Ben Kunz"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Gegenstand",
+          "answers": [
+            "Rucksack",
+            "ein Rucksack",
+            "roter Rucksack",
+            "ein roter Rucksack"
+          ],
+          "zh": "物品"
+        },
+        {
+          "label": "Farbe",
+          "answers": [
+            "rot"
+          ],
+          "zh": "颜色"
+        },
+        {
+          "label": "Buslinie",
+          "answers": [
+            "3",
+            "Linie 3",
+            "Bus 3"
+          ],
+          "zh": "公交线路"
+        }
+      ],
+      "criteria": [
+        "Gegenstand und Farbe nennen",
+        "Bus und Tag nennen",
+        "Nach dem Rucksack fragen"
+      ]
+    },
+    {
+      "id": "m10-l02-lh1",
+      "type": "listen",
+      "prompt": "Was kann man abholen?",
+      "options": [
+        {
+          "text": "Eine schwarze Tasche."
+        },
+        {
+          "text": "Eine rote Jacke."
+        },
+        {
+          "text": "Die Schlüssel."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/d87552e50ad77cab38bf2c54c800cda85735ba46bcf21211b9c39894eac62523.wav",
+        "slow": "medien/lernen/0cff094477635f8031228a9b2908fcbc57962dacff60dd7e504e00043568f2f3.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m10-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Eine rote Jacke. 请对照听力原文。"
+      },
+      "transcript": [
+        "Hier ist das Fundbüro. Wir haben Ihre rote Jacke gefunden. Ihre Schlüssel sind leider nicht hier."
+      ]
+    },
+    {
+      "id": "m10-l02-lh2",
+      "type": "listen",
+      "prompt": "Was kann man abholen?",
+      "options": [
+        {
+          "text": "Das Handy."
+        },
+        {
+          "text": "Einen roten Rucksack."
+        },
+        {
+          "text": "Einen blauen Rucksack."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/e689e56b141ec21beee594edc38e652a8d93c2f98445d5993b581ff6b7c3ca56.wav",
+        "slow": "medien/lernen/3894966431d015f252174369657e97bcf97c7b110211442223b637d78c04ccfd.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m10-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Einen blauen Rucksack. 请对照听力原文。"
+      },
+      "transcript": [
+        "Sie können Ihren blauen Rucksack abholen. Das Handy ist noch nicht gefunden."
+      ]
+    },
+    {
+      "id": "m10-l02-lr2",
+      "type": "choice",
+      "prompt": "In welchem Bus war die blaue Tasche?",
+      "options": [
+        {
+          "text": "Im Bus 6."
+        },
+        {
+          "text": "Im Bus 4."
+        },
+        {
+          "text": "Im Bus 8."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m10-l02-lr2",
+      "skill": "read",
+      "passage": "Fundliste: Im Bus 4 eine grüne Tasche, im Bus 6 eine blaue Tasche, im Bus 8 ein schwarzer Rucksack.",
+      "feedback": {
+        "zh": "正确答案：Im Bus 6. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m10-l02-review-write-1",
+      "type": "self",
+      "prompt": "Kim Wolf hat eine schwarze Tasche in der Linie 12 verloren.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m10-l02-review-write-1",
+      "skill": "write",
+      "passage": "Kim Wolf hat eine schwarze Tasche in der Linie 12 verloren.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Kim Wolf"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Gegenstand",
+          "answers": [
+            "Tasche",
+            "eine Tasche"
+          ],
+          "zh": "物品"
+        },
+        {
+          "label": "Farbe",
+          "answers": [
+            "schwarz"
+          ],
+          "zh": "颜色"
+        },
+        {
+          "label": "Buslinie",
+          "answers": [
+            "12",
+            "Linie 12"
+          ],
+          "zh": "公交线路"
+        }
+      ]
+    },
+    {
+      "id": "m10-l02-review-write-2",
+      "type": "self",
+      "prompt": "Eva Lang sucht einen blauen Rucksack. Sie hat ihn im Bus 6 liegen lassen.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m10-l02-review-write-2",
+      "skill": "write",
+      "passage": "Eva Lang sucht einen blauen Rucksack. Sie hat ihn im Bus 6 liegen lassen.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Eva Lang"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Gegenstand",
+          "answers": [
+            "Rucksack",
+            "einen Rucksack"
+          ],
+          "zh": "物品"
+        },
+        {
+          "label": "Farbe",
+          "answers": [
+            "blau"
+          ],
+          "zh": "颜色"
+        },
+        {
+          "label": "Buslinie",
+          "answers": [
+            "6",
+            "Bus 6",
+            "Linie 6"
+          ],
+          "zh": "公交线路"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "id": "a1-m08-l02",
+  "title": "Im Hotel",
+  "zh": "住酒店",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m08-l02-read",
+      "type": "choice",
+      "prompt": "Bis wann müssen Sie am Abreisetag auschecken?",
+      "options": [
+        {
+          "text": "Bis 10 Uhr."
+        },
+        {
+          "text": "Bis 7 Uhr."
+        },
+        {
+          "text": "Bis 11 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m08-l02-read",
+      "skill": "read",
+      "passage": "Willkommen im Hotel Garten\nFrühstück: 7–10 Uhr, Raum 1\nWLAN: kostenlos, Passwort an der Rezeption\nBitte am Abreisetag bis 11 Uhr auschecken.",
+      "feedback": {
+        "de": "Der Hinweis sagt, dass man bis 11 Uhr auschecken muss.",
+        "zh": "最后一行写着 bis 11 Uhr auschecken，说明 11 点是退房截止时间。"
+      }
+    },
+    {
+      "id": "m08-l02-listen",
+      "type": "listen",
+      "prompt": "Wo gibt es Frühstück?",
+      "options": [
+        {
+          "text": "Im zweiten Stock."
+        },
+        {
+          "text": "Im Erdgeschoss."
+        },
+        {
+          "text": "Auf dem Zimmer."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/31b57bc0cd988a3a86bb51ea1be135125c7f7e68ba5cb579a920c0952c7d9f72.wav",
+        "slow": "medien/lernen/3c4bc676b820b79c9a5bee5fc87b7697c0c78d2ee50887b0a435228e100860cd.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m08-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Das Zimmer ist im zweiten Stock. Das Frühstück gibt es im Erdgeschoss.",
+        "zh": "前台先说房间在 im zweiten Stock（德国楼层编号的二楼，中国通常叫三楼）。早餐在 im Erdgeschoss（地面层，中国通常叫一楼）。"
+      },
+      "transcript": [
+        "Guten Abend! Willkommen im Hotel Am Tor.",
+        "Guten Abend, ich habe ein Doppelzimmer auf den Namen Li reserviert.",
+        "Ja, für zwei Nächte. Hier ist Ihre Zimmerkarte. Ihr Zimmer ist im zweiten Stock.",
+        "Danke. Wann gibt es Frühstück?",
+        "Von sieben bis zehn Uhr im Erdgeschoss.",
+        "Prima, vielen Dank!"
+      ]
+    },
+    {
+      "id": "m08-l02-review",
+      "type": "choice",
+      "prompt": "Sie bleiben allein eine Nacht und möchten frühstücken. Wie viel bezahlen Sie?",
+      "options": [
+        {
+          "text": "68 Euro."
+        },
+        {
+          "text": "59 Euro."
+        },
+        {
+          "text": "9 Euro."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m08-l02-review",
+      "skill": "read",
+      "passage": "Einzelzimmer: 59 € pro Nacht, ohne Frühstück. Frühstück: 9 € pro Person.",
+      "feedback": {
+        "de": "Die Übernachtung kostet 59 Euro. Das Frühstück kostet zusätzlich neun Euro, zusammen also 68 Euro.",
+        "zh": "ohne Frühstück 表示房价不含早餐。一晚 59 欧元，加一人的早餐 9 欧元，一共 68 欧元。"
+      }
+    },
+    {
+      "id": "m08-l02-write",
+      "type": "self",
+      "prompt": "Fragen Sie ein Doppelzimmer an. Füllen Sie das Formular aus und schreiben Sie dem Hotel. Fragen Sie, ob Frühstück im Preis ist.",
+      "solution": "Guten Tag, haben Sie vom 8. bis zum 10. August ein Doppelzimmer frei? Wir bleiben zwei Nächte. Ist das Frühstück im Preis? Vielen Dank, Lina Zhou",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m08-l02-write",
+      "skill": "write",
+      "passage": "Hotelanfrage\nGäste: Lina Zhou und ihr Partner. Anreise: 8. August. Abreise: 10. August. Sie möchten ein Doppelzimmer für zwei Nächte.",
+      "fields": [
+        {
+          "label": "Name für die Buchung",
+          "answers": [
+            "Lina Zhou",
+            "Zhou, Lina"
+          ],
+          "zh": "预订人姓名"
+        },
+        {
+          "label": "Gäste (Anzahl)",
+          "answers": [
+            "2",
+            "zwei",
+            "2 Gäste"
+          ],
+          "zh": "客人人数"
+        },
+        {
+          "label": "Zimmer",
+          "answers": [
+            "Doppelzimmer",
+            "ein Doppelzimmer"
+          ],
+          "zh": "房型"
+        },
+        {
+          "label": "Anreise",
+          "answers": [
+            "8. August",
+            "08.08.",
+            "08.08",
+            "8.8.",
+            "8.8"
+          ],
+          "zh": "入住日期"
+        },
+        {
+          "label": "Abreise",
+          "answers": [
+            "10. August",
+            "10.08.",
+            "10.08",
+            "10.8.",
+            "10.8"
+          ],
+          "zh": "退房日期"
+        }
+      ],
+      "criteria": [
+        "Füllen Sie die Anfrage mit Name, Gästezahl, Zimmer und Daten aus.",
+        "Fragen Sie nach einem Doppelzimmer für zwei Nächte.",
+        "Fragen Sie, ob das Frühstück im Preis ist."
+      ]
+    },
+    {
+      "id": "m08-l02-lh1",
+      "type": "listen",
+      "prompt": "Wo gibt es Frühstück?",
+      "options": [
+        {
+          "text": "In der Halle."
+        },
+        {
+          "text": "Im Zimmer."
+        },
+        {
+          "text": "Im Café unten."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/952fcf2b78f969946301a4e2308b5cfbd9bd20239c79f5625d52313ace39ea97.wav",
+        "slow": "medien/lernen/40d020dd672820118ba5ce1459beced5209722ba64722ee1608af1771cbe5a94.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Im Café unten. 请对照听力原文。"
+      },
+      "transcript": [
+        "Frühstück gibt es im Café unten. In der Halle gibt es nur Kaffee. Auf Ihr Zimmer bringen wir kein Frühstück."
+      ]
+    },
+    {
+      "id": "m08-l02-lh2",
+      "type": "listen",
+      "prompt": "Wo gibt es Frühstück?",
+      "options": [
+        {
+          "text": "Im kleinen Saal."
+        },
+        {
+          "text": "Im Restaurant."
+        },
+        {
+          "text": "Im Zimmer."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/8672b93fc49fd1017cf388682fd616b8d309a7a6ebba08d1c4288c64dc456877.wav",
+        "slow": "medien/lernen/633e0762bb545288139c508dbc4483e9f2d770f9ee9ee66622103548a8fc17d9.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Im kleinen Saal. 请对照听力原文。"
+      },
+      "transcript": [
+        "Heute ist das Restaurant geschlossen. Das Frühstück gibt es neben der Rezeption im kleinen Saal."
+      ]
+    },
+    {
+      "id": "m08-l02-lr2",
+      "type": "choice",
+      "prompt": "Bis wann müssen Sie das Zimmer verlassen?",
+      "options": [
+        {
+          "text": "Bis 18 Uhr."
+        },
+        {
+          "text": "Bis 11 Uhr."
+        },
+        {
+          "text": "Bis 10 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m08-l02-lr2",
+      "skill": "read",
+      "passage": "Zimmer bitte am Abreisetag bis 11 Uhr verlassen. Frühstück bis 10 Uhr. Gepäck können Sie bis 18 Uhr an der Rezeption lassen.",
+      "feedback": {
+        "zh": "正确答案：Bis 11 Uhr. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m08-l02-review-write-1",
+      "type": "self",
+      "prompt": "Jana Kern braucht ein Einzelzimmer. Sie kommt allein am 3. Oktober und fährt am 6. Oktober ab.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m08-l02-review-write-1",
+      "skill": "write",
+      "passage": "Jana Kern braucht ein Einzelzimmer. Sie kommt allein am 3. Oktober und fährt am 6. Oktober ab.",
+      "fields": [
+        {
+          "label": "Name für die Buchung",
+          "answers": [
+            "Jana Kern"
+          ],
+          "zh": "预订人姓名"
+        },
+        {
+          "label": "Gäste (Anzahl)",
+          "answers": [
+            "1",
+            "eins",
+            "eine Person"
+          ],
+          "zh": "客人人数"
+        },
+        {
+          "label": "Zimmer",
+          "answers": [
+            "Einzelzimmer"
+          ],
+          "zh": "房型"
+        },
+        {
+          "label": "Anreise",
+          "answers": [
+            "03.10.",
+            "3. Oktober"
+          ],
+          "zh": "入住日期"
+        },
+        {
+          "label": "Abreise",
+          "answers": [
+            "06.10.",
+            "6. Oktober"
+          ],
+          "zh": "退房日期"
+        }
+      ]
+    },
+    {
+      "id": "m08-l02-review-write-2",
+      "type": "self",
+      "prompt": "Tom Koch und seine Frau brauchen ein Doppelzimmer. Sie kommen am 5. März und fahren am 7. März ab.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m08-l02-review-write-2",
+      "skill": "write",
+      "passage": "Tom Koch und seine Frau brauchen ein Doppelzimmer. Sie kommen am 5. März und fahren am 7. März ab.",
+      "fields": [
+        {
+          "label": "Name für die Buchung",
+          "answers": [
+            "Tom Koch"
+          ],
+          "zh": "预订人姓名"
+        },
+        {
+          "label": "Gäste (Anzahl)",
+          "answers": [
+            "2",
+            "zwei"
+          ],
+          "zh": "客人人数"
+        },
+        {
+          "label": "Zimmer",
+          "answers": [
+            "Doppelzimmer"
+          ],
+          "zh": "房型"
+        },
+        {
+          "label": "Anreise",
+          "answers": [
+            "05.03.",
+            "5. März"
+          ],
+          "zh": "入住日期"
+        },
+        {
+          "label": "Abreise",
+          "answers": [
+            "07.03.",
+            "7. März"
+          ],
+          "zh": "退房日期"
+        }
+      ]
+    }
+  ]
+}

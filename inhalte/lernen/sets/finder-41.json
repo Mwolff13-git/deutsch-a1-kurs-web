@@ -345,13 +345,15 @@
           "label": "Vorname",
           "answers": [
             "Amal"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Familienname",
           "answers": [
             "Said"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Straße und Hausnummer",
@@ -360,14 +362,16 @@
             "Seestrasse 24",
             "Seestr. 24",
             "Seestr.24"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Lübeck",
             "Luebeck"
-          ]
+          ],
+          "zh": "居住地"
         },
         {
           "label": "Liefertag",
@@ -376,7 +380,8 @@
             "Fr",
             "Fr.",
             "am Freitag"
-          ]
+          ],
+          "zh": "送货日期"
         }
       ]
     },
@@ -392,13 +397,15 @@
           "label": "Vorname",
           "answers": [
             "Tom"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Familienname",
           "answers": [
             "Berger"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Besuchstag (Tag, Monat, Jahr)",
@@ -411,20 +418,23 @@
             "09. Mai 2027",
             "09/05/2027",
             "09.05.27"
-          ]
+          ],
+          "zh": "到访日期（日、月、年）"
         },
         {
           "label": "Anzahl der Karten",
           "answers": [
             "4",
             "vier"
-          ]
+          ],
+          "zh": "票的张数"
         },
         {
           "label": "E-Mail-Adresse",
           "answers": [
             "tom@example.net"
-          ]
+          ],
+          "zh": "电子邮箱地址"
         }
       ]
     },

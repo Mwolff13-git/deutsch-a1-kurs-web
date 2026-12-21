@@ -175,8 +175,31 @@ try{
  await call('Page.navigate',{url:home});
  await eventually("document.querySelectorAll('.course-module-grid a').length===6",'all six module doors');
  assert.equal(await ev("document.documentElement.scrollWidth"),320);
- assert.equal(await ev("document.querySelectorAll('[data-course-nav] a').length"),4);
- assert.equal(await ev("Math.min(...Array.from(document.querySelectorAll('[data-course-nav] a'),a=>a.getBoundingClientRect().height))>=44"),true);
+ // Navigation remains legible and keeps its one-row touch targets.
+ for(const width of [320,390]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:2,mobile:true});
+   await eventually('innerWidth==='+width,'navigation viewport '+width);
+   const nav=await ev(`Array.from(document.querySelectorAll('[data-course-nav] a'),a=>{
+     const {x,y,width,height,right}=a.getBoundingClientRect();
+     const labels=Array.from(a.querySelectorAll('span[lang]'),label=>{
+       const r=label.getBoundingClientRect(),style=getComputedStyle(label);
+       return {lang:label.lang,size:parseFloat(style.fontSize),lines:r.height/parseFloat(style.lineHeight),inside:r.x>=x-.1&&r.right<=right+.1};
+     });
+     return {x,y,width,height,right,labels};
+   })`);
+   assert.equal(nav.length,4,width+'px: four navigation targets');
+   assert.equal(await ev('document.documentElement.scrollWidth'),width);
+   for(const [i,item] of nav.entries()){
+     assert.ok(item.width>=44&&item.height>=44,width+'px: touch target');
+     assert.ok(item.x>=0&&item.right<=width+.1&&Math.abs(item.y-nav[0].y)<.1,width+'px: one row inside viewport');
+     if(i)assert.ok(item.x>=nav[i-1].right-.1,width+'px: no overlap');
+     assert.deepEqual(item.labels.map(label=>label.lang),['de','zh-Hans']);
+     assert.ok(item.labels.every(label=>label.lines<=1.1&&label.inside),width+'px: both captions fit on one line each');
+     assert.ok(item.labels[1].size>=14,width+'px: Chinese caption is at least 14 CSS px');
+   }
+ }
+ await call('Emulation.setDeviceMetricsOverride',{width:320,height:800,deviceScaleFactor:2,mobile:true});
+ await eventually('innerWidth===320','restore 320px');
  await tap('.course-module-grid a[href="#modul/hoeren"]');
  await eventually("location.hash==='#modul/hoeren'&&document.querySelectorAll('.study-module').length>1",'filtered listening module');
  await call('Page.navigate',{url:home+'#start'});

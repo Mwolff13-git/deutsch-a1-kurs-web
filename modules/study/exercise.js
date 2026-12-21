@@ -5,7 +5,7 @@ function field(label,zh,tag='input'){
   const parent=node('label',null,'study-field'),control=node(tag);
   parent.append(dual('span',label,zh),control);return {parent,control};
 }
-export function exercise(e,root,{unlocked=true,onResult}){
+export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
   let lock=!unlocked, controls=[];
   const choices=node('div',null,'controls');
   const result=node('div',null,'study-area');result.setAttribute('aria-live','polite');
@@ -19,6 +19,15 @@ export function exercise(e,root,{unlocked=true,onResult}){
     if(note)result.append(dual('p',typeof note==='string'?note:note.de||'',note.zh,'study-option-feedback'));
     if(e.type==='listen'&&e.transcript){const t=Array.isArray(e.transcript)?e.transcript.join('\n'):e.transcript;result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',t,'study-answer')));}
     if(!ok&&(answer||e.answers?.length||(e.correct?.length&&e.options)))result.append(reveal('Lösung ansehen','查看答案',node('p',answer||e.answers?.join(' / ')||e.correct.map(i=>e.options[i]?.text).join(' / '),'study-answer')));
+  }
+  function requireTypedAnswer(inputs){
+    const empty=inputs.find(input=>!input.value.trim());
+    if(!empty)return true;
+    result.replaceChildren(inputs.length===1
+      ?dual('p','Bitte gib eine Antwort ein.','请输入答案。','feedback')
+      :dual('p','Bitte fülle alle Felder aus.','请填写所有项目。','feedback'));
+    empty.focus();
+    return false;
   }
   function append(b){b.disabled=lock;controls.push(b);choices.append(b);}
   if(e.type==='choice'||e.type==='listen'&&!e.answers?.length&&!e.fields?.length){
@@ -34,12 +43,12 @@ export function exercise(e,root,{unlocked=true,onResult}){
   } else if(e.type==='text'||e.type==='listen'&&e.answers?.length){
     const {parent,control}=field('Antwort','答案');control.autocomplete='off';
     const form=node('form');form.append(parent);const submit=btn('Prüfen','检查',()=>form.requestSubmit());submit.disabled=lock;controls.push(submit);form.append(submit);
-    form.addEventListener('submit',evt=>{evt.preventDefault();if(!lock)feedback(checkAnswer(e,control.value));});
+    form.addEventListener('submit',evt=>{evt.preventDefault();if(!lock&&requireTypedAnswer([control]))feedback(checkAnswer(e,control.value));});
     choices.append(form);
   } else if(e.type==='listen'&&e.fields?.length){
     const form=node('form');const inputs=e.fields.map(f=>{const x=field(f.label,f.zh);form.append(x.parent);x.control.disabled=lock;controls.push(x.control);return x.control;});
     const submit=btn('Prüfen','检查',()=>form.requestSubmit());submit.disabled=lock;controls.push(submit);form.append(submit);
-    form.addEventListener('submit',evt=>{evt.preventDefault();if(!lock)feedback(checkAnswer(e,inputs.map(x=>x.value)));});
+    form.addEventListener('submit',evt=>{evt.preventDefault();if(!lock&&requireTypedAnswer(inputs))feedback(checkAnswer(e,inputs.map(x=>x.value)));});
     choices.append(form);
   } else if(e.type==='order'||e.type==='match'){
     const group=node('div',null,'study-order');const order=e.type==='order';
@@ -66,9 +75,11 @@ export function exercise(e,root,{unlocked=true,onResult}){
       form.append(instructions);
     }
     const fields=e.fields??[{label:'Dein Text',zh:'你的短文',multiline:true}];
+    const previous=writingDraft?.read();
     const inputs=fields.map((f,i)=>{
       const {parent,control}=field(f.label,f.zh,f.multiline?'textarea':'input');
       if(f.hint)control.placeholder=f.hint;
+      if(previous?.[i]!=null)control.value=previous[i];
       control.autocomplete='off';
       const status=node('small',null,'study-field-note');
       status.id='writing-status-'+i;
@@ -76,6 +87,7 @@ export function exercise(e,root,{unlocked=true,onResult}){
       parent.append(status);
       form.append(parent);
       control.addEventListener('input',()=>{
+        writingDraft?.write(inputs.map(x=>x.control.value));
         status.replaceChildren();
         control.removeAttribute('aria-invalid');
         result.replaceChildren();

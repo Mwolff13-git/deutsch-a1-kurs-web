@@ -179,7 +179,8 @@
       "prompt": "Schreibe den deutschen Ausdruck. · 热的",
       "zh": "请写出对应的德语表达。",
       "answers": [
-        "heiß"
+        "heiß",
+        "heiss"
       ],
       "solution": "heiß",
       "sourceType": "a1-thematic-word-recall",
@@ -235,7 +236,8 @@
       "prompt": "Schreibe den deutschen Ausdruck. · 打开",
       "zh": "请写出对应的德语表达。",
       "answers": [
-        "öffnen"
+        "öffnen",
+        "oeffnen"
       ],
       "solution": "öffnen",
       "sourceType": "a1-thematic-word-recall",

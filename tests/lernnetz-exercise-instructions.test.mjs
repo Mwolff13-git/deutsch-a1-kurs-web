@@ -27,7 +27,7 @@ test('every untranslated ordinary task has Chinese guidance, and no translated o
     }
   }
   assert.equal(regular,1709);
-  assert.deepEqual(counts,{choice:244,listen:230,text:39,order:36,self:82});
+  assert.deepEqual(counts,{choice:244,listen:228,text:39,order:36,self:82});
 });
 
 test('sentence ordering preserves the instructed opener, alternative starts and intended kind of sentence',()=>{

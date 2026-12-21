@@ -43,5 +43,14 @@ Keiner der folgenden Punkte ist allein durch diese Liste am Gerät nachgewiesen.
 
 ## Status
 
-- Runde 1: Terra-Suche dokumentiert, Astra-Prüfung ausstehend.
+- Runde 1: Astra hat 28 ursprüngliche Zeilen bestätigt. Der Verbindex-Retry (17) gehört zur Ladefehler-Familie 12 und wird mit eigener Regression ebenfalls behoben. Die kurz sichtbare Startvorlage (28) wird nicht als separater Nutzerfehler gezählt. **Stattdessen** setzt Sol 17a und 28a um. Die 30 bestätigten Punkte verteilen sich auf Kursnavigation, Übungen/Audio, Lernnetz, Verben sowie Einstellungen/Design. Astra hat den Quellcode geprüft, noch nicht am Gerät.
+- **17a:** Audiotext bleibt „Audio läuft“, wenn ein anderer Clip startet oder die Seite in den Hintergrund geht. `audio.js` muss den laufenden Status zurücksetzen, ohne dadurch Antworten freizuschalten.
+- **28a:** Leere/Whitespace-Texteingabe wird als Fehlversuch gespeichert. `exercise.js` soll bei normaler Übung erst eine nichtleere Antwort werten.
+- Sol setzt die 30 Korrekturen in getrennten Test-Checkouts um. Fortschritts- und Sicherungsumfang werden klar benannt (keine Migration), die bestehende Hörfreigabe wird erklärt. Übungsentwürfe nur flüchtig, keine permanente Kopie von Antworten. Produktivseite und eigenständige Seiten unverändert.
 - Runde 2: beginnt erst auf dem abgenommenen Ergebnis aus Runde 1.
+
+### Runde 1 · erster integrierter Teststand
+
+Alle fünf Sol-Pakete integriert: Kurs 02–06/08–10; Übungen und Daten 01/07/11/26/27/17a/28a; Lernnetz 12–16/18 einschließlich Verbindex-Retry; integrierte Verben 19–24/29; Einstellungen und mobile Navigation 25/30. Die Audio- und Prüfungsregeln wurden nicht still geändert. Beide bestehenden Sicherungsformate bleiben verwendbar.
+
+Release-Kandidat `1112372c388c63a382c68bcf`: 18 Standardtests + 140 Lernnetz-/Regressionstests bestanden; 237 Themen, 1.802 Einträge und 1.281 Medien geprüft. Unabhängige Astra-Abnahme und Chrome-Prüfung des integrierten Stands laufen. Nicht öffentlich veröffentlicht.

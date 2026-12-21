@@ -6,7 +6,7 @@ export function assetURL(path){
   if(typeof path!=='string'||!mediaPath.test(path)) return null;
   return new URL(path,mediaBase).href;
 }
-export async function readJSON(path){
+export async function readJSON(path, options){
   if(!/^inhalte\/lernen\/(?:sets\/)?[A-Za-z0-9_.-]+\.json$/.test(path))throw Error('Unexpected content path');
-  return readReleaseFile(new URL(path,base));
+  return readReleaseFile(new URL(path,base),undefined,options);
 }

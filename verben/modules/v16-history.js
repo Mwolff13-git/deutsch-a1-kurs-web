@@ -65,6 +65,7 @@ export function createRouteHistory(win, {onRestore = () => {}} = {}) {
       win.addEventListener('popstate', pop);
       return true;
     },
+    current() { return read(history.state); },
     push(snapshot) { return write('pushState', snapshot); },
     replace(snapshot) {
       // Don't claim an unrelated entry after native Back or Forward.

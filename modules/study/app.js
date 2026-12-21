@@ -10,6 +10,7 @@ import {examStorageCoordinator} from './exam-storage-coordination.js';
 import {audioControl} from './audio.js?v=skills-site3';
 import {wordTips} from './words.js?v=skills-site3';
 import {exercise} from './exercise.js?v=skills-site3';
+import {createWritingDrafts} from './writing-drafts.js';
 import {practiceCategories,practiceGroup,groupPractice,moduleTile} from './module-directory.js?v=skills-site3';
 import {pilotId, loadPilotStep} from './rail-pilot-data.js?v=skills-site3';
 import {renderPilot} from './rail-pilot.js?v=netz35';
@@ -20,8 +21,8 @@ import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-pol
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
 import {studySequenceControls,studyTopicControls} from './learning-sequence-study-ui.js';
-import {courseNavPosition,courseOverview,courseRoute,resolveCourseIndex} from './course-dashboard-model.js';
-import {renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
+import {courseEntryPosition,courseNavPosition,courseOverview,courseRoute,resolveCourseIndex} from './course-dashboard-model.js';
+import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
 const page=document.querySelector('#inhalt'),navigation=document.querySelector('[data-course-nav]');
 document.querySelector('.skip')?.addEventListener('click',event=>{event.preventDefault();focus(page);});
@@ -36,7 +37,9 @@ const withExamGuard=(stillHere,operation)=>examStorageCoordinator()(()=>{
 const examSignature=state=>JSON.stringify([state.ok,state.reason,state.current?.id,state.current?.revision,Object.values(state.completed).map(attempt=>attempt.id)]);
 let seenExamState;
 const cache=new Map();
-const practiceDirectory={query:'',group:'all',opened:new Set()};
+const writingDrafts=createWritingDrafts();
+const practiceDirectory={query:'',group:'all',opened:new Set(),filters:new Map()};
+const courseModuleViews=new Map();
 async function loadSet(entry){
   if(!cache.has(entry.id)){
     const payload=await readJSON('inhalte/lernen/sets/'+entry.file);
@@ -89,7 +92,7 @@ function directory(area,move){
         if(!sets.length)continue;
         if(category==='modul'){
           const heading=node('li',null,'study-group-heading');heading.append(dual('h3',...practiceCategories.modul));ul.append(heading);
-          for(const set of sets)ul.append(moduleTile(set,{opened:practiceDirectory.opened,load:loadSet,link}));
+          for(const set of sets)ul.append(moduleTile(set,{opened:practiceDirectory.opened,filters:practiceDirectory.filters,load:loadSet,link}));
         }else if(group.value!=='all'){
           for(const set of sets)ul.append(ordinary(set));
         }else{
@@ -170,15 +173,25 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set){
   if(listenToWrite)panel.append(dual('p','Höre zuerst die ganze Durchsage. Danach kannst du deinen Text selbst prüfen.',
     '请先听完整段广播，再自行检查你写的内容。','hint'));
   let unlock=()=>{};
-  const audio=audioControl(e.audio,dispose,()=>unlock(),{completeWithSlowClip:listenToWrite});
+  const audio=audioControl(e.audio,dispose,()=>unlock(),{completeWithSlowClip:listenToWrite,explainNormalCompletion:e.type==='listen'});
   if(audio)panel.append(audio);
   if(requiresAudio&&!audio)panel.append(dual('p','Dieses Hörbeispiel ist noch nicht verfügbar.','此听力音频暂不可用。','hint'));
   if(!requiresAudio&&(e.help||e.helpZh))panel.append(reveal('Hinweis','提示',dual('p',e.help||'',e.helpZh)));
   if(progress)panel.append(progress);
-  unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult});
+  const writingDraft=set&&!isExamSet(set)&&(e.type==='self'||e.type==='form')
+    ?writingDrafts.forTask(set.id,e.id):undefined;
+  unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult,writingDraft});
 }
-function item(area,set,entries,k,move){
-  const i=Math.max(0,entries.findIndex(e=>e.id===k)),e=entries[i];
+function item(area,set,entries,hash,move){
+  const i=courseEntryPosition(hash,entries);
+  if(i<0){
+    const h=dual('h2','Eintrag nicht gefunden','未找到此条目');
+    page.replaceChildren(h,dual('p','Dieser Link führt zu keinem Eintrag in diesem Thema.','此链接未指向该主题中的条目。'),
+      link('Zum Thema','打开主题','#'+area+'/'+set.id),link('Alle Themen','所有主题','#'+area));
+    if(move)focus(h);
+    return;
+  }
+  const e=entries[i];
   const view=node('section',null,'study-area');const panel=node('article',null,'panel');const h=dual('h2',set.title,set.zh,'study-set-title');
   view.dataset.courseSet=set.id;view.dataset.courseEntry=e.id;
   if(e.type==='listen'||e.listeningSelfCheck===true)view.dataset.moduleAccent='hoeren';
@@ -211,7 +224,8 @@ async function loadEntry(setId,entryId){
 }
 async function show(move=true){
   const n=++generation;cleanup();
-  const route=courseRoute(location.hash);
+  const hash=location.hash;
+  const route=courseRoute(hash);
   const {area,id,key,stepId,review}=route;
   const examState=examAttempts.snapshot();
   seenExamState=examSignature(examState);
@@ -280,7 +294,10 @@ async function show(move=true){
     const index=await getMenuIndex();
     if(n!==generation)return;
     if(examSignature(examAttempts.snapshot())!==seenExamState){void show(move);return;}
-    if(route.page==='modul'){renderCourseModule(page,{id:route.moduleId,index,move});return;}
+    if(route.page==='modul'){
+      if(!courseModuleViews.has(route.moduleId))courseModuleViews.set(route.moduleId,createCourseModuleViewState());
+      renderCourseModule(page,{id:route.moduleId,index,move,state:courseModuleViews.get(route.moduleId)});return;
+    }
     const snapshot=learningProgress.snapshot();
     const overview=index?courseOverview(index,snapshot):null;
     if(route.page==='start'){renderCourseStart(page,{overview,snapshot,catalogue:catalogueById,move});return;}
@@ -323,7 +340,7 @@ async function show(move=true){
   if(!cache.has(entry.id))page.replaceChildren(dual('p','Thema lädt …','正在加载主题…'));
   try{
     const entries=await loadSet(entry);
-    if(n===generation)item(area,entry,entries,key,move);
+    if(n===generation)item(area,entry,entries,hash,move);
   }catch{if(n===generation)page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),link('Alle Themen','所有主题','#'+area));}
 }
 try {
@@ -331,7 +348,7 @@ try {
   catalogueById=new Map(catalogue.map(set=>[set.id,set]));
   window.addEventListener('storage',event=>learningProgress.observeLegacyChange(event));
   window.addEventListener('hashchange',()=>show());
-  window.addEventListener('pagehide',()=>{cleanup();page.hidden=true;navigation.hidden=true;});
+  window.addEventListener('pagehide',()=>{cleanup();writingDrafts.clear();page.hidden=true;navigation.hidden=true;});
   window.addEventListener('pageshow',e=>{if(e.persisted)show(false);});
   watchExamState(()=>{if(examSignature(examAttempts.snapshot())!==seenExamState)void show(false);});
   await show(false);

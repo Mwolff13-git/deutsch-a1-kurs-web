@@ -86,9 +86,12 @@ export function afterExtras(s,id,next) {
   }
   return next?{kind:'card',id:next}:{kind:'complete',id};
 }
-export function finishExtra(s,groups,skipped=false) {
-  const {id,next,extra}=s.cursor;
-  if(extra)s.extras[extra]=skipped?'deferred':'done';
+export function settleExtra(s,cursor,feedback) {
+  if(cursor.extra)s.extras[cursor.extra]=cursor.kind.endsWith('Feedback')&&feedback?.ok===true?'done':'deferred';
+}
+export function finishExtra(s,groups) {
+  const {id,next}=s.cursor;
+  settleExtra(s,s.cursor,s.feedback);
   const nextExtra=availableExtras(s,groups)[0];
   s.feedback=null;
   s.cursor=nextExtra?{kind:nextExtra.kind,id,next,extra:nextExtra.key}:afterExtras(s,id,next);

@@ -479,3 +479,9 @@ svg:active{cursor:grabbing}
 .focus-open-step:hover{text-decoration:underline}
 .focus-disclosure>summary{cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--muted)}
 .focus-disclosure>summary .zh{display:inline;margin-inline-start:.3rem;font-size:.85em}
+
+/* Mobile graph search: page only the course results without hiding learning steps. */
+#search-results h3,#search-results .search-page-actions p{margin:0}
+#search-results .search-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+#search-results .search-page-actions p{flex:1 0 100%}
+#search-results .search-page-actions button{flex:1 1 9rem;width:auto;min-width:0}

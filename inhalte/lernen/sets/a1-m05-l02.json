@@ -112,14 +112,16 @@
           "answers": [
             "Mei Lin",
             "Lin, Mei"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Abholtag",
           "answers": [
             "Samstag",
             "am Samstag"
-          ]
+          ],
+          "zh": "取货日期"
         },
         {
           "label": "Uhrzeit",
@@ -128,14 +130,16 @@
             "10:00",
             "10",
             "zehn Uhr"
-          ]
+          ],
+          "zh": "时间"
         },
         {
           "label": "Brezeln (Anzahl)",
           "answers": [
             "2",
             "zwei"
-          ]
+          ],
+          "zh": "蝴蝶结面包（个数）"
         },
         {
           "label": "Vollkornbrote (Anzahl)",
@@ -143,7 +147,8 @@
             "1",
             "eins",
             "ein"
-          ]
+          ],
+          "zh": "全麦面包（个数）"
         }
       ],
       "criteria": [
@@ -258,33 +263,38 @@
           "label": "Name",
           "answers": [
             "Mia Wolf"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Abholtag",
           "answers": [
             "Dienstag"
-          ]
+          ],
+          "zh": "取货日期"
         },
         {
           "label": "Uhrzeit",
           "answers": [
             "09:00 Uhr"
-          ]
+          ],
+          "zh": "时间"
         },
         {
           "label": "Brezeln (Anzahl)",
           "answers": [
             "3",
             "drei"
-          ]
+          ],
+          "zh": "蝴蝶结面包（个数）"
         },
         {
           "label": "Vollkornbrote (Anzahl)",
           "answers": [
             "2",
             "zwei"
-          ]
+          ],
+          "zh": "全麦面包（个数）"
         }
       ]
     },
@@ -301,33 +311,38 @@
           "label": "Name",
           "answers": [
             "Noah Kern"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Abholtag",
           "answers": [
             "Montag"
-          ]
+          ],
+          "zh": "取货日期"
         },
         {
           "label": "Uhrzeit",
           "answers": [
             "08:00"
-          ]
+          ],
+          "zh": "时间"
         },
         {
           "label": "Brezeln (Anzahl)",
           "answers": [
             "4",
             "vier"
-          ]
+          ],
+          "zh": "蝴蝶结面包（个数）"
         },
         {
           "label": "Vollkornbrote (Anzahl)",
           "answers": [
             "3",
             "drei"
-          ]
+          ],
+          "zh": "全麦面包（个数）"
         }
       ]
     }

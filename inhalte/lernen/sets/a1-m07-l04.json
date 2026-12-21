@@ -112,34 +112,39 @@
           "answers": [
             "Wei Lin",
             "Lin, Wei"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Adresse",
           "answers": [
             "Rosenweg 6"
-          ]
+          ],
+          "zh": "地址"
         },
         {
           "label": "Wohnungsnummer",
           "answers": [
             "3",
             "Wohnung 3"
-          ]
+          ],
+          "zh": "公寓单元号"
         },
         {
           "label": "Zimmer",
           "answers": [
             "Schlafzimmer",
             "im Schlafzimmer"
-          ]
+          ],
+          "zh": "房间"
         },
         {
           "label": "Problem seit",
           "answers": [
             "Montag",
             "seit Montag"
-          ]
+          ],
+          "zh": "问题开始的时间"
         },
         {
           "label": "Morgen erreichbar ab",
@@ -147,7 +152,8 @@
             "15 Uhr",
             "15:00",
             "15"
-          ]
+          ],
+          "zh": "明天几点起可以联系到您"
         }
       ],
       "criteria": [
@@ -259,38 +265,44 @@
           "label": "Name",
           "answers": [
             "Timo Hahn"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Adresse",
           "answers": [
             "Uferweg 3"
-          ]
+          ],
+          "zh": "地址"
         },
         {
           "label": "Wohnungsnummer",
           "answers": [
             "12"
-          ]
+          ],
+          "zh": "公寓单元号"
         },
         {
           "label": "Zimmer",
           "answers": [
             "Küche"
-          ]
+          ],
+          "zh": "房间"
         },
         {
           "label": "Problem seit",
           "answers": [
             "Dienstag"
-          ]
+          ],
+          "zh": "问题开始的时间"
         },
         {
           "label": "Morgen erreichbar ab",
           "answers": [
             "14 Uhr",
             "14:00"
-          ]
+          ],
+          "zh": "明天几点起可以联系到您"
         }
       ]
     },
@@ -307,39 +319,45 @@
           "label": "Name",
           "answers": [
             "Lu Frank"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Adresse",
           "answers": [
             "Gartenstraße 2"
-          ]
+          ],
+          "zh": "地址"
         },
         {
           "label": "Wohnungsnummer",
           "answers": [
             "8"
-          ]
+          ],
+          "zh": "公寓单元号"
         },
         {
           "label": "Zimmer",
           "answers": [
             "Bad",
             "Badezimmer"
-          ]
+          ],
+          "zh": "房间"
         },
         {
           "label": "Problem seit",
           "answers": [
             "Donnerstag"
-          ]
+          ],
+          "zh": "问题开始的时间"
         },
         {
           "label": "Morgen erreichbar ab",
           "answers": [
             "11 Uhr",
             "11:00"
-          ]
+          ],
+          "zh": "明天几点起可以联系到您"
         }
       ]
     }

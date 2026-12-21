@@ -16,7 +16,7 @@ const types={
  card:['Lernkarte','学习卡'],listen:['Hören','听力'],choice:['Auswahlaufgabe','选择题'],order:['Reihenfolge','排序'],
  self:['Selbst prüfen','自我检查'],text:['Schreiben','写作'],form:['Formular','表格'],match:['Zuordnen','配对']
 };
-export function moduleTile(set,{opened,load,link}){
+export function moduleTile(set,{opened,filters,load,link}){
   const li=node('li'),details=node('details',null,'study-module');
   details.dataset.module=set.id;
   const summary=dual('summary',set.title,set.zh);
@@ -44,7 +44,9 @@ export function moduleTile(set,{opened,load,link}){
       };
       const append=(parent,child)=>{parent.append(child);return child;};
       body.replaceChildren();
-      buildTopicFilter(body,rows,render,(parent,tag,copy)=>append(parent,node(tag,copy)),(parent,tag,copy)=>append(parent,dual(tag,...copy)));
+      buildTopicFilter(body,rows,render,(parent,tag,copy)=>append(parent,node(tag,copy)),(parent,tag,copy)=>append(parent,dual(tag,...copy)),{
+        selected:filters?.get(set.id),onChange:mode=>filters?.set(set.id,mode),
+      });
       body.append(ul);loaded=true;
     }catch{
       const retry=dual('button','Erneut versuchen','重试');retry.type='button';retry.addEventListener('click',fill);

@@ -57,14 +57,19 @@ const moduleFilters = new Map([
   ['all', ['Alle Übungen', '所有练习']],
   ['read', ['Lesen', '阅读']],
   ['listen', ['Hören', '听力']],
+  ['choice', ['Auswahlaufgaben', '选择题']],
+  ['order', ['Satzbau', '句子结构']],
+  ['match', ['Zuordnen', '配对']],
   ['write', ['Schreiben', '写作']],
   ['words', ['Wortschatz', '词汇']],
 ]);
 const moduleMode = entry => entry.type === 'card' ? 'words'
   : entry.type === 'listen' || entry.listeningSelfCheck === true ? 'listen'
-  : ['self', 'text', 'form'].includes(entry.type) ? 'write' : 'read';
+  : ['self', 'text', 'form'].includes(entry.type) ? 'write'
+  : entry.type === 'choice' ? (entry.skill === 'read' || entry.readingFallback === true ? 'read' : 'choice')
+  : entry.type;
 
-export function buildTopicFilter(parent, entries, render, add, bilingual) {
+export function buildTopicFilter(parent, entries, render, add, bilingual, {selected, onChange} = {}) {
   const label = bilingual(parent, 'label', ['Übungsform', '练习形式']);
   const select = add(label, 'select');
   const modes = new Set(entries.map(moduleMode));
@@ -73,8 +78,9 @@ export function buildTopicFilter(parent, entries, render, add, bilingual) {
     const option = add(select, 'option', copy.join(' · '));
     option.value = mode;
   }
+  select.value = moduleFilters.has(selected) && modes.has(selected) ? selected : 'all';
   const draw = () => render(entries.map((entry, index) => ({entry, index}))
     .filter(({entry}) => select.value === 'all' || moduleMode(entry) === select.value));
-  select.addEventListener('change', draw);
+  select.addEventListener('change', () => { onChange?.(select.value); draw(); });
   draw();
 }

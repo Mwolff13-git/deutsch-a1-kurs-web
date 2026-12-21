@@ -109,25 +109,29 @@
           "label": "Vorname",
           "answers": [
             "Nila"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Nachname",
           "answers": [
             "Roth"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Uferweg 8"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Kiel"
-          ]
+          ],
+          "zh": "居住地"
         }
       ],
       "criteria": [
@@ -239,25 +243,29 @@
           "label": "Vorname",
           "answers": [
             "Mira"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Nachname",
           "answers": [
             "Roth"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Gartenweg 4"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Bonn"
-          ]
+          ],
+          "zh": "居住地"
         }
       ]
     },
@@ -274,25 +282,29 @@
           "label": "Vorname",
           "answers": [
             "Ben"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Nachname",
           "answers": [
             "Koch"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Parkstraße 8"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Bremen"
-          ]
+          ],
+          "zh": "居住地"
         }
       ]
     }

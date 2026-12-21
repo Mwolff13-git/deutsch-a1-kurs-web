@@ -1,4 +1,4 @@
-export async function readReleaseFile(url, format = 'json') {
+export async function readReleaseFile(url, format = 'json', {recover = true} = {}) {
   try {
     const response = await fetch(url, {credentials: 'same-origin', redirect: 'error'});
     if (!response.ok || /^text\/html\b/i.test(response.headers.get('content-type') ?? '')) {
@@ -6,7 +6,7 @@ export async function readReleaseFile(url, format = 'json') {
     }
     return await response[format]();
   } catch (error) {
-    globalThis.dispatchEvent?.(new Event('lernnetz-release-unavailable'));
+    if(recover)globalThis.dispatchEvent?.(new Event('lernnetz-release-unavailable'));
     throw error;
   }
 }

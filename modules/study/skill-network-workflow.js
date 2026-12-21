@@ -19,7 +19,8 @@ export function sequenceFor(network,id){
 }
 const normalize=value=>(value??'').toLocaleLowerCase('de').normalize('NFKC').replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function fold(value){return normalize(value).normalize('NFD').replace(/\p{M}/gu,'')}
-export function searchCourse(rows,input,limit=10){
+export const courseSearchPageSize=8;
+export function searchCourse(rows,input,limit=10,offset=0){
  const q=fold(input), parts=q.split(' ').filter(Boolean);
  if(!q)return {count:0,items:[]};
  const matched=[];
@@ -31,5 +32,5 @@ export function searchCourse(rows,input,limit=10){
    matched.push({row,score});
  }
  matched.sort((a,b)=>b.score-a.score||a.row.title[0].length-b.row.title[0].length||a.row.title[0].localeCompare(b.row.title[0],'de'));
- return {count:matched.length,items:matched.slice(0,limit).map(({row})=>row)};
+ return {count:matched.length,items:matched.slice(offset,offset+limit).map(({row})=>row)};
 }

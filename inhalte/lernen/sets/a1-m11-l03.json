@@ -108,20 +108,23 @@
           "label": "Name",
           "answers": [
             "Jan Koch"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Filmtitel",
           "answers": [
             "Im Wald"
-          ]
+          ],
+          "zh": "电影名称"
         },
         {
           "label": "Anzahl der Karten",
           "answers": [
             "3",
             "drei"
-          ]
+          ],
+          "zh": "票的张数"
         },
         {
           "label": "Uhrzeit",
@@ -130,7 +133,8 @@
             "17:00",
             "17.00",
             "17"
-          ]
+          ],
+          "zh": "时间"
         }
       ],
       "criteria": [
@@ -244,26 +248,30 @@
           "label": "Name",
           "answers": [
             "Dino Kern"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Filmtitel",
           "answers": [
             "Am Meer"
-          ]
+          ],
+          "zh": "电影名称"
         },
         {
           "label": "Anzahl der Karten",
           "answers": [
             "2",
             "zwei"
-          ]
+          ],
+          "zh": "票的张数"
         },
         {
           "label": "Uhrzeit",
           "answers": [
             "18:30"
-          ]
+          ],
+          "zh": "时间"
         }
       ]
     },
@@ -280,27 +288,31 @@
           "label": "Name",
           "answers": [
             "Nia Wolf"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Filmtitel",
           "answers": [
             "Der kleine Hund"
-          ]
+          ],
+          "zh": "电影名称"
         },
         {
           "label": "Anzahl der Karten",
           "answers": [
             "1",
             "eine"
-          ]
+          ],
+          "zh": "票的张数"
         },
         {
           "label": "Uhrzeit",
           "answers": [
             "20:00",
             "20 Uhr"
-          ]
+          ],
+          "zh": "时间"
         }
       ]
     }

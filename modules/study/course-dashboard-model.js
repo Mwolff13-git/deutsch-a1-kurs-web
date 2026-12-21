@@ -1,4 +1,4 @@
-import {idOK} from './model.js';
+import {canon,idOK} from './model.js';
 import {isExamSet} from './exam-network-policy.js';
 import {courseModuleTitle} from './course-module-titles.js';
 
@@ -24,6 +24,14 @@ export function courseRoute(hash){
   }
   return {area,review:route==='nachbereitung',id:valid(id),key:valid(key),stepId:valid(stepId),page:'directory'};
 }
+// Ordinary catalogue routes may omit the entry completely, never silently
+// substitute another entry when an explicit entry is invalid.
+export function courseEntryPosition(hash,entries){
+  const parts=hash.replace(/^#/,'').split('/');
+  if(parts.length===2)return entries.length?0:-1;
+  if(parts.length!==3||!valid(parts[2]))return -1;
+  return entries.findIndex(entry=>entry.id===parts[2]);
+}
 export function courseNavPosition(route){
   if(route.page==='fortschritt')return ['fortschritt',true];
   if(route.page==='einstellungen')return ['fortschritt',false];
@@ -44,7 +52,11 @@ export function courseEntryIndex(catalogue,entrySets){
     set.id,entrySets.get(set.id).map((entry,i)=>{
       const module=entryModule(set.area,entry);
       const [de,zh]=courseModuleTitle(module,set.id,entry.id);
-      return [entry.id,module,entry.title?.trim()?entry.title:de,entry.titleZh?.trim()?entry.titleZh:zh,i+1];
+      const row=[entry.id,module,entry.title?.trim()?entry.title:de,entry.titleZh?.trim()?entry.titleZh:zh,i+1];
+      // Only the learner-facing headword and translation of a vocabulary card
+      // may enter the searchable menu, never fields from assessable entries.
+      if(module==='wortschatz')row.push([entry.prompt,typeof entry.zh==='string'?entry.zh:'']);
+      return row;
     }),
   ]);
 }
@@ -56,22 +68,34 @@ export function resolveCourseIndex(payload,catalogue){
     if(!set||isExamSet(set)||entries.length!==set.count||seen.has(setId))throw Error('Invalid course menu group');
     seen.add(setId);
     const ids=new Set();
-    for(const [entryId,module,title,titleZh,index] of entries){
+    for(const [entryId,module,title,titleZh,index,word] of entries){
       if(!valid(entryId)||ids.has(entryId)||(module&&!byModule.has(module))||typeof title!=='string'||
-        typeof titleZh!=='string'||!Number.isInteger(index)||index!==ids.size+1)throw Error('Invalid course menu entry');
+        typeof titleZh!=='string'||!Number.isInteger(index)||index!==ids.size+1||
+        (word!==undefined&&(module!=='wortschatz'||!Array.isArray(word)||word.length!==2||
+          !word.every(value=>typeof value==='string')||!word[0].trim())))throw Error('Invalid course menu entry');
       ids.add(entryId);
-      const row={key:setId+'/'+entryId,set,module,index,title,titleZh,href:'#'+set.area+'/'+setId+'/'+entryId};
+      const row={key:setId+'/'+entryId,set,module,index,title,titleZh,word,href:'#'+set.area+'/'+setId+'/'+entryId};
       all.push(row);byModule.get(module)?.push(row);
     }
   }
   if(seen.size!==[...catalogue.values()].filter(set=>!isExamSet(set)).length)throw Error('Incomplete course menu index');
   return {all,byModule};
 }
+export function courseModuleEntryLabel(row){
+  return [row.word?.[0]||row.title,row.word?.[1]||row.titleZh];
+}
+export function findCourseModuleRows(rows,query){
+  const terms=canon(query).split(' ').filter(Boolean);
+  return rows.filter(row=>{
+    const text=canon([row.set.title,row.set.zh,row.title,row.titleZh,...(row.word??[])].join(' '));
+    return terms.every(term=>text.includes(term));
+  });
+}
 // Give otherwise identical labels within a topic a stable variant number.
 export function courseModuleVariants(rows){
   const groups=new Map(), numbers=new Map();
   for(const row of rows){
-    const key=JSON.stringify([row.set.id,row.title,row.titleZh]);
+    const key=JSON.stringify([row.set.id,...courseModuleEntryLabel(row)]);
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(row.key);
   }

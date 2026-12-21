@@ -106,19 +106,22 @@
           "label": "Vorname",
           "answers": [
             "Pia"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Familienname",
           "answers": [
             "Kern"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Kursnummer",
           "answers": [
             "D15"
-          ]
+          ],
+          "zh": "课程编号"
         }
       ],
       "criteria": [
@@ -230,19 +233,22 @@
           "label": "Vorname",
           "answers": [
             "Emi"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Familienname",
           "answers": [
             "Berger"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Kursnummer",
           "answers": [
             "A23"
-          ]
+          ],
+          "zh": "课程编号"
         }
       ]
     },
@@ -259,19 +265,22 @@
           "label": "Vorname",
           "answers": [
             "Leon"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Familienname",
           "answers": [
             "Blum"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Kursnummer",
           "answers": [
             "B18"
-          ]
+          ],
+          "zh": "课程编号"
         }
       ]
     }

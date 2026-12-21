@@ -1,0 +1,194 @@
+{
+  "id": "finder-30",
+  "title": "Handwerker und Kundendienst",
+  "zh": "维修人员与客服",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-ad01",
+      "type": "choice",
+      "prompt": "Welches Fenster ist kaputt?",
+      "options": [
+        {
+          "text": "Das Fenster im Schlafzimmer."
+        },
+        {
+          "text": "Das Fenster im Bad."
+        },
+        {
+          "text": "Das Küchenfenster."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Eine Nachricht an den Kundendienst",
+      "titleZh": "发给客服的消息",
+      "sourceId": "alltag-ad01",
+      "skill": "read",
+      "passage": "Guten Tag, bei uns schließt das Küchenfenster nicht richtig. Das Fenster im Schlafzimmer ist in Ordnung. Können Sie diese Woche vorbeikommen? Grüße, Jana",
+      "feedback": {
+        "de": "Das Küchenfenster schließt nicht richtig. Das Fenster im Schlafzimmer funktioniert.",
+        "zh": "厨房的窗户关不好。卧室的窗户没问题。"
+      }
+    },
+    {
+      "id": "a1-alltag-ad02",
+      "type": "listen",
+      "prompt": "Wann soll die Person zu Hause sein?",
+      "options": [
+        {
+          "text": "Zwischen 9 und 10 Uhr."
+        },
+        {
+          "text": "Zwischen 10 und 11 Uhr."
+        },
+        {
+          "text": "Zwischen 11 und 12 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/d356bd33faee08efc61619e8993bc34a31e281119667527f9b8e31c15ded9af1.wav",
+        "slow": "medien/lernen/9af4275d598d551cc6708dcce53bdd42b3249e7f4754febedbf6222f23c8276e.wav"
+      },
+      "sourceType": "finder",
+      "title": "Der Handwerker kommt später",
+      "titleZh": "维修人员会晚点到",
+      "sourceId": "alltag-ad02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der neue Zeitraum ist zwischen 10 und 11 Uhr. Um 9 Uhr kommt niemand.",
+        "zh": "新的上门时间是十点到十一点。九点不会有人来。"
+      },
+      "transcript": [
+        "Guten Morgen, hier ist die Werkstatt. Wir kommen heute nicht um neun Uhr. Wir kommen zwischen zehn und elf Uhr. Bitte seien Sie in dieser Zeit zu Hause."
+      ]
+    },
+    {
+      "id": "a1-alltag-ad03",
+      "type": "choice",
+      "prompt": "An wen soll man bei einer kaputten Tür schreiben?",
+      "options": [
+        {
+          "text": "An die Hausverwaltung."
+        },
+        {
+          "text": "An den Internetanbieter."
+        },
+        {
+          "text": "An die Post."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Wer hilft bei welchem Problem?",
+      "titleZh": "不同的问题该找谁？",
+      "sourceId": "alltag-ad03",
+      "skill": "read",
+      "passage": "Hinweis im Haus: Bei Fragen zu Türen und Fenstern schreiben Sie an die Hausverwaltung. Bei Fragen zur Internetverbindung wenden Sie sich bitte an Ihren Internetanbieter.",
+      "feedback": {
+        "de": "Für Türen und Fenster ist laut Hinweis die Hausverwaltung zuständig.",
+        "zh": "根据告示，门窗问题应联系物业管理处。"
+      }
+    },
+    {
+      "id": "a1-alltag-ad04",
+      "type": "listen",
+      "prompt": "Welche Information fehlt dem Reparaturdienst?",
+      "options": [
+        {
+          "text": "Die Hausnummer."
+        },
+        {
+          "text": "Der Straßenname."
+        },
+        {
+          "text": "Der Name auf der Klingel."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/e5b0ca8672346f918c9f3133616ed7644bc4868124ad161844e8e321369ffcc3.wav",
+        "slow": "medien/lernen/a5ba92856228303345ee1ece2393e4e31de0a224c1e63d0767a216eb3f5e6853.wav"
+      },
+      "sourceType": "finder",
+      "title": "Was braucht der Reparaturdienst?",
+      "titleZh": "维修服务需要什么信息？",
+      "sourceId": "alltag-ad04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Straße und Hausnummer liegen schon vor. Es fehlt der Name auf der Klingel.",
+        "zh": "维修服务已有街道名称和门牌号，还需要门铃上的姓名。"
+      },
+      "transcript": [
+        "Guten Tag. Wir können am Freitag kommen. Ihre Straße und Hausnummer haben wir schon. Sagen Sie uns bitte noch den Namen auf der Klingel."
+      ]
+    },
+    {
+      "id": "a1-alltag-ad05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich rufe heute Nachmittag ___.",
+      "answers": [
+        "zurück",
+        "zurueck"
+      ],
+      "sourceType": "finder",
+      "title": "Einen Rückruf ankündigen",
+      "titleZh": "告诉对方会回电话",
+      "sourceId": "alltag-ad05",
+      "skill": "write",
+      "passage": "Sie möchten später noch einmal mit dem Kundendienst sprechen. Das Verb heißt „zurückrufen“.",
+      "feedback": {
+        "de": "„Zurückrufen“ ist trennbar: „Ich rufe heute Nachmittag zurück.“",
+        "zh": "zurückrufen 是可分动词。在这句话里，zurück 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-ad06",
+      "type": "order",
+      "prompt": "Bilden Sie eine höfliche Frage. Beginnen Sie mit „Können Sie morgen“.",
+      "options": [
+        {
+          "text": "vorbeikommen"
+        },
+        {
+          "text": "morgen"
+        },
+        {
+          "text": "Können Sie"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Um einen Besuch bitten",
+      "titleZh": "请人上门",
+      "sourceId": "alltag-ad06",
+      "skill": "write",
+      "passage": "Die Werkstatt fragt, wann jemand zu Hause ist. Sie möchten vorschlagen, dass der Handwerker morgen kommt.",
+      "feedback": {
+        "de": "„Können Sie morgen vorbeikommen?“ Das Modalverb steht am Anfang, „vorbeikommen“ am Ende.",
+        "zh": "Können Sie morgen vorbeikommen?（您明天能上门吗？）情态动词 Können 在句首，vorbeikommen 在句末。"
+      }
+    }
+  ]
+}

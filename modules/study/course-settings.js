@@ -145,8 +145,10 @@ export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
   const controls=node('div',null,'controls');controls.append(save,choose,input);
   const resetActions=node('div',null,'controls');resetActions.append(reset,exam);
   panel.append(dual('h3','Lernstand sichern','备份学习进度'),
-    dual('p','Eine Datei für den Kurs, die integrierten Verben und ihre Grammatikübungen. Prüfungsergebnisse und eigenständige Webseiten sind nicht enthalten.',
-      '一份文件备份课程、内置动词和相关语法练习，不包含模拟考试结果或独立网站上的进度。'),
+    dual('p','Die Datei sichert deine Ergebnisse aus Kursübungen und deinen Lernstand für die integrierten Verben und ihre Grammatikübungen.',
+      '此文件备份课程练习结果，以及内置动词和相关语法练习的学习进度。'),
+    dual('p','Begonnene Kursübungsfolgen, die gespeicherte Startposition zum Weitermachen und Prüfungsergebnisse werden nicht in einen anderen Browser übertragen. Lernstände eigenständiger Webseiten sind ebenfalls nicht enthalten.',
+      '已开始的课程练习流程、继续学习的位置和模拟考试结果不会导入其他浏览器。备份也不包含独立网站上的学习进度。'),
     controls,dual('h3','Zurücksetzen','重置进度'),resetActions,status,preview);
   view.append(back,heading,panel);page.replaceChildren(view);
   if(move)focus(heading);

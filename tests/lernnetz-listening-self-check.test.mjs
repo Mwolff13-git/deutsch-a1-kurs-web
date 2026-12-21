@@ -27,6 +27,17 @@ const reading = {
   passage: task.passage + '\n\n' + transcript, passageZh: task.passageZh, solution,
 };
 const payload = {id: set.id, entries: [task, reading]};
+const listening = {
+  id: 'test-hoer-eingabe', type: 'listen', skill: 'hear',
+  prompt: 'Schreibe das gehörte Wort.', audio: task.audio, answers: ['Bahn'],
+};
+const text = {id: 'test-text-eingabe', type: 'text', prompt: 'Ergänze: Ich fahre mit der ___.', answers: ['Bahn']};
+const hearingFields = {
+  id: 'test-hoer-form', type: 'listen', prompt: 'Notiere Name und Uhrzeit.', audio: task.audio,
+  fields: [{label: 'Name', zh: '姓名', answers: ['Liu']}, {label: 'Uhrzeit', zh: '时间', answers: ['17:00']}],
+};
+const expandedSet = {...set, count: 5};
+const expandedPayload = {...payload, entries: [...payload.entries, listening, text, hearingFields]};
 
 test('listening-to-writing requires distinct sound files, an unrevealed transcript, and self-check data', () => {
   assert.deepEqual(validateSet(payload, set), [task, reading]);
@@ -52,10 +63,10 @@ class Element extends EventTarget {
   get childNodes() { return this.children; }
   setAttribute() {}
   removeAttribute() {}
-  focus() {}
+  focus() { this.focused = true; }
   load() {}
-  pause() {}
-  play() { this.ended = false; this.dispatchEvent(new Event('play')); return Promise.resolve(); }
+  pause() { this.paused = true; }
+  play() { this.paused = false; this.ended = false; this.dispatchEvent(new Event('play')); return Promise.resolve(); }
   end() { this.ended = true; this.dispatchEvent(new Event('ended')); }
   requestSubmit() { this.dispatchEvent(new Event('submit', {cancelable: true})); }
   click() { if (!this.disabled) this.dispatchEvent(new Event('click')); }
@@ -108,8 +119,8 @@ test('the exact course route unlocks only after a full recording and reveals the
   const requests = [];
   const fetch = async input => {
     const path = new URL(input).pathname;
-    if (path.endsWith('/katalog.json')) return Response.json({schemaVersion: 1, sets: [set]});
-    if (path.endsWith('/' + set.file)) return Response.json(payload);
+    if (path.endsWith('/katalog.json')) return Response.json({schemaVersion: 1, sets: [expandedSet]});
+    if (path.endsWith('/' + set.file)) return Response.json(expandedPayload);
     if (path.endsWith('.wav')) {
       requests.push(path.split('/').at(-1));
       return new Response(new Uint8Array([0]), {headers: {'content-type': 'audio/wav'}});
@@ -181,8 +192,15 @@ test('the exact course route unlocks only after a full recording and reveals the
   assert.equal(submit.disabled, false);
   assert.equal(page.find('audio'), null);
   assert.ok(page.text.includes(transcript));
+  assert.equal(page.find('textarea').value, '', 'draft is isolated from another exercise');
   page.find('textarea').value = 'Meine Antwort zur Leseübung.';
-  submit.click();
+  page.find('textarea').dispatchEvent(new Event('input'));
+  await open(task.id);
+  assert.notEqual(page.find('textarea').value, 'Meine Antwort zur Leseübung.');
+  await open(reading.id);
+  assert.equal(page.find('textarea').value, 'Meine Antwort zur Leseübung.');
+  assert.ok(!JSON.stringify([...saved]).includes('Meine Antwort zur Leseübung.'));
+  page.find('button', 'Selbst prüfen').click();
   assert.equal(result(reading.id), 'reviewed');
 
   await open(task.id);
@@ -196,15 +214,61 @@ test('the exact course route unlocks only after a full recording and reveals the
 
   let completions = 0;
   const cleanup = [];
-  const legacy = audioControl(task.audio, cleanup, () => completions++);
+  const legacy = audioControl(task.audio, cleanup, () => completions++, {explainNormalCompletion: true});
   const exam = audioControl(task.audio, cleanup, undefined, {normalOnly: true, completeWithSlowClip: true});
   await tick();
   assert.equal(exam.find('button', 'Langsam'), null);
   legacy.find('button', 'Langsam').click();
   legacy.find('audio').end();
-  assert.equal(completions, 0, 'legacy exercises still require normal playback');
+  assert.equal(completions, 0, 'ordinary exercises still require normal playback');
+  assert.match(legacy.text, /Aufgabe freizuschalten.*原速录音/);
+  legacy.find('button', 'Anhören').click();
+  await tick();
+  assert.match(legacy.text, /Audio läuft/);
+  exam.find('button', 'Anhören').click();
+  await tick();
+  assert.match(legacy.text, /Gestoppt/);
+  assert.equal(legacy.find('audio').paused, true);
+  legacy.find('audio').end();
+  assert.equal(completions, 0, 'another audio cannot accidentally complete the first');
+  legacy.find('button', 'Anhören').click();
+  document.hidden = true;
+  document.dispatchEvent(new Event('visibilitychange'));
+  document.hidden = false;
+  await tick();
+  assert.match(legacy.text, /Gestoppt/);
+  legacy.find('audio').end();
+  assert.equal(completions, 0, 'backgrounding cannot accidentally complete playback');
   legacy.find('button', 'Anhören').click();
   legacy.find('audio').end();
   assert.equal(completions, 1);
+  assert.doesNotMatch(legacy.text, /Aufgabe freizuschalten/);
+  legacy.find('button', 'Anhören').click();
+  await tick();
   cleanup.forEach(dispose => dispose());
+  assert.match(legacy.text, /Gestoppt/);
+  assert.equal(legacy.find('audio').paused, true);
+
+  for(const example of [text, listening, hearingFields]){
+    await open(example.id);
+    const player=page.find('audio');
+    if(player){
+      page.find('button', 'Anhören').click();player.end();
+    }
+    const input=page.find('input'), check=page.find('button', 'Prüfen');
+    assert.equal(check.disabled,false);
+    input.value='  ';
+    check.click();
+    assert.equal(input.focused,true);
+    assert.match(page.text, /请输入答案|请填写所有项目/);
+    assert.equal(result(example.id),'neu');
+    assert.ok(!page.find('details', 'Lösung ansehen'));
+    input.value='Falsche Antwort';
+    if(example.fields)page.find('form').children[1].find('input').value='16:00';
+    check.click();
+    assert.equal(result(example.id),'attempted');
+  }
+  window.dispatchEvent(new Event('pagehide'));
+  await open(reading.id);
+  assert.equal(page.find('textarea').value, '', 'leaving the document clears writing drafts');
 });

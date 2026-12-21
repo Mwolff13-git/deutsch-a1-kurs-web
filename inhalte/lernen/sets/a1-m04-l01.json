@@ -109,20 +109,23 @@
           "label": "Name",
           "answers": [
             "Mei Lu"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Ware",
           "answers": [
             "Tomaten"
-          ]
+          ],
+          "zh": "商品"
         },
         {
           "label": "Menge in Kilo",
           "answers": [
             "2",
             "zwei"
-          ]
+          ],
+          "zh": "数量（公斤）"
         }
       ],
       "criteria": [
@@ -238,20 +241,23 @@
           "label": "Name",
           "answers": [
             "Lan Berg"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Ware",
           "answers": [
             "Äpfel"
-          ]
+          ],
+          "zh": "商品"
         },
         {
           "label": "Menge in Kilo",
           "answers": [
             "3",
             "drei"
-          ]
+          ],
+          "zh": "数量（公斤）"
         }
       ]
     },
@@ -268,13 +274,15 @@
           "label": "Name",
           "answers": [
             "Yun Koch"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Ware",
           "answers": [
             "Birnen"
-          ]
+          ],
+          "zh": "商品"
         },
         {
           "label": "Menge in Kilo",
@@ -282,7 +290,8 @@
             "1",
             "ein",
             "eins"
-          ]
+          ],
+          "zh": "数量（公斤）"
         }
       ]
     }

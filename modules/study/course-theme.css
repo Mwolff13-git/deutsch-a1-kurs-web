@@ -61,7 +61,7 @@
  border-radius:.64rem;text-decoration:none;color:var(--course-muted);font-size:.72rem;
  line-height:1.15;font-weight:640;overflow-wrap:anywhere;
 }
-[data-course-nav] a span[lang="zh-Hans"]{font-size:.66rem;font-weight:500}
+[data-course-nav] a span[lang="zh-Hans"]{font-size:max(.875rem,14px);font-weight:500}
 [data-course-nav] a[aria-current]{color:var(--course-neon);background:#11251e;border-color:#27644d}
 [data-course-nav] a:focus-visible{outline-offset:-2px}
 .course-home{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}

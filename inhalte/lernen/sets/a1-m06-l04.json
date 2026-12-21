@@ -111,20 +111,23 @@
           "label": "Vorname",
           "answers": [
             "Le"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Nachname",
           "answers": [
             "Wu"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Wunschtag",
           "answers": [
             "Mittwoch",
             "am Mittwoch"
-          ]
+          ],
+          "zh": "希望预约的日期"
         },
         {
           "label": "Uhrzeit",
@@ -132,14 +135,16 @@
             "16 Uhr",
             "16:00",
             "16"
-          ]
+          ],
+          "zh": "时间"
         },
         {
           "label": "Grund",
           "answers": [
             "Meldebescheinigung",
             "eine Meldebescheinigung"
-          ]
+          ],
+          "zh": "原因"
         }
       ],
       "criteria": [
@@ -254,32 +259,37 @@
           "label": "Vorname",
           "answers": [
             "Nia"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Nachname",
           "answers": [
             "Lang"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Wunschtag",
           "answers": [
             "Montag"
-          ]
+          ],
+          "zh": "希望预约的日期"
         },
         {
           "label": "Uhrzeit",
           "answers": [
             "15:00"
-          ]
+          ],
+          "zh": "时间"
         },
         {
           "label": "Grund",
           "answers": [
             "Ausweis",
             "einen Ausweis"
-          ]
+          ],
+          "zh": "原因"
         }
       ]
     },
@@ -296,32 +306,37 @@
           "label": "Vorname",
           "answers": [
             "Bo"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Nachname",
           "answers": [
             "Frank"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Wunschtag",
           "answers": [
             "Dienstag"
-          ]
+          ],
+          "zh": "希望预约的日期"
         },
         {
           "label": "Uhrzeit",
           "answers": [
             "10:30"
-          ]
+          ],
+          "zh": "时间"
         },
         {
           "label": "Grund",
           "answers": [
             "Meldebescheinigung",
             "eine Meldebescheinigung"
-          ]
+          ],
+          "zh": "原因"
         }
       ]
     }

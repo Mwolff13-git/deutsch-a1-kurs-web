@@ -109,25 +109,29 @@
           "label": "Empfänger",
           "answers": [
             "Tom Kern"
-          ]
+          ],
+          "zh": "收件人"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Waldweg 5"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Postleitzahl",
           "answers": [
             "53111"
-          ]
+          ],
+          "zh": "邮政编码"
         },
         {
           "label": "Ort",
           "answers": [
             "Bonn"
-          ]
+          ],
+          "zh": "城市或镇名"
         }
       ],
       "criteria": [
@@ -240,25 +244,29 @@
           "label": "Empfänger",
           "answers": [
             "Kai Frank"
-          ]
+          ],
+          "zh": "收件人"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Blumenweg 12"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Postleitzahl",
           "answers": [
             "34117"
-          ]
+          ],
+          "zh": "邮政编码"
         },
         {
           "label": "Ort",
           "answers": [
             "Kassel"
-          ]
+          ],
+          "zh": "城市或镇名"
         }
       ]
     },
@@ -275,25 +283,29 @@
           "label": "Empfänger",
           "answers": [
             "Lia Berg"
-          ]
+          ],
+          "zh": "收件人"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Ringstraße 8"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Postleitzahl",
           "answers": [
             "01067"
-          ]
+          ],
+          "zh": "邮政编码"
         },
         {
           "label": "Ort",
           "answers": [
             "Dresden"
-          ]
+          ],
+          "zh": "城市或镇名"
         }
       ]
     }
