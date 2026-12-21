@@ -1,0 +1,39 @@
+/* Shared visual language for the course, network and embedded verbs. */
+:root{
+ color-scheme:dark;
+ --course-bg:#151515;--course-card:#242424;--course-raised:#2d2d2d;
+ --course-border:#555;--course-text:#fafafa;--course-muted:#c7c7c7;
+ --course-neon:#91ff00;--course-ink:#172300;--course-blue:#75b4ff;
+ --course-focus:#e8ff8d;
+}
+:root:has(.study-nav),:root:has(.network-nav),:root:has(.course-verb-links){
+ color:var(--course-text);background:var(--course-bg);
+ --surface:var(--course-card);--panel:var(--course-card);--border:var(--course-border);
+ --accent:var(--course-neon);--muted:var(--course-muted);--ink:var(--course-ink);
+}
+.study-nav a,.network-nav a{color:var(--course-text)}
+.study-nav a:not([aria-current]),.network-nav a:not([aria-current]){background:var(--course-card)}
+.study-nav a[aria-current],.network-nav a[aria-current]{background:#192a4b;border:1px solid var(--course-blue);color:#e4efff}
+.study-nav a[aria-current] span,.network-nav a[aria-current] span{color:inherit}
+.study-nav a:hover,.network-nav a:hover{border-color:var(--course-blue)}
+.masthead h1,.network-nav + header h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.eyebrow,header .eyebrow{color:var(--course-muted)}
+.study-resume{background:var(--course-raised);border-color:var(--course-border)}
+.study-resume h2{color:var(--course-text)}
+.study-resume-action{background:var(--course-neon);color:var(--course-ink);box-shadow:0 0 .9rem #91ff002c}
+.study-resume-action span{color:inherit}
+.study-field input,.study-field textarea,.study-field select,.study-word-tip,
+.graph-search input,.course-catalog input{background:var(--course-bg)}
+:where(.shell,[data-exam-content]) :is(button,select):not(.primary){background-color:var(--course-raised)}
+.study-nav + main .study-rating-icons{color:#ffda6a}
+#graph,.zoom-course-canvas{background:radial-gradient(ellipse at 50% 40%,#252525,#181818 82%)}
+.zoom-course{background:var(--course-card)}
+.map-label,.course-map-label,.course-map-hint,#graph .graph-verb .graph-verb-label{stroke:#1a1a1a;fill:var(--course-text)}
+.map-label-zh,#graph .graph-verb .graph-verb-zh{fill:var(--course-muted)}
+#graph .graph-verb .graph-verb-dot,#graph .graph-verb-edge{fill:var(--course-neon)}
+#graph .graph-verb-edge{fill:none;stroke:var(--course-neon)}
+.node-dot,#graph .graph-verb .graph-verb-dot{stroke:#171717}
+:is(.study-nav,.network-nav,.zoom-actions,.study-resume) :focus-visible{outline:2px solid var(--course-focus);outline-offset:2px}
+.course-verb-links a{color:var(--course-blue);background:var(--course-raised);border-color:var(--course-border)}
+body:has(.course-verb-links) :is(.card,.tabs,.toolbar){background-color:var(--course-card);border-color:var(--course-border)}
+body:has(.course-verb-links) .tabs button.active{background:#192a4b;color:#e4efff;border-color:var(--course-blue)}

@@ -16,6 +16,7 @@ import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-pol
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
 import {studySequenceControls,studyTopicControls} from './learning-sequence-study-ui.js';
+import {courseResumeCard} from './course-resume.js';
 const page=document.querySelector('#inhalt'),navigation=document.querySelector('.study-nav'),nav=[...document.querySelectorAll('[data-area]')];
 let catalogue=[], catalogueById=new Map(), storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
@@ -98,9 +99,16 @@ function directory(area,move){
   pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);
   if(ratings)pane.append(courseProgressControls(learningProgress,()=>{
     ratings=readPerformance(storage,learningProgress.snapshot().records);
-    draw();
+    draw();refreshResume();
   },{resetExam:clearExamAttempts}));
-  page.replaceChildren(pane);if(move)focus(h);
+  const resume = area === 'lernweg' ? node('div', null, 'study-resume-slot') : null;
+  function refreshResume(){
+    if(!resume)return;
+    const card=courseResumeCard({snapshot:learningProgress.snapshot(),catalogue:catalogueById});
+    resume.replaceChildren(...(card?[card]:[]));
+  }
+  refreshResume();
+  page.replaceChildren(...(resume?[resume,pane]:[pane]));if(move)focus(h);
 }
 function mediaFig(e){
   const path=assetURL(typeof e.image==='string'?e.image:e.image?.path);if(!path)return null;

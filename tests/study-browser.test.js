@@ -175,6 +175,31 @@ try{
  await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','module restored on return');
  console.log('PASS Edge 320px: tapped both navigation links, opened filtered reading, and loaded direct exercise link.');
  await eventually("document.querySelectorAll('.study-list li').length>20",'exercise catalogue');
+ await call('Page.navigate',{url:home});
+ await eventually("document.querySelector('.study-resume-action')?.href", 'resume route present');
+ assert.equal(await ev("document.querySelectorAll('.study-resume a').length"),1);
+ await tap('.study-resume-action');
+ await eventually("location.hash.startsWith('#lernweg/')&&!!document.querySelector('#inhalt h2')",'resume opens a course activity');
+ await call('Page.navigate',{url:home+'faehigkeiten-baum.html'});
+ await eventually("document.querySelector('#graph > svg').hasAttribute('viewBox')",'graph initialized');
+ const layout=await ev(`(() => {
+   const q = s => document.querySelector(s).getBoundingClientRect();
+   return {y:q('#graph > svg').top, toolbar:q('.zoom-actions').height,
+     graphEnd:q('#graph').bottom, details:q('#selection').top, width:document.documentElement.scrollWidth};
+ })()`);
+ assert.ok(layout.y<245&&layout.toolbar<=49&&layout.details>=layout.graphEnd);
+ assert.equal(layout.width,320);
+ assert.equal(await ev("document.querySelector('#zoom-courses').getAttribute('aria-expanded')"),'false');
+ const beforeZoom = await ev("document.querySelector('#graph > svg').getAttribute('viewBox')");
+ await tap('#zoom-in');
+ await eventually("document.querySelector('#graph-zoom-level').textContent.startsWith('2')",'second graph zoom level');
+ assert.notEqual(await ev("document.querySelector('#graph > svg').getAttribute('viewBox')"),beforeZoom);
+ await tap('#zoom-reset');
+ await eventually("document.querySelector('#graph-zoom-level').textContent.startsWith('1')",'return to whole network');
+ assert.equal(await ev("document.querySelector('#zoom-courses').getAttribute('aria-expanded')"),'false');
+ await tap('#zoom-courses');
+ await eventually("document.querySelector('#zoom-courses').getAttribute('aria-expanded')==='true'",'list is an explicit option');
+ console.log('PASS Chromium 320px: resume opens a course activity, graph above details, single-row touch toolbar, zoom/reset, list only on request.');
  assert.equal(await ev('window.mediaRequests'),0);assert.deepEqual(errors,[]);
  console.log('PASS Edge 320px: catalogue/routing, inline ZH/IPA, persisted progress, wrong/correct options, real WAV stop/complete gating; no microphone or JS errors.');
 }finally{try{ws?.close();}catch{}child.kill();server.close();}
