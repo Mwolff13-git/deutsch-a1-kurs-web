@@ -51,6 +51,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
    const tag=data.href?'a':'g';
    const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':[...data.title,...(data.reason??[])].join(' · ')+(hub?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
    if(data.relation)g.dataset.courseRelation='related';
+   if(data.type==='entry')g.dataset.catalogueLeaf='';
    if(data.id===marked)g.classList.add('course-map-found');
    if(data.href)g.setAttribute('href',data.href);else g.dataset.mapCourseChild=hub?'':data.id;
    const lines=wrap(data.title[0],p.w,'de'),zh=wrap(data.title[1]??'',p.w,'zh-Hans');
