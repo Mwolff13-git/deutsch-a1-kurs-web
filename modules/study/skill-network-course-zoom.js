@@ -27,9 +27,11 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  const notes=document.querySelector('#skill-related-notes');
  const canvas=host.querySelector('.zoom-course-canvas'), status=host.querySelector('.zoom-course-status');
  const toggle=document.querySelector('#zoom-courses');
+ const retryArea=add(zoomReadout.parentElement,'div',null,'course-data-retry');
+ retryArea.hidden=true;
  const skills=new Map(network.nodes.filter(n=>n.position).map(n=>[n.id,n]));
  let skillId=null,skillStack=[],entryId=null,entryStack=[],setsById=new Map();
- let verbId=null,reverseFrames=[],returnFocus=null,savedPose=null,retryInMap=false;
+ let verbId=null,reverseFrames=[],returnFocus=null,savedPose=null,retryInMap=false,verbCatalogue=null,verbUnavailable=false;
  let tree=null,loading=null,verbPaths=null,active=false,ids=[],serial=0,afterEntry=false,mode='map',highlight=null;
  let stopEdges=()=>{};
  const pending=new Map();
@@ -119,14 +121,41 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
      for(const sibling of siblings)addNode(row,sibling,{role:'sibling',select:()=>pathTo([...pathIds.slice(0,-1),sibling.id])});
    }
  }
- function showVerbRetry(){
-   retryInMap=true;
-   if(mode==='map')zoomReadout.append(' · Verben konnten nicht geladen werden. + zum Neuladen. · 动词加载失败，按 + 重试。');
-   else retry(['Verben konnten nicht geladen werden.','动词加载失败。'],()=>void draw(true));
+ function showVerbRetry({blocking=false}={}){
+   retryInMap=blocking;
+   retryArea.replaceChildren();retryArea.hidden=false;
+   if(mode==='map')zoomReadout.append(' · Verben konnten nicht geladen werden. · 动词加载失败。');
+   else setStatus('Verben konnten nicht geladen werden.','动词加载失败。');
+   button(retryArea,['Verben erneut laden','重新加载动词'],()=>{
+     verbUnavailable=false;void draw(true);
+   });
+   if(blocking)offerPageReload();
  }
- function retry(text,fn){
-   setStatus(...text);
-   button(status,['Erneut laden','重新加载'],fn);
+ function offerPageReload(){
+   button(retryArea,['Seite neu laden','重新加载页面'],()=>{
+     // Fetch a new HTML entry point if this pinned release no longer has the asset.
+     const url=new URL(location.href);
+     url.searchParams.set('lernnetz-neu',String(Date.now()));
+     location.replace(url.href);
+   });
+ }
+ function showCourseRetry(){
+   retryInMap=mode==='map';
+   const copy=['Inhalte konnten nicht geladen werden.','无法加载内容。'];
+   if(retryInMap){inMap.clear();zoomReadout.textContent=copy.join(' · ');}
+   else setStatus(...copy);
+   retryArea.hidden=false;
+   button(retryArea,['Inhalte erneut laden','重新加载内容'],()=>void draw(true));
+   offerPageReload();
+ }
+ function optionalVerbs(version,read){
+   if(verbUnavailable){showVerbRetry();return;}
+   // Draw course nodes first. A missing or slow optional index never owns '+'.
+   void read().then(()=>{
+     if(active&&version===serial)void draw();
+   },()=>{
+     if(active&&version===serial)showVerbRetry();
+   });
  }
  function showInMap(item,items,options){
    inMap.show(item,items,{...options,pose:savedPose});savedPose=null;
@@ -162,7 +191,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    if(!skills.has(id))return;
    skillStack.push(skillId);skillId=id;afterEntry=false;save();void draw(false,anchor);
  }
- async function drawSkill(focus,anchor,version){
+ function drawSkill(focus,anchor,version){
    const n=skills.get(skillId);
    if(!canOpenNetworkTarget(n))return;
    const neighbours=focusedCrossLinks(network,n.id,authoredRelated(network,n.id)).filter(target=>canOpenNetworkTarget(target));
@@ -170,13 +199,8 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    const items=[{id:'open-'+n.id,title:['Übung öffnen','打开练习'],href:'./'+n.href},...neighbours.map(p=>({
      id:p.id,title:skillName(p),relation:true,reason:p.reason
    }))];
-   let missingVerbs=false;
-   if(Object.hasOwn(verbRecommendations,n.id)){
-     const verbIndex=await loadVerbIndex().catch(()=>null);
-     missingVerbs=!verbIndex;
-     if(!active||version!==serial)return;
-     items.push(...verbNodes(verbIndex,n.id).map(item=>({...item,relation:true,reason:item.reason??[item.kind==='verb'?'Verbkarte öffnen':'Grammatikübung öffnen',item.kind==='verb'?'打开动词卡':'打开语法练习']})));
-   }
+   const needsVerbs=Object.hasOwn(verbRecommendations,n.id);
+   if(needsVerbs)items.push(...verbNodes(verbCatalogue,n.id).map(item=>({...item,relation:true,reason:item.reason??[item.kind==='verb'?'Verbkarte öffnen':'Grammatikübung öffnen',item.kind==='verb'?'打开动词卡':'打开语法练习']})));
    const explained=neighbours.filter(p=>p.reason);
    notes.hidden=!explained.length;notes.replaceChildren();
    if(explained.length){
@@ -193,7 +217,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    setStatus('Lernschritt im Fokus','学习步骤');
    button(breadcrumbs,['Zum selben Knoten im Netz','在学习网络中查看此节点'],switchView);
    if(mode==='list')drawBranch([item],items);else showInMap(item,items,{path:'skill:'+n.id,anchor,focus});
-   if(missingVerbs)showVerbRetry();
+   if(needsVerbs&&!verbCatalogue)optionalVerbs(version,readVerbCatalogue);
    finishFocus();
  }
  async function drawEntry(id,version,focus,anchor){
@@ -219,7 +243,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    finishFocus();
  }
  async function drawVerb(id,version){
-   const index=await loadVerbIndex();
+   const index=await readVerbCatalogue();
    if(!active||version!==serial)return;
    const card=index.byId.get(id);
    if(!card)throw Error('Unknown verb');
@@ -240,22 +264,27 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  }
  async function draw(focus=false,anchor=null){
    if(!canUseNetwork())return;
-   const version=++serial;retryInMap=false;
+   const version=++serial;retryInMap=false;retryArea.hidden=true;retryArea.replaceChildren();
    stopEdges();canvas.replaceChildren();canvas.scrollTop=0;
    breadcrumbs.replaceChildren();title.textContent='Kursinhalte · 课程内容';
    setStatus('Inhalte laden …','正在加载内容…');
    if(focus&&mode==='list')title.focus({preventScroll:true});
-   if(skillId){void drawSkill(focus,anchor,version);return;}
+   if(skillId){drawSkill(focus,anchor,version);return;}
    notes.hidden=true;notes.replaceChildren();
    try{
      if(verbId){await drawVerb(verbId,version);return;}
      if(entryId){if(mode==='map')inMap.clear('Aufgabe lädt … · 正在加载练习…');await drawEntry(entryId,version,focus,anchor);return;}
      const root=await load();
-     let missingVerbs=false;
-     try{await ensureVerbPaths();}catch{missingVerbs=true;}
+     // A verb catalogue path itself requires the index; leave the exact route
+     // intact on failure. An ordinary course path never waits for it.
+     if(ids.includes('verbs')&&!verbPaths){
+       try{await ensureVerbPaths();}catch{
+         if(!active||version!==serial)return;
+         if(mode==='map')inMap.clear();
+         zoomReadout.textContent='Verben · 动词';showVerbRetry({blocking:true});return;
+       }
+     }
      if(!active||version!==serial)return;
-     // Do not replace a requested verb path with its parent on a transient failure.
-     if(missingVerbs&&ids.includes('verbs')){if(mode==='map')inMap.clear();zoomReadout.textContent='Verben · 动词';showVerbRetry();return;}
      const path=zoomPath(root,ids),item=path.at(-1);
      ids=path.slice(1).map(n=>n.id);
      const depth=path.length+2,stage=level[item.type];
@@ -282,13 +311,9 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
      if(mode==='list')drawBranch(path,items);else showInMap(item,items,{path:JSON.stringify(ids),anchor,highlight,focus});
      finishFocus();
      if(!items.length)setStatus('Keine Einträge in diesem Bereich.','此区域没有条目。');
-     if(missingVerbs)showVerbRetry();
+     if(!verbPaths)optionalVerbs(version,ensureVerbPaths);
    }catch{
-     if(active&&version===serial&&mode==='map'){
-       inMap.clear();retryInMap=true;
-       zoomReadout.textContent='Inhalte konnten nicht geladen werden. + zum Neuladen. · 加载失败，按 + 重试。';
-     }
-     if(active&&version===serial&&mode==='list')retry(['Inhalte konnten nicht geladen werden.','无法加载内容。'],()=>draw(true));
+     if(active&&version===serial)showCourseRetry();
    }
  }
  function open(group=null,restored=null,{focus=true,view='map',anchor=null,found=null,entry=null,history=[]}={}){
@@ -305,7 +330,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  }
  function close(){
    if(!active)return;
-   active=false;serial++;stopEdges();showMode();notes.hidden=true;notes.replaceChildren();
+   active=false;serial++;stopEdges();showMode();notes.hidden=true;notes.replaceChildren();retryArea.hidden=true;retryArea.replaceChildren();
    ids=[];highlight=null;entryId=null;entryStack=[];skillId=null;skillStack=[];verbId=null;reverseFrames=[];returnFocus=null;savedPose=null;afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
  function back(){
@@ -404,11 +429,19 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
      active=true;afterEntry=false;showMode();save();void draw();
    }catch{/* optional */}
  };
+ async function readVerbCatalogue(){
+   if(verbCatalogue)return verbCatalogue;
+   try{
+     verbCatalogue=await loadVerbIndex();verbUnavailable=false;
+     return verbCatalogue;
+   }catch(error){verbUnavailable=true;throw error;}
+ }
  let verbLoading=null;
  async function ensureVerbPaths(){
    const root=await load();
    if(!verbPaths){
-     verbLoading??=loadVerbIndex().then(index=>{verbPaths=attachVerbBranches(root,index);})
+     verbLoading??=readVerbCatalogue().then(index=>{verbPaths=attachVerbBranches(root,index);})
+       .catch(error=>{verbUnavailable=true;throw error;})
        .finally(()=>{verbLoading=null;});
      await verbLoading;
    }

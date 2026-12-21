@@ -54,3 +54,9 @@ Keiner der folgenden Punkte ist allein durch diese Liste am Gerät nachgewiesen.
 Alle fünf Sol-Pakete integriert: Kurs 02–06/08–10; Übungen und Daten 01/07/11/26/27/17a/28a; Lernnetz 12–16/18 einschließlich Verbindex-Retry; integrierte Verben 19–24/29; Einstellungen und mobile Navigation 25/30. Die Audio- und Prüfungsregeln wurden nicht still geändert. Beide bestehenden Sicherungsformate bleiben verwendbar.
 
 Release-Kandidat `1112372c388c63a382c68bcf`: 18 Standardtests + 140 Lernnetz-/Regressionstests bestanden; 237 Themen, 1.802 Einträge und 1.281 Medien geprüft. Unabhängige Astra-Abnahme und Chrome-Prüfung des integrierten Stands laufen. Nicht öffentlich veröffentlicht.
+
+### Runde 1 · unabhängige Abnahme und Nachbesserung
+
+Astra fand, dass ein optional ausgefallener Verbindex normale Kartenbedienung blockierte. Sol trennte optionales erneutes Laden von normalen Zoomgesten und ergänzte für erforderliche Kursdaten einen sichtbaren Neuladeweg. Der neue Astra hat die Nachbesserung am integrierten Stand mit 7 gezielten Tests akzeptiert. Abschließend 18 Standardtests + 141 Lernnetz-/Regressionstests bestanden. Die breiten Chrome-Tests bei 320/390 px und der automatische Reparatur-Selbsttest liefen im ersten integrierten Stand erfolgreich (Actions 50873867946); derselbe Ablauf prüft den Nachbesserungsstand.
+
+Prüfversion `0250d7595a4a7aa67fa9b95d`, mit dem bisher öffentlichen Release `44ed038da970f362fb0e14b0` als Rückfallstand. Kein Test auf physischem iPhone/WeChat behauptet. Die neue Terra-Suche arbeitet auf dieser abgenommenen Prüfversion.
