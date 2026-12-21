@@ -1,5 +1,5 @@
 import {authoredRelated} from './skill-network-exact-focus.js?v=netz26';
-import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz26';
+import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
 import {mountInMap} from './skill-network-course-detail-map.js?v=netz26';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';

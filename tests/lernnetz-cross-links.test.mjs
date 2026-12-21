@@ -26,3 +26,17 @@ test('Travel has three distinct ordered practice links; targeted connections wor
  for(const x of n.nodes)assert.ok(related(x.id).length<=3);
  assert.equal(n.edges.length,271);
 });
+
+test('four new cross-branch links are actually shown in both directions without exceeding the focus cap',()=>{
+ const pairs=[["organisation-situation-unterlagen","einkaufen-situation-umtausch"],["menschen-hoertransfer-treffpunkt","unterwegs-schreiben-bahnhof"],["unterwegs-ab-und-bis","einkaufen-transfer-abholen"],["grundlagen-profil-schreiben","organisation-transfer-kursformular"]];
+ for(const [a,b] of pairs){
+   const first=n.nodes.find(x=>x.id===a),second=n.nodes.find(x=>x.id===b);
+   assert.notEqual(first.group,second.group);
+   assert.equal(n.edges.some(e=>e.kind==='relation'&&((e.a===a&&e.b===b)||(e.a===b&&e.b===a))),false);
+   for(const [from,to] of [[a,b],[b,a]]){
+     const links=related(from), match=links.find(x=>x.id===to);
+     assert.ok(match?.reason?.every(Boolean),from+' to '+to);
+     assert.ok(links.length<=3);
+   }
+ }
+});
