@@ -49,7 +49,7 @@ export function mountInMap(graph,base,{choose,back,openEntry,zoomAt}){
  }
  function node(data,p,index,hub=false){
    const tag=data.href?'a':'g';
-   const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':data.title.join(' · ')+(hub?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
+   const g=svg(layer,tag,{tabindex:0,role:data.href?'link':'button','data-map-course-node':data.id,'aria-label':[...data.title,...(data.reason??[])].join(' · ')+(hub?' · Zurück · 返回':''),transform:`translate(${p.x} ${p.y})`});
    if(data.relation)g.dataset.courseRelation='related';
    if(data.id===marked)g.classList.add('course-map-found');
    if(data.href)g.setAttribute('href',data.href);else g.dataset.mapCourseChild=hub?'':data.id;

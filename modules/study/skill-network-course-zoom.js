@@ -1,5 +1,6 @@
-import {authoredRelated} from './skill-network-exact-focus.js?v=netz24';
-import {mountInMap} from './skill-network-course-detail-map.js?v=netz24';
+import {authoredRelated} from './skill-network-exact-focus.js?v=netz25';
+import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz25';
+import {mountInMap} from './skill-network-course-detail-map.js?v=netz25';
 import {readJSON} from './assets.js';
 import {validateCatalogue,validateSet} from './model.js';
 import {createCourseZoom,entriesInZoom,zoomPath} from './skill-network-course-zoom-model.js?v=netz19';
@@ -12,6 +13,7 @@ const level={
 };
 export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,bilingual,add,onExit}){
  const breadcrumbs=host.querySelector('.zoom-course-crumbs'), title=host.querySelector('h3');
+ const notes=document.querySelector('#skill-related-notes');
  const canvas=host.querySelector('.zoom-course-canvas'), status=host.querySelector('.zoom-course-status');
  const toggle=document.querySelector('#zoom-courses'),crossButton=document.querySelector('#skill-related-toggle');
  const skills=new Map(network.nodes.filter(n=>n.position).map(n=>[n.id,n]));
@@ -64,6 +66,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    const action=add(parent,item.href?'a':'button',null,'zoom-branch-node zoom-branch-'+role);
    action.dataset.courseNode=item.id;
    if(item.relation)action.dataset.courseRelation='related';
+   if(item.reason)action.setAttribute('aria-label',[...item.title,...item.reason].join(' · '));
    if(parentId)action.dataset.parentNode=parentId;
    if(item.href){
      action.href=item.href;action.dataset.zoomEntry=item.id;
@@ -109,14 +112,24 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    skillStack.push(skillId);skillId=id;afterEntry=false;save();void draw(false,anchor);
  }
  function drawSkill(focus,anchor){
-   const n=skills.get(skillId), neighbours=authoredRelated(network,n.id);
+   const n=skills.get(skillId), neighbours=focusedCrossLinks(network,n.id,authoredRelated(network,n.id));
    const item={id:n.id,title:skillName(n)};
    const items=[{id:'open-'+n.id,title:['Übung öffnen','打开练习'],href:'./'+n.href},...(related?neighbours.map(p=>({
-     id:p.id,title:skillName(p),relation:true
+     id:p.id,title:skillName(p),relation:true,reason:p.reason
    })):[])];
    crossButton.hidden=!neighbours.length;
    crossButton.setAttribute('aria-pressed',String(related));
    crossButton.textContent=related?'Querverbindungen ausblenden · 隐藏关联':'Querverbindungen zeigen · 显示关联';
+   const explained=related?neighbours.filter(p=>p.reason):[];
+   notes.hidden=!explained.length;notes.replaceChildren();
+   if(explained.length){
+     bilingual(notes,'h3',['Wozu diese Querverbindungen?','为什么推荐这些关联练习？']);
+     const list=add(notes,'ul');
+     for(const p of explained){
+       const li=add(list,'li');const name=skillName(p);
+       bilingual(li,'strong',name);bilingual(li,'p',p.reason);
+     }
+   }
    title.textContent=item.title.join(' · ');
    zoomReadout.textContent='Lernschritt im Fokus · 学习步骤';
    setStatus('Lernschritt im Fokus','学习步骤');
@@ -130,6 +143,7 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
    setStatus('Inhalte laden …','正在加载内容…');
    if(focus&&mode==='list')title.focus({preventScroll:true});
    if(skillId){drawSkill(focus,anchor);return;}
+   notes.hidden=true;notes.replaceChildren();
    crossButton.hidden=true;
    try{
      const root=await load();
@@ -171,12 +185,13 @@ export function mountCourseZoom({network,host,graph,base,zoomReadout,skillName,b
  }
  function close(){
    if(!active)return;
-   active=false;serial++;stopEdges();showMode();
+   active=false;serial++;stopEdges();showMode();notes.hidden=true;notes.replaceChildren();
    ids=[];highlight=null;skillId=null;skillStack=[];related=false;crossButton.hidden=true;afterEntry=false;save();onExit();toggle.focus({preventScroll:true});
  }
  function back(){if(skillId&&skillStack.length){skillId=skillStack.pop();save();void draw();}else if(ids.length)pathTo(ids.slice(0,-1));else close();}
  function zoomAt(point){
-   if(!active)return;
+   // In an exact skill, only explicit activation may follow an optional relation.
+   if(!active||skillId)return;
    if(mode==='map'){
      const points=[...graph.querySelectorAll('[data-map-course-child]')].filter(n=>n.dataset.mapCourseChild);
      if(!points.length){

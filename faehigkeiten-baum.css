@@ -203,3 +203,9 @@ svg:active{cursor:grabbing}
 [data-course-relation="related"] .zoom-branch-dot{outline:1px dashed #dfbdff;outline-offset:3px}
 
 .course-map-muted .edge-relation{visibility:hidden}
+
+.skill-related-notes { margin: .65rem 0; color: var(--muted, #b9cbe1); }
+.skill-related-notes h3 { font-size: 1rem; margin: 0 0 .4rem; }
+.skill-related-notes ul { padding-inline-start: 1.25rem; margin: .35rem 0; list-style-type: circle; }
+.skill-related-notes li + li { margin-top: .45rem; }
+.skill-related-notes p { margin: .1rem 0; }
