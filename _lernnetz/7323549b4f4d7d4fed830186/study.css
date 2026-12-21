@@ -92,3 +92,8 @@
  .study-nav a{display:grid;align-content:center;justify-items:center;text-align:center;gap:0;font-size:.8rem;padding:.16rem .05rem;line-height:1.3}
  .study-nav a span{font-size:.81em}
 }
+
+/* Optional translated task guidance; the German prompt remains the default. */
+.study-instruction{max-width:100%;border:1px solid var(--border);border-radius:.55rem;padding:0 .65rem;overflow-wrap:anywhere}
+.study-instruction>summary{color:var(--accent)}
+.study-instruction>.study-instruction-zh{margin:0 0 .65rem;line-height:1.55}

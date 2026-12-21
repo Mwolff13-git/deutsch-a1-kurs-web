@@ -1,0 +1,168 @@
+import {dual,node,focus,reveal} from './components.js';
+import {courseIcon} from './course-navigation.js';
+import {moduleDefinitions} from './course-dashboard-model.js';
+import {courseResumeTarget} from './course-resume.js';
+import {examRoute} from './exam-attempt-ui.js';
+import {canon} from './model.js';
+
+const makeLink=(href,de,zh,cls)=>{const a=dual('a',de,zh,cls);a.href=href;return a;};
+function stackedCopy(de,zh){
+  const copy=node('span',null,'course-copy');
+  const detail=node('span',zh,'course-copy-zh');detail.lang='zh-Hans';
+  copy.append(node('strong',de),detail);
+  return copy;
+}
+function tile({id,label,href},cls='course-tile'){
+  const a=node('a',null,cls);
+  a.href=href;a.dataset.moduleAccent=id;
+  a.append(courseIcon(id),stackedCopy(...label));
+  if(cls==='course-wide-tile')a.append(courseIcon('weiter'));
+  return a;
+}
+const wide=[
+  {id:'lernnetz',label:['Lernnetz','学习网络'],href:'./faehigkeiten-baum.html'},
+  {id:'pruefungen',label:['Prüfungen','考试练习'],href:'#pruefungen'},
+];
+const progressLabels={kurs:['Kursteil ohne Prüfungen','课程（不含考试）'],lernweg:['Lernweg','学习路径'],
+  ...Object.fromEntries(moduleDefinitions.map(({id,label})=>[id,label]))};
+
+function progressMeter(label,count){
+  const bar=node('progress');
+  bar.max=count.total||1;bar.value=count.done;
+  bar.setAttribute('aria-label',label.join(' · '));
+  return bar;
+}
+function progressLine(id,count){
+  const row=node('div',null,'course-progress-line');
+  row.dataset.moduleAccent=id;
+  const label=stackedCopy(...progressLabels[id]);
+  const bar=progressMeter(progressLabels[id],count);
+  const numbers=dual('span',count.done+' / '+count.total+' abgeschlossen',
+    '已完成 '+count.done+' / '+count.total,'hint');
+  row.append(label,bar,numbers);
+  return row;
+}
+function dashboardHeading(de,zh){
+  return dual('h2',de,zh,'course-screen-heading');
+}
+export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
+  const home=node('section',null,'course-home');
+  const heading=dashboardHeading('Dein Lernweg','学习路径');heading.classList.add('course-sr');
+  const hero=node('section',null,'study-resume course-hero');
+  const hasHistory=!!overview?.latest||!!snapshot?.lastPracticed||!!snapshot?.activeSequence;
+  const resume=hasHistory?courseResumeTarget(snapshot,catalogue):null;
+  hero.append(dual('p','DEIN LERNWEG','学习路径','course-kicker'),
+    dual('h3',hasHistory?'Weiterlernen':'Mit dem Lernweg starten',hasHistory?'继续学习':'开始学习'));
+  if(overview?.latest){
+    const {set,title,titleZh}=overview.latest;
+    hero.append(dual('p','Zuletzt: '+(title||set.title),'上次：'+(titleZh||set.zh),'hint'));
+  } else if(resume) hero.append(dual('p',...resume.title,'hint'));
+  else hero.append(dual('p','Von der ersten Lernkarte zur passenden Übung.','从第一张学习卡开始，再做配套练习。','hint'));
+  if(overview?.counts.get('lernweg')?.done)hero.append(progressLine('lernweg',overview.counts.get('lernweg')));
+  hero.append(makeLink(overview?.latest?.href||resume?.href||'#lernweg',
+    hasHistory?'Fortsetzen':'Lernweg öffnen',hasHistory?'继续学习':'打开学习路径','study-resume-action'));
+  const modules=node('div',null,'course-module-grid');
+  modules.append(...moduleDefinitions.map(m=>{
+    const card=tile(m),count=overview?.counts.get(m.id);
+    if(count?.done)card.append(progressMeter(m.label,count));
+    return card;
+  }));
+  const destinations=node('div',null,'course-wide-grid');destinations.append(...wide.map(m=>tile(m,'course-wide-tile')));
+  home.append(heading,hero,dashboardHeading('Freies Üben','自由练习'),modules,
+    makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'),destinations);
+  page.replaceChildren(home);
+  if(move)focus(heading);
+}
+export function renderCourseProgress(page,{overview,move,examState}){
+  const view=node('section',null,'course-home'), h=dashboardHeading('Dein Fortschritt','学习进度');
+  const summary=node('section',null,'panel course-progress-summary');
+  if(overview){
+    const count=overview.counts.get('kurs'), percent=count.total?Math.floor(100*count.done/count.total):0;
+    const chart=node('div',null,'course-progress-hero');
+    const ring=node('div',null,'course-progress-ring');
+    ring.setAttribute('aria-hidden','true');ring.style.setProperty('--course-done',percent+'%');
+    ring.append(node('strong',percent+'%'));
+    const text=node('div',null,'course-progress-hero-copy');
+    text.append(progressLine('kurs',count),dual('p','Gezählt sind gelernte Karten, richtige Aufgaben und selbst geprüfte Aufgaben.',
+      '统计已学习的卡片、答对的练习和已自查的任务。','hint'));
+    chart.append(ring,text);summary.append(chart);
+    for(const id of ['lernweg','wortschatz','hoeren','satzbau'])summary.append(progressLine(id,overview.counts.get(id)));
+  }else summary.append(dual('p','Die Übersicht ist gerade nicht verfügbar. Deine gespeicherten Lernstände bleiben erhalten.','暂时无法显示概览，已保存的学习进度不受影响。','hint'));
+  const review=node('section',null,'panel');
+  if(overview?.revisit){
+    const r=overview.revisit;
+    review.append(dashboardHeading('Zum Wiederholen','建议复习'),
+      makeLink(r.href,r.title||r.set.title,r.titleZh||r.set.zh,'course-text-link'));
+  }else review.append(dual('p','Noch keine Wiederholung vorgeschlagen.','暂无复习建议。','hint'));
+  const other=node('section',null,'panel');
+  other.append(dual('p','Verben, Grammatik und Uhrzeit zeigen ihren Fortschritt im jeweiligen Bereich.','动词、语法与时间的进度在各自练习区查看。','hint'));
+  for(const m of moduleDefinitions.filter(({id})=>['verben','grammatik','uhrzeit'].includes(id)))other.append(makeLink(m.href,...m.label,'course-text-link'));
+  const examCount=examState?.ok?Object.keys(examState.completed).length:null;
+  view.append(h,summary,review,other);
+  if(examCount!==null){
+    const exam=node('section',null,'panel');
+    exam.append(dashboardHeading('Prüfungstraining','考试练习'),dual('p',
+      examCount+' gespeicherte Ergebnisse','已保存 '+examCount+' 份结果','hint'),
+      makeLink('#pruefungen','Zu den Prüfungen','查看考试练习','course-text-link'));
+    view.append(exam);
+  }
+  page.replaceChildren(view);if(move)focus(h);
+}
+export function renderCourseModule(page,{id,index,move}){
+  const m=moduleDefinitions.find(module=>module.id===id);
+  const view=node('section',null,'study-area course-module-view');view.dataset.moduleAccent=id;
+  const h=dashboardHeading(...m.label);
+  view.append(makeLink('#start','Freies Üben','自由练习','course-text-link'),h);
+  const rows=index?.byModule.get(id);
+  if(!rows){
+    view.append(dual('p','Diese Auswahl ist gerade nicht verfügbar.','暂时无法显示此练习类别。','hint'),
+      makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'));
+  }else{
+    const field=dual('label','Themen und Aufgaben suchen','搜索主题与任务','study-field'), input=node('input');
+    input.type='search';field.append(input);
+    const result=node('p',null,'hint');result.setAttribute('role','status');
+    const groups=node('ul',null,'study-list');
+    function draw(){
+      const terms=canon(input.value).split(' ').filter(Boolean);
+      const found=rows.filter(row=>{
+        const text=canon([row.set.title,row.set.zh,row.title,row.titleZh].join(' '));
+        return terms.every(t=>text.includes(t));
+      });
+      const bySet=new Map();
+      for(const row of found){
+        if(!bySet.has(row.set.id))bySet.set(row.set.id,[]);
+        bySet.get(row.set.id).push(row);
+      }
+      result.replaceChildren(dual('span',found.length+' Einträge',found.length+' 项'));
+      groups.replaceChildren(...[...bySet.values()].map(entries=>{
+        const li=node('li'), set=entries[0].set;
+        const ul=node('ul',null,'study-list study-module-items');
+        for(const row of entries){
+          const item=node('li'), no=row.index;
+          item.append(makeLink(row.href,row.title||m.label[0]+' '+no,row.titleZh||m.label[1]+' '+no));
+          ul.append(item);
+        }
+        const box=reveal(set.title,set.zh,ul);
+        box.className='study-module';
+        box.open=!!terms.length||bySet.size===1;
+        li.append(box);return li;
+      }));
+    }
+    input.addEventListener('input',draw);draw();view.append(field,result,groups);
+  }
+  page.replaceChildren(view);if(move)focus(h);
+}
+export function renderCourseExams(page,{sets,examState,move}){
+  const view=node('section',null,'study-area course-exams');view.dataset.moduleAccent='pruefungen';
+  const h=dashboardHeading('Prüfungen','考试练习'),list=node('ul',null,'study-list');
+  for(const set of sets){
+    const li=node('li'),a=makeLink(examRoute(set.id),set.title,set.zh);
+    const saved=examState?.ok&&Object.hasOwn(examState.completed,set.id);
+    if(saved)a.append(dual('small','Ergebnis gespeichert','已有考试结果','hint'));
+    li.append(a);list.append(li);
+  }
+  view.append(makeLink('#start','Start','首页','course-text-link'),h,
+    dual('p','Wähle ein Prüfungstraining. Lösungen bleiben während des Versuchs verborgen.',
+      '选择一项模拟考试。作答期间不会显示答案。','hint'),list);
+  page.replaceChildren(view);if(move)focus(h);
+}

@@ -1,4 +1,4 @@
-import {validateCatalogue,validateSet,findSets,idOK} from './model.js?v=skills-site3';
+import {validateCatalogue,validateSet,findSets} from './model.js?v=skills-site3';
 import {readJSON,assetURL} from './assets.js?v=skills-site3';
 import {node,dual,btn,focus,reveal} from './components.js?v=skills-site3';
 import {readPerformance,starRating} from './progress.js?v=netz35';
@@ -17,8 +17,11 @@ import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-pol
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
 import {studySequenceControls,studyTopicControls} from './learning-sequence-study-ui.js';
-import {courseResumeCard} from './course-resume.js';
-const page=document.querySelector('#inhalt'),navigation=document.querySelector('.study-nav'),nav=[...document.querySelectorAll('[data-area]')];
+import {courseNavPosition,courseOverview,courseRoute,resolveCourseIndex} from './course-dashboard-model.js';
+import {renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
+import {setCurrentCourseNavigation} from './course-navigation.js';
+const page=document.querySelector('#inhalt'),navigation=document.querySelector('[data-course-nav]');
+document.querySelector('.skip')?.addEventListener('click',event=>{event.preventDefault();focus(page);});
 let catalogue=[], catalogueById=new Map(), storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
 const learningProgress=createLearningProgress({storage});
@@ -37,10 +40,13 @@ async function loadSet(entry){
 const labels={lernweg:['Lernweg','学习路径'],ueben:['Gezielt üben','专项练习']};
 const link=(text,zh,href)=>{const a=dual('a',text,zh);a.href=href;return a;};
 function cleanup(){for(const f of screen.splice(0))f();}
-function parts(){
-  const [area,id,key,stepId]=location.hash.slice(1).split('/');
-  return {area:area==='ueben'||area==='nachbereitung'?'ueben':'lernweg',review:area==='nachbereitung',id:idOK.test(id??'')?id:null,
-    key:idOK.test(key??'')?key:null,stepId:idOK.test(stepId??'')?stepId:null};
+let menuIndex;
+async function getMenuIndex(){
+  menuIndex??=readJSON('inhalte/lernen/kursmenue.json').then(json=>resolveCourseIndex(json,catalogueById)).catch(()=>{
+    menuIndex=null;
+    return null;
+  });
+  return menuIndex;
 }
 function ratingBadge(score){
   const {correct,checked,stars}=starRating(score);
@@ -98,18 +104,8 @@ function directory(area,move){
   if(ratings)pane.append(dual('p','Sterne zeigen den Anteil richtiger Antworten bei geprüften Aufgaben. Pro Aufgabe zählt das letzte Ergebnis.','星级根据已批改题目的正确率计算，每题以最近一次结果为准。','hint study-rating-help'));
   else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
   pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);
-  if(ratings)pane.append(courseProgressControls(learningProgress,()=>{
-    ratings=readPerformance(storage,learningProgress.snapshot().records);
-    draw();refreshResume();
-  },{resetExam:clearExamAttempts}));
-  const resume = area === 'lernweg' ? node('div', null, 'study-resume-slot') : null;
-  function refreshResume(){
-    if(!resume)return;
-    const card=courseResumeCard({snapshot:learningProgress.snapshot(),catalogue:catalogueById});
-    resume.replaceChildren(...(card?[card]:[]));
-  }
-  refreshResume();
-  page.replaceChildren(...(resume?[resume,pane]:[pane]));if(move)focus(h);
+  if(area==='ueben')pane.prepend(link('Freies Üben','自由练习','#start'));
+  page.replaceChildren(pane);if(move)focus(h);
 }
 function mediaFig(e){
   const path=assetURL(typeof e.image==='string'?e.image:e.image?.path);if(!path)return null;
@@ -180,6 +176,9 @@ function item(area,set,entries,k,move){
   const i=Math.max(0,entries.findIndex(e=>e.id===k)),e=entries[i];
   const view=node('section',null,'study-area');const panel=node('article',null,'panel');const h=dual('h2',set.title,set.zh,'study-set-title');
   view.dataset.courseSet=set.id;view.dataset.courseEntry=e.id;
+  if(e.type==='listen'||e.listeningSelfCheck===true)view.dataset.moduleAccent='hoeren';
+  else if(e.type==='order')view.dataset.moduleAccent='satzbau';
+  else if(e.type==='card')view.dataset.moduleAccent='wortschatz';
   const header=node('div',null,'study-toolbar');header.append(link('Alle Themen','所有主题','#'+area));
   if(canOpenNetworkTarget(set))header.append(link('Kursinhalte im Lernnetz','学习网络课程目录','./faehigkeiten-baum.html#alle-kursinhalte'));
   header.append(dual('span',(i+1)+' / '+entries.length,'进度','counter'));
@@ -207,7 +206,8 @@ async function loadEntry(setId,entryId){
 }
 async function show(move=true){
   const n=++generation;cleanup();
-  const {area,id,key,stepId,review}=parts();
+  const route=courseRoute(location.hash);
+  const {area,id,key,stepId,review}=route;
   const examState=examAttempts.snapshot();
   seenExamState=examSignature(examState);
   const current=examState.current;
@@ -217,7 +217,7 @@ async function show(move=true){
   if(blocked||review||isExamSet(examSet))page.replaceChildren();
   navigation.hidden=blocked;
   page.hidden=false;
-  for(const a of nav){if(a.dataset.area===area)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+  setCurrentCourseNavigation(navigation,...courseNavPosition(route));
   if(blocked&&(review||(currentSetId?currentSetId!==id:!isExamSet(examSet)))){
     const h=dual('h2','Probeprüfung','模拟考试');
     page.replaceChildren(h,examHelpBlocked(),link('Zur Probeprüfung','返回模拟考试',examRoute(currentSetId??'pruefungstraining-gesamt')));
@@ -257,6 +257,28 @@ async function show(move=true){
         else void show();
       }));
     }
+    return;
+  }
+  if(route.page==='pruefungen'){
+    renderCourseExams(page,{sets:catalogue.filter(isExamSet),examState,move});return;
+  }
+  if(['start','modul','fortschritt'].includes(route.page)){
+    if(!menuIndex)page.replaceChildren(dual('p','Übersicht lädt …','正在加载概览…'));
+    const index=await getMenuIndex();
+    if(n!==generation)return;
+    if(examSignature(examAttempts.snapshot())!==seenExamState){void show(move);return;}
+    if(route.page==='modul'){renderCourseModule(page,{id:route.moduleId,index,move});return;}
+    const snapshot=learningProgress.snapshot();
+    const overview=index?courseOverview(index,snapshot):null;
+    if(route.page==='start'){renderCourseStart(page,{overview,snapshot,catalogue:catalogueById,move});return;}
+    const progressContent=node('div');
+    const wrapper=node('div',null,'course-home');
+    function refreshProgress(shouldFocus){
+      const data=index?courseOverview(index,learningProgress.snapshot()):null;
+      renderCourseProgress(progressContent,{overview:data,examState:examAttempts.snapshot(),move:shouldFocus});
+    }
+    const progressControls=courseProgressControls(learningProgress,()=>refreshProgress(false),{resetExam:clearExamAttempts});
+    wrapper.append(progressContent,progressControls);page.replaceChildren(wrapper);refreshProgress(move);
     return;
   }
   if(area==='lernweg'&&id===pilotId){
