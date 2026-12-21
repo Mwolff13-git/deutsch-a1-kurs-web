@@ -9,14 +9,14 @@ export function panMap(view,frame,from,to,spread=noSpread){
  const scale=scaleFor(frame,view.z,spread);
  return scale>0?bounded(view.x-(to.x-from.x)/scale,view.y-(to.y-from.y)/scale,view.z):view;
 }
-export function pinchMap(view,frame,before,after,spread=noSpread){
+export function pinchMap(view,frame,before,after,spread=noSpread,maxZoom=4){
  const scale=scaleFor(frame,view.z,spread), d=distance(...before), next=distance(...after);
  if(scale<=0||d<1||next<1)return view;
- const z=clamp(view.z*next/d,.75,4), nextScale=scaleFor(frame,z,spread);
+ const z=clamp(view.z*next/d,.75,maxZoom), nextScale=scaleFor(frame,z,spread);
  const a=midpoint(before),b=midpoint(after),cx=frame.left+frame.width/2,cy=frame.top+frame.height/2;
  return bounded(view.x+(a.x-cx)/scale-(b.x-cx)/nextScale,view.y+(a.y-cy)/scale-(b.y-cy)/nextScale,z);
 }
-export function mapGesture(spread=noSpread){
+export function mapGesture(spread=noSpread,maxZoom=4){
  const points=new Map();
  let used=false,start=null;
  const firstTwo=()=>[...points.values()].slice(0,2);
@@ -33,7 +33,7 @@ export function mapGesture(spread=noSpread){
      if(!used&&distance(point,start.point)<=6)return view;
      const before=firstTwo();
      points.set(id,point);used=true;
-     return points.size>1?pinchMap(view,frame,before,firstTwo(),spread):panMap(view,frame,old,point,spread);
+     return points.size>1?pinchMap(view,frame,before,firstTwo(),spread,maxZoom):panMap(view,frame,old,point,spread);
    },
    end(id,point,{cancel=false}={}){
      if(!points.has(id))return null;

@@ -223,3 +223,11 @@ svg:active{cursor:grabbing}
 .verb-map-groups small{display:block;color:var(--muted)}
 .verb-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.74fr);gap:.35rem;align-items:stretch}
 .verb-search-row:not(.verb-search-map){grid-template-columns:minmax(0,1fr)}
+
+.direct-verb-link{stroke:#86efd3;stroke-width:1.35;opacity:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+.direct-verb-node{cursor:pointer;text-decoration:none}
+.direct-verb-hit{fill:#152b34;stroke:#4b827f;stroke-width:.7;opacity:.96}
+.direct-verb-dot{fill:#86efd3;stroke:#142132;stroke-width:1.4}
+.direct-verb-node:focus-visible .direct-verb-hit,.direct-verb-node:hover .direct-verb-hit,.direct-verb-found .direct-verb-hit{stroke:#e2fff5;stroke-width:2}
+.direct-verb-node .direct-verb-de{font:700 14px system-ui;fill:#f0fffa;pointer-events:none}
+.direct-verb-node .direct-verb-zh{font:550 12px system-ui;fill:#bde8de;pointer-events:none}

@@ -1,12 +1,15 @@
-import {pickBaseZoomTarget,focusNames} from './skill-network-exact-focus.js?v=netz26';
+import {verbAssignment,verbZoomStart,verbZoomMax,mountDirectVerbs} from './skill-network-direct-verbs.js?v=netz31';
+import {directVerbAssignment} from './skill-network-direct-verb-data.js?v=netz31';
+import {focusedCrossLinks} from './skill-network-cross-links.js?v=netz27';
+import {pickBaseZoomTarget,focusNames,authoredRelated} from './skill-network-exact-focus.js?v=netz26';
 import {sequenceFor,searchCourse} from './skill-network-workflow.js?v=netz23';
 import {mountCourseZoom} from './skill-network-course-zoom.js?v=netz30';
 import {findVerbEntries,loadVerbIndex,verbNodes,verbRecommendations} from './skill-network-verb-module.js?v=netz30';
 import {zoomBranch} from './skill-network-course-zoom-model.js?v=netz19';
 import {mountCourseCatalog} from './skill-network-catalog.js?v=netz14';
-import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz17-spread1';
+import {mapGesture,nearbyMapNodes} from './skill-network-gestures.js?v=netz31';
 import {spreadAt,spreadPoint,fitSpreadZoom} from './skill-network-spread.js?v=netz18-anchored1';
-import {readGraphContext,writeGraphContext} from './skill-network-context.js?v=netz12-design1';
+import {readGraphContext,writeGraphContext} from './skill-network-context.js?v=netz31';
 import {placeGraphLabels,zoomLabelThreshold,mapDotRadius} from './skill-network-labels.js?v=netz18-anchored1';
 import {explainEdge,guidanceTitle} from './skill-network-guidance.js?v=lernnetz-hilfe1';
 import {mountGuidance} from './skill-network-guidance-ui.js?v=lernnetz-hilfe1';
@@ -34,6 +37,34 @@ const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text)e
 const addSvg=(parent,tag,attrs={})=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el};
 const layers=addSvg(svg,'g'), edgeLayer=addSvg(layers,'g',{class:'edge-layer'}), hitLayer=addSvg(layers,'g',{'aria-hidden':'true'}), nodeLayer=addSvg(layers,'g',{class:'node-layer'}), labelLayer=addSvg(layers,'g',{class:'map-labels','aria-hidden':'true'});
 const lineRefs=[],edgeByHit=new Map(),nodeRefs=new Map(),idByNode=new Map();
+const directVerbLayer=mountDirectVerbs(svg,layers);
+let directVerbs=null,verbFocus=null,highlightedVerb=null,notedSkill=null;
+const directRelated=document.querySelector('#direct-node-cross-links');
+function paintDirectNotes(id){
+ if(id===notedSkill)return;notedSkill=id;directRelated.hidden=true;directRelated.replaceChildren();
+ if(!id)return;
+ const peers=focusedCrossLinks(network,id,authoredRelated(network,id));
+ if(!peers.length)return;
+ directRelated.hidden=false;renderBilingual(directRelated,'h3',['Querverbindungen','关联练习']);
+ const ul=add(directRelated,'ul');
+ for(const peer of peers){
+   const li=add(ul,'li'),a=renderBilingual(li,'a',namedNode(peer));a.href='./'+peer.href;
+   if(peer.reason)renderBilingual(li,'p',peer.reason);
+ }
+}
+const hasDirectVerbs=id=>Object.hasOwn(directVerbAssignment,id);
+function keepVerbFocus(z,exact){
+ if(z<verbZoomStart){verbFocus=null;highlightedVerb=null;}
+ else if(!verbFocus&&hasDirectVerbs(exact))verbFocus=exact;
+ return Boolean(verbFocus);
+}
+function paintDirectVerbs(){
+ if(!verbFocus||view.z<verbZoomStart||!directVerbs){directVerbLayer.clear();return 0;}
+ const parent=byId.get(verbFocus),cards=directVerbs.bySkill.get(verbFocus);
+ if(!parent||!cards||!labelled.has(parent.id)||svg.classList.contains('course-map-active')){directVerbLayer.clear();return 0;}
+ return directVerbLayer.show(parent.id,spreadPoint(parent,spreadAt(view.z)),cards,highlightedVerb);
+}
+
 const defs=addSvg(svg,'defs');
 const marker=addSvg(defs,'marker',{id:'sequence-arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,markerUnits:'userSpaceOnUse',orient:'auto'});
 addSvg(marker,'path',{d:'M 1 1 L 9 5 L 1 9 Z',fill:'#a7dbff'});
@@ -48,7 +79,7 @@ function namedNode(node){
  return [de,zh||titleZH];
 }
 function saveContext(){
- if(canSaveContext)writeGraphContext({selected:picked,group:byId.get(picked)?.group??'',cross:crossOnly.checked,view},byId);
+ if(canSaveContext)writeGraphContext({selected:picked,group:byId.get(picked)?.group??'',cross:crossOnly.checked,view,verbFocus},byId);
 }
 const measureContext=document.createElement('canvas').getContext('2d');
 const labelWidths=new Map();
@@ -145,12 +176,15 @@ function paintGeometry(k){
 }
 function paint(){
  const k=spreadAt(view.z),center=spreadPoint(view,k),w=940/view.z,h=810/view.z;
- const stage=view.z>=zoomLabelThreshold?'2 · Fähigkeiten · 学习技能':'1 · Übersicht · 总览';
- if(!zoomReadout.classList.contains('zoom-course-active')&&zoomReadout.textContent!==stage)zoomReadout.textContent=stage;
+
  paintGeometry(k);
  svg.setAttribute('viewBox',[center.x-w/2,center.y-h/2,w,h].join(' '));
  emphasizeMapLinks();
  paintLabels();
+ const shown=paintDirectVerbs();
+ paintDirectNotes(shown?verbFocus:null);
+ const stage=shown?'3 · Verben am Lernknoten · 学习节点的动词':view.z>=zoomLabelThreshold?'2 · Fähigkeiten · 学习技能':'1 · Übersicht · 总览';
+ if(!zoomReadout.classList.contains('zoom-course-active')&&zoomReadout.textContent!==stage)zoomReadout.textContent=stage;
 }
 function zoomCandidates(atView=view){
  const matrix=layers.getScreenCTM();if(!matrix)return [];
@@ -167,7 +201,7 @@ function zoomTarget(point=null){
 }
 let transitionView=null,pinchTarget=null;
 function enterCourseZoom(group=null,clientAnchor=null,exact=null,prior=view){
- closeNearby();transitionView={...prior};
+ paintDirectNotes(null);closeNearby();transitionView={...prior};
  zoomReadout.classList.add('zoom-course-active');
  for(const id of pointers){gesture.end(id,{x:0,y:0},{cancel:true});starts.delete(id)}
  pointers.clear();livePoints.clear();
@@ -178,14 +212,14 @@ function enterCourseZoom(group=null,clientAnchor=null,exact=null,prior=view){
 }
 function zoom(factor){
  if(courseZoom.isOpen()){if(factor>1)courseZoom.zoomAt();else courseZoom.back();return;}
- const target=view.z*factor;
- if(factor>1&&target>=4){
-   const exact=zoomTarget();
+ const target=view.z*factor,exact=factor>1?zoomTarget():null;
+ const direct=keepVerbFocus(target,exact);
+ if(!direct&&factor>1&&target>=4){
    const dot=zoomCandidates().find(n=>n.id===exact),r=svg.getBoundingClientRect();
    const anchor=dot&&dot.x>=r.left&&dot.x<=r.right&&dot.y>=r.top&&dot.y<=r.bottom?dot:null;
    enterCourseZoom(zoomBranch(network,picked,view),anchor,exact);return;
  }
- view.z=Math.max(.75,Math.min(4,target));paint();saveContext();
+ view.z=Math.max(.75,Math.min(direct?verbZoomMax:4,target));paint();saveContext();
 }
 function focusGroup(id){
  const n=byId.get(id);
@@ -276,7 +310,7 @@ async function showVerbLinks(panel,id){
 }
 function select(id, savedView = null){
  closeNearby();
- const n=byId.get(id); if(!n)return;if(courseZoom.isOpen())courseZoom.close();picked=id;
+ const n=byId.get(id); if(!n)return;if(courseZoom.isOpen())courseZoom.close();picked=id;verbFocus=null;highlightedVerb=null;
  if([...choices.options].some(o=>o.value===id))choices.value=id;
  const cross=crossOnly.checked;
  const visibleEdges=cross?crossEdges:edges;
@@ -298,6 +332,7 @@ function select(id, savedView = null){
  const framing=hasRoute?focusView({x:route.nodes.reduce((v,p)=>v+p.x,0)/route.nodes.length,y:route.nodes.reduce((v,p)=>v+p.y,0)/route.nodes.length},route.nodes):focused?focusView(n,peers.map(other=>byId.get(other))):
    n.kind==='hub'?{x:n.x,y:n.y,z:2.38}:{x:0,y:0,z:1};
  view=savedView??{...framing,z:framing.z<=1?framing.z:fitSpreadZoom(framing.z)};
+ if(n.position)keepVerbFocus(view.z,n.id);
  labelled=new Set();focusedLabels=focused;
  for(const [e,el,hit] of lineRefs){
    const linked=e.a===id||e.b===id;
@@ -340,6 +375,10 @@ function select(id, savedView = null){
  if(n.kind!=='root'){
    const anchor=renderBilingual(detail,'a',n.kind==='hub'?['Lernzweig öffnen','打开学习分支']:['Übung öffnen','打开练习']);
    anchor.href='./'+n.href;anchor.className='open-step';
+ }
+ if(n.position&&hasDirectVerbs(n.id)){
+   const related=renderBilingual(detail,'button',['Querverbindungen ansehen','查看关联练习']);
+   related.type='button';related.addEventListener('click',()=>enterCourseZoom(n.group,null,n.id));
  }
  if(n.kind==='root'||n.kind==='hub'){
    const catalogueLink=renderBilingual(detail,'button',n.group?['Kursinhalte dieses Lernzweigs','此分支的课程内容']:['Alle Kursinhalte','全部课程内容']);
@@ -400,7 +439,7 @@ crossOnly.addEventListener('change',()=>{groupPick.value='';focusGroup('')});
 document.querySelector('#zoom-center').addEventListener('click',()=>courseZoom.isOpen()?courseZoom.center():select(picked));
 document.querySelector('#zoom-reset').addEventListener('click',()=>{crossOnly.checked=false;routeToggle.checked=false;groupPick.value='';repopulate('');select('a1-root',{x:0,y:0,z:1})});
 const chooser=document.querySelector('#nearby-choices');
-const gesture=mapGesture(spreadAt), starts=new Map();
+const gesture=mapGesture(spreadAt,verbZoomMax), starts=new Map();
 const pointers=new Set(), livePoints=new Map();
 function closeNearby(focusBack=false){
  if(!chooser||chooser.hidden)return;
@@ -434,6 +473,11 @@ const labelAt=el=>el?.closest('[data-label-node]')?.getAttribute('data-label-nod
 function finishTap(e,start){
  const hit=document.elementFromPoint(e.clientX,e.clientY);
  if(!hit||!svg.contains(hit))return;
+ const verb=hit.closest('[data-direct-verb]');
+ if(start.verb||verb){
+   if(start.verb&&verb===start.verb)location.assign(verb.getAttribute('href'));
+   return;
+ }
  const label=labelAt(hit);
  if(label){
    if(label===start.label)pickFromMap(label);
@@ -467,7 +511,7 @@ svg.addEventListener('click',e=>{if(e.detail!==0&&!e.target.closest('[data-map-c
 svg.addEventListener('pointerdown',e=>{
  if(courseZoom.isOpen()||e.button!==0)return;
  const p=point(e), node=idByNode.get(e.target.closest('.graph-node'));
- starts.set(e.pointerId,{point:p,node,label:labelAt(e.target),edge:edgeByHit.get(e.target)});
+ starts.set(e.pointerId,{point:p,node,label:labelAt(e.target),edge:edgeByHit.get(e.target),verb:e.target.closest('[data-direct-verb]')});
  pointers.add(e.pointerId);livePoints.set(e.pointerId,p);
  if(pointers.size===1)pinchTarget=null;
  if(pointers.size===2){const [a,b]=livePoints.values();pinchTarget=zoomTarget({x:(a.x+b.x)/2,y:(a.y+b.y)/2});}
@@ -479,10 +523,12 @@ svg.addEventListener('pointermove',e=>{
  livePoints.set(e.pointerId,point(e));
  const next=gesture.move(e.pointerId,point(e),view,svg.getBoundingClientRect());
  if(next!==view){
-   const deepen=pointers.size===2&&view.z<4&&next.z>=4;
+   const deeper=pointers.size===2&&next.z>view.z&&next.z>=verbZoomStart;
    const previous=view;
    let pivot=null,exact=null;
-   if(deepen){const [a,b]=livePoints.values();pivot={x:(a.x+b.x)/2,y:(a.y+b.y)/2};exact=pinchTarget??zoomTarget(pivot);}
+   if(deeper){const [a,b]=livePoints.values();pivot={x:(a.x+b.x)/2,y:(a.y+b.y)/2};exact=pinchTarget??zoomTarget(pivot);}
+   const direct=keepVerbFocus(next.z,exact);
+   const deepen=deeper&&!direct&&view.z<4&&next.z>=4;
    closeNearby();view=next;paint();
    if(deepen){
      const dot=zoomCandidates().find(n=>n.id===exact),r=svg.getBoundingClientRect();
@@ -503,17 +549,27 @@ svg.addEventListener('pointerup',e=>finishPointer(e));
 for(const type of ['pointercancel','lostpointercapture'])svg.addEventListener(type,e=>finishPointer(e,true));
 const courseZoom=mountCourseZoom({network,host:document.querySelector('#zoom-course'),graph:svg,base:layers,zoomReadout:zoomReadout,skillName:namedNode,bilingual:renderBilingual,add,onExit:()=>{zoomReadout.classList.remove('zoom-course-active');if(transitionView){view=transitionView;transitionView=null;}else if(view.z>=4)view.z=3.65;paint();saveContext()}});
 document.querySelector('#zoom-courses').addEventListener('click',()=>{
- closeNearby();zoomReadout.classList.add('zoom-course-active');courseZoom.switchView(zoomBranch(network,picked,view));
+ paintDirectNotes(null);closeNearby();zoomReadout.classList.add('zoom-course-active');courseZoom.switchView(zoomBranch(network,picked,view));
 });
 const courseCatalog=mountCourseCatalog({network,add,bilingual:renderBilingual});
 const restored=readGraphContext(byId);
-if(restored){crossOnly.checked=restored.cross;groupPick.value=restored.group;repopulate(restored.group);select(restored.selected,restored.view);}
+if(restored){crossOnly.checked=restored.cross;groupPick.value=restored.group;repopulate(restored.group);select(restored.selected,restored.view);if(restored.verbFocus)keepVerbFocus(view.z,restored.verbFocus);}
 else focusGroup('');
 canSaveContext=true;
 saveContext();
 courseZoom.restore();
 if(courseZoom.isOpen())zoomReadout.classList.add('zoom-course-active');
-if(typeof ResizeObserver==='function')new ResizeObserver(paintLabels).observe(svg);
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{paintLabels();paintDirectVerbs();}).observe(svg);
+const directVerbReady=loadVerbIndex().then(index=>{directVerbs=verbAssignment(index,directVerbAssignment);paint();return directVerbs;}).catch(()=>null);
+async function showVerbAtLearningStep(id){
+ const parentId=(directVerbs??await directVerbReady)?.byVerb.get(id);
+ const parent=byId.get(parentId);
+ if(!parent)return false;
+ crossOnly.checked=false;routeToggle.checked=false;
+ select(parent.id,{x:parent.x,y:parent.y,z:verbZoomStart+.24});
+ highlightedVerb=id;paint();saveContext();
+ directVerbLayer.focus(id);return true;
+}
 document.querySelector('.explore-link').addEventListener('click',event=>{
  event.preventDefault();document.querySelector('#explore-title').focus();
 });
@@ -551,7 +607,7 @@ function openCourseResult(row){
 
 const verbDirectory=document.querySelector('#verb-map-shortcuts');
 function enterVerbMap(path,id=null){
- closeNearby();zoomReadout.classList.add('zoom-course-active');
+ paintDirectNotes(null);closeNearby();zoomReadout.classList.add('zoom-course-active');
  courseZoom.reveal(path,id);
  svg.scrollIntoView({behavior:'auto',block:'nearest'});
 }
@@ -607,8 +663,8 @@ async function find({enter=false}={}){
      show.setAttribute('aria-label',row.title[0]+' im Netz zeigen · 在网络图中显示 '+row.title[1]);
      show.addEventListener('click',async()=>{
        try{
-         if(await courseZoom.revealVerb(row.id)){
-           closeNearby();zoomReadout.classList.add('zoom-course-active');
+         if(await showVerbAtLearningStep(row.id)){
+           closeNearby();
            svg.scrollIntoView({behavior:'auto',block:'nearest'});
          }
        }catch{searchStatus.textContent='Netzansicht gerade nicht verfügbar. · 网络图暂不可用。';}
