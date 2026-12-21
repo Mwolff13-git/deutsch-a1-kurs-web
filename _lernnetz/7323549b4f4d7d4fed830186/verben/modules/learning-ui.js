@@ -44,7 +44,7 @@ export async function boot(legacy){
   const exercises=new Map([...practiceCorpus(legacyPractice,original.verbs),...entries]);
   legacy.extend(original.verbs.slice(20));
   const mount=legacy.mount, anchors=document.createElement('nav');
-  anchors.className='gv-nav';anchors.setAttribute('aria-label','主菜单 · Hauptnavigation');
+  anchors.className='gv-nav';anchors.setAttribute('aria-label','动词练习导航 · Navigation für Verbübungen');
   mount.before(anchors);mount.setAttribute('aria-live','off');
   const legacyTabs=document.querySelector('.tabs');if(legacyTabs)legacyTabs.hidden=true;
   let s=normalizeState(read(),legacy.mastered(),verbs), view='home', manual=null, query={query:'',group:'',progress:'',grammar:''}, listScroll=0,lastVerb='';
@@ -141,7 +141,7 @@ export async function boot(legacy){
     return mode==='replace'?rh.replace(snapshot()):rh.push(snapshot());
   }
   function nav(){
-    anchors.innerHTML=action('home','首页','Start')+action('overview','所有动词','Alle Verben')+action('practice','专项练习','Gezielt üben');
+    anchors.innerHTML=action('home','动词首页','Verbtraining')+action('overview','所有动词','Verbliste')+action('practice','专项练习','Verbübungen');
     const b=anchors.querySelector('[data-action="'+(view==='flow'?(manual?.origin==='overview'?'overview':manual?'practice':'home'):view==='legacy'?'practice':view)+'"]');
     if(b)b.setAttribute('aria-current','page');
   }
@@ -345,6 +345,7 @@ export async function boot(legacy){
   }
   function render(focus){
     tips.close();nav();
+    document.body.classList.toggle('course-verb-grammar',view==='legacy'&&(/^(grammar|practice|depth)/).test(exerciseView??''));
     mount.classList.toggle('gv-content',view!=='legacy');
     if(view==='legacy'){
       if(exerciseView?.startsWith('depth:')){
@@ -394,6 +395,8 @@ export async function boot(legacy){
     lastVerb=linked.id;view='flow';render(true);
   }else if(linked?.type==='grammatik'){
     grammarFocus=linked.id;exerciseView='depth:'+linked.id;view='legacy';render(true);
+  }else if(linked?.type==='basics'){
+    exerciseView='grammar';view='legacy';render(true);
   }else if(previous?.version===1&&previous.page===window.location.href&&previous.snapshot?.routeKey==='mixed'&&
      previous.snapshot.view==='flow'&&previous.snapshot.epoch===epoch&&mixed.cursor)restore(previous.snapshot);
   else render(false);

@@ -1,0 +1,87 @@
+import {idOK} from './model.js';
+import {isExamSet} from './exam-network-policy.js';
+
+export const moduleDefinitions=[
+  {id:'wortschatz',label:['Wortschatz','词汇'],href:'#modul/wortschatz'},
+  {id:'verben',label:['Verben','动词'],href:'./verben/'},
+  {id:'grammatik',label:['Grammatik','语法'],href:'./verben/?ansicht=grammatik'},
+  {id:'uhrzeit',label:['Uhrzeit','时间'],href:'https://mwolff13-git.github.io/deutsch-a1-web/'},
+  {id:'hoeren',label:['Hörverstehen','听力'],href:'#modul/hoeren'},
+  {id:'satzbau',label:['Satzbau','句子结构'],href:'#modul/satzbau'},
+];
+export const indexedModules=['wortschatz','hoeren','satzbau'];
+const done=new Set(['correct','learned','reviewed']);
+const knownResults=new Set([...done,'attempted']);
+const valid=id=>idOK.test(id??'')?id:null;
+
+export function courseRoute(hash){
+  const [route,id,key,stepId]=hash.replace(/^#/,'').split('/');
+  const area=route==='ueben'||route==='nachbereitung'?'ueben':'lernweg';
+  if(route==='modul'&&indexedModules.includes(id))return {page:'modul',area:'ueben',moduleId:id};
+  if(route===''||route==='start'||route==='fortschritt'||route==='pruefungen'){
+    return {page:route||'start',area};
+  }
+  return {area,review:route==='nachbereitung',id:valid(id),key:valid(key),stepId:valid(stepId),page:'directory'};
+}
+export function courseNavPosition(route){
+  if(route.page==='fortschritt')return ['fortschritt',true];
+  if(route.page==='directory'&&route.area==='lernweg')return ['lernweg',!route.id];
+  return ['start',route.page==='start'];
+}
+export function entryModule(area,entry){
+  if(area!=='ueben')return '';
+  if(entry.type==='card')return 'wortschatz';
+  if((entry.type==='listen'||entry.listeningSelfCheck===true)&&entry.audio?.normal)return 'hoeren';
+  if(entry.type==='order')return 'satzbau';
+  return '';
+}
+// One derived index, with stable keys from the published course. No progress is
+// stored here. Full exercise text and answer keys are still loaded by the original route.
+export function courseEntryIndex(catalogue,entrySets){
+  return catalogue.filter(set=>!isExamSet(set)).map(set=>[
+    set.id,entrySets.get(set.id).map((entry,i)=>[entry.id,entryModule(set.area,entry),entry.title||'',entry.titleZh||'',i+1]),
+  ]);
+}
+export function resolveCourseIndex(payload,catalogue){
+  if(payload?.version!==1||!Array.isArray(payload.sets))throw Error('Invalid course menu index');
+  const all=[], seen=new Set(), byModule=new Map(indexedModules.map(m=>[m,[]]));
+  for(const [setId, entries] of payload.sets){
+    const set=catalogue.get(setId);
+    if(!set||isExamSet(set)||entries.length!==set.count||seen.has(setId))throw Error('Invalid course menu group');
+    seen.add(setId);
+    const ids=new Set();
+    for(const [entryId,module,title,titleZh,index] of entries){
+      if(!valid(entryId)||ids.has(entryId)||(module&&!byModule.has(module))||typeof title!=='string'||
+        typeof titleZh!=='string'||!Number.isInteger(index)||index!==ids.size+1)throw Error('Invalid course menu entry');
+      ids.add(entryId);
+      const row={key:setId+'/'+entryId,set,module,index,title,titleZh,href:'#'+set.area+'/'+setId+'/'+entryId};
+      all.push(row);byModule.get(module)?.push(row);
+    }
+  }
+  if(seen.size!==[...catalogue.values()].filter(set=>!isExamSet(set)).length)throw Error('Incomplete course menu index');
+  return {all,byModule};
+}
+export function courseOverview(index,snapshot){
+  const counts=new Map([['kurs',{done:0,total:0,repeat:0}],['lernweg',{done:0,total:0,repeat:0}],
+    ...indexedModules.map(m=>[m,{done:0,total:0,repeat:0}])]);
+  let latest=null, revisit=null;
+  function add(key,result){
+    const count=counts.get(key);
+    if(!count)return;
+    count.total++;
+    if(done.has(result))count.done++;
+    if(result==='attempted')count.repeat++;
+  }
+  for(const row of index.all){
+    const record=snapshot?.records?.get(row.key);
+    const result=record?.result;
+    add('kurs',result);
+    if(row.set.area==='lernweg')add('lernweg',result);
+    add(row.module,result);
+    if(knownResults.has(result)&&Number.isSafeInteger(record.at)&&(!latest||record.at>latest.at)){
+      latest={...row,at:record.at};
+    }
+    if(result==='attempted'&&(!revisit||(record.at??-1)>(revisit.at??-1)))revisit={...row,at:record.at};
+  }
+  return {counts,latest,revisit};
+}

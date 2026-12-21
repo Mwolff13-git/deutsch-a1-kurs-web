@@ -3,6 +3,10 @@
 export function resolveCourseEntry(search, verbs, grammar) {
   const params = new URLSearchParams(search);
   const values = [...params.getAll('verb'), ...params.getAll('grammatik')];
+  if (!values.length) {
+    const view=params.getAll('ansicht');
+    return view.length===1&&view[0]==='grammatik'?{type:'basics'}:null;
+  }
   if (values.length !== 1) return null;
   const id = values[0];
   if (id.length > 100 || !/^[\p{L}\p{M}\p{N}-]+$/u.test(id)) return null;
