@@ -1,0 +1,76 @@
+name: Materialize approved Kurs V35
+on:
+  push:
+    branches: ["dot/materialize-kurs-v35"]
+permissions:
+  contents: write
+concurrency:
+  group: kurs-v35-materialization
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'Mwolff13-git/deutsch-a1-kurs-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Materialize and verify approved tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=6166bd92b4ebea33a3f38cf3e826e2d8036e3538
+          output="$RUNNER_TEMP/kurs-v35-output"
+          git worktree add --detach "$output" "$base"
+          python3 - "$output" <<'PY'
+          import base64, concurrent.futures, gzip, hashlib, json, pathlib, re, sys, time, urllib.parse, urllib.request
+          raw=pathlib.Path('release-materialization/v35-manifest.b64').read_bytes().strip()
+          assert hashlib.sha256(raw).hexdigest()=='da3853e1976bd6aac09c82b2472a2cba6d6b795497f6cc660027862495afabfc'
+          data=json.loads(gzip.decompress(base64.b64decode(raw,validate=True)))
+          assert data['base']=='6166bd92b4ebea33a3f38cf3e826e2d8036e3538'
+          assert len(data['files'])==951
+          public='https://deutsch-a1-pilot-test.archeddrift256.chatgpt.site/'
+          dest=pathlib.Path(sys.argv[1]).resolve()
+          def restore(item):
+              name,(digest,kind,payload)=item
+              if name=='.github/workflows/check.yml':
+                  return
+              assert re.fullmatch(r'[A-Za-z0-9_.\/-]+',name)
+              assert all(p not in ('','.','..','.git') for p in name.split('/'))
+              assert not name.startswith('.github/')
+              target=dest/name
+              assert target.resolve().is_relative_to(dest)
+              if kind=='inline':
+                  body=base64.b64decode(payload,validate=True)
+              else:
+                  assert kind=='public' and not payload
+                  url=public+urllib.parse.quote(name)
+                  req=urllib.request.Request(url,headers={'User-Agent':'Kurs-V35 release materialization'})
+                  for attempt in range(3):
+                      try:
+                          with urllib.request.urlopen(req,timeout=15) as response:
+                              assert response.geturl()==url
+                              body=response.read(4_000_001)
+                              assert len(body)<=4_000_000
+                          break
+                      except (OSError, TimeoutError):
+                          if attempt==2: raise
+                          time.sleep(0.5*(attempt+1))
+              assert hashlib.sha256(body).hexdigest()==digest, name
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(body)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
+              for _ in pool.map(restore,data['files'].items()): pass
+          print("950 source files matched the local release manifest.")
+          PY
+          cd "$output"
+          node tools/build-lernnetz-release.mjs --pages-root
+          git add -A
+          test "$(git write-tree)" = 9654556f9d3ff5899e0db6217d780cae8d86df24
+          npm test
+          npm run check
+          npm run test:lernnetz
+          npm run check:lernnetz
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Integrate Lernnetz V35 into the A1 course'
+          git push origin HEAD:refs/heads/candidate/kurs-mit-lernnetz-v35
