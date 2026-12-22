@@ -1,0 +1,305 @@
+{
+  "id": "themenwortschatz-abruf",
+  "title": "Aktiver Wortabruf",
+  "zh": "主动回忆词汇",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-3d6b7bf8c30728d94c4f-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 朋友（男）；男朋友",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Freund"
+      ],
+      "solution": "der Freund",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "朋友（男）；男朋友",
+      "sourceId": "orig-3d6b7bf8c30728d94c4f-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-65e06e90ccfbeaae1769-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 朋友（女）；女朋友",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "die Freundin"
+      ],
+      "solution": "die Freundin",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "朋友（女）；女朋友",
+      "sourceId": "orig-65e06e90ccfbeaae1769-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-7308520ee08b34dcd4d0-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 医生（男）",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Arzt"
+      ],
+      "solution": "der Arzt",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "医生（男）",
+      "sourceId": "orig-7308520ee08b34dcd4d0-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-1bad0292271ec9e9441f-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 生病的",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "krank"
+      ],
+      "solution": "krank",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "生病的",
+      "sourceId": "orig-1bad0292271ec9e9441f-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-1a43ebbb123c2853f963-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 男人；丈夫",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Mann"
+      ],
+      "solution": "der Mann",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "男人；丈夫",
+      "sourceId": "orig-1a43ebbb123c2853f963-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-76efbfe418ce09496398-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 独自",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "allein"
+      ],
+      "solution": "allein",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "独自",
+      "sourceId": "orig-76efbfe418ce09496398-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-dd605bc92ff03ffe4512-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 饥饿",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Hunger"
+      ],
+      "solution": "der Hunger",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "饥饿",
+      "sourceId": "orig-dd605bc92ff03ffe4512-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-d6044aabaf9ea2a0b6df-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 贵的",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "teuer"
+      ],
+      "solution": "teuer",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "贵的",
+      "sourceId": "orig-d6044aabaf9ea2a0b6df-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-deef5d1ceed39cffbbb8-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 银行",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "die Bank"
+      ],
+      "solution": "die Bank",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "银行",
+      "sourceId": "orig-deef5d1ceed39cffbbb8-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-dd939e1474898c12ddc9-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 出口",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Ausgang"
+      ],
+      "solution": "der Ausgang",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "出口",
+      "sourceId": "orig-dd939e1474898c12ddc9-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-b022d530356c65718464-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 机场",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Flughafen"
+      ],
+      "solution": "der Flughafen",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "机场",
+      "sourceId": "orig-b022d530356c65718464-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-bda85c6de898c44adf8d-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 房子",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "das Haus"
+      ],
+      "solution": "das Haus",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "房子",
+      "sourceId": "orig-bda85c6de898c44adf8d-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-d978f8816c7deee0aa1c-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 热的",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "heiß",
+        "heiss"
+      ],
+      "solution": "heiß",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "热的",
+      "sourceId": "orig-d978f8816c7deee0aa1c-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-f63e1997e87a1dff75d6-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 夏天",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Sommer"
+      ],
+      "solution": "der Sommer",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "夏天",
+      "sourceId": "orig-f63e1997e87a1dff75d6-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-8b314ea277aab1910a61-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 寻找",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "suchen"
+      ],
+      "solution": "suchen",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "寻找",
+      "sourceId": "orig-8b314ea277aab1910a61-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-5a9da191db07ef4a7e5f-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 工作；职位",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "der Job"
+      ],
+      "solution": "der Job",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "工作；职位",
+      "sourceId": "orig-5a9da191db07ef4a7e5f-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-9c6aa9a233f93a4736a0-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 打开",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "öffnen",
+        "oeffnen"
+      ],
+      "solution": "öffnen",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "打开",
+      "sourceId": "orig-9c6aa9a233f93a4736a0-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-b73ee734c4348174689b-abruf",
+      "type": "text",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 帮助",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
+      "answers": [
+        "die Hilfe"
+      ],
+      "solution": "die Hilfe",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "帮助",
+      "sourceId": "orig-b73ee734c4348174689b-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-c07f1842935cbd3ac07d-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 玩；进行球类或游戏活动",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "spielen"
+      ],
+      "solution": "spielen",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "玩；进行球类或游戏活动",
+      "sourceId": "orig-c07f1842935cbd3ac07d-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-39997b9cd40a3d22e674-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 参加",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "mitmachen"
+      ],
+      "solution": "mitmachen",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "参加",
+      "sourceId": "orig-39997b9cd40a3d22e674-abruf",
+      "skill": "write"
+    },
+    {
+      "id": "orig-88d476a25c4b708958ae-abruf",
+      "type": "text",
+      "prompt": "Schreibe den deutschen Ausdruck. · 禁止的",
+      "zh": "请写出对应的德语表达。",
+      "answers": [
+        "verboten"
+      ],
+      "solution": "verboten",
+      "sourceType": "a1-thematic-word-recall",
+      "passageZh": "禁止的",
+      "sourceId": "orig-88d476a25c4b708958ae-abruf",
+      "skill": "write"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "extra-m06-l01-route",
+  "title": "Abbiegen oder schon da?",
+  "zh": "该转弯，还是已经到了？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m06-l01-route-1",
+      "type": "choice",
+      "prompt": "Wie gehst du bis zur Ampel?",
+      "zh": "走到红绿灯前，你该怎么走？",
+      "options": [
+        {
+          "text": "geradeaus",
+          "zh": "直走"
+        },
+        {
+          "text": "links",
+          "zh": "左边"
+        },
+        {
+          "text": "rechts",
+          "zh": "右边"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Abbiegen oder schon da?",
+      "titleZh": "该转弯，还是已经到了？",
+      "sourceId": "m06-l01",
+      "skill": "read",
+      "passage": "Gehen Sie geradeaus bis zur Ampel. Biegen Sie dort rechts ab. Die Apotheke ist dann links.",
+      "feedback": {
+        "de": "Bis zur Ampel gehst du geradeaus.",
+        "zh": "走到红绿灯前要一直直走。"
+      }
+    },
+    {
+      "id": "extra-m06-l01-route-2",
+      "type": "choice",
+      "prompt": "Wohin biegst du an der Ampel ab?",
+      "zh": "到了红绿灯，你往哪边转？",
+      "options": [
+        {
+          "text": "geradeaus",
+          "zh": "直走"
+        },
+        {
+          "text": "links",
+          "zh": "左边"
+        },
+        {
+          "text": "rechts",
+          "zh": "右边"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Abbiegen oder schon da?",
+      "titleZh": "该转弯，还是已经到了？",
+      "sourceId": "m06-l01",
+      "skill": "read",
+      "passage": "Gehen Sie geradeaus bis zur Ampel. Biegen Sie dort rechts ab. Die Apotheke ist dann links.",
+      "feedback": {
+        "de": "An der Ampel biegst du rechts ab. „Dort“ meint die Ampel.",
+        "zh": "到了红绿灯要右转。dort 指的是红绿灯那里。"
+      }
+    },
+    {
+      "id": "extra-m06-l01-route-3",
+      "type": "choice",
+      "prompt": "Auf welcher Seite ist die Apotheke?",
+      "zh": "药店在哪一边？",
+      "options": [
+        {
+          "text": "geradeaus",
+          "zh": "直走"
+        },
+        {
+          "text": "links",
+          "zh": "左边"
+        },
+        {
+          "text": "rechts",
+          "zh": "右边"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Abbiegen oder schon da?",
+      "titleZh": "该转弯，还是已经到了？",
+      "sourceId": "m06-l01",
+      "skill": "read",
+      "passage": "Gehen Sie geradeaus bis zur Ampel. Biegen Sie dort rechts ab. Die Apotheke ist dann links.",
+      "feedback": {
+        "de": "Nach dem Abbiegen liegt die Apotheke links. Hier sollst du nicht noch einmal abbiegen.",
+        "zh": "转弯后，药店在左边。这里不是让你再转一次弯。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "extra-m07-l01-apartment-rent",
+  "title": "Warmmiete und Balkon",
+  "zh": "含暖气等费用的房租和阳台",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m07-l01-apartment-rent-1",
+      "type": "choice",
+      "prompt": "Lies diese drei erfundenen Anzeigen und vergleiche sie.",
+      "zh": "阅读并比较下面三则虚构的房源广告。",
+      "options": [
+        {
+          "text": "Wohnung A"
+        },
+        {
+          "text": "Wohnung B"
+        },
+        {
+          "text": "Wohnung C"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "虚构的房源广告：\nA 套：月租 620 欧元（含暖气等费用），有阳台。\nB 套：月租 590 欧元（含暖气等费用），没有阳台。\nC 套：月租 690 欧元（含暖气等费用），有阳台。\n\n你的月租预算（含暖气等费用）最多是 650 欧元。你需要阳台。哪套房合适？",
+      "title": "Warmmiete und Balkon",
+      "titleZh": "含暖气等费用的房租和阳台",
+      "sourceId": "m07-l01",
+      "skill": "read",
+      "passage": "Erfundene Anzeigen:\nWohnung A: 620 € Warmmiete, mit Balkon.\nWohnung B: 590 € Warmmiete, ohne Balkon.\nWohnung C: 690 € Warmmiete, mit Balkon.\n\nDu hast höchstens 650 € für die Warmmiete. Du brauchst einen Balkon. Welche Wohnung passt?",
+      "feedback": {
+        "de": "A hat einen Balkon und kostet 620 €. Das sind 30 € weniger als 650 €.",
+        "zh": "A 有阳台，月租 620 欧元，比预算少 30 欧元。"
+      }
+    },
+    {
+      "id": "extra-m07-l01-apartment-rent-2",
+      "type": "choice",
+      "prompt": "Lies diese drei erfundenen Anzeigen und vergleiche sie.",
+      "zh": "阅读并比较下面三则虚构的房源广告。",
+      "options": [
+        {
+          "text": "Wohnung A"
+        },
+        {
+          "text": "Wohnung B"
+        },
+        {
+          "text": "Wohnung C"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "虚构的房源广告：\nA 套：月租 620 欧元（含暖气等费用），有阳台。\nB 套：月租 590 欧元（含暖气等费用），没有阳台。\nC 套：月租 690 欧元（含暖气等费用），有阳台。\n\n你的月租预算（含暖气等费用）最多是 600 欧元。有没有阳台不重要。哪套房最便宜？",
+      "title": "Warmmiete und Balkon",
+      "titleZh": "含暖气等费用的房租和阳台",
+      "sourceId": "m07-l01",
+      "skill": "read",
+      "passage": "Erfundene Anzeigen:\nWohnung A: 620 € Warmmiete, mit Balkon.\nWohnung B: 590 € Warmmiete, ohne Balkon.\nWohnung C: 690 € Warmmiete, mit Balkon.\n\nDu hast höchstens 600 € für die Warmmiete. Ein Balkon ist nicht wichtig. Welche Wohnung ist am günstigsten?",
+      "feedback": {
+        "de": "B kostet 590 €. Das sind 10 € weniger als 600 €. Ein Balkon ist hier nicht nötig.",
+        "zh": "B 的月租是 590 欧元，比预算少 10 欧元。这里不要求有阳台。"
+      }
+    },
+    {
+      "id": "extra-m07-l01-apartment-rent-3",
+      "type": "choice",
+      "prompt": "Lies diese drei erfundenen Anzeigen und vergleiche sie.",
+      "zh": "阅读并比较下面三则虚构的房源广告。",
+      "options": [
+        {
+          "text": "Wohnung A"
+        },
+        {
+          "text": "Wohnung B"
+        },
+        {
+          "text": "Wohnung C"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "虚构的房源广告：\nA 套：月租 620 欧元（含暖气等费用），有阳台。\nB 套：月租 590 欧元（含暖气等费用），没有阳台。\nC 套：月租 690 欧元（含暖气等费用），有阳台。\n\n只比较有阳台的房子。哪套房的月租（含暖气等费用）更高？",
+      "title": "Warmmiete und Balkon",
+      "titleZh": "含暖气等费用的房租和阳台",
+      "sourceId": "m07-l01",
+      "skill": "read",
+      "passage": "Erfundene Anzeigen:\nWohnung A: 620 € Warmmiete, mit Balkon.\nWohnung B: 590 € Warmmiete, ohne Balkon.\nWohnung C: 690 € Warmmiete, mit Balkon.\n\nVergleiche nur die Wohnungen mit Balkon. Welche hat die höhere Warmmiete?",
+      "feedback": {
+        "de": "C und A haben einen Balkon. C kostet 690 € und A 620 €. C kostet also 70 € mehr.",
+        "zh": "C 和 A 都有阳台。C 的月租是 690 欧元，A 是 620 欧元，C 比 A 贵 70 欧元。"
+      }
+    }
+  ]
+}

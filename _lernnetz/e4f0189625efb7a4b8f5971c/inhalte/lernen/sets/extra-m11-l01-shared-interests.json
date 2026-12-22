@@ -1,0 +1,111 @@
+{
+  "id": "extra-m11-l01-shared-interests",
+  "title": "Was machen beide gern?",
+  "zh": "两个人都喜欢做什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m11-l01-shared-interests-1",
+      "type": "choice",
+      "prompt": "Was machen beide gern?",
+      "zh": "两个人都喜欢做什么？",
+      "options": [
+        {
+          "text": "Kochen",
+          "zh": "做饭"
+        },
+        {
+          "text": "Tanzen",
+          "zh": "跳舞"
+        },
+        {
+          "text": "Schwimmen",
+          "zh": "游泳"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was machen beide gern?",
+      "titleZh": "两个人都喜欢做什么？",
+      "sourceId": "m11-l01",
+      "skill": "read",
+      "feedback": {
+        "de": "Beide kochen gern.",
+        "zh": "两个人都喜欢做饭。"
+      },
+      "passage": "Erfundenes Beispiel:\nMia: Ich koche gern. Ich schwimme auch gern.\nBen: Ich tanze gern und ich koche gern.",
+      "passageZh": "虚构的例子：\n米娅：我喜欢做饭，也喜欢游泳。\n本：我喜欢跳舞，也喜欢做饭。"
+    },
+    {
+      "id": "extra-m11-l01-shared-interests-2",
+      "type": "choice",
+      "prompt": "Was machen beide gern?",
+      "zh": "两个人都喜欢做什么？",
+      "options": [
+        {
+          "text": "Kochen",
+          "zh": "做饭"
+        },
+        {
+          "text": "Tanzen",
+          "zh": "跳舞"
+        },
+        {
+          "text": "Schwimmen",
+          "zh": "游泳"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was machen beide gern?",
+      "titleZh": "两个人都喜欢做什么？",
+      "sourceId": "m11-l01",
+      "skill": "read",
+      "feedback": {
+        "de": "Beide tanzen gern.",
+        "zh": "两个人都喜欢跳舞。"
+      },
+      "passage": "Erfundenes Beispiel:\nMia: Ich tanze gern. Ich koche auch gern.\nBen: Ich schwimme gern und ich tanze gern.",
+      "passageZh": "虚构的例子：\n米娅：我喜欢跳舞，也喜欢做饭。\n本：我喜欢游泳，也喜欢跳舞。"
+    },
+    {
+      "id": "extra-m11-l01-shared-interests-3",
+      "type": "choice",
+      "prompt": "Was machen beide gern?",
+      "zh": "两个人都喜欢做什么？",
+      "options": [
+        {
+          "text": "Kochen",
+          "zh": "做饭"
+        },
+        {
+          "text": "Tanzen",
+          "zh": "跳舞"
+        },
+        {
+          "text": "Schwimmen",
+          "zh": "游泳"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was machen beide gern?",
+      "titleZh": "两个人都喜欢做什么？",
+      "sourceId": "m11-l01",
+      "skill": "read",
+      "feedback": {
+        "de": "Beide schwimmen gern.",
+        "zh": "两个人都喜欢游泳。"
+      },
+      "passage": "Erfundenes Beispiel:\nMia: Ich schwimme gern. Ich tanze auch gern.\nBen: Ich koche gern und ich schwimme gern.",
+      "passageZh": "虚构的例子：\n米娅：我喜欢游泳，也喜欢跳舞。\n本：我喜欢做饭，也喜欢游泳。"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import {topics} from './grammar-topics.js';
+import {topics} from './grammar-topics.js?v=22-praep';
 import {inlineSentence,sentenceClip} from './v16-sentence.js';
 
 function resolvedSentence(q){

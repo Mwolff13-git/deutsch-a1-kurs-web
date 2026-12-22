@@ -8,6 +8,7 @@ import {corpus} from '../../verben/modules/verb-data.js';
 import {practiceCorpus} from '../../verben/modules/v16-round-model.js';
 import {extendGoethe} from '../../verben/modules/v17-goethe.js';
 import {MIXED_KEY} from '../../verben/modules/v18-mixed.js';
+import {repeatPinKey} from '../../verben/modules/verb-repeat-pin.js';
 
 export const MAX_SITE_BACKUP_BYTES=4*1024*1024;
 const format='a1-kurs-website-lernstand', version=1;
@@ -164,7 +165,9 @@ export function createCourseSiteBackup({
     try {
       const existing=doc.course&&createLearningProgress({storage,now}).previewImport(doc.course);
       if(existing&&!existing.ok)return existing;
-      const before=verbs?ownVerbKeys.map(verbValueKey).map(key=>[key,storage.getItem(key)]):[];
+      // Old imports also show the retained local choices in their preview.
+      const before=verbs?[...ownVerbKeys,...corpusData.verbs.map(v=>repeatPinKey(v.id))]
+        .map(verbValueKey).map(key=>[key,storage.getItem(key)]):[];
       return {ok:true,course:existing?.total??null,verbs:verbs?.summary.completed??null,
         async apply(stillHere=()=>true){
           try {

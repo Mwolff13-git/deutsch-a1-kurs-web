@@ -228,7 +228,7 @@ function order(){
  };
  $('#nextQ').onclick=()=>{orderRound++;qidx=(qidx+1)%verbs.length;render()};
 }
-function startTest(){testMistakes=[];const pool=Array.from({length:verbs.length},(_,i)=>i).sort((a,b)=>(mistakes[verbs[b][0]]||0)-(mistakes[verbs[a][0]]||0));const learnedPool=pool.filter(i=>saved[verbs[i][0]]||window.A1Flow?.learned(verbs[i][0]));if(learnedPool.length)pool.splice(0,pool.length,...learnedPool);const priority=pool.filter(i=>(mistakes[verbs[i][0]]||0)>0).slice(0,5);const rest=pool.filter(i=>!priority.includes(i));for(let i=rest.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}testQuestions=[...priority,...rest].slice(0,10).map(vi=>{const p=Math.floor(Math.random()*6);return {vi,p,opts:optionsFor(verbs[vi][2][p],vi),choice:null};});testIndex=0;score=0}
+function startTest(){testMistakes=[];const pool=Array.from({length:verbs.length},(_,i)=>i).sort((a,b)=>(mistakes[verbs[b][0]]||0)-(mistakes[verbs[a][0]]||0));const learnedPool=pool.filter(i=>{const id=verbs[i][0],pin=window.A1Flow?.repeatStatus?.(id);return pin?pin==='learned':saved[id]||window.A1Flow?.learned(id);});if(learnedPool.length)pool.splice(0,pool.length,...learnedPool);const priority=pool.filter(i=>(mistakes[verbs[i][0]]||0)>0).slice(0,5);const rest=pool.filter(i=>!priority.includes(i));for(let i=rest.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}testQuestions=[...priority,...rest].slice(0,10).map(vi=>{const p=Math.floor(Math.random()*6);return {vi,p,opts:optionsFor(verbs[vi][2][p],vi),choice:null};});testIndex=0;score=0}
 function test(){
  const total=testQuestions.length,goal=Math.ceil(total*0.8);
  if(testIndex>=total){
