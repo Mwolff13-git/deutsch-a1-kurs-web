@@ -1,9 +1,11 @@
 import {dual,node,focus,reveal} from './components.js';
 import {courseIcon} from './course-navigation.js';
-import {courseModuleVariants,moduleDefinitions} from './course-dashboard-model.js';
+import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
 import {examRoute} from './exam-attempt-ui.js';
 import {canon} from './model.js';
+import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
+import {sequenceForTask} from './learning-sequence-navigation.js';
 
 const makeLink=(href,de,zh,cls)=>{const a=dual('a',de,zh,cls);a.href=href;return a;};
 function stackedCopy(de,zh){
@@ -23,7 +25,7 @@ const wide=[
   {id:'lernnetz',label:['Lernnetz','学习网络'],href:'./faehigkeiten-baum.html'},
   {id:'pruefungen',label:['Prüfungen','考试练习'],href:'#pruefungen'},
 ];
-const progressLabels={kurs:['Kursteil ohne Prüfungen','课程（不含考试）'],lernweg:['Lernweg','学习路径'],
+const progressLabels={kurs:['Fortschritt im Kurskatalog','课程目录进度'],lernweg:['Lernweg','学习路径'],
   ...Object.fromEntries(moduleDefinitions.map(({id,label})=>[id,label]))};
 
 function progressMeter(label,count){
@@ -37,7 +39,7 @@ function progressLine(id,count){
   row.dataset.moduleAccent=id;
   const label=stackedCopy(...progressLabels[id]);
   const bar=progressMeter(progressLabels[id],count);
-  const numbers=dual('span',count.done+' / '+count.total+' bearbeitet',
+  const numbers=dual('span',count.done+' / '+count.total+' abgeschlossen',
     '已完成 '+count.done+' / '+count.total,'hint');
   row.append(label,bar,numbers);
   return row;
@@ -61,14 +63,29 @@ export function courseStartResumeCopy(href,module){
   }
   return {kind:null,kicker:['DEIN LERNWEG','学习路径'],title:['Mit dem Lernweg starten','开始学习'],action:['Lernweg öffnen','打开学习路径']};
 }
+export function courseStartActions({overview,snapshot,catalogue}){
+  const hasHistory=!!overview?.latest||!!snapshot?.lastPracticed||!!snapshot?.activeSequence;
+  const recommendation=hasHistory||snapshot?.entrySuggestion?courseResumeTarget(snapshot,catalogue):null;
+  const resume=hasHistory||recommendation?.kind==='entry'?recommendation:null;
+  const latest=overview?.latest;
+  const sequenceId=resume?.kind==='sequence'&&resume.href.match(/^\.\/\?folge=([^#]+)#/)?.[1];
+  const active=sequenceId&&sequenceForTask(snapshot,resume.taskId,sequenceId)?resume:null;
+  const same=active&&latest&&(active.href.split('#')[1]===latest.href.split('#')[1]||
+    canonicalTaskId(active.taskId)===canonicalTaskId(latest.key));
+  // If the latest ordinary item differs, keep it as primary and offer the
+  // active sequence separately. If they match, preserve the sequence context.
+  const available=resume?.kind==='sequence'?active:resume;
+  const href=(same?active.href:latest?.href)||available?.href||'#lernweg';
+  return {href,resume:available,sequence:active&&latest&&!same?active:null};
+}
 export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   const home=node('section',null,'course-home');
   const heading=dashboardHeading('Dein Lernweg','学习路径');heading.classList.add('course-sr');
   const hero=node('section',null,'study-resume course-hero');
-  const hasHistory=!!overview?.latest||!!snapshot?.lastPracticed||!!snapshot?.activeSequence;
-  const resume=hasHistory?courseResumeTarget(snapshot,catalogue):null;
-  const href=overview?.latest?.href||resume?.href||'#lernweg';
-  const copy=courseStartResumeCopy(href,overview?.latest?.module);
+  const {href,resume,sequence}=courseStartActions({overview,snapshot,catalogue});
+  const copy=resume?.kind==='entry'&&href===resume.href&&!overview?.latest
+    ?{kind:'lernweg',kicker:['DEIN LERNWEG','学习路径'],title:['Empfohlener Einstieg','推荐学习起点'],action:['Vorschlag öffnen','打开推荐内容']}
+    :courseStartResumeCopy(href,overview?.latest?.module);
   hero.append(dual('p',...copy.kicker,'course-kicker'),dual('h3',...copy.title));
   if(overview?.latest){
     const {set,title,titleZh}=overview.latest;
@@ -77,6 +94,7 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   else hero.append(dual('p','Von der ersten Lernkarte zur passenden Übung.','从第一张学习卡开始，再做配套练习。','hint'));
   if(copy.kind==='lernweg'&&overview?.counts.get('lernweg')?.done)hero.append(progressLine('lernweg',overview.counts.get('lernweg')));
   hero.append(makeLink(href,...copy.action,'study-resume-action'));
+  if(sequence)hero.append(makeLink(sequence.href,'Aktive Übungsfolge fortsetzen','继续当前练习流程','course-text-link'));
   const modules=node('div',null,'course-module-grid');
   modules.append(...moduleDefinitions.map(m=>{
     const card=tile(m),count=overview?.counts.get(m.id);
@@ -100,8 +118,10 @@ export function renderCourseProgress(page,{overview,move,examState}){
     ring.setAttribute('aria-hidden','true');ring.style.setProperty('--course-done',percent+'%');
     ring.append(node('strong',percent+'%'));
     const text=node('div',null,'course-progress-hero-copy');
-    text.append(progressLine('kurs',count),dual('p','Als bearbeitet zählen gelernte Karten, richtig gelöste Aufgaben und selbst geprüfte Aufgaben.',
-      '统计已学习的卡片、答对的练习和已自查的任务。','hint'));
+    text.append(progressLine('kurs',count),dual('p','Als abgeschlossen zählen gelernte Karten, richtig gelöste und selbst geprüfte Aufgaben. Ein Versuch allein zählt nicht.',
+      '已完成包括学过的卡片、答对的练习和已自查的任务。仅尝试不计入。','hint'),
+      dual('p','Gezählt werden nur Einträge im Kurskatalog. Eigene Lernschritte im Lernnetz, der Zugpilot und Prüfungen sind nicht enthalten.',
+        '只统计课程目录中的条目，不含学习网络中的独立学习步骤、火车试学和考试。','hint'));
     chart.append(ring,text);summary.append(chart);
     for(const id of ['lernweg','wortschatz','hoeren','satzbau'])summary.append(progressLine(id,overview.counts.get(id)));
   }else summary.append(dual('p','Die Übersicht ist gerade nicht verfügbar. Deine gespeicherten Lernstände bleiben erhalten.','暂时无法显示概览，已保存的学习进度不受影响。','hint'));
@@ -125,7 +145,10 @@ export function renderCourseProgress(page,{overview,move,examState}){
   }
   page.replaceChildren(view);if(move)focus(h);
 }
-export function renderCourseModule(page,{id,index,move}){
+export function createCourseModuleViewState(){
+  return {query:'',opened:new Map(),searchOpened:new Map()};
+}
+export function renderCourseModule(page,{id,index,move,state=createCourseModuleViewState()}){
   const m=moduleDefinitions.find(module=>module.id===id);
   const view=node('section',null,'study-area course-module-view');view.dataset.moduleAccent=id;
   const h=dashboardHeading(...m.label);
@@ -136,16 +159,18 @@ export function renderCourseModule(page,{id,index,move}){
       makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'));
   }else{
     const field=dual('label','Themen und Aufgaben suchen','搜索主题与任务','study-field'), input=node('input');
-    input.type='search';field.append(input);
+    input.type='search';input.value=state.query;field.append(input);
     const result=node('p',null,'hint');result.setAttribute('role','status');
     const groups=node('ul',null,'study-list');
     const variants=courseModuleVariants(rows);
     function draw(){
-      const terms=canon(input.value).split(' ').filter(Boolean);
-      const found=rows.filter(row=>{
-        const text=canon([row.set.title,row.set.zh,row.title,row.titleZh].join(' '));
-        return terms.every(t=>text.includes(t));
-      });
+      if(state.query!==input.value){
+        state.query=input.value;
+        state.searchOpened.clear();
+      }
+      const searching=!!canon(state.query);
+      const opened=searching?state.searchOpened:state.opened;
+      const found=findCourseModuleRows(rows,state.query);
       const bySet=new Map();
       for(const row of found){
         if(!bySet.has(row.set.id))bySet.set(row.set.id,[]);
@@ -157,14 +182,23 @@ export function renderCourseModule(page,{id,index,move}){
         const ul=node('ul',null,'study-list study-module-items');
         for(const row of entries){
           const item=node('li'), number=variants.get(row.key);
-          const link=makeLink(row.href,row.title||m.label[0],row.titleZh||m.label[1]);
+          const [de,zh]=courseModuleEntryLabel(row);
+          const link=makeLink(courseModuleEntryHref(row.href,id),de||m.label[0],zh||m.label[1]);
           if(number)link.append(dual('small','Variante '+number,'第 '+number+' 项','hint course-variant'));
           item.append(link);
           ul.append(item);
         }
         const box=reveal(set.title,set.zh,ul);
         box.className='study-module';
-        box.open=!!terms.length||bySet.size===1;
+        const initiallyOpen=opened.get(set.id)??(searching||bySet.size===1);
+        box.open=initiallyOpen;
+        let previous=initiallyOpen;
+        box.addEventListener('toggle',()=>{
+          // Setting open while restoring the UI also dispatches toggle.
+          if(!box.isConnected||box.open===previous)return;
+          previous=box.open;
+          opened.set(set.id,box.open);
+        });
         li.append(box);return li;
       }));
     }

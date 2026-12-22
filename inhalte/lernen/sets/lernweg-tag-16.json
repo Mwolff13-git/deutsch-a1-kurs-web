@@ -98,13 +98,16 @@
       ],
       "options": [
         {
-          "text": "Er bringt den Müll raus."
+          "text": "Er bringt den Müll raus.",
+          "zh": "他去倒垃圾。"
         },
         {
-          "text": "Er putzt das Bad."
+          "text": "Er putzt das Bad.",
+          "zh": "他打扫浴室。"
         },
         {
-          "text": "Er macht die Küche sauber."
+          "text": "Er macht die Küche sauber.",
+          "zh": "他打扫厨房。"
         }
       ],
       "correct": [
@@ -227,13 +230,16 @@
       ],
       "options": [
         {
-          "text": "Die Maschine auslassen."
+          "text": "Die Maschine auslassen.",
+          "zh": "不要开那台机器。"
         },
         {
-          "text": "Die Maschine verkaufen."
+          "text": "Die Maschine verkaufen.",
+          "zh": "把那台机器卖掉。"
         },
         {
-          "text": "Um zehn Wäsche waschen."
+          "text": "Um zehn Wäsche waschen.",
+          "zh": "10 点洗衣服。"
         }
       ],
       "correct": [
@@ -335,13 +341,16 @@
       ],
       "options": [
         {
-          "text": "Das Zimmer wechseln."
+          "text": "Das Zimmer wechseln.",
+          "zh": "换房间。"
         },
         {
-          "text": "Die Küche putzen."
+          "text": "Die Küche putzen.",
+          "zh": "打扫厨房。"
         },
         {
-          "text": "Das Fenster schließen."
+          "text": "Das Fenster schließen.",
+          "zh": "关窗。"
         }
       ],
       "correct": [
@@ -364,7 +373,7 @@
         {
           "text": "Wohin",
           "zh": "去哪里",
-          "ipa": "voːhˈiːn",
+          "ipa": "voˈhɪn",
           "start": 0
         }
       ],
@@ -467,13 +476,16 @@
       ],
       "options": [
         {
-          "text": "Neben den Aufzug."
+          "text": "Neben den Aufzug.",
+          "zh": "放在电梯旁边。"
         },
         {
-          "text": "Vor die Treppe."
+          "text": "Vor die Treppe.",
+          "zh": "放在楼梯前面。"
         },
         {
-          "text": "In den Hof."
+          "text": "In den Hof.",
+          "zh": "放到院子里。"
         }
       ],
       "correct": [
@@ -616,13 +628,16 @@
       ],
       "options": [
         {
-          "text": "Laut Musik hören."
+          "text": "Laut Musik hören.",
+          "zh": "大声放音乐。"
         },
         {
-          "text": "Müll in die Tonne bringen."
+          "text": "Müll in die Tonne bringen.",
+          "zh": "把垃圾扔进垃圾桶。"
         },
         {
-          "text": "Ein Fahrrad in den Hof stellen."
+          "text": "Ein Fahrrad in den Hof stellen.",
+          "zh": "把自行车停在院子里。"
         }
       ],
       "correct": [
@@ -726,13 +741,16 @@
       ],
       "options": [
         {
-          "text": "Im Hausflur."
+          "text": "Im Hausflur.",
+          "zh": "楼道里。"
         },
         {
-          "text": "Vor der Wohnungstür."
+          "text": "Vor der Wohnungstür.",
+          "zh": "公寓门口。"
         },
         {
-          "text": "Im Hof."
+          "text": "Im Hof.",
+          "zh": "院子里。"
         }
       ],
       "correct": [

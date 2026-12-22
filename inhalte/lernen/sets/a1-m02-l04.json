@@ -109,7 +109,8 @@
           "label": "Name",
           "answers": [
             "Jan Mohr"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Datum (TT.MM.)",
@@ -117,7 +118,8 @@
             "14.06.",
             "14.06",
             "14. Juni"
-          ]
+          ],
+          "zh": "日期（日.月.）"
         },
         {
           "label": "Uhrzeit (24 Stunden)",
@@ -125,7 +127,8 @@
             "18:30",
             "18.30",
             "18:30 Uhr"
-          ]
+          ],
+          "zh": "时间（24 小时制）"
         }
       ],
       "criteria": [
@@ -237,21 +240,24 @@
           "label": "Name",
           "answers": [
             "Lina Wolf"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Datum (TT.MM.)",
           "answers": [
             "03.07.",
             "3. Juli"
-          ]
+          ],
+          "zh": "日期（日.月.）"
         },
         {
           "label": "Uhrzeit (24 Stunden)",
           "answers": [
             "15:00",
             "15 Uhr"
-          ]
+          ],
+          "zh": "时间（24 小时制）"
         }
       ]
     },
@@ -268,19 +274,22 @@
           "label": "Name",
           "answers": [
             "Tom Beck"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Datum (TT.MM.)",
           "answers": [
             "21.05."
-          ]
+          ],
+          "zh": "日期（日.月.）"
         },
         {
           "label": "Uhrzeit (24 Stunden)",
           "answers": [
             "09:30"
-          ]
+          ],
+          "zh": "时间（24 小时制）"
         }
       ]
     }

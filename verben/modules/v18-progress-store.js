@@ -48,6 +48,7 @@ export function createProgressTransfer({storage,verbs,groups,exercises,live}){
    table(g.status,ids,v=>record(v)&&Object.keys(v).every(k=>['passed','attempted','seen'].includes(k)&&typeof v[k]==='boolean'));
    for(const id of g.review)insist(ids.has(id));
    table(g.extras,extra,v=>v===true||v==='done'||v==='deferred');
+   if(has(g,'performance'))table(g.performance,ids,v=>count(v,6));
    if(g.cursor!==null){
     const c=g.cursor;insist(record(c)&&ids.has(c.id)&&viewKinds.has(c.kind)&&(!c.next||ids.has(c.next))&&(!c.extra||extra.has(c.extra)));
    }

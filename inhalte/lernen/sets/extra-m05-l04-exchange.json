@@ -32,11 +32,12 @@
       "titleZh": "能换货吗？",
       "sourceId": "m05-l04",
       "skill": "read",
-      "passage": "Der Kauf war vor 5 Tagen. Ich habe den Kassenbon dabei.",
+      "passage": "Schild: In diesem erfundenen Geschäft kannst du innerhalb von 14 Tagen nach dem Kauf umtauschen. Bitte bring den Kassenbon mit.\n\nDer Kauf war vor 5 Tagen. Ich habe den Kassenbon dabei.",
       "feedback": {
         "de": "5 Tage sind weniger als 14 Tage. Du hast den Kassenbon dabei.",
         "zh": "5天不到14天，你也带了小票。"
-      }
+      },
+      "passageZh": "告示：在这家虚构的商店，购买后 14 天内可以换货。请带上购物小票。\n\n我 5 天前买的。我带了小票。"
     },
     {
       "id": "extra-m05-l04-exchange-2",
@@ -65,11 +66,12 @@
       "titleZh": "能换货吗？",
       "sourceId": "m05-l04",
       "skill": "read",
-      "passage": "Der Kauf war vor 3 Tagen. Der Kassenbon liegt zu Hause.",
+      "passage": "Schild: In diesem erfundenen Geschäft kannst du innerhalb von 14 Tagen nach dem Kauf umtauschen. Bitte bring den Kassenbon mit.\n\nDer Kauf war vor 3 Tagen. Der Kassenbon liegt zu Hause.",
       "feedback": {
         "de": "Die Frist passt. Aber für den Umtausch hier brauchst du den Kassenbon. Er liegt zu Hause.",
         "zh": "还没过期，但这里换货要小票。小票在家里。"
-      }
+      },
+      "passageZh": "告示：在这家虚构的商店，购买后 14 天内可以换货。请带上购物小票。\n\n我 3 天前买的。小票在家里。"
     },
     {
       "id": "extra-m05-l04-exchange-3",
@@ -98,11 +100,12 @@
       "titleZh": "能换货吗？",
       "sourceId": "m05-l04",
       "skill": "read",
-      "passage": "Der Kauf war vor 20 Tagen. Ich habe den Kassenbon dabei.",
+      "passage": "Schild: In diesem erfundenen Geschäft kannst du innerhalb von 14 Tagen nach dem Kauf umtauschen. Bitte bring den Kassenbon mit.\n\nDer Kauf war vor 20 Tagen. Ich habe den Kassenbon dabei.",
       "feedback": {
         "de": "20 Tage sind mehr als 14 Tage. Die Frist ist vorbei, auch mit Kassenbon.",
         "zh": "20天超过了14天。即使带了小票，也已经过期了。"
-      }
+      },
+      "passageZh": "告示：在这家虚构的商店，购买后 14 天内可以换货。请带上购物小票。\n\n我 20 天前买的。我带了小票。"
     }
   ]
 }

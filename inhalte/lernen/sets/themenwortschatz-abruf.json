@@ -8,8 +8,8 @@
     {
       "id": "orig-3d6b7bf8c30728d94c4f-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 朋友（男）；男朋友",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 朋友（男）；男朋友",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Freund"
       ],
@@ -22,8 +22,8 @@
     {
       "id": "orig-65e06e90ccfbeaae1769-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 朋友（女）；女朋友",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 朋友（女）；女朋友",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "die Freundin"
       ],
@@ -36,8 +36,8 @@
     {
       "id": "orig-7308520ee08b34dcd4d0-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 医生（男）",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 医生（男）",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Arzt"
       ],
@@ -64,8 +64,8 @@
     {
       "id": "orig-1a43ebbb123c2853f963-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 男人；丈夫",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 男人；丈夫",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Mann"
       ],
@@ -92,8 +92,8 @@
     {
       "id": "orig-dd605bc92ff03ffe4512-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 饥饿",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 饥饿",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Hunger"
       ],
@@ -120,8 +120,8 @@
     {
       "id": "orig-deef5d1ceed39cffbbb8-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 银行",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 银行",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "die Bank"
       ],
@@ -134,8 +134,8 @@
     {
       "id": "orig-dd939e1474898c12ddc9-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 出口",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 出口",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Ausgang"
       ],
@@ -148,8 +148,8 @@
     {
       "id": "orig-b022d530356c65718464-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 机场",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 机场",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Flughafen"
       ],
@@ -162,8 +162,8 @@
     {
       "id": "orig-bda85c6de898c44adf8d-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 房子",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 房子",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "das Haus"
       ],
@@ -179,7 +179,8 @@
       "prompt": "Schreibe den deutschen Ausdruck. · 热的",
       "zh": "请写出对应的德语表达。",
       "answers": [
-        "heiß"
+        "heiß",
+        "heiss"
       ],
       "solution": "heiß",
       "sourceType": "a1-thematic-word-recall",
@@ -190,8 +191,8 @@
     {
       "id": "orig-f63e1997e87a1dff75d6-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 夏天",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 夏天",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Sommer"
       ],
@@ -218,8 +219,8 @@
     {
       "id": "orig-5a9da191db07ef4a7e5f-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 工作；职位",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 工作；职位",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Job"
       ],
@@ -235,7 +236,8 @@
       "prompt": "Schreibe den deutschen Ausdruck. · 打开",
       "zh": "请写出对应的德语表达。",
       "answers": [
-        "öffnen"
+        "öffnen",
+        "oeffnen"
       ],
       "solution": "öffnen",
       "sourceType": "a1-thematic-word-recall",
@@ -246,8 +248,8 @@
     {
       "id": "orig-b73ee734c4348174689b-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 帮助",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 帮助",
+      "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "die Hilfe"
       ],

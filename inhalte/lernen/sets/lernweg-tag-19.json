@@ -99,13 +99,16 @@
       ],
       "options": [
         {
-          "text": "Der Bauch."
+          "text": "Der Bauch.",
+          "zh": "肚子。"
         },
         {
-          "text": "Der Fuß."
+          "text": "Der Fuß.",
+          "zh": "脚。"
         },
         {
-          "text": "Der Arm."
+          "text": "Der Arm.",
+          "zh": "手臂。"
         }
       ],
       "correct": [
@@ -169,7 +172,7 @@
         },
         {
           "text": "geht",
-          "zh": "可以；行得通",
+          "zh": "用于描述某人的感受或身体状况（这里指“我感觉不舒服”）",
           "ipa": "ɡeːt",
           "audio": {
             "normal": "medien/lernen/c1510a3f23499499a3cbb174c51531323e502a06f4e4eb99c758f3cc587a34cc.wav"
@@ -248,13 +251,16 @@
       ],
       "options": [
         {
-          "text": "Ich habe Zahnschmerzen."
+          "text": "Ich habe Zahnschmerzen.",
+          "zh": "我牙疼。"
         },
         {
-          "text": "Ich habe Halsschmerzen."
+          "text": "Ich habe Halsschmerzen.",
+          "zh": "我嗓子疼。"
         },
         {
-          "text": "Ich habe Kopfschmerzen."
+          "text": "Ich habe Kopfschmerzen.",
+          "zh": "我头疼。"
         }
       ],
       "correct": [
@@ -340,7 +346,7 @@
       "words": [
         {
           "text": "Morgen",
-          "zh": "明天；作名词 Morgen 时表示早晨；明天",
+          "zh": "明天",
           "ipa": "ˈmɔʁɡn̩",
           "audio": {
             "normal": "medien/lernen/4054bbe7525b245bd9c43fc6e5ab789dc8ea5a788a6b67397df4d831c5d44e94.wav"
@@ -349,7 +355,7 @@
         },
         {
           "text": "um",
-          "zh": "在（具体钟点）；大约；在……点（引出具体钟点）",
+          "zh": "在……点（表示具体时间）",
           "ipa": "ʊm",
           "audio": {
             "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
@@ -447,13 +453,16 @@
       ],
       "options": [
         {
-          "text": "Morgen um zehn."
+          "text": "Morgen um zehn.",
+          "zh": "明天 10 点。"
         },
         {
-          "text": "Morgen um neun."
+          "text": "Morgen um neun.",
+          "zh": "明天 9 点。"
         },
         {
-          "text": "Heute um neun."
+          "text": "Heute um neun.",
+          "zh": "今天 9 点。"
         }
       ],
       "correct": [
@@ -582,13 +591,16 @@
       ],
       "options": [
         {
-          "text": "Ab morgen."
+          "text": "Ab morgen.",
+          "zh": "从明天起。"
         },
         {
-          "text": "Seit zwei Tagen."
+          "text": "Seit zwei Tagen.",
+          "zh": "已经两天了。"
         },
         {
-          "text": "Noch zwei Tage."
+          "text": "Noch zwei Tage.",
+          "zh": "还有两天。"
         }
       ],
       "correct": [
@@ -708,13 +720,16 @@
       ],
       "options": [
         {
-          "text": "In der Küche gibt es kein warmes Wasser."
+          "text": "In der Küche gibt es kein warmes Wasser.",
+          "zh": "厨房没有热水。"
         },
         {
-          "text": "Das Fenster im Bad geht nicht auf."
+          "text": "Das Fenster im Bad geht nicht auf.",
+          "zh": "浴室的窗户打不开。"
         },
         {
-          "text": "Im Bad gibt es kein warmes Wasser."
+          "text": "Im Bad gibt es kein warmes Wasser.",
+          "zh": "浴室没有热水。"
         }
       ],
       "correct": [
@@ -905,13 +920,16 @@
       ],
       "options": [
         {
-          "text": "Bis Mittwoch um 16 Uhr."
+          "text": "Bis Mittwoch um 16 Uhr.",
+          "zh": "最迟星期三 16 点。"
         },
         {
-          "text": "Bis Dienstagabend."
+          "text": "Bis Dienstagabend.",
+          "zh": "最迟星期二晚上。"
         },
         {
-          "text": "Bis Donnerstagmorgen."
+          "text": "Bis Donnerstagmorgen.",
+          "zh": "最迟星期四早上。"
         }
       ],
       "correct": [
@@ -1056,13 +1074,16 @@
       ],
       "options": [
         {
-          "text": "Um 12 Uhr."
+          "text": "Um 12 Uhr.",
+          "zh": "12 点。"
         },
         {
-          "text": "Ab 13 Uhr."
+          "text": "Ab 13 Uhr.",
+          "zh": "从 13 点起。"
         },
         {
-          "text": "Um 10 Uhr."
+          "text": "Um 10 Uhr.",
+          "zh": "10 点。"
         }
       ],
       "correct": [
@@ -1191,13 +1212,16 @@
       ],
       "options": [
         {
-          "text": "Sie schreibt einen Brief."
+          "text": "Sie schreibt einen Brief.",
+          "zh": "她写一封信。"
         },
         {
-          "text": "Sie klingelt."
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。"
         },
         {
-          "text": "Sie ruft an."
+          "text": "Sie ruft an.",
+          "zh": "她打电话。"
         }
       ],
       "correct": [
@@ -1349,13 +1373,16 @@
       ],
       "options": [
         {
-          "text": "Mit einem Brief."
+          "text": "Mit einem Brief.",
+          "zh": "写信。"
         },
         {
-          "text": "Im Supermarkt."
+          "text": "Im Supermarkt.",
+          "zh": "去超市。"
         },
         {
-          "text": "Mit einem Anruf."
+          "text": "Mit einem Anruf.",
+          "zh": "打电话。"
         }
       ],
       "correct": [
@@ -1458,13 +1485,16 @@
       ],
       "options": [
         {
-          "text": "Der Termin fällt aus."
+          "text": "Der Termin fällt aus.",
+          "zh": "预约取消了。"
         },
         {
-          "text": "Das Gerät ist weg."
+          "text": "Das Gerät ist weg.",
+          "zh": "设备不见了。"
         },
         {
-          "text": "Man kann es wieder benutzen."
+          "text": "Man kann es wieder benutzen.",
+          "zh": "设备又能用了。"
         }
       ],
       "correct": [

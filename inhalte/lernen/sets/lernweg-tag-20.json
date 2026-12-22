@@ -116,13 +116,16 @@
       ],
       "options": [
         {
-          "text": "Es schneit."
+          "text": "Es schneit.",
+          "zh": "下雪。"
         },
         {
-          "text": "Regnerisch und windig."
+          "text": "Regnerisch und windig.",
+          "zh": "下雨刮风。"
         },
         {
-          "text": "Sonnig."
+          "text": "Sonnig.",
+          "zh": "晴天。"
         }
       ],
       "correct": [
@@ -291,13 +294,16 @@
       ],
       "options": [
         {
-          "text": "Am Samstagnachmittag."
+          "text": "Am Samstagnachmittag.",
+          "zh": "星期六下午。"
         },
         {
-          "text": "Am Sonntagvormittag."
+          "text": "Am Sonntagvormittag.",
+          "zh": "星期日上午。"
         },
         {
-          "text": "Am Sonntagnachmittag."
+          "text": "Am Sonntagnachmittag.",
+          "zh": "星期日下午。"
         }
       ],
       "correct": [
@@ -424,13 +430,16 @@
       ],
       "options": [
         {
-          "text": "Um 14 Uhr."
+          "text": "Um 14 Uhr.",
+          "zh": "14 点。"
         },
         {
-          "text": "Um 11 Uhr."
+          "text": "Um 11 Uhr.",
+          "zh": "11 点。"
         },
         {
-          "text": "Um 9 Uhr."
+          "text": "Um 9 Uhr.",
+          "zh": "9 点。"
         }
       ],
       "correct": [
@@ -532,13 +541,16 @@
       ],
       "options": [
         {
-          "text": "Der Tag."
+          "text": "Der Tag.",
+          "zh": "日期。"
         },
         {
-          "text": "Das Ziel."
+          "text": "Das Ziel.",
+          "zh": "目的地。"
         },
         {
-          "text": "Die Uhrzeit."
+          "text": "Die Uhrzeit.",
+          "zh": "时间。"
         }
       ],
       "correct": [
@@ -675,13 +687,16 @@
       ],
       "options": [
         {
-          "text": "Am Museum."
+          "text": "Am Museum.",
+          "zh": "在博物馆那儿。"
         },
         {
-          "text": "Vor dem Rathaus."
+          "text": "Vor dem Rathaus.",
+          "zh": "在市政厅前。"
         },
         {
-          "text": "Im Park."
+          "text": "Im Park.",
+          "zh": "在公园里。"
         }
       ],
       "correct": [
@@ -779,13 +794,16 @@
       ],
       "options": [
         {
-          "text": "Es schneit."
+          "text": "Es schneit.",
+          "zh": "下雪。"
         },
         {
-          "text": "Es gibt Wolken, aber keinen Regen."
+          "text": "Es gibt Wolken, aber keinen Regen.",
+          "zh": "有云，但不下雨。"
         },
         {
-          "text": "Es regnet den ganzen Morgen."
+          "text": "Es regnet den ganzen Morgen.",
+          "zh": "整整一上午都下雨。"
         }
       ],
       "correct": [

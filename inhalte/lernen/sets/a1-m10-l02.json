@@ -106,7 +106,8 @@
           "label": "Name",
           "answers": [
             "Ben Kunz"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Gegenstand",
@@ -115,13 +116,15 @@
             "ein Rucksack",
             "roter Rucksack",
             "ein roter Rucksack"
-          ]
+          ],
+          "zh": "物品"
         },
         {
           "label": "Farbe",
           "answers": [
             "rot"
-          ]
+          ],
+          "zh": "颜色"
         },
         {
           "label": "Buslinie",
@@ -129,7 +132,8 @@
             "3",
             "Linie 3",
             "Bus 3"
-          ]
+          ],
+          "zh": "公交线路"
         }
       ],
       "criteria": [
@@ -241,27 +245,31 @@
           "label": "Name",
           "answers": [
             "Kim Wolf"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Gegenstand",
           "answers": [
             "Tasche",
             "eine Tasche"
-          ]
+          ],
+          "zh": "物品"
         },
         {
           "label": "Farbe",
           "answers": [
             "schwarz"
-          ]
+          ],
+          "zh": "颜色"
         },
         {
           "label": "Buslinie",
           "answers": [
             "12",
             "Linie 12"
-          ]
+          ],
+          "zh": "公交线路"
         }
       ]
     },
@@ -278,20 +286,23 @@
           "label": "Name",
           "answers": [
             "Eva Lang"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Gegenstand",
           "answers": [
             "Rucksack",
             "einen Rucksack"
-          ]
+          ],
+          "zh": "物品"
         },
         {
           "label": "Farbe",
           "answers": [
             "blau"
-          ]
+          ],
+          "zh": "颜色"
         },
         {
           "label": "Buslinie",
@@ -299,7 +310,8 @@
             "6",
             "Bus 6",
             "Linie 6"
-          ]
+          ],
+          "zh": "公交线路"
         }
       ]
     }

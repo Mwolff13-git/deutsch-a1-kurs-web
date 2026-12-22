@@ -123,13 +123,16 @@
       ],
       "options": [
         {
-          "text": "Sonntag um 15:30 Uhr."
+          "text": "Sonntag um 15:30 Uhr.",
+          "zh": "星期日 15 点半。"
         },
         {
-          "text": "Sonntag um 16 Uhr."
+          "text": "Sonntag um 16 Uhr.",
+          "zh": "星期日 16 点。"
         },
         {
-          "text": "Samstag um 16 Uhr."
+          "text": "Samstag um 16 Uhr.",
+          "zh": "星期六 16 点。"
         }
       ],
       "correct": [
@@ -277,13 +280,16 @@
       ],
       "options": [
         {
-          "text": "Sie trifft sich am Tor."
+          "text": "Sie trifft sich am Tor.",
+          "zh": "他们在大门口见面。"
         },
         {
-          "text": "Sie bleibt zu Hause."
+          "text": "Sie bleibt zu Hause.",
+          "zh": "他们待在家里。"
         },
         {
-          "text": "Sie geht zum See."
+          "text": "Sie geht zum See.",
+          "zh": "他们去湖边。"
         }
       ],
       "correct": [
@@ -406,13 +412,16 @@
       ],
       "options": [
         {
-          "text": "Komm Samstag um sieben zu mir!"
+          "text": "Komm Samstag um sieben zu mir!",
+          "zh": "星期六 7 点来我这儿吧！"
         },
         {
-          "text": "Gehen wir am Sonntag ins Kino?"
+          "text": "Gehen wir am Sonntag ins Kino?",
+          "zh": "我们星期日去看电影好吗？"
         },
         {
-          "text": "Treffen wir uns Samstag um fünf?"
+          "text": "Treffen wir uns Samstag um fünf?",
+          "zh": "我们星期六 5 点见，好吗？"
         }
       ],
       "correct": [
@@ -547,13 +556,16 @@
       ],
       "options": [
         {
-          "text": "Bis 18 Uhr."
+          "text": "Bis 18 Uhr.",
+          "zh": "到 18 点。"
         },
         {
-          "text": "Bis 17 Uhr."
+          "text": "Bis 17 Uhr.",
+          "zh": "到 17 点。"
         },
         {
-          "text": "Bis 18:30 Uhr."
+          "text": "Bis 18:30 Uhr.",
+          "zh": "到 18 点半。"
         }
       ],
       "correct": [
@@ -687,13 +699,16 @@
       ],
       "options": [
         {
-          "text": "Eine Antwort ankreuzen."
+          "text": "Eine Antwort ankreuzen.",
+          "zh": "勾选一个答案。"
         },
         {
-          "text": "Eine Nachricht schreiben."
+          "text": "Eine Nachricht schreiben.",
+          "zh": "写一条消息。"
         },
         {
-          "text": "Die Antworten lesen."
+          "text": "Die Antworten lesen.",
+          "zh": "阅读选项。"
         }
       ],
       "correct": [
@@ -791,13 +806,16 @@
       ],
       "options": [
         {
-          "text": "Sie wählen eine Antwort und markieren sie."
+          "text": "Sie wählen eine Antwort und markieren sie.",
+          "zh": "选一个答案并标记出来。"
         },
         {
-          "text": "Sie sprechen alle Antworten laut."
+          "text": "Sie sprechen alle Antworten laut.",
+          "zh": "大声说出所有答案。"
         },
         {
-          "text": "Sie schreiben einen Brief."
+          "text": "Sie schreiben einen Brief.",
+          "zh": "写一封信。"
         }
       ],
       "correct": [

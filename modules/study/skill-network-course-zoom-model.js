@@ -56,11 +56,13 @@ export function zoomPath(tree,ids){
  }
  return path;
 }
+// Authored Chinese content labels take precedence over generic topic/position labels.
+export const entryChineseTitle=(entry,fallback='')=>entry.zh?.trim()||entry.titleZh?.trim()||fallback;
 export function entriesInZoom(node,entries){
  if(!node.set||!node.range||entries.length!==node.set.count)throw Error('Invalid course ranges');
  return entries.slice(...node.range).map((e,i)=>({
    id:entryKey(node.set.id,e.id),type:'entry',index:node.range[0]+i+1,
-   href:directEntryHref(node.set,e),title:[e.prompt,e.zh||'第 '+(node.range[0]+i+1)+' 项']
+   href:directEntryHref(node.set,e),title:[e.prompt,entryChineseTitle(e,'第 '+(node.range[0]+i+1)+' 项')]
  }));
 }
 export function zoomBranch(network,picked,view){

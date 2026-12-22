@@ -104,7 +104,7 @@
         },
         {
           "text": "an",
-          "zh": "在……边；到……边；在；到（某个地点）",
+          "zh": "可分动词 angeben 的前缀；gibt … an 意为“指出”",
           "ipa": "an",
           "audio": {
             "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
@@ -122,13 +122,16 @@
       "zh": "注意时间、星期或日期。",
       "options": [
         {
-          "text": "Um zwölf Uhr."
+          "text": "Um zwölf Uhr.",
+          "zh": "12 点。"
         },
         {
-          "text": "Um neun Uhr."
+          "text": "Um neun Uhr.",
+          "zh": "9 点。"
         },
         {
-          "text": "Um siebzehn Uhr."
+          "text": "Um siebzehn Uhr.",
+          "zh": "17 点。"
         }
       ],
       "correct": [
@@ -272,13 +275,16 @@
       "zh": "注意问题问的事物或行为。",
       "options": [
         {
-          "text": "Das Essen."
+          "text": "Das Essen.",
+          "zh": "吃饭。"
         },
         {
-          "text": "Beides gleichzeitig."
+          "text": "Beides gleichzeitig.",
+          "zh": "两件事同时发生。"
         },
         {
-          "text": "Der Anruf."
+          "text": "Der Anruf.",
+          "zh": "打电话。"
         }
       ],
       "correct": [
@@ -379,13 +385,16 @@
       "zh": "选出符合原话的陈述。",
       "options": [
         {
-          "text": "Zimmer B."
+          "text": "Zimmer B.",
+          "zh": "B 房间。"
         },
         {
-          "text": "Zimmer A."
+          "text": "Zimmer A.",
+          "zh": "A 房间。"
         },
         {
-          "text": "Keines."
+          "text": "Keines.",
+          "zh": "都不合适。"
         }
       ],
       "correct": [
@@ -479,23 +488,26 @@
       "id": "d21-transfer-audio-quiz",
       "type": "choice",
       "prompt": "Wie lange dauert der Kurs?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "课程持续多久？",
       "options": [
         {
-          "text": "Zwei Stunden."
+          "text": "Zwei Stunden.",
+          "zh": "两个小时。"
         },
         {
-          "text": "Eine Minute."
+          "text": "Eine Minute.",
+          "zh": "一分钟。"
         },
         {
-          "text": "Eine Stunde."
+          "text": "Eine Stunde.",
+          "zh": "一个小时。"
         }
       ],
       "correct": [
         2
       ],
       "sourceType": "lernweg-hoeren",
-      "helpZh": "注意时间、星期或日期。",
+      "helpZh": "请阅读文字，选择课程的时长。",
       "feedback": {
         "de": "Die Ansage nennt eine Stunde, keine Startzeit.",
         "zh": "广播说的是时长一小时，不是几点开始。"

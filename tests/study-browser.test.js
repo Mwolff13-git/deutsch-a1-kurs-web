@@ -59,7 +59,7 @@ try{
   listening??=s.area==='lernweg'&&payload.entries.find(x=>x.type==='listen'&&x.options&&x.audio)?[s,payload.entries.find(x=>x.type==='listen'&&x.options&&x.audio)]:undefined;
   if(ordinary&&listening)break;
  }
- const move=async([s,e])=>{await ev('location.hash='+JSON.stringify('#'+s.area+'/'+s.id+'/'+e.id));await eventually("document.querySelector('.phrase')?.textContent.trim()==="+JSON.stringify(e.prompt),'open entry '+e.id);};
+ const move=async([s,e])=>{await ev('location.hash='+JSON.stringify('#'+s.area+'/'+s.id+'/'+e.id));await eventually("(()=>{const prompt=document.querySelector('.phrase')?.cloneNode(true);if(!prompt)return '';prompt.querySelectorAll('.study-word-tip').forEach(tip=>tip.remove());return prompt.textContent.trim();})()==="+JSON.stringify(e.prompt),'open entry '+e.id);};
  // Regular tasks keep optional Chinese directions collapsed and free of solutions.
  const readFinder=async(setId,entryId)=>{
    const set=data.find(s=>s.id===setId);
@@ -86,6 +86,20 @@ try{
  const clickLabel=str=>ev('Array.from(document.querySelectorAll("button")).find(b=>b.textContent.startsWith('+JSON.stringify(str)+')).click()');
  await clickLabel(wrong);assert.equal(await ev("document.querySelector('.feedback').textContent.includes('Noch nicht')"),true);
  await clickLabel(right);assert.equal(await ev("document.querySelector('.feedback').textContent.startsWith('Richtig')"),true);
+ // A wrong date choice receives its own bilingual hint, not the solution.
+ const dateHint=await readFinder('lernweg-tag-05','d05-redaktion-01-quiz');
+ await move(dateHint);
+ assert.equal(await ev("!!document.querySelector('.study-option-feedback')"),false);
+ await clickLabel('Am 5. Juli.');
+ const hint=await ev("document.querySelector('.study-option-feedback').textContent");
+ assert.match(hint,/vertauscht.*弄反了/);
+ assert.doesNotMatch(hint,/\bMai\b|五月|5\s*月/);
+ const answerDisclosure="Array.from(document.querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent.startsWith('Lösung ansehen'))";
+ assert.equal(await ev("("+answerDisclosure+").open"),false);
+ await ev("("+answerDisclosure+").querySelector('summary').click()");
+ assert.equal(await ev("("+answerDisclosure+").open"),true);
+ assert.equal(await ev("("+answerDisclosure+").querySelector('.study-answer').innerText"),'Am 7. Mai.');
+ console.log('PASS Chromium 320px: wrong-answer hint stays bilingual and explicit reveal opens the answer.');
  await move(listening);const [__,hear]=listening;
  const locked=()=>ev('Array.from(document.querySelectorAll("button")).find(b=>b.textContent.startsWith('+JSON.stringify(hear.options[0].text)+')).disabled');
  assert.equal(await locked(),true);
@@ -108,6 +122,29 @@ try{
  await eventually("document.querySelector('[data-exam-entry]')",'active exam');
  assert.equal(await ev("document.querySelector('[data-course-nav]').hidden"),true);
  assert.equal(await ev("document.querySelector('.study-word-tip, .study-option-feedback')===null"),true);
+ // Exercise same-document history in the real formal test, without writing
+ // the changed answer to storage until the explicit save.
+ const answerRadio="document.querySelectorAll('[data-exam-entry] input[type=radio]')[1]";
+ const countAnswers="Object.keys(JSON.parse(localStorage.getItem('de-a1.exam-attempts.v1')).current.answers).length";
+ await ev(answerRadio+'.click()');
+ await eventually("Array.from(document.querySelectorAll('[role=status]')).some(e=>!e.hidden&&e.textContent.startsWith('Änderungen sind noch nicht gespeichert'))",'unsaved exam choice');
+ assert.equal(await ev(countAnswers),0);
+ await ev('history.back()');
+ await eventually("location.hash==='#pruefungen'&&document.querySelector('#inhalt a')?.getAttribute('href')==="+JSON.stringify('#ueben/'+model.id),'browser Back remains shielded');
+ await ev('history.forward()');
+ await eventually(answerRadio+'?.checked','browser Forward restores the same unsaved choice');
+ assert.equal(await ev(countAnswers),0);
+ await clickLabel('Prüfung pausieren');
+ await eventually("Array.from(document.querySelectorAll('[role=status]')).some(e=>e.textContent.startsWith('Speichere oder verwirf'))",'dirty exam cannot be paused');
+ await clickLabel('Änderungen verwerfen');
+ assert.equal(await ev(answerRadio+'.checked'),false);
+ await ev(answerRadio+'.click()');
+ await clickLabel('Antwort speichern');
+ await eventually(countAnswers+'===1 && '+answerRadio+'?.checked && Array.from(document.querySelectorAll("[role=status]")).some(e=>!e.hidden&&e.textContent.startsWith("Antwort gespeichert."))','explicit save stores the exam answer');
+ await clickLabel('Prüfung pausieren');
+ await eventually("Array.from(document.querySelectorAll('button')).some(b=>b.textContent.startsWith('Prüfung fortsetzen'))",'clean exam can pause');
+ await clickLabel('Prüfung fortsetzen');
+ await eventually(answerRadio+'?.checked','resuming shows the submitted selection');
  for(const hash of ['#start','#fortschritt','#modul/hoeren','#pruefungen']){
    await ev('location.hash='+JSON.stringify(hash));
    await eventually("document.querySelector('#inhalt a')?.getAttribute('href')==="+JSON.stringify('#ueben/'+model.id),'protected '+hash);
@@ -175,8 +212,31 @@ try{
  await call('Page.navigate',{url:home});
  await eventually("document.querySelectorAll('.course-module-grid a').length===6",'all six module doors');
  assert.equal(await ev("document.documentElement.scrollWidth"),320);
- assert.equal(await ev("document.querySelectorAll('[data-course-nav] a').length"),4);
- assert.equal(await ev("Math.min(...Array.from(document.querySelectorAll('[data-course-nav] a'),a=>a.getBoundingClientRect().height))>=44"),true);
+ // Navigation remains legible and keeps its one-row touch targets.
+ for(const width of [320,390]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:2,mobile:true});
+   await eventually('innerWidth==='+width,'navigation viewport '+width);
+   const nav=await ev(`Array.from(document.querySelectorAll('[data-course-nav] a'),a=>{
+     const {x,y,width,height,right}=a.getBoundingClientRect();
+     const labels=Array.from(a.querySelectorAll('span[lang]'),label=>{
+       const r=label.getBoundingClientRect(),style=getComputedStyle(label);
+       return {lang:label.lang,size:parseFloat(style.fontSize),lines:r.height/parseFloat(style.lineHeight),inside:r.x>=x-.1&&r.right<=right+.1};
+     });
+     return {x,y,width,height,right,labels};
+   })`);
+   assert.equal(nav.length,4,width+'px: four navigation targets');
+   assert.equal(await ev('document.documentElement.scrollWidth'),width);
+   for(const [i,item] of nav.entries()){
+     assert.ok(item.width>=44&&item.height>=44,width+'px: touch target');
+     assert.ok(item.x>=0&&item.right<=width+.1&&Math.abs(item.y-nav[0].y)<.1,width+'px: one row inside viewport');
+     if(i)assert.ok(item.x>=nav[i-1].right-.1,width+'px: no overlap');
+     assert.deepEqual(item.labels.map(label=>label.lang),['de','zh-Hans']);
+     assert.ok(item.labels.every(label=>label.lines<=1.1&&label.inside),width+'px: both captions fit on one line each');
+     assert.ok(item.labels[1].size>=14,width+'px: Chinese caption is at least 14 CSS px');
+   }
+ }
+ await call('Emulation.setDeviceMetricsOverride',{width:320,height:800,deviceScaleFactor:2,mobile:true});
+ await eventually('innerWidth===320','restore 320px');
  await tap('.course-module-grid a[href="#modul/hoeren"]');
  await eventually("location.hash==='#modul/hoeren'&&document.querySelectorAll('.study-module').length>1",'filtered listening module');
  await call('Page.navigate',{url:home+'#start'});
@@ -235,6 +295,84 @@ try{
  await tap('#zoom-courses');
  await eventually("document.querySelector('#zoom-courses').getAttribute('aria-expanded')==='true'",'list is an explicit option');
  console.log('PASS Chromium 320px: resume opens a course activity, graph above details, single-row touch toolbar, zoom/reset, list only on request.');
+
+ // R4: a real long result on the graph remains readable without leaving its node.
+ const fullNameId=JSON.stringify(['lernweg-tag-01','d01-web-write']);
+ const longTitle=JSON.parse(await fs.readFile(path.join(dir,'inhalte/lernen/lernnetz-suche.json'),'utf8')).find(x=>x.id===fullNameId).title;
+ const info='[data-map-name-trigger='+JSON.stringify(fullNameId)+']';
+ const longNode='[data-map-course-node='+JSON.stringify(fullNameId)+']';
+ const esc=async()=>{
+   const event={key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27};
+   await call('Input.dispatchKeyEvent',{type:'rawKeyDown',...event});
+   await call('Input.dispatchKeyEvent',{type:'keyUp',...event});
+ };
+ const selector=s=>'document.querySelector('+JSON.stringify(s)+')';
+ for(const width of [320,390]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:2,mobile:true});
+   await eventually('innerWidth==='+width,'full title viewport '+width);
+   await ev("document.dispatchEvent(new CustomEvent('lernnetz:focus-target',{detail:'lernweg-tag-01/d01-web-write'}))");
+   await eventually('!!'+selector(info),'long label shortened and independent title button in actual graph at '+width);
+   assert.equal(await ev('('+selector(info)+'.querySelector("rect").getBoundingClientRect().width>=43.9)'),true);
+   const zoomBefore=await ev("document.querySelector('#graph-zoom-level').textContent");
+   const depthBefore=Number(await ev("document.querySelector('#zoom-course').dataset.zoomLevel"));
+   const routeBefore=await ev('location.href');
+   await tap(info);
+   await eventually("!!document.querySelector('.course-map-name-panel')",'touch opens title, no navigation');
+   assert.equal(await ev('location.href'),routeBefore);
+   assert.equal(await ev("document.querySelector('#graph-zoom-level').textContent"),zoomBefore);
+   assert.deepEqual(await ev("Array.from(document.querySelectorAll('.course-map-name-panel p span'),e=>[e.lang,e.textContent])"),[['de',longTitle[0]],['zh-Hans',longTitle[1]]]);
+   const panel=await ev("(()=>{const p=document.querySelector('.course-map-name-panel').getBoundingClientRect();return {left:p.left,right:p.right};})()");
+   assert.ok(panel.left>=0&&panel.right<=width);
+   await esc();
+   await eventually("!document.querySelector('.course-map-name-panel')",'Escape closes only title');
+   assert.equal(await ev("document.activeElement.getAttribute('data-map-name-trigger')"),fullNameId);
+   assert.equal(await ev("document.querySelector('#graph-zoom-level').textContent"),zoomBefore);
+   const enter={key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13};
+   await call('Input.dispatchKeyEvent',{type:'rawKeyDown',...enter});
+   await call('Input.dispatchKeyEvent',{type:'keyUp',...enter});
+   await eventually("!!document.querySelector('.course-map-name-panel')",'focused title trigger is keyboard-operable');
+   await esc();
+   await eventually("!document.querySelector('.course-map-name-panel')",'keyboard title closes independently');
+   await ev(selector(longNode)+'.focus({preventScroll:true})');
+   await esc();
+   await eventually("Number(document.querySelector('#zoom-course').dataset.zoomLevel)==="+(depthBefore-1),'Escape returns exactly one graph zoom step');
+   assert.equal(await ev("document.activeElement.getAttribute('data-map-course-node')"),'page-4');
+   assert.ok(await ev("document.querySelector('#graph-zoom-level [lang=zh-Hans]').textContent.length>0"));
+   await tap('#zoom-courses');
+   await eventually("!document.querySelector('#zoom-course').hidden",'list toggle after keyboard back');
+   assert.equal(await ev("document.querySelector('#zoom-courses [lang=zh-Hans]').textContent"),'返回学习网络');
+   assert.ok(await ev("document.querySelector('.zoom-course-status[role=status] [lang=zh-Hans]').textContent.length>0"));
+   await tap('#zoom-courses');
+   await eventually("document.querySelector('#zoom-course').hidden",'back to map');
+   assert.equal(await ev("document.querySelector('#zoom-courses [lang=zh-Hans]').textContent"),'分支列表');
+   // Primary tap still opens a real course route, independently of the title control.
+   if(width===390){
+     await ev("document.dispatchEvent(new CustomEvent('lernnetz:focus-target',{detail:'lernweg-tag-01/d01-web-write'}))");
+     await eventually('!!'+selector(longNode),'return to long exercise node');
+     await ev(selector(longNode)+'.querySelector("circle").scrollIntoView({block:"center"})');
+     const {x,y}=await ev('(()=>{const r='+selector(longNode)+'.querySelector("circle").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+     await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+     await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+     await eventually("location.hash==='#lernweg/lernweg-tag-01/d01-web-write'",'primary map node opens original activity');
+   }
+ }
+ console.log('PASS Chromium 320/390px: separate full map title by touch, scoped Escape and focus restoration, bilingual mode/status, original activity route.');
+ await call('Page.navigate',{url:home+'faehigkeiten-baum.html#alle-kursinhalte/module-wege'});
+ const catalogGroup='#alle-kursinhalte [data-course-group="unterwegs"]';
+ const catalogSet=catalogGroup+' [data-course-set="module-wege"]';
+ const catalogQuery=catalogGroup+' input[type="search"]';
+ await eventually('!!'+selector(catalogSet+' select'),'loaded topic catalog filter');
+ await ev('(()=>{const i='+selector(catalogQuery)+';i.value="Wege";i.dispatchEvent(new Event("input"));})()');
+ await eventually('!!'+selector(catalogSet+' select'),'topic filters remain reachable after group search');
+ await ev('(()=>{const s='+selector(catalogSet+' select')+';s.value="listen";s.dispatchEvent(new Event("change"));})()');
+ const filtered=catalogSet+' a[data-course-entry]';
+ assert.equal(await ev(selector(filtered)+'.hash'),'#ueben/module-wege/wege-hear');
+ await tap(filtered);
+ await eventually("location.hash==='#ueben/module-wege/wege-hear'",'catalog filtered activity');
+ await ev('history.back()');
+ await eventually('('+selector(catalogQuery)+'?.value==="Wege"&&'+selector(catalogSet+' select')+'?.value==="listen")','catalog search and type on browser Back');
+ assert.equal(await ev(selector(filtered)+'.hash'),'#ueben/module-wege/wege-hear');
+ console.log('PASS Chromium: topic catalogue preserves group query and choice of exercise type on Back.');
  assert.equal(await ev('window.mediaRequests'),0);assert.deepEqual(errors,[]);
  console.log('PASS Edge 320px: catalogue/routing, inline ZH/IPA, persisted progress, wrong/correct options, real WAV stop/complete gating; no microphone or JS errors.');
 }finally{try{ws?.close();}catch{}child.kill();server.close();}

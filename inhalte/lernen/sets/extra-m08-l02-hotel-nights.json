@@ -35,7 +35,9 @@
       "feedback": {
         "de": "Vom 18. bis 21. Mai gibt es drei Nächte.",
         "zh": "5月18日入住、21日退房，一共住三晚。"
-      }
+      },
+      "passage": "Erfundene Buchung:\nAnreise: 18. Mai.\nAbreise: 21. Mai.",
+      "passageZh": "虚构的预订：\n入住：5月18日。\n退房：5月21日。"
     },
     {
       "id": "extra-m08-l02-hotel-nights-2",
@@ -67,7 +69,9 @@
       "feedback": {
         "de": "Vom 30. April bis zum 1. Mai ist es eine Nacht.",
         "zh": "4月30日入住，5月1日退房，住一晚。"
-      }
+      },
+      "passage": "Erfundene Buchung:\nAnreise: 30. April.\nAbreise: 1. Mai.",
+      "passageZh": "虚构的预订：\n入住：4月30日。\n退房：5月1日。"
     }
   ]
 }

@@ -117,13 +117,16 @@
       ],
       "options": [
         {
-          "text": "Sie geht rechts."
+          "text": "Sie geht rechts.",
+          "zh": "向右走。"
         },
         {
-          "text": "Sie geht links."
+          "text": "Sie geht links.",
+          "zh": "向左走。"
         },
         {
-          "text": "Sie geht geradeaus."
+          "text": "Sie geht geradeaus.",
+          "zh": "直走。"
         }
       ],
       "correct": [
@@ -225,13 +228,16 @@
       ],
       "options": [
         {
-          "text": "Neben der Apotheke."
+          "text": "Neben der Apotheke.",
+          "zh": "在药店旁边。"
         },
         {
-          "text": "Im Rathaus."
+          "text": "Im Rathaus.",
+          "zh": "在市政厅里。"
         },
         {
-          "text": "Rechts neben der Ampel."
+          "text": "Rechts neben der Ampel.",
+          "zh": "就在红绿灯右边。"
         }
       ],
       "correct": [
@@ -343,13 +349,16 @@
       ],
       "options": [
         {
-          "text": "Die Apotheke."
+          "text": "Die Apotheke.",
+          "zh": "药店。"
         },
         {
-          "text": "Die Bank."
+          "text": "Die Bank.",
+          "zh": "银行。"
         },
         {
-          "text": "Die Post."
+          "text": "Die Post.",
+          "zh": "邮局。"
         }
       ],
       "correct": [
@@ -426,7 +435,7 @@
         "normal": "medien/lernen/3da19282d006ba80ac0ff059454acdfabb9de99149edc1b981e65c4c2d5b1147.wav",
         "slow": "medien/lernen/d22deaa73cc00438439b03fded5a389526f58288f355317265c205992df66e7b.wav"
       },
-      "ipa": "diː ˈhaltɛʃtˌɛlə",
+      "ipa": "diː ˈhaltəˌʃtɛlə",
       "sourceType": "lernweg-karte",
       "help": "Die Haltestelle ist vor der Schule.",
       "helpZh": "站点在学校前面。"
@@ -489,13 +498,16 @@
       ],
       "options": [
         {
-          "text": "Linie vier."
+          "text": "Linie vier.",
+          "zh": "4 路。"
         },
         {
-          "text": "Linie acht."
+          "text": "Linie acht.",
+          "zh": "8 路。"
         },
         {
-          "text": "Linie zehn."
+          "text": "Linie zehn.",
+          "zh": "10 路。"
         }
       ],
       "correct": [
@@ -739,13 +751,16 @@
       ],
       "options": [
         {
-          "text": "Um 8:25 Uhr."
+          "text": "Um 8:25 Uhr.",
+          "zh": "8 点 25 分。"
         },
         {
-          "text": "Um 8:30 Uhr."
+          "text": "Um 8:30 Uhr.",
+          "zh": "8 点半。"
         },
         {
-          "text": "Um 8:10 Uhr."
+          "text": "Um 8:10 Uhr.",
+          "zh": "8 点 10 分。"
         }
       ],
       "correct": [
@@ -898,13 +913,16 @@
       ],
       "options": [
         {
-          "text": "Am Nordbad."
+          "text": "Am Nordbad.",
+          "zh": "在 Nordbad 站。"
         },
         {
-          "text": "Am Markt."
+          "text": "Am Markt.",
+          "zh": "在 Markt 站。"
         },
         {
-          "text": "Am Rathaus."
+          "text": "Am Rathaus.",
+          "zh": "在 Rathaus 站。"
         }
       ],
       "correct": [

@@ -112,14 +112,16 @@
           "answers": [
             "Yue Shen",
             "Shen, Yue"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Reiseziel",
           "answers": [
             "Lübeck",
             "Luebeck"
-          ]
+          ],
+          "zh": "目的地"
         },
         {
           "label": "Personen",
@@ -127,7 +129,8 @@
             "2",
             "zwei",
             "2 Personen"
-          ]
+          ],
+          "zh": "人数"
         },
         {
           "label": "Hinfahrt",
@@ -137,7 +140,8 @@
             "12.05",
             "12.5.",
             "12.5"
-          ]
+          ],
+          "zh": "去程"
         },
         {
           "label": "Rückfahrt",
@@ -147,7 +151,8 @@
             "14.05",
             "14.5.",
             "14.5"
-          ]
+          ],
+          "zh": "返程"
         }
       ],
       "criteria": [
@@ -259,34 +264,39 @@
           "label": "Name",
           "answers": [
             "Dina Lang"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Reiseziel",
           "answers": [
             "Bremen"
-          ]
+          ],
+          "zh": "目的地"
         },
         {
           "label": "Personen",
           "answers": [
             "1",
             "eine Person"
-          ]
+          ],
+          "zh": "人数"
         },
         {
           "label": "Hinfahrt",
           "answers": [
             "03.07.",
             "3. Juli"
-          ]
+          ],
+          "zh": "去程"
         },
         {
           "label": "Rückfahrt",
           "answers": [
             "06.07.",
             "6. Juli"
-          ]
+          ],
+          "zh": "返程"
         }
       ]
     },
@@ -303,34 +313,39 @@
           "label": "Name",
           "answers": [
             "Filip Wolf"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Reiseziel",
           "answers": [
             "Erfurt"
-          ]
+          ],
+          "zh": "目的地"
         },
         {
           "label": "Personen",
           "answers": [
             "3",
             "drei"
-          ]
+          ],
+          "zh": "人数"
         },
         {
           "label": "Hinfahrt",
           "answers": [
             "08.06.",
             "8. Juni"
-          ]
+          ],
+          "zh": "去程"
         },
         {
           "label": "Rückfahrt",
           "answers": [
             "11.06.",
             "11. Juni"
-          ]
+          ],
+          "zh": "返程"
         }
       ]
     }

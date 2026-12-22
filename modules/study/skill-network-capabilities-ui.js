@@ -2,7 +2,8 @@ import {readJSON} from './assets.js';
 import {canOpenNetworkTarget} from './exam-network-policy.js';
 import {capabilityById, capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js?v=netz35';
 import {createLearningProgress, learningResult} from './learning-progress-v2.js?v=netz35';
-import {canon, validateCatalogue} from './model.js';
+import {validateCatalogue} from './model.js';
+import {searchAlias} from './skill-network-search.js';
 import {createNetwork} from './skill-network-model.js?v=netz16-sectors1';
 import {statusLabel} from './skill-network-progress.js';
 import {capabilityHref, capabilityConclusionVariants, capabilityTarget, sequenceNextStep, sequenceTaskHref} from './learning-sequence-navigation.js';
@@ -36,14 +37,14 @@ export function parseCapabilityHash(hash) {
 }
 
 export function findCapabilities(query, limit = 6) {
-  const normalized = canon(query);
+  const normalized = searchAlias(query);
   if (!normalized) return {count: 0, items: []};
   const terms = normalized.split(' ');
   const ranked = [];
   for (const ability of learningCapabilities) {
-    const titles = ability.title.map(canon);
-    const keywords = ability.keywords.flat().map(canon);
-    const words = [...titles, ...keywords, ...ability.goal.map(canon)];
+    const titles = ability.title.map(searchAlias);
+    const keywords = ability.keywords.flat().map(searchAlias);
+    const words = [...titles, ...keywords, ...ability.goal.map(searchAlias)];
     if (!terms.every(term => words.some(word => word.includes(term)))) continue;
     const rank = titles.includes(normalized) ? 0
       : keywords.includes(normalized) ? 1

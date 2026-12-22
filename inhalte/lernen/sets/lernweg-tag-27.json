@@ -143,13 +143,16 @@
       ],
       "options": [
         {
-          "text": "An Kasse zwei."
+          "text": "An Kasse zwei.",
+          "zh": "在 2 号收银台。"
         },
         {
-          "text": "An Kasse eins."
+          "text": "An Kasse eins.",
+          "zh": "在 1 号收银台。"
         },
         {
-          "text": "An Kasse drei."
+          "text": "An Kasse drei.",
+          "zh": "在 3 号收银台。"
         }
       ],
       "correct": [
@@ -292,13 +295,16 @@
       ],
       "options": [
         {
-          "text": "Zur Kasse im ersten Stock."
+          "text": "Zur Kasse im ersten Stock.",
+          "zh": "去地面以上第一层（通常称二楼）的收银台。"
         },
         {
-          "text": "Zum Eingang im Untergeschoss."
+          "text": "Zum Eingang im Untergeschoss.",
+          "zh": "去地下层的入口。"
         },
         {
-          "text": "Zum Service im Erdgeschoss."
+          "text": "Zum Service im Erdgeschoss.",
+          "zh": "去地面层（通常称一楼）的服务台。"
         }
       ],
       "correct": [
@@ -469,13 +475,16 @@
       ],
       "options": [
         {
-          "text": "Bar oder mit Karte."
+          "text": "Bar oder mit Karte.",
+          "zh": "现金或刷卡都可以。"
         },
         {
-          "text": "Bar."
+          "text": "Bar.",
+          "zh": "付现金。"
         },
         {
-          "text": "Nur mit Karte."
+          "text": "Nur mit Karte.",
+          "zh": "只能刷卡。"
         }
       ],
       "correct": [
@@ -605,13 +614,16 @@
       ],
       "options": [
         {
-          "text": "Ein Rad reparieren."
+          "text": "Ein Rad reparieren.",
+          "zh": "修自行车。"
         },
         {
-          "text": "Ein Rad verkaufen."
+          "text": "Ein Rad verkaufen.",
+          "zh": "卖自行车。"
         },
         {
-          "text": "Ein Rad für ihr Kind kaufen."
+          "text": "Ein Rad für ihr Kind kaufen.",
+          "zh": "给孩子买自行车。"
         }
       ],
       "correct": [
@@ -771,13 +783,16 @@
       ],
       "options": [
         {
-          "text": "Nur Anzeige A."
+          "text": "Nur Anzeige A.",
+          "zh": "只有广告 A。"
         },
         {
-          "text": "Nur Anzeige B."
+          "text": "Nur Anzeige B.",
+          "zh": "只有广告 B。"
         },
         {
-          "text": "Beide Anzeigen."
+          "text": "Beide Anzeigen.",
+          "zh": "两则广告都合适。"
         }
       ],
       "correct": [
@@ -898,13 +913,16 @@
       ],
       "options": [
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Am Montag."
+          "text": "Am Montag.",
+          "zh": "星期一。"
         },
         {
-          "text": "Am Dienstag."
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
         }
       ],
       "correct": [

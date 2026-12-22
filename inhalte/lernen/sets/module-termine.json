@@ -82,8 +82,8 @@
     {
       "id": "termine-quarter",
       "type": "listen",
-      "prompt": "Hör die ganze Nachricht. Wähle den Wochentag und gib die Uhrzeit in Ziffern ein.",
-      "zh": "听完留言后，选择星期几，再用数字填写时间。",
+      "prompt": "Hör die ganze Nachricht. Schreib den Wochentag auf und gib die Uhrzeit in Ziffern ein.",
+      "zh": "听完整段留言。写出星期几，再用数字填写时间。",
       "audio": {
         "normal": "medien/lernen/8e3fe92e3dd3b7ac570383a557a513f38ba2b581576979f098b989c3456d76df.wav",
         "slow": "medien/lernen/79f636dae1a672aa57e49153bba3de481c72aac6dca29f7c50b7e29efdf293c4.wav"
@@ -112,6 +112,9 @@
             "14:15 Uhr"
           ]
         }
+      ],
+      "transcript": [
+        "Ihr Termin am Mittwoch bleibt. Sie kommen bitte um Viertel nach zwei am Nachmittag, nicht um zwei Uhr. Der Tag ändert sich nicht."
       ]
     },
     {

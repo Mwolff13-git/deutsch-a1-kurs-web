@@ -71,7 +71,7 @@ export function parseVerbIndex(raw){
 
 let cached;
 export function loadVerbIndex(){
- if(!cached)cached=readReleaseFile(indexURL).then(parseVerbIndex).catch(error=>{cached=null;throw error;});
+ if(!cached)cached=readReleaseFile(indexURL,'json',{recover:false}).then(parseVerbIndex).catch(error=>{cached=null;throw error;});
  return cached;
 }
 export function verbNodes(index,skillId){

@@ -799,8 +799,8 @@
           "text": "Nach Bern.",
           "zh": "寄往伯尔尼。",
           "feedback": {
-            "de": "Bonn und Bern sind zwei verschiedene Städte. Das Ziel ist Bonn.",
-            "zh": "波恩和伯尔尼是两个不同的城市；包裹寄往波恩。"
+            "de": "Bern wird nicht als Ziel genannt. Hör noch einmal auf den Stadtnamen direkt nach „Nein, nach …“.",
+            "zh": "录音里没有说要寄到伯尔尼。再听一遍“Nein, nach …（不，要寄到……）”后面的城市名。"
           }
         },
         {
@@ -955,8 +955,8 @@
           "text": "Ab Dienstag.",
           "zh": "从星期二开始。",
           "feedback": {
-            "de": "Dienstag liegt vor Mittwoch. Abholen ist erst ab Mittwoch möglich.",
-            "zh": "星期二在星期三之前；要到星期三才能取。"
+            "de": "Dienstag ist zu früh. Der Wochentag nach „ab“ ist der erste mögliche Abholtag.",
+            "zh": "星期二太早了。“ab（从……起）”后面的星期几就是最早能取件的那一天。"
           }
         },
         {
@@ -967,8 +967,8 @@
           "text": "Ab Montag.",
           "zh": "从星期一开始。",
           "feedback": {
-            "de": "Montag ist zu früh. Auf der Karte steht „ab Mittwoch“.",
-            "zh": "星期一太早；取件卡上写的是“从星期三起”。"
+            "de": "Montag ist zu früh. Achte darauf, welcher Wochentag auf der Abholkarte nach „ab“ steht.",
+            "zh": "星期一太早了。看看取件卡上“ab（从……起）”后面写的是星期几。"
           }
         }
       ],

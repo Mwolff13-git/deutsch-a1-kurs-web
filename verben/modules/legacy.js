@@ -27,24 +27,67 @@ const personZh=['我','你','他／她／它','我们','你们','他们／她们
 const topicZh={'Regelmäßige Verben':'规则动词','Unregelmäßige Verben':'不规则动词','Aussagesatz':'陈述句','Ja/Nein-Frage':'一般疑问句','W-Frage':'特殊疑问句','Verneinung':'否定','Modalverben':'情态动词','Höfliche Wünsche':'礼貌表达愿望'};
 let tab='learn',idx=0,qidx=0,testIndex=0,score=0,answered=false,selected=[],testQuestions=[],testMistakes=[];
 let practiceIndex=0,practiceCorrect=0,practiceWrong=[],practiceFinished=false;let practiceHistory={attempts:0,best:0};let saved={},mistakes={},successes={};let orderRound=0,conjPerson=0,conjIndex=0;try{saved=JSON.parse(window.A1CourseVerbsStorage.getItem('a1-verben-v2')||'{}')||{};mistakes=JSON.parse(window.A1CourseVerbsStorage.getItem('a1-verben-errors-v3')||'{}')||{};practiceHistory=JSON.parse(window.A1CourseVerbsStorage.getItem('a1-grammar-history-v1')||'{"attempts":0,"best":0}')||{attempts:0,best:0};successes=JSON.parse(window.A1CourseVerbsStorage.getItem('a1-verben-success-v1')||'{}')||{}}catch(e){};
-function save(){try{window.A1CourseVerbsStorage.setItem('a1-verben-v2',JSON.stringify(saved));window.A1CourseVerbsStorage.setItem('a1-verben-errors-v3',JSON.stringify(mistakes));window.A1CourseVerbsStorage.setItem('a1-grammar-history-v1',JSON.stringify(practiceHistory));window.A1CourseVerbsStorage.setItem('a1-verben-success-v1',JSON.stringify(successes))}catch(e){}}
+const storage=window.A1CourseVerbsStorage;
+const legacyEntries=(mastered,errors,grammar,success)=>[
+ ['a1-verben-v2',JSON.stringify(mastered)],['a1-verben-errors-v3',JSON.stringify(errors)],
+ ['a1-grammar-history-v1',JSON.stringify(grammar)],['a1-verben-success-v1',JSON.stringify(success)]
+];
+function save(){return storage.save('legacy',legacyEntries(saved,mistakes,practiceHistory,successes));}
 function recordAnswer(name,ok){if(ok){successes[name]=(successes[name]||0)+1;mistakes[name]=Math.max(0,(mistakes[name]||0)-1)}else{mistakes[name]=(mistakes[name]||0)+1;successes[name]=0}save()}
 function safeCount(x){return Object.values(x).reduce((a,b)=>a+(Number(b)||0),0)}
 function zh(t){return `<div class="zh" lang="zh-Hans" ${$('#showZh').checked?'':'hidden'}>${escapeHtml(t)}</div>`}
 const mediaStatus=document.querySelector('#mediaStatus');
 const statusAudio={missing:'音频尚不可用。 · Audio noch nicht verfügbar.',error:'无法播放音频，请重试。 · Audio konnte nicht abgespielt werden.',playing:'正在播放。 · Wiedergabe läuft.',ended:'播放完毕。 · Wiedergabe beendet.'};
 const googlePlayer=window.A1VerbenAudio?.create(window.A1_VERBEN_GOOGLE_AUDIO,{onStatus:state=>{mediaStatus.textContent=statusAudio[state]||'';}});
+// This host owns a single player. Keep the listeners across bfcache restores,
+// but never resume a recording implicitly.
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden)googlePlayer?.stop();});
+window.addEventListener?.('pagehide',()=>googlePlayer?.stop());
 function speak(t){if(!googlePlayer){mediaStatus.textContent=statusAudio.missing;return false;}return googlePlayer.speak(t);}
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const deText=t=>'<span lang="de">'+escapeHtml(t)+'</span>';
+const zhText=t=>'<span lang="zh-Hans">'+escapeHtml(t)+'</span>';
+const bi=(de,cn)=>deText(de)+' · '+zhText(cn);
+const correctCopy=()=>bi('✅ Richtig!','回答正确！');
+const incorrectCopy=()=>bi('❌ Nicht ganz.','暂不正确。');
+const choiceButton=o=>'<button class="option" lang="de" data-value="'+escapeHtml(o)+'">'+escapeHtml(o)+'</button>';
+const formPrompt=p=>deText('Wähle die Verbform zu „'+persons[p]+'“.')+' '+zhText('选择与主语')+' '+deText(persons[p])+' '+zhText('（'+personZh[p]+'）搭配的动词形式。');
 function wordButtons(t){return t.split(/(\s+)/).map(part=>/^\s+$/.test(part)?part:`<button type="button" class="word" lang="de" data-sentence="${escapeHtml(t)}" data-word="${escapeHtml(part.replace(/^[^A-Za-zÄÖÜäöüß]+|[^A-Za-zÄÖÜäöüß]+$/g,''))}">${escapeHtml(part)}</button>`).join('')}
 const wordZh={ich:'我',du:'你',er:'他',sie:'她／他们／您（依语境）',es:'它',wir:'我们',ihr:'你们',bin:'是',bist:'是',ist:'是',sind:'是',seid:'是',habe:'有',hast:'有',hat:'有',haben:'有',heiße:'叫',heißt:'叫',komme:'来自／来',kommst:'来',kommt:'来',wohne:'住',wohnst:'住',wohnt:'住',lerne:'学习',lernst:'学习',lernt:'学习',spreche:'说',sprichst:'说',spricht:'说',sprechen:'说',mache:'做',machst:'做',macht:'做',gehe:'去／走',gehst:'去／走',geht:'去／走',fahre:'乘车／开车',fährst:'乘车／开车',fährt:'乘车／开车',esse:'吃',isst:'吃',essen:'吃',trinke:'喝',trinkst:'喝',trinkt:'喝',kaufe:'买',kaufst:'买',kauft:'买',brauche:'需要',brauchst:'需要',braucht:'需要',möchte:'想要',möchtest:'想要',möchten:'想要',kann:'能／会',kannst:'能／会',können:'能／会',muss:'必须',musst:'必须',müssen:'必须',arbeite:'工作',arbeitest:'工作',arbeitet:'工作',lese:'阅读',liest:'阅读',lesen:'阅读',schreibe:'写',schreibst:'写',schreibt:'写',schreiben:'写',deutsch:'德语',englisch:'英语',china:'中国',wuhan:'武汉',berlin:'柏林',anna:'安娜',ben:'本',müde:'累的',hier:'这里',zu:'到／在',hause:'家',zeit:'时间',hunger:'饥饿',ein:'一个',eine:'一个',buch:'书',wie:'怎样／如何',aus:'来自',morgen:'明天',heute:'今天',in:'在……里',wo:'哪里',zusammen:'一起',langsam:'慢慢地',was:'什么',kaffee:'咖啡',pause:'休息',nach:'向／到',zur:'去……',schule:'学校',jetzt:'现在',mit:'和／乘',dem:'定冠词（第三格）',bus:'公交车',reis:'米饭',wasser:'水',tee:'茶',brot:'面包',obst:'水果',hilfe:'帮助',bezahlen:'付款',helfen:'帮助',arbeiten:'工作',gehen:'走／去',kommen:'来',lernen:'学习',gern:'喜欢',nachricht:'消息',e:'',mail:'邮件',machen:'做',fahren:'乘车／出发',trinken:'喝',kaufen:'买',brauchen:'需要','e-mail':'电子邮件'};
 const wordInSentence={
  'Sie wohnt in Berlin.':{sie:'她'},'Wir sind zu Hause.':{sind:'在',zu:'在（zu Hause = 在家）'},'Du bist hier.':{bist:'在（表示位置）'},'Ich bin müde.':{bin:'是（与 müde 一起表示“累了”）'},'Hast du Hunger?':{hast:'有（Hunger haben = 饿了）',hunger:'饥饿（这里指“饿了”）'},'Ich komme aus China.':{komme:'来自（和 aus 连用）',aus:'从……／来自……'},'Ich mache Kaffee.':{mache:'煮／冲泡'},'Wir machen eine Pause.':{machen:'做（eine Pause machen = 休息一下）'},'Ich gehe nach Hause.':{nach:'往……去（nach Hause = 回家）'},'Gehst du zur Schule?':{zur:'去（zu der 的缩合）'},'Ich fahre mit dem Bus.':{fahre:'乘车',mit:'乘坐',dem:'定冠词（mit 后用第三格）'},'Wir fahren morgen.':{fahren:'出发'},'Wir möchten bezahlen.':{bezahlen:'付钱／结账'},'Liest du gern?':{gern:'喜欢（与 liest 一起表示“喜欢阅读”）'}
 };
 function attachWords(){content.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>{const w=b.dataset.word;if(!w)return;speak(w);const h=content.querySelector('#wordHelp');if(h){h.hidden=false;const k=w.toLocaleLowerCase('de-DE');const translation=wordInSentence[b.dataset.sentence]?.[k]||wordZh[k];h.replaceChildren();const strong=document.createElement('strong');strong.textContent='🔊 '+w;strong.lang='de';h.appendChild(strong);const desc=document.createElement('div');desc.textContent=translation?'中文：'+translation:'中文：请参考完整句子的翻译';h.appendChild(desc);}})}
-function updateHeader(){let n=tab==='home'?0:tab==='grammar'?1:tab==='practice'?Math.min(practiceIndex+1,grammarQuestions.length):tab==='learn'?idx+1:tab==='test'?Math.min(testIndex+1,testQuestions.length):tab==='conj'?conjIndex+1:qidx+1;let max=tab==='home'?verbs.length:tab==='grammar'?1:tab==='practice'?grammarQuestions.length:tab==='test'?testQuestions.length:verbs.length;if(tab==='home')n=verbs.filter(v=>saved[v[0]]).length;$('#counter').textContent=`${n} / ${max}`;$('#taskProgress').setAttribute('aria-valuemax',max);$('#taskProgress').setAttribute('aria-valuenow',n);$('#bar').style.width=(n/max*100)+'%';document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')})}
-function render(){answered=false;updateHeader();if(tab==='home')home();else if(tab==='learn')learn();else if(tab==='conj')conjugate();else if(tab==='gap')gap();else if(tab==='order')order();else if(tab==='grammar')grammar();else if(tab==='practice')practice();else test()}
-function home(){const learned=verbs.filter(v=>saved[v[0]]).length;const difficult=verbs.map(v=>({name:v[0],errors:mistakes[v[0]]||0})).filter(x=>x.errors>0).sort((a,b)=>b.errors-a.errors).slice(0,5);content.innerHTML=`<article class="card"><small>Dein Lernstand · 学习进度</small><h2>欢迎回来！ 👋</h2><p><span class="badge">📖 ${learned} / ${verbs.length} 个动词已学</span> <span class="badge">🎯 ${practiceHistory.best||0} / 12 语法练习最高分</span></p><div class="progress"><div style="width:${learned/verbs.length*100}%"></div></div><p class="hint">先学习动词，再练习变位，最后用小测验检验学习效果。</p><div class="actions"><button class="primary" id="homeLearn">📖 学习</button><button id="homePractice">🎯 语法练习</button><button id="homeTest">🏆 小测验</button></div></article><article class="card"><h3>🔁 Wiederholen · 复习</h3>${difficult.length?difficult.map(x=>`<p class="test-error">${escapeHtml(x.name)} · 错过 ${x.errors} 次</p>`).join(''):'<p>目前没有需要复习的错题。继续加油！</p>'}<button id="homeReview">练习容易出错的动词 →</button></article>`;$('#homeLearn').onclick=()=>{tab='learn';render()};$('#homePractice').onclick=()=>{tab='practice';practiceIndex=0;practiceCorrect=0;practiceWrong=[];practiceFinished=false;render()};$('#homeTest').onclick=()=>{tab='test';startTest();render()};$('#homeReview').onclick=()=>{if(difficult.length){conjIndex=verbs.findIndex(v=>v[0]===difficult[0].name);conjPerson=0}tab='conj';render()}}
+function writeHeader(n,total,mode){
+ const label=$('#counterKind'),p=$('#taskProgress');
+ $('#counter').textContent=n+' / '+total;
+ if(label){
+  label.hidden=mode!=='learned';
+  if(mode==='learned')label.innerHTML=bi('Gelernte Verben','已学动词');
+ }
+ $('#bar').style.width=(total?n/total*100:0)+'%';
+ if(p){
+  p.setAttribute('aria-label',mode==='learned'?'Gelernte Verben · 已学动词':'Aktueller Lern- oder Übungsstand · 当前学习或练习进度');
+  p.setAttribute('aria-valuemax',total);
+  p.setAttribute('aria-valuenow',n);
+  p.setAttribute('aria-valuetext',mode==='learned'?n+' von '+total+' Verben · 已学 '+n+' / '+total+' 个动词':n+' / '+total);
+ }
+}
+function updateHeader(){
+ let n=tab==='home'?0:tab==='grammar'?1:tab==='practice'?Math.min(practiceIndex+1,grammarQuestions.length):tab==='learn'?idx+1:tab==='test'?Math.min(testIndex+1,testQuestions.length):tab==='conj'?conjIndex+1:qidx+1;
+ const max=tab==='home'?verbs.length:tab==='grammar'?1:tab==='practice'?grammarQuestions.length:tab==='test'?testQuestions.length:verbs.length;
+ if(tab==='home')n=verbs.filter(v=>saved[v[0]]).length;
+ writeHeader(n,max,tab==='home'?'learned':'legacy');
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')});
+}
+function render(){
+  answered=false;
+  if(tab==='test'&&!testQuestions.length)startTest();
+  updateHeader();if(tab==='home')home();else if(tab==='learn')learn();else if(tab==='conj')conjugate();else if(tab==='gap')gap();else if(tab==='order')order();else if(tab==='grammar')grammar();else if(tab==='practice')practice();else test();
+  if(['conj','gap','order','test'].includes(tab))content.querySelector('article')?.insertAdjacentHTML('afterbegin',
+    '<p class="hint gv-legacy-scope">'+bi('Auswahl: '+verbs.length+' Verben','动词范围：'+verbs.length+' 个')+'</p>');
+}
+function home(){const learned=verbs.filter(v=>saved[v[0]]).length;const difficult=verbs.map(v=>({name:v[0],errors:mistakes[v[0]]||0})).filter(x=>x.errors>0).sort((a,b)=>b.errors-a.errors).slice(0,5);content.innerHTML=`<article class="card"><small>Dein Lernstand · 学习进度</small><h2>欢迎回来！ 👋</h2><p><span class="badge">📖 ${learned} / ${verbs.length} 个动词已学</span> <span class="badge">🎯 ${practiceHistory.best||0} / 12 语法练习最高分</span></p><div class="progress"><div style="width:${learned/verbs.length*100}%"></div></div><p class="hint">先学习动词，再练习变位，最后用小测验检验学习效果。</p><div class="actions"><button class="primary" id="homeLearn">📖 学习</button><button id="homePractice">🎯 语法练习</button><button id="homeTest">🏆 小测验</button></div></article><article class="card"><h3>🔁 Wiederholen · 复习</h3>${difficult.length?difficult.map(x=>`<p class="test-error">${escapeHtml(x.name)} · 错过 ${x.errors} 次</p>`).join(''):'<p>目前没有需要复习的错题。继续加油！</p>'}<button id="homeReview">练习容易出错的动词 →</button></article>`;$('#homeLearn').onclick=()=>{tab='learn';render()};$('#homePractice').onclick=()=>{tab='practice';practiceIndex=0;practiceCorrect=0;practiceWrong=[];practiceFinished=false;render()};$('#homeTest').onclick=()=>{tab='test';render()};$('#homeReview').onclick=()=>{if(difficult.length){conjIndex=verbs.findIndex(v=>v[0]===difficult[0].name);conjPerson=0}tab='conj';render()}}
 function grammar(){
  const rules=[
  ['1 · Regelmäßige Verben · 规则动词','Bei vielen Verben werden die Endungen -e, -st, -t, -en, -t, -en an den Stamm angehängt.','许多规则动词的现在时词尾依次是 -e、-st、-t、-en、-t、-en。','lernen: ich lerne · du lernst · er lernt · wir lernen'],
@@ -71,20 +114,37 @@ const grammarQuestions=[
  {topic:'Höfliche Wünsche',de:'Ich _____ einen Tee.',cn:'我想要一杯茶。',choices:['möchte','möchtest','möchten'],answer:'möchte',ex:'„Ich möchte ...“ ist eine höfliche Bitte.',zh:'Ich möchte ... 是礼貌表达愿望的常用句型。'},
  {topic:'Unregelmäßige Verben',de:'Du _____ ein Buch.',cn:'你在读一本书。',choices:['lese','liest','lesen'],answer:'liest',ex:'lesen: du liest, er/sie/es liest.',zh:'lesen 的 du 形式为 liest。'}
 ];
+const practicePromptDe={
+  '请选择正确的德语语序。':'Wähle die richtige deutsche Wortstellung.',
+  '请选择正确的德语问句。':'Wähle die richtige deutsche Frage.'
+};
 function practice(){
- if(practiceIndex>=grammarQuestions.length){if(!practiceFinished){practiceHistory.attempts=(practiceHistory.attempts||0)+1;practiceHistory.best=Math.max(practiceHistory.best||0,practiceCorrect);save();practiceFinished=true;}
-  content.innerHTML=`<article class="card"><h2>🎯 语法练习完成！</h2><h2>${practiceCorrect} / ${grammarQuestions.length} 道答对</h2><p>${practiceWrong.length?'建议复习以下内容：':'太棒了！全部答对。'}</p>${practiceWrong.map(x=>`<div class="test-error">${escapeHtml(x)}</div>`).join('')}<button class="primary" id="againGrammar">再练一次 ↻</button></article>`;
+ const total=grammarQuestions.length;
+ if(practiceIndex>=total){
+  if(!practiceFinished){
+   practiceHistory.attempts=(practiceHistory.attempts||0)+1;
+   practiceHistory.best=Math.max(practiceHistory.best||0,practiceCorrect);save();practiceFinished=true;
+  }
+  content.innerHTML=`<article class="card"><h2>${bi('🎯 Grammatiktraining abgeschlossen!','语法练习完成！')}</h2>
+    <p>${bi(practiceCorrect+' / '+total+' richtig',practiceCorrect+' / '+total+' 道答对')}</p>
+    <p>${practiceWrong.length?bi('Diese Antworten kannst du wiederholen:','建议复习以下内容：'):bi('Alles richtig!','太棒了！全部答对。')}</p>
+    ${practiceWrong.map(x=>`<div class="test-error">${bi(x.topic,topicZh[x.topic]||x.topic)}: ${deText(x.answer)}</div>`).join('')}
+    <button class="primary" id="againGrammar">${bi('Noch einmal üben ↻','再练一次')}</button></article>`;
   $('#againGrammar').onclick=()=>{practiceIndex=0;practiceCorrect=0;practiceWrong=[];practiceFinished=false;render()};return;
  }
- const q=grammarQuestions[practiceIndex];
- content.innerHTML=`<article class="card"><small>🎯 ${escapeHtml(topicZh[q.topic]||q.topic)} · 第 ${practiceIndex+1}/${grammarQuestions.length} 题</small><h2>${escapeHtml(q.de)}</h2>${zh(q.cn)}<div class="choices">${q.choices.map((a,i)=>`<button class="option" lang="de" data-choice="${i}">${escapeHtml(a)}</button>`).join('')}</div><div id="feedback" aria-live="polite"></div></article><button id="nextGrammar" class="primary" hidden>${practiceIndex===grammarQuestions.length-1?'查看结果 →':'下一题 →'}</button>`;
+ const q=grammarQuestions[practiceIndex], n=practiceIndex+1;
+ const prompt=Object.prototype.hasOwnProperty.call(practicePromptDe,q.de)?bi(practicePromptDe[q.de],q.de):deText(q.de);
+ content.innerHTML=`<article class="card"><small>${bi(q.topic+' · Frage '+n+'/'+total,(topicZh[q.topic]||q.topic)+' · 第 '+n+'/'+total+' 题')}</small>
+   <h2>${prompt}</h2>${zh(q.cn)}<div class="choices">${q.choices.map((a,i)=>`<button class="option" lang="de" data-choice="${i}">${escapeHtml(a)}</button>`).join('')}</div>
+   <div id="feedback" aria-live="polite"></div></article><button class="primary" id="nextGrammar" hidden>${bi('Nächste Frage →','下一题')}</button>`;
  content.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
   if(answered)return;answered=true;
   const chosen=q.choices[Number(b.dataset.choice)],ok=chosen===q.answer;
-  if(ok)practiceCorrect++;else practiceWrong.push((topicZh[q.topic]||q.topic)+'：'+q.answer);
+  if(ok)practiceCorrect++;else practiceWrong.push({topic:q.topic,answer:q.answer});
   content.querySelectorAll('[data-choice]').forEach(x=>{x.disabled=true;if(q.choices[Number(x.dataset.choice)]===q.answer)x.classList.add('correct')});
   if(!ok)b.classList.add('wrong');
-  $('#feedback').innerHTML=`<div class="feedback">${ok?'✅ 回答正确！':'❌ 正确答案：'+escapeHtml(q.answer)}<p>${escapeHtml(q.ex)}</p><div class="zh-guide" lang="zh-Hans">${escapeHtml(q.zh)}</div></div>`;
+  $('#feedback').innerHTML=`<div class="feedback">${ok?correctCopy():bi('❌ Richtige Antwort:','正确答案：')+' '+deText(q.answer)}
+    <p lang="de">${escapeHtml(q.ex)}</p><div class="zh-guide" lang="zh-Hans">${escapeHtml(q.zh)}</div></div>`;
   $('#nextGrammar').hidden=false;
  });
  $('#nextGrammar').onclick=()=>{practiceIndex++;render()};
@@ -92,13 +152,123 @@ function practice(){
 function learn(){let v=verbs[idx];content.innerHTML=`<article class="card"><div class="verb" lang="de">${escapeHtml(v[0])}</div>${zh(v[1])}<button id="speakVerb">🔊 听动词</button> <span class="badge">${saved[v[0]]?'✓ 已学':'○ 待学习'}</span><h3>Präsens · 现在时</h3><table class="conj" lang="de" aria-label="德语现在时动词变位表">${persons.map((p,i)=>`<tr><td>${p}</td><td>${escapeHtml(v[2][i])}</td></tr>`).join('')}</table><h3>例句 <small lang="de">· Beispielsätze</small></h3>${v[3].map((s,i)=>`<div class="sentence"><div class="de">${wordButtons(s[0])} <button data-say="${i}" aria-label="听德语例句">🔊</button></div>${zh(s[1])}</div>`).join('')}<div id="wordHelp" class="word-help" hidden aria-live="polite"></div></article><div class="actions"><button id="prev" ${idx===0?'disabled':''}>← 上一个</button><button id="mark">${saved[v[0]]?'✓ 已学':'✓ 标为已学'}</button><button class="primary" id="next">${idx===verbs.length-1?'回到第一个':'继续 →'}</button></div><p class="subtle">已学：${Object.keys(saved).filter(k=>saved[k]===true).length} / ${verbs.length} 个动词 · 待复习错题：${safeCount(mistakes)}</p>`;$('#speakVerb').onclick=()=>speak(v[0]);attachWords();content.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(v[3][Number(b.dataset.say)][0]));$('#prev').onclick=()=>{idx=Math.max(0,idx-1);render()};$('#mark').onclick=()=>{saved[v[0]]=!saved[v[0]];save();render()};$('#next').onclick=()=>{idx=(idx+1)%verbs.length;render()}}
 // Each gap is built from an authentic example sentence, not an invented nonsensical sentence.
 const gapItems=verbs.map((v,i)=>{for(const example of v[3]){const sentence=example[0];const matches=[...sentence.matchAll(/[A-Za-zÄÖÜäöüß]+/g)];for(const m of matches){const form=v[2].find(f=>f.toLocaleLowerCase('de-DE')===m[0].toLocaleLowerCase('de-DE'));if(form){return {vi:i,sentence:sentence.slice(0,m.index)+'_____'+sentence.slice(m.index+m[0].length),target:form,full:sentence,zh:example[1]}}}}throw new Error('Keine passende Verbform in Beispielsätzen: '+v[0])});
-function conjugate(){const v=verbs[conjIndex],p=conjPerson,target=v[2][p],opts=optionsFor(target,conjIndex);content.innerHTML=`<article class="card"><small>Konjugation · 动词变位</small><h2>${escapeHtml(v[0])} ${zh(v[1])}</h2><p>请选择与主语 <strong lang="de">${persons[p]}</strong>（${personZh[p]}）搭配的动词形式。</p>${opts.map(o=>`<button class="option" lang="de" data-value="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')}<div id="feedback" role="status"></div></article><button class="primary" id="nextConj" hidden>继续 →</button>`;content.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=b.dataset.value===target;recordAnswer(v[0],ok);content.querySelectorAll('[data-value]').forEach(x=>{x.disabled=true;if(x.dataset.value===target)x.classList.add('correct')});if(!ok)b.classList.add('wrong');$('#feedback').textContent=(ok?'✅ 回答正确！ ':'❌ 正确答案：')+persons[p]+' '+target;$('#nextConj').hidden=false});$('#nextConj').onclick=()=>{conjPerson=(conjPerson+1)%6;if(conjPerson===0)conjIndex=(conjIndex+1)%verbs.length;render()}}
-function optionsFor(target,vi){const v=verbs[vi];const forms=[...new Set([...v[2],v[0]])];const wrong=forms.filter(x=>x!==target);const a=[target,...wrong.slice(0,3)];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function gap(){let item=gapItems[qidx],v=verbs[item.vi],opts=optionsFor(item.target,item.vi);content.innerHTML=`<article class="card"><small>Wähle die richtige Verbform · 选择正确的动词形式</small><h2>${v[0]}</h2>${zh(item.zh)}<h2>${item.sentence}</h2>${opts.map(o=>`<button class="option" lang="de" data-value="${o}">${o}</button>`).join('')}<div id="feedback" role="status"></div></article><button class="primary" id="nextQ" hidden>下一题 →</button>`;content.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=b.dataset.value===item.target;recordAnswer(v[0],ok);b.classList.add(ok?'correct':'wrong');content.querySelectorAll('[data-value]').forEach(x=>{x.disabled=true;if(x.dataset.value===item.target)x.classList.add('correct')});$('#feedback').innerHTML=`<div class="feedback">${ok?'✅ 回答正确！':'❌ 暂不正确。'}<br><strong>${item.full}</strong><br>${v[0]} → ${item.target}<p class="tip">Achte auf die Person und die richtige Verbform.<br>请注意主语人称和正确的动词变位。</p></div>`;$('#nextQ').hidden=false});$('#nextQ').onclick=()=>{qidx=(qidx+1)%verbs.length;render()}}
-function order(){let v=verbs[qidx],s=v[3][orderRound%3],words=s[0].replace(/[.!?]$/,'').split(' ');let indices=words.map((_,i)=>i);let scrambled=[...indices];for(let i=scrambled.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[scrambled[i],scrambled[j]]=[scrambled[j],scrambled[i]]}if(scrambled.length>1&&scrambled.every((x,i)=>x===i))scrambled.reverse();selected=[];content.innerHTML=`<article class="card"><small>Baue den Satz · 组成句子</small>${zh(s[1])}<h2>请按正确顺序点击单词。</h2><p class="hint">Tippe ein Wort im Antwortfeld an, um es zurückzunehmen. 点击答案中的单词可撤销。</p><div class="answer" id="answer" role="group" aria-label="我的答案"></div><div class="wordbank" id="bank" role="group" aria-label="待选德语单词"></div><div id="feedback" role="status"></div><div class="row"><button id="undo">↶ 撤销上一步</button><button class="primary" id="check">检查答案 ✓</button></div></article><button class="primary" id="nextQ" hidden>下一句 →</button>`;function paint(){const bank=$('#bank'),answer=$('#answer');bank.replaceChildren();answer.replaceChildren();scrambled.forEach(i=>{let b=document.createElement('button');b.textContent=words[i];b.disabled=selected.includes(i);b.onclick=()=>{selected.push(i);paint()};bank.appendChild(b)});selected.forEach((i,k)=>{let b=document.createElement('button');b.textContent=words[i];b.onclick=()=>{selected.splice(k,1);paint()};answer.appendChild(b)})}paint();$('#undo').onclick=()=>{selected.pop();paint()};$('#check').onclick=()=>{if(selected.length!==words.length){$('#feedback').innerHTML='<div class="feedback">Bitte alle Wörter auswählen. 请选完所有单词。</div>';return}const attempt=selected.map(i=>words[i]).join(' ');const accepted=[words.join(' ')];if(s[0]==='Ich lerne Deutsch.')accepted.push('Deutsch lerne ich');const ok=accepted.includes(attempt);recordAnswer(v[0],ok);$('#feedback').innerHTML=`<div class="feedback">${ok?'✅ 回答正确！':'❌ 正确顺序：'}<br><strong>${s[0]}</strong>${ok&&selected.map(i=>words[i]).join(' ')!==words.join(' ')?'<p>这个语序也正确。</p>':''}<p class="tip">${/\?$/.test(s[0])?'Frage: Das konjugierte Verb steht oft am Anfang (Ja/Nein-Frage) oder nach dem Fragewort.':'Aussagesatz: Das konjugierte Verb steht normalerweise an Position 2.'}<br>${/\?$/.test(s[0])?'疑问句：动词常在句首或疑问词之后。':'陈述句：变位动词通常在第二位。'}</p></div>`;$('#check').disabled=true;$('#undo').disabled=true;content.querySelectorAll('#bank button,#answer button').forEach(b=>b.disabled=true);$('#nextQ').hidden=false};$('#nextQ').onclick=()=>{orderRound++;qidx=(qidx+1)%verbs.length;render()}}
-function startTest(){testMistakes=[];const pool=Array.from({length:verbs.length},(_,i)=>i).sort((a,b)=>(mistakes[verbs[b][0]]||0)-(mistakes[verbs[a][0]]||0));const learnedPool=pool.filter(i=>saved[verbs[i][0]]||window.A1Flow?.learned(verbs[i][0]));if(learnedPool.length)pool.splice(0,pool.length,...learnedPool);const priority=pool.filter(i=>(mistakes[verbs[i][0]]||0)>0).slice(0,5);const rest=pool.filter(i=>!priority.includes(i));for(let i=rest.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}testQuestions=[...priority,...rest].slice(0,10).map((vi,i)=>({vi,p:Math.floor(Math.random()*6)}));testIndex=0;score=0}
-function test(){const total=testQuestions.length, goal=Math.ceil(total*0.8);if(testIndex>=total){$('#counter').textContent=total+' / '+total;$('#bar').style.width='100%';content.innerHTML=`<article class="card"><h2>🏆 小测验完成！</h2><h2>${score} / ${total} 道答对 · ${Math.round(score/total*100)}%</h2><p class="badge">${score>=goal?'已达到练习目标':'还需继续练习'}</p><p>${score>=goal?'Sehr gut! 太棒了！':'Weiter üben! 继续加油！'}</p>${testMistakes.length?`<h3>建议复习以下动词形式</h3>${testMistakes.map(x=>`<div class="test-error">${escapeHtml(x)}</div>`).join('')}`:''}<button class="primary" id="again">再测一次</button></article>`;$('#again').onclick=()=>{startTest();render()};return}const q=testQuestions[testIndex],v=verbs[q.vi],target=v[2][q.p],opts=optionsFor(target,q.vi);content.innerHTML=`<article class="card"><small>小测验 · 第 ${testIndex+1} / ${total} 题</small><h2>${v[0]}</h2><p>请选择与主语 <strong lang="de">${persons[q.p]}</strong>（${personZh[q.p]}）搭配的动词形式。</p>${opts.map(o=>`<button class="option" lang="de" data-value="${o}">${o}</button>`).join('')}<div id="feedback" role="status"></div></article><button class="primary" id="advance" hidden>继续 →</button>`;content.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=b.dataset.value===target;if(ok)score++;else testMistakes.push(persons[q.p]+' '+target+' ('+v[0]+')');recordAnswer(v[0],ok);b.setAttribute('aria-pressed','true');content.querySelectorAll('[data-value]').forEach(x=>{x.disabled=true});$('#feedback').textContent='答案已记录。测试结束后查看结果。 · Antwort gespeichert. Auswertung am Ende.';$('#advance').hidden=false});$('#advance').onclick=()=>{testIndex++;render()}}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==='test')startTest();if(tab==='practice'){practiceIndex=0;practiceCorrect=0;practiceWrong=[];practiceFinished=false}render()});$('#showZh').onchange=()=>{if(window.A1Flow?.isActive()){window.A1Flow.onZh();return;}content.querySelectorAll('.zh').forEach(el=>el.hidden=!$('#showZh').checked)};$('#reset').onclick=()=>{if(confirm('确定清除本设备保存的学习进度吗？此操作无法撤销。')){saved={};mistakes={};successes={};practiceHistory={attempts:0,best:0};save();idx=0;qidx=0;conjIndex=0;conjPerson=0;if(window.A1Flow)window.A1Flow.reset();else render()}};try{startTest();render()}catch(e){console.error(e);content.textContent='无法加载练习，请重新打开网页。'}
+function conjugate(){
+ const v=verbs[conjIndex],p=conjPerson,target=v[2][p],opts=optionsFor(target,conjIndex);
+ content.innerHTML=`<article class="card"><small>${bi('Konjugation','动词变位')}</small><h2 lang="de">${escapeHtml(v[0])}</h2>
+   ${zh(v[1])}<p>${formPrompt(p)}</p>${opts.map(choiceButton).join('')}<div id="feedback" role="status"></div></article>
+   <button class="primary" id="nextConj" hidden>${bi('Weiter →','继续')}</button>`;
+ content.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{
+  if(answered)return;answered=true;
+  const ok=b.dataset.value===target;recordAnswer(v[0],ok);
+  content.querySelectorAll('[data-value]').forEach(x=>{x.disabled=true;if(x.dataset.value===target)x.classList.add('correct')});
+  if(!ok)b.classList.add('wrong');
+  $('#feedback').innerHTML=(ok?correctCopy():bi('❌ Richtige Antwort:','正确答案：'))+' '+deText(persons[p]+' '+target);
+  $('#nextConj').hidden=false;
+ });
+ $('#nextConj').onclick=()=>{conjPerson=(conjPerson+1)%6;if(conjPerson===0)conjIndex=(conjIndex+1)%verbs.length;render()};
+}
+function shuffled(choices){
+ const a=[...choices];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function optionsFor(target,vi){
+ const v=verbs[vi],forms=[...new Set([...v[2],v[0]])];
+ return shuffled([target,...forms.filter(x=>x!==target).slice(0,3)]);
+}
+function gap(){
+ const item=gapItems[qidx],v=verbs[item.vi];
+ // Expansion choices fill the exact printed gap, not a full conjugated phrase.
+ const opts=item.options?shuffled(item.options):optionsFor(item.target,item.vi);
+ content.innerHTML=`<article class="card"><small>${bi('Wähle die richtige Verbform','选择正确的动词形式')}</small>
+   <h2 lang="de">${escapeHtml(v[0])}</h2>${zh(item.zh)}<h2 lang="de">${escapeHtml(item.sentence)}</h2>
+   ${opts.map(choiceButton).join('')}<div id="feedback" role="status"></div></article>
+   <button class="primary" id="nextQ" hidden>${bi('Nächste Frage →','下一题')}</button>`;
+ content.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{
+  if(answered)return;answered=true;
+  const ok=b.dataset.value===item.target;recordAnswer(v[0],ok);b.classList.add(ok?'correct':'wrong');
+  content.querySelectorAll('[data-value]').forEach(x=>{x.disabled=true;if(x.dataset.value===item.target)x.classList.add('correct')});
+  $('#feedback').innerHTML=`<div class="feedback">${ok?correctCopy():incorrectCopy()}<br><strong lang="de">${escapeHtml(item.full)}</strong><br>
+    ${deText(v[0]+' → '+item.target)}<p class="tip">${bi('Achte auf die Person und die richtige Verbform.','请注意主语人称和正确的动词变位。')}</p></div>`;
+  $('#nextQ').hidden=false;
+ });
+ $('#nextQ').onclick=()=>{qidx=(qidx+1)%verbs.length;render()};
+}
+function order(){
+ const v=verbs[qidx],s=v[3][orderRound%v[3].length],words=s[0].replace(/[.!?]$/,'').split(' ');
+ const scrambled=shuffled(words.map((_,i)=>i));
+ if(scrambled.length>1&&scrambled.every((x,i)=>x===i))scrambled.reverse();
+ selected=[];
+ content.innerHTML=`<article class="card"><small>${bi('Baue den Satz','组成句子')}</small>${zh(s[1])}
+   <h2>${bi('Tippe die Wörter in der richtigen Reihenfolge an.','请按正确顺序点击单词。')}</h2>
+   <p class="hint">${bi('Tippe ein Wort im Antwortfeld an, um es zurückzunehmen.','点击答案中的单词可撤销。')}</p>
+   <div class="answer" id="answer" role="group" aria-label="Meine Antwort · 我的答案"></div>
+   <div class="wordbank" id="bank" role="group" aria-label="Wortauswahl · 待选德语单词"></div><div id="feedback" role="status"></div>
+   <div class="row"><button id="undo">${bi('↶ Rückgängig','撤销上一步')}</button><button class="primary" id="check">${bi('Antwort prüfen ✓','检查答案')}</button></div></article>
+   <button class="primary" id="nextQ" hidden>${bi('Nächster Satz →','下一句')}</button>`;
+ function paint(){
+  const bank=$('#bank'),answer=$('#answer');bank.replaceChildren();answer.replaceChildren();
+  scrambled.forEach(i=>{let b=document.createElement('button');b.lang='de';b.textContent=words[i];b.disabled=selected.includes(i);b.onclick=()=>{selected.push(i);paint()};bank.appendChild(b)});
+  selected.forEach((i,k)=>{let b=document.createElement('button');b.lang='de';b.textContent=words[i];b.onclick=()=>{selected.splice(k,1);paint()};answer.appendChild(b)});
+ }
+ paint();$('#undo').onclick=()=>{selected.pop();paint()};
+ $('#check').onclick=()=>{
+  if(selected.length!==words.length){
+   $('#feedback').innerHTML='<div class="feedback">'+bi('Bitte alle Wörter auswählen.','请选完所有单词。')+'</div>';return;
+  }
+  const attempt=selected.map(i=>words[i]).join(' '), main=words.join(' '), accepted=[main];
+  if(s[0]==='Ich lerne Deutsch.')accepted.push('Deutsch lerne ich');
+  const ok=accepted.includes(attempt);recordAnswer(v[0],ok);
+  const rule=/\?$/.test(s[0])?
+    bi('Frage: Das konjugierte Verb steht oft am Anfang (Ja/Nein-Frage) oder nach dem Fragewort.','疑问句：动词常在句首或疑问词之后。'):
+    bi('Aussagesatz: Das konjugierte Verb steht normalerweise an Position 2.','陈述句：变位动词通常在第二位。');
+  $('#feedback').innerHTML=`<div class="feedback">${ok?correctCopy():bi('❌ Richtige Reihenfolge:','正确顺序：')}<br><strong lang="de">${escapeHtml(s[0])}</strong>
+    ${ok&&attempt!==main?'<p>'+bi('Diese Reihenfolge ist auch richtig.','这个语序也正确。')+'</p>':''}<p class="tip">${rule}</p></div>`;
+  $('#check').disabled=true;$('#undo').disabled=true;content.querySelectorAll('#bank button,#answer button').forEach(b=>b.disabled=true);$('#nextQ').hidden=false;
+ };
+ $('#nextQ').onclick=()=>{orderRound++;qidx=(qidx+1)%verbs.length;render()};
+}
+function startTest(){testMistakes=[];const pool=Array.from({length:verbs.length},(_,i)=>i).sort((a,b)=>(mistakes[verbs[b][0]]||0)-(mistakes[verbs[a][0]]||0));const learnedPool=pool.filter(i=>saved[verbs[i][0]]||window.A1Flow?.learned(verbs[i][0]));if(learnedPool.length)pool.splice(0,pool.length,...learnedPool);const priority=pool.filter(i=>(mistakes[verbs[i][0]]||0)>0).slice(0,5);const rest=pool.filter(i=>!priority.includes(i));for(let i=rest.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}testQuestions=[...priority,...rest].slice(0,10).map(vi=>{const p=Math.floor(Math.random()*6);return {vi,p,opts:optionsFor(verbs[vi][2][p],vi),choice:null};});testIndex=0;score=0}
+function test(){
+ const total=testQuestions.length,goal=Math.ceil(total*0.8);
+ if(testIndex>=total){
+  content.innerHTML=`<article class="card"><h2>${bi('🏆 Verben-Quiz abgeschlossen!','小测验完成！')}</h2>
+    <h2>${bi(score+' / '+total+' richtig',score+' / '+total+' 道答对')} · ${Math.round(score/total*100)}%</h2>
+    <p class="badge">${score>=goal?bi('Übungsziel erreicht','已达到练习目标'):bi('Weiter üben','还需继续练习')}</p>
+    <p>${score>=goal?bi('Sehr gut!','太棒了！'):bi('Versuch es noch einmal.','继续加油！')}</p>
+    ${testMistakes.length?'<h3>'+bi('Diese Verbformen kannst du wiederholen','建议复习以下动词形式')+'</h3>'+testMistakes.map(x=>'<div class="test-error" lang="de">'+escapeHtml(x)+'</div>').join(''):''}
+    <button class="primary" id="again">${bi('Noch einmal testen','再测一次')}</button></article>`;
+  $('#again').onclick=()=>{startTest();render()};return;
+ }
+ const q=testQuestions[testIndex],v=verbs[q.vi],target=v[2][q.p],opts=q.opts,locked=q.choice!==null,n=testIndex+1;
+ content.innerHTML=`<article class="card"><small>${bi('Verben-Quiz · Frage '+n+' / '+total,'小测验 · 第 '+n+' / '+total+' 题')}</small>
+   <h2 lang="de">${escapeHtml(v[0])}</h2><p>${formPrompt(q.p)}</p>${opts.map(choiceButton).join('')}<div id="feedback" role="status"></div></article>
+   <button class="primary" id="advance" hidden>${bi('Weiter →','继续')}</button><button type="button" id="restartVerbTest">${bi('Test neu starten','重新开始小测验')}</button>`;
+ const buttons=content.querySelectorAll('[data-value]');
+  function showAnswer(){
+    for(const b of buttons){b.disabled=true;b.setAttribute('aria-pressed',String(b.dataset.value===q.choice));}
+    $('#feedback').innerHTML=bi('Antwort erfasst. Ergebnis am Ende.','已记录回答，结束后查看结果。');
+    $('#advance').hidden=false;
+  }
+  if(locked)showAnswer();
+  buttons.forEach(b=>b.onclick=()=>{
+    if(tab!=='test'||testQuestions[testIndex]!==q||q.choice!==null)return;
+    q.choice=b.dataset.value;
+    const ok=q.choice===target;
+    if(ok)score++;else testMistakes.push(persons[q.p]+' '+target+' ('+v[0]+')');
+    recordAnswer(v[0],ok);showAnswer();
+  });
+  $('#advance').onclick=()=>{if(tab==='test'&&testQuestions[testIndex]===q&&q.choice!==null){testIndex++;render();}};
+  $('#restartVerbTest').onclick=()=>{if(confirm('Diesen Test neu starten? · 重新开始本次小测验？')){startTest();render();}};}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==='practice'){practiceIndex=0;practiceCorrect=0;practiceWrong=[];practiceFinished=false}render()});$('#showZh').onchange=()=>{if(window.A1Flow?.isActive()){window.A1Flow.onZh();return;}content.querySelectorAll('.zh, .gv-translation').forEach(el=>el.hidden=!$('#showZh').checked)};$('#reset').onclick=()=>{
+ if(!confirm('Nur den Verben-Lernstand auf diesem Gerät zurücksetzen? Das lässt sich nicht rückgängig machen.\n仅重置本设备上的动词学习进度？此操作无法撤销。'))return;
+ const grammar={attempts:0,best:0}, entries=legacyEntries({},{},grammar,{});
+ const ok=window.A1Flow?window.A1Flow.reset(entries):storage.save('reset',entries);
+ if(!ok)return;
+ saved={};mistakes={};successes={};practiceHistory=grammar;testQuestions=[];testMistakes=[];testIndex=0;score=0;
+ idx=0;qidx=0;conjIndex=0;conjPerson=0;
+ if(!window.A1Flow)render();
+};try{render()}catch(e){console.error(e);content.textContent='无法加载练习，请重新打开网页。'}
 
 window.A1Legacy={
  mount:content,
@@ -107,13 +277,13 @@ window.A1Legacy={
    if(verbs.some(r=>r[0]===v.de))continue;
    const t=v.task,vi=verbs.length,full=t.solution?.de||t.solution||t.de.replace(/_{2,}/,t.options[t.correct]);
    verbs.push([v.de,v.zh,v.forms,v.examples]);
-   gapItems.push({vi,sentence:t.de,target:t.options[t.correct],full,zh:t.solution?.zh||t.zh});
+   gapItems.push({vi,sentence:t.de,target:t.options[t.correct],options:[...t.options],full,zh:t.solution?.zh||t.zh});
  }},
  grammarQuestions:()=>grammarQuestions.map(q=>({...q,choices:[...q.choices]})),
  mastered:()=>({...saved}),
  zh:()=>$('#showZh').checked,
- header:(n,total)=>{$('#counter').textContent=n+' / '+total;$('#bar').style.width=(n/total*100)+'%';const p=$('#taskProgress');if(p){p.setAttribute('aria-valuemax',total);p.setAttribute('aria-valuenow',n);p.setAttribute('aria-valuetext',n+' / '+total);}},
- open:mode=>{tab=mode;if(tab==='test')startTest();if(tab==='practice'){practiceIndex=0;practiceCorrect=0;practiceWrong=[];practiceFinished=false;}render();},
+ header:writeHeader,
+ open:mode=>{tab=mode;if(tab==='practice'){practiceIndex=0;practiceCorrect=0;practiceWrong=[];practiceFinished=false;}render();},
  play:speak,
  stop:()=>{googlePlayer?.stop();mediaStatus.textContent='';},
  wordMeaning:(w,sentence)=>wordInSentence[sentence]?.[w.toLocaleLowerCase('de-DE')]||wordZh[w.toLocaleLowerCase('de-DE')]

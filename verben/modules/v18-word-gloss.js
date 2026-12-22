@@ -13,6 +13,8 @@ Mia holt ihr Kind um vier Uhr ab.|holt:接（某人，与 ab 连用）|ab:abhole
 Ich fahre jeden Tag Rad.|fahre:骑（自行车，与 Rad 连用）|rad:自行车
 Er fährt am Sonntag Rad.|fährt:骑（自行车，与 Rad 连用）|rad:自行车
 Ich steige am Bahnhof aus.|steige:下车（与 aus 连用）|aus:aussteigen 的可分前缀
+Wir steigen hier in den Bus ein.|ein:einsteigen（上车）的可分前缀
+Ich kaufe im Supermarkt ein.|ein:einkaufen（购物）的可分前缀
 Ich fülle das Formular aus.|fülle:填写（与 aus 连用）|aus:ausfüllen 的可分前缀
 Mia füllt den Zettel zu Hause aus.|füllt:填写（与 aus 连用）|aus:ausfüllen 的可分前缀
 Ich mache den Fernseher aus.|mache:关掉（与 aus 连用）|aus:ausmachen 的可分前缀
@@ -32,7 +34,12 @@ Lena zieht in eine größere Wohnung um.|zieht:搬家（与 um 连用）|um:umzi
 Ich stelle mich kurz vor.|stelle:介绍（与 vor 连用）|vor:vorstellen 的可分前缀
 Anna stellt sich im Kurs vor.|stellt:介绍（与 vor 连用）|vor:vorstellen 的可分前缀
 Ich frage Anna nach dem Weg.|weg:路
-Ich kenne den Weg zum Bahnhof.|weg:路`.split('\n').map(row=>{
+Ich kenne den Weg zum Bahnhof.|weg:路
+Das Licht ist an.|das:定冠词（中性）|licht:灯光；灯|ist:处于|an:开着
+Das Fenster ist auf.|das:定冠词（中性）|fenster:窗户|ist:处于|auf:开着
+Der Fernseher ist aus.|der:定冠词（阳性）|fernseher:电视机|ist:处于|aus:关着
+Anna ist schon weg.|anna:安娜|ist:处于|schon:已经|weg:不在；已离开
+Die Tür ist zu.|die:定冠词（阴性）|tür:门|ist:处于|zu:关着`.split('\n').map(row=>{
   const [sentence,...items]=row.split('|');
   return [sentence,new Map(items.map(field=>field.split(':')))];
 }));

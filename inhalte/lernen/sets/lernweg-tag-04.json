@@ -582,16 +582,16 @@
           "text": "Lehrer.",
           "zh": "教师。",
           "feedback": {
-            "de": "Ben nennt den Beruf Koch. Von einem Lehrer ist nicht die Rede.",
-            "zh": "Ben 说的是厨师，没有说教师。"
+            "de": "Von einem Lehrer ist nicht die Rede. Hör auf Bens Antwort und den Beruf nach „ich bin“.",
+            "zh": "对话里没有提到教师。听听 Ben 的回答，留意“ich bin（我是）”后面的职业。"
           }
         },
         {
           "text": "Verkäufer.",
           "zh": "店员。",
           "feedback": {
-            "de": "Im Hotel zu arbeiten bedeutet nicht, Verkäufer zu sein. Ben nennt Koch als Beruf.",
-            "zh": "在酒店工作不等于做店员；Ben 说自己的职业是厨师。"
+            "de": "„Im Hotel“ bezeichnet den Arbeitsplatz, nicht den Beruf. Hör darauf, welchen Beruf Ben danach nennt.",
+            "zh": "“im Hotel（在酒店）”说的是工作地点，不是职业。听听 Ben 接下来怎么说自己的职业。"
           }
         },
         {
@@ -861,16 +861,16 @@
           "text": "Ich bin Koch.",
           "zh": "我是厨师（德语阳性形式 Koch）。",
           "feedback": {
-            "de": "Die Frau benutzt „Köchin“. „Koch“ ist die männliche Form.",
-            "zh": "这位女士说“Köchin”，是阴性；“Koch”是阳性形式。"
+            "de": "„Koch“ ist die männliche Berufsbezeichnung. Achte darauf, welche Form die Frau in ihrer Vorstellung benutzt.",
+            "zh": "“Koch”是这个职业的阳性形式。看看这位女士自我介绍时用的是什么形式。"
           }
         },
         {
           "text": "Ich arbeite als Verkäuferin.",
           "zh": "我是女店员。",
           "feedback": {
-            "de": "Sie nennt den Beruf Köchin, nicht Verkäuferin.",
-            "zh": "她说自己是女厨师，不是女店员。"
+            "de": "Von einer Verkäuferin ist nicht die Rede. Lies, welchen Beruf die Frau nach „Ich bin“ nennt.",
+            "zh": "文中没有提到女店员。看看这位女士在“Ich bin（我是）”后面说了什么职业。"
           }
         }
       ],

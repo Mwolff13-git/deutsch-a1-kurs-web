@@ -96,13 +96,16 @@
       ],
       "options": [
         {
-          "text": "Am Freitag um 17 Uhr."
+          "text": "Am Freitag um 17 Uhr.",
+          "zh": "星期五 17 点。"
         },
         {
-          "text": "Am Montag um 17 Uhr."
+          "text": "Am Montag um 17 Uhr.",
+          "zh": "星期一 17 点。"
         },
         {
-          "text": "Am ersten Juni um 17 Uhr."
+          "text": "Am ersten Juni um 17 Uhr.",
+          "zh": "6 月 1 日 17 点。"
         }
       ],
       "correct": [
@@ -208,13 +211,16 @@
       ],
       "options": [
         {
-          "text": "Sie können die Wohnung am Mittwochabend sehen."
+          "text": "Sie können die Wohnung am Mittwochabend sehen.",
+          "zh": "您可以星期三晚上看房。"
         },
         {
-          "text": "Die Wohnung ist ab August frei."
+          "text": "Die Wohnung ist ab August frei.",
+          "zh": "这套公寓从 8 月起空出来。"
         },
         {
-          "text": "Die Wohnung hat einen Balkon."
+          "text": "Die Wohnung hat einen Balkon.",
+          "zh": "这套公寓有阳台。"
         }
       ],
       "correct": [
@@ -270,7 +276,7 @@
         },
         {
           "text": "ab",
-          "zh": "可分动词 abbiegen 的前缀；与 biegen 一起表示“转弯”，这里不单独翻译。；从……起",
+          "zh": "从……起",
           "ipa": "ap",
           "audio": {
             "normal": "medien/lernen/14f7f5d4f0c4a6da53d28d856d42f7d233d399c5fd68697098406073e661437b.wav"
@@ -337,13 +343,16 @@
       ],
       "options": [
         {
-          "text": "Ab dem ersten Mai."
+          "text": "Ab dem ersten Mai.",
+          "zh": "从 5 月 1 日起。"
         },
         {
-          "text": "Ab dem ersten Juni."
+          "text": "Ab dem ersten Juni.",
+          "zh": "从 6 月 1 日起。"
         },
         {
-          "text": "Ab dem ersten Juli."
+          "text": "Ab dem ersten Juli.",
+          "zh": "从 7 月 1 日起。"
         }
       ],
       "correct": [
@@ -446,13 +455,16 @@
       ],
       "options": [
         {
-          "text": "Im Schlafzimmer."
+          "text": "Im Schlafzimmer.",
+          "zh": "在卧室里。"
         },
         {
-          "text": "Im Flur."
+          "text": "Im Flur.",
+          "zh": "在走廊里。"
         },
         {
-          "text": "Im Wohnzimmer."
+          "text": "Im Wohnzimmer.",
+          "zh": "在客厅里。"
         }
       ],
       "correct": [
@@ -619,13 +631,16 @@
       ],
       "options": [
         {
-          "text": "Den Tisch in den zweiten Stock tragen."
+          "text": "Den Tisch in den zweiten Stock tragen.",
+          "zh": "把桌子搬到地面以上第二层（通常称三楼）。"
         },
         {
-          "text": "Frau Becker anrufen."
+          "text": "Frau Becker anrufen.",
+          "zh": "给 Becker 女士打电话。"
         },
         {
-          "text": "Am Montag kommen."
+          "text": "Am Montag kommen.",
+          "zh": "星期一来。"
         }
       ],
       "correct": [
@@ -743,13 +758,16 @@
       ],
       "options": [
         {
-          "text": "Neben dem Bett."
+          "text": "Neben dem Bett.",
+          "zh": "在床旁边。"
         },
         {
-          "text": "Im Flur."
+          "text": "Im Flur.",
+          "zh": "在走廊里。"
         },
         {
-          "text": "Im Wohnzimmer."
+          "text": "Im Wohnzimmer.",
+          "zh": "在客厅里。"
         }
       ],
       "correct": [

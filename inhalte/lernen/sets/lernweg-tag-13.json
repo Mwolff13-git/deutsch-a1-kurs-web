@@ -90,13 +90,16 @@
       ],
       "options": [
         {
-          "text": "Zwei Kilo Äpfel."
+          "text": "Zwei Kilo Äpfel.",
+          "zh": "两公斤苹果。"
         },
         {
-          "text": "Ein Kilo Äpfel."
+          "text": "Ein Kilo Äpfel.",
+          "zh": "一公斤苹果。"
         },
         {
-          "text": "Ein Kilo Tomaten."
+          "text": "Ein Kilo Tomaten.",
+          "zh": "一公斤西红柿。"
         }
       ],
       "correct": [
@@ -237,13 +240,16 @@
       ],
       "options": [
         {
-          "text": "2 Euro."
+          "text": "2 Euro.",
+          "zh": "2 欧元。"
         },
         {
-          "text": "3 Euro."
+          "text": "3 Euro.",
+          "zh": "3 欧元。"
         },
         {
-          "text": "4 Euro."
+          "text": "4 Euro.",
+          "zh": "4 欧元。"
         }
       ],
       "correct": [
@@ -383,13 +389,16 @@
       ],
       "options": [
         {
-          "text": "2 Euro 80."
+          "text": "2 Euro 80.",
+          "zh": "2 欧元 80 欧分。"
         },
         {
-          "text": "80 Cent."
+          "text": "80 Cent.",
+          "zh": "80 欧分。"
         },
         {
-          "text": "1 Euro 60."
+          "text": "1 Euro 60.",
+          "zh": "1 欧元 60 欧分。"
         }
       ],
       "correct": [
@@ -539,13 +548,16 @@
       ],
       "options": [
         {
-          "text": "Drei Euro."
+          "text": "Drei Euro.",
+          "zh": "3 欧元。"
         },
         {
-          "text": "Zwei Euro."
+          "text": "Zwei Euro.",
+          "zh": "2 欧元。"
         },
         {
-          "text": "Fünf Euro."
+          "text": "Fünf Euro.",
+          "zh": "5 欧元。"
         }
       ],
       "correct": [
@@ -695,13 +707,16 @@
       ],
       "options": [
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Am Sonntag."
+          "text": "Am Sonntag.",
+          "zh": "星期日。"
         },
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         }
       ],
       "correct": [
@@ -855,13 +870,16 @@
       ],
       "options": [
         {
-          "text": "Zwei Euro."
+          "text": "Zwei Euro.",
+          "zh": "2 欧元。"
         },
         {
-          "text": "Acht Euro."
+          "text": "Acht Euro.",
+          "zh": "8 欧元。"
         },
         {
-          "text": "Vier Euro."
+          "text": "Vier Euro.",
+          "zh": "4 欧元。"
         }
       ],
       "correct": [

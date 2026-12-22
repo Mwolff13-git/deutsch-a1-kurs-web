@@ -1,6 +1,6 @@
 import {assetURL} from './assets.js?v=skills-site3';
 import {node,btn,dual} from './components.js?v=skills-site3';
-export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,completeWithSlowClip=false}={}){
+export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,completeWithSlowClip=false,explainNormalCompletion=false}={}){
   const normal=assetURL(typeof audio==='string'?audio:audio?.normal);
   const slow=assetURL(audio?.slow);
   if(!normal)return null;
@@ -8,7 +8,7 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   const controls=node('div',null,'controls');
   const status=node('p');status.setAttribute('role','status');
   const player=node('audio');player.preload='none';
-  let active=true, playback=0, eligible=false;
+  let active=true, playback=0, eligible=false, running=false, completed=false;
   // The static test host can return a complete WAV to a Range request.
   // Prepare same-origin object URLs so play() stays inside the click handler.
   const downloads = new AbortController();
@@ -41,7 +41,12 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
       }
     });
   }
-  function stop(){playback++;eligible=false;player.pause();try{if(player.currentTime!==0)player.currentTime=0;}catch{}}
+  function stop(feedback=false){
+    const wasRunning=running;
+    playback++;eligible=false;running=false;player.pause();
+    try{if(player.currentTime!==0)player.currentTime=0;}catch{}
+    if(feedback&&wasRunning)status.textContent='Gestoppt. · 已停止。';
+  }
   function play(speed, button){
     const url=speed==='slow'&&slow?slow:normal;
     const src=objects.get(url);
@@ -58,8 +63,9 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     // Only a separate, natively slower recording may complete an opted-in listening task.
     // Replaying the normal clip at a reduced playback rate never completes it.
     eligible=speed==='normal'||(completeWithSlowClip&&!normalOnly&&slow&&slow!==normal&&player.playbackRate===1);
-    Promise.resolve(player.play()).then(()=>{if(active&&current===playback)status.textContent='Audio läuft. · 正在播放。';})
-      .catch(()=>{if(active&&current===playback){eligible=false;status.textContent='Audio konnte nicht abgespielt werden. · 无法播放音频。';}});
+    running=true;
+    Promise.resolve(player.play()).then(()=>{if(active&&running&&current===playback)status.textContent='Audio läuft. · 正在播放。';})
+      .catch(()=>{if(active&&current===playback){running=false;eligible=false;status.textContent='Audio konnte nicht abgespielt werden. · 无法播放音频。';}});
   }
   const normalButton=btn('Anhören','播放',()=>play('normal',normalButton));
   const slowButton=btn('Langsam','慢速播放',()=>play('slow',slowButton));
@@ -73,17 +79,27 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   status.dataset.loading='true';
   prepare(normal,normalButton);
   if(!normalOnly)prepare(slow||normal,slowButton);
-  player.addEventListener('ended',()=>{if(active&&player.ended){status.textContent='Audio beendet. · 播放完毕。';if(eligible)onEnd();eligible=false;}});
+  player.addEventListener('ended',()=>{
+    if(!active||!running||!player.ended)return;
+    running=false;
+    const allowsCompletion=eligible;
+    eligible=false;
+    completed||=allowsCompletion;
+    status.textContent=explainNormalCompletion&&!completed
+      ?'Audio beendet. Höre die Aufnahme mit „Anhören“ ganz an, um die Aufgabe freizuschalten. · 播放完毕。请点「播放」并听完整段原速录音，解锁练习。'
+      :'Audio beendet. · 播放完毕。';
+    if(allowsCompletion)onEnd();
+  });
   player.addEventListener('seeking',()=>{if(player.currentTime>0)eligible=false;});
   player.addEventListener('ratechange',()=>{if(player.playbackRate!==1)eligible=false;});
-  player.addEventListener('error',()=>{eligible=false;if(active)status.textContent='Audio konnte nicht geladen werden. · 无法加载音频。';});
-  function hide(){if(document.hidden)stop();}
+  player.addEventListener('error',()=>{running=false;eligible=false;if(active)status.textContent='Audio konnte nicht geladen werden. · 无法加载音频。';});
+  function hide(){if(document.hidden&&running)stop(true);}
   // Stop another player on the same page when a new clip starts.
-  const peer=event=>{if(event.detail!==player)stop();};
-  const announce=()=>document.dispatchEvent(new CustomEvent('study-audio-start',{detail:player}));
+  const peer=event=>{if(event.detail!==player&&running)stop(true);};
+  const announce=()=>{if(running)document.dispatchEvent(new CustomEvent('study-audio-start',{detail:player}));};
   player.addEventListener('play',announce);
   document.addEventListener('study-audio-start',peer);document.addEventListener('visibilitychange',hide);
-  dispose.push(()=>{active=false;downloads.abort();stop();player.removeAttribute('src');player.load();
+  dispose.push(()=>{active=false;downloads.abort();stop(true);player.removeAttribute('src');player.load();
     for(const url of objects.values())URL.revokeObjectURL(url);document.removeEventListener('study-audio-start',peer);document.removeEventListener('visibilitychange',hide);});
   box.append(controls,status,player);return box;
 }

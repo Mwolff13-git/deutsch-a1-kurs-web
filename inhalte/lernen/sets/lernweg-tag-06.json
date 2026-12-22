@@ -122,13 +122,16 @@
       ],
       "options": [
         {
-          "text": "Ohne Milch, mit Zucker."
+          "text": "Ohne Milch, mit Zucker.",
+          "zh": "不加牛奶，加糖。"
         },
         {
-          "text": "Mit Milch und Zucker."
+          "text": "Mit Milch und Zucker.",
+          "zh": "加牛奶和糖。"
         },
         {
-          "text": "Mit Milch, ohne Zucker."
+          "text": "Mit Milch, ohne Zucker.",
+          "zh": "加牛奶，不加糖。"
         }
       ],
       "correct": [
@@ -263,13 +266,16 @@
       ],
       "options": [
         {
-          "text": "Marmelade."
+          "text": "Marmelade.",
+          "zh": "果酱。"
         },
         {
-          "text": "Butter."
+          "text": "Butter.",
+          "zh": "黄油。"
         },
         {
-          "text": "Ein Ei."
+          "text": "Ein Ei.",
+          "zh": "一个鸡蛋。"
         }
       ],
       "correct": [
@@ -390,13 +396,16 @@
       ],
       "options": [
         {
-          "text": "Butter."
+          "text": "Butter.",
+          "zh": "黄油。"
         },
         {
-          "text": "Käse."
+          "text": "Käse.",
+          "zh": "奶酪。"
         },
         {
-          "text": "Marmelade."
+          "text": "Marmelade.",
+          "zh": "果酱。"
         }
       ],
       "correct": [
@@ -522,13 +531,16 @@
       ],
       "options": [
         {
-          "text": "Reis mit Huhn."
+          "text": "Reis mit Huhn.",
+          "zh": "鸡肉配米饭。"
         },
         {
-          "text": "Nudeln mit Tomaten."
+          "text": "Nudeln mit Tomaten.",
+          "zh": "番茄配面条。"
         },
         {
-          "text": "Reis mit Fisch."
+          "text": "Reis mit Fisch.",
+          "zh": "鱼肉配米饭。"
         }
       ],
       "correct": [
@@ -671,13 +683,16 @@
       ],
       "options": [
         {
-          "text": "Die Suppe."
+          "text": "Die Suppe.",
+          "zh": "汤。"
         },
         {
-          "text": "Der Fisch."
+          "text": "Der Fisch.",
+          "zh": "鱼。"
         },
         {
-          "text": "Ein Glas Wasser."
+          "text": "Ein Glas Wasser.",
+          "zh": "一杯水。"
         }
       ],
       "correct": [
@@ -813,13 +828,16 @@
       ],
       "options": [
         {
-          "text": "Mit Karte."
+          "text": "Mit Karte.",
+          "zh": "刷卡。"
         },
         {
-          "text": "Erst morgen."
+          "text": "Erst morgen.",
+          "zh": "要等到明天。"
         },
         {
-          "text": "Mit Bargeld."
+          "text": "Mit Bargeld.",
+          "zh": "付现金。"
         }
       ],
       "correct": [

@@ -11,7 +11,7 @@ export function courseResumeTarget(snapshot, catalogue) {
   // Resume is always a course route. It must never become an exam or external link.
   if (!target || !/^\.\/(?:\?folge=[a-z0-9-]+)?#(?:ueben|lernweg)\/[a-z0-9._-]+(?:\/[a-z0-9._-]+){0,2}$/i.test(target.href)
       || !canOpenNetworkTarget(target)) return null;
-  return {href: target.href.startsWith('./#') ? target.href.slice(2) : target.href, title: target.title, reason: recommendation.reason};
+  return {href: target.href.startsWith('./#') ? target.href.slice(2) : target.href, title: target.title, taskId: target.id, reason: recommendation.reason, kind: recommendation.kind};
 }
 
 export function courseResumeCard({snapshot, catalogue}) {

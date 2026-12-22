@@ -172,16 +172,16 @@
           "text": "Am 5. Juli.",
           "zh": "7 月 5 日。",
           "feedback": {
-            "de": "„Siebten“ bezeichnet den Tag 7. Der Monat ist Mai, nicht Juli.",
-            "zh": "“siebten”指第 7 天；月份是五月，不是七月。"
+            "de": "Tag und Monat sind vertauscht. Lies die Zahl für den Tag und den Monatsnamen getrennt.",
+            "zh": "日期中的日和月弄反了。把表示“几日”的数字和月份名称分开看。"
           }
         },
         {
           "text": "Am 7. März.",
           "zh": "3 月 7 日。",
           "feedback": {
-            "de": "Der Tag 7 stimmt; der genannte Monat ist aber Mai, nicht März.",
-            "zh": "7 日没错，但题中的月份是五月，不是三月。"
+            "de": "Der Tag stimmt, aber der Monat nicht. Vergleiche den Monatsnamen in der Nachricht mit deiner Auswahl.",
+            "zh": "几日答对了，但月份不对。把消息里的月份和你选的月份对一对。"
           }
         }
       ],
@@ -209,16 +209,16 @@
           "text": "Am 6. August.",
           "zh": "8 月 6 日。",
           "feedback": {
-            "de": "„Achten“ nennt den Tag 8, nicht den Monat 8. Der Monat ist Juni.",
-            "zh": "「achten」是 8 日，不是 8 月。月份是六月。"
+            "de": "Die Zahl nach „am“ gibt den Tag an, nicht den Monat. Lies danach den Monatsnamen.",
+            "zh": "“am”后面的数字表示几日，不是几月。接着看后面的月份名称。"
           }
         },
         {
           "text": "Am 8. Juli.",
           "zh": "7 月 8 日。",
           "feedback": {
-            "de": "Der Tag 8 stimmt. Die Nachricht nennt Juni, nicht Juli.",
-            "zh": "8 日没错。消息说的是六月，不是七月。"
+            "de": "Der Tag stimmt, aber der Monat nicht. Lies den Monatsnamen auf der Karte noch einmal.",
+            "zh": "几日答对了，但月份不对。再看一遍卡片上的月份名称。"
           }
         }
       ],
@@ -286,7 +286,7 @@
         },
         {
           "text": "zu",
-          "zh": "到；向",
+          "zh": "可分动词 zuordnen 的前缀；ordnen … zu 意为“配对”",
           "ipa": "ˈtsuː",
           "start": 11
         }
@@ -527,8 +527,8 @@
           "text": "Am 20.06.",
           "zh": "6 月 20 日。",
           "feedback": {
-            "de": "Der Tag 20 stimmt; es ist Mai (05), nicht Juni (06).",
-            "zh": "20 日没错；月份是五月（05），不是六月（06）。"
+            "de": "Der Tag stimmt, aber der Monat nicht. Hör noch einmal auf den Monatsnamen im korrigierten Datum.",
+            "zh": "几日答对了，但月份不对。再听一遍更正后的日期，留意月份。"
           }
         },
         {
@@ -683,8 +683,8 @@
           "text": "Jeden Freitag.",
           "zh": "每周五。",
           "feedback": {
-            "de": "In der Aufgabe ist Mittwoch der regelmäßige Treffenstag, nicht Freitag.",
-            "zh": "题中小组固定星期三见面，不是星期五。"
+            "de": "Freitag ist nicht der genannte Tag. Schau nach, welcher Wochentag direkt nach „jeden“ steht.",
+            "zh": "文中说的不是星期五。看看“jeden（每个）”后面紧接着的是星期几。"
           }
         },
         {
@@ -695,8 +695,8 @@
           "text": "Jeden Dienstag.",
           "zh": "每周二。",
           "feedback": {
-            "de": "„Jeden“ zeigt die Wiederholung. Genannt wird Mittwoch, nicht Dienstag.",
-            "zh": "“jeden”表示每周重复；这里说的是星期三，不是星期二。"
+            "de": "„Jeden“ zeigt, dass sich der Termin wiederholt. Vergleiche Dienstag mit dem Wochentag direkt nach „jeden“.",
+            "zh": "“jeden（每个）”表示活动定期举行。对照一下星期二和紧跟在“jeden”后面的星期几。"
           }
         }
       ],
@@ -806,8 +806,8 @@
           "text": "Am Mittwoch.",
           "zh": "星期三。",
           "feedback": {
-            "de": "Mittwoch liegt vor Donnerstag. „Morgen“ bedeutet hier „am nächsten Tag“: Das ist Freitag.",
-            "zh": "星期三在星期四之前。“明天”指下一天，这里就是星期五。"
+            "de": "Mittwoch ist schon vorbei. „Morgen“ heißt hier: Geh von „heute“ einen Tag weiter.",
+            "zh": "星期三已经过去了。这里的“morgen（明天）”指从“今天”往后数一天。"
           }
         },
         {

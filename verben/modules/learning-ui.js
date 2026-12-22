@@ -1,9 +1,9 @@
 import {accuracyCopy,answerResultCopy} from '../../modules/study/course-learning-ui.js';
-import {resolveCourseEntry} from './course-entry.js?v=1';
+import {resolveCourseEntry,restorableCourseRoute} from './course-entry.js?v=1';
 import {readReleaseFile} from '../../modules/study/release-files.js';
-import {blank,normalizeState,status,markSeen,record,queueSkip,availableExtras,advance,finishExtra,search,solution,explain,afterExtras,verbPerformance,recordVerbPerformance} from './learning-model.js?v=21-stars';
+import {blank,normalizeState,status,markSeen,record,queueSkip,availableExtras,advance,finishExtra,settleExtra,search,solution,explain,afterExtras,verbPerformance,recordVerbPerformance} from './learning-model.js?v=21-stars';
 import {corpus,spokenTexts,includeAlternates} from './verb-data.js';
-import {createRouteHistory,ROUTE_HISTORY_SLOT} from './v16-history.js';
+import {createRouteHistory} from './v16-history.js';
 import {practiceCorpus,firstRound,phase,prompt,sanitizeRound,answerRound,advanceRound} from './v16-round-model.js?v=19';
 import {cardMarkup} from './v16-card.js?v=21';
 import {extendGoethe,grammarMarkup} from './v17-goethe.js?v=19';
@@ -14,6 +14,7 @@ import {pilot} from './v20-grammar-pilot.js?v=20';
 import {more} from './v20-grammar-more.js?v=20';
 const newGrammar=[...pilot,...more];
 import {wordTips} from './v16-wordtip.js?v=21';
+import {exactTableAudio} from './v21-conjugation.js?v=21';
 import {createSatzumbau,applySatzumbau,satzumbauMarkup} from './v18-satzumbau.js?v=18';
 import {MIXED_KEY,blankMixed,validateMixed,nextMixed,scoreMixedMain} from './v18-mixed.js?v=18';
 const key='a1-verben-guided-v15', roundKey='a1-verben-round-v16', epochKey='a1-verben-navigation-epoch-v16';
@@ -51,14 +52,14 @@ export async function boot(legacy){
   const mixedIds=[...byId.keys()];
   let mixed=validateMixed(read(MIXED_KEY),mixedIds)??blankMixed(), mixedRoute=false;
   function newMixedCard(){
-    return nextMixed(mixed,mixedIds,{review:s.review,freshPriority:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id)});
+    return nextMixed(mixed,mixedIds,{review:s.review,latestScores:s.performance,freshPriority:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id)});
   }
-  const save=()=>{try{window.A1CourseVerbsStorage.setItem(key,JSON.stringify(s));
-    if(guided&&s.cursor?.id===guided.id&&roundModes.has(s.cursor.kind))window.A1CourseVerbsStorage.setItem(roundKey,JSON.stringify(guided));
-    else window.A1CourseVerbsStorage.removeItem(roundKey);
-    if(mixed.turn||mixed.normalScored.length)window.A1CourseVerbsStorage.setItem(MIXED_KEY,JSON.stringify(mixed));
-    else window.A1CourseVerbsStorage.removeItem(MIXED_KEY);
-  }catch{}};
+  const storage=window.A1CourseVerbsStorage;
+  const save=()=>storage.save('guided',[
+    [key,JSON.stringify(s)],
+    [roundKey,guided&&s.cursor?.id===guided.id&&roundModes.has(s.cursor.kind)?JSON.stringify(guided):null],
+    [MIXED_KEY,mixed.turn||mixed.normalScored.length?JSON.stringify(mixed):null]
+  ]);
   let exerciseView=null, pendingBack=0, epoch=Number(read(epochKey))||0;
   const grammarSessions=new Map(), grammarById=new Map(newGrammar.map(t=>[t.id,t]));
   let grammarFocus=null;
@@ -70,7 +71,7 @@ export async function boot(legacy){
   function backToGrammar(id){grammarFocus=id;exerciseView='grammar';go('legacy',true,'replace');}
   const tips=wordTips(mount), ui={esc,words,pair,title,note,action,audio,
     audioNames:Object.keys(window.A1_VERBEN_GOOGLE_AUDIO||{}),
-    hasAudio:t=>Object.prototype.hasOwnProperty.call(window.A1_VERBEN_GOOGLE_AUDIO||{},t.trim().normalize('NFC'))};
+    hasAudio:t=>!!window.A1VerbenAudio?.hasRecording(window.A1_VERBEN_GOOGLE_AUDIO,t)};
   const rh=createRouteHistory(window,{onRestore:restore});
   function snapshot(){
     const k=manual?.cursor?.kind??s.cursor?.kind;
@@ -113,7 +114,13 @@ export async function boot(legacy){
     }
     return transformRounds.get(k);
   };
-  const reset=()=>{transformRounds.clear();grammarSessions.clear();grammarFocus=null;epoch++;try{window.A1CourseVerbsStorage.setItem(epochKey,JSON.stringify(epoch));}catch{} s=blank();guided=null;mixed=blankMixed();mixedRoute=false;manual=null;listScroll=0;lastVerb='';query={query:'',group:'',progress:'',grammar:''};save();go('home',true,'replace');};
+  const reset=(entries=[])=>{
+    const fresh=blank(), nextEpoch=epoch+1;
+    if(!storage.save('reset',[...entries,[key,JSON.stringify(fresh)],[roundKey,null],[MIXED_KEY,null],[epochKey,JSON.stringify(nextEpoch)]]))return false;
+    transformRounds.clear();grammarSessions.clear();grammarFocus=null;epoch=nextEpoch;
+    s=fresh;guided=null;mixed=blankMixed();mixedRoute=false;manual=null;listScroll=0;lastVerb='';query={query:'',group:'',progress:'',grammar:''};
+    go('home',true,'replace');return true;
+  };
   function launch(id){
     if(!byId.has(id)||view!=='overview')return;
     listScroll=window.scrollY;lastVerb=id;rh.replace(snapshot());
@@ -160,14 +167,15 @@ export async function boot(legacy){
     if(kind==='audio'){legacy.play(el.dataset.spoken);return;}
     if(kind==='tableWord'||kind==='word'){
       const w=el.dataset.spoken, table=kind==='tableWord';
-      const v=table?null:byId.get(current().cursor.id);
-      if(!w||(!table&&!v))return;
+      const grammar=!table&&!!el.closest('[data-grammar-wordtips]');
+      const v=table||grammar?null:byId.get(current().cursor.id);
+      if(!w||(!table&&!grammar&&!v))return;
       const k=el.dataset.wordSentence;
       const key=w.toLocaleLowerCase('de-DE');
       const meaning=table?el.dataset.tableMeaning:
-        (v.newGoethe&&v.forms.some(f=>f.toLocaleLowerCase('de-DE')===key)?v.zh:null)||
+        (v?.newGoethe&&v.forms.some(f=>f.toLocaleLowerCase('de-DE')===key)?v.zh:null)||
         legacy.wordMeaning(w,k)||verbs.find(x=>[x.de,...x.forms].some(f=>f.toLocaleLowerCase('de-DE')===key))?.zh;
-      const clip=table?el.dataset.exactAudio:ui.hasAudio(w)?w:null;
+      const clip=table?el.dataset.exactAudio:exactTableAudio(w,ui.hasAudio,ui.audioNames);
       const play=clip?()=>legacy.play(clip):undefined;
       if(tips.open(el,w,meaning,{table,play,onClose:play?legacy.stop:undefined}))play?.();
       return;
@@ -259,9 +267,8 @@ export async function boot(legacy){
       owner.feedback={ok:which===e.x.correct,which};
       owner.cursor={...c,kind:c.kind+'Feedback'};
     }else if(kind==='finishExtra'&&['contrast','dialogue','contrastFeedback','dialogueFeedback'].includes(c.kind)){
-      const skipped=!c.kind.endsWith('Feedback');
-      if(manual){s.extras[c.extra]=skipped?'deferred':'done';save();finish('practice');return;}
-      finishExtra(s,groups,skipped);
+      if(manual){settleExtra(s,c,owner.feedback);save();finish('practice');return;}
+      finishExtra(s,groups);
     }else return;
     legacy.stop();save();render(true);rh.replace(snapshot());
   }
@@ -276,7 +283,8 @@ export async function boot(legacy){
     const found=search(verbs,s,query), label=mount.querySelector('#gv-count'), list=mount.querySelector('#gv-results');
     if(!list||!label)return;
     label.textContent=found.length+' Verben · '+found.length+' 个动词';
-    list.innerHTML=found.length?found.map(v=>'<li class="gv-result"><button class="gv-name" data-action="launch" data-verb="'+esc(v.id)+'"><strong lang="de">'+esc(v.de)+'</strong><span lang="zh-Hans"> '+esc(v.zh)+'</span>'+(v.disambiguationZh?'<small lang="zh-Hans">'+esc(v.disambiguationZh)+'</small>':'')+'<small class="gv-state">'+words(...msg[status(s,v.id)])+'</small>'+performanceMarkup(v.id)+'<small class="gv-grammar-line">'+grammarMarkup(v,words)+'</small></button>'+(ui.hasAudio(v.spokenLemma||v.de)?audio(v.spokenLemma||v.de):'')+'</li>').join(''):'<li>'+note('没有找到动词。请换个词或清除筛选。','Kein Treffer. Suche ändern oder Filter löschen.')+'</li>';
+    list.innerHTML=found.length?found.map(v=>'<li class="gv-result"><button class="gv-name" data-action="launch" data-verb="'+esc(v.id)+'"><strong lang="de">'+esc(v.de)+'</strong><span class="gv-translation" lang="zh-Hans"> '+esc(v.zh)+'</span>'+(v.disambiguationZh?'<small class="gv-translation" lang="zh-Hans">'+esc(v.disambiguationZh)+'</small>':'')+'<small class="gv-state">'+words(...msg[status(s,v.id)])+'</small>'+performanceMarkup(v.id)+'<small class="gv-grammar-line">'+grammarMarkup(v,words)+'</small></button>'+(ui.hasAudio(v.spokenLemma||v.de)?audio(v.spokenLemma||v.de):'')+'</li>').join(''):'<li>'+note('没有找到动词。请换个词或清除筛选。','Kein Treffer. Suche ändern oder Filter löschen.')+'</li>';
+    translations(mount,legacy.zh());
   }
   function home(){
     const learned=verbs.filter(v=>status(s,v.id)==='learned').length;
@@ -302,10 +310,11 @@ export async function boot(legacy){
   }
   function practice(){
     const list=[['conj','动词变位','Verbformen'],['gap','填空','Lücken'],['order','排列句子','Satzbau'],
-      ['grammar','语法规则','Grammatikregeln'],['practice','语法训练','Grammatiktraining'],['test','综合测试','Abschlusstest']];
+      ['grammar','语法规则','Grammatikregeln'],['practice','语法训练','Grammatiktraining'],['test','动词小测验','Verbtest']];
     const deferred=availableExtras(s,groups,true).filter(x=>s.extras[x.key]==='deferred');
     return '<article class="card">'+title('专项练习','Gezielt üben')+
-      note('在这里可以单独练习。综合测试只在最后显示答案。','Übe einzelne Fertigkeiten. Im Test kommen Lösungen erst am Ende.')+
+      note('变位、填空、组句和动词小测验涵盖 '+original.verbs.length+' 个动词。全部 '+verbs.length+' 个动词都可从动词列表打开并单独练习。','Verbformen, Lücken, Satzbau und Verbtest verwenden '+original.verbs.length+' Verben. Alle '+verbs.length+' Verben kannst du über die Verbliste einzeln üben.')+
+      note('动词小测验在结束后显示答案，不是课程考试。','Der Verbtest zeigt Lösungen erst am Ende und ist keine Kursprüfung.')+
       '<div class="gv-actions">'+list.map(([mode,z,d])=>action('legacy',z,d,'data-mode="'+mode+'"')).join('')+
       (s.review.length?action('reviewJump','复习薄弱动词','Schwieriges wiederholen'):'')+'</div>'+
       (deferred.length?'<h3>'+words('稍后练习','Zurückgestellte Übungen')+'</h3><div class="gv-actions">'+deferred.map(e=>action('retryExtra',e.g.zh+' · '+(e.kind==='dialogue'?'迷你对话':'辨别动词'),e.g.de+' · '+(e.kind==='dialogue'?'Dialog':'Verben unterscheiden'),'data-extra="'+esc(e.key)+'"')).join('')+'</div>':'')+'</article>';
@@ -322,9 +331,9 @@ export async function boot(legacy){
       (d?note('先听对话，再回答。','Erst den Dialog hören, dann antworten.')+
         '<ol aria-label="Dialog hören · 听对话">'+e.g.dialogue.map((l,i)=>'<li class="sentence">'+audio(l.de,'sentence',true,i+1)+'</li>').join('')+'</ol>'+
         (finished?'':'<details><summary>'+words('切换到阅读模式（显示原文）','Zum Lesemodus wechseln (Text anzeigen)')+'</summary>'+e.g.dialogue.map(l=>pair(l.de,l.zh)).join('')+'</details>'):'')+
-      '<p lang="de">'+esc(x.de)+'</p><p lang="zh-Hans">'+esc(x.zh)+'</p>'+
-      options.map((o,i)=>'<button type="button" class="option'+(finished&&fb.which===i?' '+(fb.ok?'correct':'wrong'):'')+'" data-action="extraAnswer" data-choice="'+i+'" '+(finished?'disabled':'')+'><span lang="de">'+esc(o.de)+'</span>'+(d?'<span lang="zh-Hans"> · '+esc(o.zh)+'</span>':'')+'</button>').join('')+
-      (finished?'<div class="feedback" role="status" data-correct="'+fb.ok+'"><strong>'+words(...answerResultCopy(fb.ok).reverse())+'</strong>'+
+      '<p lang="de">'+esc(x.de)+'</p><p class="zh gv-translation" lang="zh-Hans">'+esc(x.zh)+'</p>'+
+      options.map((o,i)=>'<button type="button" class="option'+(finished&&fb.which===i?' '+(fb.ok?'correct':'wrong'):'')+'" data-action="extraAnswer" data-choice="'+i+'" '+(finished?'disabled':'')+'><span lang="de">'+esc(o.de)+'</span>'+(d?'<span class="gv-translation" lang="zh-Hans"> · '+esc(o.zh)+'</span>':'')+'</button>').join('')+
+      (finished?'<div class="feedback" role="status" data-correct="'+fb.ok+'"><strong>'+words(...answerResultCopy(fb.ok).reverse())+'</strong>'+(!fb.ok?note('此题可在专项练习中重试。','Du kannst diese Aufgabe unter „Gezielt üben“ wiederholen.'):'')+
       '<div>'+(fb.ok?'':'<p>'+words('正确答案','Richtige Antwort')+'</p>')+pair(options[x.correct].de,options[x.correct].zh)+'</div></div>'+
       (d?'<div class="tip">'+e.g.dialogue.map(l=>'<div>'+(l.speaker?'<small>'+words(speaker[l.speaker]??'对话者',l.speaker)+'</small>':'')+pair(l.de,l.zh)+'</div>').join('')+'</div>':''):'')+'</article>'+
       action('finishExtra',finished?'继续':'跳过',finished?'Weiter':'Überspringen','',!!finished);
@@ -341,6 +350,10 @@ export async function boot(legacy){
     }
     return extra(c,feedback);
   }
+  function learnedHeader(){
+    const learned=verbs.filter(v=>status(s,v.id)==='learned').length;
+    legacy.header(learned,verbs.length,'learned');
+  }
   function render(focus){
     tips.close();nav();
     document.body.classList.toggle('course-verb-grammar',view==='legacy'&&(/^(grammar|practice|depth)/).test(exerciseView??''));
@@ -348,16 +361,17 @@ export async function boot(legacy){
     if(view==='legacy'){
       if(exerciseView?.startsWith('depth:')){
         const t=grammarById.get(exerciseView.slice(6));
-        if(t){legacy.open('grammar');if(focus)scrollToTop();renderLesson(mount,t,grammarSessions,{onBack:backToGrammar,onZh:refreshGrammarZh,focus});return;}
+        if(t){legacy.open('grammar');learnedHeader();if(focus)scrollToTop();renderLesson(mount,t,grammarSessions,{onBack:backToGrammar,onZh:refreshGrammarZh,focus});return;}
         exerciseView='grammar';
       }
       if(exerciseView==='practice' || exerciseView?.startsWith('grammar:')){
-        legacy.open('grammar');
-        openTraining(mount,legacy.grammarQuestions(),exerciseView.split(':')[1],legacy.zh,()=>{exerciseView='practice-v17';go('legacy',true);},focus,()=>practiceEntry(mount,newGrammar,openDepth));
+        legacy.open('grammar');learnedHeader();
+        openTraining(mount,legacy.grammarQuestions(),exerciseView.split(':')[1],legacy.zh,()=>{exerciseView='practice-v17';go('legacy',true);},focus,()=>practiceEntry(mount,newGrammar,openDepth),{...ui,closeTip:tips.close});
         if(focus)scrollToTop();return;
       }
       legacy.open(exerciseView==='practice-v17'?'practice':exerciseView);
       if(exerciseView==='grammar'){
+        learnedHeader();
         appendRules(mount,id=>{exerciseView='grammar:'+id;go('legacy',true);});
         enhanceRules(mount,newGrammar,{open:openDepth,onZh:refreshGrammarZh,restoreId:focus?grammarFocus:null});
       }
@@ -371,7 +385,8 @@ export async function boot(legacy){
       overviewRows();
     }
     translations(mount,legacy.zh());
-    legacy.header(view==='flow'&&current().cursor.kind!=='complete'?verbs.findIndex(v=>v.id===current().cursor.id)+1:verbs.filter(v=>status(s,v.id)==='learned').length,verbs.length);
+    // A card's catalogue position is already inside the card; it is not progress.
+    learnedHeader();
     if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
   }
   window.A1Flow={isActive:()=>view!=='legacy',onZh:()=>translations(mount,legacy.zh()),reset,learned:id=>status(s,id)==='learned',
@@ -386,9 +401,10 @@ export async function boot(legacy){
   window.addEventListener('pageshow',event=>{
     if(event.persisted)refreshImportedProgress();
   });
-  const previous=window.history.state?.[ROUTE_HISTORY_SLOT];
+  const previous=rh.current();
   const linked=resolveCourseEntry(window.location.search,byId,grammarById);
-  if(linked?.type==='verb'){
+  if(restorableCourseRoute(previous,{epoch,verbs:byId,grammar:grammarById,guided:s.cursor,mixed:mixed.cursor}))restore(previous);
+  else if(linked?.type==='verb'){
     // Open a manual round without moving the guided course cursor or scoring anything.
     // There is no in-app list state in browser history when entering directly.
     manual={cursor:{kind:'card',id:linked.id},feedback:null,origin:'overview',navDepth:0};
@@ -397,9 +413,7 @@ export async function boot(legacy){
     grammarFocus=linked.id;exerciseView='depth:'+linked.id;view='legacy';render(true);
   }else if(linked?.type==='basics'){
     exerciseView='grammar';view='legacy';render(true);
-  }else if(previous?.version===1&&previous.page===window.location.href&&previous.snapshot?.routeKey==='mixed'&&
-     previous.snapshot.view==='flow'&&previous.snapshot.epoch===epoch&&mixed.cursor)restore(previous.snapshot);
-  else render(false);
+  }else render(false);
   rh.init(snapshot());document.querySelector('#jsWarning')?.setAttribute('hidden','');
 }
 export const startup=window.A1Legacy?boot(window.A1Legacy):Promise.resolve();

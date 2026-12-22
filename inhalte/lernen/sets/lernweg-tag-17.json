@@ -109,13 +109,16 @@
       ],
       "options": [
         {
-          "text": "Sie schwimmt."
+          "text": "Sie schwimmt.",
+          "zh": "去游泳。"
         },
         {
-          "text": "Sie fährt Rad."
+          "text": "Sie fährt Rad.",
+          "zh": "骑自行车。"
         },
         {
-          "text": "Sie liest zu Hause."
+          "text": "Sie liest zu Hause.",
+          "zh": "在家看书。"
         }
       ],
       "correct": [
@@ -261,13 +264,16 @@
       ],
       "options": [
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Am Dienstag."
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
         },
         {
-          "text": "Am Mittwoch."
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
         }
       ],
       "correct": [
@@ -365,13 +371,16 @@
       ],
       "options": [
         {
-          "text": "Lesen."
+          "text": "Lesen.",
+          "zh": "看书。"
         },
         {
-          "text": "Tanzen."
+          "text": "Tanzen.",
+          "zh": "跳舞。"
         },
         {
-          "text": "Radfahren."
+          "text": "Radfahren.",
+          "zh": "骑自行车。"
         }
       ],
       "correct": [
@@ -489,13 +498,16 @@
       ],
       "options": [
         {
-          "text": "Um 19 Uhr."
+          "text": "Um 19 Uhr.",
+          "zh": "19 点。"
         },
         {
-          "text": "Um 19:30 Uhr."
+          "text": "Um 19:30 Uhr.",
+          "zh": "19 点半。"
         },
         {
-          "text": "Um 20 Uhr."
+          "text": "Um 20 Uhr.",
+          "zh": "20 点。"
         }
       ],
       "correct": [
@@ -636,13 +648,16 @@
       ],
       "options": [
         {
-          "text": "Für „Ein Tag am Meer“."
+          "text": "Für „Ein Tag am Meer“.",
+          "zh": "《海边的一天》。"
         },
         {
-          "text": "Für „Im Wald“."
+          "text": "Für „Im Wald“.",
+          "zh": "《在森林里》。"
         },
         {
-          "text": "Für „Das kleine Haus“."
+          "text": "Für „Das kleine Haus“.",
+          "zh": "《小房子》。"
         }
       ],
       "correct": [
@@ -762,13 +777,16 @@
       ],
       "options": [
         {
-          "text": "Der Bereich vor dem Kino."
+          "text": "Der Bereich vor dem Kino.",
+          "zh": "电影院前面。"
         },
         {
-          "text": "Der Platz im Kinosaal."
+          "text": "Der Platz im Kinosaal.",
+          "zh": "影厅里。"
         },
         {
-          "text": "Das Café."
+          "text": "Das Café.",
+          "zh": "咖啡馆。"
         }
       ],
       "correct": [

@@ -345,13 +345,15 @@
           "label": "Vorname",
           "answers": [
             "Amal"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Familienname",
           "answers": [
             "Said"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Straße und Hausnummer",
@@ -360,14 +362,16 @@
             "Seestrasse 24",
             "Seestr. 24",
             "Seestr.24"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Lübeck",
             "Luebeck"
-          ]
+          ],
+          "zh": "居住地"
         },
         {
           "label": "Liefertag",
@@ -376,7 +380,8 @@
             "Fr",
             "Fr.",
             "am Freitag"
-          ]
+          ],
+          "zh": "送货日期"
         }
       ]
     },
@@ -392,13 +397,15 @@
           "label": "Vorname",
           "answers": [
             "Tom"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Familienname",
           "answers": [
             "Berger"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Besuchstag (Tag, Monat, Jahr)",
@@ -411,20 +418,23 @@
             "09. Mai 2027",
             "09/05/2027",
             "09.05.27"
-          ]
+          ],
+          "zh": "到访日期（日、月、年）"
         },
         {
           "label": "Anzahl der Karten",
           "answers": [
             "4",
             "vier"
-          ]
+          ],
+          "zh": "票的张数"
         },
         {
           "label": "E-Mail-Adresse",
           "answers": [
             "tom@example.net"
-          ]
+          ],
+          "zh": "电子邮箱地址"
         }
       ]
     },
@@ -440,6 +450,20 @@
         "Nennen Sie den Tag Ihrer Ankunft.",
         "Schreiben Sie, wie viele Nächte Sie bleiben möchten.",
         "Fragen Sie nach dem Frühstück."
+      ],
+      "goals": [
+        {
+          "de": "Nennen Sie den Tag Ihrer Ankunft.",
+          "zh": "写出你哪天到达。"
+        },
+        {
+          "de": "Schreiben Sie, wie viele Nächte Sie bleiben möchten.",
+          "zh": "说明你想住几晚。"
+        },
+        {
+          "de": "Fragen Sie nach dem Frühstück.",
+          "zh": "询问是否提供早餐。"
+        }
       ]
     },
     {
@@ -454,6 +478,20 @@
         "Bedanken Sie sich für die Einladung.",
         "Erklären Sie, warum Sie heute keine Zeit haben.",
         "Schlagen Sie einen anderen Tag vor."
+      ],
+      "goals": [
+        {
+          "de": "Bedanken Sie sich für die Einladung.",
+          "zh": "感谢对方的邀请。"
+        },
+        {
+          "de": "Erklären Sie, warum Sie heute keine Zeit haben.",
+          "zh": "说明你今天为什么没空。"
+        },
+        {
+          "de": "Schlagen Sie einen anderen Tag vor.",
+          "zh": "建议另一天见面。"
+        }
       ]
     }
   ]

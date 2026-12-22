@@ -58,9 +58,12 @@ function formAnswer(entry, previous) {
       choices.append(label);
     }
     form.append(choices);
-    return {form, value: () => {
+    const value = () => {
       const selected = choices.querySelector('input:checked');
       return selected ? Number(selected.value) : undefined;
+    };
+    return {form, value, draftValue: value, restore: selected => {
+      for (const radio of choices.querySelectorAll('input')) radio.checked = Number(radio.value) === selected;
     }};
   }
   const fields = entry.type === 'text' || entry.answers?.length
@@ -77,8 +80,13 @@ function formAnswer(entry, previous) {
     form.append(label);
     return input;
   });
-  return {form, value: () => entry.type === 'text' || entry.answers?.length
-    ? inputs[0].value.trim() : inputs.map(input => input.value.trim())};
+  return {
+    form,
+    value: () => entry.type === 'text' || entry.answers?.length
+      ? inputs[0].value.trim() : inputs.map(input => input.value.trim()),
+    draftValue: () => inputs.map(input => input.value),
+    restore: values => inputs.forEach((input, index) => { input.value = values[index] ?? ''; }),
+  };
 }
 
 function setMatches(attempt, entries, fingerprint) {
@@ -111,7 +119,7 @@ function examResults(entries, answers) {
   }));
 }
 
-export function renderExamAttempt(page, {set, entries, fingerprint, state, store, dispose, mediaFig, move, redraw}) {
+export function renderExamAttempt(page, {set, entries, fingerprint, state, store, draft, dispose, mediaFig, move, redraw}) {
   const view = node('section', null, 'panel study-area');
   const heading = dual('h2', set.title, set.zh);
   view.append(heading);
@@ -181,17 +189,23 @@ export function renderExamAttempt(page, {set, entries, fingerprint, state, store
         const audio = audioControl(entry.audio, dispose, undefined, {normalOnly: true});
         panel.append(audio ?? message('Dieses Hörbeispiel ist gerade nicht verfügbar.', '暂时无法播放此听力题。'));
       }
-      const {form, value} = formAnswer(entry, answer);
+      const {form, value, draftValue, restore} = formAnswer(entry, answer);
+      const unsaved = draft?.forQuestion(current, entry.id);
       const submit = dual('button', 'Antwort speichern', '保存答案', 'primary');
       submit.type = 'submit';
       form.append(submit);
       const saved = message('Antwort gespeichert.', '答案已保存。');
       const edited = message('Änderungen sind noch nicht gespeichert.', '更改尚未保存。');
-      const baseline = JSON.stringify(value());
+      const baseline = JSON.stringify(draftValue());
+      const previousDraft = unsaved?.read();
+      if (previousDraft) restore(previousDraft.value);
       let dirty = false;
       const leave = event => { event.preventDefault(); event.returnValue = true; };
       const syncDraft = () => {
-        dirty = JSON.stringify(value()) !== baseline;
+        const editedAnswer = draftValue();
+        dirty = JSON.stringify(editedAnswer) !== baseline;
+        if (dirty) unsaved?.write(editedAnswer);
+        else unsaved?.discard();
         saved.hidden = dirty || answer === undefined;
         edited.hidden = !dirty;
         discard.hidden = !dirty;
@@ -200,6 +214,7 @@ export function renderExamAttempt(page, {set, entries, fingerprint, state, store
       };
       const discard = btn('Änderungen verwerfen', '放弃更改', () => { form.reset(); syncDraft(); submit.focus(); });
       form.addEventListener('input', syncDraft);
+      form.addEventListener('change', syncDraft);
       dispose.push(() => globalThis.removeEventListener('beforeunload', leave));
       syncDraft();
       const afterSave = action => () => {
@@ -276,10 +291,13 @@ export function renderExamReview(page, {set, entries, fingerprint, attempt, key,
   const heading = dual('h2', 'Nachbereitung · ' + set.title, '考试复盘 · ' + set.zh);
   const back = link('Zum Prüfungstraining', '返回考试练习', examRoute(set.id));
   view.append(heading, back);
+  const index = key ? entries.findIndex(entry => entry.id === key) : 0;
   if (!attempt || !setMatches(attempt, entries, fingerprint)) {
     view.append(message('Die Nachbereitung ist nach Abgabe eines vollständigen Versuchs verfügbar.', '完成并提交考试后可查看复盘。'));
+  } else if (index < 0) {
+    view.append(message('Diese Aufgabe gehört nicht zu dieser Nachbereitung.', '本次复盘中没有这道题。'),
+      link('Zur ersten Aufgabe', '前往第一题', examReviewRoute(set.id)));
   } else {
-    const index = Math.max(0, entries.findIndex(entry => entry.id === key));
     const entry = entries[index];
     const panel = node('article', null, 'panel');
     panel.dataset.examReview = entry.id;

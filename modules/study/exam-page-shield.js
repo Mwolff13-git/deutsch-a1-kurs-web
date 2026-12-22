@@ -6,7 +6,7 @@ const courseHome = notice.dataset.course;
 let previous;
 function sync() {
   const state = readExamState();
-  const attempt = examStateIsBlocked(state) ? state.current?.setId ?? 'pruefungstraining-gesamt' : null;
+  const attempt = examStateIsBlocked(state) ? state.current?.setId ?? state.lastActiveSetId ?? 'pruefungstraining-gesamt' : null;
   if (previous && !attempt) {
     location.reload();
     return;

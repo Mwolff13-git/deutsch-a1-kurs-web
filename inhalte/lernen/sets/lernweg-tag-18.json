@@ -110,13 +110,16 @@
       ],
       "options": [
         {
-          "text": "Seite 60."
+          "text": "Seite 60.",
+          "zh": "第 60 页。"
         },
         {
-          "text": "Seite 16."
+          "text": "Seite 16.",
+          "zh": "第 16 页。"
         },
         {
-          "text": "Seite 6."
+          "text": "Seite 6.",
+          "zh": "第 6 页。"
         }
       ],
       "correct": [
@@ -237,13 +240,16 @@
       ],
       "options": [
         {
-          "text": "Das Kursbuch."
+          "text": "Das Kursbuch.",
+          "zh": "课本。"
         },
         {
-          "text": "Eine Tafel."
+          "text": "Eine Tafel.",
+          "zh": "一块黑板。"
         },
         {
-          "text": "Ein Heft."
+          "text": "Ein Heft.",
+          "zh": "一个练习本。"
         }
       ],
       "correct": [
@@ -300,7 +306,7 @@
         {
           "text": "Kurs",
           "zh": "课程",
-          "ipa": "ˈkuːɾs",
+          "ipa": "kʊʁs",
           "start": 4
         }
       ],
@@ -308,7 +314,7 @@
         "normal": "medien/lernen/6574b8255a1342ddad0bf2b8709e593f73bf8de17eb8d7d9ca7931b9c360689c.wav",
         "slow": "medien/lernen/77ab30b15eb420f15e23946c8cd29ec073f249b4ffe0813987bd20e6240b1ea4.wav"
       },
-      "ipa": "dɛɾ ˈkuːɾs",
+      "ipa": "dɛɾ kʊʁs",
       "sourceType": "lernweg-karte",
       "help": "Mein Kurs ist am Abend.",
       "helpZh": "我的课在晚上。"
@@ -353,13 +359,16 @@
       ],
       "options": [
         {
-          "text": "Können Sie bitte langsamer sprechen?"
+          "text": "Können Sie bitte langsamer sprechen?",
+          "zh": "您能说慢一点儿吗？"
         },
         {
-          "text": "Welches Heft gehört Ihnen?"
+          "text": "Welches Heft gehört Ihnen?",
+          "zh": "哪个练习本是您的？"
         },
         {
-          "text": "Wann ist die Pause?"
+          "text": "Wann ist die Pause?",
+          "zh": "什么时候休息？"
         }
       ],
       "correct": [
@@ -468,13 +477,16 @@
       ],
       "options": [
         {
-          "text": "In Raum 1."
+          "text": "In Raum 1.",
+          "zh": "去 1 号房间。"
         },
         {
-          "text": "In Raum 7."
+          "text": "In Raum 7.",
+          "zh": "去 7 号房间。"
         },
         {
-          "text": "In Raum 3."
+          "text": "In Raum 3.",
+          "zh": "去 3 号房间。"
         }
       ],
       "correct": [
@@ -625,13 +637,16 @@
       ],
       "options": [
         {
-          "text": "D11 für 48 Euro."
+          "text": "D11 für 48 Euro.",
+          "zh": "48 欧元的 D11 课程。"
         },
         {
-          "text": "D12 für 48 Euro."
+          "text": "D12 für 48 Euro.",
+          "zh": "48 欧元的 D12 课程。"
         },
         {
-          "text": "D12 für 60 Euro."
+          "text": "D12 für 60 Euro.",
+          "zh": "60 欧元的 D12 课程。"
         }
       ],
       "correct": [
@@ -740,13 +755,16 @@
       ],
       "options": [
         {
-          "text": "Spät."
+          "text": "Spät.",
+          "zh": "晚。"
         },
         {
-          "text": "Besetzt."
+          "text": "Besetzt.",
+          "zh": "已被占用。"
         },
         {
-          "text": "Kostenlos."
+          "text": "Kostenlos.",
+          "zh": "免费。"
         }
       ],
       "correct": [

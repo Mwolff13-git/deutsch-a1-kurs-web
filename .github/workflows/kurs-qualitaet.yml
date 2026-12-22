@@ -1,0 +1,64 @@
+name: A1-Kurs Qualität und Korrekturen
+on:
+  push:
+    branches: ['dot/kurs-qualitaet-*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kurs stufenweise prüfen und sichere Korrekturen vorbereiten
+        run: node tools/kurs-qualitaet.mjs --fix --browser
+        env:
+          KURS_QA_BERICHT_DIR: ${{ runner.temp }}/kurs-qa
+      - name: Begrenzte Selbstreparatur an Testkopie nachweisen
+        if: success()
+        env:
+          KURS_QA_BERICHT_DIR: ${{ runner.temp }}/kurs-qa-selbsttest
+        run: |
+          # A released candidate must be clean; actual corrections are supplied as an artifact.
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo 'Erzeugte Korrekturen zuerst prüfen und übernehmen. Der Selbsttest läuft erst auf einem sauberen Stand.'
+            exit 1
+          fi
+          printf '\n' >> inhalte/lernen/kursmenue.json
+          # Model a missing generated file in a temporary local commit; never push it.
+          snapshot=$(node --input-type=module -e 'console.log(JSON.parse(await (await import("node:fs/promises")).readFile("lernnetz-release.json","utf8")).version)')
+          [[ "$snapshot" =~ ^[0-9a-f]{24}$ ]]
+          rm -- "_lernnetz/$snapshot/modules/study/course-theme.css"
+          git add -- inhalte/lernen/kursmenue.json "_lernnetz/$snapshot/modules/study/course-theme.css"
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'Temporary generated-file test'
+          node tools/kurs-qualitaet.mjs --fix
+          test -s "$KURS_QA_BERICHT_DIR/sichere-korrekturen.patch"
+          # Restored files were untracked relative to the temporary deletion commit.
+          git add -A -- .
+          git diff --cached --exit-code HEAD~1 --
+          git diff --exit-code --
+          test -z "$(git ls-files --others --exclude-standard)"
+      - name: Prüfberichte in Laufzusammenfassung anzeigen
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP/kurs-qa/bericht.md" "$RUNNER_TEMP/kurs-qa-selbsttest/bericht.md"; do
+            if [[ -f "$f" ]]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kurs-qualitaetsbericht
+          path: |
+            ${{ runner.temp }}/kurs-qa/*.md
+            ${{ runner.temp }}/kurs-qa/*.patch
+            ${{ runner.temp }}/kurs-qa-selbsttest/bericht.md
+          if-no-files-found: error
+          retention-days: 14

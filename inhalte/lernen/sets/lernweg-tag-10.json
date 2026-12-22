@@ -109,13 +109,16 @@
       ],
       "options": [
         {
-          "text": "Donnerstag um 11 Uhr."
+          "text": "Donnerstag um 11 Uhr.",
+          "zh": "星期四 11 点。"
         },
         {
-          "text": "Dienstag um 11 Uhr."
+          "text": "Dienstag um 11 Uhr.",
+          "zh": "星期二 11 点。"
         },
         {
-          "text": "Dienstag um 9 Uhr."
+          "text": "Dienstag um 9 Uhr.",
+          "zh": "星期二 9 点。"
         }
       ],
       "correct": [
@@ -286,13 +289,16 @@
       ],
       "options": [
         {
-          "text": "Freitag um 14 Uhr."
+          "text": "Freitag um 14 Uhr.",
+          "zh": "星期五 14 点。"
         },
         {
-          "text": "Dienstag um 16 Uhr."
+          "text": "Dienstag um 16 Uhr.",
+          "zh": "星期二 16 点。"
         },
         {
-          "text": "Mittwoch um 15 Uhr."
+          "text": "Mittwoch um 15 Uhr.",
+          "zh": "星期三 15 点。"
         }
       ],
       "correct": [
@@ -413,13 +419,16 @@
       ],
       "options": [
         {
-          "text": "Am Dienstag um elf."
+          "text": "Am Dienstag um elf.",
+          "zh": "星期二 11 点。"
         },
         {
-          "text": "Am Freitag ab zehn."
+          "text": "Am Freitag ab zehn.",
+          "zh": "星期五从 10 点起。"
         },
         {
-          "text": "Am Freitag vor zehn."
+          "text": "Am Freitag vor zehn.",
+          "zh": "星期五 10 点前。"
         }
       ],
       "correct": [
@@ -542,13 +551,16 @@
       ],
       "options": [
         {
-          "text": "Freitag um 15 Uhr."
+          "text": "Freitag um 15 Uhr.",
+          "zh": "星期五 15 点。"
         },
         {
-          "text": "Donnerstag um 15 Uhr."
+          "text": "Donnerstag um 15 Uhr.",
+          "zh": "星期四 15 点。"
         },
         {
-          "text": "Freitag um 11 Uhr."
+          "text": "Freitag um 11 Uhr.",
+          "zh": "星期五 11 点。"
         }
       ],
       "correct": [
@@ -671,13 +683,16 @@
       ],
       "options": [
         {
-          "text": "In Raum 8 warten."
+          "text": "In Raum 8 warten.",
+          "zh": "在 8 号房间等候。"
         },
         {
-          "text": "Sich am Eingang melden."
+          "text": "Sich am Eingang melden.",
+          "zh": "到入口处报到。"
         },
         {
-          "text": "Ein Foto machen."
+          "text": "Ein Foto machen.",
+          "zh": "拍照。"
         }
       ],
       "correct": [
@@ -786,13 +801,16 @@
       ],
       "options": [
         {
-          "text": "Den Termin absagen."
+          "text": "Den Termin absagen.",
+          "zh": "取消预约。"
         },
         {
-          "text": "Den Ausweis zum Termin mitnehmen."
+          "text": "Den Ausweis zum Termin mitnehmen.",
+          "zh": "去赴约时带上证件。"
         },
         {
-          "text": "Den Ausweis zu Hause lassen."
+          "text": "Den Ausweis zu Hause lassen.",
+          "zh": "把证件留在家里。"
         }
       ],
       "correct": [

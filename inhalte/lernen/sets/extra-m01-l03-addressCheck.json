@@ -32,11 +32,12 @@
       "titleZh": "哪一项需要改？",
       "sourceId": "m01-l03",
       "skill": "read",
-      "passage": "Ich wohne in der Gartenstraße zwölf in Kiel.",
+      "passage": "Nachricht: Ich wohne in der Gartenstraße zwölf in Kiel.\nFormular: Straße: Gartenstraße · Hausnummer: 21 · Wohnort: Kiel.",
       "feedback": {
         "de": "„Zwölf“ ist 12, nicht 21. Hausnummer: 12.",
         "zh": "zwölf 是12，不是21。门牌号应为12。"
-      }
+      },
+      "passageZh": "消息：我住在基尔的 Gartenstraße 十二号。\n表格：街道：Gartenstraße · 门牌号：21 · 城市：基尔。"
     },
     {
       "id": "extra-m01-l03-addressCheck-2",
@@ -65,11 +66,12 @@
       "titleZh": "哪一项需要改？",
       "sourceId": "m01-l03",
       "skill": "read",
-      "passage": "Meine Adresse: Parkweg 5, 04109 Leipzig.",
+      "passage": "Nachricht: Meine Adresse: Parkweg 5, 04109 Leipzig.\nFormular: Straße: Parkweg · Hausnummer: 5 · Postleitzahl: 4109 · Wohnort: Leipzig.",
       "feedback": {
         "de": "Die Null am Anfang gehört dazu. Postleitzahl: 04109.",
         "zh": "开头的0不能省略。邮编应为04109。"
-      }
+      },
+      "passageZh": "消息：我的地址是莱比锡 Parkweg 5 号，邮编 04109。\n表格：街道：Parkweg · 门牌号：5 · 邮编：4109 · 城市：莱比锡。"
     },
     {
       "id": "extra-m01-l03-addressCheck-3",
@@ -98,11 +100,12 @@
       "titleZh": "哪一项需要改？",
       "sourceId": "m01-l03",
       "skill": "read",
-      "passage": "Meine E-Mail-Adresse: lina Punkt berg at example Punkt org. Ich wohne in Bonn, Marktweg 8.",
+      "passage": "Nachricht: Meine E-Mail-Adresse: lina Punkt berg at example Punkt org. Ich wohne in Bonn, Marktweg 8.\nFormular: E-Mail: linaberg@example.org · Straße: Marktweg · Hausnummer: 8 · Wohnort: Bonn.",
       "feedback": {
         "de": "Zwischen „lina“ und „berg“ fehlt der Punkt. Richtig: lina.berg@example.org",
         "zh": "lina 和 berg 之间少了一个点。应为 lina.berg@example.org。"
-      }
+      },
+      "passageZh": "消息：我的邮箱读作 lina 点 berg 艾特 example 点 org。我住在波恩的 Marktweg 8 号。\n表格：邮箱：linaberg@example.org · 街道：Marktweg · 门牌号：8 · 城市：波恩。"
     }
   ]
 }

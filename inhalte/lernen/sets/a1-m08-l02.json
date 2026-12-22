@@ -112,7 +112,8 @@
           "answers": [
             "Lina Zhou",
             "Zhou, Lina"
-          ]
+          ],
+          "zh": "预订人姓名"
         },
         {
           "label": "Gäste (Anzahl)",
@@ -120,14 +121,16 @@
             "2",
             "zwei",
             "2 Gäste"
-          ]
+          ],
+          "zh": "客人人数"
         },
         {
           "label": "Zimmer",
           "answers": [
             "Doppelzimmer",
             "ein Doppelzimmer"
-          ]
+          ],
+          "zh": "房型"
         },
         {
           "label": "Anreise",
@@ -137,7 +140,8 @@
             "08.08",
             "8.8.",
             "8.8"
-          ]
+          ],
+          "zh": "入住日期"
         },
         {
           "label": "Abreise",
@@ -147,7 +151,8 @@
             "10.08",
             "10.8.",
             "10.8"
-          ]
+          ],
+          "zh": "退房日期"
         }
       ],
       "criteria": [
@@ -259,7 +264,8 @@
           "label": "Name für die Buchung",
           "answers": [
             "Jana Kern"
-          ]
+          ],
+          "zh": "预订人姓名"
         },
         {
           "label": "Gäste (Anzahl)",
@@ -267,27 +273,31 @@
             "1",
             "eins",
             "eine Person"
-          ]
+          ],
+          "zh": "客人人数"
         },
         {
           "label": "Zimmer",
           "answers": [
             "Einzelzimmer"
-          ]
+          ],
+          "zh": "房型"
         },
         {
           "label": "Anreise",
           "answers": [
             "03.10.",
             "3. Oktober"
-          ]
+          ],
+          "zh": "入住日期"
         },
         {
           "label": "Abreise",
           "answers": [
             "06.10.",
             "6. Oktober"
-          ]
+          ],
+          "zh": "退房日期"
         }
       ]
     },
@@ -304,34 +314,39 @@
           "label": "Name für die Buchung",
           "answers": [
             "Tom Koch"
-          ]
+          ],
+          "zh": "预订人姓名"
         },
         {
           "label": "Gäste (Anzahl)",
           "answers": [
             "2",
             "zwei"
-          ]
+          ],
+          "zh": "客人人数"
         },
         {
           "label": "Zimmer",
           "answers": [
             "Doppelzimmer"
-          ]
+          ],
+          "zh": "房型"
         },
         {
           "label": "Anreise",
           "answers": [
             "05.03.",
             "5. März"
-          ]
+          ],
+          "zh": "入住日期"
         },
         {
           "label": "Abreise",
           "answers": [
             "07.03.",
             "7. März"
-          ]
+          ],
+          "zh": "退房日期"
         }
       ]
     }

@@ -147,13 +147,16 @@
       ],
       "options": [
         {
-          "text": "Entscheiden, ob eine Aussage stimmt."
+          "text": "Entscheiden, ob eine Aussage stimmt.",
+          "zh": "判断一个说法是否正确。"
         },
         {
-          "text": "Einen langen Text schreiben."
+          "text": "Einen langen Text schreiben.",
+          "zh": "写一篇长文。"
         },
         {
-          "text": "Die Nachricht aufnehmen."
+          "text": "Die Nachricht aufnehmen.",
+          "zh": "把消息录下来。"
         }
       ],
       "correct": [
@@ -259,13 +262,16 @@
       ],
       "options": [
         {
-          "text": "Wasser."
+          "text": "Wasser.",
+          "zh": "水。"
         },
         {
-          "text": "Saft."
+          "text": "Saft.",
+          "zh": "果汁。"
         },
         {
-          "text": "Einen Kuchen."
+          "text": "Einen Kuchen.",
+          "zh": "一个蛋糕。"
         }
       ],
       "correct": [
@@ -377,13 +383,16 @@
       ],
       "options": [
         {
-          "text": "Um sechs."
+          "text": "Um sechs.",
+          "zh": "6 点。"
         },
         {
-          "text": "Um sieben."
+          "text": "Um sieben.",
+          "zh": "7 点。"
         },
         {
-          "text": "Um acht."
+          "text": "Um acht.",
+          "zh": "8 点。"
         }
       ],
       "correct": [
@@ -488,13 +497,16 @@
       ],
       "options": [
         {
-          "text": "Noch etwas Suppe."
+          "text": "Noch etwas Suppe.",
+          "zh": "再来一点汤。"
         },
         {
-          "text": "Ein anderes Gericht."
+          "text": "Ein anderes Gericht.",
+          "zh": "另一道菜。"
         },
         {
-          "text": "Ein Glas Wasser."
+          "text": "Ein Glas Wasser.",
+          "zh": "一杯水。"
         }
       ],
       "correct": [
@@ -593,13 +605,16 @@
       ],
       "options": [
         {
-          "text": "Den Vornamen."
+          "text": "Den Vornamen.",
+          "zh": "名字。"
         },
         {
-          "text": "Den Wohnort."
+          "text": "Den Wohnort.",
+          "zh": "居住地。"
         },
         {
-          "text": "Den Familiennamen."
+          "text": "Den Familiennamen.",
+          "zh": "姓氏。"
         }
       ],
       "correct": [
@@ -722,13 +737,16 @@
       ],
       "options": [
         {
-          "text": "Sie sagen Ihren Wohnort."
+          "text": "Sie sagen Ihren Wohnort.",
+          "zh": "说出您的居住地。"
         },
         {
-          "text": "Sie geben jemandem etwas."
+          "text": "Sie geben jemandem etwas.",
+          "zh": "给别人一样东西。"
         },
         {
-          "text": "Sie stellen eine Frage zur Karte."
+          "text": "Sie stellen eine Frage zur Karte.",
+          "zh": "根据卡片提一个问题。"
         }
       ],
       "correct": [
@@ -793,7 +811,7 @@
         },
         {
           "text": "Bitte",
-          "zh": "请；不客气；请",
+          "zh": "请求",
           "ipa": "ˈbɪtə",
           "audio": {
             "normal": "medien/lernen/aabcad96338b45504e90004a49fbba7a9a6167c6dedb15144ba107ec8fed8d4f.wav"
@@ -840,13 +858,16 @@
       ],
       "options": [
         {
-          "text": "Ja, gern. Ich mache es auf."
+          "text": "Ja, gern. Ich mache es auf.",
+          "zh": "好的，我来打开。"
         },
         {
-          "text": "Mein Name ist Paul."
+          "text": "Mein Name ist Paul.",
+          "zh": "我叫 Paul。"
         },
         {
-          "text": "Es kostet fünf Euro."
+          "text": "Es kostet fünf Euro.",
+          "zh": "要 5 欧元。"
         }
       ],
       "correct": [

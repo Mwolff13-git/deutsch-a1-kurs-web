@@ -72,13 +72,21 @@
       "zh": "你在指路。请告诉对方在红绿灯处左转。",
       "options": [
         {
-          "text": "rechts"
+          "text": "rechts",
+          "feedback": {
+            "de": "„Rechts“ bezeichnet die andere Richtung als in der Aufgabe.",
+            "zh": "「rechts」表示向右，和题目要求的方向相反。"
+          }
         },
         {
           "text": "links"
         },
         {
-          "text": "geradeaus"
+          "text": "geradeaus",
+          "feedback": {
+            "de": "„Geradeaus“ heißt: weitergehen, ohne abzubiegen. Hier soll die Person abbiegen.",
+            "zh": "「geradeaus」表示直走、不转弯。这里要求转弯。"
+          }
         }
       ],
       "correct": [

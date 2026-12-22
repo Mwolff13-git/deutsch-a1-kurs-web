@@ -95,9 +95,25 @@ function readExamStorage(storage) {
   }
 }
 
-export const readExamState = (storage = getStorage()) => readExamStorage(storage).state;
+// A temporary read failure must not unlock a known attempt. Remember only
+// the set id, never a second copy of answers. An ordinary first visit that
+// cannot read storage is not evidence of an exam.
+const lastActiveSet = new WeakMap();
 
-export const examStateIsBlocked = state => Boolean(state.current || state.reason === 'damaged' || state.reason === 'unsupported');
+function observeRead(storage, state) {
+  if (state.reason === 'unavailable') {
+    const lastActiveSetId = lastActiveSet.get(storage);
+    return lastActiveSetId ? {...state, lastActiveSetId} : state;
+  }
+  if (state.current) lastActiveSet.set(storage, state.current.setId);
+  else if (state.ok) lastActiveSet.delete(storage);
+  return state;
+}
+
+export const readExamState = (storage = getStorage()) => observeRead(storage, readExamStorage(storage).state);
+
+export const examStateIsBlocked = state => Boolean(state.current || state.reason === 'damaged' || state.reason === 'unsupported'
+  || state.reason === 'unavailable' && state.lastActiveSetId);
 
 export function watchExamState(listener) {
   globalThis.addEventListener('storage', event => {
@@ -119,6 +135,7 @@ async function withExamLock(coordinate, operation) {
 export function clearExamAttempts({storage = getStorage(), coordinate = examStorageCoordinator()} = {}) {
   return withExamLock(coordinate, () => {
     storage.removeItem(examStateKey);
+    lastActiveSet.delete(storage);
     return {ok: true};
   });
 }
@@ -130,7 +147,7 @@ export function createExamAttempts({storage = getStorage(), coordinate = examSto
   function snapshot() {
     const {raw, state} = readExamStorage(storage);
     if (state.reason === 'damaged') damagedSnapshots.set(state, raw);
-    return state;
+    return observeRead(storage, state);
   }
   async function update(edit) {
     const write = () => {
@@ -140,6 +157,7 @@ export function createExamAttempts({storage = getStorage(), coordinate = examSto
       if (!next) return {ok: false, reason: 'changed'};
       try {
         storage.setItem(examStateKey, JSON.stringify({schemaVersion, current: next.current, completed: next.completed}));
+        observeRead(storage, {...next, ok: true});
       } catch {
         return {ok: false, reason: 'unavailable'};
       }
@@ -167,6 +185,7 @@ export function createExamAttempts({storage = getStorage(), coordinate = examSto
         // Invalidate stale answer/pause actions which predate this repair.
         if (recovered.current) recovered.current = nextRevision(recovered.current);
         storage.setItem(examStateKey, JSON.stringify(recovered));
+        observeRead(storage, {...recovered, ok: true});
         return {ok: true};
       });
     },

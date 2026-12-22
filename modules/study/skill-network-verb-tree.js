@@ -50,7 +50,7 @@ export function attachVerbBranches(tree,verbIndex){
  for(const [hubId,children] of themes){
    const hub=hubs.get(hubId);
    hub.children=hub.children.filter(child=>child.id!==groupRoot);
-   hub.children.unshift(branch('verbRoot',groupRoot,['Verben','动词'],children.reduce((a,x)=>a+x.count,0),children));
+   hub.children.push(branch('verbRoot',groupRoot,['Verben','动词'],children.reduce((a,x)=>a+x.count,0),children));
  }
  return paths;
 }

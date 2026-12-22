@@ -59,3 +59,5 @@
 .gv-performance{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .55rem;margin-block:.3rem;line-height:1.4}
 .gv-stars{display:inline-block;white-space:nowrap;color:var(--muted,#b7c4dd);font-size:1.15rem;letter-spacing:.08em}
 .gv-stars-filled{color:#ffda7b}
+
+.gv-storage-warning:not([hidden]){position:sticky;top:.25rem;z-index:4;background:#282217;color:#fff4e0;border:1px solid #f1be60;padding:.55rem .75rem;border-radius:.45rem}

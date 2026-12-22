@@ -38,12 +38,28 @@ export function importScopeCopy(result){
     '此文件不含动词进度，原动词进度不会改变。']);
   return lines;
 }
+export function importOutcomeCopy(result){
+  const n=result.course;
+  return [n===null?['Kurs-Lernstand unverändert.','课程进度未改变。']:
+    [n===1?'Kurs: 1 Übungseintrag wurde geändert.':'Kurs: '+n+' Übungseinträge wurden geändert.',
+     '课程：已更新 '+n+' 条练习记录。'],
+    result.verbs===null?['Verben-Lernstand unverändert.','动词进度未改变。']:
+      ['Verben: Lernstand übernommen ('+result.verbs+(result.verbs===1?' gelernter Eintrag':' gelernte Einträge')+' in der Datei).',
+       '动词：已导入动词进度，备份中有 '+result.verbs+' 个已学习的条目。']];
+}
+const pendingCopy={
+  export:['Lernstand wird für den Export geprüft …','正在检查要导出的学习进度…'],
+  preview:['Datei wird gelesen und geprüft …','正在读取并检查备份文件…'],
+  import:['Lernstand wird importiert …','正在导入学习进度…'],
+  reset:['Lernstand wird zurückgesetzt …','正在重置学习进度…'],
+};
 export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
   const view=node('section',null,'course-home'), heading=dual('h2','Einstellungen','设置','course-screen-heading');
   const panel=node('section',null,'panel study-area');
   const input=node('input');
   input.type='file';input.accept='.json,application/json';input.hidden=true;
-  const status=node('p');status.setAttribute('role','status');
+  const status=node('div',null,'course-settings-status');
+  status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
   const preview=node('section',null,'study-area');
   preview.hidden=true;
   let selection=0,busy=false;
@@ -53,18 +69,33 @@ export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
   const clear=()=>{
     selection++;input.value='';preview.replaceChildren();preview.hidden=true;
   };
-  const run=async (operation,after)=>{
-    if(busy||!here())return;
-    busy=true;panel.setAttribute('aria-busy','true');
-    try{const result=await operation();if(here())after(result);}
-    catch{if(here())error('storage');}
-    finally{busy=false;panel.removeAttribute('aria-busy');}
+  // Keep the live status outside the busy groups.
+  const setBusy=value=>{
+    busy=value;
+    for(const group of [controls,resetActions]){
+      if(value)group.setAttribute('aria-busy','true');else group.removeAttribute('aria-busy');
+    }
+    for(const button of [save,choose,reset,exam]){
+      if(value)button.setAttribute('aria-disabled','true');else button.removeAttribute('aria-disabled');
+    }
+    if(!value){status.removeAttribute('data-pending');status.replaceChildren();}
   };
-  function confirm(text,lines,action,origin,operation,after){
-    const prompt=dual('h3',...text);
+  const run=async (kind,operation,after)=>{
+    if(busy||!here())return;
+    const ticket=selection,active=()=>here()&&ticket===selection;
+    setBusy(true);status.setAttribute('data-pending','');announce(...pendingCopy[kind]);
+    try{
+      let result;
+      try{result=await operation(active);}finally{setBusy(false);}
+      if(active())after(result);
+    }catch{if(active())error('storage');}
+  };
+  function confirm(text,lines,action,origin,kind,operation,after){
+    const prompt=dual('h3',...text),ticket=selection;
     const actions=node('div',null,'controls');
-    actions.append(btn('Abbrechen','取消',()=>{clear();origin.focus();}),
-      btn(...action,()=>{clear();origin.focus();void run(operation,after);},'primary'));
+    const valid=()=>!busy&&here()&&!preview.hidden&&ticket===selection;
+    actions.append(btn('Abbrechen','取消',()=>{if(valid()){clear();origin.focus();}}),
+      btn(...action,()=>{if(valid()){clear();origin.focus();void run(kind,operation,after);}},'primary'));
     preview.replaceChildren(prompt,...lines.map(copy=>dual('p',...copy)),actions);
     preview.hidden=false;focus(prompt);
   }
@@ -87,16 +118,16 @@ export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
     }
   }
   const save=btn('Lernstand exportieren','导出学习进度',()=>{
-    if(busy)return;
+    if(busy||!here())return;
     clear();
-    void run(backup.exportBackup,result=>{
+    void run('export',()=>backup.exportBackup(),result=>{
       if(!result.ok)return error(result.reason);
       if(result.scope==='course'){
         const lines=[['Der Verben-Lernstand konnte nicht geprüft werden. Diese Datei enthält keine Verben-Daten. Dein bisheriger Verben-Lernstand bleibt unverändert.',
           '无法验证动词学习进度。此文件不含动词数据，原动词进度不会改变。']];
         if(result.partialCourse)lines.push(['Auch einige alte Kursdaten waren nicht lesbar.','部分旧课程记录也无法读取。']);
         confirm(['Nur Kursdaten exportieren?','只导出课程数据吗？'],lines,
-          ['Nur Kursdaten exportieren','只导出课程数据'],save,
+          ['Nur Kursdaten exportieren','只导出课程数据'],save,'export',
           ()=>backup.mayStart()?result:{ok:false,reason:'exam'},
           ready=>ready.ok?download(ready):error(ready.reason));
         return;
@@ -105,49 +136,56 @@ export function renderCourseSettings(page,{backup,resetCourse,resetExams,move}){
     });
   });
   const choose=btn('Lernstand importieren','导入学习进度',()=>{
-    if(busy)return;
+    if(busy||!here())return;
     clear();status.replaceChildren();input.click();
   });
-  input.addEventListener('change',async()=>{
+  input.addEventListener('change',()=>{
+    if(busy||!here())return;
     const file=input.files?.[0];
     clear();
-    if(!file||busy)return;
+    if(!file)return;
     if(!file.size||file.size>MAX_SITE_BACKUP_BYTES)return error('size');
-    const ticket=selection;
-    const result=await readFileText(file).then(json=>backup.previewImport(json)).catch(()=>({ok:false,reason:'storage'}));
-    if(!here()||ticket!==selection||busy)return;
-    if(!result.ok)return error(result.reason);
-    confirm(['Lernstand importieren?','要导入学习进度吗？'],importScopeCopy(result),
-      ['Import bestätigen','确认导入'],choose,()=>result.apply(here),outcome=>{
-        if(!outcome.ok)return error(outcome.reason);
-        announce('Lernstand importiert.','学习进度已导入。');
-      });
+    void run('preview',active=>readFileText(file).then(json=>active()?backup.previewImport(json):null),result=>{
+      if(!result.ok)return error(result.reason);
+      confirm(['Lernstand importieren?','要导入学习进度吗？'],importScopeCopy(result),
+        ['Import bestätigen','确认导入'],choose,'import',stillHere=>result.apply(stillHere),outcome=>{
+          if(!outcome.ok)return error(outcome.reason);
+          status.replaceChildren(...importOutcomeCopy(outcome).map(copy=>dual('p',...copy)));
+        });
+    });
   });
   const reset=btn('Kurs-Lernstand zurücksetzen','重置课程进度',()=>{
-    if(busy)return;
+    if(busy||!here())return;
     clear();
     confirm(['Kurs-Lernstand zurücksetzen?','要重置课程学习进度吗？'],
-      [['Kursübungen und gespeicherte Übungsfolgen auf diesem Gerät werden gelöscht. Verben und Prüfungen bleiben unverändert.',
-        '此设备上的课程练习记录和已保存的练习流程将被删除，动词和模拟考试进度不变。']],
-      ['Kurs-Lernstand löschen','清除课程进度'],reset,()=>resetCourse(here),result=>result.ok?
-        announce('Der Kurs-Lernstand wurde zurückgesetzt.','课程进度已重置。'):error(result.reason));
+      [['Der Kurs-Lernstand und die gespeicherten Übungsfolgen werden zurückgesetzt. Verben und Prüfungen bleiben unverändert.',
+        '课程学习进度和已保存的练习流程将被重置。动词和模拟考试进度不变。']],
+      ['Kurs-Lernstand zurücksetzen','重置课程进度'],reset,'reset',resetCourse,result=>{
+        if(!result.ok)return error(result.reason);
+        if(result.warnings?.includes('cleanup'))return announce(
+          'Der Kurs-Lernstand wurde zurückgesetzt. Ältere Daten konnten nicht vollständig gelöscht werden und sind möglicherweise noch auf diesem Gerät gespeichert.',
+          '课程学习进度已重置。旧数据未能完全删除，可能仍保存在此设备上。');
+        announce('Der Kurs-Lernstand wurde zurückgesetzt.','课程进度已重置。');
+      });
   });
   const exam=btn('Prüfungsergebnisse zurücksetzen','重置模拟考试结果',()=>{
-    if(busy)return;
+    if(busy||!here())return;
     clear();
     confirm(['Prüfungsergebnisse zurücksetzen?','要重置模拟考试结果吗？'],
       [['Nur die lokal gespeicherten Ergebnisse der Probeprüfungen werden gelöscht.',
         '只删除此设备上已保存的模拟考试结果。']],
-      ['Prüfungsergebnisse löschen','清除模拟考试结果'],exam,()=>resetExams(here),result=>result.ok?
+      ['Prüfungsergebnisse löschen','清除模拟考试结果'],exam,'reset',resetExams,result=>result.ok?
         announce('Die Prüfungsergebnisse wurden zurückgesetzt.','模拟考试结果已重置。'):error(result.reason));
   });
   const back=dual('a','Zum Fortschritt','返回学习进度','course-text-link');back.href='#fortschritt';
   const controls=node('div',null,'controls');controls.append(save,choose,input);
   const resetActions=node('div',null,'controls');resetActions.append(reset,exam);
   panel.append(dual('h3','Lernstand sichern','备份学习进度'),
-    dual('p','Eine Datei für den Kurs, die integrierten Verben und ihre Grammatikübungen. Prüfungsergebnisse und eigenständige Webseiten sind nicht enthalten.',
-      '一份文件备份课程、内置动词和相关语法练习，不包含模拟考试结果或独立网站上的进度。'),
-    controls,dual('h3','Zurücksetzen','重置进度'),resetActions,status,preview);
+    dual('p','Die Datei sichert deine Ergebnisse aus Kursübungen und deinen Lernstand für die integrierten Verben und ihre Grammatikübungen.',
+      '此文件备份课程练习结果，以及内置动词和相关语法练习的学习进度。'),
+    dual('p','Begonnene Kursübungsfolgen, die gespeicherte Startposition zum Weitermachen und Prüfungsergebnisse werden nicht in einen anderen Browser übertragen. Lernstände eigenständiger Webseiten sind ebenfalls nicht enthalten.',
+      '已开始的课程练习流程、继续学习的位置和模拟考试结果不会导入其他浏览器。备份也不包含独立网站上的学习进度。'),
+    controls,status,dual('h3','Zurücksetzen','重置进度'),resetActions,preview);
   view.append(back,heading,panel);page.replaceChildren(view);
   if(move)focus(heading);
 }

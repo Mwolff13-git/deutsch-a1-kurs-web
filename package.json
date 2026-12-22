@@ -6,6 +6,7 @@
     "check": "node tools/check-study-site.mjs && node tools/build-course-menu.mjs --check",
     "test:browser": "node tests/study-browser.test.js",
     "test:lernnetz": "node --test tests/lernnetz-*.test.mjs",
-    "check:lernnetz": "node tools/build-lernnetz-release.mjs --pages-root --check"
+    "check:lernnetz": "node tools/build-lernnetz-release.mjs --pages-root --check",
+    "test:browser:r4": "node tests/study-browser-r4-stimuli.mjs && node tests/study-browser-r4-verbs.mjs && node tests/study-browser-r4-audio.mjs"
   }
 }

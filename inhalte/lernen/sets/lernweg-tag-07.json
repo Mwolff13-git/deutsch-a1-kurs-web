@@ -91,13 +91,16 @@
       "zh": "注意出发点或来源。",
       "options": [
         {
-          "text": "Aus dem Kurs."
+          "text": "Aus dem Kurs.",
+          "zh": "来自这个班。"
         },
         {
-          "text": "Aus Korea."
+          "text": "Aus Korea.",
+          "zh": "来自韩国。"
         },
         {
-          "text": "Aus Bonn."
+          "text": "Aus Bonn.",
+          "zh": "来自波恩。"
         }
       ],
       "correct": [
@@ -215,13 +218,16 @@
       "zh": "注意问题问的事物或行为。",
       "options": [
         {
-          "text": "Kiel"
+          "text": "Kiel",
+          "zh": "基尔"
         },
         {
-          "text": "7"
+          "text": "7",
+          "zh": "7"
         },
         {
-          "text": "24103"
+          "text": "24103",
+          "zh": "24103"
         }
       ],
       "correct": [
@@ -345,13 +351,16 @@
       "zh": "注意问题问的事物或行为。",
       "options": [
         {
-          "text": "Können Sie das bitte wiederholen?"
+          "text": "Können Sie das bitte wiederholen?",
+          "zh": "您能再说一遍吗？"
         },
         {
-          "text": "Was kostet das?"
+          "text": "Was kostet das?",
+          "zh": "这个多少钱？"
         },
         {
-          "text": "Wie komme ich zum Bahnhof?"
+          "text": "Wie komme ich zum Bahnhof?",
+          "zh": "去火车站怎么走？"
         }
       ],
       "correct": [
@@ -443,24 +452,27 @@
     {
       "id": "d07-transfer-audio-quiz",
       "type": "choice",
-      "prompt": "Welchen Namen hörst du?",
-      "zh": "选出符合原话的陈述。",
+      "prompt": "Welchen Namen liest du?",
+      "zh": "你读到了哪个名字？",
       "options": [
         {
-          "text": "Jörg."
+          "text": "Jörg.",
+          "zh": "Jörg"
         },
         {
-          "text": "Lea."
+          "text": "Lea.",
+          "zh": "Lea"
         },
         {
-          "text": "Mia."
+          "text": "Mia.",
+          "zh": "Mia"
         }
       ],
       "correct": [
         0
       ],
       "sourceType": "lernweg-hoeren",
-      "helpZh": "选出符合原话的陈述。",
+      "helpZh": "你读到了哪个名字？",
       "feedback": {
         "de": "Die Person sagt: „Mein Name ist Jörg.“",
         "zh": "这个人说：「我叫约尔格。」"

@@ -29,10 +29,13 @@ export function stepFocus(node, links, byId){
 export function showFocusRelations(focus,z){
  return !focus.hasSequence||z>=focus.view.z*1.22;
 }
-export function focusStatus(node,group,{shown=false,expanded=false}={}){
+export function focusStatusParts(node,group,{shown=false,expanded=false}={}){
  if(node?.position&&group?.title){
    const [de,zh]=group.title;
-   return de+' › Schritt '+node.position+' · '+zh+' › 第 '+node.position+' 步'+(shown?' · Verben / 动词':'');
+   return [de+' › Schritt '+node.position+(shown?' · Verben':''),zh+' › 第 '+node.position+' 步'+(shown?' · 动词':'')];
  }
- return shown?'3 · Verben am Lernknoten · 学习节点的动词':expanded?'2 · Fähigkeiten · 学习技能':'1 · Übersicht · 总览';
+ return shown?['3 · Verben am Lernknoten','学习节点的动词']:expanded?['2 · Fähigkeiten','学习技能']:['1 · Übersicht','总览'];
+}
+export function focusStatus(node,group,options){
+ return focusStatusParts(node,group,options).join(' · ');
 }

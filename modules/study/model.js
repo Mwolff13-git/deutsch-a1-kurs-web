@@ -1,3 +1,5 @@
+import {searchAlias} from './skill-network-search.js';
+
 export const idOK = /^[a-z0-9][a-z0-9._-]{0,127}$/i;
 const kinds = new Set(['card','choice','text','self','listen','form','order','match']);
 const string = x => typeof x==='string' && x.trim().length>0;
@@ -51,7 +53,7 @@ export function validateSet(s, expected) {
       !e.goals.every(g=>string(g?.de)&&string(g?.zh)))) throw Error('Invalid writing goals: '+e.id);
     if(e.type==='order'&&(!Array.isArray(e.options)||!e.options.every(o=>string(o?.text))||e.options.length<2||!Array.isArray(e.correct)||e.correct.length!==e.options.length||new Set(e.correct).size!==e.options.length||e.correct.some(x=>!Number.isInteger(x)||x<0||x>=e.options.length))) throw Error('Invalid order: '+e.id);
     if(e.type==='match'&&(!Array.isArray(e.pairs)||e.pairs.length<2||!e.pairs.every(p=>string(p?.left)&&string(p?.right)))) throw Error('Invalid matching: '+e.id);
-    if(e.words!==undefined&&(!Array.isArray(e.words)||!e.words.every(w=>string(w?.text)))) throw Error('Invalid word tips: '+e.id);
+    if(e.words!==undefined&&(!Array.isArray(e.words)||!e.words.every(w=>string(w?.text)&&(w.ipaScope===undefined||w.ipaScope==='noun'&&string(w.ipa))))) throw Error('Invalid word tips: '+e.id);
   }
   return s.entries;
 }
@@ -72,6 +74,10 @@ export function checkAnswer(e, given){
   return null;
 }
 export function findSets(sets, area, query=''){
-  const terms = canon(query).split(' ').filter(Boolean);
-  return sets.filter(s=>s.area===area && terms.every(t=>canon([s.title,s.zh,s.topic].filter(Boolean).join(' ')).includes(t)));
+  const terms=searchAlias(query).split(' ').filter(Boolean);
+  return sets.filter(s=>{
+    if(s.area!==area)return false;
+    const text=searchAlias([s.title,s.zh,s.topic].filter(Boolean).join(' '));
+    return terms.every(t=>text.includes(t));
+  });
 }

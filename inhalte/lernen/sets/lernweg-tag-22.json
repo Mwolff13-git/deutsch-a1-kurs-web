@@ -36,7 +36,7 @@
         },
         {
           "text": "dabei",
-          "zh": "在这时；随身带着；参与其中",
+          "zh": "包含在内",
           "ipa": "dɑːbˈaɪ",
           "start": 18
         }
@@ -136,13 +136,16 @@
       ],
       "options": [
         {
-          "text": "Das Frühstück kostet zusätzlich."
+          "text": "Das Frühstück kostet zusätzlich.",
+          "zh": "早餐要另外付费。"
         },
         {
-          "text": "Das Frühstück ist schon bezahlt."
+          "text": "Das Frühstück ist schon bezahlt.",
+          "zh": "早餐已经付过钱了。"
         },
         {
-          "text": "Es gibt kein Frühstück."
+          "text": "Es gibt kein Frühstück.",
+          "zh": "不提供早餐。"
         }
       ],
       "correct": [
@@ -207,7 +210,7 @@
         },
         {
           "text": "auf",
-          "zh": "在……上；到……上",
+          "zh": "到（这里表示从星期五晚上到星期六）",
           "ipa": "ˈaʊf",
           "start": 8
         },
@@ -291,13 +294,16 @@
       ],
       "options": [
         {
-          "text": "Eine."
+          "text": "Eine.",
+          "zh": "一晚。"
         },
         {
-          "text": "Drei."
+          "text": "Drei.",
+          "zh": "三晚。"
         },
         {
-          "text": "Zwei."
+          "text": "Zwei.",
+          "zh": "两晚。"
         }
       ],
       "correct": [
@@ -403,13 +409,16 @@
       ],
       "options": [
         {
-          "text": "Im Erdgeschoss."
+          "text": "Im Erdgeschoss.",
+          "zh": "在地面层（通常称一楼）。"
         },
         {
-          "text": "Auf dem Zimmer."
+          "text": "Auf dem Zimmer.",
+          "zh": "在客房里。"
         },
         {
-          "text": "Im zweiten Stock."
+          "text": "Im zweiten Stock.",
+          "zh": "在地面以上第二层（通常称三楼）。"
         }
       ],
       "correct": [
@@ -557,13 +566,16 @@
       ],
       "options": [
         {
-          "text": "Bis 10 Uhr."
+          "text": "Bis 10 Uhr.",
+          "zh": "最迟 10 点。"
         },
         {
-          "text": "Bis 7 Uhr."
+          "text": "Bis 7 Uhr.",
+          "zh": "最迟 7 点。"
         },
         {
-          "text": "Bis 11 Uhr."
+          "text": "Bis 11 Uhr.",
+          "zh": "最迟 11 点。"
         }
       ],
       "correct": [
@@ -764,13 +776,16 @@
       ],
       "options": [
         {
-          "text": "68 Euro."
+          "text": "68 Euro.",
+          "zh": "68 欧元。"
         },
         {
-          "text": "59 Euro."
+          "text": "59 Euro.",
+          "zh": "59 欧元。"
         },
         {
-          "text": "9 Euro."
+          "text": "9 Euro.",
+          "zh": "9 欧元。"
         }
       ],
       "correct": [
@@ -916,13 +931,16 @@
       ],
       "options": [
         {
-          "text": "Um elf."
+          "text": "Um elf.",
+          "zh": "11 点。"
         },
         {
-          "text": "Um halb zwölf."
+          "text": "Um halb zwölf.",
+          "zh": "11 点半。"
         },
         {
-          "text": "Um halb elf."
+          "text": "Um halb elf.",
+          "zh": "10 点半。"
         }
       ],
       "correct": [
@@ -1048,13 +1066,16 @@
       ],
       "options": [
         {
-          "text": "Er fährt nach Hause."
+          "text": "Er fährt nach Hause.",
+          "zh": "他回家。"
         },
         {
-          "text": "Er geht ins Museum."
+          "text": "Er geht ins Museum.",
+          "zh": "他去博物馆。"
         },
         {
-          "text": "Er macht eine Bootsfahrt."
+          "text": "Er macht eine Bootsfahrt.",
+          "zh": "他乘船游览。"
         }
       ],
       "correct": [
@@ -1189,13 +1210,16 @@
       ],
       "options": [
         {
-          "text": "Vor dem Café."
+          "text": "Vor dem Café.",
+          "zh": "在咖啡馆前面。"
         },
         {
-          "text": "Im Museum."
+          "text": "Im Museum.",
+          "zh": "在博物馆里。"
         },
         {
-          "text": "Am See."
+          "text": "Am See.",
+          "zh": "在湖边。"
         }
       ],
       "correct": [

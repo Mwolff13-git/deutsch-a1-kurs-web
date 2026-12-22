@@ -1,3 +1,4 @@
+import {courseFinishReady,courseRepeatHref} from './course-dashboard-model.js';
 import {node, dual, focus} from './components.js?v=skills-site3';
 import {pilotRoute} from './rail-pilot-data.js?v=skills-site3';
 import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=netz11';
@@ -33,7 +34,8 @@ function pathLinks(view, path) {
   view.append(grid);
 }
 
-export function renderSkills(page, {path, step, stepId, move, dispose, renderEntry, trackEntry}) {
+export function renderSkills(page, {path, step, stepId, move, dispose, renderEntry, trackEntry, repeating=false, sequenceContext=false}) {
+  const stepHref=(pathId,stepId)=>courseRepeatHref(skillsRoute(pathId,stepId),repeating);
   const view = node('section', null, 'study-area rail-pilot skills-view');
   view.dataset.skillView = step?.id ?? (path ? path.id + (stepId === 'abschluss' ? '-abschluss' : '') : 'uebersicht');
   const toolbar = node('nav', null, 'study-toolbar');
@@ -41,7 +43,7 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
   toolbar.append(link('Lernweg', '学习路径', '#lernweg'), link('Gezielt üben', '专项练习', '#ueben'));
   if (path) toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', './faehigkeiten-baum.html'));
   if (path) toolbar.append(link(...skillsTitle, skillsRoute()));
-  if (step) toolbar.append(link('Abschnitt', '学习目录', skillsRoute(path.id)));
+  if (step) toolbar.append(link('Abschnitt', '学习目录', stepHref(path.id)));
   const heading = dual('h2', ...(path?.title ?? skillsTitle));
   view.append(toolbar, heading);
   if (!path) {
@@ -54,18 +56,18 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
     view.append(recommended, dual('h3', 'Vier Lernzweige', '四条学习分支'), grid);
   } else if (!step && stepId === 'abschluss') {
     view.append(dual('p', 'Wähle einen weiteren Zweig oder wiederhole diesen Abschnitt.', '选择另一条分支，或复习这一部分。'),
-      link('Abschnitt wiederholen', '复习这一部分', skillsRoute(path.id), true));
+      link('Abschnitt wiederholen', '复习这一部分', courseRepeatHref(skillsRoute(path.id),true), true));
     pathLinks(view, path);
   } else if (!step) {
     const panel = node('article', null, 'panel');
-    panel.append(dual('p', ...path.description), link('Ersten Schritt öffnen', '打开第一步', skillsRoute(path.id, path.steps[0].id), true));
+    panel.append(dual('p', ...path.description), link('Ersten Schritt öffnen', '打开第一步', stepHref(path.id, path.steps[0].id), true));
     if (path.id === 'unterwegs') panel.append(link('Direkt zum Zugpilot', '直接打开火车试学', pilotRoute()));
     const transfers = path.steps.filter(item => item.transferTitle);
     if (transfers.length) {
       const extra = node('section', null, 'panel');
       extra.append(dual('h3', 'Im Alltag anwenden', '学以致用'),
         dual('p', 'Verbinde, was du aus anderen Lernzweigen schon kennst.', '把其他学习分支中学到的知识用起来。'));
-      for (const item of transfers) extra.append(link(...item.transferTitle, skillsRoute(path.id, item.id)));
+      for (const item of transfers) extra.append(link(...item.transferTitle, stepHref(path.id, item.id)));
       view.append(panel, extra);
     } else view.append(panel);
   } else {
@@ -75,9 +77,9 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
     const footer = node('nav', null, 'pilot-actions');
     footer.setAttribute('aria-label', 'Schritte im Abschnitt · 学习步骤');
     const previous = path.steps[index - 1];
-    footer.append(link('Zurück', '上一步', skillsRoute(path.id, previous?.id)));
+    footer.append(link('Zurück', '上一步', stepHref(path.id, previous?.id)));
     const next = following
-      ? link('Weiter', '下一步', skillsRoute(path.id, following.id), true)
+      ? link('Weiter', '下一步', stepHref(path.id, following.id), true)
       : link('Abschnitt abschließen', '完成这一部分', skillsRoute(path.id, 'abschluss'), true);
     toolbar.append(dual('span', (index + 1) + ' / ' + path.steps.length, '进度', 'counter'));
     if (step.pilot) {
@@ -87,8 +89,11 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
         link('Zugpilot öffnen', '打开火车试学', pilotRoute(), true));
     } else {
       const requiresSelfCheck = !following && step.entry.type === 'self';
-      next.hidden = requiresSelfCheck;
       const progress = trackEntry(step.id);
+      next.hidden = requiresSelfCheck&&!courseFinishReady(progress.priorResult,{repeating,sequenceContext});
+      if(requiresSelfCheck&&(repeating||sequenceContext))panel.append(dual('p',
+        'Prüfe deinen neuen Text, um diesen Durchgang abzuschließen.',
+        '请自查新写的文本，以完成本轮练习。','hint'));
       panel.append(progress.sequence.before);
       renderEntry(panel, step.entry, dispose, progress.box, result => {
         progress.onResult(result);

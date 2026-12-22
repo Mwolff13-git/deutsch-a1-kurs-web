@@ -122,13 +122,16 @@
       ],
       "options": [
         {
-          "text": "Um vier Uhr."
+          "text": "Um vier Uhr.",
+          "zh": "4 点。"
         },
         {
-          "text": "Um zwei Uhr."
+          "text": "Um zwei Uhr.",
+          "zh": "2 点。"
         },
         {
-          "text": "Um zehn Uhr."
+          "text": "Um zehn Uhr.",
+          "zh": "10 点。"
         }
       ],
       "correct": [
@@ -253,13 +256,16 @@
       ],
       "options": [
         {
-          "text": "Tee mit Apfelkuchen."
+          "text": "Tee mit Apfelkuchen.",
+          "zh": "茶配苹果蛋糕。"
         },
         {
-          "text": "Kaffee mit Apfelkuchen."
+          "text": "Kaffee mit Apfelkuchen.",
+          "zh": "咖啡配苹果蛋糕。"
         },
         {
-          "text": "Tee mit einer Brezel."
+          "text": "Tee mit einer Brezel.",
+          "zh": "茶配一个德式蝴蝶结面包。"
         }
       ],
       "correct": [
@@ -394,13 +400,16 @@
       ],
       "options": [
         {
-          "text": "Käsekuchen."
+          "text": "Käsekuchen.",
+          "zh": "奶酪蛋糕。"
         },
         {
-          "text": "Brezeln."
+          "text": "Brezeln.",
+          "zh": "德式蝴蝶结面包。"
         },
         {
-          "text": "Apfelkuchen."
+          "text": "Apfelkuchen.",
+          "zh": "苹果蛋糕。"
         }
       ],
       "correct": [
@@ -517,13 +526,16 @@
       ],
       "options": [
         {
-          "text": "Eine blaue in Größe M."
+          "text": "Eine blaue in Größe M.",
+          "zh": "M 码的蓝色夹克。"
         },
         {
-          "text": "Eine schwarze in Größe M."
+          "text": "Eine schwarze in Größe M.",
+          "zh": "M 码的黑色夹克。"
         },
         {
-          "text": "Eine schwarze in Größe S."
+          "text": "Eine schwarze in Größe S.",
+          "zh": "S 码的黑色夹克。"
         }
       ],
       "correct": [
@@ -620,13 +632,16 @@
       ],
       "options": [
         {
-          "text": "Die Schuhe kosten 15 Euro."
+          "text": "Die Schuhe kosten 15 Euro.",
+          "zh": "鞋子卖 15 欧元。"
         },
         {
-          "text": "Man kann Kleidung anprobieren."
+          "text": "Man kann Kleidung anprobieren.",
+          "zh": "衣服可以试穿。"
         },
         {
-          "text": "Die Jacken sind für Kinder."
+          "text": "Die Jacken sind für Kinder.",
+          "zh": "夹克是童装。"
         }
       ],
       "correct": [
@@ -753,13 +768,16 @@
       ],
       "options": [
         {
-          "text": "Größe 40."
+          "text": "Größe 40.",
+          "zh": "40 码。"
         },
         {
-          "text": "Größe 38."
+          "text": "Größe 38.",
+          "zh": "38 码。"
         },
         {
-          "text": "Größe 42."
+          "text": "Größe 42.",
+          "zh": "42 码。"
         }
       ],
       "correct": [

@@ -20,7 +20,7 @@ const yesFollow = c('ja-nein-neu',p('Du möchtest wissen, ob Ben morgen da ist. 
   p('„Ben ist …?“ kann als Rückfrage vorkommen. Gesucht ist hier die neutrale Frage mit Verb am Anfang.','Ben ist …? 有时可用于追问。本题要求变位动词开头的普通问句。'),null
 ]);
 
-const wFollow = c('w-fragen-neu',p('Du kennst die Uhrzeit nicht: ___ öffnet das Café?','你不知道电影几点开始。选择适合的疑问词。'),[
+const wFollow = c('w-fragen-neu',p('Du kennst die Uhrzeit nicht: ___ öffnet das Café?','你不知道咖啡馆几点开门。请选择合适的疑问词。'),[
   p('Wo',''),p('Wann','')
 ],1,p('„Wann?“ fragt nach der Zeit.','Wann 问时间。'),[
   p('„Wo?“ fragt nach dem Ort, nicht nach der Uhrzeit.','Wo 问地点，不问几点。'),null

@@ -5,7 +5,7 @@ const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const pair=(o,hide=false)=>'<span lang="de">'+E(o?.de)+'</span>'+(o?.zh?' <span lang="zh-Hans"'+(hide?' class="zh gv-translation"':'')+'>· '+E(o.zh)+'</span>':'');
 const bi=(de,zh)=>pair({de,zh});
 const p=(o,hide=false)=>o?'<p>'+pair(o,hide)+'</p>':'';
-const b=(de,zh,key,attrs='')=>'<button type="button" data-v20="'+E(key)+'" '+attrs+'>'+bi(de,zh)+'</button>';
+const b=(de,zh,key,attrs='',translation=false)=>'<button type="button" data-v20="'+E(key)+'" '+attrs+'>'+pair({de,zh},translation)+'</button>';
 const pass='class="primary"';
 const fmt=(s,f)=>{
   if(typeof f!=='string'||!f)return E(s);
@@ -15,10 +15,10 @@ const fmt=(s,f)=>{
 const head=(de,zh,kind='h2')=>'<'+kind+' class="gv20-head" tabindex="-1">'+bi(de,zh)+'</'+kind+'>';
 
 export function ruleMarkup(t) {
-  return '<div class="gv20-content">'+p(t.lead)+
+  return '<div class="gv20-content">'+p(t.lead,true)+
     '<div class="gv20-contrast">'+t.contrast.map(x=>'<div><p lang="de">'+fmt(x.de,x.focus)+'</p><p lang="zh-Hans" class="zh gv-translation">'+fmt(x.zh,x.focusZh)+'</p></div>').join('')+'</div>'+
-    p(t.summary)+'<details><summary>'+bi('Warum?','为什么？')+'</summary>'+p(t.why)+
-    '<p><strong>'+bi('Achtung:','注意：')+'</strong> '+pair(t.trap)+'</p></details></div>';
+    p(t.summary,true)+'<details><summary>'+bi('Warum?','为什么？')+'</summary>'+p(t.why,true)+
+    '<p><strong>'+bi('Achtung:','注意：')+'</strong> '+pair(t.trap,true)+'</p></details></div>';
 }
 
 export function enhanceRules(mount,topics,{open,onZh,restoreId=null}={}) {
@@ -58,7 +58,7 @@ function taskMarkup(d,s,t) {
     '<div class="gv20-tokens" aria-label="Satzbausteine · 句子成分">'+d.tokens.map((x,i)=>'<button type="button" lang="de" data-v20="pick" data-v20-index="'+i+'" '+(answered||s.order.includes(i)?'disabled':'')+'>'+E(x)+'</button>').join('')+'</div>':'';
   const box=d.kind==='write'?'<label for="gv20-write">'+bi('Dein Satz','你写的句子')+'</label>'+
     '<textarea id="gv20-write" lang="de" rows="3" maxlength="240" autocomplete="off" autocapitalize="sentences" '+(answered?'readonly':'')+'>'+E(s.draft)+'</textarea>':'';
-  const choices=d.kind==='choose'?'<div class="gv20-choices">'+d.choices.map((x,i)=>b(x.de,x.zh,'choose','data-v20-index="'+i+'" '+(selected===i?'data-v20-pick="true" ':'')+(answered?'disabled':''))).join('')+'</div>':'';
+  const choices=d.kind==='choose'?'<div class="gv20-choices">'+d.choices.map((x,i)=>b(x.de,x.zh,'choose','data-v20-index="'+i+'" '+(selected===i?'data-v20-pick="true" ':'')+(answered?'disabled':''),true)).join('')+'</div>':'';
   const feedback=()=>{
     if(!answered)return '';
     const ok=s.feedback.result==='yes', uncertain=s.feedback.result==='compare';
@@ -66,7 +66,7 @@ function taskMarkup(d,s,t) {
     const why=!ok&&selected!==null&&d.wrong?.[selected]?p(d.wrong[selected]):'';
     return '<div class="gv20-result" role="status" tabindex="-1"><strong>'+
       (ok?bi('Richtig','正确'):uncertain?bi('Vergleiche deinen Satz mit dem Beispiel.','请把你的句子与例句比较。'):bi('So passt es.','正确形式是：'))+'</strong>'+
-      why+p(d.explain)+(!ok?p(answer):'')+'</div>';
+      why+p(d.explain)+(!ok?p(answer,true):'')+'</div>';
   };
   const controls=answered?b(!s.alternate&&s.feedback.result!=='yes'&&d.follow?'Ähnlichen Satz üben':'Weiter',!s.alternate&&s.feedback.result!=='yes'&&d.follow?'再练一个类似的句子':'下一步','next',pass):
     (d.kind==='order'?b('Letztes Wort zurück','撤回最后一项','undo',s.order.length?'':'disabled')+

@@ -108,13 +108,16 @@
       ],
       "options": [
         {
-          "text": "Die Tasche."
+          "text": "Die Tasche.",
+          "zh": "包。"
         },
         {
-          "text": "Die Brille."
+          "text": "Die Brille.",
+          "zh": "眼镜。"
         },
         {
-          "text": "Den Schlüssel."
+          "text": "Den Schlüssel.",
+          "zh": "钥匙。"
         }
       ],
       "correct": [
@@ -296,13 +299,16 @@
       ],
       "options": [
         {
-          "text": "Im Bus 6."
+          "text": "Im Bus 6.",
+          "zh": "在 6 路公交车上。"
         },
         {
-          "text": "Im Bus 8."
+          "text": "Im Bus 8.",
+          "zh": "在 8 路公交车上。"
         },
         {
-          "text": "Im Bus 18."
+          "text": "Im Bus 18.",
+          "zh": "在 18 路公交车上。"
         }
       ],
       "correct": [
@@ -417,13 +423,16 @@
       ],
       "options": [
         {
-          "text": "Mein Handy."
+          "text": "Mein Handy.",
+          "zh": "我的手机。"
         },
         {
-          "text": "Das Handy von Herrn Wolf."
+          "text": "Das Handy von Herrn Wolf.",
+          "zh": "Wolf 先生的手机。"
         },
         {
-          "text": "Das Handy der Fahrerin."
+          "text": "Das Handy der Fahrerin.",
+          "zh": "女司机的手机。"
         }
       ],
       "correct": [
@@ -534,13 +543,16 @@
       ],
       "options": [
         {
-          "text": "Der Name."
+          "text": "Der Name.",
+          "zh": "姓名。"
         },
         {
-          "text": "Die Unterschrift."
+          "text": "Die Unterschrift.",
+          "zh": "签名。"
         },
         {
-          "text": "Die Adresse."
+          "text": "Die Adresse.",
+          "zh": "地址。"
         }
       ],
       "correct": [
@@ -677,13 +689,16 @@
       ],
       "options": [
         {
-          "text": "Den Wohnort."
+          "text": "Den Wohnort.",
+          "zh": "居住地。"
         },
         {
-          "text": "Den Beruf."
+          "text": "Den Beruf.",
+          "zh": "职业。"
         },
         {
-          "text": "Die Schuhgröße."
+          "text": "Die Schuhgröße.",
+          "zh": "鞋码。"
         }
       ],
       "correct": [
@@ -693,8 +708,8 @@
       "passage": "Für eine neue Lesekarte brauchen wir Ihren Namen, Ihr Geburtsdatum und Ihren Wohnort. Bringen Sie bitte Ihren Ausweis mit. Die erste Karte ist kostenlos.",
       "helpZh": "选出符合原话的陈述。",
       "feedback": {
-        "de": "Für den Ausweis braucht die Bücherei den Wohnort. Schuhgröße und Beruf spielen keine Rolle.",
-        "zh": "图书馆办证需要知道居住地，与鞋码和职业无关。"
+        "de": "Für die Lesekarte braucht die Bücherei den Wohnort. Schuhgröße und Beruf spielen keine Rolle.",
+        "zh": "办理借书证需要填写居住地，不需要鞋码或职业。"
       }
     },
     {
@@ -785,13 +800,16 @@
       ],
       "options": [
         {
-          "text": "Drei Namen auswählen."
+          "text": "Drei Namen auswählen.",
+          "zh": "选出三个名字。"
         },
         {
-          "text": "Eine Zeile frei lassen."
+          "text": "Eine Zeile frei lassen.",
+          "zh": "留空一行。"
         },
         {
-          "text": "Alle drei Punkte in der Nachricht behandeln."
+          "text": "Alle drei Punkte in der Nachricht behandeln.",
+          "zh": "在短消息里写到全部三个要点。"
         }
       ],
       "correct": [

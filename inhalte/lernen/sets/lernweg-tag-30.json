@@ -76,7 +76,7 @@
         },
         {
           "text": "um",
-          "zh": "在（具体钟点）；大约；在……点（引出具体钟点）",
+          "zh": "在……点（引出具体钟点）",
           "ipa": "ʊm",
           "audio": {
             "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
@@ -113,13 +113,16 @@
       "zh": "注意时间、星期或日期。",
       "options": [
         {
-          "text": "10:00"
+          "text": "10:00",
+          "zh": "10 点"
         },
         {
-          "text": "09:30"
+          "text": "09:30",
+          "zh": "9 点半"
         },
         {
-          "text": "10:30"
+          "text": "10:30",
+          "zh": "10 点半"
         }
       ],
       "correct": [
@@ -198,7 +201,7 @@
       "words": [
         {
           "text": "Morgen",
-          "zh": "明天；作名词 Morgen 时表示早晨；明天",
+          "zh": "明天",
           "ipa": "ˈmɔʁɡn̩",
           "audio": {
             "normal": "medien/lernen/4054bbe7525b245bd9c43fc6e5ab789dc8ea5a788a6b67397df4d831c5d44e94.wav"
@@ -207,7 +210,7 @@
         },
         {
           "text": "um",
-          "zh": "在（具体钟点）；大约；在……点（引出具体钟点）",
+          "zh": "在……点（表示具体时间）",
           "ipa": "ʊm",
           "audio": {
             "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
@@ -249,13 +252,16 @@
       "zh": "注意问题问的事物或行为。",
       "options": [
         {
-          "text": "Morgen zehn Uhr."
+          "text": "Morgen zehn Uhr.",
+          "zh": "明天 10 点。"
         },
         {
-          "text": "Heute elf Uhr."
+          "text": "Heute elf Uhr.",
+          "zh": "今天 11 点。"
         },
         {
-          "text": "Morgen elf Uhr."
+          "text": "Morgen elf Uhr.",
+          "zh": "明天 11 点。"
         }
       ],
       "correct": [
@@ -360,13 +366,16 @@
       "zh": "注意方式或描述。",
       "options": [
         {
-          "text": "Mit Karte."
+          "text": "Mit Karte.",
+          "zh": "刷卡。"
         },
         {
-          "text": "Gar nicht."
+          "text": "Gar nicht.",
+          "zh": "没法付款。"
         },
         {
-          "text": "Mit Bargeld."
+          "text": "Mit Bargeld.",
+          "zh": "付现金。"
         }
       ],
       "correct": [
@@ -494,13 +503,16 @@
       "zh": "你听到的是几点几分？",
       "options": [
         {
-          "text": "12:17"
+          "text": "12:17",
+          "zh": "12 点 17 分"
         },
         {
-          "text": "07:12"
+          "text": "07:12",
+          "zh": "7 点 12 分"
         },
         {
-          "text": "17:12"
+          "text": "17:12",
+          "zh": "17 点 12 分"
         }
       ],
       "correct": [

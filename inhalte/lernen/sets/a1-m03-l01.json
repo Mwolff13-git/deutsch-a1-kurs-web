@@ -109,20 +109,23 @@
           "label": "Name des Kindes",
           "answers": [
             "Pia Adler"
-          ]
+          ],
+          "zh": "孩子的姓名"
         },
         {
           "label": "Alter in Jahren",
           "answers": [
             "6",
             "sechs"
-          ]
+          ],
+          "zh": "年龄（岁）"
         },
         {
           "label": "Name der Mutter",
           "answers": [
             "Eva Adler"
-          ]
+          ],
+          "zh": "母亲的姓名"
         }
       ],
       "criteria": [
@@ -234,20 +237,23 @@
           "label": "Name des Kindes",
           "answers": [
             "Emil Berg"
-          ]
+          ],
+          "zh": "孩子的姓名"
         },
         {
           "label": "Alter in Jahren",
           "answers": [
             "7",
             "sieben"
-          ]
+          ],
+          "zh": "年龄（岁）"
         },
         {
           "label": "Name der Mutter",
           "answers": [
             "Mara Berg"
-          ]
+          ],
+          "zh": "母亲的姓名"
         }
       ]
     },
@@ -264,20 +270,23 @@
           "label": "Name des Kindes",
           "answers": [
             "Nia Hahn"
-          ]
+          ],
+          "zh": "孩子的姓名"
         },
         {
           "label": "Alter in Jahren",
           "answers": [
             "8",
             "acht"
-          ]
+          ],
+          "zh": "年龄（岁）"
         },
         {
           "label": "Name der Mutter",
           "answers": [
             "Ela Hahn"
-          ]
+          ],
+          "zh": "母亲的姓名"
         }
       ]
     }

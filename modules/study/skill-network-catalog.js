@@ -1,21 +1,44 @@
-import {validateCatalogue,validateSet,canon} from './model.js';
+import {idOK,validateCatalogue,validateSet} from './model.js';
 import {readJSON} from './assets.js';
 import {catalogGroups,collectCourseGroups,entryKey,directEntryHref} from './skill-network-catalog-model.js?v=netz14';
+import {entryChineseTitle} from './skill-network-course-zoom-model.js';
+import {searchAlias} from './skill-network-search.js';
 import {canOpenNetworkTarget} from './exam-network-policy.js';
 import {buildTopicFilter,topicsHash,topicForHash,topicNavigation,topicLinksInto} from './learning-topic-navigation.js';
 const groupsStateKey='a1-kurs-lernnetz-katalog-v1';
+const filtersAllowed=new Set(['all','read','listen','choice','order','match','write','words']);
+const groupKnown=id=>typeof id==='string'&&Object.hasOwn(catalogGroups,id);
+const setKnown=id=>typeof id==='string'&&idOK.test(id);
+export const catalogFilterKey=(group,set)=>group+'|'+set;
+export function catalogViewState(raw){
+ const group=groupKnown(raw?.group)?raw.group:null;
+ const set=group&&setKnown(raw?.set)?raw.set:null;
+ const queries=Object.fromEntries(Object.entries(raw?.queries??{}).filter(([key,val])=>groupKnown(key)&&typeof val==='string').map(([key,val])=>[key,val.slice(0,80)]));
+ const filters=Object.fromEntries(Object.entries(raw?.filters??{}).filter(([key,val])=>{
+   const [group,set,extra]=key.split('|');
+   return extra===undefined&&groupKnown(group)&&setKnown(set)&&filtersAllowed.has(val);
+ }).slice(-24));
+ return {group,set,queries,filters};
+}
 const getState=()=>{
- try{return JSON.parse(sessionStorage.getItem(groupsStateKey)??'{}')??{};}catch{return {};}
+ try{return catalogViewState(JSON.parse(sessionStorage.getItem(groupsStateKey)??'{}'));}
+ catch{return catalogViewState(null);}
 };
-const putState=value=>{
- try{sessionStorage.setItem(groupsStateKey,JSON.stringify(value));}catch{/* browsing remains available */}
-};
+export function courseCatalogMatch(set,query){
+ const terms=searchAlias(query).split(' ').filter(Boolean);
+ const title=searchAlias([set.title,set.zh,set.id].join(' '));
+ return canOpenNetworkTarget(set)&&terms.every(term=>title.includes(term));
+}
 export function mountCourseCatalog({network,add,bilingual}){
  const shell=document.querySelector('#alle-kursinhalte'), root=shell.querySelector('.course-catalog-body');
  const catalogueStatus=shell.querySelector('.course-catalog-status');
  const detailByGroup=new Map(), branchBodies=new Map(), fetched=new Map(), initializeGroup=new Map();
  let loading=null, expanded=false;
- const sectionState=getState();
+ let sectionState=getState();
+ function updateState(patch){
+   sectionState=catalogViewState({...sectionState,...patch});
+   try{sessionStorage.setItem(groupsStateKey,JSON.stringify(sectionState));}catch{/* browsing remains available */}
+ }
  const shortLabel=(title,zh,fallback)=>[title,zh||fallback];
  const deCount=(count,noun)=>count+' '+noun;
  function status(parent,de,zh){
@@ -53,12 +76,17 @@ export function mountCourseCatalog({network,add,bilingual}){
          entries.replaceChildren();
          for(const {entry,index} of visible){
            const row=add(entries,'li');row.value=index+1;
-           const item=bilingual(row,'a',shortLabel(entry.prompt,entry.zh,'第 '+(index+1)+' 项'));
+           const item=bilingual(row,'a',[entry.prompt,entryChineseTitle(entry,'第 '+(index+1)+' 项')]);
            item.href=directEntryHref(set,entry);item.dataset.courseEntry=entryKey(set.id,entry.id);
          }
        };
-       if(topic)buildTopicFilter(body,items,render,add,bilingual);
-       else render(items.map((entry,index)=>({entry,index})));
+       if(topic){
+         const filterKey=catalogFilterKey(group,set.id);
+         buildTopicFilter(body,items,render,add,bilingual,{selected:sectionState.filters[filterKey],onChange:value=>{
+           const filters={...sectionState.filters};delete filters[filterKey];filters[filterKey]=value;
+           updateState({filters});
+         }});
+       }else render(items.map((entry,index)=>({entry,index})));
        body.append(entries);
        ready=true;
      }catch{
@@ -69,18 +97,17 @@ export function mountCourseCatalog({network,add,bilingual}){
    };
    disclosure.addEventListener('toggle',()=>{
      if(!disclosure.open)return;
-     putState({group,set:set.id});void complete();
+     updateState({group,set:set.id});void complete();
    });
    if(sectionState.group===group&&sectionState.set===set.id){disclosure.open=true;void complete();}
  }
  function renderGroup(group,details,body,sets,aliases){
    const search=bilingual(body,'label',['In diesem Bereich Themen suchen','在此领域搜索主题']);
-   const input=add(search,'input');input.type='search';
+   const input=add(search,'input');input.type='search';input.maxLength=80;input.value=sectionState.queries[group]??'';
    const result=status(body,'','');
    const listed=add(body,'ul',null,'course-collection-list');
    function draw(){
-     const terms=canon(input.value).split(' ').filter(Boolean);
-     const matches=s=>canOpenNetworkTarget(s)&&terms.every(term=>canon([s.title,s.zh,s.id].join(' ')).includes(term));
+     const matches=set=>courseCatalogMatch(set,input.value);
      listed.replaceChildren();
      let shown=0;
      for(const set of sets)if(matches(set)){renderCollection(listed,set,group);shown++;}
@@ -95,12 +122,13 @@ export function mountCourseCatalog({network,add,bilingual}){
      }
      result.textContent=shown?shown+' Themen · '+shown+' 个主题':'Keine Themen gefunden. · 未找到主题。';
    }
-   input.addEventListener('input',draw);draw();
+   const filter=()=>{updateState({queries:{...sectionState.queries,[group]:input.value}});draw();};
+   input.addEventListener('input',filter);draw();
    return setId=>{
      const find=()=>[...listed.querySelectorAll('[data-course-set]')].find(detail=>detail.dataset.courseSet===setId);
      const target=find();
      if(target||!input.value)return target;
-     input.value='';draw();return find();
+     input.value='';filter();return find();
    };
  }
  function build(catalogue){
@@ -128,7 +156,7 @@ export function mountCourseCatalog({network,add,bilingual}){
      initializeGroup.set(group,initialize);
      details.addEventListener('toggle',()=>{
        if(!details.open)return;
-       const saved=getState();if(saved.group!==group)putState({group});
+       if(sectionState.group!==group)updateState({group,set:null});
        initialize();
      });
      if(sectionState.group===group){details.open=true;initialize();}

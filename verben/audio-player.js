@@ -3,6 +3,11 @@
  'use strict';
  const key = text => typeof text === 'string' ? text.trim().normalize('NFC') : '';
  const valid = /^audio\/[0-9a-f]{24}\.(?:mp3|wav)$/;
+ const recording = (map,text) => {
+  const label=key(text);
+  const value=map&&Object.hasOwn(map,label)?map[label]:null;
+  return typeof value==='string'&&valid.test(value)?value:null;
+ };
  function create(map, options={}) {
   const manifest = Object.assign(Object.create(null), map || {});
   const makeAudio = options.makeAudio || (url => new root.Audio(url));
@@ -10,21 +15,26 @@
   let active=null, serial=0;
   function stop() {
    ++serial;
-   if (active) { active.pause(); active = null; }
+   const playing=active;
+   active=null;
+   if(playing){
+    try{playing.pause();}catch{}
+    onStatus('stopped');
+   }
   }
   function speak(text) {
    stop();
-   const id=serial, relative=manifest[key(text)];
-   if (typeof relative !== 'string' || !valid.test(relative)) { onStatus('missing'); return false; }
+   const id=serial, relative=recording(manifest,text);
+   if (!relative) { onStatus('missing'); return false; }
    let a;
    let terminal=false;
-   function fail(){ if(id!==serial || terminal) return; terminal=true; onStatus('error'); }
+   function fail(){ if(id!==serial || terminal) return; terminal=true; active=null; onStatus('error'); }
    try {
     // Relative path is intentionally beneath the Pages project, not origin root.
     const page=options.page||root.location.href, url=new URL(relative,page);
     if(url.origin!==new URL(page).origin) { onStatus('missing'); return false; }
     a=makeAudio(url.href); active=a;
-    a.addEventListener('error',fail,{once:true}); a.addEventListener('ended',()=>{if(id===serial){ terminal=true; active=null; onStatus('ended'); }},{once:true});
+    a.addEventListener('error',fail,{once:true}); a.addEventListener('ended',()=>{if(id===serial&&!terminal){ terminal=true; active=null; onStatus('ended'); }},{once:true});
     const p=a.play(); // iOS requires the original click stack, no async fetch first.
     if(p && typeof p.then==='function') p.then(()=>{if(id===serial&&!terminal) onStatus('playing');}, fail);
     return true;
@@ -32,7 +42,7 @@
   }
   return Object.freeze({speak,stop});
  }
- const api=Object.freeze({create,key});
+ const api=Object.freeze({create,key,hasRecording:(map,text)=>!!recording(map,text)});
  if(typeof module==='object'&&module.exports) module.exports=api;
  else root.A1VerbenAudio=api;
 })(typeof window==='object'?window:globalThis);

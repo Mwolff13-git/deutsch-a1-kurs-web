@@ -5,7 +5,7 @@ import {createLearningProgress} from '../modules/study/learning-progress-v2.js';
 import {createCourseSiteBackup,loadVerbBackupCorpus} from '../modules/study/course-site-backup.js';
 import {courseRoute,courseNavPosition} from '../modules/study/course-dashboard-model.js';
 import {examStateKey} from '../modules/study/exam-attempts.js';
-import {importScopeCopy} from '../modules/study/course-settings.js';
+import {importScopeCopy,renderCourseSettings} from '../modules/study/course-settings.js';
 import {blank} from '../verben/modules/learning-model.js';
 import {blankMixed} from '../verben/modules/v18-mixed.js';
 
@@ -199,4 +199,23 @@ test('confirmation explains both domains for a whole file, including empty but i
   assert.match(importScopeCopy(courseOnly)[1][0],/Verben-Lernstand bleibt unverändert/);
   const verbsOnly=await destination.transfer.previewImport(JSON.stringify(JSON.parse(combined).verbs));
   assert.match(importScopeCopy(verbsOnly)[0][0],/Kurs-Lernstand bleibt unverändert/);
+});
+
+test('Settings explains which results travel and which course state stays local in both languages',()=>{
+  const original=globalThis.document;
+  const element=tag=>({tag,children:[],append(...nodes){this.children.push(...nodes);},
+    replaceChildren(...nodes){this.children=nodes;},setAttribute(){},addEventListener(){}});
+  globalThis.document={createElement:element};
+  try{
+    const page=element('main');
+    renderCourseSettings(page,{});
+    const [included,excluded]=page.children[0].children[2].children.filter(node=>node.tag==='p');
+    assert.match(included.textContent,/Ergebnisse aus Kursübungen.*integrierten Verben.*Grammatikübungen/);
+    assert.match(included.children[1].textContent,/课程练习结果.*内置动词.*语法练习/);
+    assert.match(excluded.textContent,/Kursübungsfolgen.*Startposition.*Prüfungsergebnisse.*nicht in einen anderen Browser/);
+    assert.match(excluded.children[1].textContent,/练习流程.*继续学习的位置.*模拟考试结果.*不会导入其他浏览器/);
+  }finally{
+    if(original===undefined)delete globalThis.document;
+    else globalThis.document=original;
+  }
 });

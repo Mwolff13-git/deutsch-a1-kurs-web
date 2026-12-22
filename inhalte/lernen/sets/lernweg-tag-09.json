@@ -160,13 +160,16 @@
       ],
       "options": [
         {
-          "text": "08:30"
+          "text": "08:30",
+          "zh": "8 点半"
         },
         {
-          "text": "08:09"
+          "text": "08:09",
+          "zh": "8 点 09 分"
         },
         {
-          "text": "09:30"
+          "text": "09:30",
+          "zh": "9 点半"
         }
       ],
       "correct": [
@@ -329,13 +332,16 @@
       ],
       "options": [
         {
-          "text": "09:15"
+          "text": "09:15",
+          "zh": "9 点 15 分"
         },
         {
-          "text": "08:15"
+          "text": "08:15",
+          "zh": "8 点 15 分"
         },
         {
-          "text": "08:45"
+          "text": "08:45",
+          "zh": "8 点 45 分"
         }
       ],
       "correct": [
@@ -480,13 +486,16 @@
       ],
       "options": [
         {
-          "text": "09:10"
+          "text": "09:10",
+          "zh": "9 点 10 分"
         },
         {
-          "text": "09:50"
+          "text": "09:50",
+          "zh": "9 点 50 分"
         },
         {
-          "text": "08:50"
+          "text": "08:50",
+          "zh": "8 点 50 分"
         }
       ],
       "correct": [
@@ -685,13 +694,16 @@
       ],
       "options": [
         {
-          "text": "Nur 19:30."
+          "text": "Nur 19:30.",
+          "zh": "只有 19 点半。"
         },
         {
-          "text": "Nur 07:30."
+          "text": "Nur 07:30.",
+          "zh": "只有 7 点半。"
         },
         {
-          "text": "06:30 oder 18:30."
+          "text": "06:30 oder 18:30.",
+          "zh": "6 点半或 18 点半。"
         }
       ],
       "correct": [
@@ -863,13 +875,16 @@
       ],
       "options": [
         {
-          "text": "11:35"
+          "text": "11:35",
+          "zh": "11 点 35 分"
         },
         {
-          "text": "10:25"
+          "text": "10:25",
+          "zh": "10 点 25 分"
         },
         {
-          "text": "10:35"
+          "text": "10:35",
+          "zh": "10 点 35 分"
         }
       ],
       "correct": [
@@ -1024,13 +1039,16 @@
       ],
       "options": [
         {
-          "text": "Am Eingang."
+          "text": "Am Eingang.",
+          "zh": "在入口。"
         },
         {
-          "text": "Um 9:15."
+          "text": "Um 9:15.",
+          "zh": "9 点 15 分。"
         },
         {
-          "text": "Am Ausgang."
+          "text": "Am Ausgang.",
+          "zh": "在出口。"
         }
       ],
       "correct": [
@@ -1147,13 +1165,16 @@
       ],
       "options": [
         {
-          "text": "Um zehn."
+          "text": "Um zehn.",
+          "zh": "10 点。"
         },
         {
-          "text": "Um acht."
+          "text": "Um acht.",
+          "zh": "8 点。"
         },
         {
-          "text": "Um zwölf."
+          "text": "Um zwölf.",
+          "zh": "12 点。"
         }
       ],
       "correct": [
@@ -1298,13 +1319,16 @@
       ],
       "options": [
         {
-          "text": "Nuri."
+          "text": "Nuri.",
+          "zh": "Nuri"
         },
         {
-          "text": "Eva."
+          "text": "Eva.",
+          "zh": "Eva"
         },
         {
-          "text": "Leo."
+          "text": "Leo.",
+          "zh": "Leo"
         }
       ],
       "correct": [
@@ -1422,13 +1446,16 @@
       ],
       "options": [
         {
-          "text": "Am Donnerstag um 10 Uhr."
+          "text": "Am Donnerstag um 10 Uhr.",
+          "zh": "星期四 10 点。"
         },
         {
-          "text": "Am Donnerstag um 14 Uhr."
+          "text": "Am Donnerstag um 14 Uhr.",
+          "zh": "星期四 14 点。"
         },
         {
-          "text": "Am Dienstag um 14 Uhr."
+          "text": "Am Dienstag um 14 Uhr.",
+          "zh": "星期二 14 点。"
         }
       ],
       "correct": [
@@ -1607,13 +1634,16 @@
       ],
       "options": [
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Am Montag."
+          "text": "Am Montag.",
+          "zh": "星期一。"
         },
         {
-          "text": "Am Mittwoch."
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
         }
       ],
       "correct": [

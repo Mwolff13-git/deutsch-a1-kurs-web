@@ -32,7 +32,9 @@
       "feedback": {
         "de": "Die Schifffahrt ist dein Plan für morgen.",
         "zh": "你明天打算坐船。"
-      }
+      },
+      "passage": "Erfundene Postkarte:\nLiebe Anna,\nich bin in Hamburg. Heute ist es sonnig. ___\nLiebe Grüße\nLea",
+      "passageZh": "虚构的明信片：\n亲爱的安娜：\n我在汉堡。今天是晴天。___\n祝好！\n莱娅"
     },
     {
       "id": "extra-m08-l04-postcard-gap-2",
@@ -61,7 +63,9 @@
       "feedback": {
         "de": "Das ist dein Urlaubsort jetzt.",
         "zh": "这是你现在度假的地方。"
-      }
+      },
+      "passage": "Erfundene Postkarte:\nLieber Tom,\n___ Heute regnet es. Morgen besuche ich ein Museum.\nLiebe Grüße\nLea",
+      "passageZh": "虚构的明信片：\n亲爱的汤姆：\n___今天下雨。明天我要参观博物馆。\n祝好！\n莱娅"
     },
     {
       "id": "extra-m08-l04-postcard-gap-3",
@@ -90,7 +94,9 @@
       "feedback": {
         "de": "„Windig“ beschreibt das Wetter.",
         "zh": "windig 说的是天气，意思是有风。"
-      }
+      },
+      "passage": "Erfundene Postkarte:\nLiebe Anna,\nich bin in Kiel. ___ Morgen gehe ich an den Strand.\nLiebe Grüße\nLea",
+      "passageZh": "虚构的明信片：\n亲爱的安娜：\n我在基尔。___明天我要去海边。\n祝好！\n莱娅"
     }
   ]
 }

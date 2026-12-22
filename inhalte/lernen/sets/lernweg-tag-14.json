@@ -140,13 +140,16 @@
       "zh": "注意问题问的事物或行为。",
       "options": [
         {
-          "text": "Der Bahnhof."
+          "text": "Der Bahnhof.",
+          "zh": "火车站。"
         },
         {
-          "text": "Das Gleis."
+          "text": "Das Gleis.",
+          "zh": "站台。"
         },
         {
-          "text": "Die Abfahrtszeit."
+          "text": "Die Abfahrtszeit.",
+          "zh": "发车时间。"
         }
       ],
       "correct": [
@@ -282,13 +285,16 @@
       "zh": "注意题目问的是哪种付款方式。",
       "options": [
         {
-          "text": "Karte."
+          "text": "Karte.",
+          "zh": "刷卡。"
         },
         {
-          "text": "Beides."
+          "text": "Beides.",
+          "zh": "两种都不行。"
         },
         {
-          "text": "Bargeld."
+          "text": "Bargeld.",
+          "zh": "付现金。"
         }
       ],
       "correct": [
@@ -431,13 +437,16 @@
       "zh": "注意时间、星期或日期。",
       "options": [
         {
-          "text": "07:30"
+          "text": "07:30",
+          "zh": "7 点半"
         },
         {
-          "text": "06:30"
+          "text": "06:30",
+          "zh": "6 点半"
         },
         {
-          "text": "06:10"
+          "text": "06:10",
+          "zh": "6 点 10 分"
         }
       ],
       "correct": [
@@ -570,13 +579,16 @@
       "zh": "注意时间、星期或日期。",
       "options": [
         {
-          "text": "09:30"
+          "text": "09:30",
+          "zh": "9 点半"
         },
         {
-          "text": "08:30"
+          "text": "08:30",
+          "zh": "8 点半"
         },
         {
-          "text": "08:03"
+          "text": "08:03",
+          "zh": "8 点 03 分"
         }
       ],
       "correct": [

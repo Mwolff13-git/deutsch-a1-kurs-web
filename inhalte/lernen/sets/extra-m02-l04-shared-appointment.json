@@ -28,7 +28,9 @@
       "title": "Wann haben beide Zeit?",
       "titleZh": "两个人什么时候都有空？",
       "sourceId": "m02-l04",
-      "skill": "read"
+      "skill": "read",
+      "passage": "A hat am Montag und am Mittwoch Zeit.\nB hat am Dienstag und am Mittwoch Zeit.",
+      "passageZh": "A 星期一和星期三有空。\nB 星期二和星期三有空。"
     },
     {
       "id": "extra-m02-l04-shared-appointment-2",
@@ -53,7 +55,9 @@
       "title": "Wann haben beide Zeit?",
       "titleZh": "两个人什么时候都有空？",
       "sourceId": "m02-l04",
-      "skill": "read"
+      "skill": "read",
+      "passage": "A hat am Montag und am Dienstag Zeit.\nB hat am Dienstag und am Mittwoch Zeit.",
+      "passageZh": "A 星期一和星期二有空。\nB 星期二和星期三有空。"
     },
     {
       "id": "extra-m02-l04-shared-appointment-3",
@@ -78,7 +82,9 @@
       "title": "Wann haben beide Zeit?",
       "titleZh": "两个人什么时候都有空？",
       "sourceId": "m02-l04",
-      "skill": "read"
+      "skill": "read",
+      "passage": "A hat am Montag und am Mittwoch Zeit.\nB hat am Montag und am Dienstag Zeit.",
+      "passageZh": "A 星期一和星期三有空。\nB 星期一和星期二有空。"
     }
   ]
 }

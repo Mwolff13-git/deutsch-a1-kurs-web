@@ -1,0 +1,99 @@
+{
+  "id": "extra-m10-l01-parcel-pickup",
+  "title": "Wann kannst du das Paket abholen?",
+  "zh": "什么时候可以取包裹？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m10-l01-parcel-pickup-1",
+      "type": "choice",
+      "prompt": "Kannst du das Paket am Dienstag abholen? Es geht um dieselbe Woche.",
+      "zh": "你能在星期二取包裹吗？这里说的是同一周。",
+      "options": [
+        {
+          "text": "Ja",
+          "zh": "可以"
+        },
+        {
+          "text": "Nein",
+          "zh": "不可以"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann kannst du das Paket abholen?",
+      "titleZh": "什么时候可以取包裹？",
+      "sourceId": "m10-l01",
+      "skill": "read",
+      "passage": "Ab Donnerstag bis einschließlich Samstag. Freitag geschlossen.",
+      "feedback": {
+        "de": "Dienstag ist noch zu früh. Erst ab Donnerstag kannst du das Paket abholen.",
+        "zh": "星期二还太早，星期四起才能取件。"
+      },
+      "passageZh": "取件时间：星期四至星期六，包含星期六。星期五不营业。"
+    },
+    {
+      "id": "extra-m10-l01-parcel-pickup-2",
+      "type": "choice",
+      "prompt": "Kannst du das Paket am Freitag abholen? Es geht um dieselbe Woche.",
+      "zh": "你能在星期五取包裹吗？这里说的是同一周。",
+      "options": [
+        {
+          "text": "Ja",
+          "zh": "可以"
+        },
+        {
+          "text": "Nein",
+          "zh": "不可以"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann kannst du das Paket abholen?",
+      "titleZh": "什么时候可以取包裹？",
+      "sourceId": "m10-l01",
+      "skill": "read",
+      "passage": "Ab Donnerstag bis einschließlich Samstag. Freitag geschlossen.",
+      "feedback": {
+        "de": "Freitag liegt in der Abholfrist. Aber die Post ist geschlossen.",
+        "zh": "星期五在取件期内，但邮局当天不营业。"
+      },
+      "passageZh": "取件时间：星期四至星期六，包含星期六。星期五不营业。"
+    },
+    {
+      "id": "extra-m10-l01-parcel-pickup-3",
+      "type": "choice",
+      "prompt": "Kannst du das Paket am Samstag abholen? Es geht um dieselbe Woche.",
+      "zh": "你能在星期六取包裹吗？这里说的是同一周。",
+      "options": [
+        {
+          "text": "Ja",
+          "zh": "可以"
+        },
+        {
+          "text": "Nein",
+          "zh": "不可以"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wann kannst du das Paket abholen?",
+      "titleZh": "什么时候可以取包裹？",
+      "sourceId": "m10-l01",
+      "skill": "read",
+      "passage": "Ab Donnerstag bis einschließlich Samstag. Freitag geschlossen.",
+      "feedback": {
+        "de": "Bis einschließlich Samstag heißt: Samstag zählt noch mit.",
+        "zh": "截至星期六，包含星期六当天。"
+      },
+      "passageZh": "取件时间：星期四至星期六，包含星期六。星期五不营业。"
+    }
+  ]
+}

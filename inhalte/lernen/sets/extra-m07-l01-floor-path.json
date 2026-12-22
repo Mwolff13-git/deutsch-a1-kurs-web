@@ -8,8 +8,8 @@
     {
       "id": "extra-m07-l01-floor-path-1",
       "type": "choice",
-      "prompt": "Drei verschiedene Wege. Jeder hat einen eigenen Start.",
-      "zh": "三条不同的路线，每条都有自己的起点。",
+      "prompt": "Drei verschiedene Wege. Jeder hat einen eigenen Start. Wo kommst du an?",
+      "zh": "三条不同的路线，每条都有自己的起点。你到达哪一层？",
       "options": [
         {
           "text": "Im Erdgeschoss."
@@ -29,13 +29,14 @@
       "titleZh": "你现在在哪一层？",
       "sourceId": "m07-l01",
       "skill": "read",
-      "passage": "Du gehst einen Stock nach oben."
+      "passage": "Du startest im ersten Stock. Du gehst einen Stock nach oben.",
+      "passageZh": "你从地面层的上一层（德语：erster Stock）出发，再往上走一层。"
     },
     {
       "id": "extra-m07-l01-floor-path-2",
       "type": "choice",
-      "prompt": "Drei verschiedene Wege. Jeder hat einen eigenen Start.",
-      "zh": "三条不同的路线，每条都有自己的起点。",
+      "prompt": "Drei verschiedene Wege. Jeder hat einen eigenen Start. Wo kommst du an?",
+      "zh": "三条不同的路线，每条都有自己的起点。你到达哪一层？",
       "options": [
         {
           "text": "Im Erdgeschoss."
@@ -55,13 +56,14 @@
       "titleZh": "你现在在哪一层？",
       "sourceId": "m07-l01",
       "skill": "read",
-      "passage": "Du gehst einen Stock nach unten."
+      "passage": "Du startest im ersten Stock. Du gehst einen Stock nach unten.",
+      "passageZh": "你从地面层的上一层（德语：erster Stock）出发，再往下走一层。"
     },
     {
       "id": "extra-m07-l01-floor-path-3",
       "type": "choice",
-      "prompt": "Drei verschiedene Wege. Jeder hat einen eigenen Start.",
-      "zh": "三条不同的路线，每条都有自己的起点。",
+      "prompt": "Drei verschiedene Wege. Jeder hat einen eigenen Start. Wo kommst du an?",
+      "zh": "三条不同的路线，每条都有自己的起点。你到达哪一层？",
       "options": [
         {
           "text": "Im Erdgeschoss."
@@ -81,7 +83,8 @@
       "titleZh": "你现在在哪一层？",
       "sourceId": "m07-l01",
       "skill": "read",
-      "passage": "Du gehst einen Stock nach oben."
+      "passage": "Du startest im Erdgeschoss. Du gehst einen Stock nach oben.",
+      "passageZh": "你从地面层（德语：Erdgeschoss）出发，再往上走一层。"
     }
   ]
 }

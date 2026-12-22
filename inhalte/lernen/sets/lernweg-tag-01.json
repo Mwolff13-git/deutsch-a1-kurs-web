@@ -434,8 +434,8 @@
           "text": "Lea",
           "zh": "Lea",
           "feedback": {
-            "de": "Hier stellt sich Mia vor, nicht Lea.",
-            "zh": "这里自我介绍的是 Mia，不是 Lea。"
+            "de": "Lea wird nicht genannt. Hör noch einmal auf den Namen direkt nach „ich bin“.",
+            "zh": "录音里没有提到 Lea。再听一遍，留意“ich bin（我是）”后面的名字。"
           }
         },
         {
@@ -804,8 +804,8 @@
           "text": "Aus Hamburg",
           "zh": "来自汉堡",
           "feedback": {
-            "de": "In der neuen Aufnahme hörst du „aus China“, nicht „aus Hamburg“.",
-            "zh": "这段新录音说的是「来自中国」，不是「来自汉堡」。"
+            "de": "Hamburg wird in dieser Aufnahme nicht genannt. Achte auf die Ortsangabe nach „aus“.",
+            "zh": "这段录音里没有提到汉堡。留意“aus（来自）”后面的地名。"
           }
         }
       ],
@@ -1144,8 +1144,8 @@
           "text": "Sie wohnt auch in Hamburg.",
           "zh": "她也住在汉堡。",
           "feedback": {
-            "de": "Die Stadt ist Berlin; Hamburg wird hier nicht als Wohnort genannt.",
-            "zh": "说的居住地是柏林，不是汉堡。"
+            "de": "Hamburg wird hier nicht als Wohnort genannt. Hör auf die Stadt nach „ich wohne auch in“.",
+            "zh": "录音里没有说住在汉堡。留意“ich wohne auch in（我也住在）”后面的城市名。"
           }
         }
       ],

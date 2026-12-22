@@ -44,7 +44,8 @@
         {
           "text": "die Stadt",
           "zh": "城市",
-          "ipa": "ʃtat"
+          "ipa": "ʃtat",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",

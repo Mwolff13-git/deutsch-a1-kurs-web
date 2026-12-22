@@ -138,7 +138,8 @@
       "type": "text",
       "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich rufe heute Nachmittag ___.",
       "answers": [
-        "zurück"
+        "zurück",
+        "zurueck"
       ],
       "sourceType": "finder",
       "title": "Einen Rückruf ankündigen",

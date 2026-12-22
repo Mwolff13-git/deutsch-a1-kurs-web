@@ -14,7 +14,10 @@
         {
           "text": "mitmachen",
           "zh": "参加",
-          "ipa": "ˈmɪtmˌaxən"
+          "ipa": "ˈmɪtmˌaxən",
+          "audio": {
+            "normal": "medien/lernen/beaf3d11e0649516737b273e500f6876d1f1d65dffb9a7737f0b6ba79d04c53b.wav"
+          }
         }
       ],
       "audio": {

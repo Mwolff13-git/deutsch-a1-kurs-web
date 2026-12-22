@@ -28,8 +28,8 @@
       "skill": "read",
       "passage": "Für eine neue Lesekarte brauchen wir Ihren Namen, Ihr Geburtsdatum und Ihren Wohnort. Bringen Sie bitte Ihren Ausweis mit. Die erste Karte ist kostenlos.",
       "feedback": {
-        "de": "Für den Ausweis braucht die Bücherei den Wohnort. Schuhgröße und Beruf spielen keine Rolle.",
-        "zh": "办借书证要填居住城市 Wohnort，文中没有要求鞋码或职业。"
+        "de": "Für die Lesekarte braucht die Bücherei den Wohnort. Schuhgröße und Beruf spielen keine Rolle.",
+        "zh": "办理借书证需要填写居住地，不需要鞋码或职业。"
       }
     },
     {
@@ -106,13 +106,15 @@
           "label": "Familienname",
           "answers": [
             "Blum"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Vorname",
           "answers": [
             "Tanja"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Geburtsdatum",
@@ -121,13 +123,15 @@
             "7.4.1999",
             "7. April 1999",
             "07. April 1999"
-          ]
+          ],
+          "zh": "出生日期"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Kassel"
-          ]
+          ],
+          "zh": "居住地"
         }
       ],
       "criteria": [
@@ -239,26 +243,30 @@
           "label": "Familienname",
           "answers": [
             "Kern"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Vorname",
           "answers": [
             "Mila"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Geburtsdatum",
           "answers": [
             "12.05.2001",
             "12. Mai 2001"
-          ]
+          ],
+          "zh": "出生日期"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Mainz"
-          ]
+          ],
+          "zh": "居住地"
         }
       ]
     },
@@ -275,26 +283,30 @@
           "label": "Familienname",
           "answers": [
             "Hahn"
-          ]
+          ],
+          "zh": "姓"
         },
         {
           "label": "Vorname",
           "answers": [
             "Tim"
-          ]
+          ],
+          "zh": "名"
         },
         {
           "label": "Geburtsdatum",
           "answers": [
             "18.01.1998",
             "18. Januar 1998"
-          ]
+          ],
+          "zh": "出生日期"
         },
         {
           "label": "Wohnort",
           "answers": [
             "Trier"
-          ]
+          ],
+          "zh": "居住地"
         }
       ]
     }

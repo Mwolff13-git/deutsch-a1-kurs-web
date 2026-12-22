@@ -86,7 +86,7 @@
         {
           "text": "buchstabieren",
           "zh": "拼读字母；逐个字母拼写",
-          "ipa": "ˌbʊxstabˈiːrən",
+          "ipa": "buːxʃtaˈbiːʁən",
           "audio": {
             "normal": "medien/lernen/f4409a7b85c94c20e49bd22aab0d31ed5592003ea252406771f976615bb7914f.wav",
             "slow": "medien/lernen/5be46b52ab18f60bc7737bd77d83668145003e902c0c58d861330cebd64ffe7e.wav"
@@ -438,8 +438,8 @@
           "text": "F",
           "zh": "F",
           "feedback": {
-            "de": "F heißt „Eff“; „We“ ist der Name von W.",
-            "zh": "F 读作“Eff”；“We”是 W 的名称。"
+            "de": "F heißt auf Deutsch „Eff“. Vergleiche diesen Buchstabennamen mit dem Namen im Text.",
+            "zh": "F 的德语字母名称是“Eff”。把它和文中的字母名称对一对。"
           }
         },
         {
@@ -450,8 +450,8 @@
           "text": "V",
           "zh": "V",
           "feedback": {
-            "de": "V heißt „Vau“; „We“ ist der Name von W.",
-            "zh": "V 读作“Vau”；“We”是 W 的名称。"
+            "de": "V heißt auf Deutsch „Vau“. Vergleiche diesen Buchstabennamen mit dem Namen im Text.",
+            "zh": "V 的德语字母名称是“Vau”。把它和文中的字母名称对一对。"
           }
         }
       ],
@@ -475,16 +475,16 @@
           "text": "U",
           "zh": "U",
           "feedback": {
-            "de": "„Vau“ bezeichnet V, nicht U.",
-            "zh": "「Vau」指的是 V，不是 U。"
+            "de": "U heißt auf Deutsch „U“. Schau nach, welchen Buchstabennamen Lea für den Anfang ihres Familiennamens nennt.",
+            "zh": "U 的德语字母名称是“U”。看看 Lea 用哪个字母名称来说明她姓氏的开头。"
           }
         },
         {
           "text": "W",
           "zh": "W",
           "feedback": {
-            "de": "W heißt „We“. Hier steht „Vau“, also V.",
-            "zh": "W 的名称是「We」。这里写的是「Vau」，也就是 V。"
+            "de": "W heißt auf Deutsch „We“. Vergleiche diesen Buchstabennamen mit Leas Angabe im Text.",
+            "zh": "W 的德语字母名称是“We”。把它和文中 Lea 说的字母名称对一对。"
           }
         },
         {
@@ -561,7 +561,7 @@
         },
         {
           "text": "an",
-          "zh": "在……边；到……边；在；到（某个地点）",
+          "zh": "可分动词 ankreuzen 的前缀；kreuzen … an 意为“勾选”",
           "ipa": "an",
           "audio": {
             "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
@@ -728,7 +728,7 @@
         {
           "text": "buchstabieren",
           "zh": "拼读字母；逐个字母拼写",
-          "ipa": "ˌbʊxstabˈiːrən",
+          "ipa": "buːxʃtaˈbiːʁən",
           "audio": {
             "normal": "medien/lernen/f4409a7b85c94c20e49bd22aab0d31ed5592003ea252406771f976615bb7914f.wav",
             "slow": "medien/lernen/5be46b52ab18f60bc7737bd77d83668145003e902c0c58d861330cebd64ffe7e.wav"
@@ -1194,16 +1194,16 @@
           "text": "80.",
           "zh": "80",
           "feedback": {
-            "de": "„Achtzig“ bedeutet 80. Frau Kaya sagt „achtzehn“ (18).",
-            "zh": "“八十”是 80。Kaya 女士说的是“十八”（18）。"
+            "de": "80 heißt „achtzig“. Hör noch einmal auf die Endung der Zahl, die Frau Kaya selbst nennt.",
+            "zh": "80 读作“achtzig”。再听一遍，留意 Kaya 女士自己说的数字以什么音结尾。"
           }
         },
         {
           "text": "8.",
           "zh": "8",
           "feedback": {
-            "de": "Die fragende Person sagt zunächst „acht“. Frau Kaya korrigiert die Zahl auf „achtzehn“.",
-            "zh": "提问的人先说“八”，Kaya 女士随后更正为“十八”。"
+            "de": "Die fragende Person nennt zunächst „acht“. Entscheidend ist aber die Korrektur von Frau Kaya.",
+            "zh": "提问的人先说“acht（八）”。要以 Kaya 女士更正后的号码为准。"
           }
         },
         {
@@ -1338,16 +1338,16 @@
           "text": "Am Telefon.",
           "zh": "通过电话。",
           "feedback": {
-            "de": "Gefragt ist, auf welchem Weg die Termininfo ankommt. Im Text steht „per E-Mail“, nicht „am Telefon“.",
-            "zh": "问题问的是通过什么方式收到预约信息。文中说的是“通过电子邮件”，不是“通过电话”。"
+            "de": "Im Text steht nichts von einem Anruf. Lies in der letzten Zeile, wie der Termin verschickt wird.",
+            "zh": "文中没有说会打电话。看看最后一句是怎么通知预约信息的。"
           }
         },
         {
           "text": "Mit der Post.",
           "zh": "通过邮寄。",
           "feedback": {
-            "de": "„Per E-Mail“ bedeutet elektronisch, nicht als Brief per Post.",
-            "zh": "“Per E-Mail”指电子邮件，不是邮寄纸质信件。"
+            "de": "Ein Brief per Post wird nicht angekündigt. Achte in der letzten Zeile auf die Angabe nach „schicken“.",
+            "zh": "文中没有说会邮寄信件。留意最后一句“schicken（发送）”后面表示发送方式的部分。"
           }
         },
         {

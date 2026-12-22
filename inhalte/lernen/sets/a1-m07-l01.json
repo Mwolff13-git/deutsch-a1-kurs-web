@@ -112,7 +112,8 @@
           "answers": [
             "Ana Li",
             "Li, Ana"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Straße und Hausnummer",
@@ -120,7 +121,8 @@
             "Talstraße 9",
             "Talstr. 9",
             "Talstrasse 9"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Telefon",
@@ -128,21 +130,24 @@
             "0157 000 019",
             "0157000019",
             "0157-000-019"
-          ]
+          ],
+          "zh": "电话号码"
         },
         {
           "label": "Anzeigen-Nr.",
           "answers": [
             "27",
             "Nr. 27"
-          ]
+          ],
+          "zh": "广告编号"
         },
         {
           "label": "Wunschtag für die Besichtigung",
           "answers": [
             "Freitag",
             "am Freitag"
-          ]
+          ],
+          "zh": "希望看房的日期"
         }
       ],
       "criteria": [
@@ -254,31 +259,36 @@
           "label": "Name",
           "answers": [
             "Pia Berg"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Marktstraße 6"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Telefon",
           "answers": [
             "0157009702"
-          ]
+          ],
+          "zh": "电话号码"
         },
         {
           "label": "Anzeigen-Nr.",
           "answers": [
             "18"
-          ]
+          ],
+          "zh": "广告编号"
         },
         {
           "label": "Wunschtag für die Besichtigung",
           "answers": [
             "Montag"
-          ]
+          ],
+          "zh": "希望看房的日期"
         }
       ]
     },
@@ -295,31 +305,36 @@
           "label": "Name",
           "answers": [
             "Yara Kern"
-          ]
+          ],
+          "zh": "姓名"
         },
         {
           "label": "Straße und Hausnummer",
           "answers": [
             "Feldweg 4"
-          ]
+          ],
+          "zh": "街道和门牌号"
         },
         {
           "label": "Telefon",
           "answers": [
             "0176010656"
-          ]
+          ],
+          "zh": "电话号码"
         },
         {
           "label": "Anzeigen-Nr.",
           "answers": [
             "23"
-          ]
+          ],
+          "zh": "广告编号"
         },
         {
           "label": "Wunschtag für die Besichtigung",
           "answers": [
             "Dienstag"
-          ]
+          ],
+          "zh": "希望看房的日期"
         }
       ]
     }

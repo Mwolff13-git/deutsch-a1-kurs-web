@@ -149,13 +149,16 @@
       ],
       "options": [
         {
-          "text": "Um drei Uhr nachmittags."
+          "text": "Um drei Uhr nachmittags.",
+          "zh": "下午 3 点。"
         },
         {
-          "text": "Um drei Uhr morgens."
+          "text": "Um drei Uhr morgens.",
+          "zh": "凌晨 3 点。"
         },
         {
-          "text": "Um fünf Uhr nachmittags."
+          "text": "Um fünf Uhr nachmittags.",
+          "zh": "下午 5 点。"
         }
       ],
       "correct": [
@@ -282,13 +285,16 @@
       ],
       "options": [
         {
-          "text": "05:08"
+          "text": "05:08",
+          "zh": "凌晨 5 点 08 分"
         },
         {
-          "text": "08:05"
+          "text": "08:05",
+          "zh": "早上 8 点 05 分"
         },
         {
-          "text": "08:50"
+          "text": "08:50",
+          "zh": "早上 8 点 50 分"
         }
       ],
       "correct": [
@@ -441,13 +447,16 @@
       ],
       "options": [
         {
-          "text": "00:00 zu Beginn des nächsten Tages"
+          "text": "00:00 zu Beginn des nächsten Tages",
+          "zh": "次日零点"
         },
         {
-          "text": "06:00 morgens"
+          "text": "06:00 morgens",
+          "zh": "早上 6 点"
         },
         {
-          "text": "12:00 mittags"
+          "text": "12:00 mittags",
+          "zh": "中午 12 点"
         }
       ],
       "correct": [
@@ -559,13 +568,16 @@
       ],
       "options": [
         {
-          "text": "Um 9:30 Uhr."
+          "text": "Um 9:30 Uhr.",
+          "zh": "9 点半。"
         },
         {
-          "text": "Um 10:30 Uhr."
+          "text": "Um 10:30 Uhr.",
+          "zh": "10 点半。"
         },
         {
-          "text": "Um 11:00 Uhr."
+          "text": "Um 11:00 Uhr.",
+          "zh": "11 点。"
         }
       ],
       "correct": [
@@ -622,7 +634,7 @@
       "words": [
         {
           "text": "um",
-          "zh": "在（具体钟点）；大约；在……点（引出具体钟点）",
+          "zh": "在……点（引出具体钟点）",
           "ipa": "ʊm",
           "audio": {
             "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
@@ -697,13 +709,16 @@
       ],
       "options": [
         {
-          "text": "Die Pause."
+          "text": "Die Pause.",
+          "zh": "休息时间。"
         },
         {
-          "text": "Musik."
+          "text": "Musik.",
+          "zh": "音乐课。"
         },
         {
-          "text": "Deutsch."
+          "text": "Deutsch.",
+          "zh": "德语课。"
         }
       ],
       "correct": [
@@ -809,13 +824,16 @@
       ],
       "options": [
         {
-          "text": "17:45 Uhr."
+          "text": "17:45 Uhr.",
+          "zh": "17 点 45 分。"
         },
         {
-          "text": "17:15 Uhr."
+          "text": "17:15 Uhr.",
+          "zh": "17 点 15 分。"
         },
         {
-          "text": "18:15 Uhr."
+          "text": "18:15 Uhr.",
+          "zh": "18 点 15 分。"
         }
       ],
       "correct": [
@@ -918,13 +936,16 @@
       ],
       "options": [
         {
-          "text": "Um 7:30 Uhr."
+          "text": "Um 7:30 Uhr.",
+          "zh": "7 点半。"
         },
         {
-          "text": "Um 7:00 Uhr."
+          "text": "Um 7:00 Uhr.",
+          "zh": "7 点。"
         },
         {
-          "text": "Um 9:00 Uhr."
+          "text": "Um 9:00 Uhr.",
+          "zh": "9 点。"
         }
       ],
       "correct": [
@@ -1060,13 +1081,16 @@
       ],
       "options": [
         {
-          "text": "Sie isst mit Emma."
+          "text": "Sie isst mit Emma.",
+          "zh": "她和 Emma 一起吃饭。"
         },
         {
-          "text": "Sie steht auf."
+          "text": "Sie steht auf.",
+          "zh": "她起床。"
         },
         {
-          "text": "Sie kauft ein."
+          "text": "Sie kauft ein.",
+          "zh": "她去购物。"
         }
       ],
       "correct": [
@@ -1172,13 +1196,16 @@
       ],
       "options": [
         {
-          "text": "Sie fährt mit dem Bus."
+          "text": "Sie fährt mit dem Bus.",
+          "zh": "她坐公交车。"
         },
         {
-          "text": "Sie arbeitet im Büro."
+          "text": "Sie arbeitet im Büro.",
+          "zh": "她在办公室工作。"
         },
         {
-          "text": "Sie frühstückt."
+          "text": "Sie frühstückt.",
+          "zh": "她吃早饭。"
         }
       ],
       "correct": [
@@ -1325,13 +1352,16 @@
       ],
       "options": [
         {
-          "text": "07:50"
+          "text": "07:50",
+          "zh": "7 点 50 分"
         },
         {
-          "text": "05:07"
+          "text": "05:07",
+          "zh": "5 点 07 分"
         },
         {
-          "text": "07:05"
+          "text": "07:05",
+          "zh": "7 点 05 分"
         }
       ],
       "correct": [

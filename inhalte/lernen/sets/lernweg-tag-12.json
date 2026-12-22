@@ -111,13 +111,16 @@
       ],
       "options": [
         {
-          "text": "Der Zug fährt heute von Gleis fünf."
+          "text": "Der Zug fährt heute von Gleis fünf.",
+          "zh": "列车今天从 5 号站台发车。"
         },
         {
-          "text": "Der Zug fällt aus."
+          "text": "Der Zug fällt aus.",
+          "zh": "这趟列车取消了。"
         },
         {
-          "text": "Der Zug hat 20 Minuten Verspätung."
+          "text": "Der Zug hat 20 Minuten Verspätung.",
+          "zh": "列车晚点 20 分钟。"
         }
       ],
       "correct": [
@@ -253,13 +256,16 @@
       ],
       "options": [
         {
-          "text": "Der Zug um 09:12 Uhr von Gleis 2."
+          "text": "Der Zug um 09:12 Uhr von Gleis 2.",
+          "zh": "9 点 12 分从 2 号站台发车的列车。"
         },
         {
-          "text": "Der Zug um 09:25 Uhr von Gleis 5."
+          "text": "Der Zug um 09:25 Uhr von Gleis 5.",
+          "zh": "9 点 25 分从 5 号站台发车的列车。"
         },
         {
-          "text": "Der Zug um 09:50 Uhr von Gleis 1."
+          "text": "Der Zug um 09:50 Uhr von Gleis 1.",
+          "zh": "9 点 50 分从 1 号站台发车的列车。"
         }
       ],
       "correct": [
@@ -385,13 +391,16 @@
       ],
       "options": [
         {
-          "text": "Um 14:40 Uhr."
+          "text": "Um 14:40 Uhr.",
+          "zh": "14 点 40 分。"
         },
         {
-          "text": "Um 15:20 Uhr."
+          "text": "Um 15:20 Uhr.",
+          "zh": "15 点 20 分。"
         },
         {
-          "text": "Um 15:00 Uhr."
+          "text": "Um 15:00 Uhr.",
+          "zh": "15 点整。"
         }
       ],
       "correct": [
@@ -514,13 +523,16 @@
       ],
       "options": [
         {
-          "text": "Am vierzehnten Mai."
+          "text": "Am vierzehnten Mai.",
+          "zh": "5 月 14 日。"
         },
         {
-          "text": "Am zwölften Mai."
+          "text": "Am zwölften Mai.",
+          "zh": "5 月 12 日。"
         },
         {
-          "text": "Am dreizehnten Mai."
+          "text": "Am dreizehnten Mai.",
+          "zh": "5 月 13 日。"
         }
       ],
       "correct": [
@@ -666,13 +678,16 @@
       ],
       "options": [
         {
-          "text": "Um 07:45 Uhr."
+          "text": "Um 07:45 Uhr.",
+          "zh": "7 点 45 分。"
         },
         {
-          "text": "Um 17:15 Uhr."
+          "text": "Um 17:15 Uhr.",
+          "zh": "17 点 15 分。"
         },
         {
-          "text": "Um 08:15 Uhr."
+          "text": "Um 08:15 Uhr.",
+          "zh": "8 点 15 分。"
         }
       ],
       "correct": [
@@ -822,13 +837,16 @@
       ],
       "options": [
         {
-          "text": "60 Euro."
+          "text": "60 Euro.",
+          "zh": "60 欧元。"
         },
         {
-          "text": "80 Euro."
+          "text": "80 Euro.",
+          "zh": "80 欧元。"
         },
         {
-          "text": "40 Euro."
+          "text": "40 Euro.",
+          "zh": "40 欧元。"
         }
       ],
       "correct": [
