@@ -584,3 +584,29 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] .step-lane-legend p{margin:0 0 .25rem}
 #graph[data-network-v4] .step-lane-legend ul{display:flex;flex-wrap:wrap;gap:.15rem .8rem;margin:0;padding:0;list-style:none}
 #graph[data-network-v4] .step-lane-legend .zh{display:inline}
+/* The five study fields need room for every canonical preview dot and
+   a stable bilingual heading. Only the selected field expands on pinch. */
+#graph[data-network-v4][data-step-field-overview]>svg{height:clamp(56rem,150vw,58rem)}
+#graph[data-network-v4] .v4-field-active{stroke-opacity:.8;stroke-width:1.8}
+#graph[data-network-v4] .step-competence-label{font-size:10px;stroke-width:2;pointer-events:none}
+#graph[data-network-v4][data-step-field-overview] .step-group-count{font-size:11px}
+
+#graph[data-network-v4] .step-member-label{font-size:11px;stroke-width:2;pointer-events:none}
+#graph[data-network-v4] .step-member-label.v4-zh{font-size:10px}
+
+/* Reading zoom uses a virtual plane instead of making other stages disappear. */
+#graph[data-network-v4] .step-collapsed-strip{pointer-events:all;cursor:pointer;stroke-opacity:.75}
+#graph[data-network-v4] [data-step-field-target]:focus .step-collapsed-strip{stroke:#fff;stroke-width:2.5}
+#graph[data-network-v4] .step-orientation-arrow{fill:none;stroke:#dce8f0;stroke-width:1.4;pointer-events:none}
+#graph[data-network-v4] .step-sequence-arrow:not(.v4-hot-edge){opacity:.88;stroke-width:1.8}
+#graph[data-network-v4][data-step-reading] .step-member-label{font-size:14px;stroke-width:2.5}
+#graph[data-network-v4][data-step-reading] .step-member-label.v4-zh{font-size:13px}
+#graph[data-network-v4][data-step-reading] .step-competence-label{font-size:14px;stroke-width:2.5}
+#graph[data-network-v4] .step-recommend-ring{stroke:#f7fbff;stroke-width:1.6;fill:none;pointer-events:none}
+#graph[data-network-v4] .step-recommended .v4-dot{stroke:#fff;stroke-width:2}
+
+/* Recorded chains carry the visual order; other genuine relations remain
+   available, but are quieter until selected or explicitly filtered. */
+#graph[data-network-v4] .step-chain-edge:not(.v4-hot-edge){opacity:.82;stroke-width:1.5}
+#graph[data-network-v4] .step-context-edge:not(.v4-hot-edge):not(.step-bundle-active){opacity:.18;stroke-width:1}
+#graph[data-network-v4] .step-context-edge.is-cross:not(.v4-hot-edge):not(.step-bundle-active){opacity:.15}

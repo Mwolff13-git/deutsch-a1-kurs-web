@@ -3,7 +3,7 @@ import {canUseNetwork} from './exam-network-policy.js';
 import {validateCatalogue} from './model.js';
 import {recommendNext,guidanceCandidates,guidanceTitle,entryQuestions,evaluateEntry} from './skill-network-guidance.js';
 
-export function mountGuidance({network,add,bilingual,progress,selected,loadCourseRows}){
+export function mountGuidance({network,add,bilingual,progress,selected,loadCourseRows,onAdvice=()=>{}}){
  const next=document.querySelector('#next-skill-content');
  let catalogue,courseRows,loadingCatalogue,loadingRows,index;
  const routeLink=(parent,node,href)=>{
@@ -12,7 +12,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
  };
  function refresh(){
    if(!canUseNetwork()){
-     next.replaceChildren();
+     next.replaceChildren();onAdvice(null);
      return;
    }
    const snapshot=progress.snapshot();
@@ -34,7 +34,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
        refresh();
      }).catch(()=>{loadingRows=null;});
    }
-   const advice=recommendNext(network,snapshot,{selected:selected(),index});
+   const advice=recommendNext(network,snapshot,{selected:selected(),index});onAdvice(advice);
    next.replaceChildren();
    if(!advice){
      bilingual(next,'p',['Alle Schritte wurden bereits bearbeitet. Suche einen Schritt, den du wiederholen möchtest.','所有步骤都已练习。可以通过搜索选择想复习的内容。']);
