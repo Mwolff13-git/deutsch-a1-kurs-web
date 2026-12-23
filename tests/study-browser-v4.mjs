@@ -728,10 +728,17 @@ try {
     assert.ok(exact,'no exact deliberate non-representative step at '+width);
     await pinch(exact.x,exact.y,exact.axis,10,36);
     await eventually(`${focus}===${Q(exact.id)}&&${level}>1`,'strong exact step pinch failed to enter focus');
-    const edges=await ev(`${$$('#graph [data-edge-id]')}.map(e=>e.dataset.edgeId)`);
-    assert.ok(edges.length>0,'selected step lost its existing incident edges');
     const direct=[...new Set([...overview.edges,...relations.edges].flatMap(e=>e.pilotOnly?[]:
       e.a===exact.id?[e.b]:e.b===exact.id?[e.a]:[]))].filter(id=>nodes.has(id)).sort();
+    // Focus metadata is synchronous; the SVG is drawn on requestAnimationFrame
+    // and a semantic transition may span several frames. Assert only after
+    // the exact expected branch has actually been painted, without relaxing
+    // the direct-neighbor equality or marker-fit checks.
+    await eventually(`!${graph}.hasAttribute('data-v4-focus-transition')&&JSON.stringify(${$$(nodesSelector+':not([data-v4-next-layer])')}.map(n=>n.dataset.networkNode).filter(id=>id!==${Q(exact.id)}).sort())===${Q(JSON.stringify(direct))}`,
+      'step focus did not paint exact existing direct neighbors');
+    await settle();
+    const edges=await ev(`${$$('#graph [data-edge-id]')}.map(e=>e.dataset.edgeId)`);
+    assert.ok(edges.length>0,'selected step lost its existing incident edges');
     assert.deepEqual((await renderedIds(nodesSelector+':not([data-v4-next-layer])')).filter(id=>id!==exact.id),
       direct,'step focus did not fit exact existing direct neighbors');
     assert.ok(await allMarkersInFrame(),'step focus clipped a marker on the complete map');
