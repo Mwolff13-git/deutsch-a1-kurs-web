@@ -177,6 +177,8 @@ try {
     // Space focuses without activating a leaf. CDP separately tests pinch.
     await ev(expr+".dispatchEvent(new KeyboardEvent('keydown',{key:' ',bubbles:true,cancelable:true}))");
     await eventually(`${focus}===${Q(id)}`, 'node click did not select '+id);
+    await eventually(`${node(id)}?.getAttribute('aria-pressed')==='true'&&!${graph}.hasAttribute('data-v4-focus-transition')`, 'focused SVG node not yet painted '+id);
+    await settle();
   };
   async function search(query) {
     await ev(`${$('#search-input')}.value=${Q(query)}; ${$('#search-input')}.dispatchEvent(new Event('input',{bubbles:true}));`);
@@ -189,6 +191,8 @@ try {
     await eventually('!!'+matching, 'no exact result '+id+' for '+query);
     await ev(matching+'.click()');
     await eventually(`${focus}===${Q(id)}`, 'search did not focus canonical ID '+id);
+    await eventually(`${node(id)}?.getAttribute('aria-pressed')==='true'&&!${graph}.hasAttribute('data-v4-focus-transition')`, 'focused SVG node not yet painted '+id);
+    await settle();
   };
   const geometry = async id => ev(`(()=>{const target=${node(id)};if(!target)return null;
     const q=target.querySelector('circle')||target,r=q.getBoundingClientRect(), s=${svg}.getBoundingClientRect();
@@ -771,6 +775,7 @@ try {
     assert.equal(await ev(level),4,'original membership omitted the direct package shortcut');
     assert.equal(await ev(`${graph}.dataset.packageSubtopic`),subtopic);
     const verified=relations.edges.filter(e=>e.a===subtopic&&e.kind==='v4-membership'&&nodes.get(e.b)?.kind==='entry'&&nodes.get(e.b).setId===set).map(e=>e.b).sort();
+    await eventually(`JSON.stringify(${$$(nodesSelector+'[data-v4-in-subtopic]')}.map(n=>n.dataset.networkNode).sort())===${Q(JSON.stringify(verified))}`,'exact original contextual entry membership not painted');
     assert.deepEqual(await ev(`${$$(nodesSelector+'[data-v4-in-subtopic]')}.map(n=>n.dataset.networkNode).sort()`),verified);
     await click('#zoom-out');await eventually(`${focus}===${Q(theme)}`,'original context shortcut Back lost its theme');
   }
