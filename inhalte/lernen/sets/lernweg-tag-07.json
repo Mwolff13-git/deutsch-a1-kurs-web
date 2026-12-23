@@ -92,7 +92,11 @@
       "options": [
         {
           "text": "Aus dem Kurs.",
-          "zh": "来自这个班。"
+          "zh": "来自这个班。",
+          "feedback": {
+            "de": "Der Kurs ist der Anlass für Kims Vorstellung, nicht das Herkunftsland.",
+            "zh": "Kim是在课程开始时作自我介绍；这里的课程不是Kim来自的地方。"
+          }
         },
         {
           "text": "Aus Korea.",
@@ -100,7 +104,11 @@
         },
         {
           "text": "Aus Bonn.",
-          "zh": "来自波恩。"
+          "zh": "来自波恩。",
+          "feedback": {
+            "de": "Bonn ist laut Kim der Wohnort, nicht die Herkunft.",
+            "zh": "Kim说自己住在波恩，而不是来自波恩。"
+          }
         }
       ],
       "correct": [
@@ -219,7 +227,11 @@
       "options": [
         {
           "text": "Kiel",
-          "zh": "基尔"
+          "zh": "基尔",
+          "feedback": {
+            "de": "Kiel ist der Ortsname am Ende der Adresse, keine Hausnummer.",
+            "zh": "基尔是地址末尾的城市名，不是门牌号。"
+          }
         },
         {
           "text": "7",
@@ -227,7 +239,11 @@
         },
         {
           "text": "24103",
-          "zh": "24103"
+          "zh": "24103",
+          "feedback": {
+            "de": "24103 ist die Postleitzahl vor Kiel, nicht die Nummer des Hauses.",
+            "zh": "24103是基尔的邮政编码，不是门牌号。"
+          }
         }
       ],
       "correct": [
@@ -356,11 +372,19 @@
         },
         {
           "text": "Was kostet das?",
-          "zh": "这个多少钱？"
+          "zh": "这个多少钱？",
+          "feedback": {
+            "de": "Diese Frage erkundigt sich nach dem Preis, nicht nach einer Wiederholung.",
+            "zh": "这句话是在询问价格，并不是请人重复。"
+          }
         },
         {
           "text": "Wie komme ich zum Bahnhof?",
-          "zh": "去火车站怎么走？"
+          "zh": "去火车站怎么走？",
+          "feedback": {
+            "de": "Diese Frage bittet um eine Wegbeschreibung zum Bahnhof, nicht um eine Wiederholung des Namens.",
+            "zh": "这句话是在问去火车站的路，不是请人重复姓名。"
+          }
         }
       ],
       "correct": [
@@ -461,11 +485,19 @@
         },
         {
           "text": "Lea.",
-          "zh": "Lea"
+          "zh": "Lea",
+          "feedback": {
+            "de": "Im Satz steht Jörg; Lea wird nicht genannt.",
+            "zh": "句中写的是Jörg，没有提到Lea。"
+          }
         },
         {
           "text": "Mia.",
-          "zh": "Mia"
+          "zh": "Mia",
+          "feedback": {
+            "de": "Im Satz wird Mia nicht genannt; der Name lautet Jörg.",
+            "zh": "句中没有提到Mia，名字是Jörg。"
+          }
         }
       ],
       "correct": [

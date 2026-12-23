@@ -75,10 +75,18 @@
           "text": "Geld abheben"
         },
         {
-          "text": "ein Paket verschicken"
+          "text": "ein Paket verschicken",
+          "feedback": {
+            "de": "„Ein Paket verschicken“ bedeutet, ein Paket zu versenden. Hier möchtest du Bargeld von der Bank bekommen.",
+            "zh": "ein Paket verschicken 表示寄包裹；这里是想在银行取现金。"
+          }
         },
         {
-          "text": "einen Brief abholen"
+          "text": "einen Brief abholen",
+          "feedback": {
+            "de": "„Einen Brief abholen“ bedeutet, einen Brief in Empfang zu nehmen. Das ist keine Bargeldabhebung.",
+            "zh": "einen Brief abholen 表示领取信件，不是取现金。"
+          }
         }
       ],
       "correct": [
@@ -101,7 +109,11 @@
       "options": [
         {
           "text": "Zum Schalter 3 gehen.",
-          "zh": "去3号窗口。"
+          "zh": "去3号窗口。",
+          "feedback": {
+            "de": "Zum Schalter 3 sollst du erst gehen, nachdem du das Formular ausgefüllt hast.",
+            "zh": "填写完表格以后才去3号窗口。"
+          }
         },
         {
           "text": "Das Formular ausfüllen.",
@@ -109,7 +121,11 @@
         },
         {
           "text": "Den Pass zeigen.",
-          "zh": "出示护照。"
+          "zh": "出示护照。",
+          "feedback": {
+            "de": "Der Pass soll danach zum Schalter mitgebracht werden. Zuerst muss das Formular ausgefüllt werden.",
+            "zh": "之后要把护照带到窗口；第一步是填写表格。"
+          }
         }
       ],
       "correct": [
@@ -153,10 +169,18 @@
       "zh": "取件号码是多少？",
       "options": [
         {
-          "text": "724"
+          "text": "724",
+          "feedback": {
+            "de": "Die Ansage nennt sieben, vier, zwei. Bei 724 sind die letzten beiden Ziffern vertauscht.",
+            "zh": "录音依次说七、四、二；724 把后两位数字颠倒了。"
+          }
         },
         {
-          "text": "472"
+          "text": "472",
+          "feedback": {
+            "de": "Die Ansage beginnt mit sieben, nicht mit vier. 472 hat eine andere Ziffernfolge als 742.",
+            "zh": "录音以七开头，不是四；472 与 742 的数字顺序不同。"
+          }
         },
         {
           "text": "742"

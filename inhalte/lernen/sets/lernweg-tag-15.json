@@ -224,11 +224,19 @@
         },
         {
           "text": "Die Wohnung ist ab August frei.",
-          "zh": "这套公寓从 8 月起空出来。"
+          "zh": "这套公寓从 8 月起空出来。",
+          "feedback": {
+            "de": "Frei wird die Wohnung laut Anzeige erst ab 1. September, nicht im August.",
+            "zh": "广告显示房子要到9月1日才空出来，不是8月。"
+          }
         },
         {
           "text": "Die Wohnung hat einen Balkon.",
-          "zh": "这套公寓有阳台。"
+          "zh": "这套公寓有阳台。",
+          "feedback": {
+            "de": "„Kein Balkon“ bedeutet, dass die Wohnung gerade keinen Balkon hat.",
+            "zh": "“kein Balkon”明确表示这套房子没有阳台。"
+          }
         }
       ],
       "correct": [
@@ -352,11 +360,19 @@
       "options": [
         {
           "text": "Ab dem ersten Mai.",
-          "zh": "从 5 月 1 日起。"
+          "zh": "从 5 月 1 日起。",
+          "feedback": {
+            "de": "Der 1. Mai liegt vor dem angegebenen Termin ab 1. Juli.",
+            "zh": "5月1日早于广告注明的最早入住日期7月1日。"
+          }
         },
         {
           "text": "Ab dem ersten Juni.",
-          "zh": "从 6 月 1 日起。"
+          "zh": "从 6 月 1 日起。",
+          "feedback": {
+            "de": "Auch der 1. Juni ist vor dem Beginn der Verfügbarkeit am 1. Juli.",
+            "zh": "6月1日也早于7月1日的可入住日期。"
+          }
         },
         {
           "text": "Ab dem ersten Juli.",
@@ -468,11 +484,19 @@
         },
         {
           "text": "Im Flur.",
-          "zh": "在走廊里。"
+          "zh": "在走廊里。",
+          "feedback": {
+            "de": "Im Flur steht ein Stuhl; dort steht nicht die Lampe.",
+            "zh": "走廊里放着椅子，不是灯。"
+          }
         },
         {
           "text": "Im Wohnzimmer.",
-          "zh": "在客厅里。"
+          "zh": "在客厅里。",
+          "feedback": {
+            "de": "Im Wohnzimmer steht der kleine Tisch; die Lampe steht in einem anderen Raum.",
+            "zh": "客厅里是小桌子，灯在另一个房间。"
+          }
         }
       ],
       "correct": [
@@ -640,7 +664,11 @@
       "options": [
         {
           "text": "Den Tisch in den zweiten Stock tragen.",
-          "zh": "把桌子搬到地面以上第二层（通常称三楼）。"
+          "zh": "把桌子搬到地面以上第二层（通常称三楼）。",
+          "feedback": {
+            "de": "Der Tisch steht bei Frau Becker im Erdgeschoss. In den zweiten Stock tragen sollst du ihn nicht; vor der Abholung sollst du anrufen.",
+            "zh": "桌子在Becker女士家的地面层（Erdgeschoss）。通知并未要求把桌子搬到德语里的第二层楼（zweiter Stock，即中国通常称的三楼）；取桌子前要先打电话。"
+          }
         },
         {
           "text": "Frau Becker anrufen.",
@@ -648,7 +676,11 @@
         },
         {
           "text": "Am Montag kommen.",
-          "zh": "星期一来。"
+          "zh": "星期一来。",
+          "feedback": {
+            "de": "Abholung ist am Dienstag ab 17 Uhr, nicht am Montag.",
+            "zh": "取桌子的时间是周二17点起，不是周一。"
+          }
         }
       ],
       "correct": [
@@ -767,11 +799,19 @@
       "options": [
         {
           "text": "Neben dem Bett.",
-          "zh": "在床旁边。"
+          "zh": "在床旁边。",
+          "feedback": {
+            "de": "Neben dem Bett steht die Lampe, nicht das Regal.",
+            "zh": "床旁边放的是灯，不是架子。"
+          }
         },
         {
           "text": "Im Flur.",
-          "zh": "在走廊里。"
+          "zh": "在走廊里。",
+          "feedback": {
+            "de": "Im Flur steht der Schrank; das Regal steht im Wohnzimmer.",
+            "zh": "走廊里是柜子，架子在客厅。"
+          }
         },
         {
           "text": "Im Wohnzimmer.",

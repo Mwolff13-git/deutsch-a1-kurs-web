@@ -185,10 +185,18 @@
       "prompt": "Welche Form von „haben“ passt zu „ich“?",
       "options": [
         {
-          "text": "hat"
+          "text": "hat",
+          "feedback": {
+            "de": "„Hat“ gehört zur dritten Person Singular, etwa „er hat“. Zu „ich“ gehört „habe“.",
+            "zh": "hat 用于第三人称单数，例如 er hat；ich 对应 habe。"
+          }
         },
         {
-          "text": "haben"
+          "text": "haben",
+          "feedback": {
+            "de": "„Haben“ passt zum Beispiel zu „wir“. In der ersten Person Singular heißt es „ich habe“.",
+            "zh": "haben 可与 wir 搭配；第一人称单数是 ich habe。"
+          }
         },
         {
           "text": "habe"

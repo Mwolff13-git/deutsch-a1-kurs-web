@@ -312,11 +312,19 @@
         },
         {
           "text": "Im Bus 8.",
-          "zh": "在 8 路公交车上。"
+          "zh": "在 8 路公交车上。",
+          "feedback": {
+            "de": "Im Bus 8 wurde ein schwarzer Rucksack gefunden, nicht die blaue Tasche.",
+            "zh": "8路公交车上找到的是黑色双肩包，不是蓝色运动包。"
+          }
         },
         {
           "text": "Im Bus 18.",
-          "zh": "在 18 路公交车上。"
+          "zh": "在 18 路公交车上。",
+          "feedback": {
+            "de": "Bus 18 wird in der Fundmeldung nicht genannt.",
+            "zh": "失物公告没有提到18路公交车。"
+          }
         }
       ],
       "correct": [
@@ -432,7 +440,11 @@
       "options": [
         {
           "text": "Mein Handy.",
-          "zh": "我的手机。"
+          "zh": "我的手机。",
+          "feedback": {
+            "de": "Der Satz sagt nicht, dass das Handy mir gehört; es gehört Herrn Wolf.",
+            "zh": "句子没有说手机是我的，而是说归Wolf先生所有。"
+          }
         },
         {
           "text": "Das Handy von Herrn Wolf.",
@@ -440,7 +452,11 @@
         },
         {
           "text": "Das Handy der Fahrerin.",
-          "zh": "女司机的手机。"
+          "zh": "女司机的手机。",
+          "feedback": {
+            "de": "Die Fahrerin wird nicht als Besitzerin genannt; der Satz nennt Herrn Wolf.",
+            "zh": "并没有说驾驶员是手机主人，句中说的是Wolf先生。"
+          }
         }
       ],
       "correct": [
@@ -552,7 +568,11 @@
       "options": [
         {
           "text": "Der Name.",
-          "zh": "姓名。"
+          "zh": "姓名。",
+          "feedback": {
+            "de": "Der Name steht laut Bibliothek bereits auf dem Formular; er fehlt nicht.",
+            "zh": "图书馆说姓名已经在表格上，并不缺姓名。"
+          }
         },
         {
           "text": "Die Unterschrift.",
@@ -560,7 +580,11 @@
         },
         {
           "text": "Die Adresse.",
-          "zh": "地址。"
+          "zh": "地址。",
+          "feedback": {
+            "de": "Die Adresse steht ebenfalls schon auf dem Formular; es fehlt etwas anderes.",
+            "zh": "地址也已经写在表格上，缺的是另一项。"
+          }
         }
       ],
       "correct": [
@@ -702,11 +726,19 @@
         },
         {
           "text": "Den Beruf.",
-          "zh": "职业。"
+          "zh": "职业。",
+          "feedback": {
+            "de": "Der Beruf gehört nicht zu den Angaben, die in der Nachricht verlangt werden.",
+            "zh": "职业不属于通知要求填写的信息。"
+          }
         },
         {
           "text": "Die Schuhgröße.",
-          "zh": "鞋码。"
+          "zh": "鞋码。",
+          "feedback": {
+            "de": "Die Schuhgröße wird nicht benötigt und in der Liste nicht genannt.",
+            "zh": "不需要鞋码，所需信息的清单也没有鞋码。"
+          }
         }
       ],
       "correct": [
@@ -809,11 +841,19 @@
       "options": [
         {
           "text": "Drei Namen auswählen.",
-          "zh": "选出三个名字。"
+          "zh": "选出三个名字。",
+          "feedback": {
+            "de": "Gefordert werden drei zu behandelnde Punkte, nicht die Auswahl von drei Namen.",
+            "zh": "要求的是写到三个要点，并不是选择三个名字。"
+          }
         },
         {
           "text": "Eine Zeile frei lassen.",
-          "zh": "留空一行。"
+          "zh": "留空一行。",
+          "feedback": {
+            "de": "„Zu jedem“ verlangt einen Inhalt zu allen drei Punkten; eine freie Zeile ist nicht die Aufgabe.",
+            "zh": "“zu jedem”要求每个要点都有内容，并不是留出一行。"
+          }
         },
         {
           "text": "Alle drei Punkte in der Nachricht behandeln.",

@@ -72,10 +72,18 @@
       "zh": "你周五和周六晚上住酒店，周日回家。",
       "options": [
         {
-          "text": "eine"
+          "text": "eine",
+          "feedback": {
+            "de": "Du übernachtest sowohl von Freitag auf Samstag als auch von Samstag auf Sonntag. Das ist mehr als eine Nacht.",
+            "zh": "周五到周六和周六到周日各住一晚，不止一晚。"
+          }
         },
         {
-          "text": "drei"
+          "text": "drei",
+          "feedback": {
+            "de": "Die Reise berührt zwar drei Kalendertage, aber du schläfst nur Freitag- und Samstagnacht im Hotel.",
+            "zh": "虽然行程跨越三个日期，但只在周五和周六晚上住酒店。"
+          }
         },
         {
           "text": "zwei"
@@ -101,7 +109,11 @@
       "options": [
         {
           "text": "Bis 10 Uhr.",
-          "zh": "到10点。"
+          "zh": "到10点。",
+          "feedback": {
+            "de": "10 Uhr ist das Ende der Frühstückszeit. Die Frist für den Schlüssel ist später.",
+            "zh": "十点是早餐结束时间；交钥匙的截止时间更晚。"
+          }
         },
         {
           "text": "Bis 11 Uhr.",
@@ -109,7 +121,11 @@
         },
         {
           "text": "Bis 15 Uhr.",
-          "zh": "到15点。"
+          "zh": "到15点。",
+          "feedback": {
+            "de": "Ab 15 Uhr kann man laut Text ein Zimmer beziehen. Das ist nicht die Frist für die Schlüsselabgabe.",
+            "zh": "原文说从十五点起可以入住房间，这不是交钥匙的截止时间。"
+          }
         }
       ],
       "correct": [
@@ -156,10 +172,18 @@
           "text": "205."
         },
         {
-          "text": "250."
+          "text": "250.",
+          "feedback": {
+            "de": "Die Ziffern im Hörtext lauten zwei, null, fünf. Bei 250 sind die letzten beiden Ziffern vertauscht.",
+            "zh": "录音里数字依次是二、零、五；250 把最后两位数字颠倒了。"
+          }
         },
         {
-          "text": "502."
+          "text": "502.",
+          "feedback": {
+            "de": "Die Zimmernummer beginnt mit zwei, nicht mit fünf. Die Ziffernfolge ist 205.",
+            "zh": "房间号以二开头，不是五；数字顺序是 205。"
+          }
         }
       ],
       "correct": [

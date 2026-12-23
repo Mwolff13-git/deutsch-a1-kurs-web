@@ -109,11 +109,19 @@
       "options": [
         {
           "text": "Der Park.",
-          "zh": "公园。"
+          "zh": "公园。",
+          "feedback": {
+            "de": "Der Park ist der Ausgangspunkt der Wegbeschreibung. Gefragt ist, was direkt neben der Bäckerei ist.",
+            "zh": "公园是指路的起点；问题问的是面包店旁边是什么。"
+          }
         },
         {
           "text": "Die Ampel.",
-          "zh": "红绿灯。"
+          "zh": "红绿灯。",
+          "feedback": {
+            "de": "An der Ampel sollst du rechts gehen. Neben der Bäckerei befindet sich laut Text die Bibliothek.",
+            "zh": "指路说在红绿灯处右转；面包店旁边是图书馆。"
+          }
         },
         {
           "text": "Die Bibliothek.",
@@ -166,11 +174,19 @@
         },
         {
           "text": "Bei der Post.",
-          "zh": "在邮局旁。"
+          "zh": "在邮局旁。",
+          "feedback": {
+            "de": "Die Post liegt erst nach der Abzweigung rechts. Links gehst du an der Ampel.",
+            "zh": "邮局在转弯之后的右边；左转的地点是红绿灯处。"
+          }
         },
         {
           "text": "Am Bahnhof.",
-          "zh": "在火车站。"
+          "zh": "在火车站。",
+          "feedback": {
+            "de": "Der Bahnhof wird nicht genannt. Der Hörtext nennt die Ampel als Stelle zum Linksgehen.",
+            "zh": "录音没有提到火车站；说的是在红绿灯处向左走。"
+          }
         }
       ],
       "correct": [

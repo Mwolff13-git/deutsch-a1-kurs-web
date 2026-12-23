@@ -60,7 +60,20 @@ try{
   await ev("location.hash='#ueben/a1-m01-l03/m01-l03-review-write-1'");
   await eventually("document.body.innerText.includes('根据上面的德语信息')",'answer-bearing form gives generic Chinese directions');
   assert.equal(await ev("document.documentElement.scrollWidth"),width);
-  console.log(`PASS ${width}px: Chinese prompt, translated listening options, wrong-answer feedback only after response, no early transcript, form instruction and width.`);
+  await ev("location.hash='#lernweg/lernweg-tag-06/d06-m04-l02-read-quiz'");
+  await eventually("document.querySelector('.phrase')?.innerText.includes('Was gehört nur zum großen Frühstück?')",'guided breakfast task');
+  assert.equal(await ev("document.querySelector('.study-option-feedback')!==null"),false);
+  await ev("[...document.querySelectorAll('.controls button')].find(b=>b.innerText.includes('Marmelade')).click()");
+  await eventually("document.querySelector('[data-choice-result=incorrect]')&&document.querySelector('.study-option-feedback')",'guided individual wrong feedback');
+  assert.ok(await ev("document.querySelector('.study-option-feedback').textContent.includes('Marmelade')"));
+  assert.ok(await ev("document.querySelector('.study-option-feedback [lang=zh-Hans]')?.textContent.includes('果酱')"));
+  await ev("location.hash='#ueben/a1-m07-l04/m07-l04-read'");
+  await eventually("document.querySelector('.phrase')?.innerText.includes('Bis wann sollen Sie Herrn Weber anrufen?')",'semantic deadline task');
+  const deadlinePairs=[['Bis Mittwoch um 16 Uhr.','最迟星期三16点。'],['Bis Dienstagabend.','最迟星期二晚上。'],['Bis Donnerstagmorgen.','最迟星期四早上。']];
+  await eventually('('+JSON.stringify(deadlinePairs)+').every(([de,zh])=>[...document.querySelectorAll(".controls button")].some(b=>b.innerText.includes(de)&&b.querySelector("[lang=zh-Hans]")?.textContent===zh))','all three original deadline options retain exact Chinese labels');
+  assert.equal(await ev("document.querySelector('.study-option-feedback')!==null"),false);
+  assert.equal(await ev("document.documentElement.scrollWidth"),width);
+  console.log(`PASS ${width}px: bilingual beginner and guided tasks, translated semantic deadline/listening options, specific wrong-answer feedback only after response, no early transcript, form instruction and width.`);
  }
  assert.deepEqual(errors,[]);
 }finally{try{ws?.close();}catch{}child.kill();server.close();}

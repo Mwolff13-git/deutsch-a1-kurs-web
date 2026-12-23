@@ -165,11 +165,19 @@
         },
         {
           "text": "08:09",
-          "zh": "8 点 09 分"
+          "zh": "8 点 09 分",
+          "feedback": {
+            "de": "„Halb neun“ bedeutet 30 Minuten vor neun; die Zahl neun nennt hier nicht die Minuten.",
+            "zh": "“halb neun”表示九点之前半小时，neun在这里不是分钟数。"
+          }
         },
         {
           "text": "09:30",
-          "zh": "9 点半"
+          "zh": "9 点半",
+          "feedback": {
+            "de": "09:30 wäre halb zehn; halb neun ist 08:30.",
+            "zh": "09:30是“halb zehn”，而“halb neun”是08:30。"
+          }
         }
       ],
       "correct": [
@@ -333,11 +341,19 @@
       "options": [
         {
           "text": "09:15",
-          "zh": "9 点 15 分"
+          "zh": "9 点 15 分",
+          "feedback": {
+            "de": "09:15 ist Viertel nach neun; „vor“ bedeutet hier 15 Minuten früher als neun.",
+            "zh": "09:15是九点一刻；这里的“vor”指九点之前15分钟。"
+          }
         },
         {
           "text": "08:15",
-          "zh": "8 点 15 分"
+          "zh": "8 点 15 分",
+          "feedback": {
+            "de": "08:15 ist Viertel nach acht; Viertel vor neun liegt erst um 08:45.",
+            "zh": "08:15是八点一刻，九点差一刻则是08:45。"
+          }
         },
         {
           "text": "08:45",
@@ -491,11 +507,19 @@
         },
         {
           "text": "09:50",
-          "zh": "9 点 50 分"
+          "zh": "9 点 50 分",
+          "feedback": {
+            "de": "09:50 sind 50 Minuten nach neun; der Text nennt nur zehn Minuten.",
+            "zh": "09:50是九点过50分，原文只说过10分钟。"
+          }
         },
         {
           "text": "08:50",
-          "zh": "8 点 50 分"
+          "zh": "8 点 50 分",
+          "feedback": {
+            "de": "08:50 ist zehn vor neun; „nach neun“ liegt dagegen nach 09:00 Uhr.",
+            "zh": "08:50是九点差10分，而“nach neun”指九点之后。"
+          }
         }
       ],
       "correct": [
@@ -695,11 +719,19 @@
       "options": [
         {
           "text": "Nur 19:30.",
-          "zh": "只有 19 点半。"
+          "zh": "只有 19 点半。",
+          "feedback": {
+            "de": "19:30 ist halb acht; „halb sieben“ liegt eine halbe Stunde vor sieben.",
+            "zh": "19:30是“halb acht”，“halb sieben”指七点之前半小时。"
+          }
         },
         {
           "text": "Nur 07:30.",
-          "zh": "只有 7 点半。"
+          "zh": "只有 7 点半。",
+          "feedback": {
+            "de": "07:30 ist halb acht, nicht halb sieben; zudem fehlt die Angabe morgens oder abends.",
+            "zh": "07:30是“halb acht”，不是“halb sieben”；原文也未说明早上还是晚上。"
+          }
         },
         {
           "text": "06:30 oder 18:30.",
@@ -876,11 +908,19 @@
       "options": [
         {
           "text": "11:35",
-          "zh": "11 点 35 分"
+          "zh": "11 点 35 分",
+          "feedback": {
+            "de": "Elf Uhr fünfunddreißig wäre fünf nach halb zwölf, nicht fünf nach halb elf.",
+            "zh": "11:35是“fünf nach halb zwölf”，并不是“fünf nach halb elf”。"
+          }
         },
         {
           "text": "10:25",
-          "zh": "10 点 25 分"
+          "zh": "10 点 25 分",
+          "feedback": {
+            "de": "10:25 wäre fünf vor halb elf; „nach“ verlangt fünf Minuten nach 10:30 Uhr.",
+            "zh": "10:25是“fünf vor halb elf”，“nach”则表示10:30之后五分钟。"
+          }
         },
         {
           "text": "10:35",
@@ -1040,7 +1080,11 @@
       "options": [
         {
           "text": "Am Eingang.",
-          "zh": "在入口。"
+          "zh": "在入口。",
+          "feedback": {
+            "de": "„Am Eingang“ nennt den Treffpunkt, beantwortet aber nicht die Frage „Wann?“.",
+            "zh": "“Am Eingang”说明见面地点，却没有回答“什么时候”。"
+          }
         },
         {
           "text": "Um 9:15.",
@@ -1048,7 +1092,11 @@
         },
         {
           "text": "Am Ausgang.",
-          "zh": "在出口。"
+          "zh": "在出口。",
+          "feedback": {
+            "de": "„Am Ausgang“ wäre eine Ortsangabe; gefragt ist die Uhrzeit, außerdem steht im Text „am Eingang“.",
+            "zh": "“Am Ausgang”是地点，而题目问时间；原文也写的是入口。"
+          }
         }
       ],
       "correct": [
@@ -1328,7 +1376,11 @@
       "options": [
         {
           "text": "Nuri.",
-          "zh": "Nuri"
+          "zh": "Nuri",
+          "feedback": {
+            "de": "Nuris Schicht endet schon um 13 Uhr; um 15 Uhr arbeitet Nuri nicht mehr.",
+            "zh": "Nuri的班次13点就结束了，15点已经下班。"
+          }
         },
         {
           "text": "Eva.",
@@ -1336,7 +1388,11 @@
         },
         {
           "text": "Leo.",
-          "zh": "Leo"
+          "zh": "Leo",
+          "feedback": {
+            "de": "Leo hat am Dienstag frei und ist um 15 Uhr nicht eingeteilt.",
+            "zh": "Leo星期二休息，15点没有安排班次。"
+          }
         }
       ],
       "correct": [
@@ -1455,7 +1511,11 @@
       "options": [
         {
           "text": "Am Donnerstag um 10 Uhr.",
-          "zh": "星期四 10 点。"
+          "zh": "星期四 10 点。",
+          "feedback": {
+            "de": "Am Donnerstagvormittag ist alles voll; zehn Uhr liegt im Vormittag.",
+            "zh": "周四上午已经约满，10点属于上午。"
+          }
         },
         {
           "text": "Am Donnerstag um 14 Uhr.",
@@ -1463,7 +1523,11 @@
         },
         {
           "text": "Am Dienstag um 14 Uhr.",
-          "zh": "星期二 14 点。"
+          "zh": "星期二 14 点。",
+          "feedback": {
+            "de": "Der bestätigte Wochentag ist Donnerstag, nicht Dienstag.",
+            "zh": "确认的星期是周四，不是周二。"
+          }
         }
       ],
       "correct": [
@@ -1643,11 +1707,19 @@
       "options": [
         {
           "text": "Am Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Am Freitag schließt die Bibliothek schon um 15 Uhr; um 16 Uhr ist sie zu.",
+            "zh": "图书馆周五15点就关门，16点已经停止开放。"
+          }
         },
         {
           "text": "Am Montag.",
-          "zh": "星期一。"
+          "zh": "星期一。",
+          "feedback": {
+            "de": "Am Montag ist die Bibliothek laut Öffnungszeiten geschlossen.",
+            "zh": "根据开放时间表，图书馆周一闭馆。"
+          }
         },
         {
           "text": "Am Mittwoch.",

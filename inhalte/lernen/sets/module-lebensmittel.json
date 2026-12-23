@@ -72,13 +72,21 @@
       "zh": "你要 300 克奶酪。请补全订单。",
       "options": [
         {
-          "text": "Kilo"
+          "text": "Kilo",
+          "feedback": {
+            "de": "„g“ ist die Abkürzung für Gramm, nicht für Kilo. 300 g sind 0,3 kg.",
+            "zh": "g 是克的缩写，不是公斤；300 克等于 0.3 公斤。"
+          }
         },
         {
           "text": "Gramm"
         },
         {
-          "text": "Flaschen"
+          "text": "Flaschen",
+          "feedback": {
+            "de": "„Flaschen“ zählt Behälter, zum Beispiel Wasserflaschen. Die Angabe „300 g“ nennt hier das Gewicht des Käses.",
+            "zh": "Flaschen 用来数瓶子，如水瓶；这里的 300 g 表示奶酪的重量。"
+          }
         }
       ],
       "correct": [
@@ -101,7 +109,11 @@
       "options": [
         {
           "text": "3 Euro.",
-          "zh": "3欧元。"
+          "zh": "3欧元。",
+          "feedback": {
+            "de": "3 Euro ist im Text der Kilopreis der Äpfel, nicht der Preis einer Schale Erdbeeren.",
+            "zh": "原文里三欧元是苹果每公斤的价格，不是每盒草莓的价格。"
+          }
         },
         {
           "text": "2 Euro.",
@@ -109,7 +121,11 @@
         },
         {
           "text": "4 Euro.",
-          "zh": "4欧元。"
+          "zh": "4欧元。",
+          "feedback": {
+            "de": "4 Euro kostet ein Kilo Birnen. Die Erdbeeren werden pro Schale angeboten.",
+            "zh": "四欧元是一公斤梨的价格；草莓按盒出售。"
+          }
         }
       ],
       "correct": [
@@ -153,10 +169,18 @@
       "zh": "这位顾客要多少奶酪？",
       "options": [
         {
-          "text": "Ein Kilo."
+          "text": "Ein Kilo.",
+          "feedback": {
+            "de": "Die Person sagt ausdrücklich „nicht ein ganzes Kilo“.",
+            "zh": "顾客明确说不要一整公斤。"
+          }
         },
         {
-          "text": "Zwei Kilo."
+          "text": "Zwei Kilo.",
+          "feedback": {
+            "de": "Die Zahl zwei bezieht sich auf die Brötchen, nicht auf zwei Kilo Käse.",
+            "zh": "数字二指的是两个小面包，不是两公斤奶酪。"
+          }
         },
         {
           "text": "200 Gramm."

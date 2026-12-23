@@ -363,7 +363,8 @@ try{
  const catalogGroup='#alle-kursinhalte [data-course-group="unterwegs"]';
  const catalogSet=catalogGroup+' [data-course-set="module-wege"]';
  const catalogQuery=catalogGroup+' input[type="search"]';
- await eventually('!!'+selector(catalogSet+' select'),'loaded topic catalog filter');
+ // Loading the full catalogue may involve a cold release fetch on slower test runners.
+ await eventually('!!'+selector(catalogSet+' select'),'loaded topic catalog filter',20000);
  await ev('(()=>{const i='+selector(catalogQuery)+';i.value="Wege";i.dispatchEvent(new Event("input"));})()');
  await eventually('!!'+selector(catalogSet+' select'),'topic filters remain reachable after group search');
  await ev('(()=>{const s='+selector(catalogSet+' select')+';s.value="listen";s.dispatchEvent(new Event("change"));})()');

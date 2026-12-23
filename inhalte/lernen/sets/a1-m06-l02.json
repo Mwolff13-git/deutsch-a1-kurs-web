@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Um 8:10 Uhr.",
-          "zh": "在8点10分。"
+          "zh": "在8点10分。",
+          "feedback": {
+            "de": "Der sonstige Bus um 8:10 Uhr fährt heute nicht; Linie 7 startet erst um 8:30 Uhr.",
+            "zh": "通常8:10的公交车今天不发车；7路今天从8:30才开始运行。"
+          }
         },
         {
           "text": "Um 8:25 Uhr.",
-          "zh": "在8点25分。"
+          "zh": "在8点25分。",
+          "feedback": {
+            "de": "8:25 Uhr gehört zu Linie 4 Richtung Markt, nicht zum Bahnhof.",
+            "zh": "8:25是开往市场的4路，不是去火车站的。"
+          }
         },
         {
           "text": "Um 8:30 Uhr.",
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "Linie vier.",
-          "zh": "4路。"
+          "zh": "4路。",
+          "feedback": {
+            "de": "Linie vier fährt laut Ansage Richtung Stadtpark.",
+            "zh": "广播说4路开往城市公园。"
+          }
         },
         {
           "text": "Linie acht.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "Linie zehn.",
-          "zh": "10路。"
+          "zh": "10路。",
+          "feedback": {
+            "de": "Linie zehn wird in der Ansage nicht genannt.",
+            "zh": "广播中没有提到10路。"
+          }
         }
       ],
       "correct": [
@@ -83,11 +99,19 @@
         },
         {
           "text": "Am Nordbad.",
-          "zh": "在 Nordbad 站。"
+          "zh": "在 Nordbad 站。",
+          "feedback": {
+            "de": "Nordbad ist das Ziel der Fahrt, nicht der Umsteigepunkt.",
+            "zh": "Nordbad是目的地，不是换乘站。"
+          }
         },
         {
           "text": "Am Markt.",
-          "zh": "在市场站。"
+          "zh": "在市场站。",
+          "feedback": {
+            "de": "Am Markt beginnt die Fahrt; beide Linien treffen sich am Rathaus.",
+            "zh": "市场是行程起点；两条线路在市政厅连接。"
+          }
         }
       ],
       "correct": [
@@ -132,11 +156,19 @@
         },
         {
           "text": "Linie 4.",
-          "zh": "4路。"
+          "zh": "4路。",
+          "feedback": {
+            "de": "Linie vier fährt zum Markt, nicht zum Bahnhof.",
+            "zh": "4路开往市场，不是火车站。"
+          }
         },
         {
           "text": "Linie 7.",
-          "zh": "7路。"
+          "zh": "7路。",
+          "feedback": {
+            "de": "Linie sieben fährt zur Schule.",
+            "zh": "7路开往学校。"
+          }
         }
       ],
       "correct": [
@@ -163,7 +195,11 @@
       "options": [
         {
           "text": "Linie 9.",
-          "zh": "9路。"
+          "zh": "9路。",
+          "feedback": {
+            "de": "Linie neun fährt zum Hafen, nicht zum Bahnhof.",
+            "zh": "9路开往港口，不是火车站。"
+          }
         },
         {
           "text": "Linie 3.",
@@ -171,7 +207,11 @@
         },
         {
           "text": "Linie 7.",
-          "zh": "7路。"
+          "zh": "7路。",
+          "feedback": {
+            "de": "Linie sieben hält heute hier nicht.",
+            "zh": "7路今天不停靠这里。"
+          }
         }
       ],
       "correct": [

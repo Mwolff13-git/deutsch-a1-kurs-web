@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Butter.",
-          "zh": "黄油。"
+          "zh": "黄油。",
+          "feedback": {
+            "de": "Butter gehört zu beiden Frühstücken, nicht nur zum großen.",
+            "zh": "两种早餐都有黄油，不是只有大份早餐才有。"
+          }
         },
         {
           "text": "Ein Ei.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Marmelade.",
-          "zh": "果酱。"
+          "zh": "果酱。",
+          "feedback": {
+            "de": "Marmelade wird beim kleinen Frühstück genannt.",
+            "zh": "果酱是在小份早餐中列出的。"
+          }
         }
       ],
       "correct": [
@@ -46,11 +54,19 @@
         },
         {
           "text": "Ohne Milch, mit Zucker.",
-          "zh": "不加牛奶，加糖。"
+          "zh": "不加牛奶，加糖。",
+          "feedback": {
+            "de": "Der Gast möchte Milch und sagt ausdrücklich „ohne Zucker“.",
+            "zh": "客人要加牛奶，并明确说“不要糖”。"
+          }
         },
         {
           "text": "Mit Milch und Zucker.",
-          "zh": "加牛奶和糖。"
+          "zh": "加牛奶和糖。",
+          "feedback": {
+            "de": "Milch ist richtig, Zucker aber nicht: „ohne Zucker“.",
+            "zh": "加牛奶是对的，但不加糖：“ohne Zucker”。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Käse.",
-          "zh": "奶酪。"
+          "zh": "奶酪。",
+          "feedback": {
+            "de": "„Ohne Butter“ schließt Butter aus; Käse wird nicht ausgeschlossen.",
+            "zh": "“ohne Butter”表示不加黄油，没有说不要奶酪。"
+          }
         },
         {
           "text": "Marmelade.",
-          "zh": "果酱。"
+          "zh": "果酱。",
+          "feedback": {
+            "de": "Die Bestellung sagt nichts davon, dass Marmelade fehlen soll.",
+            "zh": "订单并没有说不要果酱。"
+          }
         },
         {
           "text": "Butter.",

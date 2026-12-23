@@ -16,11 +16,19 @@
         },
         {
           "text": "Die Jacken sind für Kinder.",
-          "zh": "外套是儿童款。"
+          "zh": "外套是儿童款。",
+          "feedback": {
+            "de": "Die Jacken sind für Erwachsene, die Schuhe sind für Kinder.",
+            "zh": "夹克是成人款，鞋子是儿童款。"
+          }
         },
         {
           "text": "Die Schuhe kosten 15 Euro.",
-          "zh": "鞋子15欧元。"
+          "zh": "鞋子15欧元。",
+          "feedback": {
+            "de": "15 Euro kosten die Jacken; die Kinderschuhe kosten acht Euro.",
+            "zh": "15欧元是夹克的价格；儿童鞋是八欧元。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Eine schwarze in Größe S.",
-          "zh": "一件S码的黑色外套。"
+          "zh": "一件S码的黑色外套。",
+          "feedback": {
+            "de": "Die Farbe Schwarz stimmt, aber die gewünschte Größe ist M, nicht S.",
+            "zh": "黑色是对的，但顾客想要的是M码，不是S码。"
+          }
         },
         {
           "text": "Eine blaue in Größe M.",
-          "zh": "一件M码的蓝色外套。"
+          "zh": "一件M码的蓝色外套。",
+          "feedback": {
+            "de": "In Größe M ist die Jacke nur in Schwarz erhältlich.",
+            "zh": "M码的夹克只有黑色可选。"
+          }
         },
         {
           "text": "Eine schwarze in Größe M.",
@@ -83,7 +99,11 @@
       "options": [
         {
           "text": "Größe 40.",
-          "zh": "40码。"
+          "zh": "40码。",
+          "feedback": {
+            "de": "Größe 40 ist der Person bereits zu groß; sie fragt nach einer kleineren Größe.",
+            "zh": "40码对这个人来说已经太大；想试小一码的。"
+          }
         },
         {
           "text": "Größe 38.",
@@ -91,7 +111,11 @@
         },
         {
           "text": "Größe 42.",
-          "zh": "42码。"
+          "zh": "42码。",
+          "feedback": {
+            "de": "42 wäre noch größer als die bereits zu große 40.",
+            "zh": "42码比已经太大的40码更大。"
+          }
         }
       ],
       "correct": [

@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Zur Kasse im ersten Stock.",
-          "zh": "到地面层上一层（德国的一楼）的收银台。"
+          "zh": "到地面层上一层（德国的一楼）的收银台。",
+          "feedback": {
+            "de": "Der Text verweist zum Service im Erdgeschoss, nicht zur Kasse im ersten Stock.",
+            "zh": "通知说要到地面层的服务台，不是上一层的收银台。"
+          }
         },
         {
           "text": "Zum Eingang im Untergeschoss.",
-          "zh": "到地下层的入口。"
+          "zh": "到地下层的入口。",
+          "feedback": {
+            "de": "Der Eingang im Untergeschoss wird nicht als Umtauschstelle genannt.",
+            "zh": "通知没有说地下层的入口是退换货地点。"
+          }
         },
         {
           "text": "Zum Service im Erdgeschoss.",
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "An Kasse zwei.",
-          "zh": "在2号收银台。"
+          "zh": "在2号收银台。",
+          "feedback": {
+            "de": "An Kasse zwei ist laut Ansage nur Barzahlung möglich.",
+            "zh": "广播说2号收银台今天只能用现金付款。"
+          }
         },
         {
           "text": "An Kasse eins.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "An Kasse drei.",
-          "zh": "在3号收银台。"
+          "zh": "在3号收银台。",
+          "feedback": {
+            "de": "Kasse drei wird nicht für Kartenzahlung genannt.",
+            "zh": "广播没有说3号收银台可以刷卡。"
+          }
         }
       ],
       "correct": [
@@ -83,11 +99,19 @@
         },
         {
           "text": "Nur mit Karte.",
-          "zh": "只能刷卡。"
+          "zh": "只能刷卡。",
+          "feedback": {
+            "de": "Kartenzahlung ist erst ab zehn Euro möglich; acht Euro liegen darunter.",
+            "zh": "至少十欧元才能刷卡；八欧元低于这个金额。"
+          }
         },
         {
           "text": "Bar oder mit Karte.",
-          "zh": "现金或刷卡均可。"
+          "zh": "现金或刷卡均可。",
+          "feedback": {
+            "de": "Unter zehn Euro gilt laut Schild nur Barzahlung.",
+            "zh": "牌子上说低于十欧元时只能用现金付款。"
+          }
         }
       ],
       "correct": [

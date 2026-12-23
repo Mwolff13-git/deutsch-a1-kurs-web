@@ -249,11 +249,19 @@
       "options": [
         {
           "text": "Das Kursbuch.",
-          "zh": "课本。"
+          "zh": "课本。",
+          "feedback": {
+            "de": "Die Bücher liegen bereits im Raum und müssen daher nicht mitgebracht werden.",
+            "zh": "书已经放在教室里，所以不用带来。"
+          }
         },
         {
           "text": "Eine Tafel.",
-          "zh": "一块黑板。"
+          "zh": "一块黑板。",
+          "feedback": {
+            "de": "Eine Tafel sollen die Teilnehmer laut Nachricht nicht mitbringen.",
+            "zh": "通知没有要求学员带黑板。"
+          }
         },
         {
           "text": "Ein Heft.",
@@ -372,11 +380,19 @@
         },
         {
           "text": "Welches Heft gehört Ihnen?",
-          "zh": "哪个练习本是您的？"
+          "zh": "哪个练习本是您的？",
+          "feedback": {
+            "de": "Diese Frage klärt, wem ein Heft gehört; sie hilft nicht, wenn der Lehrer zu schnell spricht.",
+            "zh": "这句话询问练习本是谁的，不能解决老师说得太快的问题。"
+          }
         },
         {
           "text": "Wann ist die Pause?",
-          "zh": "什么时候休息？"
+          "zh": "什么时候休息？",
+          "feedback": {
+            "de": "Mit dieser Frage erkundigst du dich nach der Pause, nicht nach langsamerem Sprechen.",
+            "zh": "这句话是在问休息时间，并不是请老师说慢些。"
+          }
         }
       ],
       "correct": [
@@ -486,11 +502,19 @@
       "options": [
         {
           "text": "In Raum 1.",
-          "zh": "去 1 号房间。"
+          "zh": "去 1 号房间。",
+          "feedback": {
+            "de": "Raum 1 wird in der Ansage nicht als Anmeldeort genannt.",
+            "zh": "广播没有把1号房说成报名地点。"
+          }
         },
         {
           "text": "In Raum 7.",
-          "zh": "去 7 号房间。"
+          "zh": "去 7 号房间。",
+          "feedback": {
+            "de": "In Raum 7 findet später der Unterricht statt, nicht die heutige Anmeldung.",
+            "zh": "7号房是稍后上课的地点，不是今天报名的地点。"
+          }
         },
         {
           "text": "In Raum 3.",
@@ -646,11 +670,19 @@
       "options": [
         {
           "text": "D11 für 48 Euro.",
-          "zh": "48 欧元的 D11 课程。"
+          "zh": "48 欧元的 D11 课程。",
+          "feedback": {
+            "de": "D11 kostet 48 Euro, findet aber vormittags statt und passt deshalb nicht.",
+            "zh": "D11的学费是48欧元，但上课时间是上午，因此不适合。"
+          }
         },
         {
           "text": "D12 für 48 Euro.",
-          "zh": "48 欧元的 D12 课程。"
+          "zh": "48 欧元的 D12 课程。",
+          "feedback": {
+            "de": "D12 ist der passende Abendkurs, kostet aber laut Anzeige 60 Euro, nicht 48 Euro.",
+            "zh": "D12是合适的晚间班，但广告写的价格是60欧元，不是48欧元。"
+          }
         },
         {
           "text": "D12 für 60 Euro.",
@@ -764,11 +796,19 @@
       "options": [
         {
           "text": "Spät.",
-          "zh": "晚。"
+          "zh": "晚。",
+          "feedback": {
+            "de": "„Spät“ bezeichnet eine Zeit; es sagt nichts darüber aus, ob etwas bezahlt werden muss.",
+            "zh": "“spät”表示时间晚，与是否要付钱没有关系。"
+          }
         },
         {
           "text": "Besetzt.",
-          "zh": "已被占用。"
+          "zh": "已被占用。",
+          "feedback": {
+            "de": "„Besetzt“ heißt, dass ein Platz belegt ist, nicht dass etwas nichts kostet.",
+            "zh": "“besetzt”表示位置被占用，不表示免费。"
+          }
         },
         {
           "text": "Kostenlos.",

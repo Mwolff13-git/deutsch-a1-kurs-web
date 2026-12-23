@@ -298,7 +298,11 @@
       "options": [
         {
           "text": "Freitag um 14 Uhr.",
-          "zh": "星期五 14 点。"
+          "zh": "星期五 14 点。",
+          "feedback": {
+            "de": "Am Freitag ist die Praxis nur bis 13 Uhr geöffnet; um 14 Uhr ist es zu spät.",
+            "zh": "诊所周五只开到13点，14点已经关门。"
+          }
         },
         {
           "text": "Dienstag um 16 Uhr.",
@@ -306,7 +310,11 @@
         },
         {
           "text": "Mittwoch um 15 Uhr.",
-          "zh": "星期三 15 点。"
+          "zh": "星期三 15 点。",
+          "feedback": {
+            "de": "Am Mittwoch ist die Praxis ausschließlich von 8 bis 12 Uhr offen.",
+            "zh": "诊所周三只在8点至12点营业。"
+          }
         }
       ],
       "correct": [
@@ -428,7 +436,11 @@
       "options": [
         {
           "text": "Am Dienstag um elf.",
-          "zh": "星期二 11 点。"
+          "zh": "星期二 11 点。",
+          "feedback": {
+            "de": "Die Nachricht nennt Freitag als Abholtag, nicht Dienstag.",
+            "zh": "通知写的是周五取书，不是周二。"
+          }
         },
         {
           "text": "Am Freitag ab zehn.",
@@ -436,7 +448,11 @@
         },
         {
           "text": "Am Freitag vor zehn.",
-          "zh": "星期五 10 点前。"
+          "zh": "星期五 10 点前。",
+          "feedback": {
+            "de": "„Ab zehn“ bedeutet ab 10 Uhr, also nicht vor zehn.",
+            "zh": "“ab zehn”表示从10点起，而非10点之前。"
+          }
         }
       ],
       "correct": [
@@ -564,11 +580,19 @@
         },
         {
           "text": "Donnerstag um 15 Uhr.",
-          "zh": "星期四 15 点。"
+          "zh": "星期四 15 点。",
+          "feedback": {
+            "de": "Die Person kann am Donnerstag nicht; deshalb wird ein anderer Termin vereinbart.",
+            "zh": "此人周四没空，所以另约了时间。"
+          }
         },
         {
           "text": "Freitag um 11 Uhr.",
-          "zh": "星期五 11 点。"
+          "zh": "星期五 11 点。",
+          "feedback": {
+            "de": "Freitag um elf passt wegen der Arbeit am Vormittag nicht.",
+            "zh": "周五11点不合适，因为上午要工作。"
+          }
         }
       ],
       "correct": [
@@ -692,7 +716,11 @@
       "options": [
         {
           "text": "In Raum 8 warten.",
-          "zh": "在 8 号房间等候。"
+          "zh": "在 8 号房间等候。",
+          "feedback": {
+            "de": "Raum 8 ist der Terminraum, aber zuerst sollst du dich am Eingang melden.",
+            "zh": "8号房是预约地点，但第一步是先去入口报到。"
+          }
         },
         {
           "text": "Sich am Eingang melden.",
@@ -700,7 +728,11 @@
         },
         {
           "text": "Ein Foto machen.",
-          "zh": "拍照。"
+          "zh": "拍照。",
+          "feedback": {
+            "de": "Ein Foto wird in der Anweisung nicht verlangt; zuerst sollst du dich melden.",
+            "zh": "通知没有要求拍照，而是要求先报到。"
+          }
         }
       ],
       "correct": [
@@ -810,7 +842,11 @@
       "options": [
         {
           "text": "Den Termin absagen.",
-          "zh": "取消预约。"
+          "zh": "取消预约。",
+          "feedback": {
+            "de": "Der Satz enthält keine Aufforderung, den Termin abzusagen.",
+            "zh": "这句话没有要求取消预约。"
+          }
         },
         {
           "text": "Den Ausweis zum Termin mitnehmen.",
@@ -818,7 +854,11 @@
         },
         {
           "text": "Den Ausweis zu Hause lassen.",
-          "zh": "把证件留在家里。"
+          "zh": "把证件留在家里。",
+          "feedback": {
+            "de": "„Mitbringen“ bedeutet, den Ausweis dabeizuhaben, nicht ihn zu Hause zu lassen.",
+            "zh": "“mitbringen”表示把身份证带来，而不是留在家里。"
+          }
         }
       ],
       "correct": [

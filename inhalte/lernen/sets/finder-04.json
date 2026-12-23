@@ -171,10 +171,18 @@
       "prompt": "Welches Wort passt zur Beschreibung?",
       "options": [
         {
-          "text": "hinter"
+          "text": "hinter",
+          "feedback": {
+            "de": "„Hinter“ bedeutet hier, dass sich etwas hinter der Tür befindet. Der Briefkasten hängt aber links von der Tür, also seitlich.",
+            "zh": "hinter 表示在门后面；但信箱挂在门的左边，也就是侧面。"
+          }
         },
         {
-          "text": "vor"
+          "text": "vor",
+          "feedback": {
+            "de": "„Vor“ bedeutet auf der Vorderseite. „Links von der Haustür“ beschreibt die seitliche Lage.",
+            "zh": "vor 意思是在前面；links von der Haustür 描述的是门的左侧。"
+          }
         },
         {
           "text": "neben"

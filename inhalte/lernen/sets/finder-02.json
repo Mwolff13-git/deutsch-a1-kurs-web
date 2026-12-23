@@ -167,10 +167,18 @@
       "prompt": "Welche Präposition passt vor „Freitag“?",
       "options": [
         {
-          "text": "um"
+          "text": "um",
+          "feedback": {
+            "de": "„Um“ benutzt du hier für die Uhrzeit: um drei Uhr. Vor einem Wochentag steht „am“.",
+            "zh": "um 在这里用于具体钟点：um drei Uhr；星期前用 am。"
+          }
         },
         {
-          "text": "im"
+          "text": "im",
+          "feedback": {
+            "de": "„Im“ benutzt man zum Beispiel vor Monaten: im Mai. Vor „Freitag“ steht „am“.",
+            "zh": "im 可用于月份前，例如 im Mai；Freitag 前应使用 am。"
+          }
         },
         {
           "text": "am"

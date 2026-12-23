@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Mittwoch um 15 Uhr.",
-          "zh": "星期三 15点。"
+          "zh": "星期三 15点。",
+          "feedback": {
+            "de": "Mittwochs ist die Praxis nur vormittags bis zwölf Uhr geöffnet.",
+            "zh": "星期三诊所只在上午开放至12点。"
+          }
         },
         {
           "text": "Freitag um 14 Uhr.",
-          "zh": "星期五 14点。"
+          "zh": "星期五 14点。",
+          "feedback": {
+            "de": "Am Freitag schließt die Praxis schon um 13 Uhr.",
+            "zh": "星期五诊所13点就关门了。"
+          }
         },
         {
           "text": "Dienstag um 16 Uhr.",
@@ -46,11 +54,19 @@
         },
         {
           "text": "Dienstag um 9 Uhr.",
-          "zh": "星期二 9点。"
+          "zh": "星期二 9点。",
+          "feedback": {
+            "de": "Der Termin um neun Uhr fällt aus; er wird nicht neu angeboten.",
+            "zh": "九点的预约取消了，并非新提供的时间。"
+          }
         },
         {
           "text": "Donnerstag um 11 Uhr.",
-          "zh": "星期四 11点。"
+          "zh": "星期四 11点。",
+          "feedback": {
+            "de": "Es bleibt derselbe Dienstag, nicht Donnerstag.",
+            "zh": "日期仍是同一个星期二，不是星期四。"
+          }
         }
       ],
       "correct": [
@@ -78,7 +94,11 @@
       "options": [
         {
           "text": "Am Dienstag um elf.",
-          "zh": "星期二11点。"
+          "zh": "星期二11点。",
+          "feedback": {
+            "de": "Die Nachricht der Bücherei nennt Freitag, nicht Dienstag.",
+            "zh": "图书馆的留言说的是星期五，不是星期二。"
+          }
         },
         {
           "text": "Am Freitag ab zehn.",
@@ -86,7 +106,11 @@
         },
         {
           "text": "Am Freitag vor zehn.",
-          "zh": "星期五10点前。"
+          "zh": "星期五10点前。",
+          "feedback": {
+            "de": "„Ab zehn“ heißt von zehn Uhr an, nicht davor.",
+            "zh": "“ab zehn”表示从十点开始，不是十点以前。"
+          }
         }
       ],
       "correct": [
@@ -213,11 +237,19 @@
       "options": [
         {
           "text": "Montag.",
-          "zh": "星期一。"
+          "zh": "星期一。",
+          "feedback": {
+            "de": "Montags ist das Rathaus nur von 8 bis 12 Uhr geöffnet.",
+            "zh": "市政厅星期一只在8点至12点开放。"
+          }
         },
         {
           "text": "Donnerstag.",
-          "zh": "星期四。"
+          "zh": "星期四。",
+          "feedback": {
+            "de": "Donnerstags enden die Sprechzeiten ebenfalls um zwölf Uhr.",
+            "zh": "星期四的办公时间同样在12点结束。"
+          }
         },
         {
           "text": "Mittwoch.",

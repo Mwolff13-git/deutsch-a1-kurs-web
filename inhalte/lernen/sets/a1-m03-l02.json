@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Sie steht auf.",
-          "zh": "她起床。"
+          "zh": "她起床。",
+          "feedback": {
+            "de": "Aufstehen steht schon um sieben Uhr auf dem Plan, vor den anderen Aktivitäten.",
+            "zh": "起床安排在早上七点，早于其他活动。"
+          }
         },
         {
           "text": "Sie kauft ein.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Sie isst mit Emma.",
-          "zh": "她和 Emma 一起吃饭。"
+          "zh": "她和 Emma 一起吃饭。",
+          "feedback": {
+            "de": "Das Essen mit Emma ist um 13 Uhr; danach geht Ines noch einkaufen.",
+            "zh": "Ines在13点和Emma吃饭，之后还去购物。"
+          }
         }
       ],
       "correct": [
@@ -46,11 +54,19 @@
         },
         {
           "text": "Um 7:00 Uhr.",
-          "zh": "在7点。"
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Um sieben steht Ben auf; zum Frühstück treffen sie sich später.",
+            "zh": "七点是Ben起床的时间；两人稍后一起吃早餐。"
+          }
         },
         {
           "text": "Um 9:00 Uhr.",
-          "zh": "在9点。"
+          "zh": "在9点。",
+          "feedback": {
+            "de": "Neun Uhr ist Bens Arbeitsbeginn, nicht die Frühstückszeit.",
+            "zh": "九点是Ben开始工作的时间，不是早餐时间。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Sie fährt mit dem Bus.",
-          "zh": "她坐公交车。"
+          "zh": "她坐公交车。",
+          "feedback": {
+            "de": "Der Bus fährt erst um acht; das Frühstück ist schon um halb acht.",
+            "zh": "公交车八点才发车，早餐在七点半。"
+          }
         },
         {
           "text": "Sie arbeitet im Büro.",
-          "zh": "她在办公室工作。"
+          "zh": "她在办公室工作。",
+          "feedback": {
+            "de": "Mara muss erst um halb neun im Büro sein; das Frühstück ist um halb acht.",
+            "zh": "Mara八点半才需要到办公室，七点半就吃早餐了。"
+          }
         },
         {
           "text": "Sie frühstückt.",
@@ -134,11 +158,19 @@
         },
         {
           "text": "Um 6 Uhr.",
-          "zh": "在6点。"
+          "zh": "在6点。",
+          "feedback": {
+            "de": "Um sechs steht die Person auf; gefrühstückt wird eine halbe Stunde später.",
+            "zh": "六点是起床时间；半小时后才吃早餐。"
+          }
         },
         {
           "text": "Um 8 Uhr.",
-          "zh": "在8点。"
+          "zh": "在8点。",
+          "feedback": {
+            "de": "Um acht geht die Person zur Arbeit, nicht zum Frühstück.",
+            "zh": "八点是去上班的时间，不是早餐时间。"
+          }
         }
       ],
       "correct": [
@@ -166,7 +198,11 @@
       "options": [
         {
           "text": "Um 10 Uhr.",
-          "zh": "在10点。"
+          "zh": "在10点。",
+          "feedback": {
+            "de": "Um zehn beginnt die Arbeit, nicht das Frühstück.",
+            "zh": "十点开始工作，不是吃早餐。"
+          }
         },
         {
           "text": "Um 9 Uhr.",
@@ -174,7 +210,11 @@
         },
         {
           "text": "Um 7 Uhr.",
-          "zh": "在7点。"
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Um sieben geht Leo mit dem Hund raus.",
+            "zh": "七点Leo出去遛狗。"
+          }
         }
       ],
       "correct": [

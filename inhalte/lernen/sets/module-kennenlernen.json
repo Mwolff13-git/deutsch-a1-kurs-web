@@ -73,13 +73,21 @@
       "zh": "名字 Mei，来自中国，住在科隆。请补全句子。",
       "options": [
         {
-          "text": "Köln"
+          "text": "Köln",
+          "feedback": {
+            "de": "Köln ist in diesen Angaben der Wohnort. „Ich komme aus …“ fragt hier nach der Herkunft.",
+            "zh": "科隆在给出的信息里是居住地；这里 Ich komme aus … 表示来自哪里。"
+          }
         },
         {
           "text": "China"
         },
         {
-          "text": "Mei"
+          "text": "Mei",
+          "feedback": {
+            "de": "Mei ist der Name. In diesem Satz wird das Herkunftsland ergänzt.",
+            "zh": "Mei 是名字；这个句子需要补充来自哪个国家。"
+          }
         }
       ],
       "correct": [
@@ -102,7 +110,11 @@
       "options": [
         {
           "text": "In Japan.",
-          "zh": "在日本。"
+          "zh": "在日本。",
+          "feedback": {
+            "de": "Japan ist Hanas Herkunftsland. Seit Mai wohnt sie an einem anderen Ort.",
+            "zh": "Hana 来自日本；原文说她从五月起住在另一个地方。"
+          }
         },
         {
           "text": "In Leipzig.",
@@ -110,7 +122,11 @@
         },
         {
           "text": "In Köln.",
-          "zh": "在 Köln（科隆）。"
+          "zh": "在 Köln（科隆）。",
+          "feedback": {
+            "de": "Köln wird nicht als Wohnort genannt. Hana sagt „Seit Mai wohne ich in Leipzig“.",
+            "zh": "原文没有说她住在科隆，而是说从五月起住在莱比锡。"
+          }
         }
       ],
       "correct": [
@@ -156,10 +172,18 @@
       "zh": "这个姓怎么拼写？",
       "options": [
         {
-          "text": "Maier"
+          "text": "Maier",
+          "feedback": {
+            "de": "„Maier“ beginnt nach M mit A. Im Hörtext buchstabiert die Person aber zuerst M und E.",
+            "zh": "Maier 在 M 后面是 A；录音中逐字拼出的是 M、E。"
+          }
         },
         {
-          "text": "Meyer"
+          "text": "Meyer",
+          "feedback": {
+            "de": "„Meyer“ enthält ein Y. Die Person nennt aber den Buchstaben I wie Insel.",
+            "zh": "Meyer 含有字母 Y；录音说的是 I wie Insel，即字母 I。"
+          }
         },
         {
           "text": "Meier"

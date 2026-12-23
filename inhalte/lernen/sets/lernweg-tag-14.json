@@ -141,7 +141,11 @@
       "options": [
         {
           "text": "Der Bahnhof.",
-          "zh": "火车站。"
+          "zh": "火车站。",
+          "feedback": {
+            "de": "Die Anzeige nennt keinen Bahnhofswechsel; geändert wird nur das Gleis.",
+            "zh": "显示屏没有说车站有变化，只有站台变了。"
+          }
         },
         {
           "text": "Das Gleis.",
@@ -149,7 +153,11 @@
         },
         {
           "text": "Die Abfahrtszeit.",
-          "zh": "发车时间。"
+          "zh": "发车时间。",
+          "feedback": {
+            "de": "„Wie geplant“ zeigt, dass die Abfahrtszeit 14:15 Uhr gleich bleibt.",
+            "zh": "“wie geplant”表示原定14:15的发车时间不变。"
+          }
         }
       ],
       "correct": [
@@ -290,11 +298,19 @@
         },
         {
           "text": "Beides.",
-          "zh": "两种都不行。"
+          "zh": "两种都不行。",
+          "feedback": {
+            "de": "Das Schild schließt nur Kartenzahlung aus, nicht ausdrücklich beide Zahlungsarten.",
+            "zh": "牌子只说明不能刷卡，没有说两种方式都不能用。"
+          }
         },
         {
           "text": "Bargeld.",
-          "zh": "付现金。"
+          "zh": "付现金。",
+          "feedback": {
+            "de": "Das Schild spricht von Kartenzahlung, nicht von Bargeld.",
+            "zh": "牌子说的是刷卡支付，而不是现金支付。"
+          }
         }
       ],
       "correct": [
@@ -438,7 +454,11 @@
       "options": [
         {
           "text": "07:30",
-          "zh": "7 点半"
+          "zh": "7 点半",
+          "feedback": {
+            "de": "07:30 wäre halb acht, nicht halb sieben.",
+            "zh": "07:30是“halb acht”，不是“halb sieben”。"
+          }
         },
         {
           "text": "06:30",
@@ -446,7 +466,11 @@
         },
         {
           "text": "06:10",
-          "zh": "6 点 10 分"
+          "zh": "6 点 10 分",
+          "feedback": {
+            "de": "06:10 Uhr ist die Abfahrtszeit; die Ankunft ist später.",
+            "zh": "06:10是出发时间，到达是在之后。"
+          }
         }
       ],
       "correct": [

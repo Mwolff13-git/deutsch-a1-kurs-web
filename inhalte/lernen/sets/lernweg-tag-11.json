@@ -241,11 +241,19 @@
         },
         {
           "text": "Im Rathaus.",
-          "zh": "在市政厅里。"
+          "zh": "在市政厅里。",
+          "feedback": {
+            "de": "Das Rathaus ist der Ausgangspunkt der Wegbeschreibung; Lea wohnt nicht dort.",
+            "zh": "市政厅是路线说明的起点，并不是Lea的住所。"
+          }
         },
         {
           "text": "Rechts neben der Ampel.",
-          "zh": "就在红绿灯右边。"
+          "zh": "就在红绿灯右边。",
+          "feedback": {
+            "de": "An der Ampel soll Kai rechts abbiegen; Leas Haus steht links neben der Apotheke.",
+            "zh": "Kai要在红绿灯处右转，而Lea的房子在药店左边。"
+          }
         }
       ],
       "correct": [
@@ -358,11 +366,19 @@
       "options": [
         {
           "text": "Die Apotheke.",
-          "zh": "药店。"
+          "zh": "药店。",
+          "feedback": {
+            "de": "Die Apotheke wird in diesem Text nicht als Gebäude gegenüber dem Rathaus genannt.",
+            "zh": "原文没有说药店位于市政厅对面。"
+          }
         },
         {
           "text": "Die Bank.",
-          "zh": "银行。"
+          "zh": "银行。",
+          "feedback": {
+            "de": "Die Bank liegt rechts neben dem Rathaus, nicht gegenüber.",
+            "zh": "银行在市政厅右边相邻的位置，不是在对面。"
+          }
         },
         {
           "text": "Die Post.",
@@ -507,7 +523,11 @@
       "options": [
         {
           "text": "Linie vier.",
-          "zh": "4 路。"
+          "zh": "4 路。",
+          "feedback": {
+            "de": "Linie vier fährt Richtung Stadtpark, nicht Richtung Bahnhof.",
+            "zh": "四路车开往城市公园，不是火车站方向。"
+          }
         },
         {
           "text": "Linie acht.",
@@ -515,7 +535,11 @@
         },
         {
           "text": "Linie zehn.",
-          "zh": "10 路。"
+          "zh": "10 路。",
+          "feedback": {
+            "de": "Die Durchsage nennt zum Umsteigen nur die Linien acht und vier, keine Linie zehn.",
+            "zh": "广播只提到换乘八路和四路，没有提到十路。"
+          }
         }
       ],
       "correct": [
@@ -760,7 +784,11 @@
       "options": [
         {
           "text": "Um 8:25 Uhr.",
-          "zh": "8 点 25 分。"
+          "zh": "8 点 25 分。",
+          "feedback": {
+            "de": "Der Bus um 8:25 Uhr ist Linie 4 zum Markt, nicht zum Bahnhof.",
+            "zh": "8:25的是开往市场的四路车，不是去火车站的。"
+          }
         },
         {
           "text": "Um 8:30 Uhr.",
@@ -768,7 +796,11 @@
         },
         {
           "text": "Um 8:10 Uhr.",
-          "zh": "8 点 10 分。"
+          "zh": "8 点 10 分。",
+          "feedback": {
+            "de": "8:10 Uhr steht zwar im normalen Plan für Linie 7, aber heute fährt sie erst ab 8:30 Uhr.",
+            "zh": "七路车正常时刻表虽有8:10一班，但今天要到8:30才开始发车。"
+          }
         }
       ],
       "correct": [
@@ -922,11 +954,19 @@
       "options": [
         {
           "text": "Am Nordbad.",
-          "zh": "在 Nordbad 站。"
+          "zh": "在 Nordbad 站。",
+          "feedback": {
+            "de": "Das Nordbad ist das Fahrtziel; dort musst du nicht mehr umsteigen.",
+            "zh": "Nordbad是终点，到那里已经不需要换乘。"
+          }
         },
         {
           "text": "Am Markt.",
-          "zh": "在 Markt 站。"
+          "zh": "在 Markt 站。",
+          "feedback": {
+            "de": "Am Markt steigst du in Linie 2 ein; erst am Rathaus wechselst du die Linie.",
+            "zh": "在市场乘坐二路车，到了市政厅才换乘。"
+          }
         },
         {
           "text": "Am Rathaus.",

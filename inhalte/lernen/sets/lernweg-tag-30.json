@@ -114,7 +114,11 @@
       "options": [
         {
           "text": "10:00",
-          "zh": "10 点"
+          "zh": "10 点",
+          "feedback": {
+            "de": "10:00 Uhr ist volle zehn Uhr; „halb zehn“ liegt davor bei 09:30 Uhr.",
+            "zh": "10:00是十点整，“halb zehn”是之前的09:30。"
+          }
         },
         {
           "text": "09:30",
@@ -122,7 +126,11 @@
         },
         {
           "text": "10:30",
-          "zh": "10 点半"
+          "zh": "10 点半",
+          "feedback": {
+            "de": "10:30 Uhr ist halb elf; halb zehn bedeutet eine halbe Stunde vor zehn.",
+            "zh": "10:30是“halb elf”，“halb zehn”指十点前半小时。"
+          }
         }
       ],
       "correct": [
@@ -253,11 +261,19 @@
       "options": [
         {
           "text": "Morgen zehn Uhr.",
-          "zh": "明天 10 点。"
+          "zh": "明天 10 点。",
+          "feedback": {
+            "de": "Mia nennt morgen um elf, nicht morgen um zehn.",
+            "zh": "Mia说明天11点有空，并不是明天10点。"
+          }
         },
         {
           "text": "Heute elf Uhr.",
-          "zh": "今天 11 点。"
+          "zh": "今天 11 点。",
+          "feedback": {
+            "de": "Heute hat Mia ausdrücklich keine Zeit; elf Uhr ist erst morgen ihr Vorschlag.",
+            "zh": "Mia明确说今天没空，11点是她对明天提出的时间。"
+          }
         },
         {
           "text": "Morgen elf Uhr.",
@@ -367,11 +383,19 @@
       "options": [
         {
           "text": "Mit Karte.",
-          "zh": "刷卡。"
+          "zh": "刷卡。",
+          "feedback": {
+            "de": "Die Kartenzahlung ist erst morgen wieder möglich, heute nicht.",
+            "zh": "刷卡支付明天才恢复，今天不能使用。"
+          }
         },
         {
           "text": "Gar nicht.",
-          "zh": "没法付款。"
+          "zh": "没法付款。",
+          "feedback": {
+            "de": "„Nur Barzahlung“ heißt nicht, dass man gar nicht bezahlen kann, sondern dass man Bargeld verwenden muss.",
+            "zh": "“nur Barzahlung”不是完全不能支付，而是必须付现金。"
+          }
         },
         {
           "text": "Mit Bargeld.",
@@ -504,11 +528,19 @@
       "options": [
         {
           "text": "12:17",
-          "zh": "12 点 17 分"
+          "zh": "12 点 17 分",
+          "feedback": {
+            "de": "12:17 hieße „zwölf Uhr siebzehn“; hier hörst du Stunde und Minuten in umgekehrter Reihenfolge.",
+            "zh": "12:17读作“zwölf Uhr siebzehn”，这里听到的小时和分钟恰好相反。"
+          }
         },
         {
           "text": "07:12",
-          "zh": "7 点 12 分"
+          "zh": "7 点 12 分",
+          "feedback": {
+            "de": "07:12 wäre „sieben Uhr zwölf“; du hörst aber „siebzehn Uhr zwölf“.",
+            "zh": "07:12是“sieben Uhr zwölf”，但听到的是“siebzehn Uhr zwölf”。"
+          }
         },
         {
           "text": "17:12",

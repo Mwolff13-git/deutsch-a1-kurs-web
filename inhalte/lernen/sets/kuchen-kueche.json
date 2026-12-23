@@ -15,7 +15,11 @@
           "text": "🍰 蛋糕"
         },
         {
-          "text": "🍳 厨房"
+          "text": "🍳 厨房",
+          "feedback": {
+            "de": "„Küche“ bedeutet 厨房. Das gehörte Wort ist laut Hörtext „Kuchen“ und bezeichnet 蛋糕.",
+            "zh": "Küche 是厨房；根据听力原文，所听到的词是 Kuchen，也就是蛋糕。"
+          }
         }
       ],
       "correct": [
@@ -55,7 +59,11 @@
       "zh": "先完整听单词，再选择正确的中文意思。",
       "options": [
         {
-          "text": "🍰 蛋糕"
+          "text": "🍰 蛋糕",
+          "feedback": {
+            "de": "„Kuchen“ bedeutet 蛋糕. Das gehörte Wort ist laut Hörtext „Küche“ und bezeichnet 厨房.",
+            "zh": "Kuchen 是蛋糕；根据听力原文，所听到的词是 Küche，也就是厨房。"
+          }
         },
         {
           "text": "🍳 厨房"

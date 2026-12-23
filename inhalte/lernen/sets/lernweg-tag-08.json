@@ -154,11 +154,19 @@
         },
         {
           "text": "Um drei Uhr morgens.",
-          "zh": "凌晨 3 点。"
+          "zh": "凌晨 3 点。",
+          "feedback": {
+            "de": "Drei Uhr morgens ist 03:00 Uhr; im Text steht 15:00 Uhr.",
+            "zh": "凌晨三点是03:00，而原文写的是15:00。"
+          }
         },
         {
           "text": "Um fünf Uhr nachmittags.",
-          "zh": "下午 5 点。"
+          "zh": "下午 5 点。",
+          "feedback": {
+            "de": "Fünf Uhr nachmittags ist 17:00 Uhr; die Praxis schließt schon um 15:00 Uhr.",
+            "zh": "下午五点是17:00，诊所15:00就关门。"
+          }
         }
       ],
       "correct": [
@@ -286,7 +294,11 @@
       "options": [
         {
           "text": "05:08",
-          "zh": "凌晨 5 点 08 分"
+          "zh": "凌晨 5 点 08 分",
+          "feedback": {
+            "de": "05:08 würde „fünf Uhr acht“ heißen; hier beginnt die Zeitangabe mit acht Uhr.",
+            "zh": "05:08应读作“fünf Uhr acht”，原文先说的是八点。"
+          }
         },
         {
           "text": "08:05",
@@ -294,7 +306,11 @@
         },
         {
           "text": "08:50",
-          "zh": "早上 8 点 50 分"
+          "zh": "早上 8 点 50 分",
+          "feedback": {
+            "de": "08:50 heißt „acht Uhr fünfzig“, nicht „acht Uhr fünf“.",
+            "zh": "08:50读作“acht Uhr fünfzig”，不是“acht Uhr fünf”。"
+          }
         }
       ],
       "correct": [
@@ -452,11 +468,19 @@
         },
         {
           "text": "06:00 morgens",
-          "zh": "早上 6 点"
+          "zh": "早上 6 点",
+          "feedback": {
+            "de": "06:00 Uhr ist morgens um sechs, nicht Mitternacht.",
+            "zh": "06:00是早上六点，不是午夜。"
+          }
         },
         {
           "text": "12:00 mittags",
-          "zh": "中午 12 点"
+          "zh": "中午 12 点",
+          "feedback": {
+            "de": "12:00 Uhr ist Mittag; Mitternacht bezeichnet den Übergang zum nächsten Tag.",
+            "zh": "12:00是中午，午夜指一天结束、下一天开始的时刻。"
+          }
         }
       ],
       "correct": [
@@ -718,11 +742,19 @@
       "options": [
         {
           "text": "Die Pause.",
-          "zh": "休息时间。"
+          "zh": "休息时间。",
+          "feedback": {
+            "de": "Die Pause beginnt laut Plan erst um 9:45 Uhr, nicht um 8:15 Uhr.",
+            "zh": "课程表上的休息时间从9:45开始，不是8:15。"
+          }
         },
         {
           "text": "Musik.",
-          "zh": "音乐课。"
+          "zh": "音乐课。",
+          "feedback": {
+            "de": "Musik beginnt um 10 Uhr, während „Viertel nach acht“ 8:15 Uhr bedeutet.",
+            "zh": "音乐课10点开始，“Viertel nach acht”表示8:15。"
+          }
         },
         {
           "text": "Deutsch.",
@@ -837,11 +869,19 @@
         },
         {
           "text": "17:15 Uhr.",
-          "zh": "17 点 15 分。"
+          "zh": "17 点 15 分。",
+          "feedback": {
+            "de": "17:15 Uhr ist Viertel nach fünf, nicht Viertel vor sechs.",
+            "zh": "17:15是五点一刻，不是六点差一刻。"
+          }
         },
         {
           "text": "18:15 Uhr.",
-          "zh": "18 点 15 分。"
+          "zh": "18 点 15 分。",
+          "feedback": {
+            "de": "18:15 Uhr ist Viertel nach sechs; „vor sechs“ liegt vor 18 Uhr.",
+            "zh": "18:15是六点一刻，而“vor sechs”指18点之前。"
+          }
         }
       ],
       "correct": [
@@ -949,11 +989,19 @@
         },
         {
           "text": "Um 7:00 Uhr.",
-          "zh": "7 点。"
+          "zh": "7 点。",
+          "feedback": {
+            "de": "Um sieben steht Ben auf; das gemeinsame Frühstück kommt danach.",
+            "zh": "Ben七点起床，共同吃早餐是在之后。"
+          }
         },
         {
           "text": "Um 9:00 Uhr.",
-          "zh": "9 点。"
+          "zh": "9 点。",
+          "feedback": {
+            "de": "Um neun beginnt Bens Arbeit, nicht das Frühstück.",
+            "zh": "Ben九点开始工作，不是吃早餐的时间。"
+          }
         }
       ],
       "correct": [
@@ -1090,11 +1138,19 @@
       "options": [
         {
           "text": "Sie isst mit Emma.",
-          "zh": "她和 Emma 一起吃饭。"
+          "zh": "她和 Emma 一起吃饭。",
+          "feedback": {
+            "de": "Das Essen mit Emma ist um 13 Uhr. Die letzte geplante Tätigkeit vor der Rückkehr nach Hause um 19 Uhr ist das Einkaufen um 18 Uhr.",
+            "zh": "和Emma吃饭是在13点。19点到家之前最后一项计划是18点去购物。"
+          }
         },
         {
           "text": "Sie steht auf.",
-          "zh": "她起床。"
+          "zh": "她起床。",
+          "feedback": {
+            "de": "Ines steht schon um 7 Uhr auf; das ist nicht die letzte Tätigkeit vor der Heimkehr.",
+            "zh": "Ines早上7点起床，并非回家前的最后一项活动。"
+          }
         },
         {
           "text": "Sie kauft ein.",
@@ -1205,11 +1261,19 @@
       "options": [
         {
           "text": "Sie fährt mit dem Bus.",
-          "zh": "她坐公交车。"
+          "zh": "她坐公交车。",
+          "feedback": {
+            "de": "Der Bus fährt um 8 Uhr; Mara frühstückt vorher um 7:30 Uhr.",
+            "zh": "公交车8点开，Mara在此之前7:30吃早餐。"
+          }
         },
         {
           "text": "Sie arbeitet im Büro.",
-          "zh": "她在办公室工作。"
+          "zh": "她在办公室工作。",
+          "feedback": {
+            "de": "Im Büro muss Mara erst um 8:30 Uhr sein; zuvor frühstückt sie und nimmt den Bus.",
+            "zh": "Mara必须在8:30到办公室；在那之前先吃早餐，再坐公交车。"
+          }
         },
         {
           "text": "Sie frühstückt.",
@@ -1361,11 +1425,19 @@
       "options": [
         {
           "text": "07:50",
-          "zh": "7 点 50 分"
+          "zh": "7 点 50 分",
+          "feedback": {
+            "de": "07:50 würde „sieben Uhr fünfzig“ heißen; hier hörst du „fünf“.",
+            "zh": "07:50读作“sieben Uhr fünfzig”，这里听到的是“fünf”。"
+          }
         },
         {
           "text": "05:07",
-          "zh": "5 点 07 分"
+          "zh": "5 点 07 分",
+          "feedback": {
+            "de": "05:07 wäre „fünf Uhr sieben“; die Stunde und Minuten sind hier vertauscht.",
+            "zh": "05:07是“fünf Uhr sieben”，这里把小时和分钟颠倒了。"
+          }
         },
         {
           "text": "07:05",

@@ -249,7 +249,11 @@
       "options": [
         {
           "text": "2 Euro.",
-          "zh": "2 欧元。"
+          "zh": "2 欧元。",
+          "feedback": {
+            "de": "2 Euro ist der normale Kilopreis, nicht der Angebotspreis für zwei Kilo.",
+            "zh": "2欧元是平时每公斤的价格，不是两公斤的优惠价。"
+          }
         },
         {
           "text": "3 Euro.",
@@ -257,7 +261,11 @@
         },
         {
           "text": "4 Euro.",
-          "zh": "4 欧元。"
+          "zh": "4 欧元。",
+          "feedback": {
+            "de": "Ohne Angebot wären es 4 Euro; heute gibt es aber zwei Kilo für 3 Euro.",
+            "zh": "没有优惠时两公斤需4欧元，但今天两公斤只要3欧元。"
+          }
         }
       ],
       "correct": [
@@ -398,11 +406,19 @@
       "options": [
         {
           "text": "2 Euro 80.",
-          "zh": "2 欧元 80 欧分。"
+          "zh": "2 欧元 80 欧分。",
+          "feedback": {
+            "de": "Zwei Gurken kosten 80 Cent plus 80 Cent; 2,80 Euro ist zu hoch.",
+            "zh": "两根黄瓜是80欧分加80欧分，2.80欧元太高。"
+          }
         },
         {
           "text": "80 Cent.",
-          "zh": "80 欧分。"
+          "zh": "80 欧分。",
+          "feedback": {
+            "de": "80 Cent ist der Preis für eine Gurke. Du kaufst zwei.",
+            "zh": "80欧分是一根黄瓜的价格，你买了两根。"
+          }
         },
         {
           "text": "1 Euro 60.",
@@ -557,11 +573,19 @@
       "options": [
         {
           "text": "Drei Euro.",
-          "zh": "3 欧元。"
+          "zh": "3 欧元。",
+          "feedback": {
+            "de": "Drei Euro kosten nur die Äpfel; hinzu kommen zwei Euro für Tomaten.",
+            "zh": "3欧元只是苹果的价格，还要加上番茄的2欧元。"
+          }
         },
         {
           "text": "Zwei Euro.",
-          "zh": "2 欧元。"
+          "zh": "2 欧元。",
+          "feedback": {
+            "de": "Zwei Euro kosten nur die Tomaten; der Preis der Äpfel kommt hinzu.",
+            "zh": "2欧元只是番茄的价格，还要加上苹果的钱。"
+          }
         },
         {
           "text": "Fünf Euro.",
@@ -716,11 +740,19 @@
       "options": [
         {
           "text": "Am Samstag.",
-          "zh": "星期六。"
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Am Samstag kosten die Birnen 3 Euro pro Kilo, nicht 2 Euro.",
+            "zh": "梨周六每公斤3欧元，不是2欧元。"
+          }
         },
         {
           "text": "Am Sonntag.",
-          "zh": "星期日。"
+          "zh": "星期日。",
+          "feedback": {
+            "de": "Am Sonntag ist der Stand geschlossen; das Angebot gilt an diesem Tag nicht.",
+            "zh": "周日摊位不营业，当天没有这个优惠。"
+          }
         },
         {
           "text": "Am Freitag.",
@@ -879,11 +911,19 @@
       "options": [
         {
           "text": "Zwei Euro.",
-          "zh": "2 欧元。"
+          "zh": "2 欧元。",
+          "feedback": {
+            "de": "2 Euro ist der Kilopreis der Bananen, nicht der Preis für 500 Gramm Erdbeeren.",
+            "zh": "2欧元是香蕉每公斤的价格，不是500克草莓的价格。"
+          }
         },
         {
           "text": "Acht Euro.",
-          "zh": "8 欧元。"
+          "zh": "8 欧元。",
+          "feedback": {
+            "de": "8 Euro ist das Doppelte des Angebotspreises. Ein Pfund bedeutet hier 500 Gramm; diese Menge Erdbeeren kostet 4 Euro.",
+            "zh": "8欧元是优惠价的两倍。德语里的“ein Pfund”在这里是500克，这个分量的草莓只要4欧元。"
+          }
         },
         {
           "text": "Vier Euro.",

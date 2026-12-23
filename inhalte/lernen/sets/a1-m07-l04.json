@@ -15,17 +15,20 @@
           "feedback": {
             "de": "Mittwoch zwischen 15 und 16 Uhr ist der Besuch; die Absage muss vorher kommen.",
             "zh": "星期三15点至16点是上门时间，有事应提前联系。"
-          }
+          },
+          "zh": "最迟星期三16点。"
         },
         {
-          "text": "Bis Dienstagabend."
+          "text": "Bis Dienstagabend.",
+          "zh": "最迟星期二晚上。"
         },
         {
           "text": "Bis Donnerstagmorgen.",
           "feedback": {
             "de": "Donnerstag wäre bereits nach dem geplanten Besuch; die Frist ist Dienstagabend.",
             "zh": "星期四已经过了预约时间；截止时间是星期二晚上。"
-          }
+          },
+          "zh": "最迟星期四早上。"
         }
       ],
       "correct": [

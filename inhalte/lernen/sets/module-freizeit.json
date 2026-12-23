@@ -72,13 +72,21 @@
       "zh": "你想在电影院门口见面。补全地点。",
       "options": [
         {
-          "text": "am Samstag"
+          "text": "am Samstag",
+          "feedback": {
+            "de": "„Am Samstag“ ist ein Wochentag. Du möchtest hier den Treffpunkt, also einen Ort, ergänzen.",
+            "zh": "am Samstag 表示星期几；这里需要补充集合地点。"
+          }
         },
         {
           "text": "vor dem Kino"
         },
         {
-          "text": "um drei Uhr"
+          "text": "um drei Uhr",
+          "feedback": {
+            "de": "„Um drei Uhr“ nennt eine Uhrzeit. Gefragt ist hier aber, wo ihr euch trefft.",
+            "zh": "um drei Uhr 表示钟点；这里要补充见面的地点。"
+          }
         }
       ],
       "correct": [
@@ -101,11 +109,19 @@
       "options": [
         {
           "text": "Im Park.",
-          "zh": "在公园里。"
+          "zh": "在公园里。",
+          "feedback": {
+            "de": "Lea schreibt, dass ihr wegen des Regens nicht in den Park geht.",
+            "zh": "Lea 写道，因为下雨，你们不去公园。"
+          }
         },
         {
           "text": "Bei Mei.",
-          "zh": "在 Mei 家。"
+          "zh": "在 Mei 家。",
+          "feedback": {
+            "de": "Lea ist die Absenderin und schreibt „Komm … zu mir“. Das bedeutet hier zu Lea, nicht zu Mei.",
+            "zh": "发信人是 Lea，她写 Komm … zu mir，因此是去 Lea 那里，不是去 Mei 那里。"
+          }
         },
         {
           "text": "Bei Lea.",
@@ -154,7 +170,11 @@
       "options": [
         {
           "text": "Vor dem Eingang.",
-          "zh": "在入口外。"
+          "zh": "在入口外。",
+          "feedback": {
+            "de": "In der Ansage wird „vor dem Eingang“ ausdrücklich ausgeschlossen. Der Treffpunkt ist jetzt drinnen.",
+            "zh": "录音明确排除了入口外；新的集合地点在室内。"
+          }
         },
         {
           "text": "In der Eingangshalle.",
@@ -162,7 +182,11 @@
         },
         {
           "text": "An der Bushaltestelle.",
-          "zh": "在公交车站。"
+          "zh": "在公交车站。",
+          "feedback": {
+            "de": "Eine Bushaltestelle wird nicht genannt. Die Ansage nennt die Eingangshalle.",
+            "zh": "录音未提到公交车站，提到的是入口大厅。"
+          }
         }
       ],
       "correct": [

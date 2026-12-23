@@ -16,11 +16,19 @@
         },
         {
           "text": "Die Maschine verkaufen.",
-          "zh": "把洗衣机卖掉。"
+          "zh": "把洗衣机卖掉。",
+          "feedback": {
+            "de": "Auf dem Zettel steht, dass die Maschine repariert wird, nicht verkauft.",
+            "zh": "纸条上说洗衣机会被修理，并非出售。"
+          }
         },
         {
           "text": "Um zehn Wäsche waschen.",
-          "zh": "十点洗衣服。"
+          "zh": "十点洗衣服。",
+          "feedback": {
+            "de": "Herr Kurz kommt erst morgen um zehn; heute soll niemand Wäsche waschen.",
+            "zh": "Kurz先生明天十点才来；今天不要洗衣服。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Er putzt das Bad.",
-          "zh": "他打扫浴室。"
+          "zh": "他打扫浴室。",
+          "feedback": {
+            "de": "Das Bad hat Tim schon geputzt; gefragt ist, was er jetzt macht.",
+            "zh": "浴室Tim已经打扫过了；题目问的是他现在做什么。"
+          }
         },
         {
           "text": "Er macht die Küche sauber.",
-          "zh": "他打扫厨房。"
+          "zh": "他打扫厨房。",
+          "feedback": {
+            "de": "Die andere Person macht die Küche sauber; Tim übernimmt den Müll.",
+            "zh": "另一个人打扫厨房；Tim负责倒垃圾。"
+          }
         },
         {
           "text": "Er bringt den Müll raus.",
@@ -81,7 +97,11 @@
       "options": [
         {
           "text": "Die Küche putzen.",
-          "zh": "打扫厨房。"
+          "zh": "打扫厨房。",
+          "feedback": {
+            "de": "Die Nachricht nennt das Fenster, nicht die Küche.",
+            "zh": "留言提到了窗户，并没有提到厨房。"
+          }
         },
         {
           "text": "Das Fenster schließen.",
@@ -89,7 +109,11 @@
         },
         {
           "text": "Das Zimmer wechseln.",
-          "zh": "换房间。"
+          "zh": "换房间。",
+          "feedback": {
+            "de": "„Mach das Fenster zu“ bedeutet schließen, nicht das Zimmer wechseln.",
+            "zh": "“Mach das Fenster zu”是关窗的意思，不是换房间。"
+          }
         }
       ],
       "correct": [

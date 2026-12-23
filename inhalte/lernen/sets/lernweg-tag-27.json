@@ -144,7 +144,11 @@
       "options": [
         {
           "text": "An Kasse zwei.",
-          "zh": "在 2 号收银台。"
+          "zh": "在 2 号收银台。",
+          "feedback": {
+            "de": "An Kasse zwei ist heute nur Barzahlung möglich; Kartenzahlung geht dort nicht.",
+            "zh": "二号收银台今天只能付现金，不能刷卡。"
+          }
         },
         {
           "text": "An Kasse eins.",
@@ -152,7 +156,11 @@
         },
         {
           "text": "An Kasse drei.",
-          "zh": "在 3 号收银台。"
+          "zh": "在 3 号收银台。",
+          "feedback": {
+            "de": "Kasse drei wird in der Ansage nicht als Ort für Kartenzahlung genannt.",
+            "zh": "广播没有说三号收银台可以刷卡。"
+          }
         }
       ],
       "correct": [
@@ -296,11 +304,19 @@
       "options": [
         {
           "text": "Zur Kasse im ersten Stock.",
-          "zh": "去地面以上第一层（通常称二楼）的收银台。"
+          "zh": "去地面以上第一层（通常称二楼）的收银台。",
+          "feedback": {
+            "de": "Für den Umtausch sollst du zum Service im Erdgeschoss gehen, nicht zur Kasse im ersten Stock.",
+            "zh": "通知说换货要去地面层（德国的Erdgeschoss，中国通常称的一楼）的服务台，不是上一层（德国的erster Stock，中国通常称的二楼）的收银台。"
+          }
         },
         {
           "text": "Zum Eingang im Untergeschoss.",
-          "zh": "去地下层的入口。"
+          "zh": "去地下层的入口。",
+          "feedback": {
+            "de": "Der Eingang im Untergeschoss ist nicht der genannte Umtauschort.",
+            "zh": "地下层入口不是通知指定的换货地点。"
+          }
         },
         {
           "text": "Zum Service im Erdgeschoss.",
@@ -476,7 +492,11 @@
       "options": [
         {
           "text": "Bar oder mit Karte.",
-          "zh": "现金或刷卡都可以。"
+          "zh": "现金或刷卡都可以。",
+          "feedback": {
+            "de": "Bei acht Euro bist du unter der Mindestgrenze von zehn Euro für Kartenzahlung.",
+            "zh": "8欧元低于刷卡的最低金额10欧元，因此不能任选支付方式。"
+          }
         },
         {
           "text": "Bar.",
@@ -484,7 +504,11 @@
         },
         {
           "text": "Nur mit Karte.",
-          "zh": "只能刷卡。"
+          "zh": "只能刷卡。",
+          "feedback": {
+            "de": "Bei einem Betrag unter zehn Euro verlangt das Schild Barzahlung, nicht Kartenzahlung.",
+            "zh": "金额不足10欧元时，牌子要求付现金，不能只刷卡。"
+          }
         }
       ],
       "correct": [
@@ -615,11 +639,19 @@
       "options": [
         {
           "text": "Ein Rad reparieren.",
-          "zh": "修自行车。"
+          "zh": "修自行车。",
+          "feedback": {
+            "de": "Von einer Reparatur spricht die Person nicht; sie sucht ein kleines Fahrrad für ihre Tochter.",
+            "zh": "此人没有说要修车，而是想为女儿找一辆小自行车。"
+          }
         },
         {
           "text": "Ein Rad verkaufen.",
-          "zh": "卖自行车。"
+          "zh": "卖自行车。",
+          "feedback": {
+            "de": "Auf die Frage nach einem Verkauf antwortet sie mit „Nein“. Sie sucht ein Rad.",
+            "zh": "对方问是否要卖车时，此人回答“不”，并说在找车。"
+          }
         },
         {
           "text": "Ein Rad für ihr Kind kaufen.",
@@ -788,11 +820,19 @@
         },
         {
           "text": "Nur Anzeige B.",
-          "zh": "只有广告 B。"
+          "zh": "只有广告 B。",
+          "feedback": {
+            "de": "Anzeige B bietet Reparaturen an und schließt den Verkauf ausdrücklich aus.",
+            "zh": "广告B提供维修，并明确说明不卖自行车。"
+          }
         },
         {
           "text": "Beide Anzeigen.",
-          "zh": "两则广告都合适。"
+          "zh": "两则广告都合适。",
+          "feedback": {
+            "de": "Nur Anzeige A passt zum Kauf; Anzeige B bietet lediglich Reparaturen.",
+            "zh": "只有广告A适合购买自行车，广告B只提供维修服务。"
+          }
         }
       ],
       "correct": [
@@ -914,7 +954,11 @@
       "options": [
         {
           "text": "Am Samstag.",
-          "zh": "星期六。"
+          "zh": "星期六。",
+          "feedback": {
+            "de": "„Außer montags“ bedeutet, dass an allen anderen Tagen, also auch am Samstag, geöffnet ist.",
+            "zh": "“außer montags”表示除周一以外每天开放，包括周六。"
+          }
         },
         {
           "text": "Am Montag.",
@@ -922,7 +966,11 @@
         },
         {
           "text": "Am Dienstag.",
-          "zh": "星期二。"
+          "zh": "星期二。",
+          "feedback": {
+            "de": "Dienstag gehört zu den Tagen, an denen das Tor geöffnet ist; ausgenommen ist Montag.",
+            "zh": "周二是大门开放的日子，例外是周一。"
+          }
         }
       ],
       "correct": [

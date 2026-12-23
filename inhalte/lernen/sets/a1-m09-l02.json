@@ -155,7 +155,8 @@
           "feedback": {
             "de": "Frei hat Omar am Samstag und nicht am Freitag.",
             "zh": "Omar休息的日期是星期六，不是星期五。"
-          }
+          },
+          "zh": "不上班。"
         }
       ],
       "correct": [

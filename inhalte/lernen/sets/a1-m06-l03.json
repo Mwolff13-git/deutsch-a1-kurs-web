@@ -16,11 +16,19 @@
         },
         {
           "text": "Der Zug um 09:12 Uhr von Gleis 2.",
-          "zh": "09:12从2号站台发车的列车。"
+          "zh": "09:12从2号站台发车的列车。",
+          "feedback": {
+            "de": "Der Zug um 09:12 Uhr fährt nach Ulm, nicht nach Augsburg.",
+            "zh": "09:12的火车开往Ulm，不是Augsburg。"
+          }
         },
         {
           "text": "Der Zug um 09:25 Uhr von Gleis 5.",
-          "zh": "09:25从5号站台发车的列车。"
+          "zh": "09:25从5号站台发车的列车。",
+          "feedback": {
+            "de": "Der Zug nach Augsburg um 09:25 Uhr fällt heute aus.",
+            "zh": "09:25开往Augsburg的火车今天取消了。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Der Zug fällt aus.",
-          "zh": "列车取消。"
+          "zh": "列车取消。",
+          "feedback": {
+            "de": "Die Ansage sagt, der Zug fährt pünktlich; er fällt nicht aus.",
+            "zh": "广播说火车准点发车，并未取消。"
+          }
         },
         {
           "text": "Der Zug hat 20 Minuten Verspätung.",
-          "zh": "列车晚点20分钟。"
+          "zh": "列车晚点20分钟。",
+          "feedback": {
+            "de": "Die 20 gehört zur Abfahrtszeit 12:20 Uhr; eine Verspätung wird nicht gemeldet.",
+            "zh": "20指发车时间12:20中的分钟数；广播没有说晚点。"
+          }
         },
         {
           "text": "Der Zug fährt heute von Gleis fünf.",
@@ -78,13 +94,21 @@
       "prompt": "Wann fährt der Zug jetzt ungefähr?",
       "options": [
         {
-          "text": "Um 14:40 Uhr."
+          "text": "Um 14:40 Uhr.",
+          "feedback": {
+            "de": "Bei Verspätung fährt der Zug später, nicht zwanzig Minuten früher.",
+            "zh": "火车晚点意味着更晚发车，不是提前二十分钟。"
+          }
         },
         {
           "text": "Um 15:20 Uhr."
         },
         {
-          "text": "Um 15:00 Uhr."
+          "text": "Um 15:00 Uhr.",
+          "feedback": {
+            "de": "15:00 Uhr ist die ursprüngliche Abfahrt; jetzt kommen zwanzig Minuten dazu.",
+            "zh": "15:00是原来的发车时间；现在要再加二十分钟。"
+          }
         }
       ],
       "correct": [

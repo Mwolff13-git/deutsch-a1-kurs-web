@@ -14,10 +14,18 @@
           "text": "nehme … mit"
         },
         {
-          "text": "nimmst … mit"
+          "text": "nimmst … mit",
+          "feedback": {
+            "de": "„nimmst“ gehört zu „du“. Mit „ich“ heißt es „nehme … mit“.",
+            "zh": "nimmst 和 du 搭配。主语是 ich 时，用 nehme … mit。"
+          }
         },
         {
-          "text": "nimmt … mit"
+          "text": "nimmt … mit",
+          "feedback": {
+            "de": "„nimmt“ gehört zu „er/sie/es“. Mit „ich“ lautet die Form „nehme … mit“.",
+            "zh": "nimmt 和 er/sie/es 搭配。主语是 ich 时，用 nehme … mit。"
+          }
         }
       ],
       "correct": [
@@ -41,13 +49,21 @@
       "prompt": "Du ___ eine Jacke ___.",
       "options": [
         {
-          "text": "nimmt … mit"
+          "text": "nimmt … mit",
+          "feedback": {
+            "de": "„nimmt“ passt zu „er/sie/es“, nicht zu „du“. Für „du“ ist „nimmst … mit“ richtig.",
+            "zh": "nimmt 和 er/sie/es 搭配，不和 du 搭配。du 应用 nimmst … mit。"
+          }
         },
         {
           "text": "nimmst … mit"
         },
         {
-          "text": "nehme … mit"
+          "text": "nehme … mit",
+          "feedback": {
+            "de": "„nehme“ gehört zu „ich“. Mit „du“ heißt es „nimmst … mit“.",
+            "zh": "nehme 和 ich 搭配。主语是 du 时，用 nimmst … mit。"
+          }
         }
       ],
       "correct": [
@@ -71,10 +87,18 @@
       "prompt": "Wir ___ Wasser ___.",
       "options": [
         {
-          "text": "nehmt … mit"
+          "text": "nehmt … mit",
+          "feedback": {
+            "de": "„nehmt“ gehört zu „ihr“. Mit „wir“ heißt es „nehmen … mit“.",
+            "zh": "nehmt 和 ihr 搭配。主语是 wir 时，用 nehmen … mit。"
+          }
         },
         {
-          "text": "nimmt … mit"
+          "text": "nimmt … mit",
+          "feedback": {
+            "de": "„nimmt“ gehört zu „er/sie/es“. Mit „wir“ lautet die Form „nehmen … mit“.",
+            "zh": "nimmt 和 er/sie/es 搭配。主语是 wir 时，用 nehmen … mit。"
+          }
         },
         {
           "text": "nehmen … mit"

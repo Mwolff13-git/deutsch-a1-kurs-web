@@ -75,10 +75,18 @@
           "text": "nach"
         },
         {
-          "text": "aus"
+          "text": "aus",
+          "feedback": {
+            "de": "„Aus Dresden“ nennt die Herkunft. In der Bitte am Schalter willst du Dresden als Ziel nennen.",
+            "zh": "aus Dresden 表示来自德累斯顿；你在售票窗口要说明目的地是德累斯顿。"
+          }
         },
         {
-          "text": "seit"
+          "text": "seit",
+          "feedback": {
+            "de": "„Seit“ bezeichnet einen zeitlichen Beginn. Für ein Fahrtziel wie Dresden benutzt man hier „nach“.",
+            "zh": "seit 表示从某个时间起；这里说明目的地 Dresden，应使用 nach。"
+          }
         }
       ],
       "correct": [
@@ -101,7 +109,11 @@
       "options": [
         {
           "text": "Um 8 Uhr.",
-          "zh": "8点。"
+          "zh": "8点。",
+          "feedback": {
+            "de": "8 Uhr gilt von Montag bis Freitag. Für Samstag steht im Fahrplan 9 Uhr.",
+            "zh": "八点是周一到周五的时间；周六的时刻表写的是九点。"
+          }
         },
         {
           "text": "Um 9 Uhr.",
@@ -109,7 +121,11 @@
         },
         {
           "text": "Am Samstag fährt sie nicht.",
-          "zh": "星期六没有车。"
+          "zh": "星期六没有车。",
+          "feedback": {
+            "de": "Nur am Sonntag gibt es keine Fahrt. Der Samstag hat eine reguläre erste Abfahrt.",
+            "zh": "只有周日不运营；周六有正常的首班车。"
+          }
         }
       ],
       "correct": [
@@ -153,10 +169,18 @@
       "zh": "去 Neustadt 的火车今天从几号站台发车？",
       "options": [
         {
-          "text": "Von Gleis vier."
+          "text": "Von Gleis vier.",
+          "feedback": {
+            "de": "Gleis vier war zuerst geplant. Die Ansage ändert die Abfahrt auf Gleis sieben.",
+            "zh": "四号站台是原计划；广播说改到七号站台发车。"
+          }
         },
         {
-          "text": "Von Gleis zehn."
+          "text": "Von Gleis zehn.",
+          "feedback": {
+            "de": "Zehn gehört in der Ansage zur Uhrzeit der Abfahrt. Das genannte neue Gleis ist sieben.",
+            "zh": "十指的是发车时间的小时数；广播说新的站台是七号。"
+          }
         },
         {
           "text": "Von Gleis sieben."

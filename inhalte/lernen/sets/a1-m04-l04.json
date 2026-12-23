@@ -16,11 +16,19 @@
         },
         {
           "text": "Um sieben.",
-          "zh": "七点。"
+          "zh": "七点。",
+          "feedback": {
+            "de": "Um sieben kommen die anderen Gäste; Sara soll schon beim Kochen dabei sein.",
+            "zh": "七点其他客人才来；Sara应提前来一起做饭。"
+          }
         },
         {
           "text": "Um acht.",
-          "zh": "八点。"
+          "zh": "八点。",
+          "feedback": {
+            "de": "Acht Uhr wird in der Einladung nicht genannt.",
+            "zh": "邀请中没有提到八点。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Wasser.",
-          "zh": "水。"
+          "zh": "水。",
+          "feedback": {
+            "de": "Wasser ist laut Lisa schon da; Ivo muss es nicht mitbringen.",
+            "zh": "Lisa说已经有水了；Ivo不必带水。"
+          }
         },
         {
           "text": "Saft.",
-          "zh": "果汁。"
+          "zh": "果汁。",
+          "feedback": {
+            "de": "Saft haben sie ebenfalls schon; Lisa bittet um etwas anderes.",
+            "zh": "他们也已经有果汁了；Lisa请Ivo带别的东西。"
+          }
         },
         {
           "text": "Einen Kuchen.",
@@ -78,7 +94,11 @@
       "options": [
         {
           "text": "Ein Glas Wasser.",
-          "zh": "一杯水。"
+          "zh": "一杯水。",
+          "feedback": {
+            "de": "„Noch etwas“ bezieht sich hier auf die gerade gelobte Suppe, nicht auf Wasser.",
+            "zh": "这里“noch etwas”指刚刚称赞的汤，不是水。"
+          }
         },
         {
           "text": "Noch etwas Suppe.",
@@ -86,7 +106,11 @@
         },
         {
           "text": "Ein anderes Gericht.",
-          "zh": "另一道菜。"
+          "zh": "另一道菜。",
+          "feedback": {
+            "de": "Pia sagt, dass die Suppe gut ist, und möchte mehr davon, kein anderes Gericht.",
+            "zh": "Pia说汤很好喝，想再喝一些，不是换一道菜。"
+          }
         }
       ],
       "correct": [
@@ -213,11 +237,19 @@
       "options": [
         {
           "text": "Um 18 Uhr.",
-          "zh": "在18点。"
+          "zh": "在18点。",
+          "feedback": {
+            "de": "Um 18 Uhr kocht die Person noch; Nao soll erst danach kommen.",
+            "zh": "18点那个人还在做饭；Nao应在之后到。"
+          }
         },
         {
           "text": "Um 20 Uhr.",
-          "zh": "在20点。"
+          "zh": "在20点。",
+          "feedback": {
+            "de": "Die Einladung nennt ausdrücklich 19 Uhr, nicht 20 Uhr.",
+            "zh": "邀请明确说19点，不是20点。"
+          }
         },
         {
           "text": "Um 19 Uhr.",

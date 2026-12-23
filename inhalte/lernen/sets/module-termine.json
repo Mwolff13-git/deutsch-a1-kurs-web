@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Dienstag um 09:00 Uhr",
-          "zh": "周二 09:00"
+          "zh": "周二 09:00",
+          "feedback": {
+            "de": "Im Hörtext wird neun Uhr ausdrücklich ausgeschlossen. „Viertel nach neun“ ist eine Viertelstunde später.",
+            "zh": "录音明确说不是九点整；Viertel nach neun 是九点过一刻。"
+          }
         },
         {
           "text": "Dienstag um 09:15 Uhr",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Dienstag um 09:45 Uhr",
-          "zh": "周二 09:45"
+          "zh": "周二 09:45",
+          "feedback": {
+            "de": "09:45 wäre „Viertel vor zehn“. Du hörst aber „Viertel nach neun“.",
+            "zh": "09:45 应说 Viertel vor zehn；录音中说的是 Viertel nach neun。"
+          }
         }
       ],
       "correct": [
@@ -50,11 +58,19 @@
       "options": [
         {
           "text": "Montag um 10:00 Uhr",
-          "zh": "周一 10:00"
+          "zh": "周一 10:00",
+          "feedback": {
+            "de": "Um zehn Uhr gibt es laut Praxis am Montag keinen freien Termin mehr.",
+            "zh": "诊所说周一十点已经没有空余预约。"
+          }
         },
         {
           "text": "Montag um 13:00 Uhr",
-          "zh": "周一 13:00"
+          "zh": "周一 13:00",
+          "feedback": {
+            "de": "13 Uhr ist ein Uhr nachmittags. Die Praxis bietet drei Uhr nachmittags an.",
+            "zh": "十三点是下午一点；诊所提出的是下午三点。"
+          }
         },
         {
           "text": "Montag um 15:00 Uhr",

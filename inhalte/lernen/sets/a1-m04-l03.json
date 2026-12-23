@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Die Suppe.",
-          "zh": "汤。"
+          "zh": "汤。",
+          "feedback": {
+            "de": "Die Suppe kostet drei Euro; gratis ist das Wasser zum warmen Essen.",
+            "zh": "汤要三欧元；热餐附送的水是免费的。"
+          }
         },
         {
           "text": "Der Fisch.",
-          "zh": "鱼。"
+          "zh": "鱼。",
+          "feedback": {
+            "de": "Fisch gehört zum Reisgericht für sechs Euro; die kostenlose Zugabe ist Wasser.",
+            "zh": "鱼属于六欧元的米饭套餐；免费附送的是水。"
+          }
         },
         {
           "text": "Ein Glas Wasser.",
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "Reis mit Huhn.",
-          "zh": "米饭配鸡肉。"
+          "zh": "米饭配鸡肉。",
+          "feedback": {
+            "de": "Das Reisgericht enthält Huhn und ist daher nicht vegetarisch.",
+            "zh": "米饭套餐含鸡肉，所以不是素食。"
+          }
         },
         {
           "text": "Nudeln mit Tomaten.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "Reis mit Fisch.",
-          "zh": "米饭配鱼。"
+          "zh": "米饭配鱼。",
+          "feedback": {
+            "de": "Reis mit Fisch wird in der heutigen Ansage nicht angeboten; Fisch wäre zudem nicht vegetarisch.",
+            "zh": "今天的广播没有说有鱼肉配米饭这道菜；鱼肉也不是素食。"
+          }
         }
       ],
       "correct": [
@@ -82,11 +98,19 @@
         },
         {
           "text": "Mit Karte.",
-          "zh": "刷卡。"
+          "zh": "刷卡。",
+          "feedback": {
+            "de": "Kartenzahlung ist erst morgen wieder möglich.",
+            "zh": "刷卡付款要等到明天才能恢复。"
+          }
         },
         {
           "text": "Erst morgen.",
-          "zh": "明天才付款。"
+          "zh": "明天才付款。",
+          "feedback": {
+            "de": "Heute kann man bereits bezahlen, aber nur bar.",
+            "zh": "今天就可以付款，但只能用现金。"
+          }
         }
       ],
       "correct": [

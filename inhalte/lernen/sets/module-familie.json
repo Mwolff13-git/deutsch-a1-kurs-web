@@ -73,13 +73,21 @@
       "zh": "你在介绍你的姐妹 Nora。请补全句子。",
       "options": [
         {
-          "text": "mein"
+          "text": "mein",
+          "feedback": {
+            "de": "„Schwester“ ist feminin. Hier braucht das Possessivwort die Endung -e: „meine“.",
+            "zh": "Schwester 是阴性名词，这里的物主词需要词尾 -e：meine。"
+          }
         },
         {
           "text": "meine"
         },
         {
-          "text": "meinen"
+          "text": "meinen",
+          "feedback": {
+            "de": "„Meinen“ passt etwa im maskulinen Akkusativ. „Schwester“ ist feminin und steht hier im Nominativ.",
+            "zh": "meinen 可用于阳性第四格；Schwester 是阴性，这里用第一格。"
+          }
         }
       ],
       "correct": [
@@ -101,10 +109,18 @@
       "zh": "谁住在罗斯托克？",
       "options": [
         {
-          "text": "Paul."
+          "text": "Paul.",
+          "feedback": {
+            "de": "Paul wohnt laut Text in Bremen, nicht in Rostock.",
+            "zh": "原文说 Paul 住在不来梅，不是罗斯托克。"
+          }
         },
         {
-          "text": "Mira."
+          "text": "Mira.",
+          "feedback": {
+            "de": "Mira wird vorgestellt, doch ihr Wohnort wird nicht genannt. In Rostock wohnt ihre Schwester Nele.",
+            "zh": "原文介绍了 Mira，但没有说她住在哪里；住在罗斯托克的是她的姐妹 Nele。"
+          }
         },
         {
           "text": "Nele."
@@ -153,14 +169,22 @@
       "zh": "谁弹钢琴？",
       "options": [
         {
-          "text": "Lena."
+          "text": "Lena.",
+          "feedback": {
+            "de": "Lena spielt laut Hörtext Gitarre. Gefragt ist, wer Klavier spielt.",
+            "zh": "录音里 Lena 弹吉他；题目问的是谁弹钢琴。"
+          }
         },
         {
           "text": "Jan."
         },
         {
           "text": "Das sagt die Person nicht.",
-          "zh": "说话的人没有提到。"
+          "zh": "说话的人没有提到。",
+          "feedback": {
+            "de": "Die Person nennt den Klavierspieler ausdrücklich: ihren Bruder Jan.",
+            "zh": "说话者明确提到弹钢琴的人是其兄弟 Jan。"
+          }
         }
       ],
       "correct": [

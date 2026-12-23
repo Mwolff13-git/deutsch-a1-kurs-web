@@ -128,11 +128,19 @@
         },
         {
           "text": "Sonntag um 16 Uhr.",
-          "zh": "星期日 16 点。"
+          "zh": "星期日 16 点。",
+          "feedback": {
+            "de": "Um vier Uhr beginnt der Film; vor dem Kino treffen sich die beiden schon eine halbe Stunde früher.",
+            "zh": "四点是电影开始的时间，两人要提前半小时在电影院门口见面。"
+          }
         },
         {
           "text": "Samstag um 16 Uhr.",
-          "zh": "星期六 16 点。"
+          "zh": "星期六 16 点。",
+          "feedback": {
+            "de": "Samstag passt wegen des Elternbesuchs nicht; vereinbart wird Sonntag.",
+            "zh": "周六因要看望父母不合适，约好的是周日。"
+          }
         }
       ],
       "correct": [
@@ -281,7 +289,11 @@
       "options": [
         {
           "text": "Sie trifft sich am Tor.",
-          "zh": "他们在大门口见面。"
+          "zh": "他们在大门口见面。",
+          "feedback": {
+            "de": "Das Treffen am Tor ist für den normalen Plan vorgesehen; bei Regen bleiben sie zu Hause.",
+            "zh": "在大门见面是正常计划，下雨时他们则留在家里。"
+          }
         },
         {
           "text": "Sie bleibt zu Hause.",
@@ -289,7 +301,11 @@
         },
         {
           "text": "Sie geht zum See.",
-          "zh": "他们去湖边。"
+          "zh": "他们去湖边。",
+          "feedback": {
+            "de": "Ein Ausflug zum See wird nicht erwähnt; für Regen gilt der letzte Satz.",
+            "zh": "通知没有提到去湖边出游，下雨时按最后一句安排。"
+          }
         }
       ],
       "correct": [
@@ -413,7 +429,11 @@
       "options": [
         {
           "text": "Komm Samstag um sieben zu mir!",
-          "zh": "星期六 7 点来我这儿吧！"
+          "zh": "星期六 7 点来我这儿吧！",
+          "feedback": {
+            "de": "Um sieben am Samstag arbeitet Juri noch bis acht; der Vorschlag passt nicht.",
+            "zh": "周六7点时Juri还在工作，要到8点才结束，因此这个建议不合适。"
+          }
         },
         {
           "text": "Gehen wir am Sonntag ins Kino?",
@@ -421,7 +441,11 @@
         },
         {
           "text": "Treffen wir uns Samstag um fünf?",
-          "zh": "我们星期六 5 点见，好吗？"
+          "zh": "我们星期六 5 点见，好吗？",
+          "feedback": {
+            "de": "Juri sagt, dass er am Samstag nicht kann und bis acht arbeitet. Der Sonntag passt besser.",
+            "zh": "Juri说星期六没时间，要工作到8点，所以星期日更合适。"
+          }
         }
       ],
       "correct": [
@@ -561,11 +585,19 @@
         },
         {
           "text": "Bis 17 Uhr.",
-          "zh": "到 17 点。"
+          "zh": "到 17 点。",
+          "feedback": {
+            "de": "Um 17 Uhr schließt das große Becken. Das kleine Becken bleibt länger geöffnet.",
+            "zh": "17点关闭的是大泳池，小泳池的开放时间更长。"
+          }
         },
         {
           "text": "Bis 18:30 Uhr.",
-          "zh": "到 18 点半。"
+          "zh": "到 18 点半。",
+          "feedback": {
+            "de": "Bis 18:30 Uhr kann man seine Sachen abholen; die Schwimmzeit im kleinen Becken endet früher.",
+            "zh": "18:30之前可以取个人物品，小泳池的游泳时间更早结束。"
+          }
         }
       ],
       "correct": [
@@ -700,11 +732,19 @@
       "options": [
         {
           "text": "Eine Antwort ankreuzen.",
-          "zh": "勾选一个答案。"
+          "zh": "勾选一个答案。",
+          "feedback": {
+            "de": "Ankreuzen kommt erst nach dem Hören; davor liest man die drei Antworten.",
+            "zh": "勾选答案是在听完之后，听之前先要读三个选项。"
+          }
         },
         {
           "text": "Eine Nachricht schreiben.",
-          "zh": "写一条消息。"
+          "zh": "写一条消息。",
+          "feedback": {
+            "de": "Das Schreiben einer Nachricht ist in der Aufgabe nicht vorgesehen.",
+            "zh": "这道题没有要求写消息。"
+          }
         },
         {
           "text": "Die Antworten lesen.",
@@ -811,11 +851,19 @@
         },
         {
           "text": "Sie sprechen alle Antworten laut.",
-          "zh": "大声说出所有答案。"
+          "zh": "大声说出所有答案。",
+          "feedback": {
+            "de": "„Ankreuzen“ bedeutet eine Antwort markieren, nicht die Antworten laut vorlesen.",
+            "zh": "“ankreuzen”表示标记一个答案，不是把答案都大声读出来。"
+          }
         },
         {
           "text": "Sie schreiben einen Brief.",
-          "zh": "写一封信。"
+          "zh": "写一封信。",
+          "feedback": {
+            "de": "Ein Brief ist nicht verlangt; du wählst und markierst eine Antwort.",
+            "zh": "题目没有要求写信，而是选择并勾选一个答案。"
+          }
         }
       ],
       "correct": [

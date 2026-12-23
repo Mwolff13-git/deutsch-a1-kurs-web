@@ -16,11 +16,19 @@
         },
         {
           "text": "Am Samstag.",
-          "zh": "星期六。"
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Am Samstag kosten auch die Birnen drei Euro pro Kilo.",
+            "zh": "星期六梨也是每公斤三欧元。"
+          }
         },
         {
           "text": "Am Sonntag.",
-          "zh": "星期天。"
+          "zh": "星期天。",
+          "feedback": {
+            "de": "Sonntag ist der Obststand geschlossen; es gibt dann keinen Verkauf.",
+            "zh": "星期日水果摊不营业，不能购买。"
+          }
         }
       ],
       "correct": [
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "Zwei Euro.",
-          "zh": "2欧元。"
+          "zh": "2欧元。",
+          "feedback": {
+            "de": "Zwei Euro kosten nur die Tomaten; die Äpfel kommen dazu.",
+            "zh": "两欧元只是西红柿的钱，还要加上苹果的钱。"
+          }
         },
         {
           "text": "Fünf Euro.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "Drei Euro.",
-          "zh": "3欧元。"
+          "zh": "3欧元。",
+          "feedback": {
+            "de": "Drei Euro kosten die Äpfel allein; sie kauft auch Tomaten.",
+            "zh": "三欧元只是苹果的钱；她还买了西红柿。"
+          }
         }
       ],
       "correct": [
@@ -83,11 +99,19 @@
       "options": [
         {
           "text": "Zwei Euro.",
-          "zh": "2欧元。"
+          "zh": "2欧元。",
+          "feedback": {
+            "de": "Zwei Euro ist der Kilopreis der Bananen, nicht der Preis für Erdbeeren.",
+            "zh": "两欧元是一公斤香蕉的价格，不是草莓的价格。"
+          }
         },
         {
           "text": "Acht Euro.",
-          "zh": "8欧元。"
+          "zh": "8欧元。",
+          "feedback": {
+            "de": "Ein Pfund entspricht hier 500 Gramm; dafür sind vier Euro angegeben, nicht der doppelte Betrag.",
+            "zh": "这里德语的“ein Pfund”是500克；标价是四欧元，不需要翻倍。"
+          }
         },
         {
           "text": "Vier Euro.",
@@ -132,7 +156,11 @@
       "options": [
         {
           "text": "6 Euro.",
-          "zh": "6欧元。"
+          "zh": "6欧元。",
+          "feedback": {
+            "de": "Vier Euro plus einen Euro ergibt fünf, nicht sechs.",
+            "zh": "四欧元加一欧元等于五欧元，不是六欧元。"
+          }
         },
         {
           "text": "5 Euro.",
@@ -140,7 +168,11 @@
         },
         {
           "text": "4 Euro.",
-          "zh": "4欧元。"
+          "zh": "4欧元。",
+          "feedback": {
+            "de": "Vier Euro kosten nur die Kirschen; der Salat kostet zusätzlich einen Euro.",
+            "zh": "四欧元只是樱桃的钱；沙拉还要一欧元。"
+          }
         }
       ],
       "correct": [
@@ -168,11 +200,19 @@
       "options": [
         {
           "text": "5 Euro.",
-          "zh": "5欧元。"
+          "zh": "5欧元。",
+          "feedback": {
+            "de": "Vier plus zwei Euro sind sechs Euro, nicht fünf.",
+            "zh": "四欧元加两欧元是六欧元，不是五欧元。"
+          }
         },
         {
           "text": "4 Euro.",
-          "zh": "4欧元。"
+          "zh": "4欧元。",
+          "feedback": {
+            "de": "Vier Euro kosten die Blumen allein; die Tomaten kommen hinzu.",
+            "zh": "四欧元只是花的钱，还要加西红柿的钱。"
+          }
         },
         {
           "text": "6 Euro.",
@@ -209,11 +249,19 @@
         },
         {
           "text": "Montag.",
-          "zh": "星期一。"
+          "zh": "星期一。",
+          "feedback": {
+            "de": "Montags kosten die Kartoffeln nur einen Euro pro Kilo.",
+            "zh": "星期一土豆每公斤只要一欧元。"
+          }
         },
         {
           "text": "Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Mittwochs sind es drei Euro pro Kilo.",
+            "zh": "星期三是每公斤三欧元。"
+          }
         }
       ],
       "correct": [

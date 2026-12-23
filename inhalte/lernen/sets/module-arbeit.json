@@ -72,10 +72,18 @@
       "zh": "你想知道课程什么时候开始。补全问题。",
       "options": [
         {
-          "text": "Wer"
+          "text": "Wer",
+          "feedback": {
+            "de": "„Wer“ fragt nach einer Person. Du möchtest nach dem Zeitpunkt des Kursbeginns fragen.",
+            "zh": "Wer 问的是人；这里要问课程开始的时间。"
+          }
         },
         {
-          "text": "Wo"
+          "text": "Wo",
+          "feedback": {
+            "de": "„Wo“ fragt nach dem Ort. Hier geht es darum, wann der Kurs beginnt.",
+            "zh": "Wo 询问地点；这里要问课程什么时候开始。"
+          }
         },
         {
           "text": "Wann"
@@ -101,7 +109,11 @@
       "options": [
         {
           "text": "Montag.",
-          "zh": "星期一。"
+          "zh": "星期一。",
+          "feedback": {
+            "de": "Montag ist ein Kurstag; anmelden kannst du dich laut Text am Dienstag.",
+            "zh": "星期一是上课日；原文说星期二可以报名。"
+          }
         },
         {
           "text": "Dienstag.",
@@ -109,7 +121,11 @@
         },
         {
           "text": "Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Mittwoch ist ein Kurstag, aber für die Anmeldung nennt der Text Dienstag.",
+            "zh": "星期三是上课日；报名日是星期二。"
+          }
         }
       ],
       "correct": [
@@ -158,11 +174,19 @@
         },
         {
           "text": "Einen Bleistift und das Wörterbuch.",
-          "zh": "一支铅笔和词典。"
+          "zh": "一支铅笔和词典。",
+          "feedback": {
+            "de": "Der Bleistift soll mitgebracht werden, aber das Wörterbuch wird ausdrücklich nicht gebraucht. Das Kursbuch fehlt in deiner Wahl.",
+            "zh": "需要带铅笔，但录音明确说不需要词典；你的选项缺少课本。"
+          }
         },
         {
           "text": "Nur das Wörterbuch.",
-          "zh": "只有词典。"
+          "zh": "只有词典。",
+          "feedback": {
+            "de": "Das Wörterbuch brauchst du morgen nicht. Genannt werden das Kursbuch und ein Bleistift.",
+            "zh": "明天不需要词典；录音说要带课本和一支铅笔。"
+          }
         }
       ],
       "correct": [

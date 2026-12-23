@@ -16,11 +16,19 @@
         },
         {
           "text": "Im Rathaus.",
-          "zh": "在市政厅里。"
+          "zh": "在市政厅里。",
+          "feedback": {
+            "de": "Das Rathaus ist der Startpunkt der Wegbeschreibung, nicht Leas Wohnung.",
+            "zh": "市政厅是路线的起点，不是Lea的住所。"
+          }
         },
         {
           "text": "Rechts neben der Ampel.",
-          "zh": "在红绿灯右边。"
+          "zh": "在红绿灯右边。",
+          "feedback": {
+            "de": "An der Ampel soll Kai rechts abbiegen; das Haus liegt links neben der Apotheke.",
+            "zh": "Kai要在红绿灯处右转；房子在药店左侧。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Sie geht geradeaus.",
-          "zh": "这个人直走。"
+          "zh": "这个人直走。",
+          "feedback": {
+            "de": "Die Person geht zunächst geradeaus bis zur Ampel; dort ändert sich die Richtung.",
+            "zh": "此人先直走到红绿灯；到那里后改变方向。"
+          }
         },
         {
           "text": "Sie geht rechts.",
-          "zh": "这个人向右转。"
+          "zh": "这个人向右转。",
+          "feedback": {
+            "de": "Das Rathaus liegt später auf der rechten Seite; an der Ampel soll man links gehen.",
+            "zh": "市政厅在后面路段的右手边；在红绿灯处应左转。"
+          }
         },
         {
           "text": "Sie geht links.",
@@ -83,7 +99,11 @@
       "options": [
         {
           "text": "Die Bank.",
-          "zh": "银行。"
+          "zh": "银行。",
+          "feedback": {
+            "de": "Die Bank liegt rechts neben dem Rathaus, nicht gegenüber.",
+            "zh": "银行在市政厅右侧，不是在对面。"
+          }
         },
         {
           "text": "Die Post.",
@@ -91,7 +111,11 @@
         },
         {
           "text": "Die Apotheke.",
-          "zh": "药店。"
+          "zh": "药店。",
+          "feedback": {
+            "de": "Die Apotheke wird in dieser Wegbeschreibung nicht genannt.",
+            "zh": "这段路线说明没有提到药店。"
+          }
         }
       ],
       "correct": [
@@ -132,11 +156,19 @@
       "options": [
         {
           "text": "Rechts abbiegen.",
-          "zh": "向右转。"
+          "zh": "向右转。",
+          "feedback": {
+            "de": "An der Ampel lautet die Anweisung „links“, nicht „rechts“.",
+            "zh": "红绿灯处的指示是“左转”，不是“右转”。"
+          }
         },
         {
           "text": "Geradeaus gehen.",
-          "zh": "一直向前走。"
+          "zh": "一直向前走。",
+          "feedback": {
+            "de": "Geradeaus wird nicht als Richtung an der Ampel genannt; dort soll man links abbiegen.",
+            "zh": "没有说在红绿灯处直走；而是要左转。"
+          }
         },
         {
           "text": "Links abbiegen.",
@@ -171,11 +203,19 @@
         },
         {
           "text": "Links abbiegen.",
-          "zh": "向左转。"
+          "zh": "向左转。",
+          "feedback": {
+            "de": "An der nächsten Ampel soll man geradeaus gehen, nicht links abbiegen.",
+            "zh": "下一个红绿灯处应直走，不是左转。"
+          }
         },
         {
           "text": "Rechts abbiegen.",
-          "zh": "向右转。"
+          "zh": "向右转。",
+          "feedback": {
+            "de": "Rechts abbiegen soll man erst nach der Brücke.",
+            "zh": "要到过桥以后才右转。"
+          }
         }
       ],
       "correct": [

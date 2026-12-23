@@ -152,11 +152,19 @@
         },
         {
           "text": "Einen langen Text schreiben.",
-          "zh": "写一篇长文。"
+          "zh": "写一篇长文。",
+          "feedback": {
+            "de": "Die Aufgabe verlangt eine Entscheidung „richtig oder falsch“, keinen langen Text.",
+            "zh": "题目要求判断“对或错”，不是写长文。"
+          }
         },
         {
           "text": "Die Nachricht aufnehmen.",
-          "zh": "把消息录下来。"
+          "zh": "把消息录下来。",
+          "feedback": {
+            "de": "Du sollst die Nachricht lesen und danach entscheiden; eine Aufnahme wird nicht verlangt.",
+            "zh": "你要阅读消息后作出判断，并没有要求录音。"
+          }
         }
       ],
       "correct": [
@@ -263,11 +271,19 @@
       "options": [
         {
           "text": "Wasser.",
-          "zh": "水。"
+          "zh": "水。",
+          "feedback": {
+            "de": "Wasser ist laut Lisa schon vorhanden, deshalb braucht Ivo es nicht mitzubringen.",
+            "zh": "Lisa说水已经有了，所以Ivo不用带水。"
+          }
         },
         {
           "text": "Saft.",
-          "zh": "果汁。"
+          "zh": "果汁。",
+          "feedback": {
+            "de": "Auch Saft haben sie schon; Lisa bittet um etwas anderes.",
+            "zh": "果汁也已经有了，Lisa想让Ivo带的是别的东西。"
+          }
         },
         {
           "text": "Einen Kuchen.",
@@ -388,11 +404,19 @@
         },
         {
           "text": "Um sieben.",
-          "zh": "7 点。"
+          "zh": "7 点。",
+          "feedback": {
+            "de": "Um sieben kommen die anderen Gäste. Sara soll schon zum Kochen um sechs kommen.",
+            "zh": "其他客人7点来，Sara要提前6点来帮忙做饭。"
+          }
         },
         {
           "text": "Um acht.",
-          "zh": "8 点。"
+          "zh": "8 点。",
+          "feedback": {
+            "de": "Um acht wird im Text nicht als Treffzeit genannt; Sara soll vorher beim Kochen helfen.",
+            "zh": "原文没有约8点，Sara要提前来做饭。"
+          }
         }
       ],
       "correct": [
@@ -502,11 +526,19 @@
         },
         {
           "text": "Ein anderes Gericht.",
-          "zh": "另一道菜。"
+          "zh": "另一道菜。",
+          "feedback": {
+            "de": "Pia findet die Suppe gut und möchte noch etwas davon, nicht ein anderes Gericht.",
+            "zh": "Pia觉得汤好喝，想再来一些，而不是换另一道菜。"
+          }
         },
         {
           "text": "Ein Glas Wasser.",
-          "zh": "一杯水。"
+          "zh": "一杯水。",
+          "feedback": {
+            "de": "Sie spricht über die Suppe; ein Glas Wasser bestellt Pia nicht.",
+            "zh": "她说的是汤，并没有要一杯水。"
+          }
         }
       ],
       "correct": [
@@ -610,11 +642,19 @@
         },
         {
           "text": "Den Wohnort.",
-          "zh": "居住地。"
+          "zh": "居住地。",
+          "feedback": {
+            "de": "Im Gespräch geht es um die Schreibweise von Ari, nicht um den Wohnort.",
+            "zh": "对话问的是Ari怎么拼写，不是居住地。"
+          }
         },
         {
           "text": "Den Familiennamen.",
-          "zh": "姓氏。"
+          "zh": "姓氏。",
+          "feedback": {
+            "de": "Der Familienname ist Voß; Ari buchstabiert aber nur A–R–I.",
+            "zh": "姓氏是Voß，但Ari拼写的是A–R–I。"
+          }
         }
       ],
       "correct": [
@@ -738,11 +778,19 @@
       "options": [
         {
           "text": "Sie sagen Ihren Wohnort.",
-          "zh": "说出您的居住地。"
+          "zh": "说出您的居住地。",
+          "feedback": {
+            "de": "Den Wohnort nennt man im ersten Teil, nicht im zweiten.",
+            "zh": "居住地在第一部分说明，不是在第二部分。"
+          }
         },
         {
           "text": "Sie geben jemandem etwas.",
-          "zh": "给别人一样东西。"
+          "zh": "给别人一样东西。",
+          "feedback": {
+            "de": "Im dritten Teil bittet man jemanden um etwas; im zweiten Teil stellt man eine Frage zu einer Karte.",
+            "zh": "第三部分要向别人提出请求，而第二部分是根据卡片提出问题。"
+          }
         },
         {
           "text": "Sie stellen eine Frage zur Karte.",
@@ -863,11 +911,19 @@
         },
         {
           "text": "Mein Name ist Paul.",
-          "zh": "我叫 Paul。"
+          "zh": "我叫 Paul。",
+          "feedback": {
+            "de": "„Mein Name ist Paul“ ist eine Vorstellung und beantwortet die Bitte um das Öffnen des Fensters nicht.",
+            "zh": "“Mein Name ist Paul”是在自我介绍，无法回应打开窗户的请求。"
+          }
         },
         {
           "text": "Es kostet fünf Euro.",
-          "zh": "要 5 欧元。"
+          "zh": "要 5 欧元。",
+          "feedback": {
+            "de": "Die Antwort nennt einen Preis, aber die Bitte bezieht sich auf das Fenster.",
+            "zh": "这句话说的是价格，而对方请求的是打开窗户。"
+          }
         }
       ],
       "correct": [

@@ -174,10 +174,18 @@
       "prompt": "Welcher Artikel passt?",
       "options": [
         {
-          "text": "ein"
+          "text": "ein",
+          "feedback": {
+            "de": "„Kaffee“ ist maskulin und steht hier im Akkusativ. „Ein“ wäre die Form im Nominativ.",
+            "zh": "Kaffee 是阳性名词，在这里用第四格；ein 是阳性第一格的形式。"
+          }
         },
         {
-          "text": "eine"
+          "text": "eine",
+          "feedback": {
+            "de": "„Eine“ passt zu einem femininen Nomen. „Kaffee“ ist maskulin; im Akkusativ heißt es „einen Kaffee“.",
+            "zh": "eine 用于阴性名词；Kaffee 是阳性名词，第四格是 einen Kaffee。"
+          }
         },
         {
           "text": "einen"

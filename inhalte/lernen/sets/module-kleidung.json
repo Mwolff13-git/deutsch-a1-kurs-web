@@ -75,10 +75,18 @@
           "text": "anprobieren"
         },
         {
-          "text": "bezahlen"
+          "text": "bezahlen",
+          "feedback": {
+            "de": "„Bezahlen“ heißt, für die Hose Geld zu geben. Du möchtest zuerst prüfen, ob sie passt.",
+            "zh": "bezahlen 表示付款；你现在想先看看裤子是否合身。"
+          }
         },
         {
-          "text": "umtauschen"
+          "text": "umtauschen",
+          "feedback": {
+            "de": "„Umtauschen“ bedeutet, eine bereits gekaufte Ware zu wechseln. Hier willst du die Hose erst anziehen, um die Passform zu prüfen.",
+            "zh": "umtauschen 表示换货；这里是想先穿上裤子看看是否合身。"
+          }
         }
       ],
       "correct": [
@@ -101,11 +109,19 @@
       "options": [
         {
           "text": "Rote Jacken.",
-          "zh": "红色夹克。"
+          "zh": "红色夹克。",
+          "feedback": {
+            "de": "Die roten Jacken gibt es nur in den Größen 36 bis 42. Größe 44 wird für sie nicht angeboten.",
+            "zh": "红色夹克只有 36 到 42 码，没有 44 码。"
+          }
         },
         {
           "text": "Rote Jacken und schwarze Hosen.",
-          "zh": "红色夹克和黑色裤子。"
+          "zh": "红色夹克和黑色裤子。",
+          "feedback": {
+            "de": "Größe 44 gibt es bei den schwarzen Hosen, nicht bei den roten Jacken. Deshalb sind nicht beide richtig.",
+            "zh": "44 码只有黑色裤子有，红色夹克没有，因此不是两种都有。"
+          }
         },
         {
           "text": "Schwarze Hosen.",
@@ -154,7 +170,11 @@
       "options": [
         {
           "text": "Größe 38 in Schwarz.",
-          "zh": "黑色38码。"
+          "zh": "黑色38码。",
+          "feedback": {
+            "de": "Schwarz stimmt, aber Größe 38 ist laut Person zu klein. Sie fragt nach der nächstgrößeren Größe 39.",
+            "zh": "黑色是对的，但顾客说 38 码太小，想要大一码的 39 码。"
+          }
         },
         {
           "text": "Größe 39 in Schwarz.",
@@ -162,7 +182,11 @@
         },
         {
           "text": "Größe 39 in Blau.",
-          "zh": "蓝色39码。"
+          "zh": "蓝色39码。",
+          "feedback": {
+            "de": "Größe 39 stimmt, doch die Person fragt nach Schwarz, nicht nach Blau.",
+            "zh": "39 码是对的，但顾客问的是黑色，不是蓝色。"
+          }
         }
       ],
       "correct": [

@@ -16,11 +16,19 @@
         },
         {
           "text": "Die Pause.",
-          "zh": "休息。"
+          "zh": "休息。",
+          "feedback": {
+            "de": "Die Pause beginnt laut Plan erst um 9:45 Uhr.",
+            "zh": "按照课表，休息时间从9:45开始。"
+          }
         },
         {
           "text": "Musik.",
-          "zh": "音乐课。"
+          "zh": "音乐课。",
+          "feedback": {
+            "de": "Musik beginnt um 10:00 Uhr, nicht um 8:15 Uhr.",
+            "zh": "音乐课10:00开始，不是8:15。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Um 10:30 Uhr.",
-          "zh": "在10点30分。"
+          "zh": "在10点30分。",
+          "feedback": {
+            "de": "„Halb zehn“ bedeutet 9:30 Uhr, nicht 10:30 Uhr.",
+            "zh": "“halb zehn”表示9:30，并不是10:30。"
+          }
         },
         {
           "text": "Um 11:00 Uhr.",
-          "zh": "在11点。"
+          "zh": "在11点。",
+          "feedback": {
+            "de": "Um elf Uhr beginnt die Pause, nicht der Kurs.",
+            "zh": "十一点开始的是休息时间，不是课程。"
+          }
         },
         {
           "text": "Um 9:30 Uhr.",
@@ -77,13 +93,21 @@
       "prompt": "Wann beginnt der Film?",
       "options": [
         {
-          "text": "18:15 Uhr."
+          "text": "18:15 Uhr.",
+          "feedback": {
+            "de": "„Viertel vor sechs“ ist hier 15 Minuten vor 18 Uhr, nicht danach.",
+            "zh": "这里“Viertel vor sechs”指18点差一刻（17:45），不是18点15分。"
+          }
         },
         {
           "text": "17:45 Uhr."
         },
         {
-          "text": "17:15 Uhr."
+          "text": "17:15 Uhr.",
+          "feedback": {
+            "de": "17:15 Uhr wäre Viertel nach fünf; hier geht es um Viertel vor sechs.",
+            "zh": "17:15是下午五点一刻；这里说的是六点差一刻。"
+          }
         }
       ],
       "correct": [

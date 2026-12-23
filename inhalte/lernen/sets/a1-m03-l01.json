@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Drei.",
-          "zh": "三人。"
+          "zh": "三人。",
+          "feedback": {
+            "de": "Zähle auch Jule mit: Sie schreibt „und ich“.",
+            "zh": "还要把Jule自己算进去，因为她写了“und ich”。"
+          }
         },
         {
           "text": "Fünf.",
-          "zh": "五人。"
+          "zh": "五人。",
+          "feedback": {
+            "de": "Die Oma wird besucht; sie gehört nicht zu den vier Besuchern.",
+            "zh": "奶奶或外婆是被探望的人，不算在四位访客里。"
+          }
         },
         {
           "text": "Vier.",
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "Der Bruder von Emma.",
-          "zh": "Emma 的兄弟。"
+          "zh": "Emma 的兄弟。",
+          "feedback": {
+            "de": "Milo wird als Emmas Sohn vorgestellt, nicht als ihr Bruder.",
+            "zh": "Milo被介绍为Emma的儿子，而不是她的兄弟。"
+          }
         },
         {
           "text": "Der Sohn von Emma.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "Der Sohn von Jonas.",
-          "zh": "Jonas 的儿子。"
+          "zh": "Jonas 的儿子。",
+          "feedback": {
+            "de": "„Ihr Sohn“ bezieht sich auf Emma, nicht auf Jonas.",
+            "zh": "“ihr Sohn”指Emma的儿子，不是Jonas的。"
+          }
         }
       ],
       "correct": [
@@ -85,11 +101,19 @@
         },
         {
           "text": "Ihre Tochter.",
-          "zh": "她的女儿。"
+          "zh": "她的女儿。",
+          "feedback": {
+            "de": "Ute und Lina sind beide Kinder derselben Eltern, nicht Mutter und Tochter.",
+            "zh": "Ute和Lina都是同一对父母的孩子，不是母女。"
+          }
         },
         {
           "text": "Ihre Mutter.",
-          "zh": "她的母亲。"
+          "zh": "她的母亲。",
+          "feedback": {
+            "de": "Ute ist nur drei Jahre älter und gehört zu den zwei Kindern der Eltern.",
+            "zh": "Ute只大三岁，也是这对父母的两个孩子之一。"
+          }
         }
       ],
       "correct": [

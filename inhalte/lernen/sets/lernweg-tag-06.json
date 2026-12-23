@@ -275,11 +275,19 @@
       "options": [
         {
           "text": "Marmelade.",
-          "zh": "果酱。"
+          "zh": "果酱。",
+          "feedback": {
+            "de": "Marmelade gehört zum kleinen Frühstück; sie steht nicht beim großen Angebot.",
+            "zh": "果酱属于小份早餐，不在大份套餐的清单中。"
+          }
         },
         {
           "text": "Butter.",
-          "zh": "黄油。"
+          "zh": "黄油。",
+          "feedback": {
+            "de": "Butter gibt es bei beiden Frühstücksangeboten, nicht nur beim großen.",
+            "zh": "两个早餐套餐都有黄油，并非大份套餐独有。"
+          }
         },
         {
           "text": "Ein Ei.",
@@ -409,11 +417,19 @@
         },
         {
           "text": "Käse.",
-          "zh": "奶酪。"
+          "zh": "奶酪。",
+          "feedback": {
+            "de": "Bestellt wird ausdrücklich ein Brötchen ohne Butter, nicht ohne Käse.",
+            "zh": "明确点的是不加黄油的小面包，并不是不加奶酪。"
+          }
         },
         {
           "text": "Marmelade.",
-          "zh": "果酱。"
+          "zh": "果酱。",
+          "feedback": {
+            "de": "„Ohne Butter“ bezieht sich auf Butter, nicht auf Marmelade.",
+            "zh": "“ohne Butter”指不加黄油，并不是不加果酱。"
+          }
         }
       ],
       "correct": [
@@ -540,7 +556,11 @@
       "options": [
         {
           "text": "Reis mit Huhn.",
-          "zh": "鸡肉配米饭。"
+          "zh": "鸡肉配米饭。",
+          "feedback": {
+            "de": "Reis mit Huhn enthält Fleisch und ist nicht vegetarisch.",
+            "zh": "鸡肉饭含肉，不是素食。"
+          }
         },
         {
           "text": "Nudeln mit Tomaten.",
@@ -548,7 +568,11 @@
         },
         {
           "text": "Reis mit Fisch.",
-          "zh": "鱼肉配米饭。"
+          "zh": "鱼肉配米饭。",
+          "feedback": {
+            "de": "Reis mit Fisch wird in der Ansage nicht angeboten; der Fisch wäre zudem nicht vegetarisch.",
+            "zh": "广播没有提供鱼肉饭，而且鱼也不属于素食。"
+          }
         }
       ],
       "correct": [
@@ -692,11 +716,19 @@
       "options": [
         {
           "text": "Die Suppe.",
-          "zh": "汤。"
+          "zh": "汤。",
+          "feedback": {
+            "de": "Die Kartoffelsuppe kostet 3 Euro; kostenlos ist nur das zusätzliche Wasser.",
+            "zh": "土豆汤售价3欧元，免费的是随餐赠送的水。"
+          }
         },
         {
           "text": "Der Fisch.",
-          "zh": "鱼。"
+          "zh": "鱼。",
+          "feedback": {
+            "de": "Reis mit Fisch kostet 6 Euro; der Fisch wird nicht gratis angeboten.",
+            "zh": "鱼肉饭售价6欧元，鱼不是免费的。"
+          }
         },
         {
           "text": "Ein Glas Wasser.",
@@ -837,11 +869,19 @@
       "options": [
         {
           "text": "Mit Karte.",
-          "zh": "刷卡。"
+          "zh": "刷卡。",
+          "feedback": {
+            "de": "Zahlung mit Karte ist laut Schild erst morgen wieder möglich.",
+            "zh": "牌子写着明天才恢复刷卡支付。"
+          }
         },
         {
           "text": "Erst morgen.",
-          "zh": "要等到明天。"
+          "zh": "要等到明天。",
+          "feedback": {
+            "de": "Heute kannst du bereits bar bezahlen; nur die Kartenzahlung ist verschoben.",
+            "zh": "今天就能付现金，只有刷卡要等到明天。"
+          }
         },
         {
           "text": "Mit Bargeld.",

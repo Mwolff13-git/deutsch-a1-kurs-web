@@ -16,11 +16,19 @@
         },
         {
           "text": "Jeden Dienstag.",
-          "zh": "每周二。"
+          "zh": "每周二。",
+          "feedback": {
+            "de": "Dienstag wird in der regelmäßigen Verabredung nicht genannt.",
+            "zh": "定期聚会安排中没有提到星期二。"
+          }
         },
         {
           "text": "Jeden Freitag.",
-          "zh": "每周五。"
+          "zh": "每周五。",
+          "feedback": {
+            "de": "Die Gruppe trifft sich mittwochs, nicht freitags.",
+            "zh": "小组每周三见面，不是每周五。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Am 12.05.",
-          "zh": "5月12日。"
+          "zh": "5月12日。",
+          "feedback": {
+            "de": "Der zwölfte Mai ist der zuerst erfragte, dann verneinte Termin.",
+            "zh": "5月12日是最先询问、随后被否定的日期。"
+          }
         },
         {
           "text": "Am 20.06.",
-          "zh": "6月20日。"
+          "zh": "6月20日。",
+          "feedback": {
+            "de": "Der zwanzigste ist richtig, aber der Monat ist Mai, nicht Juni.",
+            "zh": "20日正确，但月份是五月，不是六月。"
+          }
         },
         {
           "text": "Am 20.05.",
@@ -81,7 +97,11 @@
       "options": [
         {
           "text": "Am Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Mittwoch war vor Donnerstag; „morgen“ meint den nächsten Tag.",
+            "zh": "星期三在星期四之前；“morgen”指下一天。"
+          }
         },
         {
           "text": "Am Freitag.",
@@ -89,7 +109,11 @@
         },
         {
           "text": "Am Samstag.",
-          "zh": "星期六。"
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Auf Donnerstag folgt zuerst Freitag, nicht Samstag.",
+            "zh": "星期四之后先是星期五，不是星期六。"
+          }
         }
       ],
       "correct": [
@@ -248,11 +272,19 @@
         },
         {
           "text": "Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Die Nachricht sagt ausdrücklich, dass der 3. Oktober dieses Jahr ein Samstag ist.",
+            "zh": "消息明确说明今年10月3日是星期六。"
+          }
         },
         {
           "text": "Sonntag.",
-          "zh": "星期天。"
+          "zh": "星期天。",
+          "feedback": {
+            "de": "Sonntag ist nicht der in der Nachricht angegebene Wochentag.",
+            "zh": "星期日不是消息中给出的星期几。"
+          }
         }
       ],
       "correct": [

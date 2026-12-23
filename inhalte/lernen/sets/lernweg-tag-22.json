@@ -141,11 +141,19 @@
         },
         {
           "text": "Das Frühstück ist schon bezahlt.",
-          "zh": "早餐已经付过钱了。"
+          "zh": "早餐已经付过钱了。",
+          "feedback": {
+            "de": "„Frühstück 10 Euro extra“ bedeutet, dass das Frühstück nicht im Übernachtungspreis enthalten ist.",
+            "zh": "“Frühstück 10 Euro extra”表示早餐不包含在住宿费里。"
+          }
         },
         {
           "text": "Es gibt kein Frühstück.",
-          "zh": "不提供早餐。"
+          "zh": "不提供早餐。",
+          "feedback": {
+            "de": "Das Hotel bietet Frühstück an; dafür werden zusätzlich 10 Euro berechnet.",
+            "zh": "酒店提供早餐，但需另付10欧元。"
+          }
         }
       ],
       "correct": [
@@ -295,11 +303,19 @@
       "options": [
         {
           "text": "Eine.",
-          "zh": "一晚。"
+          "zh": "一晚。",
+          "feedback": {
+            "de": "Von Freitag bis Sonntag liegen zwei Übernachtungen, Freitag- und Samstagnacht.",
+            "zh": "从周五到周日包含两晚，即周五晚和周六晚。"
+          }
         },
         {
           "text": "Drei.",
-          "zh": "三晚。"
+          "zh": "三晚。",
+          "feedback": {
+            "de": "Am Sonntag reisen sie ab; deshalb kommt keine dritte Übernachtung hinzu.",
+            "zh": "他们周日离开，因此没有第三晚住宿。"
+          }
         },
         {
           "text": "Zwei.",
@@ -575,11 +591,19 @@
       "options": [
         {
           "text": "Bis 10 Uhr.",
-          "zh": "最迟 10 点。"
+          "zh": "最迟 10 点。",
+          "feedback": {
+            "de": "Zehn Uhr ist das Ende des Frühstücks, nicht die Zeit zum Auschecken.",
+            "zh": "10点是早餐结束时间，不是退房截止时间。"
+          }
         },
         {
           "text": "Bis 7 Uhr.",
-          "zh": "最迟 7 点。"
+          "zh": "最迟 7 点。",
+          "feedback": {
+            "de": "Sieben Uhr ist der Beginn des Frühstücks; die Auscheckzeit steht im letzten Satz.",
+            "zh": "7点是早餐开始时间，退房截止时间写在最后一句。"
+          }
         },
         {
           "text": "Bis 11 Uhr.",
@@ -789,11 +813,19 @@
         },
         {
           "text": "59 Euro.",
-          "zh": "59 欧元。"
+          "zh": "59 欧元。",
+          "feedback": {
+            "de": "59 Euro ist nur die Übernachtung; das Frühstück kostet zusätzlich 9 Euro.",
+            "zh": "59欧元只是住宿费，早餐另收9欧元。"
+          }
         },
         {
           "text": "9 Euro.",
-          "zh": "9 欧元。"
+          "zh": "9 欧元。",
+          "feedback": {
+            "de": "9 Euro ist nur der Frühstückspreis; die Übernachtung kostet ebenfalls Geld.",
+            "zh": "9欧元只是早餐费，住宿也需要付费。"
+          }
         }
       ],
       "correct": [
@@ -940,11 +972,19 @@
       "options": [
         {
           "text": "Um elf.",
-          "zh": "11 点。"
+          "zh": "11 点。",
+          "feedback": {
+            "de": "Um elf startet das Boot; die beiden treffen sich schon vorher.",
+            "zh": "游船11点出发，两个人在此之前就见面。"
+          }
         },
         {
           "text": "Um halb zwölf.",
-          "zh": "11 点半。"
+          "zh": "11 点半。",
+          "feedback": {
+            "de": "Halb zwölf bedeutet 11:30 Uhr; vereinbart wurde halb elf (10:30 Uhr).",
+            "zh": "“halb zwölf”是11:30，而约定的是“halb elf”（10:30）。"
+          }
         },
         {
           "text": "Um halb elf.",
@@ -1075,11 +1115,19 @@
       "options": [
         {
           "text": "Er fährt nach Hause.",
-          "zh": "他回家。"
+          "zh": "他回家。",
+          "feedback": {
+            "de": "Ben kündigt für morgen keine Heimfahrt an, sondern eine Bootsfahrt.",
+            "zh": "Ben说明天要乘船游览，并没有说明天回家。"
+          }
         },
         {
           "text": "Er geht ins Museum.",
-          "zh": "他去博物馆。"
+          "zh": "他去博物馆。",
+          "feedback": {
+            "de": "Er geht heute wegen des Regens ins Museum; diese Aktivität ist nicht für morgen geplant.",
+            "zh": "他今天因下雨去博物馆，并不是明天的计划。"
+          }
         },
         {
           "text": "Er macht eine Bootsfahrt.",
@@ -1223,11 +1271,19 @@
         },
         {
           "text": "Im Museum.",
-          "zh": "在博物馆里。"
+          "zh": "在博物馆里。",
+          "feedback": {
+            "de": "Das Museum ist montags geschlossen; Le nennt deshalb einen anderen Treffpunkt.",
+            "zh": "博物馆周一关闭，所以Le提出了另一个见面地点。"
+          }
         },
         {
           "text": "Am See.",
-          "zh": "在湖边。"
+          "zh": "在湖边。",
+          "feedback": {
+            "de": "Ein See wird in der Nachricht nicht genannt; sie treffen sich in der Altstadt.",
+            "zh": "消息没有提到湖，他们约在老城区见面。"
+          }
         }
       ],
       "correct": [

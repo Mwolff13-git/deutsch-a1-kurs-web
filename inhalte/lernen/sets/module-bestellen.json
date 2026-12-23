@@ -72,10 +72,18 @@
       "zh": "你要一份沙拉，不要放洋葱。请补全句子。",
       "options": [
         {
-          "text": "mit"
+          "text": "mit",
+          "feedback": {
+            "de": "„Mit Zwiebeln“ bedeutet, dass Zwiebeln im Salat sind. Du möchtest keine Zwiebeln.",
+            "zh": "mit Zwiebeln 表示沙拉里有洋葱，而你不想要洋葱。"
+          }
         },
         {
-          "text": "und"
+          "text": "und",
+          "feedback": {
+            "de": "„Und“ verbindet zwei Dinge. Damit sagst du nicht, dass der Salat keine Zwiebeln enthalten soll.",
+            "zh": "und 连接两个事物；它不能表示沙拉里不要放洋葱。"
+          }
         },
         {
           "text": "ohne"
@@ -105,11 +113,19 @@
         },
         {
           "text": "Die Kartoffelsuppe.",
-          "zh": "土豆汤。"
+          "zh": "土豆汤。",
+          "feedback": {
+            "de": "Die Kartoffelsuppe ist laut Karte mit Speck und somit nicht ohne Fleisch.",
+            "zh": "菜单写着土豆汤加培根，因此不是无肉的。"
+          }
         },
         {
           "text": "Keine von beiden.",
-          "zh": "两种都不是。"
+          "zh": "两种都不是。",
+          "feedback": {
+            "de": "Eine der Suppen ist ausdrücklich ohne Fleisch: Bei der Kürbissuppe steht „ohne Fleisch“.",
+            "zh": "有一种汤明确不含肉：菜单上南瓜汤标注了 ohne Fleisch。"
+          }
         }
       ],
       "correct": [
@@ -154,7 +170,11 @@
       "options": [
         {
           "text": "Nur Kaffee.",
-          "zh": "只有咖啡。"
+          "zh": "只有咖啡。",
+          "feedback": {
+            "de": "Kaffee wird erst später bestellt. Jetzt nennt die Person Tomatensuppe und Wasser.",
+            "zh": "咖啡待会儿才点；现在点的是番茄汤和水。"
+          }
         },
         {
           "text": "Tomatensuppe und Wasser.",
@@ -162,7 +182,11 @@
         },
         {
           "text": "Tomatensuppe und Kaffee.",
-          "zh": "番茄汤和咖啡。"
+          "zh": "番茄汤和咖啡。",
+          "feedback": {
+            "de": "Die Tomatensuppe stimmt, aber jetzt nimmt die Person dazu Wasser, nicht Kaffee.",
+            "zh": "番茄汤选对了，但现在搭配的是水，不是咖啡。"
+          }
         }
       ],
       "correct": [

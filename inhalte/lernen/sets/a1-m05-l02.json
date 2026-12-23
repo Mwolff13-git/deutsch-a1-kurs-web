@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Kaffee mit Apfelkuchen.",
-          "zh": "咖啡配苹果蛋糕。"
+          "zh": "咖啡配苹果蛋糕。",
+          "feedback": {
+            "de": "Kaffee mit Apfelkuchen kostet zusammen vier Euro.",
+            "zh": "咖啡加苹果蛋糕一共四欧元。"
+          }
         },
         {
           "text": "Tee mit einer Brezel.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Tee mit Apfelkuchen.",
-          "zh": "茶配苹果蛋糕。"
+          "zh": "茶配苹果蛋糕。",
+          "feedback": {
+            "de": "Das Drei-Euro-Angebot enthält eine Brezel zum Tee, keinen Apfelkuchen.",
+            "zh": "三欧元的套餐是茶配德国碱水结面包，而不是苹果蛋糕。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Um zwei Uhr.",
-          "zh": "在2点。"
+          "zh": "在2点。",
+          "feedback": {
+            "de": "Zwei ist die Anzahl der noch vorhandenen Brote, nicht die Abholzeit.",
+            "zh": "二指剩下的面包数量，不是取货时间。"
+          }
         },
         {
           "text": "Um zehn Uhr.",
-          "zh": "在10点。"
+          "zh": "在10点。",
+          "feedback": {
+            "de": "Zehn Uhr wird im Gespräch nicht vereinbart.",
+            "zh": "谈话中没有约定十点。"
+          }
         },
         {
           "text": "Um vier Uhr.",
@@ -87,11 +103,19 @@
         },
         {
           "text": "Käsekuchen.",
-          "zh": "奶酪蛋糕。"
+          "zh": "奶酪蛋糕。",
+          "feedback": {
+            "de": "Käsekuchen ist laut Text noch vorhanden.",
+            "zh": "根据上面的说明，奶酪蛋糕还有货。"
+          }
         },
         {
           "text": "Brezeln.",
-          "zh": "德国碱水结面包。"
+          "zh": "德国碱水结面包。",
+          "feedback": {
+            "de": "Brezeln stehen ebenfalls unter den verfügbaren Waren.",
+            "zh": "德国碱水结面包也还有货。"
+          }
         }
       ],
       "correct": [

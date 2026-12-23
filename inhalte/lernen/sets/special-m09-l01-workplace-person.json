@@ -14,7 +14,11 @@
           "text": "ist"
         },
         {
-          "text": "bin"
+          "text": "bin",
+          "feedback": {
+            "de": "„bin“ passt zu „ich“. Du sprichst über Ben, also „Ben ist Koch“.",
+            "zh": "bin 和 ich 搭配。这里是在介绍 Ben，所以说 Ben ist Koch。"
+          }
         }
       ],
       "correct": [
@@ -38,7 +42,11 @@
       "prompt": "Mia ___ in einem Laden.",
       "options": [
         {
-          "text": "arbeite"
+          "text": "arbeite",
+          "feedback": {
+            "de": "„arbeite“ passt zu „ich“. Du sprichst über Mia, also „Mia arbeitet in einem Laden“.",
+            "zh": "arbeite 和 ich 搭配。这里是在介绍 Mia，所以说 Mia arbeitet in einem Laden。"
+          }
         },
         {
           "text": "arbeitet"
@@ -65,7 +73,11 @@
       "prompt": "Mia ___ Verkäuferin.",
       "options": [
         {
-          "text": "bin"
+          "text": "bin",
+          "feedback": {
+            "de": "„bin“ passt zu „ich“. Du sprichst über Mia, also „Mia ist Verkäuferin“.",
+            "zh": "bin 和 ich 搭配。这里是在介绍 Mia，所以说 Mia ist Verkäuferin。"
+          }
         },
         {
           "text": "ist"
@@ -95,7 +107,11 @@
           "text": "arbeitet"
         },
         {
-          "text": "arbeite"
+          "text": "arbeite",
+          "feedback": {
+            "de": "„arbeite“ passt zu „ich“. Du sprichst über Ben, also „Ben arbeitet in einer Küche“.",
+            "zh": "arbeite 和 ich 搭配。这里是在介绍 Ben，所以说 Ben arbeitet in einer Küche。"
+          }
         }
       ],
       "correct": [

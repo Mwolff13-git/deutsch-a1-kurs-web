@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Sie geht zum See.",
-          "zh": "他们去湖边。"
+          "zh": "他们去湖边。",
+          "feedback": {
+            "de": "Ein Ausflug zum See wird nicht genannt; bei Regen bleibt die Gruppe daheim.",
+            "zh": "没有提到去湖边；下雨时小组留在家里。"
+          }
         },
         {
           "text": "Sie trifft sich am Tor.",
-          "zh": "他们在大门见面。"
+          "zh": "他们在大门见面。",
+          "feedback": {
+            "de": "Das Tor ist der normale Treffpunkt, aber für Regen gibt es eine andere Regel.",
+            "zh": "大门是平时的集合地点，但下雨时另有安排。"
+          }
         },
         {
           "text": "Sie bleibt zu Hause.",
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "Samstag um 16 Uhr.",
-          "zh": "星期六 16点。"
+          "zh": "星期六 16点。",
+          "feedback": {
+            "de": "Am Samstag besucht die Person ihre Eltern; das Kino wird auf Sonntag verschoben.",
+            "zh": "星期六那个人要看望父母；看电影改到了星期日。"
+          }
         },
         {
           "text": "Sonntag um 15:30 Uhr.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "Sonntag um 16 Uhr.",
-          "zh": "星期天 16点。"
+          "zh": "星期天 16点。",
+          "feedback": {
+            "de": "Um vier beginnt der Film; sie wollen eine halbe Stunde früher da sein.",
+            "zh": "四点电影开始；他们约好提前半小时到。"
+          }
         }
       ],
       "correct": [
@@ -85,11 +101,19 @@
         },
         {
           "text": "Treffen wir uns Samstag um fünf?",
-          "zh": "我们星期六5点见面，好吗？"
+          "zh": "我们星期六5点见面，好吗？",
+          "feedback": {
+            "de": "Samstag um fünf arbeitet Juri noch bis acht.",
+            "zh": "Juri星期六五点还在上班，要工作到八点。"
+          }
         },
         {
           "text": "Komm Samstag um sieben zu mir!",
-          "zh": "星期六7点来我家吧！"
+          "zh": "星期六7点来我家吧！",
+          "feedback": {
+            "de": "Auch um sieben arbeitet Juri noch; am Sonntag hat er frei.",
+            "zh": "七点Juri仍在上班；星期日才休息。"
+          }
         }
       ],
       "correct": [

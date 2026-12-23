@@ -165,10 +165,18 @@
           "text": "Wo"
         },
         {
-          "text": "Wann"
+          "text": "Wann",
+          "feedback": {
+            "de": "„Wann“ fragt nach der Zeit. Du möchtest aber wissen, an welchem Ort die Bushaltestelle ist.",
+            "zh": "Wann 询问时间；这里要问公交车站在哪里。"
+          }
         },
         {
-          "text": "Wer"
+          "text": "Wer",
+          "feedback": {
+            "de": "„Wer“ fragt nach einer Person. Die Frage nach der Bushaltestelle braucht ein Ortsfragewort.",
+            "zh": "Wer 询问人；这里要问公交车站的位置。"
+          }
         }
       ],
       "correct": [

@@ -17,7 +17,11 @@ export const OVERLAY_SCHEMA='course-qa-reviewed-overlay/v1';
 export const EDITORIAL_SCHEMA='course-qa-reviewed-overlay/v2';
 export const EDITORIAL_BASE='4221fee9754cd1fc9f1adc4f0867c22a5cf7f970';
 export const PRIOR_OVERLAY_SHA256='0de35c223df2d858b35d6ef7307d83779e0cdc2d9c3ec57700f1a55a7c6b9def';
+export const EDITORIAL_REST_SCHEMA='course-qa-reviewed-overlay/v3';
+export const EDITORIAL_REST_BASE='6804e2a6a30269c7b501427fda21d37be6d3c6fc';
+export const PRIOR_EDITORIAL_SHA256='79a91867c454df915401fa41316f229ba8886e766fdf4fe190df1642ed245942';
 const priorOverlayPath='tools/inventories/course-qa-overlay-v1.json';
+const priorEditorialPath='tools/inventories/course-qa-overlay-v2.json';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const cataloguePath='inhalte/lernen/katalog.json';
 const setDir='inhalte/lernen/sets';
@@ -91,11 +95,23 @@ function editorialEligibleIssues(id,before,after,change){
  if(change.pointer==='/zh'&&/^a1-m01-l0[1-4]$/.test(setId)&&str(before.prompt)&&str(after.zh))return ['E01'];
  return [];
 }
+// V3 is another independent additive pass, not an expanded V2 allowlist.
+// In particular E01 (even on formerly eligible beginner sets) is excluded.
+function editorialRestEligibleIssues(id,before,after,change){
+ if(change.change!=='add')return [];
+ const legacy=eligibleIssues(id,before,after,change);
+ if(legacy.includes('C06'))return ['C06'];
+ if(legacy.includes('C08'))return ['C08'];
+ return [];
+}
 export function describeSetDelta(path,oldBytes,newBytes){
  return describeDeltaWithEligibility(path,oldBytes,newBytes,eligibleIssues);
 }
 export function describeEditorialDelta(path,oldBytes,newBytes){
  return describeDeltaWithEligibility(path,oldBytes,newBytes,editorialEligibleIssues);
+}
+export function describeEditorialRestDelta(path,oldBytes,newBytes){
+ return describeDeltaWithEligibility(path,oldBytes,newBytes,editorialRestEligibleIssues);
 }
 function describeDeltaWithEligibility(path,oldBytes,newBytes,eligibility){
  const old=JSON.parse(oldBytes),now=JSON.parse(newBytes);
@@ -149,6 +165,7 @@ function corpusAtCommit(source,commit){
 }
 export function historicalCorpus(source){return corpusAtCommit(source,HISTORICAL_SOURCE);}
 export function editorialBaseCorpus(source){return corpusAtCommit(source,EDITORIAL_BASE);}
+export function editorialRestBaseCorpus(source){return corpusAtCommit(source,EDITORIAL_REST_BASE);}
 
 function assertCandidatePins(site,paths){
  assert.equal(sha(readFileSync(join(site,cataloguePath))),historicalCatalogueSha,'canonical catalogue changed');
@@ -204,6 +221,35 @@ function checkedEditorialCandidate({site=root,source=process.env.COURSE_QA_HISTO
 }
 export function proposeEditorialOverlay(options){return checkedEditorialCandidate(options).draft;}
 
+function checkedEditorialRestCandidate({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root}={}){
+ site=resolve(site);source=resolve(source);
+ const original=historicalCorpus(source),v1Base=editorialBaseCorpus(source),base=editorialRestBaseCorpus(source);
+ const paths=sorted(original.sets.keys());
+ assertCandidatePins(site,paths);
+ assert.deepEqual(sorted(v1Base.sets.keys()),paths,'v1 corpus roster changed');
+ assert.deepEqual(sorted(base.sets.keys()),paths,'v2 corpus roster changed');
+ // Independently verify both earlier approvals against their exact committed
+ // corpora and original policies. Check the historical artifacts at every
+ // applicable prior commit and the candidate: no retrospective reapproval.
+ const retainedV1=readFileSync(join(site,priorOverlayPath));
+ for(const raw of [git(source,['show',EDITORIAL_BASE+':'+priorOverlayPath]),git(source,['show',EDITORIAL_REST_BASE+':'+priorOverlayPath]),retainedV1])
+  assert.equal(sha(raw),PRIOR_OVERLAY_SHA256,'prior v1 approval hash mismatch');
+ const retainedV2=readFileSync(join(site,priorEditorialPath));
+ for(const raw of [git(source,['show',EDITORIAL_REST_BASE+':'+priorEditorialPath]),retainedV2])
+  assert.equal(sha(raw),PRIOR_EDITORIAL_SHA256,'prior v2 approval hash mismatch');
+ for(const commit of [EDITORIAL_BASE,EDITORIAL_REST_BASE])for(const [file,digest] of Object.entries(graphPins))
+  assert.equal(sha(git(source,['show',commit+':inhalte/lernen/network-v4/'+file])),digest,'prior graph pin changed');
+ verifyApprovedManifest(JSON.parse(retainedV1),legacyDraft(original,path=>v1Base.sets.get(path)));
+ const earlier=deltasFromCorpus(v1Base,path=>base.sets.get(path),describeEditorialDelta);
+ verifyApprovedManifest(JSON.parse(retainedV2),{schema:EDITORIAL_SCHEMA,status:'draft',historicalSource:HISTORICAL_SOURCE,
+  baseSource:EDITORIAL_BASE,priorOverlaySha256:PRIOR_OVERLAY_SHA256,totals:earlier.totals,review:null,sets:earlier.sets});
+ const {totals,sets}=deltasFromCorpus(base,path=>readFileSync(join(site,path)),describeEditorialRestDelta);
+ const draft={schema:EDITORIAL_REST_SCHEMA,status:'draft',historicalSource:HISTORICAL_SOURCE,baseSource:EDITORIAL_REST_BASE,
+  priorOverlaySha256:PRIOR_EDITORIAL_SHA256,priorV1OverlaySha256:PRIOR_OVERLAY_SHA256,totals,review:null,sets};
+ return {draft,original,base};
+}
+export function proposeEditorialRestOverlay(options){return checkedEditorialRestCandidate(options).draft;}
+
 // Fill only the draft's issue labels from the lane's exact evidence map.
 // This verifies mapping integrity, not linguistic correctness or approval.
 export function mapDraftQaIssues(draft,mapping,site=root){
@@ -239,6 +285,18 @@ export function verifyCourseQaOverlay({site=root,source=process.env.COURSE_QA_HI
  assert.match(manifestSha256??'',/^[0-9a-f]{64}$/,'independent exact manifest SHA256 pin required');
  const raw=readFileSync(resolve(manifestPath));assert.equal(sha(raw),manifestSha256,'reviewed manifest hash mismatch');
  const approved=JSON.parse(raw);
+ if(approved.schema===EDITORIAL_REST_SCHEMA){
+  const {draft,original,base}=checkedEditorialRestCandidate({site,source});
+  const restDigests=verifyApprovedManifest(approved,draft);
+  // Compose only independently verified exact base paths and raw digests.
+  // V5 continues to consume the immutable historical→current proof.
+  const changed=new Map();
+  for(const [path,before] of original.sets){
+   const oldSha256=sha(before),newSha256=restDigests.get(path)?.newSha256??sha(base.sets.get(path));
+   if(oldSha256!==newSha256)changed.set(path,{oldSha256,newSha256});
+  }
+  return makeGate(draft.totals,changed);
+ }
  if(approved.schema===EDITORIAL_SCHEMA){
   const {draft,original,base}=checkedEditorialCandidate({site,source});
   const editorialDigests=verifyApprovedManifest(approved,draft);
@@ -288,7 +346,8 @@ function cli(args){
  assert.notEqual(args.includes('--propose'),args.includes('--verify'),'choose --propose or --verify');
  if(args.includes('--propose')){
   const out=value('--output');assert.ok(out,'--propose requires --output');
-  const draft=args.includes('--editorial')?proposeEditorialOverlay({site,source}):proposeCourseQaOverlay({site,source});
+  assert.ok(!(args.includes('--editorial')&&args.includes('--editorial-rest')),'choose one editorial round');
+  const draft=args.includes('--editorial-rest')?proposeEditorialRestOverlay({site,source}):args.includes('--editorial')?proposeEditorialOverlay({site,source}):proposeCourseQaOverlay({site,source});
   const map=value('--map');if(map)mapDraftQaIssues(draft,JSON.parse(readFileSync(resolve(map),'utf8')),site);
   writeFileSync(resolve(out),JSON.stringify(draft,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify({status:'draft; review still required',sets:draft.sets.length,output:out}));

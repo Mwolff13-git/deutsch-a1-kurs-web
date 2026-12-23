@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Am Montag.",
-          "zh": "星期一。"
+          "zh": "星期一。",
+          "feedback": {
+            "de": "Am Montag ist die Bibliothek geschlossen.",
+            "zh": "星期一图书馆不开放。"
+          }
         },
         {
           "text": "Am Mittwoch.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Am Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Am Freitag schließt sie um 15 Uhr, also vor 16 Uhr.",
+            "zh": "星期五15点关闭，因此16点已经关门。"
+          }
         }
       ],
       "correct": [
@@ -46,11 +54,19 @@
         },
         {
           "text": "Am Dienstag um 14 Uhr.",
-          "zh": "星期二 14点。"
+          "zh": "星期二 14点。",
+          "feedback": {
+            "de": "Die vereinbarte Zeit ist am Donnerstag, nicht am Dienstag.",
+            "zh": "约定的时间是在星期四，不是星期二。"
+          }
         },
         {
           "text": "Am Donnerstag um 10 Uhr.",
-          "zh": "星期四 10点。"
+          "zh": "星期四 10点。",
+          "feedback": {
+            "de": "Am Donnerstagvormittag ist alles voll; angeboten wird 14 Uhr.",
+            "zh": "星期四上午都约满了；提供的时间是14点。"
+          }
         }
       ],
       "correct": [
@@ -83,11 +99,19 @@
       "options": [
         {
           "text": "Ihren Ausweis per E-Mail schicken.",
-          "zh": "用电子邮件发送您的身份证件。"
+          "zh": "用电子邮件发送您的身份证件。",
+          "feedback": {
+            "de": "Der Text verlangt einen telefonischen Termin; E-Mail wird nicht genannt.",
+            "zh": "通知要求提前打电话预约；没有提到电子邮件。"
+          }
         },
         {
           "text": "Erst um zwölf Uhr kommen.",
-          "zh": "十二点才来。"
+          "zh": "十二点才来。",
+          "feedback": {
+            "de": "Zwölf Uhr ist das Ende der Öffnungszeit; vorher muss man einen Termin vereinbaren.",
+            "zh": "十二点是办公时间结束的时候；应事先预约。"
+          }
         },
         {
           "text": "Anrufen und einen Termin vereinbaren.",
@@ -227,11 +251,19 @@
         },
         {
           "text": "Dienstag um 9 Uhr.",
-          "zh": "星期二 9点。"
+          "zh": "星期二 9点。",
+          "feedback": {
+            "de": "Dienstag um neun ist der abgelehnte Vorschlag, weil die Person dann arbeitet.",
+            "zh": "星期二九点是被拒绝的提议，因为那时那个人在上班。"
+          }
         },
         {
           "text": "Freitag um 9 Uhr.",
-          "zh": "星期五 9点。"
+          "zh": "星期五 9点。",
+          "feedback": {
+            "de": "Freitag ist richtig, aber die vereinbarte Uhrzeit ist elf.",
+            "zh": "星期五正确，但约定的是十一点。"
+          }
         }
       ],
       "correct": [
@@ -260,7 +292,11 @@
       "options": [
         {
           "text": "Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Mittwochs ist nur von acht bis zwölf Uhr geöffnet.",
+            "zh": "星期三只在八点到十二点开放。"
+          }
         },
         {
           "text": "Donnerstag.",
@@ -268,7 +304,11 @@
         },
         {
           "text": "Dienstag.",
-          "zh": "星期二。"
+          "zh": "星期二。",
+          "feedback": {
+            "de": "Dienstags schließt die Bibliothek ebenfalls um zwölf Uhr.",
+            "zh": "星期二图书馆也在十二点关闭。"
+          }
         }
       ],
       "correct": [

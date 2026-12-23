@@ -17,11 +17,19 @@
         },
         {
           "text": "Dienstag, 11:00: abgesagt. Dienstag, 09:00: angeboten.",
-          "zh": "星期二 11:00 取消；星期二 09:00 是诊所提出的新时间。"
+          "zh": "星期二 11:00 取消；星期二 09:00 是诊所提出的新时间。",
+          "feedback": {
+            "de": "Die Nachricht nennt neun Uhr als abgesagten Termin. Um elf Uhr bietet die Praxis einen neuen Termin an.",
+            "zh": "留言说九点的预约取消了，十一点是诊所提出的新时间。"
+          }
         },
         {
           "text": "Dienstag, 11:00: bereits fest gebucht.",
-          "zh": "星期二 11:00 已经正式约好。"
+          "zh": "星期二 11:00 已经正式约好。",
+          "feedback": {
+            "de": "Die Praxis bittet noch um einen Rückruf. Der angebotene Termin um elf Uhr ist deshalb noch nicht bestätigt.",
+            "zh": "诊所还请你回电话，所以提出的十一点预约尚未确认。"
+          }
         }
       ],
       "correct": [
@@ -54,11 +62,19 @@
         },
         {
           "text": "Dienstag, 11:00: abgesagt. Dienstag, 09:00: angeboten.",
-          "zh": "星期二 11:00 取消；星期二 09:00 是诊所提出的新时间。"
+          "zh": "星期二 11:00 取消；星期二 09:00 是诊所提出的新时间。",
+          "feedback": {
+            "de": "„Um neun Uhr fällt aus“ bezeichnet den abgesagten Termin. Elf Uhr ist der neue Vorschlag.",
+            "zh": "um neun Uhr fällt aus 表示九点的预约取消；十一点是新的提议。"
+          }
         },
         {
           "text": "Dienstag, 11:00: bereits fest gebucht.",
-          "zh": "星期二 11:00 已经正式约好。"
+          "zh": "星期二 11:00 已经正式约好。",
+          "feedback": {
+            "de": "„Bitte rufen Sie uns zurück“ zeigt: Elf Uhr ist erst ein Angebot, noch keine feste Buchung.",
+            "zh": "Bitte rufen Sie uns zurück 表示还需要回电话；十一点只是提议，尚未正式预约。"
+          }
         }
       ],
       "correct": [
@@ -86,7 +102,11 @@
         },
         {
           "text": "Dienstag um neun Uhr passt mir.",
-          "zh": "星期二上午九点我有空。"
+          "zh": "星期二上午九点我有空。",
+          "feedback": {
+            "de": "Du möchtest den angebotenen Termin um elf Uhr annehmen. Neun Uhr ist der zuvor abgesagte Termin.",
+            "zh": "你想接受诊所提出的十一点预约。九点是之前已经取消的时间。"
+          }
         }
       ],
       "correct": [
@@ -113,11 +133,19 @@
         },
         {
           "text": "Danke. Dann ist mein Termin um zwölf Uhr bestätigt.",
-          "zh": "谢谢。那我的预约就确认是十二点了。"
+          "zh": "谢谢。那我的预约就确认是十二点了。",
+          "feedback": {
+            "de": "Du kannst ab zwölf Uhr, aber die Praxis hat noch keinen Termin um zwölf bestätigt.",
+            "zh": "你从十二点起有空，但诊所还没有确认十二点的预约。"
+          }
         },
         {
           "text": "Ich nehme den Termin um elf Uhr.",
-          "zh": "我接受十一点的预约。"
+          "zh": "我接受十一点的预约。",
+          "feedback": {
+            "de": "Elf Uhr passt nicht, denn du hast erst ab zwölf Uhr Zeit.",
+            "zh": "十一点不合适，因为你从十二点起才有空。"
+          }
         }
       ],
       "correct": [
@@ -173,11 +201,19 @@
         },
         {
           "text": "Am Freitag um 09:30 Uhr.",
-          "zh": "星期五上午 09:30。"
+          "zh": "星期五上午 09:30。",
+          "feedback": {
+            "de": "„Ab zehn Uhr“ schließt zehn Uhr ein, aber nicht die Zeit davor. 09:30 ist zu früh.",
+            "zh": "ab zehn Uhr 包括十点整，但不包括之前的时间；九点半太早。"
+          }
         },
         {
           "text": "Erst am Freitag ab 13:00 Uhr.",
-          "zh": "星期五下午 13:00 起才可以。"
+          "zh": "星期五下午 13:00 起才可以。",
+          "feedback": {
+            "de": "In der Nachricht steht „ab zehn Uhr“, nicht ab dreizehn Uhr. Du kannst schon um zehn kommen.",
+            "zh": "留言说从十点起可以取书，不是十三点起；十点就可以去取。"
+          }
         }
       ],
       "correct": [

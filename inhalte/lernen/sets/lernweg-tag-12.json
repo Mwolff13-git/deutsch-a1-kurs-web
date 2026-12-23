@@ -265,11 +265,19 @@
       "options": [
         {
           "text": "Der Zug um 09:12 Uhr von Gleis 2.",
-          "zh": "9 点 12 分从 2 号站台发车的列车。"
+          "zh": "9 点 12 分从 2 号站台发车的列车。",
+          "feedback": {
+            "de": "Der Zug um 09:12 Uhr fährt nach Ulm, nicht nach Augsburg.",
+            "zh": "09:12的火车开往乌尔姆，而不是奥格斯堡。"
+          }
         },
         {
           "text": "Der Zug um 09:25 Uhr von Gleis 5.",
-          "zh": "9 点 25 分从 5 号站台发车的列车。"
+          "zh": "9 点 25 分从 5 号站台发车的列车。",
+          "feedback": {
+            "de": "Der Zug um 09:25 Uhr nach Augsburg fällt laut Hinweis aus.",
+            "zh": "根据提示，09:25开往奥格斯堡的列车已取消。"
+          }
         },
         {
           "text": "Der Zug um 09:50 Uhr von Gleis 1.",
@@ -400,7 +408,11 @@
       "options": [
         {
           "text": "Um 14:40 Uhr.",
-          "zh": "14 点 40 分。"
+          "zh": "14 点 40 分。",
+          "feedback": {
+            "de": "Mit 20 Minuten Verspätung fährt der Zug später, nicht um 20 Minuten früher.",
+            "zh": "延误20分钟意味着晚发车，而不是提前20分钟。"
+          }
         },
         {
           "text": "Um 15:20 Uhr.",
@@ -408,7 +420,11 @@
         },
         {
           "text": "Um 15:00 Uhr.",
-          "zh": "15 点整。"
+          "zh": "15 点整。",
+          "feedback": {
+            "de": "15:00 Uhr ist die geplante Abfahrt; die Verspätung kommt noch hinzu.",
+            "zh": "15:00是原定发车时间，还要加上延误的时间。"
+          }
         }
       ],
       "correct": [
@@ -536,11 +552,19 @@
         },
         {
           "text": "Am zwölften Mai.",
-          "zh": "5 月 12 日。"
+          "zh": "5 月 12 日。",
+          "feedback": {
+            "de": "Der zwölfte Mai ist für die Hinfahrt, nicht für die Rückfahrt.",
+            "zh": "5月12日是去程日期，不是返程日期。"
+          }
         },
         {
           "text": "Am dreizehnten Mai.",
-          "zh": "5 月 13 日。"
+          "zh": "5 月 13 日。",
+          "feedback": {
+            "de": "Der dreizehnte Mai wird im Gespräch nicht als Reisetag genannt.",
+            "zh": "对话中没有将5月13日说成出行日。"
+          }
         }
       ],
       "correct": [
@@ -691,11 +715,19 @@
         },
         {
           "text": "Um 17:15 Uhr.",
-          "zh": "17 点 15 分。"
+          "zh": "17 点 15 分。",
+          "feedback": {
+            "de": "17:15 Uhr wäre 15 Minuten vor der Rückfahrt am Sonntag, nicht vor der Hinfahrt am Samstag.",
+            "zh": "17:15是周日返程出发前15分钟，不是周六去程的集合时间。"
+          }
         },
         {
           "text": "Um 08:15 Uhr.",
-          "zh": "8 点 15 分。"
+          "zh": "8 点 15 分。",
+          "feedback": {
+            "de": "08:15 Uhr liegt 15 Minuten nach der Abfahrt; verlangt ist 15 Minuten vorher.",
+            "zh": "08:15已经比发车时间晚15分钟，而要求是在发车前15分钟到达。"
+          }
         }
       ],
       "correct": [
@@ -846,7 +878,11 @@
       "options": [
         {
           "text": "60 Euro.",
-          "zh": "60 欧元。"
+          "zh": "60 欧元。",
+          "feedback": {
+            "de": "Der Preis beträgt 40 Euro pro Person für beide Fahrten; 60 Euro reicht für zwei Personen nicht.",
+            "zh": "每人往返40欧元，两个人60欧元不够。"
+          }
         },
         {
           "text": "80 Euro.",
@@ -854,7 +890,11 @@
         },
         {
           "text": "40 Euro.",
-          "zh": "40 欧元。"
+          "zh": "40 欧元。",
+          "feedback": {
+            "de": "40 Euro ist der Preis für eine Person; gefragt ist die Summe für zwei.",
+            "zh": "40欧元是一个人的价格，题目问两人的总价。"
+          }
         }
       ],
       "correct": [

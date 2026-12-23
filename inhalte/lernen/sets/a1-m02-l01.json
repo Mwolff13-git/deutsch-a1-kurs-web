@@ -11,10 +11,18 @@
       "prompt": "Welche Nummer wählen Sie bei einem Problem mit dem Licht?",
       "options": [
         {
-          "text": "12."
+          "text": "12.",
+          "feedback": {
+            "de": "Die 12 gehört zur Küche; für das Flurlicht ist der Hausmeister zuständig.",
+            "zh": "12是厨房的号码；走廊灯坏了应找管理员。"
+          }
         },
         {
-          "text": "21."
+          "text": "21.",
+          "feedback": {
+            "de": "Die 21 ist die Nummer des Büros, nicht des Hausmeisters.",
+            "zh": "21是办公室的号码，不是管理员的号码。"
+          }
         },
         {
           "text": "24."
@@ -38,13 +46,21 @@
       "prompt": "Welche Nummer hat das Büro?",
       "options": [
         {
-          "text": "030 84 72."
+          "text": "030 84 72.",
+          "feedback": {
+            "de": "In der zweiten Gruppe hörst du „vier acht“, nicht „acht vier“.",
+            "zh": "第二组数字是“四、八”，不是“八、四”。"
+          }
         },
         {
           "text": "030 48 72."
         },
         {
-          "text": "030 48 27."
+          "text": "030 48 27.",
+          "feedback": {
+            "de": "Die letzte Gruppe lautet „sieben zwei“; hier sind die Ziffern vertauscht.",
+            "zh": "最后一组是“七、二”；此选项把两位数字颠倒了。"
+          }
         }
       ],
       "correct": [
@@ -74,10 +90,18 @@
           "text": "206."
         },
         {
-          "text": "260."
+          "text": "260.",
+          "feedback": {
+            "de": "Die Null steht in der Mitte, nicht am Ende.",
+            "zh": "零在中间，不是在最后。"
+          }
         },
         {
-          "text": "026."
+          "text": "026.",
+          "feedback": {
+            "de": "Die erste Ziffer ist zwei; die Null kommt erst danach.",
+            "zh": "第一位是二，接下来才是零。"
+          }
         }
       ],
       "correct": [

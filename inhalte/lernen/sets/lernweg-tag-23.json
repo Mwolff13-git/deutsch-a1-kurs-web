@@ -265,11 +265,19 @@
       "options": [
         {
           "text": "Tee mit Apfelkuchen.",
-          "zh": "茶配苹果蛋糕。"
+          "zh": "茶配苹果蛋糕。",
+          "feedback": {
+            "de": "Tee mit Apfelkuchen wird in den zwei Angeboten nicht als Kombination für drei Euro genannt.",
+            "zh": "两个优惠套餐中都没有“茶配苹果蛋糕只需3欧元”这一组合。"
+          }
         },
         {
           "text": "Kaffee mit Apfelkuchen.",
-          "zh": "咖啡配苹果蛋糕。"
+          "zh": "咖啡配苹果蛋糕。",
+          "feedback": {
+            "de": "Kaffee mit Apfelkuchen kostet zusammen 4 Euro, nicht 3 Euro.",
+            "zh": "咖啡配苹果蛋糕合计4欧元，不是3欧元。"
+          }
         },
         {
           "text": "Tee mit einer Brezel.",
@@ -409,11 +417,19 @@
       "options": [
         {
           "text": "Käsekuchen.",
-          "zh": "奶酪蛋糕。"
+          "zh": "奶酪蛋糕。",
+          "feedback": {
+            "de": "Käsekuchen ist laut Text noch vorhanden; er kann bestellt werden.",
+            "zh": "原文说奶酪蛋糕还有，因此可以点。"
+          }
         },
         {
           "text": "Brezeln.",
-          "zh": "德式蝴蝶结面包。"
+          "zh": "德式蝴蝶结面包。",
+          "feedback": {
+            "de": "Brezeln sind ebenfalls noch da; nur der Apfelkuchen ist aus.",
+            "zh": "德国结形面包也还有，只有苹果蛋糕卖完了。"
+          }
         },
         {
           "text": "Apfelkuchen.",
@@ -535,7 +551,11 @@
       "options": [
         {
           "text": "Eine blaue in Größe M.",
-          "zh": "M 码的蓝色夹克。"
+          "zh": "M 码的蓝色夹克。",
+          "feedback": {
+            "de": "In Größe M gibt es die Jacke nur in Schwarz; eine blaue in M wird nicht angeboten.",
+            "zh": "M码的这款夹克只有黑色，没有蓝色M码。"
+          }
         },
         {
           "text": "Eine schwarze in Größe M.",
@@ -543,7 +563,11 @@
         },
         {
           "text": "Eine schwarze in Größe S.",
-          "zh": "S 码的黑色夹克。"
+          "zh": "S 码的黑色夹克。",
+          "feedback": {
+            "de": "Die Person fragt ausdrücklich nach M und kauft die passende Jacke; S wird nicht genannt.",
+            "zh": "此人明确询问M码，并买了合身的夹克，没有提到S码。"
+          }
         }
       ],
       "correct": [
@@ -641,7 +665,11 @@
       "options": [
         {
           "text": "Die Schuhe kosten 15 Euro.",
-          "zh": "鞋子卖 15 欧元。"
+          "zh": "鞋子卖 15 欧元。",
+          "feedback": {
+            "de": "15 Euro kosten die Erwachsenenjacken; die Kinderschuhe kosten 8 Euro.",
+            "zh": "成人夹克售价15欧元，儿童鞋售价8欧元。"
+          }
         },
         {
           "text": "Man kann Kleidung anprobieren.",
@@ -649,7 +677,11 @@
         },
         {
           "text": "Die Jacken sind für Kinder.",
-          "zh": "夹克是童装。"
+          "zh": "夹克是童装。",
+          "feedback": {
+            "de": "Die Jacken sind laut Anzeige für Erwachsene; für Kinder sind die Schuhe.",
+            "zh": "广告写的是成人夹克，儿童商品是鞋。"
+          }
         }
       ],
       "correct": [
@@ -777,7 +809,11 @@
       "options": [
         {
           "text": "Größe 40.",
-          "zh": "40 码。"
+          "zh": "40 码。",
+          "feedback": {
+            "de": "Größe 40 ist zu groß; deshalb sucht die Person eine kleinere Größe.",
+            "zh": "40码太大，所以此人想试更小的尺码。"
+          }
         },
         {
           "text": "Größe 38.",
@@ -785,7 +821,11 @@
         },
         {
           "text": "Größe 42.",
-          "zh": "42 码。"
+          "zh": "42 码。",
+          "feedback": {
+            "de": "Größe 42 wäre größer; gefragt wird im Gespräch ausdrücklich nach Größe 38.",
+            "zh": "42码会更大，对话中明确询问的是38码。"
+          }
         }
       ],
       "correct": [

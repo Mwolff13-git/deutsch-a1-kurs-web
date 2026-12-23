@@ -273,7 +273,11 @@
       "options": [
         {
           "text": "Am Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Am Freitag fährt die Gruppe Rad; Zeichnen steht am Dienstag auf dem Plan.",
+            "zh": "周五是骑自行车活动，绘画安排在周二。"
+          }
         },
         {
           "text": "Am Dienstag.",
@@ -281,7 +285,11 @@
         },
         {
           "text": "Am Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Mittwochs hört die Gruppe Musik und tanzt, statt zu zeichnen.",
+            "zh": "周三是听音乐和跳舞，不是绘画。"
+          }
         }
       ],
       "correct": [
@@ -384,11 +392,19 @@
         },
         {
           "text": "Tanzen.",
-          "zh": "跳舞。"
+          "zh": "跳舞。",
+          "feedback": {
+            "de": "Eva tanzt zwar gern, aber „lieber“ zeigt, dass Lesen ihr besser gefällt.",
+            "zh": "Eva虽然喜欢跳舞，但“lieber”说明她更喜欢阅读。"
+          }
         },
         {
           "text": "Radfahren.",
-          "zh": "骑自行车。"
+          "zh": "骑自行车。",
+          "feedback": {
+            "de": "Radfahren wird im Satz nicht als Evas Vorliebe genannt.",
+            "zh": "句中没有说Eva喜欢骑自行车。"
+          }
         }
       ],
       "correct": [
@@ -511,11 +527,19 @@
         },
         {
           "text": "Um 19:30 Uhr.",
-          "zh": "19 点半。"
+          "zh": "19 点半。",
+          "feedback": {
+            "de": "19:30 Uhr ist der Beginn des Films; das Treffen findet vorher statt.",
+            "zh": "19:30是电影开始的时间，见面是在之前。"
+          }
         },
         {
           "text": "Um 20 Uhr.",
-          "zh": "20 点。"
+          "zh": "20 点。",
+          "feedback": {
+            "de": "20 Uhr liegt sogar nach dem Filmbeginn; im Gespräch wird diese Treffzeit nicht vereinbart.",
+            "zh": "20点甚至晚于电影开场时间，对话没有约这个见面时间。"
+          }
         }
       ],
       "correct": [
@@ -661,11 +685,19 @@
         },
         {
           "text": "Für „Im Wald“.",
-          "zh": "《在森林里》。"
+          "zh": "《在森林里》。",
+          "feedback": {
+            "de": "Für „Im Wald“ sind noch fünf Plätze frei; dafür gibt es also noch Karten.",
+            "zh": "《Im Wald》还有五个空座，因此仍有票。"
+          }
         },
         {
           "text": "Für „Das kleine Haus“.",
-          "zh": "《小房子》。"
+          "zh": "《小房子》。",
+          "feedback": {
+            "de": "Für „Das kleine Haus“ sind noch zwei Plätze frei, also ist es nicht ausverkauft.",
+            "zh": "《Das kleine Haus》还有两个空座，并未售罄。"
+          }
         }
       ],
       "correct": [
@@ -790,11 +822,19 @@
         },
         {
           "text": "Der Platz im Kinosaal.",
-          "zh": "影厅里。"
+          "zh": "影厅里。",
+          "feedback": {
+            "de": "„Vor dem Kino“ meint draußen vor dem Gebäude, nicht den Platz im Kinosaal.",
+            "zh": "“vor dem Kino”指电影院建筑前的室外位置，不是放映厅座位。"
+          }
         },
         {
           "text": "Das Café.",
-          "zh": "咖啡馆。"
+          "zh": "咖啡馆。",
+          "feedback": {
+            "de": "Ein Café wird in der Nachricht gar nicht als Treffpunkt genannt.",
+            "zh": "消息里没有说咖啡馆是见面地点。"
+          }
         }
       ],
       "correct": [

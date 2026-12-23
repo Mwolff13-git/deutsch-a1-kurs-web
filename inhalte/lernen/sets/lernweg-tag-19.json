@@ -104,11 +104,19 @@
         },
         {
           "text": "Der Fuß.",
-          "zh": "脚。"
+          "zh": "脚。",
+          "feedback": {
+            "de": "Im Satz nennt der Patient seinen Bauch; der Fuß wird nicht als Schmerzstelle erwähnt.",
+            "zh": "病人说的是肚子疼，没有提到脚疼。"
+          }
         },
         {
           "text": "Der Arm.",
-          "zh": "手臂。"
+          "zh": "手臂。",
+          "feedback": {
+            "de": "Der Arm wird nicht genannt; der Patient sagt „Mein Bauch tut weh“.",
+            "zh": "病人没有提到胳膊，而是说肚子疼。"
+          }
         }
       ],
       "correct": [
@@ -252,11 +260,19 @@
       "options": [
         {
           "text": "Ich habe Zahnschmerzen.",
-          "zh": "我牙疼。"
+          "zh": "我牙疼。",
+          "feedback": {
+            "de": "Zahnschmerzen bedeuten, dass ein Zahn wehtut, nicht der Kopf.",
+            "zh": "牙疼指牙齿疼，而不是头疼。"
+          }
         },
         {
           "text": "Ich habe Halsschmerzen.",
-          "zh": "我嗓子疼。"
+          "zh": "我嗓子疼。",
+          "feedback": {
+            "de": "Halsschmerzen bedeuten Schmerzen im Hals; Anna spricht vom Kopf.",
+            "zh": "喉咙痛指嗓子疼，而Anna说的是头疼。"
+          }
         },
         {
           "text": "Ich habe Kopfschmerzen.",
@@ -454,7 +470,11 @@
       "options": [
         {
           "text": "Morgen um zehn.",
-          "zh": "明天 10 点。"
+          "zh": "明天 10 点。",
+          "feedback": {
+            "de": "Die Praxis bietet neun Uhr an, nicht zehn Uhr.",
+            "zh": "诊所提出的是9点，不是10点。"
+          }
         },
         {
           "text": "Morgen um neun.",
@@ -462,7 +482,11 @@
         },
         {
           "text": "Heute um neun.",
-          "zh": "今天 9 点。"
+          "zh": "今天 9 点。",
+          "feedback": {
+            "de": "Heute ist alles voll; die freie Zeit ist erst morgen.",
+            "zh": "今天已经约满，空闲的预约时间在明天。"
+          }
         }
       ],
       "correct": [
@@ -592,7 +616,11 @@
       "options": [
         {
           "text": "Ab morgen.",
-          "zh": "从明天起。"
+          "zh": "从明天起。",
+          "feedback": {
+            "de": "„Ab morgen“ gibt einen Beginn in der Zukunft an, nicht die bisherige Dauer.",
+            "zh": "“ab morgen”表示从明天开始，并非已经持续多久。"
+          }
         },
         {
           "text": "Seit zwei Tagen.",
@@ -600,7 +628,11 @@
         },
         {
           "text": "Noch zwei Tage.",
-          "zh": "还有两天。"
+          "zh": "还有两天。",
+          "feedback": {
+            "de": "„Noch zwei Tage“ bezeichnet eine weitere Dauer; „seit“ fragt nach der schon vergangenen Zeit.",
+            "zh": "“noch zwei Tage”指还要两天，而“seit”指已经持续的时间。"
+          }
         }
       ],
       "correct": [
@@ -929,7 +961,11 @@
       "options": [
         {
           "text": "Bis Mittwoch um 16 Uhr.",
-          "zh": "最迟星期三 16 点。"
+          "zh": "最迟星期三 16 点。",
+          "feedback": {
+            "de": "Mittwoch zwischen 15 und 16 Uhr ist der Besuchstermin, nicht die Frist zum Anrufen.",
+            "zh": "周三15点至16点是上门时间，并非打电话的截止时间。"
+          }
         },
         {
           "text": "Bis Dienstagabend.",
@@ -937,7 +973,11 @@
         },
         {
           "text": "Bis Donnerstagmorgen.",
-          "zh": "最迟星期四早上。"
+          "zh": "最迟星期四早上。",
+          "feedback": {
+            "de": "Donnerstagmorgen wäre nach dem Besuch; der Hausmeister möchte vorher informiert werden.",
+            "zh": "周四早上已经过了上门时间，管理员要求提前通知。"
+          }
         }
       ],
       "correct": [
@@ -1083,7 +1123,11 @@
       "options": [
         {
           "text": "Um 12 Uhr.",
-          "zh": "12 点。"
+          "zh": "12 点。",
+          "feedback": {
+            "de": "Bis zwölf ist die Person noch bei der Arbeit; erst ab 13 Uhr ist sie zu Hause.",
+            "zh": "此人一直工作到12点，从13点起才在家。"
+          }
         },
         {
           "text": "Ab 13 Uhr.",
@@ -1091,7 +1135,11 @@
         },
         {
           "text": "Um 10 Uhr.",
-          "zh": "10 点。"
+          "zh": "10 点。",
+          "feedback": {
+            "de": "Um zehn Uhr liegt die Zeit noch vor 12 Uhr; dann ist die Person laut Nachricht bei der Arbeit.",
+            "zh": "10点还在12点之前，根据消息此人这时还在工作。"
+          }
         }
       ],
       "correct": [
@@ -1221,11 +1269,19 @@
       "options": [
         {
           "text": "Sie schreibt einen Brief.",
-          "zh": "她写一封信。"
+          "zh": "她写一封信。",
+          "feedback": {
+            "de": "Im Gespräch wird kein Brief angekündigt; die Technikerin ruft an.",
+            "zh": "对话并未说会写信，而是说技术人员会打电话。"
+          }
         },
         {
           "text": "Sie klingelt.",
-          "zh": "她按门铃。"
+          "zh": "她按门铃。",
+          "feedback": {
+            "de": "Die Klingel ist kaputt; deshalb kann sich die Technikerin nicht durch Klingeln melden.",
+            "zh": "门铃坏了，所以技术人员不能靠按门铃来通知。"
+          }
         },
         {
           "text": "Sie ruft an.",
@@ -1382,11 +1438,19 @@
       "options": [
         {
           "text": "Mit einem Brief.",
-          "zh": "写信。"
+          "zh": "写信。",
+          "feedback": {
+            "de": "Termine werden laut Hinweis nur am Telefon vereinbart, nicht per Brief.",
+            "zh": "通知规定只能通过电话预约，不能写信预约。"
+          }
         },
         {
           "text": "Im Supermarkt.",
-          "zh": "去超市。"
+          "zh": "去超市。",
+          "feedback": {
+            "de": "Der Supermarkt ist in der Anzeige kein Ort für eine Terminvereinbarung.",
+            "zh": "广告没有说可以到超市预约。"
+          }
         },
         {
           "text": "Mit einem Anruf.",
@@ -1494,11 +1558,19 @@
       "options": [
         {
           "text": "Der Termin fällt aus.",
-          "zh": "预约取消了。"
+          "zh": "预约取消了。",
+          "feedback": {
+            "de": "Es geht um das Ergebnis der Reparatur, nicht um die Absage eines Termins.",
+            "zh": "这句话说的是维修结果，不是取消预约。"
+          }
         },
         {
           "text": "Das Gerät ist weg.",
-          "zh": "设备不见了。"
+          "zh": "设备不见了。",
+          "feedback": {
+            "de": "„Funktioniert wieder“ bedeutet, dass das Gerät benutzt werden kann, nicht dass es verschwunden ist.",
+            "zh": "“funktioniert wieder”表示设备又能用了，并不是设备不见了。"
+          }
         },
         {
           "text": "Man kann es wieder benutzen.",

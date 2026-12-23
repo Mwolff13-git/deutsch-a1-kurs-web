@@ -127,11 +127,19 @@
         },
         {
           "text": "Um neun Uhr.",
-          "zh": "9 点。"
+          "zh": "9 点。",
+          "feedback": {
+            "de": "Neun Uhr ist am Samstag der Beginn der Öffnungszeit, nicht das Ende.",
+            "zh": "9点是周六开始营业的时间，不是结束时间。"
+          }
         },
         {
           "text": "Um siebzehn Uhr.",
-          "zh": "17 点。"
+          "zh": "17 点。",
+          "feedback": {
+            "de": "Siebzehn Uhr ist die Schließzeit von Dienstag bis Freitag; am Samstag gilt bis zwölf Uhr.",
+            "zh": "17点是周二至周五关门的时间，周六只到12点。"
+          }
         }
       ],
       "correct": [
@@ -280,11 +288,19 @@
         },
         {
           "text": "Beides gleichzeitig.",
-          "zh": "两件事同时发生。"
+          "zh": "两件事同时发生。",
+          "feedback": {
+            "de": "„Direkt danach“ zeigt eine Reihenfolge; Essen und Anruf finden nicht gleichzeitig statt.",
+            "zh": "“direkt danach”说明有先后顺序，吃饭和打电话并不是同时发生。"
+          }
         },
         {
           "text": "Der Anruf.",
-          "zh": "打电话。"
+          "zh": "打电话。",
+          "feedback": {
+            "de": "Der Anruf folgt erst auf das Essen; er geschieht nicht zuerst.",
+            "zh": "电话是在吃完饭之后才打，并不是第一件事。"
+          }
         }
       ],
       "correct": [
@@ -390,11 +406,19 @@
         },
         {
           "text": "Zimmer A.",
-          "zh": "A 房间。"
+          "zh": "A 房间。",
+          "feedback": {
+            "de": "Zimmer A hat ausdrücklich keinen Balkon; du möchtest aber einen Balkon.",
+            "zh": "A房间明确没有阳台，而你需要阳台。"
+          }
         },
         {
           "text": "Keines.",
-          "zh": "都不合适。"
+          "zh": "都不合适。",
+          "feedback": {
+            "de": "Nicht alle Zimmer scheiden aus: Zimmer B hat einen Balkon.",
+            "zh": "并不是两个房间都不合适，B房间有阳台。"
+          }
         }
       ],
       "correct": [
@@ -492,11 +516,19 @@
       "options": [
         {
           "text": "Zwei Stunden.",
-          "zh": "两个小时。"
+          "zh": "两个小时。",
+          "feedback": {
+            "de": "Im Satz steht eine Stunde, nicht zwei Stunden.",
+            "zh": "原句说的是一小时，不是两小时。"
+          }
         },
         {
           "text": "Eine Minute.",
-          "zh": "一分钟。"
+          "zh": "一分钟。",
+          "feedback": {
+            "de": "Eine Minute ist viel kürzer als die im Satz genannte eine Stunde.",
+            "zh": "一分钟比原句所说的一小时短得多。"
+          }
         },
         {
           "text": "Eine Stunde.",

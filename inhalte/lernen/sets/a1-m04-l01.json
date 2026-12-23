@@ -16,11 +16,19 @@
         },
         {
           "text": "4 Euro.",
-          "zh": "4欧元。"
+          "zh": "4欧元。",
+          "feedback": {
+            "de": "Vier Euro ist der normale Preis für zwei Kilo Äpfel; heute gilt das Sonderangebot.",
+            "zh": "四欧元是两公斤苹果的普通价格；今天有特价。"
+          }
         },
         {
           "text": "2 Euro.",
-          "zh": "2欧元。"
+          "zh": "2欧元。",
+          "feedback": {
+            "de": "Zwei Euro ist der normale Kilopreis, nicht der Angebotspreis für zwei Kilo.",
+            "zh": "两欧元是一公斤的普通价格，不是两公斤的特价。"
+          }
         }
       ],
       "correct": [
@@ -42,11 +50,19 @@
       "options": [
         {
           "text": "Ein Kilo Tomaten.",
-          "zh": "一公斤番茄。"
+          "zh": "一公斤番茄。",
+          "feedback": {
+            "de": "Die Person fragt nach Tomaten, bestellt am Ende aber Äpfel.",
+            "zh": "此人先问西红柿价格，但最后买的是苹果。"
+          }
         },
         {
           "text": "Zwei Kilo Äpfel.",
-          "zh": "两公斤苹果。"
+          "zh": "两公斤苹果。",
+          "feedback": {
+            "de": "Die Person bestellt ausdrücklich ein Kilo, nicht zwei.",
+            "zh": "此人明确买一公斤，不是两公斤。"
+          }
         },
         {
           "text": "Ein Kilo Äpfel.",
@@ -81,7 +97,11 @@
       "options": [
         {
           "text": "80 Cent.",
-          "zh": "80欧分。"
+          "zh": "80欧分。",
+          "feedback": {
+            "de": "80 Cent kostet eine Gurke; zwei kosten doppelt so viel.",
+            "zh": "80欧分是一根黄瓜的价格；两根要付双倍。"
+          }
         },
         {
           "text": "1 Euro 60.",
@@ -89,7 +109,11 @@
         },
         {
           "text": "2 Euro 80.",
-          "zh": "2欧元80欧分。"
+          "zh": "2欧元80欧分。",
+          "feedback": {
+            "de": "Zweimal 80 Cent ergibt 160 Cent, nicht 280 Cent.",
+            "zh": "80欧分乘以2等于160欧分，不是280欧分。"
+          }
         }
       ],
       "correct": [
@@ -245,11 +269,19 @@
       "options": [
         {
           "text": "Zwei Euro.",
-          "zh": "2欧元。"
+          "zh": "2欧元。",
+          "feedback": {
+            "de": "Zwei Euro ist der Preis für ein Kilo Äpfel, nicht für zwei.",
+            "zh": "两欧元是一公斤苹果的价格，不是两公斤的。"
+          }
         },
         {
           "text": "Fünf Euro.",
-          "zh": "5欧元。"
+          "zh": "5欧元。",
+          "feedback": {
+            "de": "Fünf Euro ist der Kilopreis der Erdbeeren.",
+            "zh": "五欧元是一公斤草莓的价格。"
+          }
         },
         {
           "text": "Vier Euro.",

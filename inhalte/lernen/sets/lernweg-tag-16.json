@@ -243,11 +243,19 @@
         },
         {
           "text": "Die Maschine verkaufen.",
-          "zh": "把那台机器卖掉。"
+          "zh": "把那台机器卖掉。",
+          "feedback": {
+            "de": "Von einem Verkauf steht nichts auf dem Zettel; die Maschine wird morgen repariert.",
+            "zh": "纸条没有说要卖掉洗衣机，而是说明天有人来修。"
+          }
         },
         {
           "text": "Um zehn Wäsche waschen.",
-          "zh": "10 点洗衣服。"
+          "zh": "10 点洗衣服。",
+          "feedback": {
+            "de": "Um zehn kommt morgen der Reparateur; heute soll niemand Wäsche waschen.",
+            "zh": "明天10点修理人员会来，今天不要洗衣服。"
+          }
         }
       ],
       "correct": [
@@ -350,11 +358,19 @@
       "options": [
         {
           "text": "Das Zimmer wechseln.",
-          "zh": "换房间。"
+          "zh": "换房间。",
+          "feedback": {
+            "de": "Ole bittet nicht um einen Zimmerwechsel; er möchte, dass das Fenster zugemacht wird.",
+            "zh": "Ole没有要求换房间，而是希望把窗户关上。"
+          }
         },
         {
           "text": "Die Küche putzen.",
-          "zh": "打扫厨房。"
+          "zh": "打扫厨房。",
+          "feedback": {
+            "de": "Von Küchenreinigung steht nichts in der Nachricht.",
+            "zh": "消息中没有提到清洁厨房。"
+          }
         },
         {
           "text": "Das Fenster schließen.",
@@ -485,11 +501,19 @@
       "options": [
         {
           "text": "Neben den Aufzug.",
-          "zh": "放在电梯旁边。"
+          "zh": "放在电梯旁边。",
+          "feedback": {
+            "de": "Ein Platz neben dem Aufzug wird nicht genannt; Frau Ott sagt ausdrücklich „in den Hof“.",
+            "zh": "对话没有提电梯旁的位置，Ott女士明确说要放到院子里。"
+          }
         },
         {
           "text": "Vor die Treppe.",
-          "zh": "放在楼梯前面。"
+          "zh": "放在楼梯前面。",
+          "feedback": {
+            "de": "Vor der Treppe soll der Weg frei bleiben; deshalb darf das Rad dort nicht stehen.",
+            "zh": "楼梯前的通道必须保持畅通，因此自行车不能放在那里。"
+          }
         },
         {
           "text": "In den Hof.",
@@ -641,11 +665,19 @@
         },
         {
           "text": "Müll in die Tonne bringen.",
-          "zh": "把垃圾扔进垃圾桶。"
+          "zh": "把垃圾扔进垃圾桶。",
+          "feedback": {
+            "de": "Die Hausordnung nennt den Ort der Mülltonnen, aber kein Müllverbot um 23 Uhr.",
+            "zh": "住户规定说明了垃圾桶的位置，却没有说23点不能扔垃圾。"
+          }
         },
         {
           "text": "Ein Fahrrad in den Hof stellen.",
-          "zh": "把自行车停在院子里。"
+          "zh": "把自行车停在院子里。",
+          "feedback": {
+            "de": "Der Hof ist der ausdrücklich genannte Fahrradstellplatz; verboten ist während der Ruhezeit laute Musik.",
+            "zh": "院子是明确指定的自行车停放处，安静时段禁止的是大声放音乐。"
+          }
         }
       ],
       "correct": [
@@ -750,11 +782,19 @@
       "options": [
         {
           "text": "Im Hausflur.",
-          "zh": "楼道里。"
+          "zh": "楼道里。",
+          "feedback": {
+            "de": "Der Hinweis verbietet Fahrräder ausdrücklich im Hausflur.",
+            "zh": "通知明确禁止在楼道里停放自行车。"
+          }
         },
         {
           "text": "Vor der Wohnungstür.",
-          "zh": "公寓门口。"
+          "zh": "公寓门口。",
+          "feedback": {
+            "de": "Die Wohnungstür ist nicht als Fahrradplatz genannt; erlaubt ist laut Hinweis der Hof.",
+            "zh": "通知没有说住宅门前可以停车，指定的是院子。"
+          }
         },
         {
           "text": "Im Hof.",

@@ -72,10 +72,18 @@
       "zh": "你想知道住房每月多少钱。请补全问题。",
       "options": [
         {
-          "text": "Küche"
+          "text": "Küche",
+          "feedback": {
+            "de": "Die Küche ist ein Raum. Du möchtest wissen, wie viel Geld die Wohnung pro Monat kostet.",
+            "zh": "Küche 是厨房；你想问的是住房每月需要多少钱。"
+          }
         },
         {
-          "text": "Wohnung"
+          "text": "Wohnung",
+          "feedback": {
+            "de": "Die Wohnung ist das Mietobjekt, nicht der monatlich zu zahlende Betrag. Dafür benutzt man „Miete“.",
+            "zh": "Wohnung 指租住的住房，不是每月支付的钱；租金是 Miete。"
+          }
         },
         {
           "text": "Miete"
@@ -101,7 +109,11 @@
       "options": [
         {
           "text": "Die Wohnung hat einen Balkon.",
-          "zh": "这套住房有阳台。"
+          "zh": "这套住房有阳台。",
+          "feedback": {
+            "de": "In der Anzeige steht ausdrücklich „Kein Balkon“.",
+            "zh": "广告明确写着没有阳台。"
+          }
         },
         {
           "text": "Die Wohnung kostet 620 Euro im Monat.",
@@ -109,7 +121,11 @@
         },
         {
           "text": "Die Wohnung ist ab Mai frei.",
-          "zh": "这套住房从5月起可入住。"
+          "zh": "这套住房从5月起可入住。",
+          "feedback": {
+            "de": "Die Anzeige nennt den 1. Juni als Beginn der Verfügbarkeit, nicht Mai.",
+            "zh": "广告写明从六月一日起可入住，不是五月。"
+          }
         }
       ],
       "correct": [
@@ -154,11 +170,19 @@
       "options": [
         {
           "text": "Im ersten Stock links.",
-          "zh": "在二楼（德国称 1. Stock）左侧。"
+          "zh": "在二楼（德国称 1. Stock）左侧。",
+          "feedback": {
+            "de": "Die Seite links stimmt, aber in der Ansage heißt es „im zweiten Stock“, nicht im ersten.",
+            "zh": "左侧是对的，但录音说的是德国的 2. Stock（中国通常称三楼），不是 1. Stock。"
+          }
         },
         {
           "text": "Im zweiten Stock rechts.",
-          "zh": "在三楼（德国称 2. Stock）右侧。"
+          "zh": "在三楼（德国称 2. Stock）右侧。",
+          "feedback": {
+            "de": "Die Etage stimmt, doch in der Ansage heißt es „links“, nicht rechts.",
+            "zh": "楼层是对的，但录音说的是左侧，不是右侧。"
+          }
         },
         {
           "text": "Im zweiten Stock links.",
