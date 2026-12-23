@@ -41,8 +41,8 @@ test('audit inventories the canonical targets and preserves distinct source role
   assert.ok(audit.summary.entries >= 1785);
   assert.equal(audit.summary.modules, 14);
   assert.equal(audit.summary.verbs, 152);
-  assert.equal(audit.summary.grammar, 14);
-  for (const id of ['personalpronomen', 'trennbare-verben']) {
+  assert.equal(audit.summary.grammar, 15);
+  for (const id of ['personalpronomen', 'trennbare-verben','zeitformen']) {
     assert.equal(ids.get('grammar:' + id)?.href, './verben/?grammatik=' + id);
   }
   assert.equal(audit.summary.directVerbSites, 53);

@@ -69,7 +69,7 @@ try{
    assert.match(await p.locator('.gv20-result').innerText(),/Richtig/);
    assert.ok((await round(p,insightKey)).rounds.some(r=>r[1]==='grammar'&&r[2]===pronouns.id));
    await click(p.locator('[data-v20=back]'));
-   assert.equal(await p.locator('[data-v20-rule]').count(),14);
+   assert.equal(await p.locator('[data-v20-rule]').count(),15);
    await p.locator('#gv20-search').fill('Praefix 可分动词');
    assert.ok(await p.locator('[data-v20-rule=trennbare-verben]').isVisible());
    await click(p.locator('[data-v20-rule=trennbare-verben] [data-v20=start]'));

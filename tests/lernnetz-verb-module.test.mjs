@@ -12,7 +12,7 @@ const raw=JSON.parse(await read('verben/catalog-index.json'));
 const idx=parseVerbIndex(raw);
 const verbs=new Map(raw.verbs.map(x=>[x.id,x])), grammar=new Map(raw.grammar.map(x=>[x.id,x]));
 test('every pinned verb and grammar lesson has an exact same-origin course route',()=>{
- assert.equal(verbs.size,152);assert.equal(grammar.size,14);
+ assert.equal(verbs.size,152);assert.equal(grammar.size,15);
  assert.deepEqual([...grammar.keys()].sort(),grammarTopics.map(t=>t.id).sort());assert.equal(verbs.get('sein').expressions.length,5);
  const site='https://example.test/test/faehigkeiten-baum.html?v=29';
  for(const item of idx.items){
