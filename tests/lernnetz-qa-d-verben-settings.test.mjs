@@ -100,3 +100,19 @@ test('VG02: grouped grammar routes restore only known bounded scopes',()=>{
  }
  assert.equal(restorableCourseRoute({view:'legacy',epoch:1,exerciseView:'grammar:unknown',routeKey:'legacy:grammar:unknown'},context),false);
 });
+
+test('course level history accepts only genuine canonical menus and current saved active token',()=>{
+ const levelToken=NOW.toString(36).padStart(10,'0')+'-0123456789abcdef01234567', levelVerb='fahren';
+ const context={epoch:4,verbs:new Map([[levelVerb,{}],['gehen',{}]]),grammar:new Map(),levels:{
+  verbs:{fahren:{l1:true}},active:{id:levelVerb,token:levelToken}}};
+ const day={view:'levelDay',routeKey:'levelDay',epoch:4};
+ const menu={view:'levelMenu',routeKey:'level-menu:'+levelVerb,levelVerb,epoch:4};
+ const session={view:'levelSession',routeKey:'level-session:'+levelToken,levelVerb,levelToken,epoch:4};
+ for(const e of [day,menu,session])assert.equal(restorableCourseRoute(e,context),true);
+ for(const e of [{...menu,levelVerb:'gehen',routeKey:'level-menu:gehen'},
+   {...menu,levelVerb:'unknown',routeKey:'level-menu:unknown'},
+   {...menu,routeKey:'overview'}, {...session,levelVerb:'gehen'},
+   {...session,levelToken:'deadbeef',routeKey:'level-session:deadbeef'},
+   {...session,epoch:3},{...session,view:'levelResult'}])assert.equal(restorableCourseRoute(e,context),false);
+ assert.equal(restorableCourseRoute(session,{...context,levels:{verbs:context.levels.verbs}}),false);
+});

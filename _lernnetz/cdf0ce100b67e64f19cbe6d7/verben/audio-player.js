@@ -4,6 +4,7 @@
  const key = text => typeof text === 'string' ? text.trim().normalize('NFC') : '';
  const valid = /^audio\/[0-9a-f]{24}\.(?:mp3|wav)$/;
  const sharedClip = /^shared-audio\/([0-9a-f]{24}\.(?:mp3|wav))$/;
+ const courseClip = /^medien\/lernen\/[0-9a-f]{64}\.wav$/;
  const sharedBase = 'https://mwolff13-git.github.io/a1-verben-web/audio/';
  const recording = (map,text) => {
   const label=key(text);
@@ -27,15 +28,18 @@
   function speak(text, exactClip) {
    stop();
    const id=serial, relative=exactClip===undefined?recording(manifest,text):exactClip;
-   const shared=exactClip!==undefined&&typeof relative==='string'&&relative===relative.trim()?sharedClip.exec(relative):null;
-   if (typeof relative !== 'string' || relative!==relative.trim() || (!shared&&!valid.test(relative))) { onStatus('missing'); return false; }
+   const explicit=exactClip!==undefined&&typeof relative==='string'&&relative===relative.trim();
+   const shared=explicit?sharedClip.exec(relative):null, course=explicit&&courseClip.test(relative);
+   if (typeof relative !== 'string' || relative!==relative.trim() || (!shared&&!course&&!valid.test(relative))) { onStatus('missing'); return false; }
    let a;
    let terminal=false;
    function fail(){ if(id!==serial || terminal) return; terminal=true; active=null; onStatus('error'); }
    try {
     // Relative path is intentionally beneath the Pages project, not origin root.
-    const page=options.page||root.location.href, url=shared?new URL(shared[1],sharedBase):new URL(relative,page);
-    if(!shared&&url.origin!==new URL(page).origin) { onStatus('missing'); return false; }
+    const page=new URL(options.page||root.location.href);
+    if(course&&!/\/verben\/(?:index\.html)?$/.test(page.pathname)) { onStatus('missing'); return false; }
+    const url=shared?new URL(shared[1],sharedBase):new URL(course?'../'+relative:relative,page);
+    if(!shared&&url.origin!==page.origin) { onStatus('missing'); return false; }
     a=makeAudio(url.href); active=a;
     a.addEventListener('error',fail,{once:true}); a.addEventListener('ended',()=>{if(id===serial&&!terminal){ terminal=true; active=null; onStatus('ended'); }},{once:true});
     const p=a.play(); // iOS requires the original click stack, no async fetch first.

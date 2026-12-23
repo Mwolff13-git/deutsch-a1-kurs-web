@@ -324,6 +324,12 @@ window.A1Legacy={
  header:writeHeader,
  open:mode=>{tab=mode;render();},
  play:speak,
+ playLevelClip(record){
+   if(document.body?.hasAttribute('data-exam-blocked')||!record||typeof record.text!=='string'||typeof record.clip!=='string')return false;
+   if(record.repo==='kurs'&&/^medien\/lernen\/[0-9a-f]{64}\.wav$/.test(record.clip))return speak(record.text,record.clip);
+   if(record.repo==='verben'&&/^audio\/[0-9a-f]{24}\.(?:mp3|wav)$/.test(record.clip))return speak(record.text,'shared-'+record.clip);
+   return false;
+ },
  stop:()=>{googlePlayer?.stop();mediaStatus.textContent='';},
  wordMeaning:(w,sentence)=>wordInSentence[sentence]?.[w.toLocaleLowerCase('de-DE')]||wordZh[w.toLocaleLowerCase('de-DE')]
 };

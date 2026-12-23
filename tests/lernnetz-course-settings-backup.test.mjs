@@ -8,6 +8,7 @@ import {examStateKey} from '../modules/study/exam-attempts.js';
 import {importScopeCopy,renderCourseSettings} from '../modules/study/course-settings.js';
 import {blank} from '../verben/modules/learning-model.js';
 import {blankMixed} from '../verben/modules/v18-mixed.js';
+import {LEVELS_KEY} from '../verben/modules/verb-level-store.js';
 
 const NOW=Date.parse('2026-12-22T02:00:00Z');
 const prefix='a1-kurs:verben:', mastery='a1-verben-v2', epoch='a1-verben-navigation-epoch-v16';
@@ -239,4 +240,97 @@ test('clock v2 backup validates, replaces only integrated clock and protects cha
   delete file.clock;file.version=1;
   assert.ok((await (await destination.transfer.previewImport(JSON.stringify(file))).apply()).ok);
   assert.deepEqual(JSON.parse(destination.storage.getItem(key)),data);
+});
+
+const levelKey=prefix+LEVELS_KEY;
+const fahrLevels={version:1,verbs:{fahren:{l1:true}}};
+const altLevels={version:1,verbs:{sein:{l1:true}}};
+const levelText=JSON.stringify(fahrLevels), altText=JSON.stringify(altLevels);
+
+test('level-bearing inner v2 backup roundtrips via combined Settings without touching standalone slots',async()=>{
+  const source=sample();
+  source.storage.setItem(levelKey,levelText);
+  const file=JSON.parse(await packed(source));
+  assert.equal(file.version,2,'combined envelope retains three domains');
+  assert.equal(file.verbs.version,2,'older verb readers must reject the new extension before write');
+  assert.deepEqual(file.verbs.payload.guided.levelsV1,fahrLevels);
+  const target=fixture(browserStorage({[levelKey]:altText,[LEVELS_KEY]:'separate-standalone'}));
+  const before=target.storage.dump();
+  const plan=await target.transfer.previewImport(JSON.stringify(file));
+  assert.equal(plan.ok,true);
+  assert.equal(plan.verbLevels,true);
+  assert.match(importScopeCopy(plan)[1][0],/Lernstufen.*ersetzt/);
+  assert.match(importScopeCopy(plan)[1][1],/等级.*替换/);
+  assert.deepEqual(target.storage.dump(),before,'preview does not write');
+  assert.ok((await plan.apply()).ok);
+  assert.deepEqual(JSON.parse(target.storage.getItem(levelKey)),fahrLevels);
+  assert.equal(target.storage.getItem(LEVELS_KEY),'separate-standalone');
+  assert.equal(JSON.parse(target.storage.getItem(prefix+'a1-verben-guided-v15')).levelsV1,undefined);
+  assert.deepEqual(JSON.parse(await packed(target)).verbs.payload.guided.levelsV1,fahrLevels);
+});
+
+test('older verb-only backup without levels keeps dedicated course level progress',async()=>{
+  const source=JSON.parse(await packed(sample())).verbs;
+  assert.equal(source.version,1);
+  assert.equal(source.payload.guided.levelsV1,undefined);
+  const target=fixture(browserStorage({[levelKey]:levelText,[LEVELS_KEY]:'separate-standalone'}));
+  const plan=await target.transfer.previewImport(JSON.stringify(source));
+  assert.equal(plan.ok,true);
+  assert.equal(plan.verbLevels,false);
+  assert.match(importScopeCopy(plan)[1][0],/Stufen bleiben erhalten/);
+  assert.match(importScopeCopy(plan)[1][1],/等级记录会保留/);
+  assert.ok((await plan.apply()).ok);
+  assert.equal(target.storage.getItem(levelKey),levelText);
+  assert.equal(target.storage.getItem(LEVELS_KEY),'separate-standalone');
+});
+
+test('malformed levels and version mismatch reject entire aggregate; newer tab protects level CAS',async()=>{
+  const source=sample();source.storage.setItem(levelKey,levelText);
+  const file=JSON.parse(await packed(source));
+  const target=fixture(browserStorage({[levelKey]:altText}));
+  const before=target.storage.dump();
+  for(const alter of [
+    v=>{v.version=1;},
+    v=>{delete v.payload.guided.levelsV1;},
+    v=>{v.payload.guided.levelsV1.verbs['not-a-canonical-verb']={l1:true};},
+    v=>{v.payload.guided.levelsV1.verbs.fahren.l1='true';},
+  ]){
+    const broken=structuredClone(file);alter(broken.verbs);
+    assert.deepEqual(await target.transfer.previewImport(JSON.stringify(broken)),{ok:false,reason:'backup'});
+    assert.deepEqual(target.storage.dump(),before);
+  }
+  const plan=await target.transfer.previewImport(JSON.stringify(file));
+  target.storage.setItem(levelKey,levelText);
+  assert.deepEqual(await plan.apply(),{ok:false,reason:'changed'});
+  assert.deepEqual(target.storage.dump(),{[levelKey]:levelText});
+});
+
+test('failure after level replacement rolls back course, levels and other verb slots',async()=>{
+  const source=sample();source.storage.setItem(levelKey,levelText);
+  const initial={foreign:'keep',[prefix+mastery]:'{"haben":true}',[levelKey]:altText};
+  const target=fixture(browserStorage(initial));
+  const plan=await target.transfer.previewImport(await packed(source));
+  const set=target.storage.setItem;
+  const candidates=[];
+  target.storage.setItem=(key,value)=>{
+    if(key===levelKey)candidates.push(value);
+    if(key===prefix+epoch)throw Error('quota');
+    set(key,value);
+  };
+  assert.deepEqual(await plan.apply(),{ok:false,reason:'storage'});
+  assert.deepEqual(candidates.map(s=>JSON.parse(s)),[fahrLevels,altLevels]);
+  assert.deepEqual(target.storage.dump(),initial);
+});
+
+test('unreadable level slot makes export honestly partial without overwriting progress',async()=>{
+  for(const invalid of ['not JSON','{"version":99,"verbs":{}}']){
+    const target=fixture(browserStorage({[levelKey]:invalid}));
+    record(target,'finder-01/good');
+    const before=target.storage.dump();
+    const result=await target.transfer.exportBackup();
+    assert.equal(result.scope,'course');
+    assert.equal(result.reason,'verb-storage');
+    assert.deepEqual(result.omitted,['verbs','clock']);
+    assert.deepEqual(target.storage.dump(),before);
+  }
 });

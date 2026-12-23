@@ -37,6 +37,6 @@
     getItem(key) { return root.localStorage.getItem(prefix + key); },
     setItem(key, value) { if(root.document?.body?.hasAttribute('data-exam-blocked'))throw Error('blocked');root.localStorage.setItem(prefix + key, value); },
     removeItem(key) { if(root.document?.body?.hasAttribute('data-exam-blocked'))throw Error('blocked');root.localStorage.removeItem(prefix + key); },
-    save
+    save, report:indicate
   });
 })(window);

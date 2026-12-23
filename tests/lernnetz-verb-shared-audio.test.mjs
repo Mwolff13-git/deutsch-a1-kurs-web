@@ -61,3 +61,20 @@ test('existing six-question embedded model now uses exact shared recording after
   const fb=roundMarkup(v,item,{feedback:{ok:true,choice:'bin'}},ui,false);
   assert.match(fb,/exerciseSentence/);assert.match(fb,/gv-exercise-word/);assert.equal(buttons.get(id).clip,shared);
 });
+test('explicit course recordings are same-origin below the current course root and share the stop transport',()=>{
+  const media='medien/lernen/'+ 'abcdef09'.repeat(8)+'.wav';
+  const requests=[],events=[];let paused=0;
+  const makeAudio=url=>({addEventListener(){},play(){requests.push(url);},pause(){paused++;}});
+  const player=api.create({sentence:media},{page:page+'index.html?verb=fahren',makeAudio,onStatus:x=>events.push(x)});
+  assert.equal(player.speak('sentence'),false,'manifest fallback still accepts only its legacy audio shape');
+  assert.equal(player.speak('transcript',media),true);
+  assert.deepEqual(requests,['https://preview.invalid/course/'+media]);
+  player.stop();assert.equal(paused,1);assert.equal(events.at(-1),'stopped');
+  for(const clip of ['../'+media, 'https://preview.invalid/course/'+media, media+'?v=1',
+    media.replace('/lernen/','/lernen/%2e%2e/'),media.replace('.wav','.mp3'),media+'\n']){
+    assert.equal(player.speak('transcript',clip),false,clip);
+  }
+  const unrelated=api.create({}, {page:'https://preview.invalid/course/not-verben/',makeAudio});
+  assert.equal(unrelated.speak('transcript',media),false);
+  assert.equal(requests.length,1);
+});

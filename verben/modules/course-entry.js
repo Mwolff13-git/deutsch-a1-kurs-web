@@ -1,3 +1,5 @@
+import {validInsightRoundId} from './verb-insights-model.js';
+
 // Canonical course-side entry points. Unrecognized, repeated and mixed
 // selections land on the normal start; the actual lesson catalog is authoritative.
 export function resolveCourseEntry(search, verbs, grammar) {
@@ -15,9 +17,14 @@ export function resolveCourseEntry(search, verbs, grammar) {
   return null;
 }
 
-export function restorableCourseRoute(entry,{epoch,verbs,grammar,guided,mixed}) {
+export function restorableCourseRoute(entry,{epoch,verbs,grammar,guided,mixed,levels}) {
   if (!entry || entry.epoch!==epoch) return false;
-  const {view,routeKey,exerciseView,manual}=entry;
+  const {view,routeKey,exerciseView,manual,levelVerb,levelToken}=entry;
+  if(view==='levelDay')return routeKey==='levelDay';
+  if(view==='levelMenu')return verbs.has(levelVerb)&&levels?.verbs?.[levelVerb]?.l1===true&&routeKey==='level-menu:'+levelVerb;
+  if(view==='levelSession')return verbs.has(levelVerb)&&levels?.active?.id===levelVerb&&
+    validInsightRoundId(levelToken)&&
+    levels.active.token===levelToken&&routeKey==='level-session:'+levelToken;
   if (['home','overview','practice','progress','application'].includes(view)) return routeKey===view;
   if (view==='legacy') {
     if (routeKey!=='legacy:'+exerciseView || typeof exerciseView!=='string') return false;
