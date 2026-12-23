@@ -98,7 +98,7 @@ export function layoutStepGroups(grouped,frame,field=null){
      const p={x,y:y+66*compress};
      positions.set(g.id,p);dotRadii.set(g.id,10.5*compress);
      groupCells.set(g.id,{x:x-cellWidth/2,w:cellWidth,y:band.minY,h});
-     const memberTop=y+84*compress;
+     const memberTop=y+84*compress+Math.min(48,Math.max(0,h-minima[i]*compress))*a;
      const maxX=cols>1?Math.max(0,(cellWidth-18)/(cols-1)):0;
      const compactX=Math.min(maxX,10),dx=compactX+(maxX-compactX)*a;
      const compactY=10*compress,availableY=Math.max(0,band.maxY-6*compress-memberTop);

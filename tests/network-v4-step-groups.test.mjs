@@ -6,7 +6,7 @@ import {createV4Index} from '../modules/study/network-v4-data.js';
 import {buildStepGroups,layoutStepGroups,STEP_COMPETENCIES,stepFieldAt,changeStepField} from '../modules/study/network-step-groups.js';
 import {stepGroupRegister} from '../modules/study/network-step-register.js';
 import {cleanNetworkFrame} from '../modules/study/network-v4-session.js';
-import {stepOverviewBands} from '../modules/study/network-v4-presentation.js';
+import {stepOverviewBands,chooseAboveLabelBox} from '../modules/study/network-v4-presentation.js';
 
 const read=name=>JSON.parse(readFileSync(new URL('../inhalte/lernen/network-v4/'+name+'.json',import.meta.url)));
 const overview=read('overview'),index=createV4Index({overview});
@@ -53,7 +53,7 @@ test('all 164 exact permitted source relations reconciled once, preserving type,
 
 test('all five bands and all 113 individual canonical dots fit, local field spreads monotonically',()=>{
  for(const width of [286,320,390,768,1280]){
-   const frame={width,height:width<=390?704:832};
+   const frame={width,height:width<=390?800:864};
    const base=layoutStepGroups(g,frame);
    const len=(geo,stage)=>geo.bands[stage-1].maxY-geo.bands[stage-1].minY;
    for(const stage of [1,2,3,4,5]){
@@ -101,4 +101,23 @@ test('step field is persistent only on the steps root, and legacy group views mi
  assert.equal(changeStepField({stage:2,scale:2},2,.5),null);
  assert.deepEqual(changeStepField({stage:2,scale:2},3,.5),{stage:2,scale:2});
  assert.deepEqual(changeStepField({stage:2,scale:2},3,2),{stage:3,scale:2});
+});
+
+test('expanded field reserves readable space above the first row and singleton',()=>{
+ for (const width of [286,320,390,768,1280]) {
+  const frame={width,height:width<=390?800:864};
+  for (const stage of [1,2,3,4,5]) {
+   const geo=layoutStepGroups(g,frame,{stage,scale:5});
+   const dots=[...geo.dotRadii].map(([id,r])=>({id,r,...geo.positions.get(id)}));
+   for(const gr of g.groups.filter(gr=>gr.stage===stage)){
+    const p=geo.positions.get(gr.id),r=geo.dotRadii.get(gr.id);
+    assert.ok(gr.members.every(id=>geo.positions.get(id).y-p.y>=r+24+4+geo.dotRadii.get(id)));
+    if(gr.members.length===1){
+     const node=dots.find(d=>d.id===gr.members[0]);
+     const box=chooseAboveLabelBox(node,42,24,frame,[],dots,{radius:node.r});
+     assert.ok(box&&box.y>=geo.bands[stage-1].headingEndY,'singleton label '+width);
+    }
+   }
+  }
+ }
 });

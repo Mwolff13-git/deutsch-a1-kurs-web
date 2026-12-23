@@ -401,7 +401,7 @@ export async function mountNetworkV4(scope){
      if(!d||!z)return;
      const lines=[...d.map(text=>({text,zh:false})),...z.map(text=>({text,zh:true}))].filter(line=>line.text);
      if(!lines.length)return;
-     const w=Math.ceil(Math.max(...lines.map(line=>labelWidth(line.text,line.zh))))+4,h=lines.length*15;
+     const w=Math.ceil(Math.max(...lines.map(line=>labelWidth(line.text,line.zh))))+4,h=lines.length*(stepsOverview()?12:15);
      if(!variants.some(previous=>JSON.stringify(previous.lines)===JSON.stringify(lines)))variants.push({w,h,lines});
    };
    // On a small branch or closer reading zoom, prefer the actual two-language
@@ -625,7 +625,7 @@ export async function mountNetworkV4(scope){
      }
      if(labels){
        extras.push(['rect',{x:labels.x,y:labels.y,width:labels.w,height:labels.h,fill:'transparent'},'']);
-       labels.lines.forEach(({text,zh},i)=>extras.push(['text',{x:labels.textX,y:labels.y+(stepMap&&isStepGroup(n)?10+11*i:12+15*i),class:'v4-label'+(zh?' v4-zh':'')+(stepMap&&isStepGroup(n)?' step-competence-label':''),
+       labels.lines.forEach(({text,zh},i)=>extras.push(['text',{x:labels.textX,y:labels.y+(stepMap?(isStepGroup(n)?10+11*i:10+12*i):12+15*i),class:'v4-label'+(zh?' v4-zh':'')+(stepMap?(isStepGroup(n)?' step-competence-label':' step-member-label'):''),
          'text-anchor':'middle',...(zh?{lang:'zh-Hans'}:{})},text]));
      }
      if(result&&(selected||!ghost))extras.push(['text',{x:p.x+8,y:p.y-8,class:'v4-stage-label','data-state':progressState(snapshot,n.progressId)},result[0]]);

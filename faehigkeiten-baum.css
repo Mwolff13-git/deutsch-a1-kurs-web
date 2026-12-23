@@ -586,7 +586,10 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] .step-lane-legend .zh{display:inline}
 /* The five study fields need room for every canonical preview dot and
    a stable bilingual heading. Only the selected field expands on pinch. */
-#graph[data-network-v4][data-step-field-overview]>svg{height:clamp(44rem,150vw,52rem)}
+#graph[data-network-v4][data-step-field-overview]>svg{height:clamp(50rem,150vw,54rem)}
 #graph[data-network-v4] .v4-field-active{stroke-opacity:.8;stroke-width:1.8}
 #graph[data-network-v4] .step-competence-label{font-size:10px;stroke-width:2;pointer-events:none}
 #graph[data-network-v4][data-step-field-overview] .step-group-count{font-size:11px}
+
+#graph[data-network-v4] .step-member-label{font-size:11px;stroke-width:2;pointer-events:none}
+#graph[data-network-v4] .step-member-label.v4-zh{font-size:10px}
