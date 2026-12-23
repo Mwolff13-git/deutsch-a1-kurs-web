@@ -533,6 +533,7 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] [data-v4-zoom-label] .v4-dot{opacity:.88}
 #graph[data-network-v4] .v4-hot-edge{stroke-width:3}
 #graph[data-network-v4] .v4-ghost .v4-dot{opacity:.55}
+#graph[data-network-v4] [data-v4-back-track] .v4-dot{opacity:1;stroke:#fff;stroke-width:2}
 #graph[data-network-v4] [data-v4-load]:empty{display:none}
 #graph[data-network-v4] .v4-preview-scope{font-size:.8rem;color:#b5c2cb}
 @media(max-width:420px){#graph[data-network-v4] .v4-label{font-size:12px}#graph[data-network-v4] .v4-zh{font-size:11px}}
@@ -567,3 +568,19 @@ svg:active{cursor:grabbing}
 .v4-trail li+li::before{content:"›";color:#a8b9ca}
 .v4-trail button{margin:0;padding:.4rem .55rem;min-height:44px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .v4-trail [aria-current]{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* The overview summarizes actual learning steps; detail maps keep their
+   existing node and connection styles. */
+#graph[data-network-v4] [data-step-group-node] .v4-dot{fill:#151d25;stroke:var(--v4-color);stroke-width:1.6}
+#graph[data-network-v4] [data-step-group-node]:is(:hover,:focus,[aria-pressed=true]) .v4-dot{stroke:#fff;stroke-width:2.5}
+#graph[data-network-v4] .step-group-count{fill:#f6fbff;font:700 13px system-ui;pointer-events:none}
+#graph[data-network-v4] .step-lane-caption{fill:#dce8f0;font:600 10px system-ui;pointer-events:none}
+#graph[data-network-v4] .step-lane-caption [lang=zh-Hans]{fill:#aebdca;font-size:10px}
+#graph[data-network-v4] .step-bundle:not(.v4-hot-edge){opacity:.26;stroke-width:1.4}
+#graph[data-network-v4] .step-bundle.is-cross:not(.v4-hot-edge){opacity:.18}
+#graph[data-network-v4] .step-bundle.step-bundle-active:not(.v4-hot-edge){opacity:.78;stroke-width:1.8}
+#graph[data-network-v4] .step-lane-legend{font-size:.76rem;padding:.45rem .55rem;color:#bbccd9}
+#graph[data-network-v4] .step-lane-legend[hidden]{display:none}
+#graph[data-network-v4] .step-lane-legend p{margin:0 0 .25rem}
+#graph[data-network-v4] .step-lane-legend ul{display:flex;flex-wrap:wrap;gap:.15rem .8rem;margin:0;padding:0;list-style:none}
+#graph[data-network-v4] .step-lane-legend .zh{display:inline}

@@ -1,11 +1,11 @@
 import {numberGroups} from './course-number-groups.js';
 import {createV4Index} from './network-v4-data.js';
-import {stepOverviewColumns} from './network-v4-layout.js';
+import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_LANES} from './network-step-groups.js';
 import {layoutV5Graph} from './network-v5-layout.js';
 import {createV5GroupIndex} from './network-v5-groups.js';
-import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,showStepOverviewEdge,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
+import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
 import {toScreen,panCamera,zoomCamera,focusCamera,changeCamera} from './network-v4-camera.js';
-import {stepOverviewLens,themeSpreadLens} from './network-v4-perspective.js';
+import {themeSpreadLens} from './network-v4-perspective.js';
 import {canUseNetwork,canOpenNetworkTarget,canShowNetworkConnection} from './exam-network-policy.js';
 import {watchExamState} from './exam-attempts.js';
 import {readReleaseFile} from './release-files.js';
@@ -24,6 +24,7 @@ const themePalette=['#b4fa69','#5cebd0','#6acaff','#aea7ff','#fda2e0','#ffab94',
 const stagePalette=['#b4fa69','#72d4ff','#ffda77','#ffa791','#d4abff'];
 const captions=[['Übersicht','总览'],['Unterthemen','子主题'],['Themenpakete','主题包'],['Kursinhalte','课程内容']];
 const SHARED_CONTEXT='v4-shared-context';
+const laneCaptions=[['Wörter','词汇'],['Grammatik','语法'],['Hören','听力'],['Lesen','阅读'],['Antworten','应答']];
 const crossKinds=new Set(['cross','crosslink','related','relation','transfer','recommendation','tool','reference','reviewed-skill','reviewed-entry',SHARED_CONTEXT]);
 const isSequence=e=>['sequence','graph-sequence','prerequisite'].includes(e.kind);
 const isCrossEdge=e=>crossKinds.has(e.kind)||/crosslink|relation|reviewed-|original-entry-link|resource-recommendation/.test(e.kind);
@@ -105,12 +106,12 @@ export async function mountNetworkV4(scope){
    searchStatus=$('search-status'),group=$('group-picker'),picker=$('node-picker'),cross=$('cross-only'),
    sequence=$('sequence-toggle'),sequenceStatus=$('sequence-status'),listToggle=$('zoom-courses');
  const pilot=scope==='pilot', opts={pilot}, state=readNetworkState(scope), saved=state.views;
- const modes=['themes','steps'];let mode=state.mode,focusId=null,level=1,camera=null,geometry=null,index=null,packageSubtopicId=null,packageThemeId=null,groupKey=null,wholeBranch=false;
+ const modes=['themes','steps'];let mode=state.mode,focusId=null,level=1,camera=null,geometry=null,index=null,packageSubtopicId=null,packageThemeId=null,groupKey=null,stepGroupKey=null,wholeBranch=false;
  let frameToken=0,searchToken=0,indexEpoch=0,loadAbort=new AbortController();
  let overview=null,catalog=null,relations=null,groupIndex=null,pendingOverview=null,pendingDeep=null,listOpen=false;
  let groupsFile=null,groupsPending=null,groupsRetryAfter=0;
  let stack=[],frame={width:1,height:1},projection=null,hotEdge=null,raf=0,queryLimit=40,stepPickerGroup='';
- let drawn=new Map(), activePointers=new Map(), gesture=null, focusMotion=null, svgLayers=null;
+ let drawn=new Map(), activePointers=new Map(), gesture=null, focusMotion=null, svgLayers=null, stepHover=null, stepPreviewAnchor=null, stepPreviewKey=null;
  const button=(parent,copy,fn,attrs={})=>{
    const b=dual(parent,'button',copy);b.type='button';for(const [k,v] of Object.entries(attrs))b.setAttribute(k,v);
    b.addEventListener('click',()=>{if(allowed())void fn();});return b;
@@ -150,6 +151,12 @@ export async function mountNetworkV4(scope){
  trail.dataset.v4Trail='';trail.setAttribute('aria-label','Orientierungspfad · 导航路径');
  const branchTools=add(graph,'div',null,'v5-branch-tools');branchTools.hidden=true;
  svg.after(branchTools);
+ const stepLegend=add(graph,'div',null,'step-lane-legend');stepLegend.hidden=true;
+ branchTools.after(stepLegend);
+ dual(stepLegend,'p',['Die Zahl zeigt die Lernschritte im Bereich. Antippen öffnet die Gruppe.','数字表示该分组的学习步骤数。点按即可打开分组。']);
+ const laneList=add(stepLegend,'ul');
+ for(const lane of STEP_LANES)dual(add(laneList,'li'),'span',lane.title);
+
  const branchFit=button(branchTools,['Ast komplett','整个分支'],toggleBranchFit,{'data-v5-branch-fit':''});
  const branchHint=add(branchTools,'p',null,'v5-branch-hint');branchHint.dataset.v5BranchHint='';
  const branchPans=add(branchTools,'div',null,'v5-branch-pan');
@@ -248,12 +255,34 @@ export async function mountNetworkV4(scope){
  const packageChoices=(id,theme)=>mode==='themes'&&theme?owned(theme).map(s=>contextualPackage(id,s.id)).filter(Boolean):[];
  const packageGroups=(id,context)=>mode==='themes'&&groupIndex&&permit(index.get(id))
    ?groupIndex.forPackage(id,{...opts,permit,edgeAllowed:displayed,subtopicId:context?.from.id??null,allowedEntryIds:context?.matchingIds}):null;
- const visualFocus=()=>projection?.activeGroup?.id??focusId;
+ const visualFocus=()=>projection?.stepGroup?.id??projection?.activeGroup?.id??focusId;
+ let cachedStepGroups=null,stepGroupsEpoch=-1;
+ function stepGroups(){
+   if(stepGroupsEpoch!==indexEpoch){
+     cachedStepGroups=buildStepGroups(index?.projection('steps',opts),{permit,edgeAllowed:displayed});
+     stepGroupsEpoch=indexEpoch;
+   }
+   return allowed()?cachedStepGroups:null;
+ }
+ function stepProjection(raw){
+   const grouped=stepGroups();if(!grouped)return null;
+   const stepGroup=grouped.byGroup.get(stepGroupKey)??null;
+   const nodes=stepGroup?[stepGroup,...stepGroup.rows.map(r=>r.node)]:
+     [...grouped.interfaceNodes,...grouped.groups,...grouped.groups.flatMap(g=>g.rows.map(r=>r.node))];
+   const nextIds=new Set(stepGroup?[]:grouped.memberGroup.keys());
+   const edges=stepGroup?stepGroup.internal:grouped.bundles;
+   return {mode,local:Boolean(stepGroup),rootId:raw.rootId,nodes,edges,stepGroup,stepOverview:!stepGroup,stepGroups:grouped,
+     stepEvidence:stepGroup?stepGroup.internal:grouped.exact,groups:[],activeGroup:null,groupedEntries:new Set(),
+     navLinks:stepGroup?stepGroup.members.map(id=>({a:stepGroup.id,b:id})):[],available:stepGroup?nodes:raw.nodes.filter(permit),
+     byId:new Map(nodes.map(n=>[n.id,n])),nextIds,nextEdgeIds:new Set(),nextTotal:0,packageOptions:[]};
+ }
+
  const sceneNode=id=>projection?.byId.get(id)??index?.get(id);
  function getProjection(){
    const root=rootFor(),local=focusId!==root;
    const raw=index?.projection(mode,local?{...opts,focusId}:opts);
    if(!raw||!allowed())return null;
+   if(mode==='steps'&&!local)return stepProjection(raw);
    let available=raw.nodes.filter(permit);
    const themeFocus=local&&mode==='themes'&&index.get(focusId)?.kind==='theme';
    const packageView=contextualPackage(focusId,packageSubtopicId);
@@ -302,17 +331,20 @@ export async function mountNetworkV4(scope){
    return {mode,local,themeFocus,packageView,packageOptions:packageChoices(focusId,packageThemeId),rootId:root,nodes,edges:[...edges,...next.edges],
      groups,activeGroup,groupedEntries,navLinks,available,byId:new Map(nodes.map(n=>[n.id,n])),nextIds,nextEdgeIds,nextTotal:next.total};
  }
- const stepsOverview=()=>mode==='steps'&&level===1;
+ const stepsOverview=()=>mode==='steps'&&level===1&&!stepGroupKey;
  const themeOverview=()=>mode==='themes'&&level===1;
- const frameLayoutVersion=()=>stepsOverview()?layoutVersion+'-stepdepth-'+stepOverviewColumns(frame.width):
+ const frameLayoutVersion=()=>stepsOverview()?layoutVersion+'-stepgroups':
    mode==='themes'?layoutVersion+'-theme-v6-complete-fit':layoutVersion+'-step-complete-fit';
  function setGeometry(){
-   const size=mode==='themes'||!stepsOverview()?[Math.round(frame.width),Math.round(frame.height),document.fonts?.status??'']:[];
+   const size=[Math.round(frame.width),Math.round(frame.height),document.fonts?.status??''];
    const groupsReady=mode==='themes'&&isPackageId(focusId)&&groupIndex?.valid===true;
-   const key=JSON.stringify([indexEpoch,mode,focusId,packageSubtopicId,packageThemeId,groupKey,groupsReady,frameLayoutVersion(),size]);
+   const key=JSON.stringify([indexEpoch,mode,focusId,packageSubtopicId,packageThemeId,groupKey,stepGroupKey,groupsReady,frameLayoutVersion(),size]);
    if(geometry?.key===key)return;
    projection=getProjection();
    if(!projection){geometry=null;return;}
+   if(projection.stepOverview){
+     geometry={key,...layoutStepGroups(projection.stepGroups,frame)};return;
+   }
    const parentIdsByChild=new Map();
    const parent=({a,b})=>{if(!parentIdsByChild.has(b))parentIdsByChild.set(b,new Set());parentIdsByChild.get(b).add(a);};
    for(const edge of projection.edges)if(hierarchyKinds.has(edge.kind))parent(edge);
@@ -323,7 +355,7 @@ export async function mountNetworkV4(scope){
    const labelBoxes=new Map(projection.nodes.map(n=>[n.id,labelVariants(n)[0]??{w:0,h:0}]));
    geometry={key,groupsReady,...layoutV5Graph({...projection,edges:[...layoutEdges,...viewParents],parentIdsByChild,
      frame,labelBoxes,completeFit:projection.local,level,focusId:visualFocus(),local:projection.local,nextEdgeIds:projection.nextEdgeIds,
-     previewIds:new Set([...projection.nextIds,...projection.groupedEntries]),stepColumns:stepOverviewColumns(frame.width)})};
+     previewIds:new Set([...projection.nextIds,...projection.groupedEntries])})};
    if(themeOverview()){
      geometry.overviewPockets=new Map();
      geometry.positions=reserveThemeOverviewLabels(geometry,projection.nodes,frame,labelVariants,geometry.overviewPockets);
@@ -375,7 +407,7 @@ export async function mountNetworkV4(scope){
    };
    // On a small branch or closer reading zoom, prefer the actual two-language
    // title. A shorter form remains optional for a crowded edge of the screen.
-   if(mode==='themes'&&projection.local&&(reading||projection.nodes.length<=8)){
+   if((mode==='themes'||projection.stepGroup)&&projection.local&&(reading||projection.nodes.length<=8)){
      for(const ratio of [selected ? .68 : .56,selected ? .53 : .42]){
        const width=Math.min(frame.width*ratio,280);
        add(wrapTitle(de,width,false),wrapTitle(zh,width,true));
@@ -416,7 +448,7 @@ export async function mountNetworkV4(scope){
    graph.dataset.v5Adaptive=String(adaptive);
    graph.dataset.v5SceneNodes=String(projection.nodes.length-projection.groups.length);
    graph.dataset.v5SceneGroups=String(projection.groups.length);
-   graph.dataset.v4DirectCount=String(projection.available.length-1);
+   graph.dataset.v4DirectCount=String(projection.stepGroup?.members.length??projection.available.length-1);
    graph.dataset.v5SceneEdges=String(projection.edges.length);
    if(!projection.local)return;
    branchFit.setAttribute('aria-pressed',String(wholeBranch));
@@ -431,6 +463,19 @@ export async function mountNetworkV4(scope){
      panButtons[key].hidden=hide;
    }
  }
+ function nearStepGroup(point){
+   if(!projection?.stepOverview||!point)return null;
+   const nearest=projection.stepGroups.groups.flatMap(g=>{
+     const p=toScreen(geometry.positions.get(g.id),camera,frame);
+     return inFrame(p,frame,20)?[{id:g.id,d:dist(p,point)}]:[];
+   }).sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id))[0];
+   return nearest?.d<=Math.max(72,Math.min(frame.width,frame.height)*.34)?nearest.id:null;
+ }
+ function laneEdgeOffset(edge,a,b){
+   const d=Math.hypot(b.x-a.x,b.y-a.y)||1;
+   const n=edge.kind==='graph-sequence'?1:edge.kind==='graph-relation'?3:5;
+   return {x:(a.y-b.y)*n/d,y:(b.x-a.x)*n/d};
+ }
  function paintSvg(){
    if(!allowed()||!geometry||!projection||!camera)return;
    const active=document.activeElement?.closest?.('[data-network-node]')?.dataset.networkNode;
@@ -444,16 +489,28 @@ export async function mountNetworkV4(scope){
    if(svgStage.firstChild)svgStage.replaceChildren();
    drawn=new Map();
    const lens=activeGraphLens(), visual=visualFocus(), adaptive=Boolean(geometry.density?.adaptive);
+   const stepMap=stepsOverview(), zoomPreview=previewReady(), labelRects=[];
+   const middle={x:frame.width/2,y:frame.height/2};
+   const trackedGroup=stepMap&&focusMotion?.returning?projection.stepGroups.memberGroup.get(focusMotion.trackId):null;
+   const previewGroup=trackedGroup??(stepMap&&zoomPreview?(stepPreviewKey??nearStepGroup(stepPreviewAnchor??middle)):null);
+   const previewEdges=previewGroup?projection.stepGroups.byGroup.get(previewGroup)?.internal??[]:[];
    const allDots=projection.nodes.flatMap(n=>{
+     if(stepMap&&projection.nextIds.has(n.id)&&projection.stepGroups.memberGroup.get(n.id)!==previewGroup)return [];
+
      const world=geometry.positions.get(n.id);if(!world)return [];
      const p=toScreen(lens?lens.forward(world,camera.z):world,camera,frame);
      const tilt=lens?.marker&&n.stage?lens.marker(world.y,camera.z):1;
-     const ghost=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)||!projection.local&&n.kind!=='root'&&n.kind!=='theme';
-     const r=(n.id===visual&&focusMotion?focusMotion.radius+(8-focusMotion.radius)*focusMotion.progress:
-       n.id===visual?8:ghost?3.5:6)*tilt;
+     const ghost=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)||!projection.local&&!stepMap&&n.kind!=='root'&&n.kind!=='theme';
+     const base=stepMap&&isStepGroup(n)?15:stepMap&&n.kind==='navigation'?9:n.id===visual?8:ghost?3.5:6;
+     const r=(n.id===focusMotion?.trackId?focusMotion.radius+(base-focusMotion.radius)*focusMotion.progress:base)*tilt;
      return Number.isFinite(p.x)&&Number.isFinite(p.y)?[{...p,n,r,ghost}]:[];
    });
-   const stepMap=stepsOverview(), zoomPreview=previewReady(), labelRects=[];
+   if(stepMap&&camera.z<=1.18)for(const [i,caption] of laneCaptions.entries()){
+     const point=toScreen({x:geometry.columns[i],y:geometry.columnY},camera,frame);
+     if(!inFrame(point,frame))continue;
+     const label=sv(svgStage,'text',{x:point.x,y:point.y,class:'step-lane-caption','text-anchor':'middle','data-step-lane-head':STEP_LANES[i].id});
+     label.textContent=caption[0];sv(label,'tspan',{x:point.x,dy:12,lang:'zh-Hans'}).textContent=caption[1];
+   }
    if(stepMap)for(const {stage,rect,header,polygon} of stepOverviewBands(geometry,camera,frame,lens)){
      const style='--v4-stage-color:'+stagePalette[stage-1];
      const bandAttrs={class:'v4-stage',style,'data-v4-stage-band':stage,'data-band-y':rect.y,'data-band-height':rect.h};
@@ -469,28 +526,22 @@ export async function mountNetworkV4(scope){
      labelRects.push({...header,x:header.x-1,w:Math.min(header.w,w)});
    }
    paintBranchTools(allDots);
-   const where=new Map(allDots.map(p=>[p.n.id,p])), middle={x:frame.width/2,y:frame.height/2};
+   const where=new Map(allDots.map(p=>[p.n.id,p]));
    const visible=allDots.filter(p=>inFrame(p,frame,20));
    const onscreen=new Set(visible.filter(p=>!adaptive||inFrame(p,frame)).map(p=>p.n.id));
    const nearby=adaptive&&!wholeBranch?visible.filter(p=>!p.ghost&&p.n.id!==visual&&p.n.id!==focusId)
      .sort((a,b)=>dist(a,middle)-dist(b,middle)||a.n.id.localeCompare(b.n.id))[0]?.n.id:null;
    // Shared context behind membership; late emphasis does not mutate edge IDs.
    const edgeLayer=e=>e.kind===SHARED_CONTEXT?0:1;
-   const quietCues=new Map(), edgeRows=[];
+   const edgeRows=[];
    let visibleSequence=false;
-   for(const edge of [...projection.edges].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
+   for(const edge of [...projection.edges,...previewEdges].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
      const a=where.get(edge.a),b=where.get(edge.b),isCross=isCrossEdge(edge);
      if(!a||!b||(cross.checked&&!isCross))continue;
      const emphasize=hotEdge?.id===edge.id||sequence.checked&&isSequence(edge);
-     if(stepMap){
-       if(!showStepOverviewEdge(a,b,frame,{close:zoomPreview,emphasize,sequence:isSequence(edge),cross:cross.checked}))continue;
-       if(!zoomPreview&&!emphasize&&!cross.checked){
-         const stage=a.n.stage,count=quietCues.get(stage)??0;
-         if(count>=5)continue;
-         quietCues.set(stage,count+1);
-       }
-     }
-     const next=projection.nextEdgeIds.has(edge.id)||projection.groupedEntries.has(edge.b);
+     const highlighted=stepMap&&(edge.a===(stepHover??previewGroup)||edge.b===(stepHover??previewGroup));
+     if(stepMap&&!intersectsFrame(a,b,frame))continue;
+     const next=projection.nextEdgeIds.has(edge.id)||projection.groupedEntries.has(edge.b)||stepMap&&!edge.originals;
      const activeEdge=emphasize||(!wholeBranch&&(edge.a===visual||edge.b===visual||edge.a===nearby||edge.b===nearby));
      if(adaptive){
        if(!intersectsFrame(a,b,frame))continue;
@@ -499,8 +550,10 @@ export async function mountNetworkV4(scope){
        if(!emphasize&&!cross.checked&&!wholeBranch&&next&&!activeEdge&&(!zoomPreview||!onscreen.has(edge.a)||!onscreen.has(edge.b)))continue;
      }
      if(sequence.checked&&isSequence(edge)&&intersectsFrame(a,b,frame))visibleSequence=true;
-     edgeRows.push({id:edge.id,attrs:{x1:a.x,y1:a.y,x2:b.x,y2:b.y,'data-edge-id':edge.id,'data-edge-kind':edge.kind,
-       class:'v4-edge'+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+
+     const shift=edge.originals?laneEdgeOffset(edge,a,b):{x:0,y:0};
+     edgeRows.push({id:edge.id,attrs:{x1:a.x+shift.x,y1:a.y+shift.y,x2:b.x+shift.x,y2:b.y+shift.y,'data-edge-id':edge.id,'data-edge-kind':edge.kind,
+       ...(edge.originals?{'data-step-bundle-count':edge.originals.length}:{}),
+       class:'v4-edge'+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle'+(highlighted?' step-bundle-active':''):'')+
          (edge.kind===SHARED_CONTEXT&&!projection.local&&!cross.checked?' v4-context-overview':'')+
          (emphasize?' v4-hot-edge':adaptive?(activeEdge&&!next?' v5-edge-active':!activeEdge?' v5-edge-muted':''):'')}});
    }
@@ -534,20 +587,23 @@ export async function mountNetworkV4(scope){
      const canPreview=onscreen.has(n.id)&&ghost&&zoomPreview&&(stepMap||lookAhead||n.kind==='subtopic')&&previewSubtopicLabel(p,visible,frame,{step:mode==='steps'});
      const pocket=reserved?.get(n.id);
      if(pocket)labelRects.push(pocket);
-     const labels=pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview}):null);
+     const compact=stepMap&&!ghost;
+     const labels=compact?null:pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview}):null);
      const ownedCount=mode==='themes'&&n.kind==='theme'?owned(n.id).length:null;
      const accessible=[...title(n).filter(Boolean),...(ownedCount==null?[]:[ownedCount+' Unterthemen',ownedCount+' 个子主题']),
-       ...(n.kind==='group'?[n.members.length+' Kursinhalte',n.members.length+' 项课程内容']:[])].join(' · ');
+       ...(n.kind==='group'?[n.members.length+' Kursinhalte',n.members.length+' 项课程内容']:[]),
+       ...(isStepGroup(n)?[stages[n.stage-1].join(' · '),n.members.length+' Lernschritte',n.members.length+' 个学习步骤']:[])].join(' · ');
      const result=n.progressId?statusLabel[progressState(snapshot,n.progressId)]:null;
      // Aim for a 44px active target when the scene is actually separated.
      // Miniature/ghost targets must never expand into a different node.
      const separated=adaptive&&(!ghost||canPreview)&&visible.every(q=>q===p||dist(p,q)>=45);
-     const hit=separated?22:ghost?8:14;
+     const hit=compact&&isStepGroup(n)?22:separated?22:ghost?8:14;
      rows.push({id:n.id,p,n,ghost,r,hit,labels,accessible,result,selected,
        attrs:{'data-network-node':n.id,'data-node-kind':n.kind,role:'button',tabindex:!onscreen.has(n.id)||ghost&&!labels?'-1':'0',
          ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[])].join(' · '),'aria-pressed':selected,class:ghost?'v4-ghost':'',
-         style:'--v4-color:'+color(n),...(n.stage?{'data-v4-stage':n.stage}:{}),
+         style:'--v4-color:'+color(n),...(focusMotion?.returning&&focusMotion.trackId===n.id?{'data-v4-back-track':''}:{}),...(n.stage?{'data-v4-stage':n.stage}:{}),
          ...(n.kind==='group'?{'data-v5-group-node':n.key}:{}),
+         ...(isStepGroup(n)?{'data-step-group-node':n.id,'data-step-member-count':n.members.length,'data-step-lane':n.lane.id}:{}),
          ...(ownedCount==null?{}:{'data-v4-owned-count':ownedCount}),
          ...(canPreview&&labels?{'data-v4-zoom-label':''}:{}),...(lookAhead?{'data-v4-next-layer':n.kind}:{}),
          ...(labels?.side?{'data-v4-label-side':labels.side}:{}),
@@ -562,6 +618,12 @@ export async function mountNetworkV4(scope){
      replaceAttrs(item.dot,{cx:p.x,cy:p.y,r,class:'v4-dot'});
      if(item.title.textContent!==accessible)item.title.textContent=accessible;
      const extras=[];
+     if(stepMap&&isStepGroup(n))extras.push(['text',{x:p.x,y:p.y+4,class:'step-group-count','text-anchor':'middle'},String(n.members.length)]);
+     if(stepMap&&n.kind==='root')extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'A1']);
+     if(stepMap&&n.kind==='navigation'){
+       extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'Zugpilot']);
+       extras.push(['text',{x:p.x+13,y:p.y+16,class:'step-lane-caption',lang:'zh-Hans'},'火车试学']);
+     }
      if(labels){
        extras.push(['rect',{x:labels.x,y:labels.y,width:labels.w,height:labels.h,fill:'transparent'},'']);
        labels.lines.forEach(({text,zh},i)=>extras.push(['text',{x:labels.textX,y:labels.y+12+15*i,class:'v4-label'+(zh?' v4-zh':''),
@@ -586,12 +648,18 @@ export async function mountNetworkV4(scope){
    saved[mode]={frame:capture(),history:stack.slice(-24),list:listOpen};
    writeNetworkState(scope,{mode,views:saved});
  }
- function capture(){return {mode,focus:focusId,level,camera:{...camera},viewport:{...frame},layoutVersion:frameLayoutVersion(),packageSubtopicId,packageThemeId,groupKey,wholeBranch};}
+ function capture(){
+   const stepPreview=stepsOverview()&&previewReady()?
+     stepPreviewKey??nearStepGroup(stepPreviewAnchor??{x:frame.width/2,y:frame.height/2}):null;
+   return {mode,focus:focusId,level,camera:{...camera},viewport:{...frame},layoutVersion:frameLayoutVersion(),
+     packageSubtopicId,packageThemeId,groupKey,stepGroupKey,stepPreview,wholeBranch};
+ }
+
  function initialFit(){
    return geometry.completeCamera??initialNetworkFit(geometry,frame,{local:projection.local,center:geometry.positions.get(visualFocus()),level});
  }
  function activeGraphLens(){
-   if(stepsOverview())return stepOverviewLens(geometry,initialFit().z);
+   if(stepsOverview())return null;
    if(!projection.local)return null;
    return themeSpreadLens({mode,local:true,level,center:geometry.positions.get(visualFocus()),fitScale:initialFit().z,frame,complete:true});
  }
@@ -610,7 +678,7 @@ export async function mountNetworkV4(scope){
    const home=()=>{wholeBranch=projection.local;return fit;};
    if(snapshot){
      const same=snapshot.viewport?.width===frame.width&&snapshot.viewport?.height===frame.height;
-     if(snapshot.layoutVersion!==frameLayoutVersion()||adaptive&&!same){camera=home();return;}
+     if(snapshot.layoutVersion!==frameLayoutVersion()||(adaptive||stepsOverview())&&!same){camera=home();return;}
      const previousFit=!same&&(level===1||projection.local)&&snapshot.viewport?
        initialNetworkFit(geometry,snapshot.viewport,{local:projection.local,center,level}):null;
      const resized=previousFit?{...snapshot.camera,
@@ -638,7 +706,25 @@ export async function mountNetworkV4(scope){
  }
  function clearEdge(){hotEdge=null;edgeNote.hidden=true;edgeNote.replaceChildren();}
  function showEdge(edge,{keyboard=false}={}){
-   const a=index?.get(edge.a),b=index?.get(edge.b);if(cross.checked&&!isCrossEdge(edge)||!displayed(edge,a,b))return;
+   if(cross.checked&&!isCrossEdge(edge))return;
+   const a=index?.get(edge.a),b=index?.get(edge.b);
+   if(edge.originals){
+     const evidence=edge.originals.filter(e=>displayed(e,index.get(e.a),index.get(e.b)));
+     if(!evidence.length)return;
+     hotEdge=edge;edgeNote.hidden=false;edgeNote.replaceChildren();
+     const heading=dual(edgeNote,'h3',[evidence.length+' gebündelte Verbindungen',evidence.length+' 条合并显示的关联']);
+     const ul=add(edgeNote,'ul');
+     for(const e of evidence){
+       const li=add(ul,'li');li.dataset.stepSourceEdge=e.id;li.dataset.stepSourceDirection=e.direction??'';
+       button(li,title(index.get(e.a)),()=>focusNode(e.a));
+       li.append(document.createTextNode(isSequence(e)?' → ':' · '));
+       button(li,title(index.get(e.b)),()=>focusNode(e.b));
+       if(e.reason?.some(Boolean))dual(li,'small',e.reason);
+     }
+     if(keyboard){heading.tabIndex=-1;heading.focus();}
+     paint();return;
+   }
+   if(!displayed(edge,a,b))return;
    hotEdge=edge;edgeNote.hidden=false;edgeNote.replaceChildren();
    const heading=dual(edgeNote,'h3',edge.kind===SHARED_CONTEXT?['Gemeinsame Lerninhalte','共同学习内容']:['Verbindung','关联']);
    if(Array.isArray(edge.reason))dual(edgeNote,'p',edge.reason);
@@ -654,7 +740,7 @@ export async function mountNetworkV4(scope){
  function fillEdgePicker(section){
    const select=section.querySelector('[data-v4-edge-select]'),open=section.querySelector('[data-v4-edge-open]');
    const old=select.value;select.replaceChildren();
-   const rows=(projection?.edges??[]).filter(e=>(!cross.checked||isCrossEdge(e))&&displayed(e,index?.get(e.a),index?.get(e.b)));
+   const rows=(projection?.stepEvidence??projection?.edges??[]).filter(e=>(!cross.checked||isCrossEdge(e))&&displayed(e,index?.get(e.a),index?.get(e.b)));
    const prompt=add(select,'option','Verbindung wählen · 选择关联');prompt.value='';
    const labels=rows.map(e=>{
      const from=title(index.get(e.a)),to=title(index.get(e.b));
@@ -678,7 +764,7 @@ export async function mountNetworkV4(scope){
    const label=dual(section,'label',['Verbindung wählen','选择关联']);
    const select=add(label,'select');select.dataset.v4EdgeSelect='';
    const open=button(section,['Verbindung erklären','解释关联'],()=>{
-     const edge=projection?.edges.find(e=>e.id===select.value);
+     const edge=(projection?.stepEvidence??projection?.edges)?.find(e=>e.id===select.value);
      if(edge)showEdge(edge,{keyboard:true});
    },{'data-v4-edge-open':''});
    select.addEventListener('change',()=>{open.disabled=!select.value;});
@@ -690,7 +776,7 @@ export async function mountNetworkV4(scope){
    const current=index.get(focusId);
    const themeIds=projection.packageView?.from.themeIds??current?.themeIds??[];
    const chosen=mode==='themes'?themeIds.length===1?themeIds[0]:packageThemeId??'':
-     stepPickerGroup||(current?.stage?'stage:'+current.stage:'');
+     stepPickerGroup||((projection.stepGroup?.stage??current?.stage)?'stage:'+(projection.stepGroup?.stage??current.stage):'');
    group.replaceChildren();
    function opt(el,value,label){const o=add(el,'option',label);o.value=value;return o;}
    opt(group,'','Gesamtes Netz · 全部');
@@ -698,7 +784,8 @@ export async function mountNetworkV4(scope){
    if(mode==='steps')for(const [i,copy] of stages.entries())opt(group,'stage:'+(i+1),copy.join(' · '));
    if([...group.options].some(o=>o.value===chosen))group.value=chosen;
    const stage=mode==='steps'&&group.value.startsWith('stage:')?Number(group.value.slice(6)):null;
-   const candidates=stage?whole.nodes.filter(n=>n.stage===stage):projection.nodes.filter(n=>!projection.nextIds.has(n.id));
+   const candidates=projection.stepGroup&&!stepPickerGroup?projection.stepGroup.rows.map(({node})=>node):
+     stage?whole.nodes.filter(n=>n.stage===stage):projection.stepOverview?projection.available:projection.nodes.filter(n=>!projection.nextIds.has(n.id));
    picker.replaceChildren();opt(picker,'','Knoten auswählen · 选择节点');
    for(const n of candidates.filter(permit))opt(picker,n.id,title(n).filter(Boolean).join(' · '));
    if([...picker.options].some(o=>o.value===visualFocus()))picker.value=visualFocus();
@@ -708,7 +795,7 @@ export async function mountNetworkV4(scope){
    trail.replaceChildren();trail.hidden=!projection.local;
    if(trail.hidden)return;
    const list=add(trail,'ol');
-   const hasRoot=stack.some(f=>f.focus===rootFor());
+   const hasRoot=stack.some(f=>f.focus===rootFor()&&!f.stepGroupKey);
    const addCrumb=(copy,idx,callback)=>{
      const li=add(list,'li');
      return button(li,copy,callback,{'data-v4-trail-step':idx});
@@ -716,7 +803,8 @@ export async function mountNetworkV4(scope){
    if(!hasRoot)addCrumb(['A1'],'root',()=>{reset();focusPaintedNode();});
    stack.forEach((f,i)=>{
      const n=index.get(f.focus);if(!permit(n))return;
-     const group=f.groupKey?packageGroups(f.focus,contextualPackage(f.focus,f.packageSubtopicId))?.groups.find(g=>g.key===f.groupKey):null;
+     const group=f.stepGroupKey?stepGroups()?.byGroup.get(f.stepGroupKey):
+       f.groupKey?packageGroups(f.focus,contextualPackage(f.focus,f.packageSubtopicId))?.groups.find(g=>g.key===f.groupKey):null;
      addCrumb(title(group??n),i,()=>{
        nextFrame();
        restore({frame:f,history:stack.slice(0,i),list:listOpen});
@@ -731,6 +819,8 @@ export async function mountNetworkV4(scope){
  function paintPanels(){
    if(!allowed()||!projection)return;
    graph.dataset.viewMode=mode;graph.dataset.focusId=focusId;graph.dataset.level=String(level);
+   stepLegend.hidden=!projection.stepOverview;
+   if(projection.stepGroup)graph.dataset.stepGroup=projection.stepGroup.id;else delete graph.dataset.stepGroup;
    if(projection.packageView)graph.dataset.packageSubtopic=projection.packageView.from.id;
    else delete graph.dataset.packageSubtopic;
    if(projection.activeGroup)graph.dataset.v5Group=projection.activeGroup.id;
@@ -739,12 +829,17 @@ export async function mountNetworkV4(scope){
    paintTrail();
    status.replaceChildren();counts.replaceChildren();
    const n=index.get(focusId);
-   const stage=mode==='steps'&&n?.stage?stages[n.stage-1]:null;
+   const stage=mode==='steps'&&(projection.stepGroup?.stage??n?.stage)?stages[(projection.stepGroup?.stage??n.stage)-1]:null;
    const caption=stage??captions[level-1];
    dual(status,'span',projection.activeGroup?['Gruppe ·','分组']:[level+' · '+caption[0]+' ·',caption[1]]);
    if(projection.themeFocus){
      const count=owned(focusId).length;
      dual(counts,'small',[count+' Unterthemen',count+' 个子主题']).dataset.v4OwnedCount=String(count);
+   }
+   if(projection.stepOverview){
+     const total=projection.stepGroups.memberGroup.size;
+     dual(counts,'small',[total+' Lernschritte in '+projection.stepGroups.groups.length+' Gruppen',
+       total+' 个学习步骤，分为 '+projection.stepGroups.groups.length+' 组']).dataset.stepTotal=String(total);
    }
    if(projection.nextTotal){
      const shown=projection.nextIds.size, kind=mode==='steps'?['Lernschritte','学习步骤']:level===2?['Themenpakete','主题包']:['Kursinhalte','课程内容'];
@@ -754,7 +849,15 @@ export async function mountNetworkV4(scope){
    detail.replaceChildren();quick.replaceChildren();quick.hidden=true;
    note.replaceChildren();note.hidden=true;
    if(!permit(n))return;
-   const heading=dual(detail,'h2',title(projection.activeGroup??n));heading.tabIndex=-1;
+   const heading=dual(detail,'h2',title(projection.stepGroup??projection.activeGroup??n));heading.tabIndex=-1;
+   if(projection.stepGroup){
+     const {members,stage}=projection.stepGroup;
+     dual(detail,'p',[stages[stage-1][0]+' · '+members.length+' Lernschritte',stages[stage-1][1]+' · '+members.length+' 个学习步骤']);
+     button(detail,['Zur Lernschritt-Übersicht','返回学习步骤总览'],()=>{if(stack.length)back();else reset();focusPaintedNode();},{'data-step-group-parent':''});
+   }else if(projection.stepOverview){
+     const portal=projection.stepGroups.interfaceNodes.find(n=>n.kind==='navigation');
+     if(portal)makeLink(add(detail,'p'),portal,['Zugpilot öffnen','打开火车试学'])?.setAttribute('data-step-portal-link','');
+   }
    if(projection.activeGroup){
      dual(detail,'p',[projection.activeGroup.members.length+' Kursinhalte in dieser Gruppe',projection.activeGroup.members.length+' 项课程内容']);
      button(detail,['Zum Themenpaket','返回主题包'],()=>{
@@ -772,7 +875,7 @@ export async function mountNetworkV4(scope){
      },{'data-v5-show-individual':''});
    }
    const openLabel=n.kind==='root'?['A1-Lernweg öffnen','打开 A1 学习路径']:n.kind==='tool'?['Lernwerkzeug öffnen','打开学习工具']:['Lerninhalt öffnen','打开学习内容'];
-   const link=projection.activeGroup?null:makeLink(detail,n,openLabel,'open-step');if(link){link.dataset.v4Open=n.id;link.dataset.canonicalTarget=n.id;}
+   const link=projection.activeGroup||projection.stepGroup?null:makeLink(detail,n,openLabel,'open-step');if(link){link.dataset.v4Open=n.id;link.dataset.canonicalTarget=n.id;}
    if(link&&n.kind!=='root'){
      const fast=makeLink(quick,n,openLabel,'focus-open-step');if(fast){fast.dataset.v4QuickOpen=n.id;quick.hidden=false;}
    }
@@ -804,7 +907,7 @@ export async function mountNetworkV4(scope){
    const numberRelated=numberGroups.some(g=>g.ids.includes(n.id));
    const clockRelated=n.kind==='entry'&&/^(?:lernweg-tag-(08|09|10|14)|module-termine|special-m02-l02-clock-reveal)\//u.test(n.id)
      && /Uhrzeit|halb (acht|neun)|Zeit|Beginn/i.test(title(n)[0]);
-   if(n.kind==='root'||numberRelated||clockRelated){
+   if(!projection.stepGroup&&(n.kind==='root'||numberRelated||clockRelated)){
      const section=add(detail,'section');section.dataset.v4RelatedTools='';
      dual(section,'h3',['Verwandte Lernwerkzeuge','相关学习工具']);
      const tools=[{id:'tool:course-numbers',kind:'tool',href:'./#modul/zahlen',title:['Zahlen & Mengen','数字与数量']},
@@ -821,7 +924,7 @@ export async function mountNetworkV4(scope){
    }else if(n.status?.includes('source-reviewed-round2')){
      dual(detail,'p',['Geprüftes Beispiel; keine vollständige Paketfreigabe.','已核验示例；不代表整个主题包已审核。']);
    }
-   const peers=index.neighbors(n.id,opts).filter(row=>permit(row.node)&&displayed(row.edge,n,row.node));
+   const peers=(projection.stepGroup?[]:index.neighbors(n.id,opts)).filter(row=>permit(row.node)&&displayed(row.edge,n,row.node));
    const crossLinks=peers.filter(row=>projection.byId.has(row.node.id)&&row.edges.some(e=>isCrossEdge(e)&&displayed(e,n,row.node)));
    if(projection.themeFocus){
      const own=owned(n.id), ownIds=new Set(own.map(s=>s.id)), seen=new Map();
@@ -858,7 +961,7 @@ export async function mountNetworkV4(scope){
    if(listOpen){
      list.replaceChildren();const h=dual(list,'h3',projection.activeGroup?['In dieser Gruppe','当前分组']:projection.packageView?['In diesem Unterthema','当前子主题']:['Knoten in dieser Ansicht','此视图中的节点']);h.tabIndex=-1;
      const ul=add(list,'ul');
-     const all=projection.activeGroup?[...projection.available,projection.activeGroup]:
+     const all=projection.stepGroup?projection.stepGroup.rows.map(r=>r.node):projection.stepOverview?projection.available:projection.activeGroup?[...projection.available,projection.activeGroup]:
        projection.packageView?[...projection.groups,...projection.packageView.matching]:projection.themeFocus||mode==='themes'&&level===3?projection.available:
        projection.local?[n,...projection.groups,...peers.map(v=>v.node),...index.children(n.id,opts)]:projection.nodes;
      const seen=new Set();for(const a of all){if(!permit(a)||seen.has(a.id))continue;seen.add(a.id);const li=add(ul,'li');
@@ -885,11 +988,13 @@ export async function mountNetworkV4(scope){
  }
  function beginFocusMotion(handoff){
    if(!camera||!canAnimateThemeFocus(handoff,frame,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches))return false;
-   const world=geometry.positions.get(visualFocus()),{point,radius}=handoff;
+   const {point,radius,returning=false,trackId=visualFocus()}=handoff;
+   const world=geometry.positions.get(trackId);
    if(!world)return false;
    const final={...camera}, initialFrame={...frame}, started=performance.now();
-   const pose=progress=>themeFocusCameraAt({point,world,final,frame:initialFrame,progress});
-   const motion={raf:0,progress:0,radius};focusMotion=motion;
+   const lens=returning?activeGraphLens():null;
+   const pose=progress=>(returning?trackedBranchCameraAt:themeFocusCameraAt)({point,world,final,frame:initialFrame,progress,lens});
+   const motion={raf:0,progress:0,radius,trackId,returning};focusMotion=motion;
    graph.dataset.v4FocusTransition='';camera=pose(0);
    const tick=now=>{
      if(focusMotion!==motion)return;
@@ -908,15 +1013,17 @@ export async function mountNetworkV4(scope){
    const wanted=s?.focus??s?.frame?.focus;
    focusId=wanted&&permit(index.get(wanted))?wanted:rootFor();
    const v=s?.frame?.focus===focusId?s.frame:null;
-   level=focusId===rootFor()?1:v?.level??rank(index.get(focusId));
+   stepGroupKey=mode==='steps'&&focusId===rootFor()?stepGroups()?.byGroup.get(v?.stepGroupKey)?.id??null:null;
+   level=focusId===rootFor()?(stepGroupKey?2:1):v?.level??rank(index.get(focusId));
    packageSubtopicId=contextualPackage(focusId,v?.packageSubtopicId)?.from.id??null;
    packageThemeId=!packageSubtopicId&&packageChoices(focusId,v?.packageThemeId).length>1?v.packageThemeId:null;
    const groups=v?.groupKey?packageGroups(focusId,contextualPackage(focusId,packageSubtopicId)):null;
    groupKey=groups?.groups.find(g=>g.key===v.groupKey)?.key??null;
-   const staleGroup=Boolean(v?.groupKey&&!groupKey);
+   const staleGroup=Boolean(v?.groupKey&&!groupKey||v?.stepGroupKey&&!stepGroupKey);
    wholeBranch=!staleGroup&&v?.wholeBranch===true;
    stack=(s?.history??[]).filter(f=>f.mode===mode&&permit(index.get(f.focus))).slice(-24);
-   listOpen=Boolean(s?.list);group.value='';stepPickerGroup='';clearEdge();camera=null;
+   listOpen=Boolean(s?.list);group.value='';stepPickerGroup='';stepPreviewAnchor=null;stepHover=null;
+   stepPreviewKey=stepsOverview()&&stepGroups()?.byGroup.has(v?.stepPreview)?v.stepPreview:null;clearEdge();camera=null;
    update({reset:true,previous:!staleGroup&&v?.focus===focusId?v:null});if(write)save();
  }
  function focusPaintedNode({reveal=false,listOrigin=false}={}){
@@ -934,6 +1041,15 @@ export async function mountNetworkV4(scope){
    const currentRoot=rootFor();
    if(id===currentRoot){reset();if(reveal)focusPaintedNode({reveal});return;}
    const last=prior??(camera&&focusId?capture():null);
+   const stepVirtual=projection?.stepOverview&&projection.stepGroups.byGroup.get(id);
+   if(stepVirtual&&permit(stepVirtual)){
+     nextFrame();
+     if(last?.mode===mode)stack=[...stack,last].slice(-24);
+     stepGroupKey=stepVirtual.id;level=2;wholeBranch=false;clearEdge();camera=null;
+     update({reset:true});save();beginFocusMotion(handoff);
+     if(keyboard||reveal)focusPaintedNode({reveal});
+     return true;
+   }
    const virtual=projection?.groups.find(g=>g.id===id&&g.parentId===focusId&&permit(g));
    if(virtual){
      if(virtual.key===groupKey)return true;
@@ -960,9 +1076,9 @@ export async function mountNetworkV4(scope){
        if(keyboard||reveal)focusPaintedNode({reveal});
        return;
      }
-     if((focusId!==id||packageSubtopicId!==nextSubtopic||packageThemeId!==nextTheme||groupKey)&&last?.mode===mode)
+     if((focusId!==id||packageSubtopicId!==nextSubtopic||packageThemeId!==nextTheme||groupKey||stepGroupKey)&&last?.mode===mode)
        stack=[...stack,last].slice(-24);
-     packageSubtopicId=nextSubtopic;packageThemeId=nextTheme;groupKey=null;wholeBranch=false;
+     packageSubtopicId=nextSubtopic;packageThemeId=nextTheme;groupKey=null;stepGroupKey=null;wholeBranch=false;
      focusId=id;level=rank(target);stepPickerGroup='';clearEdge();camera=null;
      update({reset:true});save();beginFocusMotion(handoff);
      if(keyboard||reveal)focusPaintedNode({reveal});
@@ -977,11 +1093,18 @@ export async function mountNetworkV4(scope){
      if(ok&&ticket===frameToken&&focusId===n.id&&allowed()&&hrefFor(index.get(n.id))===url)location.assign(url);
    });
  }
- function back(){
+ function back({trackFocus=false}={}){
    if(!allowed()||!camera||!geometry)return;
+   const trackId=trackFocus?visualFocus():null,world=trackId&&geometry.positions.get(trackId);
+   const lens=world?activeGraphLens():null;
+   const point=world?toScreen(lens?lens.forward(world,camera.z):world,camera,frame):null;
    stopFocusMotion();nextFrame();
    const f=stack.pop();
-   if(f){restore({frame:f,history:stack,list:listOpen});return;}
+   if(f){
+     restore({frame:f,history:stack,list:listOpen});
+     if(point)beginFocusMotion({point,trackId,radius:8,returning:true});
+     return;
+   }
    wholeBranch=false;camera=zoomCamera(camera,1/1.28,{x:frame.width/2,y:frame.height/2},frame,geometry.bounds,activeGraphLens());paint();save();
  }
  function zoomOut(){
@@ -1014,6 +1137,7 @@ export async function mountNetworkV4(scope){
  function zoom(factor,point={x:frame.width/2,y:frame.height/2},allowHit=true){
    if(!allowed()||!camera||!geometry)return;
    stopFocusMotion();
+   if(stepsOverview()){stepPreviewAnchor=point;stepPreviewKey=null;}
    if(factor>1&&allowHit){
      const hit=pinchHit(point);
      if(hit&&hit!==visualFocus()){void focusNode(hit,{fromGraph:true});return;}
@@ -1023,6 +1147,7 @@ export async function mountNetworkV4(scope){
  const hitAt=p=>hitNetworkTarget(drawn,p);
  function pinchContext(point){
    const hit=hitAt(point),labelled=Boolean(drawn.get(hit)?.label),local=projection?.local;
+   if(stepsOverview()&&hit&&isStepGroup(sceneNode(hit)))return {hit,mode,local,previewReady:previewReady(),labelled:false,lookAhead:true};
    const thematicGhost=Boolean(mode==='themes'&&hit&&(projection?.nextIds.has(hit)||projection?.groupedEntries.has(hit)||
      !local&&index.get(hit)?.kind==='subtopic'));
    const lookAhead=thematicGhost||projection?.nextIds.has(hit)||Boolean(mode==='themes'&&local&&hit&&hit!==visualFocus()&&!labelled);
@@ -1033,7 +1158,6 @@ export async function mountNetworkV4(scope){
    // Keep the separate precision Ctrl+wheel shortcut on already named dots.
    return c.lookAhead&&c.labelled&&c.previewReady?c.hit:pinchFocusCandidate(c);
  }
- const freeZoom=()=>Boolean(camera&&geometry&&projection&&camera.z>1.14*initialFit().z);
  function pt(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -1044,7 +1168,8 @@ export async function mountNetworkV4(scope){
    if(activePointers.size===1)gesture={start:p,original:capture(),hit:hitAt(p),edge:e.target.closest('[data-edge-id]')?.dataset.edgeId,moved:false,pinch:false};
    else{
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
-     Object.assign(gesture,{pinch:true,target:pinchContext(center),overview:!projection.local,freeZoom:freeZoom(),initial:distance,distance,center,ratio:1});
+     Object.assign(gesture,{pinch:true,target:pinchContext(center),
+       branchFit:projection.local&&stack.length?initialFit().z:null,initial:distance,distance,center,ratio:1});
    }
    try{svg.setPointerCapture(e.pointerId);}catch{/* synthetic input or pointer ended */}
  });
@@ -1055,14 +1180,13 @@ export async function mountNetworkV4(scope){
      wholeBranch=false;
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
      const lens=activeGraphLens(),factor=distance/gesture.distance;
-     if(lens)camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens);
-     else {
-       camera=panCamera(camera,{x:center.x-gesture.center.x,y:center.y-gesture.center.y},frame,geometry.bounds);
-       camera=zoomCamera(camera,factor,center,frame,geometry.bounds);
-     }
+     if(stepsOverview()){stepPreviewAnchor=center;stepPreviewKey=null;}
+     const minZoom=gesture.branchFit?gesture.branchFit*PINCH_BACK_FLOOR:Infinity;
+     camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens,minZoom);
      Object.assign(gesture,{center,distance,ratio:distance/gesture.initial,moved:true});paint();
    }else if(!gesture.pinch&&(gesture.moved||dist(p,gesture.start)>5)){
      const origin=gesture.moved?was:gesture.start;gesture.moved=true;wholeBranch=false;
+     if(stepsOverview()){stepPreviewAnchor=null;stepPreviewKey=null;}
      camera=panCamera(camera,{x:p.x-origin.x,y:p.y-origin.y},frame,cameraBounds(camera));paint();
    }
  });
@@ -1077,17 +1201,17 @@ export async function mountNetworkV4(scope){
    if(action.pinch){
      const target=completedPinchTarget(action);
      if(target&&target!==visualFocus()){
-       const world=action.target.thematicGhost?geometry.positions.get(target):null,lens=activeGraphLens();
+       const world=action.target.thematicGhost||stepsOverview()?geometry.positions.get(target):null,lens=activeGraphLens();
        const handoff=world?{point:toScreen(lens?lens.forward(world,camera.z):world,camera,frame),radius:3.5}:null;
        void focusNode(target,{prior:action.original,fromGraph:true,handoff});
-     }else if(!action.overview&&!action.freeZoom&&action.ratio<=.82&&stack.length)back();else save();
+     }else if(stack.length&&completedPinchBack(action,camera.z))back({trackFocus:true});else save();
    }else if(!action.moved&&action.hit&&hitAt(pt(e))===action.hit){
      const n=sceneNode(action.hit);
      if(n&&(projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)))void focusNode(n.id,{prior:action.original,fromGraph:true});
      else if(n&&(action.hit!==visualFocus()||isLeaf(n)))void activateNode(n,{prior:action.original});
      else save();
    }else if(!action.moved&&action.edge){
-     const edge=projection.edges.find(v=>v.id===action.edge);if(edge)showEdge(edge);
+     const edge=projection.edges.find(v=>v.id===action.edge)??projection.stepEvidence?.find(v=>v.id===action.edge);if(edge)showEdge(edge);
    }else save();
  }
  // Delegate keyed marks; repainting never reattaches listeners.
@@ -1099,7 +1223,7 @@ export async function mountNetworkV4(scope){
      else void activateNode(n,{keyboard:true});
    }else{
      const id=e.target.closest('[data-edge-id]')?.dataset.edgeId;
-     const edge=projection.edges.find(row=>row.id===id);if(edge)showEdge(edge);
+     const edge=projection.edges.find(row=>row.id===id)??projection.stepEvidence?.find(row=>row.id===id);if(edge)showEdge(edge);
    }
  });
  svg.addEventListener('keydown',e=>{
@@ -1120,6 +1244,17 @@ export async function mountNetworkV4(scope){
      e.preventDefault();listOpen=false;paintPanels();listToggle.focus({preventScroll:true});save();
    }
  });
+ svg.addEventListener('pointerover',e=>{
+   if(!stepsOverview()||e.pointerType==='touch')return;
+   const next=e.target.closest('[data-step-group-node]')?.dataset.stepGroupNode??null;
+   if(next!==stepHover){stepHover=next;paint();}
+ });
+ svg.addEventListener('focusin',e=>{
+   if(!stepsOverview())return;
+   const next=e.target.closest('[data-step-group-node]')?.dataset.stepGroupNode??null;
+   if(next!==stepHover){stepHover=next;paint();}
+ });
+ svg.addEventListener('pointerleave',()=>{if(stepHover){stepHover=null;paint();}});
  svg.addEventListener('pointerup',e=>finish(e));
  for(const t of ['pointercancel','lostpointercapture'])svg.addEventListener(t,e=>finish(e,true));
  svg.addEventListener('wheel',e=>{if(!allowed()||!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY<0?1.18:1/1.18,pt(e));},{passive:false});
@@ -1220,7 +1355,7 @@ export async function mountNetworkV4(scope){
    if(allowed())return;
    stopFocusMotion();
    ++frameToken;++searchToken;loadAbort.abort();activePointers.clear();gesture=null;
-   branchTools.hidden=true;trail.hidden=true;trail.replaceChildren();svg.replaceChildren();svgLayers=null;detail.replaceChildren();quick.replaceChildren();results.replaceChildren();note.replaceChildren();edgeNote.replaceChildren();list.replaceChildren();loadStatus.replaceChildren();
+   branchTools.hidden=true;trail.hidden=true;trail.replaceChildren();svg.replaceChildren();svgLayers=null;stepLegend.hidden=true;detail.replaceChildren();quick.replaceChildren();results.replaceChildren();note.replaceChildren();edgeNote.replaceChildren();list.replaceChildren();loadStatus.replaceChildren();
  });
  document.fonts?.ready.then(()=>{
    textWidths.clear();if(!allowed()||!geometry||!camera)return;

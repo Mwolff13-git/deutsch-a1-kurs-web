@@ -192,6 +192,15 @@ export function completedPinchTarget(action){
  return action?.pinch&&!action.cancelled&&action.ratio>=1.18?
    pinchFocusCandidate({...action.target,ratio:action.ratio}):null;
 }
+// Compare to the level's fit, not to the size of a single gesture. Smaller
+// contractions can accumulate. A genuine contraction at release excludes
+// translation, pointing and the last few pixels of touch jitter.
+export const PINCH_BACK_SCALE=.65;
+export const PINCH_BACK_FLOOR=.60;
+export function completedPinchBack(action,zoom){
+ return Boolean(action?.pinch&&!action.cancelled&&action.ratio<=.98&&
+   action.branchFit>0&&zoom<=action.branchFit*PINCH_BACK_SCALE);
+}
 export function canAnimateThemeFocus(handoff,frame,reducedMotion=false){
  const p=handoff?.point;
  return !reducedMotion&&Boolean(p&&p.x>=0&&p.y>=0&&p.x<=frame.width&&p.y<=frame.height);
@@ -208,6 +217,17 @@ export function themeFocusCameraAt({point,world,final,frame,progress}){
  const p=focusHandoffProgress(progress),z=final.z*1.36**(1-p);
  const target={x:point.x+(frame.width/2-point.x)*p,y:point.y+(frame.height/2-point.y)*p};
  return {x:world.x-(target.x-frame.width/2)/z,y:world.y-(target.y-frame.height/2)/z,z};
+}
+
+// Anchor the outgoing node at its old pixel, then let it travel to its
+// actual (possibly off-centre) seat in the restored scene and camera.
+export function trackedBranchCameraAt({point,world,final,frame,progress,lens}){
+ if(progress>=1)return final;
+ const p=focusHandoffProgress(progress),z=final.z*1.16**(1-p);
+ const position=scale=>lens?lens.forward(world,scale):world;
+ const destination=toScreen(position(final.z),final,frame),pivot=position(z);
+ const target={x:point.x+(destination.x-point.x)*p,y:point.y+(destination.y-point.y)*p};
+ return {x:pivot.x-(target.x-frame.width/2)/z,y:pivot.y-(target.y-frame.height/2)/z,z};
 }
 
 // A package connection never authorizes an unrelated entry. For the original
