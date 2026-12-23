@@ -457,9 +457,8 @@ try {
     const groups=await ev(`${$$('[data-step-group-node]')}.map(n=>[n.dataset.stepGroupNode,+n.dataset.stepMemberCount]).sort()`);
     assert.deepEqual(groups,stepOverview.groups.map(g=>[g.id,g.members.length]).sort());
     assert.equal(groups.reduce((n,[,count])=>n+count,0),113);
-    assert.equal(await ev(`${$$(nodesSelector+'[data-node-kind=skill]')}.length`),0);
-    assert.ok(await ev(`${$$('[data-step-lane-head]')}.length===5&&
-       ${$$('[data-step-lane-head]')}.every(e=>e.querySelector('[lang=zh-Hans]'))`));
+    assert.equal(await ev(`${$(nodesSelector+'[data-v4-next-layer]')}.length`),113);
+    assert.ok(await ev(`${$('[data-step-group-node]')}.length===10&&${$('[data-step-group-node]')}.every(e=>e.querySelector('.step-competence-label[lang=zh-Hans]'))`));
     const height=await ev(`${svg}.getBoundingClientRect().height`);
     assert.ok(bands[0][1]>=0&&bands.at(-1)[1]+bands.at(-1)[2]<=height,'last stage clipped at '+width);
     assert.ok(await allMarkersInFrame(),'group marker clipped at '+width);
@@ -743,61 +742,53 @@ try {
 
   for(const width of [320,390]){
     await setWidth(width);await switchMode('steps');await reset();await settle();
-    const initial=await capture();
-    const group='sgrp:2:grammar', selected=stepOverview.byGroup.get(group);
-    assert.ok(selected.members.length>1);
+    const initial=await capture(), group='sgrp:2:knowledge', selected=stepOverview.byGroup.get(group);
+    assert.equal(selected.members.length,27);
+    const bandSizes=()=>ev(`${$$('[data-v4-stage-band]')}.map(e=>+e.dataset.bandHeight)`);
+    const before=await bandSizes();
     const bundle=stepOverview.bundles.find(b=>b.originals.length>1);
     await ev(`${$('#graph [data-edge-id='+Q(bundle.id)+']')}.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}))`);
     assert.deepEqual(await ev(`${$$('[data-step-source-edge]')}.map(e=>[e.dataset.stepSourceEdge,e.dataset.stepSourceDirection])`),
       bundle.originals.map(e=>[e.id,e.direction]));
     await ev(`${node(group)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
-    await eventually(`${graph}.dataset.stepGroup===${Q(group)}&&${node(group)}?.getAttribute('aria-pressed')==='true'`,'group did not open from keyboard');
-    assert.equal(await ev(level),2);
-    assert.equal(await ev(`${$$('#selection [data-v4-open]')}.length`),0,'group invented an exercise href');
-    await click('#zoom-courses');
-    assert.deepEqual(await ev(`${$$('#zoom-course [data-v4-list-node]')}.map(n=>n.dataset.v4ListNode).sort()`),[...selected.members].sort());
-    await click('#zoom-courses');await settle();
-    await click('[data-v4-trail-step="0"]');await eventually(`${level}===1`,'group Back did not restore overview');await settle();
-    assert.equal(await capture(),initial,'group Back changed exact overview');
-
-    if(width===390){
-      // A valid group may have no surviving history (old or trimmed session).
-      // Reload the real app from that state; its named return button still
-      // needs to open the overview rather than only shrink the group map.
-      await ev(`${node(group)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
-      await eventually(`${graph}.dataset.stepGroup===${Q(group)}`,'group did not reopen');
-      await ev(`(()=>{const key='a1-kurs-lernnetz-v4:all',state=JSON.parse(sessionStorage.getItem(key));state.views.steps.history=[];sessionStorage.setItem(key,JSON.stringify(state));})()`);
-      await openV4('all');
-      await eventually(`${graph}.dataset.stepGroup===${Q(group)}`,'valid saved group without history not restored');
-      await click('[data-step-group-parent]');
-      await eventually(`${level}===1&&!${graph}.dataset.stepGroup`,'group return without history changed only camera zoom');
-      await settle();
-      assert.equal(await capture(),initial,'group return without history did not reset overview');
-    }
-
-    await scrollGraph();
+    await eventually(`${graph}.dataset.stepFieldStage==='2'&&${node(group)}?.getAttribute('aria-pressed')==='true'`,'group did not magnify its field from keyboard');
+    assert.equal(await ev(level),1);
+    const large=await bandSizes();
+    assert.ok(large[1]>before[1]&&large.every((h,i)=>i===1||h<before[i]));
+    assert.equal(await ev(`${$$(nodesSelector+'[data-v4-next-layer]')}.length`),113);
+    await ev(`${node(group)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
+    await eventually(`${graph}.dataset.stepFieldStage==='0'`,'group did not collapse its field');
+    assert.equal(await capture(),initial,'field toggle changed exact overview');
+    // Pinch inside blue band, retaining all field markers and global root.
+    await ev(`${node(group)}.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})`);
     const target=await geometry(group);
     const skills=nodesSelector+'[data-v4-next-layer]';
     const labels=skills+'[data-v4-zoom-label]';
-    await pinch(target.x,target.y,'x',16,28,async()=>{
-      await eventually(`${$$(labels)}.some(g=>g.querySelector('[lang=zh-Hans]'))`,'optical pinch did not progressively reveal bilingual member labels');
-      assert.equal(await ev(level),1,'while-held optical pinch unexpectedly changed level');
+    await pinch(target.x,target.y,'x',14,45,async()=>{
+      await eventually(`${graph}.dataset.stepFieldStage==='2'`,'blue band did not magnify during gesture');
+      assert.equal(await ev(level),1,'while-held field pinch changed level');
     });
-    assert.equal(await ev(level),1,'ordinary group pinch navigated after release');
-    const previews=await renderedIds(skills);
-    assert.ok(previews.length&&previews.every(id=>selected.members.includes(id)),'zoom revealed a different group');
+    const expanded=await bandSizes();
+    assert.ok(expanded[1]>before[1]&&expanded.every((h,i)=>i===1||h<before[i]));
+    assert.equal(await ev(level),1,'field pinch navigated after release');
+    assert.equal((await renderedIds(skills)).length,113);
+    assert.ok(await ev(`${$$(labels)}.length>0&&${$$(labels)}.every(g=>g.dataset.v4Stage==='2'&&g.dataset.v4LabelSide==='above'&&!!g.querySelector('[lang=zh-Hans]'))`),'expanded field did not reveal safe bilingual labels');
     const original=await capture();
-    const exact=await chooseExactPoint(skills,{reading:true});
-    assert.ok(exact,'no exact original step point at '+width);
-    await pinch(exact.x,exact.y,exact.axis,10,36);
-    await eventually(`${focus}===${Q(exact.id)}&&${level}>1`,'strong exact pinch failed to jump directly to the individual step');
+    const exact={id:selected.members[0]};
+    await ev(`${node(exact.id)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
+    await eventually(`${focus}===${Q(exact.id)}&&${level}>1`,'canonical small point did not open exact learning step');
     const direct=[...new Set([...overview.edges,...relations.edges].flatMap(e=>e.pilotOnly?[]:
       e.a===exact.id?[e.b]:e.b===exact.id?[e.a]:[]))].filter(id=>nodes.has(id)).sort();
     await eventually(`!${graph}.hasAttribute('data-v4-focus-transition')&&JSON.stringify(${$$(nodesSelector+':not([data-v4-next-layer])')}.map(n=>n.dataset.networkNode).filter(id=>id!==${Q(exact.id)}).sort())===${Q(JSON.stringify(direct))}`,
       'step focus did not paint exact existing direct neighbors');
     assert.ok(await allMarkersInFrame(),'step focus clipped a marker on the complete map');
     await click('[data-v4-trail-step="0"]');await eventually(`${level}===1`,'Back from step focus missed overview');await settle();
-    assert.equal(await capture(),original,'Back from step focus changed exact zoomed overview and member preview');
+    assert.equal(await capture(),original,'Back from step focus changed expanded field');
+    await ev(`${node(group)}.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})`);
+    const contraction=await geometry(group);
+    await pinch(contraction.x,contraction.y,'x',45,14);
+    await eventually(`${graph}.dataset.stepFieldStage==='0'`,'contraction did not restore compact bands');
+    assert.equal(await capture(),initial,'pinch contraction changed exact initial arrangement');
     await queryResult('grundlagen-wochentage','grundlagen-wochentage');await settle();
     const stepPreview=nodesSelector+'[data-v4-next-layer]';
     const known=await renderedIds(stepPreview);
@@ -813,7 +804,7 @@ try {
     assert.deepEqual(await renderedIds(stepPreview),known,'optical zoom changed preview IDs');
 
   }
-  report('320/390px: five separate ordered step bands, camera-only weak pinch, progressive non-overlapping labels and direct exact focus/Back');
+  report('320/390px: five ordered step bands and 113 canonical dots, local field pinch, bilingual labels, exact step focus/Back');
 
   {
     const camera=mode=>ev(`JSON.parse(sessionStorage.getItem('a1-kurs-lernnetz-v4:all')).views[${Q(mode)}].frame.camera`);
@@ -825,13 +816,13 @@ try {
       await shrinkBranch('sub:person:personal-contact','t:person',(await camera('themes')).z,themeCamera);
       await shrinkBranch('t:person','a1-root',themeCamera.z,overviewCamera,{steps:3});
       await switchMode('steps');await reset();await settle();
-      const group='sgrp:1:words';
+      const group='sgrp:1:knowledge';
       await ev(`${node(group)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
-      await eventually(`${graph}.dataset.stepGroup===${Q(group)}&&${node(group)}?.getAttribute('aria-pressed')==='true'`,'group was not painted');
+      await eventually(`${graph}.dataset.stepFieldStage==='1'&&${node(group)}?.getAttribute('aria-pressed')==='true'`,'field was not magnified');
       const groupCamera=await camera('steps'),root=await ev(focus);
       await select('grundlagen-wochentage');const stepFit=await camera('steps');
       await shrinkBranch('grundlagen-wochentage',root,stepFit.z,groupCamera,{steps:3});
-      assert.equal(await ev(`${graph}.dataset.stepGroup`),group,'Back skipped the actual group frame');
+      assert.equal(await ev(`${graph}.dataset.stepFieldStage`),'1','Back skipped the magnified field');
     }
     await switchMode('themes');await reset();await select('t:person');
     const wheel=delta=>ev(`${svg}.dispatchEvent(new WheelEvent('wheel',{deltaY:${delta},ctrlKey:true,clientX:${svg}.getBoundingClientRect().left+140,clientY:${svg}.getBoundingClientRect().top+140,cancelable:true}))`);
@@ -1041,33 +1032,15 @@ try {
     await eventually(active(traced),'approved crosslink not visible: '+key);
     await eventually(active('[data-v4-neighbor="'+edge.b+'"]'),'crosslink neighbor absent: '+key);
   }
-  // Find two genuinely ambiguous hit circles, not just two visible labels.
-  // Zoom the overview out if needed to make an overlap reproducible.
-  await switchMode('steps');await reset();await scrollGraph();
-  const candidate=`(()=>{
-    const s=${svg}.getBoundingClientRect(),p=${$$(nodesSelector)}.flatMap(n=>{
-      const c=n.querySelector('circle');if(!c)return [];
-      const r=c.getBoundingClientRect();return [{x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,r:r.width/2}];
-    });
-    for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){
-      const a=p[i],b=p[j],x=(a.x+b.x)/2,y=(a.y+b.y)/2;
-      const d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(d>1&&d<2*Math.min(a.r,b.r)-1&&x>Math.max(0,s.left)+44&&x<Math.min(innerWidth,s.right)-44
-        &&y>Math.max(0,s.top)+5&&y<Math.min(innerHeight,s.bottom)-5&&
-        !p.some(c=>Math.hypot(c.x-x,c.y-y)<d/2-0.5))return {x,y};
-    }
-    return null;
-  })()`;
-  let overlap=await ev(candidate);
-  for(let i=0;i<5&&!overlap;i++){await click('#zoom-out');overlap=await ev(candidate);}
-  assert.ok(overlap,'no reproducible ambiguous two-node pinch geometry in crowded steps overview');
-  const ambiguousFocus=await ev(focus);
-  const stateKey='a1-kurs-lernnetz-v4:pilot';
-  const zoom=()=>ev(`JSON.parse(sessionStorage.getItem(${Q(stateKey)})).views.steps.frame.camera.z`);
-  const z0=await zoom();
-  await pinch(overlap.x,overlap.y,'x',13,39);
-  assert.equal(await ev(focus),ambiguousFocus,'ambiguous pinch silently picked a different node');
-  assert.ok(await zoom()>z0,'synthetic overlapping two-touch gesture did not scale');
+  // Pilot also magnifies a field without choosing a canonical point.
+  await switchMode('steps');await reset();await settle();
+  const candidate=await ev(`${$$('[data-step-group-node]')}.find(e=>e.dataset.v4Stage==='2')?.dataset.networkNode`);
+  assert.ok(candidate);
+  await ev(`${node(candidate)}.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})`);
+  const fieldPoint=await geometry(candidate),rootStep=await ev(focus);
+  await pinch(fieldPoint.x,fieldPoint.y,'x',13,39);
+  assert.equal(await ev(focus),rootStep,'field pinch silently chose a canonical point');
+  assert.equal(await ev(`${graph}.dataset.stepFieldStage`),'2');
   await switchMode('themes');
   report('pilot exact camera-back / blank+ambiguous pinch / canonical 2→3→4 path / both approved crosslinks / focus after resize+reload / optional list');
 

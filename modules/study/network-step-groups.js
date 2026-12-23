@@ -7,11 +7,28 @@ export const STEP_LANES=Object.freeze([
  ['reading','Lesen','阅读'],
  ['response','Schreiben & Antworten','写作与应答']
 ].map(([id,de,zh],i)=>Object.freeze({id,number:i+1,title:Object.freeze([de,zh])})));
-const laneById=new Map(STEP_LANES.map(l=>[l.id,l]));
+export const STEP_COMPETENCIES=Object.freeze([
+ ['knowledge','Sprachwissen','语言知识'],
+ ['comprehension','Sprachverständnis','语言理解'],
+ ['application','Sprachanwendung','语言运用']
+].map(([id,de,zh],i)=>Object.freeze({id,number:i+1,title:Object.freeze([de,zh])})));
+const competenceByLane=new Map([['words',0],['grammar',0],['listening',1],['reading',1],['response',2]]
+ .map(([lane,i])=>[lane,STEP_COMPETENCIES[i]]));
+export const STEP_FIELD_MAX=5;
+export const normalizeStepField=field=>Number.isInteger(field?.stage)&&field.stage>=1&&field.stage<=5&&
+ Number.isFinite(field?.scale)&&field.scale>1?{stage:field.stage,scale:Math.min(STEP_FIELD_MAX,field.scale)}:null;
+export function changeStepField(current,stage,factor){
+ const prior=normalizeStepField(current);
+ if(!Number.isInteger(stage)||stage<1||stage>5||!Number.isFinite(factor)||factor<=0)return prior;
+ if(factor<1&&prior?.stage!==stage)return prior;
+ const scale=(prior?.stage===stage?prior.scale:1)*factor;
+ return normalizeStepField({stage,scale:scale<1.015?1:scale});
+}
+export const stepFieldAt=(geometry,point)=>geometry?.bands.find(b=>point&&point.y>=b.minY&&point.y<=b.maxY)?.stage??null;
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 const ranked=n=>Number.isInteger(n.stage)&&n.stage>=1&&n.stage<=5&&
  (n.kind==='skill'||n.kind==='entry'&&n.stage===5);
-export const stepGroupsKey=/^sgrp:[1-5]:(?:words|grammar|listening|reading|response)$/;
+export const stepGroupsKey=/^sgrp:[1-5]:(?:knowledge|comprehension|application|words|grammar|listening|reading|response)$/;
 export const isStepGroup=n=>n?.kind==='step-group';
 
 /** Pure display derivation of permitted canonical nodes and relations. */
@@ -21,13 +38,13 @@ export function buildStepGroups(raw,{permit=()=>true,edgeAllowed=()=>true,regist
  const grouped=new Map(),memberGroup=new Map(),interfaceNodes=[],unassigned=[];
  for(const n of nodes){
    if(!ranked(n)){interfaceNodes.push(n);continue;}
-   const [laneId,family]=register[n.id]??[],lane=laneById.get(laneId);
+   const [laneId,family]=register[n.id]??[],lane=competenceByLane.get(laneId);
    // Missing classification stays individually reachable, never silently
    // classified or included in a misleading group count.
    if(!lane||!family){unassigned.push(n);continue;}
    const key='sgrp:'+n.stage+':'+lane.id;
    const group=grouped.get(key)??{id:key,key,kind:'step-group',stage:n.stage,lane,parentId:raw.rootId,title:lane.title,rows:[],internal:[]};
-   group.rows.push({node:n,family});grouped.set(key,group);memberGroup.set(n.id,key);
+   group.rows.push({node:n,family,laneId});grouped.set(key,group);memberGroup.set(n.id,key);
  }
  const groups=[...grouped.values()].sort((a,b)=>a.stage-b.stage||a.lane.number-b.lane.number);
  for(const g of groups){
@@ -50,28 +67,54 @@ export function buildStepGroups(raw,{permit=()=>true,edgeAllowed=()=>true,regist
  return {groups,byGroup,memberGroup,interfaceNodes,unassigned,exact,navigational,bundles:[...bundles.values()]};
 }
 
-/** Compact layout in CSS-pixel world units. The opening camera is 1:1. */
-export function layoutStepGroups(grouped,frame){
- const {width,height}=frame, positions=new Map();
- const bands=[];
- const margin=6,top=66,gap=7,bandHeight=Math.max(1,(height-top-margin-4*gap)/5);
- const gridMargin=Math.max(18,width*.07),spacing=(width-2*gridMargin)/5;
- for(let i=0;i<5;i++){const minY=top+i*(bandHeight+gap);bands.push({stage:i+1,minY,maxY:minY+bandHeight,headingEndY:minY+23});}
- for(const g of grouped.groups){
-   const p={x:gridMargin+(g.lane.number-.5)*spacing,y:bands[g.stage-1].minY+bandHeight*.68};
-   positions.set(g.id,p);
-   // Per-group partial preview is seated deterministically by curricular
-   // family. Old positions don't change when another lens is revealed.
-   g.rows.forEach(({node},i)=>{
-     const a=-Math.PI/2+i*2.399963229728653;
-     const r=28+14*Math.sqrt(i);
-     positions.set(node.id,{x:p.x+r*Math.cos(a),y:p.y+r*Math.sin(a)});
-   });
+/** Field-local overview. All canonical points are seated in deterministic
+ * cells, and the five bands retain their order at every zoom. Expanding one
+ * band redistributes available space, not the global graph camera. */
+export function layoutStepGroups(grouped,frame,field=null){
+ const {width,height}=frame,positions=new Map(),bands=[],groupCells=new Map(),dotRadii=new Map();
+ const active=normalizeStepField(field),strength=active?(1-1/active.scale)/(1-1/STEP_FIELD_MAX):0;
+ const top=36,margin=6,gap=7,side=9,usable=Math.max(1,width-side*2);
+ const rowsByStage=Array.from({length:5},(_,i)=>grouped.groups.filter(g=>g.stage===i+1));
+ // In the compact view grid cells retain a reserved bilingual caption, a
+ // large group point, and one or more rows of canonical dots below it.
+ const records=rowsByStage.map(groups=>groups.map((g,i)=>{
+   const cellWidth=usable/Math.max(1,groups.length),x=side+cellWidth*(i+.5);
+   const cols=Math.max(1,Math.min(g.rows.length,Math.ceil(Math.sqrt(g.rows.length*1.65)),
+     Math.max(1,Math.floor((cellWidth-12)/16))));
+   return {g,x,cellWidth,cols,rows:Math.ceil(g.rows.length/cols)};
+ }));
+ const minima=records.map(rows=>Math.max(88,...rows.map(r=>88+Math.max(0,r.rows-1)*10)));
+ const extent=Math.max(1,height-top-margin-gap*4),totalMin=minima.reduce((a,b)=>a+b,0);
+ const spare=Math.max(0,extent-totalMin),compress=Math.min(1,extent/totalMin);
+ let y=top;
+ for(let i=0;i<5;i++){
+   const selected=active?.stage===i+1;
+   const extra=spare*((1-strength)/5+(selected?strength:0));
+   const h=minima[i]*compress+extra;
+   const band={stage:i+1,minY:y,maxY:y+h,headingEndY:y+19*compress};
+   bands.push(band);
+   for(const {g,x,cellWidth,cols,rows} of records[i]){
+     const a=selected?strength:0;
+     const p={x,y:y+66*compress};
+     positions.set(g.id,p);dotRadii.set(g.id,10.5*compress);
+     groupCells.set(g.id,{x:x-cellWidth/2,w:cellWidth,y:band.minY,h});
+     const memberTop=y+84*compress;
+     const maxX=cols>1?Math.max(0,(cellWidth-18)/(cols-1)):0;
+     const compactX=Math.min(maxX,10),dx=compactX+(maxX-compactX)*a;
+     const compactY=10*compress,availableY=Math.max(0,band.maxY-6*compress-memberTop);
+     const maxY=rows>1?availableY/(rows-1):0,dy=rows>1?Math.min(compactY,maxY)+(maxY-Math.min(compactY,maxY))*a:0;
+     g.rows.forEach(({node},j)=>{
+       const row=Math.floor(j/cols),col=j%cols,count=Math.min(cols,g.rows.length-row*cols);
+       positions.set(node.id,{x:x+(col-(count-1)/2)*dx,y:memberTop+row*dy});
+       dotRadii.set(node.id,(2.7+1.5*a)*compress);
+     });
+   }
+   y+=h+gap;
  }
  const portal=grouped.interfaceNodes.find(n=>n.kind==='navigation');
  const root=grouped.interfaceNodes.find(n=>n.kind==='root');
- if(root)positions.set(root.id,{x:width*.27,y:19});
- if(portal)positions.set(portal.id,{x:width*.64,y:19});
+ if(root)positions.set(root.id,{x:width*.25,y:16});
+ if(portal)positions.set(portal.id,{x:width*.61,y:16});
  const bounds={minX:0,minY:0,maxX:width,maxY:height};
- return {positions,bands,bounds,columns:STEP_LANES.map(l=>gridMargin+(l.number-.5)*spacing),columnY:45,completeCamera:{x:width/2,y:height/2,z:1}};
+ return {positions,bands,bounds,groupCells,dotRadii,field:active,completeCamera:{x:width/2,y:height/2,z:1}};
 }

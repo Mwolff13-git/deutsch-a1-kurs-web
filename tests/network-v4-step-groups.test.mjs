@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createV4Index} from '../modules/study/network-v4-data.js';
-import {buildStepGroups,layoutStepGroups,STEP_LANES} from '../modules/study/network-step-groups.js';
+import {buildStepGroups,layoutStepGroups,STEP_COMPETENCIES,stepFieldAt,changeStepField} from '../modules/study/network-step-groups.js';
 import {stepGroupRegister} from '../modules/study/network-step-register.js';
 import {cleanNetworkFrame} from '../modules/study/network-v4-session.js';
 import {stepOverviewBands} from '../modules/study/network-v4-presentation.js';
@@ -21,6 +21,8 @@ test('audited step lanes cover precisely the 113 canonical ranked nodes, with no
  assert.deepEqual([1,2,3,4,5].map(s=>g.groups.filter(gr=>gr.stage===s).reduce((n,gr)=>n+gr.members.length,0)),[10,30,42,28,3]);
  assert.deepEqual(g.interfaceNodes.map(n=>n.id).sort(),['a1-root','unterwegs-zugpilot']);
  assert.equal(g.unassigned.length,0);
+ assert.deepEqual(g.groups.map(gr=>[gr.id,gr.members.length]),[['sgrp:1:knowledge',10],['sgrp:2:knowledge',27],['sgrp:2:comprehension',3],['sgrp:3:knowledge',2],['sgrp:3:comprehension',29],['sgrp:3:application',11],['sgrp:4:comprehension',19],['sgrp:4:application',9],['sgrp:5:comprehension',2],['sgrp:5:application',1]]);
+ assert.equal(STEP_COMPETENCIES.length,3);
  assert.ok(g.groups.every(group=>group.members.length&&group.title[0]&&group.title[1]&&!group.href&&!group.progressId&&!index.get(group.id)));
  assert.equal(stepGroupRegister['zug-gleiswechsel-lesen'][0],'reading');
  assert.equal(stepGroupRegister['zug-gleiswechsel-hoeren'][0],'listening');
@@ -49,30 +51,54 @@ test('all 164 exact permitted source relations reconciled once, preserving type,
  assert.equal(raw.nodes.length,115);
 });
 
-test('five complete positively separated bands and stable columns fit small viewports',()=>{
- for(const width of [286,320,390,1280]){
-   const frame={width,height:width<=390?384:592};
-   const geo=layoutStepGroups(g,frame);
-   const bands=stepOverviewBands(geo,geo.completeCamera,frame);
-   assert.equal(bands.length,5);
-   assert.ok(bands.every((b,i)=>b.header&&b.rect.y>=0&&b.rect.y+b.rect.h<=frame.height&&
-      (!i||b.rect.y-bands[i-1].rect.y-bands[i-1].rect.h>=6)));
-   const x=STEP_LANES.map((l,i)=>geo.columns[i]);
-   assert.ok(x.every((p,i)=>i===0||p-x[i-1]>=44));
-   for(const gr of g.groups){
-     const p=geo.positions.get(gr.id);
-     assert.equal(p.x,x[gr.lane.number-1]);
-     assert.ok(p.x>=22&&p.x<=width-22&&p.y>=22&&p.y<=frame.height-22);
+test('all five bands and all 113 individual canonical dots fit, local field spreads monotonically',()=>{
+ for(const width of [286,320,390,768,1280]){
+   const frame={width,height:width<=390?704:832};
+   const base=layoutStepGroups(g,frame);
+   const len=(geo,stage)=>geo.bands[stage-1].maxY-geo.bands[stage-1].minY;
+   for(const stage of [1,2,3,4,5]){
+     let prior=base;
+     for(const scale of [1,1.6,2.4,3.5,5]){
+       const geo=layoutStepGroups(g,frame,{stage,scale}),bands=stepOverviewBands(geo,geo.completeCamera,frame);
+       assert.equal(bands.length,5);
+       assert.ok(bands.every((b,i)=>b.header&&b.rect.y>=0&&b.rect.y+b.rect.h<=frame.height&&
+          (!i||b.rect.y-bands[i-1].rect.y-bands[i-1].rect.h>=6)));
+       assert.equal(geo.positions.size,125);
+       for(const gr of g.groups){
+         const p=geo.positions.get(gr.id),band=geo.bands[gr.stage-1],r=geo.dotRadii.get(gr.id);
+         assert.ok(p.x-r>=0&&p.x+r<=width&&p.y-r>=band.minY&&p.y+r<=band.maxY);
+         for(const id of gr.members){
+           const d=geo.positions.get(id),mark=geo.dotRadii.get(id);
+           assert.ok(d.x-mark>=0&&d.x+mark<=width&&d.y-mark>band.minY&&d.y+mark<band.maxY, id);
+         }
+       }
+       const points=[...geo.dotRadii].map(([id,r])=>({id,r,...geo.positions.get(id)}));
+       for(let i=0;i<points.length;i++)for(let j=0;j<i;j++){
+         const a=points[i],b=points[j];
+         assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=a.r+b.r, a.id+' / '+b.id+' '+width+' '+stage+' '+scale);
+       }
+       assert.ok(len(geo,stage)>=len(prior,stage)-1e-6);
+       assert.ok(geo.bands.every((b,i)=>b.stage===stage||len(geo,b.stage)<=len(base,b.stage)+1e-6));
+       assert.equal(stepFieldAt(geo,{x:width/2,y:(geo.bands[stage-1].minY+geo.bands[stage-1].maxY)/2}),stage);
+       prior=geo;
+     }
+     const start=changeStepField(null,stage,2),finish=changeStepField(start,stage,.5);
+     assert.deepEqual(layoutStepGroups(g,frame,finish),base);
    }
  }
 });
 
-test('virtual groups are isolated to the steps root and overview preview is distinct from selection',()=>{
- const frame={mode:'steps',focus:'a1-root',level:2,camera:{x:0,y:0,z:1},viewport:{width:320,height:380}};
- assert.equal(cleanNetworkFrame({...frame,stepGroupKey:'sgrp:3:reading'}).stepGroupKey,'sgrp:3:reading');
- for(const patch of [{mode:'themes'},{focus:'grundlagen-name'},{level:1},{stepGroupKey:'sgrp:6:reading'},{stepGroupKey:'sgrp:3:unknown'}]){
-   assert.equal(cleanNetworkFrame({...frame,stepGroupKey:'sgrp:3:reading',...patch}).stepGroupKey,undefined);
+test('step field is persistent only on the steps root, and legacy group views migrate without another level',()=>{
+ const frame={mode:'steps',focus:'a1-root',level:1,camera:{x:0,y:0,z:1},viewport:{width:320,height:704}};
+ assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:3}}).stepField,{stage:2,scale:3});
+ assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:99}}).stepField,{stage:2,scale:5});
+ const legacy=cleanNetworkFrame({...frame,level:2,stepGroupKey:'sgrp:3:reading'});
+ assert.equal(legacy.level,1);
+ assert.deepEqual(legacy.stepField,{stage:3,scale:2.5});
+ for(const patch of [{mode:'themes'},{focus:'grundlagen-name'},{level:2},{stepField:{stage:6,scale:2}},{stepField:{stage:2,scale:NaN}},{stepField:{stage:2,scale:1}}]){
+   assert.equal(cleanNetworkFrame({...frame,stepField:{stage:3,scale:2},...patch}).stepField,undefined);
  }
- assert.equal(cleanNetworkFrame({...frame,stepPreview:'sgrp:3:reading'}).stepPreview,undefined);
- assert.equal(cleanNetworkFrame({...frame,level:1,stepPreview:'sgrp:3:reading'}).stepPreview,'sgrp:3:reading');
+ assert.equal(changeStepField({stage:2,scale:2},2,.5),null);
+ assert.deepEqual(changeStepField({stage:2,scale:2},3,.5),{stage:2,scale:2});
+ assert.deepEqual(changeStepField({stage:2,scale:2},3,2),{stage:3,scale:2});
 });
