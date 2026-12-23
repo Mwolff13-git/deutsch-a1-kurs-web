@@ -66,14 +66,14 @@ export function panCamera(cam, deltaPx, frame, bounds) {
   return constrainCamera({x:cam.x-deltaPx.x/cam.z,y:cam.y-deltaPx.y/cam.z,z:cam.z},frame,bounds);
 }
 
-export function changeCamera(cam, factor, before, after, frame, bounds, lens = null) {
+export function changeCamera(cam, factor, before, after, frame, bounds, lens = null, minZoom = Infinity) {
   checkedCamera(cam);
   if (!Number.isFinite(factor) || factor <= 0
       || ![before?.x,before?.y,after?.x,after?.y].every(Number.isFinite)) return cam;
   const {width,height} = checkedFrame(frame);
   const sample = fromScreen(before,cam,frame);
   const world = lens ? lens.inverse(sample,cam.z) : sample;
-  const min = Math.min(cam.z,fitCamera(bounds,frame).z/2);
+  const min = Math.min(cam.z,fitCamera(bounds,frame).z/2,minZoom);
   const z = clamp(cam.z*factor,Math.max(MIN_SCALE,min),Math.max(MAX_SCALE,cam.z));
   const pivot = lens ? lens.forward(world,z) : world;
   // The fit/minimum zoom use the fixed world bounds. Only panning limits

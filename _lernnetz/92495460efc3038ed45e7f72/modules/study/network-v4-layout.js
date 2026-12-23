@@ -1,5 +1,6 @@
 // Network V4: presentation geometry only. No routes, progress, or topic inference here.
 import {fitCamera} from './network-v4-camera.js';
+import {completeBranchFit} from './network-v4-presentation.js';
 
 export const NETWORK_LAYOUT = Object.freeze({
   reserve:90, anchorMinRadius:218, nodeGap:16, bandGap:26, rowGap:36, stageGap:42,
@@ -361,12 +362,21 @@ function stepLayout(graph,rootId,focusId) {
 // markers stay the same size in CSS pixels. An otherwise valid preceding row
 // can therefore obscure the selected bilingual title on a narrow screen.
 // Move all preceding ranks equally, only as far as needed at the final fit.
-function reserveStepFocusLabel(positions,byId,focusId,frame,labelBoxes) {
+function reserveStepFocusLabel(positions,byId,focusId,frame,labelBoxes,completeFit) {
   const label=labelBoxes?.get(focusId);
   if(!(positive(label?.h)&&positive(frame?.width)&&positive(frame?.height)))return;
   const above=[...positions].filter(([,p])=>p.y<0);
   if(!above.length)return;
   const separation=Math.min(...above.map(([,p])=>-p.y));
+  if(completeFit){
+    const center=positions.get(focusId),fit=completeBranchFit(positions,center,frame);
+    const minimum=label.h+20,room=frame.height/2-18;
+    if(separation*fit.z>=minimum||room<=minimum)return;
+    const upper=Math.max(...above.map(([,p])=>-p.y));
+    const delta=Math.max(0,minimum/fit.z-separation,(minimum*upper-room*separation)/(room-minimum));
+    for(const [id,p] of above)positions.set(id,{x:p.x,y:p.y-delta});
+    return;
+  }
   const bounds=boundsOf(positions,byId),padding=42;
   // Focus circle (8), title gap (4), preceding marker (6), and 2px clearance.
   const minimum=label.h+20;
@@ -409,7 +419,7 @@ function boundsOf(positions,byId) {
 // Optional node width/height/radius are world-unit envelopes incl. measured labels.
 // Call with the stable full overview scope once; visibility changes don't run layout.
 // For a local layout pass an explicitly selected subset and exact focus id.
-export function layoutGraph({mode,rootId,nodes,edges,focusId=null,local=false,previewIds=new Set(),stepColumns=8,frame,labelBoxes}) {
+export function layoutGraph({mode,rootId,nodes,edges,focusId=null,local=false,previewIds=new Set(),stepColumns=8,frame,labelBoxes,completeFit=false}) {
   if (mode!=='themes' && mode!=='steps') throw TypeError('Invalid network layout mode');
   if(mode==='themes'&&local&&previewIds.size){
     const primary=input(nodes.filter(n=>!previewIds.has(n.id)),edges);
@@ -429,6 +439,6 @@ export function layoutGraph({mode,rootId,nodes,edges,focusId=null,local=false,pr
     return {positions,bounds,bands};
   }
   const positions=mode==='themes' ? themeLayout(graph,rootId,focusId,local) : stepLayout(graph,rootId,focusId);
-  if(mode==='steps'&&local)reserveStepFocusLabel(positions,graph.byId,focusId,frame,labelBoxes);
+  if(mode==='steps'&&local)reserveStepFocusLabel(positions,graph.byId,focusId,frame,labelBoxes,completeFit);
   return {positions,bounds:boundsOf(positions,graph.byId)};
 }

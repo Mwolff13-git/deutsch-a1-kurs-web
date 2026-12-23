@@ -175,9 +175,11 @@ function settleCohorts(cohorts,validatedLinks,ownerOf,root,bridges=[]) {
  }
 }
 
-function clusterLayout(nodes,edges,baseline,focusId,frame,previewIds,labelBoxes,parents,grouped) {
+function clusterLayout(nodes,edges,baseline,focusId,frame,previewIds,labelBoxes,parents,grouped,compactPreviews=false) {
  const sorted=[...nodes].sort(byOrder), links=edges.filter(eligible).sort((a,b)=>cmp(a.a,b.a)||cmp(a.b,b.b)||cmp(a.kind??'',b.kind??''));
- const shapes=new Map(sorted.map(n=>[n.id,footprint(n,frame,labelBoxes,focusId,previewIds)]));
+ const shapes=new Map(sorted.map(n=>[n.id,compactPreviews&&previewIds.has(n.id)
+   ? {minX:-10,maxX:10,minY:-10,maxY:10}
+   : footprint(n,frame,labelBoxes,focusId,previewIds)]));
  const byId=new Map(sorted.map(n=>[n.id,n]));
  const primary=sorted.filter(n=>!previewIds.has(n.id)&&!grouped.has(n.id));
  const primaryIds=new Set(primary.map(n=>n.id));
@@ -281,7 +283,7 @@ function readingCamera(g,frame,focusId,focusLabel) {
  * Exact measured title boxes are optional for deterministic non-DOM tests.
  */
 export function layoutV5Graph(args) {
- const {mode,local,nodes,edges,focusId,frame,level=3,labelBoxes,previewIds=new Set(),parentIdsByChild,nextEdgeIds}=args;
+ const {mode,local,nodes,edges,focusId,frame,level=3,labelBoxes,previewIds=new Set(),parentIdsByChild,nextEdgeIds,completeFit=false}=args;
  const base=layoutGraph(args);
  if(mode!=='themes'||!local||!frame||!finitePositive(frame.width)||!finitePositive(frame.height)||!base.positions.has(focusId))return base;
  const center=base.positions.get(focusId);
@@ -293,11 +295,11 @@ export function layoutV5Graph(args) {
  const byId=new Map(nodes.map(n=>[n.id,n]));
  const grouped=new Set(nodes.filter(n=>n.id!==focusId&&groupParents(n,parents,byId).some(id=>id!==focusId)).map(n=>n.id));
  if(!grouped.size&&!isDense(baseline))return {...base,density:{adaptive:false,baseline}};
- const dense=clusterLayout(nodes,edges,base,focusId,frame,previewIds,labelBoxes,parents,grouped);
+ const dense=clusterLayout(nodes,edges,base,focusId,frame,previewIds,labelBoxes,parents,grouped,completeFit);
  const measuredFocus=labelBoxes?.get(focusId);
  const focusLabel=finitePositive(measuredFocus?.w)&&finitePositive(measuredFocus?.h)?
   measuredFocus:labelSize(byId.get(focusId),frame,labelBoxes,focusId);
- const homeCamera=readingCamera(dense,frame,focusId,focusLabel),wholeCamera=fitCamera(dense.bounds,frame,22);
+ const wholeCamera=fitCamera(dense.bounds,frame,22),homeCamera=completeFit?wholeCamera:readingCamera(dense,frame,focusId,focusLabel);
  const current=measureThemeDensity({nodes,positions:dense.positions,camera:homeCamera,frame,previewIds,labelBoxes,focusId});
  return {positions:dense.positions,bounds:dense.bounds,primaryBounds:dense.primaryBounds,homeCamera,wholeCamera,
   density:{adaptive:true,baseline,current},previewParents:dense.parents};

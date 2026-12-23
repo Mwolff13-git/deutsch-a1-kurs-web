@@ -3,7 +3,7 @@ import {createV4Index} from './network-v4-data.js';
 import {stepOverviewColumns} from './network-v4-layout.js';
 import {layoutV5Graph} from './network-v5-layout.js';
 import {createV5GroupIndex} from './network-v5-groups.js';
-import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,showStepOverviewEdge,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
+import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,showStepOverviewEdge,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
 import {toScreen,panCamera,zoomCamera,focusCamera,changeCamera} from './network-v4-camera.js';
 import {stepOverviewLens,themeSpreadLens} from './network-v4-perspective.js';
 import {canUseNetwork,canOpenNetworkTarget,canShowNetworkConnection} from './exam-network-policy.js';
@@ -449,8 +449,8 @@ export async function mountNetworkV4(scope){
      const p=toScreen(lens?lens.forward(world,camera.z):world,camera,frame);
      const tilt=lens?.marker&&n.stage?lens.marker(world.y,camera.z):1;
      const ghost=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)||!projection.local&&n.kind!=='root'&&n.kind!=='theme';
-     const r=(n.id===visual&&focusMotion?focusMotion.radius+(8-focusMotion.radius)*focusMotion.progress:
-       n.id===visual?8:ghost?3.5:6)*tilt;
+     const base=n.id===visual?8:ghost?3.5:6;
+     const r=(n.id===focusMotion?.trackId?focusMotion.radius+(base-focusMotion.radius)*focusMotion.progress:base)*tilt;
      return Number.isFinite(p.x)&&Number.isFinite(p.y)?[{...p,n,r,ghost}]:[];
    });
    const stepMap=stepsOverview(), zoomPreview=previewReady(), labelRects=[];
@@ -546,7 +546,7 @@ export async function mountNetworkV4(scope){
      rows.push({id:n.id,p,n,ghost,r,hit,labels,accessible,result,selected,
        attrs:{'data-network-node':n.id,'data-node-kind':n.kind,role:'button',tabindex:!onscreen.has(n.id)||ghost&&!labels?'-1':'0',
          ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[])].join(' · '),'aria-pressed':selected,class:ghost?'v4-ghost':'',
-         style:'--v4-color:'+color(n),...(n.stage?{'data-v4-stage':n.stage}:{}),
+         style:'--v4-color:'+color(n),...(focusMotion?.returning&&focusMotion.trackId===n.id?{'data-v4-back-track':''}:{}),...(n.stage?{'data-v4-stage':n.stage}:{}),
          ...(n.kind==='group'?{'data-v5-group-node':n.key}:{}),
          ...(ownedCount==null?{}:{'data-v4-owned-count':ownedCount}),
          ...(canPreview&&labels?{'data-v4-zoom-label':''}:{}),...(lookAhead?{'data-v4-next-layer':n.kind}:{}),
@@ -885,11 +885,13 @@ export async function mountNetworkV4(scope){
  }
  function beginFocusMotion(handoff){
    if(!camera||!canAnimateThemeFocus(handoff,frame,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches))return false;
-   const world=geometry.positions.get(visualFocus()),{point,radius}=handoff;
+   const {point,radius,returning=false,trackId=visualFocus()}=handoff;
+   const world=geometry.positions.get(trackId);
    if(!world)return false;
    const final={...camera}, initialFrame={...frame}, started=performance.now();
-   const pose=progress=>themeFocusCameraAt({point,world,final,frame:initialFrame,progress});
-   const motion={raf:0,progress:0,radius};focusMotion=motion;
+   const lens=returning?activeGraphLens():null;
+   const pose=progress=>(returning?trackedBranchCameraAt:themeFocusCameraAt)({point,world,final,frame:initialFrame,progress,lens});
+   const motion={raf:0,progress:0,radius,trackId,returning};focusMotion=motion;
    graph.dataset.v4FocusTransition='';camera=pose(0);
    const tick=now=>{
      if(focusMotion!==motion)return;
@@ -977,11 +979,18 @@ export async function mountNetworkV4(scope){
      if(ok&&ticket===frameToken&&focusId===n.id&&allowed()&&hrefFor(index.get(n.id))===url)location.assign(url);
    });
  }
- function back(){
+ function back({trackFocus=false}={}){
    if(!allowed()||!camera||!geometry)return;
+   const trackId=trackFocus?visualFocus():null,world=trackId&&geometry.positions.get(trackId);
+   const lens=world?activeGraphLens():null;
+   const point=world?toScreen(lens?lens.forward(world,camera.z):world,camera,frame):null;
    stopFocusMotion();nextFrame();
    const f=stack.pop();
-   if(f){restore({frame:f,history:stack,list:listOpen});return;}
+   if(f){
+     restore({frame:f,history:stack,list:listOpen});
+     if(point)beginFocusMotion({point,trackId,radius:8,returning:true});
+     return;
+   }
    wholeBranch=false;camera=zoomCamera(camera,1/1.28,{x:frame.width/2,y:frame.height/2},frame,geometry.bounds,activeGraphLens());paint();save();
  }
  function zoomOut(){
@@ -1033,7 +1042,6 @@ export async function mountNetworkV4(scope){
    // Keep the separate precision Ctrl+wheel shortcut on already named dots.
    return c.lookAhead&&c.labelled&&c.previewReady?c.hit:pinchFocusCandidate(c);
  }
- const freeZoom=()=>Boolean(camera&&geometry&&projection&&camera.z>1.14*initialFit().z);
  function pt(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -1044,7 +1052,8 @@ export async function mountNetworkV4(scope){
    if(activePointers.size===1)gesture={start:p,original:capture(),hit:hitAt(p),edge:e.target.closest('[data-edge-id]')?.dataset.edgeId,moved:false,pinch:false};
    else{
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
-     Object.assign(gesture,{pinch:true,target:pinchContext(center),overview:!projection.local,freeZoom:freeZoom(),initial:distance,distance,center,ratio:1});
+     Object.assign(gesture,{pinch:true,target:pinchContext(center),
+       branchFit:projection.local&&stack.length?initialFit().z:null,initial:distance,distance,center,ratio:1});
    }
    try{svg.setPointerCapture(e.pointerId);}catch{/* synthetic input or pointer ended */}
  });
@@ -1055,11 +1064,8 @@ export async function mountNetworkV4(scope){
      wholeBranch=false;
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
      const lens=activeGraphLens(),factor=distance/gesture.distance;
-     if(lens)camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens);
-     else {
-       camera=panCamera(camera,{x:center.x-gesture.center.x,y:center.y-gesture.center.y},frame,geometry.bounds);
-       camera=zoomCamera(camera,factor,center,frame,geometry.bounds);
-     }
+     const minZoom=gesture.branchFit?gesture.branchFit*PINCH_BACK_FLOOR:Infinity;
+     camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens,minZoom);
      Object.assign(gesture,{center,distance,ratio:distance/gesture.initial,moved:true});paint();
    }else if(!gesture.pinch&&(gesture.moved||dist(p,gesture.start)>5)){
      const origin=gesture.moved?was:gesture.start;gesture.moved=true;wholeBranch=false;
@@ -1080,7 +1086,7 @@ export async function mountNetworkV4(scope){
        const world=action.target.thematicGhost?geometry.positions.get(target):null,lens=activeGraphLens();
        const handoff=world?{point:toScreen(lens?lens.forward(world,camera.z):world,camera,frame),radius:3.5}:null;
        void focusNode(target,{prior:action.original,fromGraph:true,handoff});
-     }else if(!action.overview&&!action.freeZoom&&action.ratio<=.82&&stack.length)back();else save();
+     }else if(stack.length&&completedPinchBack(action,camera.z))back({trackFocus:true});else save();
    }else if(!action.moved&&action.hit&&hitAt(pt(e))===action.hit){
      const n=sceneNode(action.hit);
      if(n&&(projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)))void focusNode(n.id,{prior:action.original,fromGraph:true});

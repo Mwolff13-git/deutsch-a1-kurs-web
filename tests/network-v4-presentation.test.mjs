@@ -6,7 +6,7 @@ import {toScreen,fromScreen,focusCamera,zoomCamera,pinchCamera,panCamera} from '
 import {stepOverviewLens,STEP_DEPTH_FADE,themeSpreadLens} from '../modules/study/network-v4-perspective.js';
 import {createV4Index} from '../modules/study/network-v4-data.js';
 import {layoutV5Graph} from "../modules/study/network-v5-layout.js";
-import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,showStepOverviewEdge,chooseAboveLabelBox,reserveThemeOverviewLabels,overlapArea,themeFocusCameraAt,THEME_LAYER_PINCH,completedPinchTarget,canAnimateThemeFocus} from '../modules/study/network-v4-presentation.js';
+import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,showStepOverviewEdge,chooseAboveLabelBox,reserveThemeOverviewLabels,overlapArea,themeFocusCameraAt,THEME_LAYER_PINCH,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR} from '../modules/study/network-v4-presentation.js';
 
 const doc=name=>JSON.parse(fs.readFileSync(new URL('../inhalte/lernen/network-v4/'+name+'.json',import.meta.url)));
 const overview=doc('overview'),catalog=doc('catalog'),relations=doc('relations');
@@ -358,6 +358,34 @@ test('theme view handoff starts on the outgoing pixel, then centers at a common 
      if(screenTrace)for(const [i,p] of trace.entries())assert.ok(Math.hypot(p.x-screenTrace[i].x,p.y-screenTrace[i].y)<1e-9);
      screenTrace=trace;
    }
+ }
+});
+
+test('touch Back grants a scale-relative optical buffer across successive small contractions',()=>{
+ const fit=.8, action={pinch:true,branchFit:fit,ratio:.85};
+ assert.equal(completedPinchBack(action,fit*.85),false);
+ assert.equal(completedPinchBack(action,fit*.85**2),false);
+ assert.equal(completedPinchBack(action,fit*.85**3),true);
+ assert.equal(completedPinchBack({...action,ratio:.55},fit*PINCH_BACK_FLOOR),true);
+ assert.equal(completedPinchBack({...action,ratio:.991},fit*PINCH_BACK_FLOOR),false);
+ assert.equal(completedPinchBack({...action,cancelled:true},fit*PINCH_BACK_FLOOR),false);
+ assert.equal(completedPinchBack({...action,branchFit:null},fit*PINCH_BACK_FLOOR),false);
+ assert.equal(completedPinchBack({...action,ratio:1.2},fit*PINCH_BACK_FLOOR),false);
+});
+
+test('pinch Back keeps the former node at its exact pixel, then moves it to its restored off-centre seat',()=>{
+ for(const width of [320,390]){
+  const frame={width,height:420},world={x:67,y:32},point={x:92,y:135},final={x:2,y:1,z:.8};
+  const lens=themeSpreadLens({mode:'themes',local:true,level:2,center:{x:0,y:0},fitScale:.7,frame,complete:true});
+  const template={point,world,final,frame,lens};
+  const trace=[0,.25,.5,.75,1].map(progress=>{
+   const cam=trackedBranchCameraAt({...template,progress});
+   return toScreen(lens.forward(world,cam.z),cam,frame);
+  });
+  assert.ok(Math.hypot(trace[0].x-point.x,trace[0].y-point.y)<1e-8);
+  assert.deepEqual(trackedBranchCameraAt({...template,progress:1}),final);
+  assert.deepEqual(trace.at(-1),toScreen(lens.forward(world,final.z),final,frame));
+  assert.ok(trace[0].x<trace[1].x&&trace[1].x<trace[2].x&&trace[2].x<trace[3].x&&trace[3].x<trace[4].x);
  }
 });
 

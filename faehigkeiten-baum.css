@@ -533,6 +533,7 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] [data-v4-zoom-label] .v4-dot{opacity:.88}
 #graph[data-network-v4] .v4-hot-edge{stroke-width:3}
 #graph[data-network-v4] .v4-ghost .v4-dot{opacity:.55}
+#graph[data-network-v4] [data-v4-back-track] .v4-dot{opacity:1;stroke:#fff;stroke-width:2}
 #graph[data-network-v4] [data-v4-load]:empty{display:none}
 #graph[data-network-v4] .v4-preview-scope{font-size:.8rem;color:#b5c2cb}
 @media(max-width:420px){#graph[data-network-v4] .v4-label{font-size:12px}#graph[data-network-v4] .v4-zh{font-size:11px}}

@@ -533,6 +533,7 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] [data-v4-zoom-label] .v4-dot{opacity:.88}
 #graph[data-network-v4] .v4-hot-edge{stroke-width:3}
 #graph[data-network-v4] .v4-ghost .v4-dot{opacity:.55}
+#graph[data-network-v4] [data-v4-back-track] .v4-dot{opacity:1;stroke:#fff;stroke-width:2}
 #graph[data-network-v4] [data-v4-load]:empty{display:none}
 #graph[data-network-v4] .v4-preview-scope{font-size:.8rem;color:#b5c2cb}
 @media(max-width:420px){#graph[data-network-v4] .v4-label{font-size:12px}#graph[data-network-v4] .v4-zh{font-size:11px}}
@@ -558,3 +559,12 @@ svg:active{cursor:grabbing}
 [data-v4-edge-picker]>summary{min-height:44px;padding:.55rem 0;cursor:pointer}
 [data-v4-edge-picker] label,[data-v4-edge-picker] select{display:block;max-width:100%;min-width:0}
 [data-v4-edge-picker] select{width:100%;margin-block:.35rem}
+
+/* History reflects the actual path, including contextual plan branches. */
+.v4-trail{max-width:100%;margin:.35rem 0}
+.v4-trail[hidden]{display:none}
+.v4-trail ol{display:flex;align-items:center;gap:.3rem .45rem;list-style:none;margin:0;padding:0 .1rem;overflow-x:auto}
+.v4-trail li{display:flex;flex:none;align-items:center;gap:.45rem;min-width:0;max-width:min(16rem,74vw)}
+.v4-trail li+li::before{content:"›";color:#a8b9ca}
+.v4-trail button{margin:0;padding:.4rem .55rem;min-height:44px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.v4-trail [aria-current]{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

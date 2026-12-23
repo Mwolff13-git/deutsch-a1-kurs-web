@@ -215,6 +215,47 @@ try {
     await whileHeld();
     await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   }
+  async function shrinkBranch(fromId, toId, fromScale, expectedCamera, {steps=1}={}) {
+    const stored=mode=>`JSON.parse(sessionStorage.getItem('a1-kurs-lernnetz-v4:all')).views[${Q(mode)}]`;
+    const cameraState=stored(await ev(mode));
+    const scale=cameraState+'.frame.camera.z';
+    await scrollGraph();
+    // Contractions start at the viewport centre, never a random neighbour.
+    const touch=await ev(`(()=>{const r=${svg}.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+    const oldLevel=await ev(level), history=await ev(cameraState+'.history.length');
+    if(steps===3)for(let i=1;i<3;i++){
+      await pinch(touch.x,touch.y,'x',40,34);
+      assert.equal(await ev(focus),fromId,'small contraction left the current node');
+      const optical=await ev(scale);
+      assert.ok(Math.abs(optical/fromScale-.85**i)<.025,'small contractions did not accumulate optically');
+    }
+    await pinch(touch.x,touch.y,'x',40,steps===3?34:23,async()=>{
+      assert.equal(await ev(focus),fromId,'Back occurred before both fingers were released');
+      await settle();
+      // Record the actual old point on each rendered transition frame. A
+      // mutation observer samples even if CDP scheduling misses the first RAF.
+      await ev(`(()=>{
+        const s=${svg}, id=${Q(fromId)};
+        const point=()=>{const c=${node(fromId)}?.querySelector('.v4-dot');return c?[Number(c.getAttribute('cx')),Number(c.getAttribute('cy'))]:null;};
+        window.testBackTrace={start:point(),samples:[]};
+        const observer=new MutationObserver(()=>{
+          if(!s.querySelector('[data-v4-back-track]'))return;
+          window.testBackTrace.samples.push(point());
+        });
+        observer.observe(s,{attributes:true,subtree:true,childList:true});
+        window.testBackTraceStop=()=>observer.disconnect();
+      })()`);
+    });
+    await eventually(`${focus}===${Q(toId)}`,'decisive pinch did not restore previous focus');
+    await eventually(`!${graph}.hasAttribute('data-v4-focus-transition')`,'pinch Back animation did not settle');
+    await settle();
+    assert.equal(await ev(cameraState+'.history.length'),history-1,'pinch moved back more than one actual history frame');
+    assert.deepEqual(await ev(cameraState+'.frame.camera'),expectedCamera,'pinch drifted off the exact prior frame');
+    const trace=await ev('window.testBackTraceStop();window.testBackTrace');
+    assert.ok(trace.start&&trace.samples.length>0&&trace.samples.every(Boolean),'previous node was not visibly tracked');
+    assert.ok(Math.hypot(trace.start[0]-trace.samples[0][0],trace.start[1]-trace.samples[0][1])<4,'previous node jumped on the first Back frame');
+    if(oldLevel>2&&toId==='t:person')assert.equal(await ev(level),2,'deeper pinch skipped the actual parent level');
+  }
   const assertTouchOnGraph=(p,r)=>ev(`[0,-${r},${r}].every(amount=>
     ${svg}.contains(document.elementFromPoint(${p.x}+(${Q(p.axis)}==='x'?amount:0),
       ${p.y}+(${Q(p.axis)}==='y'?amount:0))))`).then(ok=>assert.ok(ok,'CDP pinch target or finger would miss SVG: '+p.id));
@@ -765,6 +806,33 @@ try {
 
   }
   report('320/390px: five separate ordered step bands, camera-only weak pinch, progressive non-overlapping labels and direct exact focus/Back');
+
+  {
+    const camera=mode=>ev(`JSON.parse(sessionStorage.getItem('a1-kurs-lernnetz-v4:all')).views[${Q(mode)}].frame.camera`);
+    for(const width of [320,390]){
+      await setWidth(width);await switchMode('themes');await reset();await settle();
+      const overviewCamera=await camera('themes');
+      await select('t:person');const themeCamera=await camera('themes');
+      await select('sub:person:personal-contact');
+      await shrinkBranch('sub:person:personal-contact','t:person',(await camera('themes')).z,themeCamera);
+      await shrinkBranch('t:person','a1-root',themeCamera.z,overviewCamera,{steps:3});
+      await switchMode('steps');await reset();await settle();
+      const stepOverview=await camera('steps'),root=await ev(focus);
+      await select('grundlagen-wochentage');const stepFit=await camera('steps');
+      await shrinkBranch('grundlagen-wochentage',root,stepFit.z,stepOverview,{steps:3});
+    }
+    await switchMode('themes');await reset();await select('t:person');
+    const wheel=delta=>ev(`${svg}.dispatchEvent(new WheelEvent('wheel',{deltaY:${delta},ctrlKey:true,clientX:${svg}.getBoundingClientRect().left+140,clientY:${svg}.getBoundingClientRect().top+140,cancelable:true}))`);
+    const fit=(await camera('themes')).z;
+    await wheel(100);await settle();
+    assert.equal(await ev(focus),'t:person','Ctrl+wheel unexpectedly navigated Back');
+    assert.ok((await camera('themes')).z<fit,'Ctrl+wheel no longer zooms optically');
+    await fitBranch();
+    await click('#zoom-in');assert.ok((await camera('themes')).z>fit);
+    await click('#zoom-out');assert.equal(await ev(focus),'t:person','minus reverted the branch before fit');
+    await click('#zoom-out');await eventually(`${level}===1`,'minus no longer explicitly goes Back from fit');
+    report('320/390px: accumulated pinch-out buffer, exactly one previous frame, smooth former-node tracking; Ctrl+wheel and +/− preserved');
+  }
   await switchMode('themes');
   for(const [theme,subtopic,set] of [
     ['t:dienste','sub:dienste:postal-telecom','finder-10'],['t:reisen','sub:reisen:train-timetable','finder-24']

@@ -8,7 +8,7 @@ export function cleanNetworkFrame(f){
  const {camera:c,viewport:v}=f;
  if(!c||![c.x,c.y,c.z].every(number)||c.z<=0||!v||![v.width,v.height].every(n=>number(n)&&n>0))return null;
  return {mode:f.mode,focus:f.focus,level:f.level,camera:{x:c.x,y:c.y,z:c.z},viewport:{width:v.width,height:v.height},...(Number.isInteger(f.nodesPage)&&f.nodesPage>=0&&f.nodesPage<=1000?{nodesPage:f.nodesPage}:{}),...(typeof f.layoutVersion==='string'&&/^[a-z0-9-]{1,48}$/.test(f.layoutVersion)?{layoutVersion:f.layoutVersion}:{}),...(f.mode==='themes'&&f.level===4&&typeof f.packageSubtopicId==='string'&&/^sub:[a-z0-9:-]{1,150}$/.test(f.packageSubtopicId)?{packageSubtopicId:f.packageSubtopicId}:{}),...(f.mode==='themes'&&f.level===4&&typeof f.packageThemeId==='string'&&/^t:[a-z0-9-]{1,100}$/.test(f.packageThemeId)?{packageThemeId:f.packageThemeId}:{}),...(groupToken(f)?{groupKey:f.groupKey}:{}),
-  ...(f.mode==='themes'&&f.level>1&&f.wholeBranch===true?{wholeBranch:true}:{})};
+  ...(f.level>1&&f.wholeBranch===true?{wholeBranch:true}:{})};
 }
 export function cleanNetworkState(raw){
  const entries=Object.fromEntries(modes.flatMap(mode=>{
