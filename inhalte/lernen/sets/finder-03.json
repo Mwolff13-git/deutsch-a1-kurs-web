@@ -11,13 +11,24 @@
       "prompt": "Wo sind die Toiletten?",
       "options": [
         {
-          "text": "Rechts neben dem Aufzug."
+          "text": "Rechts neben dem Aufzug.",
+          "zh": "在电梯右边。",
+          "feedback": {
+            "de": "Die Toiletten sind links, nicht rechts, neben dem Aufzug.",
+            "zh": "厕所位于电梯左侧，而不是右侧。"
+          }
         },
         {
-          "text": "Am Ausgang."
+          "text": "Am Ausgang.",
+          "zh": "在出口处。",
+          "feedback": {
+            "de": "Geradeaus geht es zum Ausgang. Nach den Toiletten wird aber gefragt.",
+            "zh": "一直往前通往出口，但问题问的是厕所。"
+          }
         },
         {
-          "text": "Links neben dem Aufzug."
+          "text": "Links neben dem Aufzug.",
+          "zh": "在电梯左边。"
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Was sollst du an der Ampel machen?",
       "options": [
         {
-          "text": "Links abbiegen."
+          "text": "Links abbiegen.",
+          "zh": "向左转。"
         },
         {
-          "text": "Rechts abbiegen."
+          "text": "Rechts abbiegen.",
+          "zh": "向右转。",
+          "feedback": {
+            "de": "Rechts liegt später die Post; an der Ampel sollen Sie links gehen.",
+            "zh": "邮局在之后的路段右侧；到红绿灯处需要向左转。"
+          }
         },
         {
-          "text": "Stehen bleiben."
+          "text": "Stehen bleiben.",
+          "zh": "停下来。",
+          "feedback": {
+            "de": "Die Ampel ist der Punkt zum Linksabbiegen, nicht zum Stehenbleiben.",
+            "zh": "红绿灯是左转的位置，指示并不是停在这里。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +97,22 @@
       "prompt": "Welche Linie fährt zum Bahnhof?",
       "options": [
         {
-          "text": "Die Linie 7."
+          "text": "Die Linie 7.",
+          "feedback": {
+            "de": "Linie 7 fährt zum Rathaus, nicht zum Bahnhof.",
+            "zh": "7路车开往市政厅，而不是火车站。"
+          }
         },
         {
           "text": "Die Linie 18."
         },
         {
-          "text": "Beide Linien."
+          "text": "Beide Linien.",
+          "zh": "两条线路都可以。",
+          "feedback": {
+            "de": "Nur Linie 18 fährt zum Bahnhof; Linie 7 fährt zum Rathaus.",
+            "zh": "只有18路开往火车站，7路开往市政厅。"
+          }
         }
       ],
       "correct": [

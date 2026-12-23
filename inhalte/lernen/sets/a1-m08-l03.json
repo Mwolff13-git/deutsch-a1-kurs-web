@@ -11,13 +11,24 @@
       "prompt": "Sie möchten am Nachmittag bei Sonne spazieren gehen. Wann passt es?",
       "options": [
         {
-          "text": "Am Sonntagnachmittag."
+          "text": "Am Sonntagnachmittag.",
+          "zh": "星期日下午。"
         },
         {
-          "text": "Am Samstagnachmittag."
+          "text": "Am Samstagnachmittag.",
+          "zh": "星期六下午。",
+          "feedback": {
+            "de": "Am Samstagnachmittag regnet es.",
+            "zh": "星期六下午下雨。"
+          }
         },
         {
-          "text": "Am Sonntagvormittag."
+          "text": "Am Sonntagvormittag.",
+          "zh": "星期日上午。",
+          "feedback": {
+            "de": "Am Sonntagvormittag regnet es noch; Sonne ist erst für den Nachmittag angekündigt.",
+            "zh": "星期日上午还下雨；下午才有阳光。"
+          }
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Wie ist das Wetter am Nachmittag?",
       "options": [
         {
-          "text": "Sonnig."
+          "text": "Sonnig.",
+          "zh": "晴天。",
+          "feedback": {
+            "de": "Sonne ist für den Vormittag vorhergesagt, nicht für den Nachmittag.",
+            "zh": "上午预报有阳光，不是下午。"
+          }
         },
         {
-          "text": "Es schneit."
+          "text": "Es schneit.",
+          "zh": "下雪。",
+          "feedback": {
+            "de": "Schnee wird nicht angekündigt; es regnet und wird windig.",
+            "zh": "预报没有提到雪，而是下雨并有风。"
+          }
         },
         {
-          "text": "Regnerisch und windig."
+          "text": "Regnerisch und windig.",
+          "zh": "下雨并有风。"
         }
       ],
       "correct": [
@@ -72,13 +94,21 @@
       "prompt": "Wann brauchen Sie wahrscheinlich einen Regenschirm?",
       "options": [
         {
-          "text": "Um 9 Uhr."
+          "text": "Um 9 Uhr.",
+          "feedback": {
+            "de": "Um 9 Uhr bleibt es laut Vorhersage noch trocken.",
+            "zh": "预报说9点仍然不会下雨。"
+          }
         },
         {
           "text": "Um 14 Uhr."
         },
         {
-          "text": "Um 11 Uhr."
+          "text": "Um 11 Uhr.",
+          "feedback": {
+            "de": "Um 11 Uhr ist es noch trocken; der Regen beginnt erst ab 13 Uhr.",
+            "zh": "11点还没有雨；13点才开始下雨。"
+          }
         }
       ],
       "correct": [
@@ -118,13 +148,24 @@
       "prompt": "Wie wird das Wetter am Nachmittag?",
       "options": [
         {
-          "text": "Sonnig."
+          "text": "Sonnig.",
+          "zh": "晴天。"
         },
         {
-          "text": "Regen."
+          "text": "Regen.",
+          "zh": "下雨。",
+          "feedback": {
+            "de": "Regen gibt es morgens und abends, am Nachmittag scheint die Sonne.",
+            "zh": "早晚下雨，下午有阳光。"
+          }
         },
         {
-          "text": "Schnee."
+          "text": "Schnee.",
+          "zh": "下雪。",
+          "feedback": {
+            "de": "Schnee wird nicht genannt.",
+            "zh": "预报没有提到下雪。"
+          }
         }
       ],
       "correct": [
@@ -150,13 +191,24 @@
       "prompt": "Wie wird das Wetter am Nachmittag?",
       "options": [
         {
-          "text": "Schnee."
+          "text": "Schnee.",
+          "zh": "下雪。",
+          "feedback": {
+            "de": "Es wird Regen ab 14 Uhr angekündigt, kein Schnee.",
+            "zh": "预报说14点起下雨，不是下雪。"
+          }
         },
         {
-          "text": "Regen."
+          "text": "Regen.",
+          "zh": "下雨。"
         },
         {
-          "text": "Sonne."
+          "text": "Sonne.",
+          "zh": "晴天。",
+          "feedback": {
+            "de": "Sonne gibt es heute früh; nachmittags regnet es.",
+            "zh": "今天早上有阳光；下午下雨。"
+          }
         }
       ],
       "correct": [
@@ -182,13 +234,24 @@
       "prompt": "Wann können Sie nachmittags bei Sonne spazieren gehen?",
       "options": [
         {
-          "text": "Samstag."
+          "text": "Samstag.",
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Am Samstag regnet es nach 12 Uhr.",
+            "zh": "星期六12点后下雨。"
+          }
         },
         {
-          "text": "An beiden Tagen."
+          "text": "An beiden Tagen.",
+          "zh": "两天都可以。",
+          "feedback": {
+            "de": "Nur am Sonntag ist am Nachmittag Sonne angekündigt.",
+            "zh": "只有星期日下午预报有阳光。"
+          }
         },
         {
-          "text": "Sonntag."
+          "text": "Sonntag.",
+          "zh": "星期日。"
         }
       ],
       "correct": [

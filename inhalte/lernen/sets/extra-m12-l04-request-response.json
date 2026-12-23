@@ -12,13 +12,21 @@
       "zh": "你愿意帮忙。哪句回答符合对方的请求？",
       "options": [
         {
-          "text": "Ja, ich mache es zu."
+          "text": "Ja, ich mache es zu.",
+          "feedback": {
+            "de": "Zumachen heißt schließen, doch die Freundin bittet um das Öffnen.",
+            "zh": "“zumachen”是关上，但朋友请你打开窗户。"
+          }
         },
         {
           "text": "Ja, gern. Ich mache es auf."
         },
         {
-          "text": "Ja, hier bitte."
+          "text": "Ja, hier bitte.",
+          "feedback": {
+            "de": "„Hier bitte“ passt beim Überreichen eines Gegenstands, nicht beim Öffnen des Fensters.",
+            "zh": "“Hier bitte”适合递东西，不是打开窗户。"
+          }
         }
       ],
       "correct": [
@@ -46,10 +54,18 @@
           "text": "Ja, ich mache sie zu."
         },
         {
-          "text": "Ja, ich mache sie auf."
+          "text": "Ja, ich mache sie auf.",
+          "feedback": {
+            "de": "Die Tür ist offen und soll geschlossen werden, nicht geöffnet.",
+            "zh": "门已经开着，对方请你关上，不是打开。"
+          }
         },
         {
-          "text": "Ja, hier bitte."
+          "text": "Ja, hier bitte.",
+          "feedback": {
+            "de": "„Hier bitte“ überreicht etwas, erfüllt aber die Bitte, die Tür zu schließen, nicht.",
+            "zh": "“Hier bitte”用于递东西，并没有完成关门的请求。"
+          }
         }
       ],
       "correct": [
@@ -74,10 +90,18 @@
       "zh": "你愿意帮忙。哪句回答符合对方的请求？",
       "options": [
         {
-          "text": "Ja, ich mache das Fenster auf."
+          "text": "Ja, ich mache das Fenster auf.",
+          "feedback": {
+            "de": "Der Freund bittet um das Salz, nicht um das Öffnen des Fensters.",
+            "zh": "朋友请你递盐，并非打开窗户。"
+          }
         },
         {
-          "text": "Ja, ich mache die Tür zu."
+          "text": "Ja, ich mache die Tür zu.",
+          "feedback": {
+            "de": "Der Freund möchte das Salz erreichen; die Tür spielt in seiner Bitte keine Rolle.",
+            "zh": "朋友想拿到盐，关门与他的请求无关。"
+          }
         },
         {
           "text": "Ja, hier bitte."

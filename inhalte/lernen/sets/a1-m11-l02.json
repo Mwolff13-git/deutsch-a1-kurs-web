@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Einen Salat.",
-          "zh": "一份沙拉。"
+          "zh": "一份沙拉。",
+          "feedback": {
+            "de": "Essen ist bereits da; die Gäste sollen eine warme Jacke mitbringen.",
+            "zh": "食物已经准备好；客人应带一件暖和的外套。"
+          }
         },
         {
           "text": "Ein Getränk.",
-          "zh": "一份饮料。"
+          "zh": "一份饮料。",
+          "feedback": {
+            "de": "Getränke sind schon vorhanden.",
+            "zh": "饮料已经准备好了。"
+          }
         },
         {
           "text": "Eine Jacke.",
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "Am Dienstag.",
-          "zh": "星期二。"
+          "zh": "星期二。",
+          "feedback": {
+            "de": "Am Dienstag hat Luz Geburtstag, die Feier ist aber erst am Samstag.",
+            "zh": "Luz星期二生日，但庆祝活动安排在星期六。"
+          }
         },
         {
           "text": "Am Samstag.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "Am Sonntag.",
-          "zh": "星期天。"
+          "zh": "星期天。",
+          "feedback": {
+            "de": "Luz nennt Samstag als Tag der Feier.",
+            "zh": "Luz明确说星期六聚会。"
+          }
         }
       ],
       "correct": [
@@ -80,10 +96,18 @@
           "text": "Leider kann ich heute doch nicht kommen."
         },
         {
-          "text": "Danke, ich bin schon auf der Party."
+          "text": "Danke, ich bin schon auf der Party.",
+          "feedback": {
+            "de": "Die Nachricht würde bedeuten, dass du bereits auf der Party bist; du kannst aber nicht kommen.",
+            "zh": "这条消息表示你已经在聚会上，但实际情况是你不能来。"
+          }
         },
         {
-          "text": "Ich bringe noch einen Gast mit."
+          "text": "Ich bringe noch einen Gast mit.",
+          "feedback": {
+            "de": "Wenn du einen weiteren Gast ankündigst, sagst du damit deinen eigenen Besuch nicht ab.",
+            "zh": "通知多带一个客人并没有表达你自己不能参加。"
+          }
         }
       ],
       "correct": [
@@ -124,11 +148,19 @@
       "options": [
         {
           "text": "Donnerstag.",
-          "zh": "星期四。"
+          "zh": "星期四。",
+          "feedback": {
+            "de": "Der Geburtstag ist Donnerstag; gefeiert wird erst Samstag.",
+            "zh": "生日是星期四；庆祝活动安排在星期六。"
+          }
         },
         {
           "text": "Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Die Feier wird für Samstag angekündigt.",
+            "zh": "庆祝活动明确安排在星期六。"
+          }
         },
         {
           "text": "Samstag.",
@@ -163,11 +195,19 @@
         },
         {
           "text": "Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Freitag war der ursprüngliche Termin; er wurde verschoben.",
+            "zh": "星期五是原定日期，已经更改。"
+          }
         },
         {
           "text": "Samstag.",
-          "zh": "星期六。"
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Die neue Feier ist Sonntag um drei, nicht Samstag.",
+            "zh": "新聚会时间是星期日3点，不是星期六。"
+          }
         }
       ],
       "correct": [
@@ -194,7 +234,11 @@
       "options": [
         {
           "text": "Kuchen.",
-          "zh": "蛋糕。"
+          "zh": "蛋糕。",
+          "feedback": {
+            "de": "Kuchen hat die einladende Person schon.",
+            "zh": "邀请方已经准备好蛋糕。"
+          }
         },
         {
           "text": "Brot.",
@@ -202,7 +246,11 @@
         },
         {
           "text": "Getränke.",
-          "zh": "饮料。"
+          "zh": "饮料。",
+          "feedback": {
+            "de": "Auch Getränke hat die einladende Person schon.",
+            "zh": "邀请方也已经准备好饮料。"
+          }
         }
       ],
       "correct": [

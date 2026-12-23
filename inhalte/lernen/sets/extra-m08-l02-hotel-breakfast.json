@@ -17,11 +17,19 @@
         },
         {
           "text": "Kostet extra",
-          "zh": "早餐另收费"
+          "zh": "早餐另收费",
+          "feedback": {
+            "de": "„Frühstück inklusive“ heißt, dass es im Zimmerpreis enthalten ist.",
+            "zh": "“Frühstück inklusive”表示早餐已包含在房费中。"
+          }
         },
         {
           "text": "Steht nicht da",
-          "zh": "没写是否含早餐"
+          "zh": "没写是否含早餐",
+          "feedback": {
+            "de": "Das Angebot macht die Information zum Preis ausdrücklich: „inklusive“.",
+            "zh": "报价已明确说明早餐费用“inklusive”，即包含在内。"
+          }
         }
       ],
       "correct": [
@@ -46,7 +54,11 @@
       "options": [
         {
           "text": "Im Zimmerpreis",
-          "zh": "房价包含早餐"
+          "zh": "房价包含早餐",
+          "feedback": {
+            "de": "8 € extra bedeutet, dass man zusätzlich zum Zimmerpreis bezahlt.",
+            "zh": "8 € extra 表示房费之外还需另外付 8 欧元。"
+          }
         },
         {
           "text": "Kostet extra",
@@ -54,7 +66,11 @@
         },
         {
           "text": "Steht nicht da",
-          "zh": "没写是否含早餐"
+          "zh": "没写是否含早餐",
+          "feedback": {
+            "de": "Das Angebot nennt den Aufpreis von 8 € ausdrücklich.",
+            "zh": "报价明确写了早餐需另付 8 欧元。"
+          }
         }
       ],
       "correct": [
@@ -79,11 +95,19 @@
       "options": [
         {
           "text": "Im Zimmerpreis",
-          "zh": "房价包含早餐"
+          "zh": "房价包含早餐",
+          "feedback": {
+            "de": "„Ab 6 Uhr“ sagt nur, wann es Frühstück gibt, nicht ob es im Zimmerpreis enthalten ist.",
+            "zh": "“ab 6 Uhr”只说明早餐开始的时间，并没说是否包含在房费中。"
+          }
         },
         {
           "text": "Kostet extra",
-          "zh": "早餐另收费"
+          "zh": "早餐另收费",
+          "feedback": {
+            "de": "Ein zusätzlicher Preis für das Frühstück wird nicht genannt.",
+            "zh": "报价没有列明早餐需要另外支付的价格。"
+          }
         },
         {
           "text": "Steht nicht da",

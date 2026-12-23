@@ -15,10 +15,18 @@
           "text": "S"
         },
         {
-          "text": "M"
+          "text": "M",
+          "feedback": {
+            "de": "M ist dir schon zu groß; mit derselben Größe ändert sich nichts.",
+            "zh": "M 码已经太大，再试同一个尺码没有变化。"
+          }
         },
         {
-          "text": "L"
+          "text": "L",
+          "feedback": {
+            "de": "L ist größer als M, also nicht passend, wenn M schon zu groß ist.",
+            "zh": "L 比 M 大，M 已经太大就不能换更大的。"
+          }
         }
       ],
       "correct": [
@@ -42,10 +50,18 @@
       "zh": "三个情景都是同一款、同一颜色的外套。选出接下来要试穿或保留的尺码。",
       "options": [
         {
-          "text": "S"
+          "text": "S",
+          "feedback": {
+            "de": "S ist kleiner als M, obwohl M schon zu klein ist.",
+            "zh": "S 比 M 小，而 M 已经太小。"
+          }
         },
         {
-          "text": "M"
+          "text": "M",
+          "feedback": {
+            "de": "M bleibt zu klein, wenn du dieselbe Größe erneut probierst.",
+            "zh": "再试 M 码仍然太小。"
+          }
         },
         {
           "text": "L"
@@ -72,13 +88,21 @@
       "zh": "三个情景都是同一款、同一颜色的外套。选出接下来要试穿或保留的尺码。",
       "options": [
         {
-          "text": "S"
+          "text": "S",
+          "feedback": {
+            "de": "S ist kleiner, aber M passt bereits.",
+            "zh": "S 更小，但 M 已经合身。"
+          }
         },
         {
           "text": "M"
         },
         {
-          "text": "L"
+          "text": "L",
+          "feedback": {
+            "de": "L ist größer, aber M passt bereits.",
+            "zh": "L 更大，但 M 已经合身。"
+          }
         }
       ],
       "correct": [

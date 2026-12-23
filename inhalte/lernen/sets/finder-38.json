@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Am Montag um 10 Uhr.",
-          "zh": "星期一 10点。"
+          "zh": "星期一 10点。",
+          "feedback": {
+            "de": "Am Montag ist der Recyclinghof geschlossen.",
+            "zh": "回收站星期一不营业。"
+          }
         },
         {
           "text": "Am Samstag um 10 Uhr.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Am Samstag um 14 Uhr.",
-          "zh": "星期六 14点。"
+          "zh": "星期六 14点。",
+          "feedback": {
+            "de": "Am Samstag schließt der Hof schon um 12 Uhr; 14 Uhr ist zu spät.",
+            "zh": "回收站星期六12点就关门，14点太晚。"
+          }
         }
       ],
       "correct": [
@@ -46,10 +54,18 @@
           "text": "Container 5."
         },
         {
-          "text": "Container 6."
+          "text": "Container 6.",
+          "feedback": {
+            "de": "Container 6 ist für Holz, nicht für Pappe.",
+            "zh": "6号回收箱用于回收木材，不是纸板。"
+          }
         },
         {
-          "text": "Container 7."
+          "text": "Container 7.",
+          "feedback": {
+            "de": "Container 7 wird nicht für Pappe genannt.",
+            "zh": "录音没有说纸板要放进7号回收箱。"
+          }
         }
       ],
       "correct": [
@@ -78,13 +94,24 @@
       "prompt": "Was darf laut Hinweis in diese Tonne?",
       "options": [
         {
-          "text": "Ein alter Teller."
+          "text": "Ein alter Teller.",
+          "zh": "一个旧盘子。",
+          "feedback": {
+            "de": "Teller gehören ausdrücklich nicht in diese Tonne.",
+            "zh": "通知明确说盘子不能放进这个垃圾桶。"
+          }
         },
         {
-          "text": "Ein Trinkglas."
+          "text": "Ein Trinkglas.",
+          "zh": "一个玻璃杯。",
+          "feedback": {
+            "de": "Trinkgläser gehören laut Schild ebenfalls nicht hinein.",
+            "zh": "牌子说玻璃杯也不能放进去。"
+          }
         },
         {
-          "text": "Eine leere Glasflasche."
+          "text": "Eine leere Glasflasche.",
+          "zh": "一个空玻璃瓶。"
         }
       ],
       "correct": [
@@ -107,13 +134,24 @@
       "prompt": "Wo soll man heute hinausfahren?",
       "options": [
         {
-          "text": "Geradeaus."
+          "text": "Geradeaus.",
+          "zh": "一直往前。",
+          "feedback": {
+            "de": "Die Einfahrt bleibt vorne an der Straße; für die Ausfahrt soll man rechts fahren.",
+            "zh": "入口仍在前面靠路边，但出口要向右开。"
+          }
         },
         {
-          "text": "Rechts."
+          "text": "Rechts.",
+          "zh": "向右。"
         },
         {
-          "text": "Links."
+          "text": "Links.",
+          "zh": "向左。",
+          "feedback": {
+            "de": "Die linke Ausfahrt ist heute geschlossen.",
+            "zh": "左边的出口今天关闭。"
+          }
         }
       ],
       "correct": [

@@ -11,13 +11,24 @@
       "prompt": "Wo feiert Lisa, wenn es regnet?",
       "options": [
         {
-          "text": "Im Garten."
+          "text": "Im Garten.",
+          "zh": "在花园里。",
+          "feedback": {
+            "de": "Der Garten ist nur für Sonnenschein geplant, nicht für Regen.",
+            "zh": "计划只在晴天的时候在花园里聚会，下雨时不在花园聚会。"
+          }
         },
         {
-          "text": "In einem Café."
+          "text": "In einem Café.",
+          "zh": "在一家咖啡馆。",
+          "feedback": {
+            "de": "Ein Café wird in Lisas Einladung nicht als Ausweichort genannt.",
+            "zh": "Lisa 的邀请里没有提到咖啡馆是备用地点。"
+          }
         },
         {
-          "text": "Bei ihr zu Hause."
+          "text": "Bei ihr zu Hause.",
+          "zh": "在她自己家里。"
         }
       ],
       "correct": [
@@ -43,10 +54,19 @@
           "text": "Lena."
         },
         {
-          "text": "Jan."
+          "text": "Jan.",
+          "feedback": {
+            "de": "Jan spielt Klavier, nicht Gitarre.",
+            "zh": "Jan 弹钢琴，而不是吉他。"
+          }
         },
         {
-          "text": "Beide."
+          "text": "Beide.",
+          "zh": "两个人都弹吉他。",
+          "feedback": {
+            "de": "Beide machen manchmal Musik, aber nur Lena spielt Gitarre.",
+            "zh": "两人有时一起演奏音乐，但只有 Lena 弹吉他。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +95,24 @@
       "prompt": "Was kannst du am Sonntag machen?",
       "options": [
         {
-          "text": "Schwimmen."
+          "text": "Schwimmen.",
+          "zh": "游泳。",
+          "feedback": {
+            "de": "Schwimmen ist für Samstag vorgesehen; die Schwimmhalle ist am Sonntag geschlossen.",
+            "zh": "游泳安排在星期六，游泳馆星期日关闭。"
+          }
         },
         {
-          "text": "Tischtennis spielen."
+          "text": "Tischtennis spielen.",
+          "zh": "打乒乓球。"
         },
         {
-          "text": "Schwimmen und Tischtennis."
+          "text": "Schwimmen und Tischtennis.",
+          "zh": "游泳和打乒乓球。",
+          "feedback": {
+            "de": "Am Sonntag findet Tischtennis statt. Schwimmen ist dann nicht möglich.",
+            "zh": "星期日可以打乒乓球，但不能游泳。"
+          }
         }
       ],
       "correct": [
@@ -104,13 +135,24 @@
       "prompt": "Wo möchte die Person Ben treffen?",
       "options": [
         {
-          "text": "Am Bahnhof."
+          "text": "Am Bahnhof.",
+          "zh": "在火车站。",
+          "feedback": {
+            "de": "„Nicht am Bahnhof“ schließt den Bahnhof ausdrücklich als Treffpunkt aus.",
+            "zh": "“nicht am Bahnhof”明确排除了火车站这个集合地点。"
+          }
         },
         {
-          "text": "Vor dem Kino."
+          "text": "Vor dem Kino.",
+          "zh": "在电影院门口。"
         },
         {
-          "text": "Im Café."
+          "text": "Im Café.",
+          "zh": "在咖啡馆里。",
+          "feedback": {
+            "de": "Von einem Treffen im Café ist in der Nachricht keine Rede.",
+            "zh": "消息里没有提到在咖啡馆见面。"
+          }
         }
       ],
       "correct": [

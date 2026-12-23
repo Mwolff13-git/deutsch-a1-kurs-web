@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Ich komme und bringe Saft mit.",
-          "zh": "我会来，也会带果汁。"
+          "zh": "我会来，也会带果汁。",
+          "feedback": {
+            "de": "„Soll ich Saft mitbringen?“ ist eine Frage, noch keine feste Zusage für den Saft.",
+            "zh": "“Soll ich Saft mitbringen?”是询问，并未明确承诺带果汁。"
+          }
         },
         {
           "text": "Ich komme. Ob ich Saft mitbringe, ist noch offen.",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Ich komme nicht.",
-          "zh": "我不来。"
+          "zh": "我不来。",
+          "feedback": {
+            "de": "„Ich komme gern“ sagt ausdrücklich zu, dass die Person kommt.",
+            "zh": "“Ich komme gern”明确表示愿意来。"
+          }
         }
       ],
       "correct": [
@@ -50,11 +58,19 @@
         },
         {
           "text": "Ich komme. Kuchen ist nur ein Angebot.",
-          "zh": "我会来。带蛋糕还只是个提议。"
+          "zh": "我会来。带蛋糕还只是个提议。",
+          "feedback": {
+            "de": "„Ich bringe Kuchen mit“ ist eine klare Zusage, kein bloßes Angebot.",
+            "zh": "“Ich bringe Kuchen mit”明确承诺带蛋糕，不只是提议。"
+          }
         },
         {
           "text": "Ich bringe Kuchen. Ob ich komme, ist noch offen.",
-          "zh": "我会带蛋糕。来不来还没定。"
+          "zh": "我会带蛋糕。来不来还没定。",
+          "feedback": {
+            "de": "„Ich komme“ sagt ausdrücklich auch die Teilnahme zu.",
+            "zh": "“Ich komme”也明确表示参加。"
+          }
         }
       ],
       "correct": [

@@ -16,11 +16,19 @@
         },
         {
           "text": "Drei Euro.",
-          "zh": "3欧元。"
+          "zh": "3欧元。",
+          "feedback": {
+            "de": "Drei Euro kostet das große Heft; die Person nimmt das kleine.",
+            "zh": "3欧元是大本子的价格，顾客买的是小本子。"
+          }
         },
         {
           "text": "Fünf Euro.",
-          "zh": "5欧元。"
+          "zh": "5欧元。",
+          "feedback": {
+            "de": "Fünf Euro wäre der Preis beider Hefte, aber ein großes braucht die Person nicht.",
+            "zh": "5欧元是两本一起的价格，但顾客不需要大本子。"
+          }
         }
       ],
       "correct": [
@@ -48,13 +56,24 @@
       "prompt": "Wohin fährt die Person?",
       "options": [
         {
-          "text": "Zum Bahnhof."
+          "text": "Zum Bahnhof.",
+          "zh": "去火车站。",
+          "feedback": {
+            "de": "Die Tankstelle am Bahnhof ist heute geschlossen.",
+            "zh": "火车站旁的加油站今天关闭。"
+          }
         },
         {
-          "text": "Zur Werkstatt."
+          "text": "Zur Werkstatt.",
+          "zh": "去维修店。",
+          "feedback": {
+            "de": "Eine Werkstatt wird als Ziel nicht genannt; es geht um die Autowäsche an einer Tankstelle.",
+            "zh": "录音没有提到去维修店，而是去加油站洗车。"
+          }
         },
         {
-          "text": "Zur Tankstelle am Sportplatz."
+          "text": "Zur Tankstelle am Sportplatz.",
+          "zh": "去运动场旁的加油站。"
         }
       ],
       "correct": [
@@ -87,7 +106,11 @@
         },
         {
           "text": "Falsch",
-          "zh": "错误。"
+          "zh": "错误。",
+          "feedback": {
+            "de": "Die Durchsage sagt ausdrücklich, dass Saal drei zehn Minuten später beginnt.",
+            "zh": "广播明确说3号厅的电影晚10分钟开始。"
+          }
         }
       ],
       "correct": [
@@ -114,7 +137,11 @@
       "options": [
         {
           "text": "Richtig",
-          "zh": "正确。"
+          "zh": "正确。",
+          "feedback": {
+            "de": "Auf dem Marktplatz gibt es abends Musik; das Kinderprogramm findet im Stadtpark statt.",
+            "zh": "市场广场晚上有音乐活动，儿童节目在城市公园举行。"
+          }
         },
         {
           "text": "Falsch",
@@ -144,13 +171,24 @@
       "prompt": "Was bringt Jule morgen mit?",
       "options": [
         {
-          "text": "Ein Buch."
+          "text": "Ein Buch.",
+          "zh": "一本书。",
+          "feedback": {
+            "de": "Ein Buch wird in Jules Nachricht nicht erwähnt.",
+            "zh": "Jule 的消息没有提到书。"
+          }
         },
         {
-          "text": "Einen Schal."
+          "text": "Einen Schal.",
+          "zh": "一条围巾。"
         },
         {
-          "text": "Handschuhe."
+          "text": "Handschuhe.",
+          "zh": "手套。",
+          "feedback": {
+            "de": "Die Handschuhe sind ausdrücklich nicht bei Jule.",
+            "zh": "手套明确不在 Jule 那里。"
+          }
         }
       ],
       "correct": [
@@ -177,11 +215,19 @@
       "options": [
         {
           "text": "Um elf Uhr.",
-          "zh": "在11点。"
+          "zh": "在11点。",
+          "feedback": {
+            "de": "Elf Uhr ist der alte Termin; Tina fragt, ob Herr Berg früher kommen kann.",
+            "zh": "11点是原预约时间，Tina 问 Berg 先生能否早点来。"
+          }
         },
         {
           "text": "Um zwölf Uhr.",
-          "zh": "在12点。"
+          "zh": "在12点。",
+          "feedback": {
+            "de": "Um zwölf Uhr schließt der Salon, das ist nicht der gewünschte Termin.",
+            "zh": "12点理发店关门，不是希望见面的时间。"
+          }
         },
         {
           "text": "Um zehn Uhr.",
@@ -216,7 +262,11 @@
         },
         {
           "text": "Falsch",
-          "zh": "错误。"
+          "zh": "错误。",
+          "feedback": {
+            "de": "Jakob soll seinen großen Topf mitbringen, weil Kiras Topf zu klein ist.",
+            "zh": "Jakob 要带大锅，因为 Kira 自己的锅太小。"
+          }
         }
       ],
       "correct": [
@@ -237,7 +287,11 @@
       "options": [
         {
           "text": "Richtig",
-          "zh": "正确。"
+          "zh": "正确。",
+          "feedback": {
+            "de": "Sie essen erst nach der Vorstellung zusammen, nicht vorher.",
+            "zh": "他们在演出后才一起吃饭，不是在演出前。"
+          }
         },
         {
           "text": "Falsch",
@@ -264,7 +318,11 @@
           "text": "Anzeige A."
         },
         {
-          "text": "Anzeige B."
+          "text": "Anzeige B.",
+          "feedback": {
+            "de": "Anzeige B verkauft neue Schuhe; Reparaturen werden in Anzeige A angeboten.",
+            "zh": "B广告是卖新鞋的；A广告提供维修服务。"
+          }
         }
       ],
       "correct": [
@@ -284,7 +342,11 @@
       "prompt": "Sie verreisen. Jemand soll Ihre Katze zu Hause füttern. Welche Anzeige passt?",
       "options": [
         {
-          "text": "Anzeige A."
+          "text": "Anzeige A.",
+          "feedback": {
+            "de": "Anzeige A sucht ein neues Zuhause für Katzen; sie bietet keine Fütterung während einer Reise an.",
+            "zh": "A广告为猫寻找新家，没有提供旅行期间的上门喂猫服务。"
+          }
         },
         {
           "text": "Anzeige B."
@@ -312,7 +374,11 @@
         },
         {
           "text": "Falsch",
-          "zh": "错误。"
+          "zh": "错误。",
+          "feedback": {
+            "de": "Der Hinweis bittet ausdrücklich darum, Jacken und Mäntel nach dem Konzert mitzunehmen.",
+            "zh": "通知明确要求音乐会结束后取走夹克和外套。"
+          }
         }
       ],
       "correct": [
@@ -333,7 +399,11 @@
       "options": [
         {
           "text": "Richtig",
-          "zh": "正确。"
+          "zh": "正确。",
+          "feedback": {
+            "de": "Am Samstag ist ein Parkschein erforderlich; kostenlos ist das Parken nur am Sonntag.",
+            "zh": "星期六需要购买停车票，只有星期日停车免费。"
+          }
         },
         {
           "text": "Falsch",

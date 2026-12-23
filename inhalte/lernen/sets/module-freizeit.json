@@ -100,13 +100,16 @@
       "zh": "Mei 和 Lea 在哪里见面？",
       "options": [
         {
-          "text": "Im Park."
+          "text": "Im Park.",
+          "zh": "在公园里。"
         },
         {
-          "text": "Bei Mei."
+          "text": "Bei Mei.",
+          "zh": "在 Mei 家。"
         },
         {
-          "text": "Bei Lea."
+          "text": "Bei Lea.",
+          "zh": "在 Lea 家。"
         }
       ],
       "correct": [
@@ -150,13 +153,16 @@
       "zh": "新的集合地点在哪里？",
       "options": [
         {
-          "text": "Vor dem Eingang."
+          "text": "Vor dem Eingang.",
+          "zh": "在入口外。"
         },
         {
-          "text": "In der Eingangshalle."
+          "text": "In der Eingangshalle.",
+          "zh": "在入口大厅。"
         },
         {
-          "text": "An der Bushaltestelle."
+          "text": "An der Bushaltestelle.",
+          "zh": "在公交车站。"
         }
       ],
       "correct": [

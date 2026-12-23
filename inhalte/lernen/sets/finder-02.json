@@ -11,13 +11,24 @@
       "prompt": "Welchen neuen Termin schlägt Eva vor?",
       "options": [
         {
-          "text": "Mittwoch um zehn Uhr."
+          "text": "Mittwoch um zehn Uhr.",
+          "zh": "星期三10点。",
+          "feedback": {
+            "de": "Mittwoch ist der ausgefallene alte Termin, nicht der neue Vorschlag.",
+            "zh": "星期三是已取消的原预约，不是新时间。"
+          }
         },
         {
-          "text": "Donnerstag um zehn Uhr."
+          "text": "Donnerstag um zehn Uhr.",
+          "zh": "星期四10点。"
         },
         {
-          "text": "Donnerstag um zwölf Uhr."
+          "text": "Donnerstag um zwölf Uhr.",
+          "zh": "星期四12点。",
+          "feedback": {
+            "de": "Der neue Tag stimmt, aber Eva schlägt zehn Uhr vor, nicht zwölf Uhr.",
+            "zh": "新的日期正确，但 Eva 提议的是10点，而不是12点。"
+          }
         }
       ],
       "correct": [
@@ -74,11 +85,19 @@
       "options": [
         {
           "text": "Um 16 Uhr.",
-          "zh": "在16点。"
+          "zh": "在16点。",
+          "feedback": {
+            "de": "Um 16 Uhr arbeitet Tim noch. Er arbeitet bis 17 Uhr.",
+            "zh": "16点 Tim 还在工作，他工作到17点。"
+          }
         },
         {
           "text": "Um 17 Uhr.",
-          "zh": "在17点。"
+          "zh": "在17点。",
+          "feedback": {
+            "de": "17 Uhr ist das Arbeitsende; Zeit hat Tim laut Nachricht erst ab 18 Uhr.",
+            "zh": "17点是下班时间，消息里说 Tim 18点起才有空。"
+          }
         },
         {
           "text": "Um 18 Uhr.",
@@ -108,10 +127,18 @@
           "text": "Ab zwölf Uhr."
         },
         {
-          "text": "Ab fünf Uhr."
+          "text": "Ab fünf Uhr.",
+          "feedback": {
+            "de": "Fünf Uhr ist die heutige Abholfrist, nicht die morgige Öffnungszeit.",
+            "zh": "5点是今天取件的截止时间，不是明天的开门时间。"
+          }
         },
         {
-          "text": "Ab zehn Uhr."
+          "text": "Ab zehn Uhr.",
+          "feedback": {
+            "de": "Zehn Uhr wird in der Nachricht nicht als Öffnungszeit genannt.",
+            "zh": "消息没有说10点开门。"
+          }
         }
       ],
       "correct": [

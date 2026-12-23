@@ -11,13 +11,24 @@
       "prompt": "Was soll die Person jetzt tun?",
       "options": [
         {
-          "text": "Auf eine Nachricht warten."
+          "text": "Auf eine Nachricht warten.",
+          "zh": "等待消息。"
         },
         {
-          "text": "Die Tasche jetzt im Laden abholen."
+          "text": "Die Tasche jetzt im Laden abholen.",
+          "zh": "现在到商店取包。",
+          "feedback": {
+            "de": "Die rote Tasche ist noch nicht da; sie kann noch nicht abgeholt werden.",
+            "zh": "红色的包还没到，现在不能取。"
+          }
         },
         {
-          "text": "Eine neue Tasche bestellen."
+          "text": "Eine neue Tasche bestellen.",
+          "zh": "订购一个新包。",
+          "feedback": {
+            "de": "Die Bestellung wurde schon aufgenommen. Eine neue Bestellung wird nicht verlangt.",
+            "zh": "订单已经收到，没有要求重新订购。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,21 @@
       "prompt": "In welchem Fach liegt das Paket?",
       "options": [
         {
-          "text": "In Fach 4."
+          "text": "In Fach 4.",
+          "feedback": {
+            "de": "Die Fachnummer lautet vierzehn, nicht vier.",
+            "zh": "储物格编号是14，不是4。"
+          }
         },
         {
           "text": "In Fach 14."
         },
         {
-          "text": "In Fach 40."
+          "text": "In Fach 40.",
+          "feedback": {
+            "de": "Fach vierzig ist laut Durchsage leer.",
+            "zh": "录音说40号储物格是空的。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +94,24 @@
       "prompt": "Wo kann die Person das Paket abholen?",
       "options": [
         {
-          "text": "Am Eingang A."
+          "text": "Am Eingang A.",
+          "zh": "在A入口。",
+          "feedback": {
+            "de": "Am Eingang A kann man nur bezahlen; die Abholung ist an Eingang B.",
+            "zh": "A入口只能付款，取包裹要去B入口。"
+          }
         },
         {
-          "text": "Zu Hause."
+          "text": "Zu Hause.",
+          "zh": "在家。",
+          "feedback": {
+            "de": "Die Nachricht bittet um Abholung am Eingang B, nicht um eine Zustellung nach Hause.",
+            "zh": "消息要求到B入口取件，不是送货到家。"
+          }
         },
         {
-          "text": "Am Eingang B."
+          "text": "Am Eingang B.",
+          "zh": "在B入口。"
         }
       ],
       "correct": [
@@ -104,13 +134,24 @@
       "prompt": "Wann kann die Person die Bestellung abholen?",
       "options": [
         {
-          "text": "Freitag von 12 bis 14 Uhr."
+          "text": "Freitag von 12 bis 14 Uhr.",
+          "zh": "星期五12点到14点。",
+          "feedback": {
+            "de": "Vor zwei Uhr ist der Laden noch zu, also nicht von 12 bis 14 Uhr.",
+            "zh": "下午2点之前商店还没开门，所以不是12点到14点。"
+          }
         },
         {
-          "text": "Freitag von 14 bis 18 Uhr."
+          "text": "Freitag von 14 bis 18 Uhr.",
+          "zh": "星期五14点到18点。"
         },
         {
-          "text": "Samstag von 14 bis 18 Uhr."
+          "text": "Samstag von 14 bis 18 Uhr.",
+          "zh": "星期六14点到18点。",
+          "feedback": {
+            "de": "Die Uhrzeit stimmt, aber die Abholung ist am Freitag möglich.",
+            "zh": "时间正确，但可以取货的日期是星期五。"
+          }
         }
       ],
       "correct": [

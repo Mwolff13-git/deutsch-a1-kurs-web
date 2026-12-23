@@ -17,11 +17,19 @@
         },
         {
           "text": "Es passt genau.",
-          "zh": "钱正好。"
+          "zh": "钱正好。",
+          "feedback": {
+            "de": "20 € sind mehr als 18 €, der gegebene Betrag passt also nicht genau.",
+            "zh": "20 欧元大于 18 欧元，并非恰好付清。"
+          }
         },
         {
           "text": "Ich muss noch 2 € bezahlen.",
-          "zh": "我还要付2欧元。"
+          "zh": "我还要付2欧元。",
+          "feedback": {
+            "de": "Du gibst zwei Euro mehr als nötig, nicht weniger.",
+            "zh": "你多付了两欧元，而不是少付。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "Es passt genau.",
-          "zh": "钱正好。"
+          "zh": "钱正好。",
+          "feedback": {
+            "de": "10 € sind weniger als der Preis von 12 €.",
+            "zh": "10 欧元低于 12 欧元的价格。"
+          }
         },
         {
           "text": "Ich muss noch 2 € bezahlen.",
@@ -55,7 +67,11 @@
         },
         {
           "text": "Ich bekomme 2 € zurück.",
-          "zh": "收银员要找给我2欧元。"
+          "zh": "收银员要找给我2欧元。",
+          "feedback": {
+            "de": "Der Kunde hat zu wenig Geld gegeben; Rückgeld bekommt man bei einem zu hohen Betrag.",
+            "zh": "顾客少付了钱；多付时才会找零。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Ich muss noch 2 € bezahlen.",
-          "zh": "我还要付2欧元。"
+          "zh": "我还要付2欧元。",
+          "feedback": {
+            "de": "10 € und 2 € ergeben den vollständigen Preis von 12 €.",
+            "zh": "10 欧元加 2 欧元正好等于 12 欧元的全价。"
+          }
         },
         {
           "text": "Ich bekomme 2 € zurück.",
-          "zh": "收银员要找给我2欧元。"
+          "zh": "收银员要找给我2欧元。",
+          "feedback": {
+            "de": "Der gegebene Betrag übersteigt den Preis nicht.",
+            "zh": "支付的金额没有超过价格。"
+          }
         },
         {
           "text": "Es passt genau.",

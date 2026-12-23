@@ -12,10 +12,18 @@
       "zh": "下面是诊所发来的三条虚构消息。每条消息都是独立的情况。现在的预约情况如何？",
       "options": [
         {
-          "text": "Dienstag um 9 Uhr ist bestätigt."
+          "text": "Dienstag um 9 Uhr ist bestätigt.",
+          "feedback": {
+            "de": "Neun Uhr fällt ausdrücklich aus.",
+            "zh": "原文明确说九点的预约取消了。"
+          }
         },
         {
-          "text": "Dienstag um 11 Uhr ist bestätigt."
+          "text": "Dienstag um 11 Uhr ist bestätigt.",
+          "feedback": {
+            "de": "Elf Uhr wird als Frage vorgeschlagen. Die Bestätigung fehlt noch.",
+            "zh": "十一点只是以询问形式提出的新时间，尚未确认。"
+          }
         },
         {
           "text": "Noch kein fester Termin."
@@ -46,10 +54,18 @@
           "text": "Dienstag um 9 Uhr ist bestätigt."
         },
         {
-          "text": "Dienstag um 11 Uhr ist bestätigt."
+          "text": "Dienstag um 11 Uhr ist bestätigt.",
+          "feedback": {
+            "de": "Elf Uhr ist der gewünschte alte Termin; die Praxis lehnt ihn ab.",
+            "zh": "十一点是原本想约的时间，诊所明确表示不行。"
+          }
         },
         {
-          "text": "Noch kein fester Termin."
+          "text": "Noch kein fester Termin.",
+          "feedback": {
+            "de": "Die Praxis schreibt ausdrücklich „Wir bestätigen Ihnen Dienstag um neun“.",
+            "zh": "诊所明确说“Wir bestätigen Ihnen Dienstag um neun”，预约已经确认。"
+          }
         }
       ],
       "correct": [
@@ -74,13 +90,21 @@
       "zh": "下面是诊所发来的三条虚构消息。每条消息都是独立的情况。现在的预约情况如何？",
       "options": [
         {
-          "text": "Dienstag um 9 Uhr ist bestätigt."
+          "text": "Dienstag um 9 Uhr ist bestätigt.",
+          "feedback": {
+            "de": "Die Praxis schreibt „Bitte kommen Sie nicht mehr um neun“; dieser Termin gilt nicht mehr.",
+            "zh": "诊所明确说不要再九点来，所以九点已经失效。"
+          }
         },
         {
           "text": "Dienstag um 11 Uhr ist bestätigt."
         },
         {
-          "text": "Noch kein fester Termin."
+          "text": "Noch kein fester Termin.",
+          "feedback": {
+            "de": "„Ihr neuer Termin ist …“ nennt bereits einen festen neuen Termin.",
+            "zh": "“Ihr neuer Termin ist …”表示已确定新的预约。"
+          }
         }
       ],
       "correct": [

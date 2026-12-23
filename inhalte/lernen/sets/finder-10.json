@@ -11,13 +11,24 @@
       "prompt": "Wo liegt das Paket ab Donnerstag?",
       "options": [
         {
-          "text": "Zu Hause."
+          "text": "Zu Hause.",
+          "zh": "在家里。",
+          "feedback": {
+            "de": "Die Person wurde zu Hause nicht angetroffen; das Paket liegt nun an einem Abholort.",
+            "zh": "收件人当时不在家，包裹现在放在取件地点。"
+          }
         },
         {
-          "text": "Im Laden am Markt."
+          "text": "Im Laden am Markt.",
+          "zh": "在市场旁的商店里。"
         },
         {
-          "text": "Am Bahnhof."
+          "text": "Am Bahnhof.",
+          "zh": "在火车站。",
+          "feedback": {
+            "de": "Vom Bahnhof steht in der Abholnachricht nichts.",
+            "zh": "取件通知没有提到火车站。"
+          }
         }
       ],
       "correct": [
@@ -41,7 +52,11 @@
       "options": [
         {
           "text": "Bis neun Uhr.",
-          "zh": "到9点。"
+          "zh": "到9点。",
+          "feedback": {
+            "de": "Neun Uhr ist am Samstag der Beginn der Abholzeit, nicht das Ende.",
+            "zh": "9点是星期六开始取件的时间，不是截止时间。"
+          }
         },
         {
           "text": "Bis zwölf Uhr.",
@@ -49,7 +64,11 @@
         },
         {
           "text": "Bis achtzehn Uhr.",
-          "zh": "到18点。"
+          "zh": "到18点。",
+          "feedback": {
+            "de": "Bis 18 Uhr gilt für Freitag; am Samstag endet die Abholzeit früher.",
+            "zh": "18点是星期五的截止时间，星期六更早结束。"
+          }
         }
       ],
       "correct": [
@@ -78,10 +97,18 @@
       "prompt": "An welche Hausnummer geht das Paket?",
       "options": [
         {
-          "text": "An die Nummer 5."
+          "text": "An die Nummer 5.",
+          "feedback": {
+            "de": "Nummer 5 gehört zur Adresse der Absenderin Ina Wolf.",
+            "zh": "5号是寄件人 Ina Wolf 的地址。"
+          }
         },
         {
-          "text": "An die Nummer 10."
+          "text": "An die Nummer 10.",
+          "feedback": {
+            "de": "Nummer 10 steht in keiner der beiden Adressen.",
+            "zh": "两条地址中都没有10号。"
+          }
         },
         {
           "text": "An die Nummer 12."
@@ -110,10 +137,18 @@
           "text": "742"
         },
         {
-          "text": "724"
+          "text": "724",
+          "feedback": {
+            "de": "Die zweite Ziffer ist vier, nicht zwei.",
+            "zh": "第二位数字是4，不是2。"
+          }
         },
         {
-          "text": "472"
+          "text": "472",
+          "feedback": {
+            "de": "Die Nummer beginnt mit sieben, nicht mit vier.",
+            "zh": "号码以7开头，不是4。"
+          }
         }
       ],
       "correct": [

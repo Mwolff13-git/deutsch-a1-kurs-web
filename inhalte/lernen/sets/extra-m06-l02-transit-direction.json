@@ -12,7 +12,11 @@
       "zh": "车头显示哪个终点站？",
       "options": [
         {
-          "text": "Park"
+          "text": "Park",
+          "feedback": {
+            "de": "Vom Markt in Richtung Park fährst du in die entgegengesetzte Richtung zum Rathaus.",
+            "zh": "从市场站往公园站方向乘车，会越走越远，背离市政厅站的方向。"
+          }
         },
         {
           "text": "Bahnhof"
@@ -42,7 +46,11 @@
           "text": "Park"
         },
         {
-          "text": "Bahnhof"
+          "text": "Bahnhof",
+          "feedback": {
+            "de": "Richtung Bahnhof liegt vom Rathaus aus nicht der Markt als nächster Halt.",
+            "zh": "从市政厅站往火车站方向乘车，下一站不是市场站。"
+          }
         }
       ],
       "correct": [
@@ -66,7 +74,11 @@
       "zh": "车头显示哪个终点站？",
       "options": [
         {
-          "text": "Bahnhof"
+          "text": "Bahnhof",
+          "feedback": {
+            "de": "Richtung Bahnhof lässt den Park hinter dir; vom Markt aus liegt der Park in der anderen Richtung.",
+            "zh": "从市场站往火车站方向乘车会远离公园站，因为公园站在相反的方向。"
+          }
         },
         {
           "text": "Park"

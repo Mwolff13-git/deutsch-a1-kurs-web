@@ -14,10 +14,18 @@
           "text": "Für „Ein Tag am Meer“."
         },
         {
-          "text": "Für „Im Wald“."
+          "text": "Für „Im Wald“.",
+          "feedback": {
+            "de": "Für „Im Wald“ sind noch fünf Plätze frei.",
+            "zh": "“Im Wald”还有5个座位。"
+          }
         },
         {
-          "text": "Für „Das kleine Haus“."
+          "text": "Für „Das kleine Haus“.",
+          "feedback": {
+            "de": "Für „Das kleine Haus“ sind noch zwei Plätze frei.",
+            "zh": "“Das kleine Haus”还有2个座位。"
+          }
         }
       ],
       "correct": [
@@ -39,11 +47,19 @@
       "options": [
         {
           "text": "Um 19:30 Uhr.",
-          "zh": "在19点30分。"
+          "zh": "在19点30分。",
+          "feedback": {
+            "de": "19:30 Uhr ist der Filmbeginn, nicht die Treffzeit.",
+            "zh": "19:30是电影开始时间，不是见面时间。"
+          }
         },
         {
           "text": "Um 20 Uhr.",
-          "zh": "在20点。"
+          "zh": "在20点。",
+          "feedback": {
+            "de": "Sie möchten bereits vor dem Film um 19 Uhr an der Kasse sein.",
+            "zh": "他们约好电影开始前19点在售票处见面。"
+          }
         },
         {
           "text": "Um 19 Uhr.",
@@ -76,13 +92,24 @@
       "prompt": "Was ist hier der Treffpunkt?",
       "options": [
         {
-          "text": "Das Café."
+          "text": "Das Café.",
+          "zh": "咖啡馆。",
+          "feedback": {
+            "de": "In der Nachricht steht, dass man vor dem Kino warten soll, nicht im Café.",
+            "zh": "消息说在电影院前等，不是咖啡馆。"
+          }
         },
         {
-          "text": "Der Bereich vor dem Kino."
+          "text": "Der Bereich vor dem Kino.",
+          "zh": "电影院前的地方。"
         },
         {
-          "text": "Der Platz im Kinosaal."
+          "text": "Der Platz im Kinosaal.",
+          "zh": "影厅里的位置。",
+          "feedback": {
+            "de": "„Vor dem Kino“ meint draußen am Kino und nicht im Kinosaal.",
+            "zh": "“Vor dem Kino”指电影院外，而不是影厅内。"
+          }
         }
       ],
       "correct": [
@@ -165,10 +192,18 @@
           "text": "Viertel vor neun."
         },
         {
-          "text": "Neun Uhr."
+          "text": "Neun Uhr.",
+          "feedback": {
+            "de": "Neun Uhr ist der Filmbeginn; sie treffen sich vorher.",
+            "zh": "9点是电影开始时间；他们提前见面。"
+          }
         },
         {
-          "text": "Viertel nach neun."
+          "text": "Viertel nach neun.",
+          "feedback": {
+            "de": "„Viertel vor neun“ ist 8:45; „Viertel nach neun“ ist 9:15.",
+            "zh": "“Viertel vor neun”是8:45；“Viertel nach neun”是9:15。"
+          }
         }
       ],
       "correct": [
@@ -195,13 +230,21 @@
       "prompt": "Wann treffen sie sich?",
       "options": [
         {
-          "text": "Halb neun."
+          "text": "Halb neun.",
+          "feedback": {
+            "de": "„Halb acht“ bedeutet 7:30 Uhr, „halb neun“ wäre 8:30 Uhr.",
+            "zh": "“Halb acht”是7:30；“halb neun”才是8:30。"
+          }
         },
         {
           "text": "Halb acht."
         },
         {
-          "text": "Sieben Uhr."
+          "text": "Sieben Uhr.",
+          "feedback": {
+            "de": "Um sieben kommt der Bus an; das Treffen ist erst danach um halb acht.",
+            "zh": "7点公交车到达；见面约在之后的7点半。"
+          }
         }
       ],
       "correct": [
@@ -228,10 +271,18 @@
       "prompt": "Für welchen Film gibt es keine Karten mehr?",
       "options": [
         {
-          "text": "Am Wasser."
+          "text": "Am Wasser.",
+          "feedback": {
+            "de": "Für „Am Wasser“ sind Karten frei.",
+            "zh": "“Am Wasser”还有票。"
+          }
         },
         {
-          "text": "Im Park."
+          "text": "Im Park.",
+          "feedback": {
+            "de": "Für „Im Park“ sind Karten frei.",
+            "zh": "“Im Park”还有票。"
+          }
         },
         {
           "text": "Der letzte Bus."

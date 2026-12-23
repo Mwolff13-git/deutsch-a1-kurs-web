@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "2 Zimmer",
-          "zh": "2间房"
+          "zh": "2间房",
+          "feedback": {
+            "de": "Neben zwei Schlafzimmern ist ein weiteres Wohnzimmer genannt.",
+            "zh": "除了两间卧室，还另有一间客厅。"
+          }
         },
         {
           "text": "3 Zimmer",
@@ -21,7 +25,11 @@
         },
         {
           "text": "5 Zimmer",
-          "zh": "5间房"
+          "zh": "5间房",
+          "feedback": {
+            "de": "Küche und Bad zählen in diesen Beispielanzeigen ausdrücklich nicht zu den Zimmern.",
+            "zh": "这道题明确说明厨房和浴室不计入房间数。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "2 Zimmer",
-          "zh": "2间房"
+          "zh": "2间房",
+          "feedback": {
+            "de": "Ein einziger Raum dient sowohl zum Wohnen als auch zum Schlafen; er wird nur einmal gezählt.",
+            "zh": "同一个房间兼作客厅和卧室，只计一次。"
+          }
         },
         {
           "text": "3 Zimmer",
-          "zh": "3间房"
+          "zh": "3间房",
+          "feedback": {
+            "de": "Weder die zwei Nutzungen desselben Raums noch Küche und Bad erhöhen hier die Anzahl der Räume.",
+            "zh": "同一房间的两种用途以及厨房、浴室都不增加题中房间数。"
+          }
         },
         {
           "text": "1 Zimmer",
@@ -85,11 +101,19 @@
         },
         {
           "text": "1 Zimmer",
-          "zh": "1间房"
+          "zh": "1间房",
+          "feedback": {
+            "de": "Schlafzimmer und Wohnzimmer sind zwei getrennte Räume.",
+            "zh": "卧室和客厅是两个独立的房间。"
+          }
         },
         {
           "text": "4 Zimmer",
-          "zh": "4间房"
+          "zh": "4间房",
+          "feedback": {
+            "de": "Küche und Bad zählen in dieser Aufgabe nicht mit.",
+            "zh": "这道题不把厨房与浴室计算在内。"
+          }
         }
       ],
       "correct": [

@@ -11,13 +11,16 @@
       "prompt": "Welcher Zug fährt heute nach Augsburg?",
       "options": [
         {
-          "text": "Der Zug um 09:50 Uhr von Gleis 1."
+          "text": "Der Zug um 09:50 Uhr von Gleis 1.",
+          "zh": "09:50从1号站台发车的列车。"
         },
         {
-          "text": "Der Zug um 09:12 Uhr von Gleis 2."
+          "text": "Der Zug um 09:12 Uhr von Gleis 2.",
+          "zh": "09:12从2号站台发车的列车。"
         },
         {
-          "text": "Der Zug um 09:25 Uhr von Gleis 5."
+          "text": "Der Zug um 09:25 Uhr von Gleis 5.",
+          "zh": "09:25从5号站台发车的列车。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Was müssen Reisende nach Mainz beachten?",
       "options": [
         {
-          "text": "Der Zug fällt aus."
+          "text": "Der Zug fällt aus.",
+          "zh": "列车取消。"
         },
         {
-          "text": "Der Zug hat 20 Minuten Verspätung."
+          "text": "Der Zug hat 20 Minuten Verspätung.",
+          "zh": "列车晚点20分钟。"
         },
         {
-          "text": "Der Zug fährt heute von Gleis fünf."
+          "text": "Der Zug fährt heute von Gleis fünf.",
+          "zh": "列车今天从5号站台发车。"
         }
       ],
       "correct": [
@@ -118,13 +124,24 @@
       "prompt": "Was hat sich für Reisende nach Köln geändert?",
       "options": [
         {
-          "text": "Der Zug fährt früher."
+          "text": "Der Zug fährt früher.",
+          "zh": "列车提前发车。",
+          "feedback": {
+            "de": "Die Abfahrt bleibt um elf Uhr. Nur das Gleis wurde geändert.",
+            "zh": "发车时间仍是十一点，只有站台变了。"
+          }
         },
         {
-          "text": "Der Zug fährt von Gleis 6."
+          "text": "Der Zug fährt von Gleis 6.",
+          "zh": "列车从6号站台发车。"
         },
         {
-          "text": "Der Zug fährt von Gleis 2."
+          "text": "Der Zug fährt von Gleis 2.",
+          "zh": "列车从2号站台发车。",
+          "feedback": {
+            "de": "Gleis zwei wird ausdrücklich verneint. Heute fährt der Zug von Gleis sechs.",
+            "zh": "广播明确排除了2号站台，今天改从6号站台发车。"
+          }
         }
       ],
       "correct": [
@@ -150,13 +167,24 @@
       "prompt": "Was hat sich für Reisende nach Köln geändert?",
       "options": [
         {
-          "text": "Der Zug fällt aus."
+          "text": "Der Zug fällt aus.",
+          "zh": "列车取消。",
+          "feedback": {
+            "de": "Der Zug hat Verspätung; er fällt nicht aus.",
+            "zh": "火车只是晚点，并没有取消。"
+          }
         },
         {
-          "text": "Der Zug fährt von Gleis 2."
+          "text": "Der Zug fährt von Gleis 2.",
+          "zh": "列车从2号站台发车。",
+          "feedback": {
+            "de": "Das Gleis bleibt acht. Geändert hat sich die Abfahrtszeit.",
+            "zh": "站台仍是8号，改变的是发车时间。"
+          }
         },
         {
-          "text": "Der Zug fährt 20 Minuten später."
+          "text": "Der Zug fährt 20 Minuten später.",
+          "zh": "列车晚20分钟发车。"
         }
       ],
       "correct": [
@@ -182,13 +210,24 @@
       "prompt": "Wo fährt der Zug nach Köln ab?",
       "options": [
         {
-          "text": "Gleis 2."
+          "text": "Gleis 2.",
+          "zh": "2号站台。"
         },
         {
-          "text": "Gleis 6."
+          "text": "Gleis 6.",
+          "zh": "6号站台。",
+          "feedback": {
+            "de": "Gleis sechs gehört zum Zug nach Bonn, nicht zum Zug nach Köln.",
+            "zh": "6号站台对应的是开往 Bonn 的列车，并不是开往 Köln 的列车。"
+          }
         },
         {
-          "text": "Gleis 8."
+          "text": "Gleis 8.",
+          "zh": "8号站台。",
+          "feedback": {
+            "de": "Gleis acht gehört zum Zug nach Essen. Köln steht bei Gleis zwei.",
+            "zh": "8号站台对应开往 Essen 的列车，Köln 对应2号站台。"
+          }
         }
       ],
       "correct": [

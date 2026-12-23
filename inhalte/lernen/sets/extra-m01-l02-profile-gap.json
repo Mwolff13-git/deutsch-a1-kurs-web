@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Wo wohnen Sie jetzt?",
-          "zh": "您现在住在哪里？"
+          "zh": "您现在住在哪里？",
+          "feedback": {
+            "de": "„Ich wohne jetzt in Bonn“ beantwortet die Frage nach dem Wohnort schon.",
+            "zh": "“Ich wohne jetzt in Bonn”已经回答了现在住在哪里的问题。"
+          }
         },
         {
           "text": "Woher kommen Sie?",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Welche Sprachen sprechen Sie?",
-          "zh": "您会说哪些语言？"
+          "zh": "您会说哪些语言？",
+          "feedback": {
+            "de": "Die Person nennt bereits Chinesisch als Sprache.",
+            "zh": "此人已经说明自己说中文。"
+          }
         }
       ],
       "correct": [
@@ -46,11 +54,19 @@
       "options": [
         {
           "text": "Woher kommen Sie?",
-          "zh": "您来自哪里？"
+          "zh": "您来自哪里？",
+          "feedback": {
+            "de": "Italien ist als Herkunft bereits genannt.",
+            "zh": "原文已经说明来自意大利。"
+          }
         },
         {
           "text": "Welche Sprachen sprechen Sie?",
-          "zh": "您会说哪些语言？"
+          "zh": "您会说哪些语言？",
+          "feedback": {
+            "de": "Deutsch ist als Sprache bereits genannt.",
+            "zh": "原文已经说明会说德语。"
+          }
         },
         {
           "text": "Wo wohnen Sie jetzt?",
@@ -83,11 +99,19 @@
         },
         {
           "text": "Wo wohnen Sie jetzt?",
-          "zh": "您现在住在哪里？"
+          "zh": "您现在住在哪里？",
+          "feedback": {
+            "de": "„Ich wohne jetzt in Wien“ beantwortet die Frage nach dem Wohnort.",
+            "zh": "“Ich wohne jetzt in Wien”已经回答了现在住在哪里的问题。"
+          }
         },
         {
           "text": "Woher kommen Sie?",
-          "zh": "您来自哪里？"
+          "zh": "您来自哪里？",
+          "feedback": {
+            "de": "Peru ist als Herkunft bereits genannt.",
+            "zh": "原文已经说明来自秘鲁。"
+          }
         }
       ],
       "correct": [

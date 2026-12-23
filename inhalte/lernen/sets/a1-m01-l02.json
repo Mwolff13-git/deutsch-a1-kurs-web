@@ -11,13 +11,24 @@
       "prompt": "Was möchte Luis?",
       "options": [
         {
-          "text": "Spanisch unterrichten."
+          "text": "Spanisch unterrichten.",
+          "zh": "教西班牙语。",
+          "feedback": {
+            "de": "Luis spricht Spanisch, aber er bietet keinen Spanischunterricht an. Lies seine Frage am Ende.",
+            "zh": "Luis 会说西班牙语，但他没有说要教西班牙语。看他最后提出的问题。"
+          }
         },
         {
-          "text": "Deutsch sprechen."
+          "text": "Deutsch sprechen.",
+          "zh": "说德语。"
         },
         {
-          "text": "Nach Peru fahren."
+          "text": "Nach Peru fahren.",
+          "zh": "去秘鲁。",
+          "feedback": {
+            "de": "Peru ist sein Herkunftsland. Von einer Reise dorthin steht nichts im Text.",
+            "zh": "秘鲁是他来自的国家。原文没有说他要去那里旅行。"
+          }
         }
       ],
       "correct": [
@@ -30,7 +41,8 @@
       "feedback": {
         "de": "Luis sucht jemanden, mit dem er Deutsch sprechen kann.",
         "zh": "Luis 在学德语，最后问谁愿意和他用德语聊天。"
-      }
+      },
+      "zh": "Luis 想做什么？"
     },
     {
       "id": "m01-l02-listen",
@@ -38,13 +50,24 @@
       "prompt": "Wo wohnt Frau Lin jetzt?",
       "options": [
         {
-          "text": "In Bonn."
+          "text": "In Bonn.",
+          "zh": "在波恩。"
         },
         {
-          "text": "In Chengdu."
+          "text": "In Chengdu.",
+          "zh": "在成都。",
+          "feedback": {
+            "de": "Chengdu ist die Herkunft, nicht der jetzige Wohnort. Hör auf „jetzt wohne ich …“.",
+            "zh": "成都是她来自的城市，不是现在的居住地。留意“jetzt wohne ich …（我现在住在……）”。"
+          }
         },
         {
-          "text": "In Berlin."
+          "text": "In Berlin.",
+          "zh": "在柏林。",
+          "feedback": {
+            "de": "Berlin wird nicht genannt. Hör auf die Stadt nach „jetzt wohne ich in …“.",
+            "zh": "录音里没有提到柏林。留意“jetzt wohne ich in …（我现在住在……）”后面的城市。"
+          }
         }
       ],
       "correct": [
@@ -66,7 +89,8 @@
         "Aus China, aus Chengdu. Jetzt wohne ich in Bonn.",
         "Sprechen Sie Deutsch?",
         "Ja, ein bisschen."
-      ]
+      ],
+      "zh": "Lin 女士现在住在哪里？"
     },
     {
       "id": "m01-l02-review",
@@ -74,13 +98,24 @@
       "prompt": "Woher kommt Daria?",
       "options": [
         {
-          "text": "Aus Wien."
+          "text": "Aus Wien.",
+          "zh": "来自维也纳。",
+          "feedback": {
+            "de": "Wien ist der aktuelle Wohnort. „Woher?“ fragt dagegen nach der Herkunft.",
+            "zh": "维也纳是现在住的地方。“Woher?”问的是来自哪里。"
+          }
         },
         {
-          "text": "Aus Deutschland."
+          "text": "Aus Deutschland.",
+          "zh": "来自德国。",
+          "feedback": {
+            "de": "Deutschland wird im Text nicht als Herkunft genannt. Suche den Ausdruck „ich komme … aus“.",
+            "zh": "原文没有说 Daria 来自德国。找找“ich komme … aus（我来自……）”的说法。"
+          }
         },
         {
-          "text": "Aus Polen."
+          "text": "Aus Polen.",
+          "zh": "来自波兰。"
         }
       ],
       "correct": [
@@ -93,7 +128,8 @@
       "feedback": {
         "de": "„Woher?“ fragt nach der Herkunft. Daria kommt aus Polen.",
         "zh": "问句 Woher kommt …? 问来自哪里，Daria 说自己来自波兰。"
-      }
+      },
+      "zh": "Daria 来自哪里？"
     },
     {
       "id": "m01-l02-write",
@@ -112,7 +148,8 @@
         "您的原籍国",
         "您的居住地",
         "一种语言"
-      ]
+      ],
+      "zh": "给班上的同学写三个简短的句子，说明您来自哪个国家、住在哪里，以及会说哪种语言。"
     },
     {
       "id": "m01-l02-lh1",
@@ -120,13 +157,24 @@
       "prompt": "Wo wohnt die Person jetzt?",
       "options": [
         {
-          "text": "In Rom."
+          "text": "In Rom.",
+          "zh": "在罗马。",
+          "feedback": {
+            "de": "Rom wird nicht genannt. Hör auf die Ortsangabe bei „jetzt“.",
+            "zh": "录音里没有提到罗马。留意“jetzt（现在）”附近的地名。"
+          }
         },
         {
-          "text": "In Bonn."
+          "text": "In Bonn.",
+          "zh": "在波恩。"
         },
         {
-          "text": "In Turin."
+          "text": "In Turin.",
+          "zh": "在都灵。",
+          "feedback": {
+            "de": "Turin ist der Herkunftsort, dort wohnt noch die Mutter. Gesucht ist der jetzige Wohnort der sprechenden Person.",
+            "zh": "都灵是说话者来自的城市，他/她的母亲仍住在那里。题目问的是说话者现在住在哪里。"
+          }
         }
       ],
       "correct": [
@@ -144,7 +192,8 @@
       },
       "transcript": [
         "Ich komme aus Turin. Meine Mutter wohnt noch dort. Ich arbeite jetzt in Bonn und wohne auch hier."
-      ]
+      ],
+      "zh": "这个人现在住在哪里？"
     },
     {
       "id": "m01-l02-lh2",
@@ -152,13 +201,24 @@
       "prompt": "Wo wohnt die Person jetzt?",
       "options": [
         {
-          "text": "In Krakau."
+          "text": "In Krakau.",
+          "zh": "在克拉科夫。",
+          "feedback": {
+            "de": "Krakau ist die Herkunft der Familie, nicht der jetzige Wohnort. Hör auf „Seit Mai lebe ich …“.",
+            "zh": "克拉科夫是家人来自的城市，不是说话者现在住的地方。留意“Seit Mai lebe ich …（从五月起我住在……）”。"
+          }
         },
         {
-          "text": "In Berlin."
+          "text": "In Berlin.",
+          "zh": "在柏林。",
+          "feedback": {
+            "de": "Berlin ist das Reiseziel für Freitag, nicht der Wohnort. Achte auf die Aussage mit „lebe“.",
+            "zh": "柏林是星期五要去的地方，不是居住地。留意含“lebe（住、生活）”的那句话。"
+          }
         },
         {
-          "text": "In Bremen."
+          "text": "In Bremen.",
+          "zh": "在不来梅。"
         }
       ],
       "correct": [
@@ -176,7 +236,8 @@
       },
       "transcript": [
         "Meine Familie kommt aus Krakau. Seit Mai lebe ich in Bremen. Am Freitag fahre ich für einen Tag nach Berlin."
-      ]
+      ],
+      "zh": "这个人现在住在哪里？"
     },
     {
       "id": "m01-l02-lr2",
@@ -187,10 +248,19 @@
           "text": "Alma."
         },
         {
-          "text": "Eli."
+          "text": "Eli.",
+          "feedback": {
+            "de": "Eli wohnt in Halle. Die Frage bezieht sich auf Leipzig.",
+            "zh": "Eli 住在哈勒。题目问的是谁住在莱比锡。"
+          }
         },
         {
-          "text": "Beide."
+          "text": "Beide.",
+          "zh": "两个人都住在那里。",
+          "feedback": {
+            "de": "Eli wohnt in Halle. Die beiden Personen wohnen nicht in derselben Stadt.",
+            "zh": "Eli 住在哈勒。两人并不住在同一座城市。"
+          }
         }
       ],
       "correct": [
@@ -202,7 +272,8 @@
       "passage": "Eli kommt aus Athen. Er wohnt jetzt in Halle. Seine Schwester Alma wohnt in Leipzig.",
       "feedback": {
         "zh": "正确答案：Alma. 请对照阅读材料。"
-      }
+      },
+      "zh": "谁住在莱比锡（Leipzig）？"
     }
   ]
 }

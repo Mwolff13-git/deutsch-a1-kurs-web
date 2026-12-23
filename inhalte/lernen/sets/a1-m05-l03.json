@@ -11,13 +11,16 @@
       "prompt": "Welche Aussage stimmt?",
       "options": [
         {
-          "text": "Man kann Kleidung anprobieren."
+          "text": "Man kann Kleidung anprobieren.",
+          "zh": "可以试穿衣服。"
         },
         {
-          "text": "Die Jacken sind für Kinder."
+          "text": "Die Jacken sind für Kinder.",
+          "zh": "外套是儿童款。"
         },
         {
-          "text": "Die Schuhe kosten 15 Euro."
+          "text": "Die Schuhe kosten 15 Euro.",
+          "zh": "鞋子15欧元。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Welche Jacke kauft die Person?",
       "options": [
         {
-          "text": "Eine schwarze in Größe S."
+          "text": "Eine schwarze in Größe S.",
+          "zh": "一件S码的黑色外套。"
         },
         {
-          "text": "Eine blaue in Größe M."
+          "text": "Eine blaue in Größe M.",
+          "zh": "一件M码的蓝色外套。"
         },
         {
-          "text": "Eine schwarze in Größe M."
+          "text": "Eine schwarze in Größe M.",
+          "zh": "一件M码的黑色外套。"
         }
       ],
       "correct": [
@@ -76,13 +82,16 @@
       "prompt": "Welche Größe möchte die Person probieren?",
       "options": [
         {
-          "text": "Größe 40."
+          "text": "Größe 40.",
+          "zh": "40码。"
         },
         {
-          "text": "Größe 38."
+          "text": "Größe 38.",
+          "zh": "38码。"
         },
         {
-          "text": "Größe 42."
+          "text": "Größe 42.",
+          "zh": "42码。"
         }
       ],
       "correct": [
@@ -122,13 +131,24 @@
       "prompt": "Welche Jacke kauft die Person?",
       "options": [
         {
-          "text": "Die graue."
+          "text": "Die graue.",
+          "zh": "灰色那件。"
         },
         {
-          "text": "Die rote."
+          "text": "Die rote.",
+          "zh": "红色那件。",
+          "feedback": {
+            "de": "Die rote Jacke ist zu klein. Die Person entscheidet sich für die passende graue.",
+            "zh": "红色外套太小，顾客选择了合身的灰色外套。"
+          }
         },
         {
-          "text": "Die blaue."
+          "text": "Die blaue.",
+          "zh": "蓝色那件。",
+          "feedback": {
+            "de": "Eine blaue Jacke wird nicht genannt. Die Person sagt: „Ich nehme die graue.“",
+            "zh": "对话没有提到蓝色外套。顾客说“我要灰色的那件”。"
+          }
         }
       ],
       "correct": [
@@ -154,13 +174,24 @@
       "prompt": "Welche Jacke kauft die Person?",
       "options": [
         {
-          "text": "Keine Jacke."
+          "text": "Keine Jacke.",
+          "zh": "不买外套。",
+          "feedback": {
+            "de": "Die Person kauft ausdrücklich die grüne Jacke, also nicht „keine Jacke“.",
+            "zh": "顾客明确说要买绿色外套，并非不买外套。"
+          }
         },
         {
-          "text": "Die grüne."
+          "text": "Die grüne.",
+          "zh": "绿色那件。"
         },
         {
-          "text": "Die schwarze."
+          "text": "Die schwarze.",
+          "zh": "黑色那件。",
+          "feedback": {
+            "de": "Die schwarze Jacke ist zu groß. Die Person entscheidet sich für die grüne.",
+            "zh": "黑色外套太大，顾客决定买绿色那件。"
+          }
         }
       ],
       "correct": [
@@ -188,13 +219,24 @@
       "prompt": "Welche Aussage stimmt?",
       "options": [
         {
-          "text": "Die Jacken gibt es nur in S."
+          "text": "Die Jacken gibt es nur in S.",
+          "zh": "外套只有S码。",
+          "feedback": {
+            "de": "Die Jacken sind in S, M und L verfügbar, nicht nur in S.",
+            "zh": "外套有S、M、L三种尺码，不只有S码。"
+          }
         },
         {
-          "text": "Die blauen Hosen gibt es in L."
+          "text": "Die blauen Hosen gibt es in L.",
+          "zh": "蓝色裤子有L码。",
+          "feedback": {
+            "de": "Die blauen Hosen gibt es nur in Größe M; L wird nur bei den Jacken genannt.",
+            "zh": "蓝色裤子只有M码，L码只在外套的尺码中提到。"
+          }
         },
         {
-          "text": "Die Jacken kosten 30 Euro."
+          "text": "Die Jacken kosten 30 Euro.",
+          "zh": "外套30欧元。"
         }
       ],
       "correct": [

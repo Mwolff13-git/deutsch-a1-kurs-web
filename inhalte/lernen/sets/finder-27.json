@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "3 Euro.",
-          "zh": "3欧元。"
+          "zh": "3欧元。",
+          "feedback": {
+            "de": "3 Euro kosten Äpfel pro Kilo bzw. Erdbeeren pro Schale.",
+            "zh": "3欧元是每公斤苹果或每盒草莓的价格。"
+          }
         },
         {
           "text": "4 Euro.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "7 Euro.",
-          "zh": "7欧元。"
+          "zh": "7欧元。",
+          "feedback": {
+            "de": "7 Euro steht nicht als Kilopreis der Birnen auf dem Schild.",
+            "zh": "牌子上没有说梨每公斤7欧元。"
+          }
         }
       ],
       "correct": [
@@ -43,13 +51,21 @@
       "prompt": "Wie viel Käse möchte der Kunde?",
       "options": [
         {
-          "text": "2 Gramm."
+          "text": "2 Gramm.",
+          "feedback": {
+            "de": "„Zweihundert Gramm“ sind 200 Gramm, nicht 2 Gramm.",
+            "zh": "“zweihundert Gramm”是200克，不是2克。"
+          }
         },
         {
           "text": "200 Gramm."
         },
         {
-          "text": "1 Kilo."
+          "text": "1 Kilo.",
+          "feedback": {
+            "de": "Ein ganzes Kilo möchte der Kunde ausdrücklich nicht.",
+            "zh": "顾客明确说不要整整一公斤。"
+          }
         }
       ],
       "correct": [
@@ -78,13 +94,24 @@
       "prompt": "Wo kann man heute Gemüse kaufen?",
       "options": [
         {
-          "text": "Vor der Markthalle."
+          "text": "Vor der Markthalle.",
+          "zh": "在市场大厅前面。",
+          "feedback": {
+            "de": "Vor der Markthalle bleibt der Brotstand, nicht der Gemüsestand.",
+            "zh": "市场大厅前面是面包摊，不是蔬菜摊。"
+          }
         },
         {
-          "text": "In der Markthalle."
+          "text": "In der Markthalle.",
+          "zh": "在市场大厅里。",
+          "feedback": {
+            "de": "Der Gemüsestand steht heute hinter der Halle, nicht darin.",
+            "zh": "蔬菜摊今天在大厅后面，而不是大厅里面。"
+          }
         },
         {
-          "text": "Hinter der Markthalle."
+          "text": "Hinter der Markthalle.",
+          "zh": "在市场大厅后面。"
         }
       ],
       "correct": [
@@ -110,10 +137,18 @@
           "text": "500 Gramm."
         },
         {
-          "text": "200 Gramm."
+          "text": "200 Gramm.",
+          "feedback": {
+            "de": "Man hört „fünfhundert Gramm“, nicht „zweihundert Gramm“.",
+            "zh": "听到的是500克，而不是200克。"
+          }
         },
         {
-          "text": "1 Kilo."
+          "text": "1 Kilo.",
+          "feedback": {
+            "de": "Ein Kilo ist die Bezugsmenge für den genannten Preis von 4 Euro; die Tomaten wiegen weniger.",
+            "zh": "1公斤是4欧元的计价单位；这份番茄的重量比1公斤少。"
+          }
         }
       ],
       "correct": [

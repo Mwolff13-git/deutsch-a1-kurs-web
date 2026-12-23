@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Kommt",
-          "zh": "会来"
+          "zh": "会来",
+          "feedback": {
+            "de": "„Kann nicht kommen“ sagt die Teilnahme ausdrücklich ab.",
+            "zh": "“kann nicht kommen”明确表示不能参加。"
+          }
         },
         {
           "text": "Kommt nicht",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Noch offen",
-          "zh": "还没确定"
+          "zh": "还没确定",
+          "feedback": {
+            "de": "Die Nachricht ist keine offene Entscheidung: Die Person kann ausdrücklich nicht kommen.",
+            "zh": "消息并非尚未决定，而是明确表示不能来。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Kommt",
-          "zh": "会来"
+          "zh": "会来",
+          "feedback": {
+            "de": "„Ich möchte gern kommen“ ist ein Wunsch, aber die Person verspricht erst morgen eine Entscheidung.",
+            "zh": "“Ich möchte gern kommen”只是愿望，对方说明明天才确认。"
+          }
         },
         {
           "text": "Kommt nicht",
-          "zh": "不会来"
+          "zh": "不会来",
+          "feedback": {
+            "de": "Die Person lehnt nicht ab, sondern will morgen klären, ob sie kommen kann.",
+            "zh": "此人没有拒绝，说明天才确认能否参加。"
+          }
         },
         {
           "text": "Noch offen",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Kommt nicht",
-          "zh": "不会来"
+          "zh": "不会来",
+          "feedback": {
+            "de": "Die Person sagt nur den Kuchen ab; sie kommt ausdrücklich zur Feier.",
+            "zh": "此人只说不能带蛋糕，但明确表示会参加聚会。"
+          }
         },
         {
           "text": "Noch offen",
-          "zh": "还没确定"
+          "zh": "还没确定",
+          "feedback": {
+            "de": "„Ja, ich komme!“ ist bereits eine feste Zusage zur Teilnahme.",
+            "zh": "“Ja, ich komme!”已经明确确认参加。"
+          }
         }
       ],
       "correct": [

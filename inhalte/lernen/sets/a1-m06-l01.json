@@ -11,13 +11,16 @@
       "prompt": "Wo wohnt Lea?",
       "options": [
         {
-          "text": "Neben der Apotheke."
+          "text": "Neben der Apotheke.",
+          "zh": "在药店旁边。"
         },
         {
-          "text": "Im Rathaus."
+          "text": "Im Rathaus.",
+          "zh": "在市政厅里。"
         },
         {
-          "text": "Rechts neben der Ampel."
+          "text": "Rechts neben der Ampel.",
+          "zh": "在红绿灯右边。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Was macht die Person an der Ampel?",
       "options": [
         {
-          "text": "Sie geht geradeaus."
+          "text": "Sie geht geradeaus.",
+          "zh": "这个人直走。"
         },
         {
-          "text": "Sie geht rechts."
+          "text": "Sie geht rechts.",
+          "zh": "这个人向右转。"
         },
         {
-          "text": "Sie geht links."
+          "text": "Sie geht links.",
+          "zh": "这个人向左转。"
         }
       ],
       "correct": [
@@ -76,13 +82,16 @@
       "prompt": "Was ist gegenüber vom Rathaus?",
       "options": [
         {
-          "text": "Die Bank."
+          "text": "Die Bank.",
+          "zh": "银行。"
         },
         {
-          "text": "Die Post."
+          "text": "Die Post.",
+          "zh": "邮局。"
         },
         {
-          "text": "Die Apotheke."
+          "text": "Die Apotheke.",
+          "zh": "药店。"
         }
       ],
       "correct": [
@@ -192,13 +201,24 @@
       "prompt": "Wo wohnt Milena?",
       "options": [
         {
-          "text": "In der Parkstraße."
+          "text": "In der Parkstraße.",
+          "zh": "在 Parkstraße。",
+          "feedback": {
+            "de": "In der Parkstraße liegt die Apotheke. Milena wohnt in der Rosenstraße.",
+            "zh": "药店在 Parkstraße，Milena 住在 Rosenstraße。"
+          }
         },
         {
-          "text": "In der Rosenstraße."
+          "text": "In der Rosenstraße.",
+          "zh": "在 Rosenstraße。"
         },
         {
-          "text": "Am Bahnhof."
+          "text": "Am Bahnhof.",
+          "zh": "在火车站旁边。",
+          "feedback": {
+            "de": "Am Bahnhof wohnt Milenas Schwester; Milena selbst wohnt in der Rosenstraße.",
+            "zh": "住在火车站旁的是 Milena 的姐妹，Milena 自己住在 Rosenstraße。"
+          }
         }
       ],
       "correct": [

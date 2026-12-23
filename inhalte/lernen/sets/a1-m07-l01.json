@@ -11,13 +11,24 @@
       "prompt": "Welche Aussage stimmt?",
       "options": [
         {
-          "text": "Die Wohnung hat einen Balkon."
+          "text": "Die Wohnung hat einen Balkon.",
+          "zh": "这套住房有阳台。",
+          "feedback": {
+            "de": "In der Anzeige steht „kein Balkon“.",
+            "zh": "广告中写着“没有阳台”。"
+          }
         },
         {
-          "text": "Sie können die Wohnung am Mittwochabend sehen."
+          "text": "Sie können die Wohnung am Mittwochabend sehen.",
+          "zh": "您可以在星期三傍晚看房。"
         },
         {
-          "text": "Die Wohnung ist ab August frei."
+          "text": "Die Wohnung ist ab August frei.",
+          "zh": "这套住房从八月起可入住。",
+          "feedback": {
+            "de": "Die Wohnung ist erst ab dem 1. September frei.",
+            "zh": "住房从9月1日才可入住。"
+          }
         }
       ],
       "correct": [
@@ -41,10 +52,18 @@
           "text": "Am Freitag um 17 Uhr."
         },
         {
-          "text": "Am Montag um 17 Uhr."
+          "text": "Am Montag um 17 Uhr.",
+          "feedback": {
+            "de": "Der Termin ist am Freitag, nicht am Montag.",
+            "zh": "看房约在星期五，不是星期一。"
+          }
         },
         {
-          "text": "Am ersten Juni um 17 Uhr."
+          "text": "Am ersten Juni um 17 Uhr.",
+          "feedback": {
+            "de": "Der 1. Juni ist der Einzugstermin, nicht die Besichtigung.",
+            "zh": "6月1日是入住日期，不是看房日期。"
+          }
         }
       ],
       "correct": [
@@ -76,10 +95,18 @@
       "prompt": "Ab wann können Sie einziehen?",
       "options": [
         {
-          "text": "Ab dem ersten Mai."
+          "text": "Ab dem ersten Mai.",
+          "feedback": {
+            "de": "Die Anzeige nennt den 1. Juli, nicht den 1. Mai.",
+            "zh": "广告写的是7月1日，不是5月1日。"
+          }
         },
         {
-          "text": "Ab dem ersten Juni."
+          "text": "Ab dem ersten Juni.",
+          "feedback": {
+            "de": "Die Wohnung ist erst ab dem 1. Juli frei.",
+            "zh": "住房从7月1日才可入住。"
+          }
         },
         {
           "text": "Ab dem ersten Juli."
@@ -177,11 +204,19 @@
         },
         {
           "text": "Montag um 18 Uhr.",
-          "zh": "星期一 18点。"
+          "zh": "星期一 18点。",
+          "feedback": {
+            "de": "Am Montag ist die Wohnung noch nicht frei; die Besichtigung ist am Mittwoch.",
+            "zh": "星期一房子还未空出来；星期三才看房。"
+          }
         },
         {
           "text": "Mittwoch um 6 Uhr.",
-          "zh": "星期三 6点。"
+          "zh": "星期三 6点。",
+          "feedback": {
+            "de": "„Sechs Uhr abends“ bedeutet 18 Uhr, nicht 6 Uhr morgens.",
+            "zh": "“晚上六点”是18点，不是早上6点。"
+          }
         }
       ],
       "correct": [
@@ -207,13 +242,21 @@
       "prompt": "Wann ist die Besichtigung?",
       "options": [
         {
-          "text": "Samstag um drei."
+          "text": "Samstag um drei.",
+          "feedback": {
+            "de": "„Drei“ war die ursprüngliche Uhrzeit am Freitag, nicht der neue Samstagstermin.",
+            "zh": "三点是原定星期五的时间，不是新的星期六时间。"
+          }
         },
         {
           "text": "Samstag um zwölf."
         },
         {
-          "text": "Freitag um drei."
+          "text": "Freitag um drei.",
+          "feedback": {
+            "de": "Der Termin am Freitag um drei wurde auf Samstag um zwölf verschoben.",
+            "zh": "原定星期五三点的预约改为星期六十二点。"
+          }
         }
       ],
       "correct": [
@@ -239,13 +282,24 @@
       "prompt": "Welche Aussage stimmt?",
       "options": [
         {
-          "text": "Die Wohnung hat einen Balkon."
+          "text": "Die Wohnung hat einen Balkon.",
+          "zh": "这套住房有阳台。",
+          "feedback": {
+            "de": "Die Anzeige sagt ausdrücklich „kein Balkon“.",
+            "zh": "广告明确写着“没有阳台”。"
+          }
         },
         {
-          "text": "Die Besichtigung ist am Sonntag."
+          "text": "Die Besichtigung ist am Sonntag.",
+          "zh": "星期日可以看房。",
+          "feedback": {
+            "de": "Die Besichtigung ist Dienstag ab 18 Uhr.",
+            "zh": "看房从星期二18点开始。"
+          }
         },
         {
-          "text": "Die Wohnung hat zwei Zimmer."
+          "text": "Die Wohnung hat zwei Zimmer.",
+          "zh": "这套住房有两个房间。"
         }
       ],
       "correct": [

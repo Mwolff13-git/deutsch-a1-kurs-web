@@ -11,13 +11,24 @@
       "prompt": "Was hat Ben morgen vor?",
       "options": [
         {
-          "text": "Er geht ins Museum."
+          "text": "Er geht ins Museum.",
+          "zh": "他去博物馆。",
+          "feedback": {
+            "de": "Ins Museum geht Ben heute wegen des Regens.",
+            "zh": "因为下雨，Ben今天去博物馆。"
+          }
         },
         {
-          "text": "Er macht eine Bootsfahrt."
+          "text": "Er macht eine Bootsfahrt.",
+          "zh": "他去坐船游览。"
         },
         {
-          "text": "Er fährt nach Hause."
+          "text": "Er fährt nach Hause.",
+          "zh": "他回家。",
+          "feedback": {
+            "de": "Für morgen kündigt Ben eine Bootsfahrt an; eine Heimfahrt wird nicht genannt.",
+            "zh": "Ben说明天要坐船游览；没有提到回家。"
+          }
         }
       ],
       "correct": [
@@ -41,10 +52,18 @@
           "text": "Um halb elf."
         },
         {
-          "text": "Um elf."
+          "text": "Um elf.",
+          "feedback": {
+            "de": "Um elf startet das Boot. Treffen wollen sie sich vorher um halb elf.",
+            "zh": "11点船出发；他们约在之前的10点半见面。"
+          }
         },
         {
-          "text": "Um halb zwölf."
+          "text": "Um halb zwölf.",
+          "feedback": {
+            "de": "„Halb elf“ bedeutet 10:30 Uhr, „halb zwölf“ wäre 11:30 Uhr.",
+            "zh": "“halb elf”是10:30；“halb zwölf”才是11:30。"
+          }
         }
       ],
       "correct": [
@@ -76,13 +95,24 @@
       "prompt": "Wo treffen sich Kim und Le am Montag?",
       "options": [
         {
-          "text": "Im Museum."
+          "text": "Im Museum.",
+          "zh": "在博物馆里。",
+          "feedback": {
+            "de": "Das Museum ist am Montag geschlossen.",
+            "zh": "博物馆星期一不开放。"
+          }
         },
         {
-          "text": "Am See."
+          "text": "Am See.",
+          "zh": "在湖边。",
+          "feedback": {
+            "de": "Der Treffpunkt ist in der Altstadt vor dem Café, nicht am See.",
+            "zh": "集合地点在老城区咖啡馆前，不是湖边。"
+          }
         },
         {
-          "text": "Vor dem Café."
+          "text": "Vor dem Café.",
+          "zh": "在咖啡馆前。"
         }
       ],
       "correct": [
@@ -122,13 +152,21 @@
       "prompt": "Wann treffen sich die beiden?",
       "options": [
         {
-          "text": "8:30 Uhr."
+          "text": "8:30 Uhr.",
+          "feedback": {
+            "de": "„Halb zehn“ ist 9:30 Uhr; 8:30 Uhr wäre „halb neun“.",
+            "zh": "“halb zehn”是9:30；8:30才是“halb neun”。"
+          }
         },
         {
           "text": "9:30 Uhr."
         },
         {
-          "text": "10:00 Uhr."
+          "text": "10:00 Uhr.",
+          "feedback": {
+            "de": "Um zehn fährt der Bus; der Treffpunkt ist um halb zehn.",
+            "zh": "10点公交车出发；集合时间是9点半。"
+          }
         }
       ],
       "correct": [
@@ -154,10 +192,18 @@
       "prompt": "Wann treffen sich die beiden?",
       "options": [
         {
-          "text": "8:00 Uhr."
+          "text": "8:00 Uhr.",
+          "feedback": {
+            "de": "Acht Uhr wird als zu früh abgelehnt.",
+            "zh": "8点被认为太早。"
+          }
         },
         {
-          "text": "9:45 Uhr."
+          "text": "9:45 Uhr.",
+          "feedback": {
+            "de": "„Viertel nach neun“ heißt 9:15 Uhr; 9:45 Uhr wäre „Viertel vor zehn“.",
+            "zh": "“Viertel nach neun”是9:15；9:45可以说“Viertel vor zehn”。"
+          }
         },
         {
           "text": "9:15 Uhr."
@@ -187,13 +233,24 @@
       "prompt": "Was macht die Person morgen?",
       "options": [
         {
-          "text": "Sie besucht das Museum."
+          "text": "Sie besucht das Museum.",
+          "zh": "参观博物馆。"
         },
         {
-          "text": "Sie fährt nach Hause."
+          "text": "Sie fährt nach Hause.",
+          "zh": "回家。",
+          "feedback": {
+            "de": "Nach Hause fährt die Person am Sonntag, nicht morgen.",
+            "zh": "对方星期日回家，不是明天。"
+          }
         },
         {
-          "text": "Sie geht ans Meer."
+          "text": "Sie geht ans Meer.",
+          "zh": "去海边。",
+          "feedback": {
+            "de": "Am Meer war sie heute.",
+            "zh": "对方今天去了海边。"
+          }
         }
       ],
       "correct": [

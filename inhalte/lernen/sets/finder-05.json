@@ -11,13 +11,21 @@
       "prompt": "Wer arbeitet am Dienstag um 14 Uhr?",
       "options": [
         {
-          "text": "Sophie."
+          "text": "Sophie.",
+          "feedback": {
+            "de": "Sophie arbeitet nur von 8 bis 12 Uhr; um 14 Uhr ist ihre Schicht vorbei.",
+            "zh": "Sophie 只工作到12点；14点她已经下班。"
+          }
         },
         {
           "text": "Ali."
         },
         {
-          "text": "Mia."
+          "text": "Mia.",
+          "feedback": {
+            "de": "Mia hat am Dienstag frei.",
+            "zh": "星期二 Mia 休息。"
+          }
         }
       ],
       "correct": [
@@ -73,13 +81,24 @@
       "prompt": "Was kannst du um 15 Uhr kaufen?",
       "options": [
         {
-          "text": "Warmes Mittagessen und Brötchen."
+          "text": "Warmes Mittagessen und Brötchen.",
+          "zh": "热午餐和小面包。",
+          "feedback": {
+            "de": "Warmes Mittagessen gibt es nur bis 13 Uhr; um 15 Uhr gibt es nur noch belegte Brötchen.",
+            "zh": "热午餐供应到13点，15点只有夹馅小面包可买。"
+          }
         },
         {
-          "text": "Nur warmes Mittagessen."
+          "text": "Nur warmes Mittagessen.",
+          "zh": "只有热午餐。",
+          "feedback": {
+            "de": "Die Ausgabe von warmem Mittagessen endet um 13 Uhr, also vor 15 Uhr.",
+            "zh": "热午餐13点就停止供应，早于15点。"
+          }
         },
         {
-          "text": "Belegte Brötchen."
+          "text": "Belegte Brötchen.",
+          "zh": "夹馅小面包。"
         }
       ],
       "correct": [
@@ -107,11 +126,19 @@
         },
         {
           "text": "Um vier Uhr.",
-          "zh": "在4点。"
+          "zh": "在4点。",
+          "feedback": {
+            "de": "Um vier Uhr geht die Person nach Hause; die Pause beginnt früher.",
+            "zh": "4点是回家的时间，休息在更早时候开始。"
+          }
         },
         {
           "text": "Um sieben Uhr.",
-          "zh": "在7点。"
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Um sieben Uhr ist die Person schon bei der Arbeit. Die Pause beginnt erst später.",
+            "zh": "7点时说话的人已经在工作地点了，休息要晚些时候才开始。"
+          }
         }
       ],
       "correct": [

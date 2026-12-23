@@ -11,13 +11,16 @@
       "prompt": "Was gehört nur zum großen Frühstück?",
       "options": [
         {
-          "text": "Butter."
+          "text": "Butter.",
+          "zh": "黄油。"
         },
         {
-          "text": "Ein Ei."
+          "text": "Ein Ei.",
+          "zh": "一个鸡蛋。"
         },
         {
-          "text": "Marmelade."
+          "text": "Marmelade.",
+          "zh": "果酱。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Wie möchte der Gast den Kaffee?",
       "options": [
         {
-          "text": "Mit Milch, ohne Zucker."
+          "text": "Mit Milch, ohne Zucker.",
+          "zh": "加牛奶，不加糖。"
         },
         {
-          "text": "Ohne Milch, mit Zucker."
+          "text": "Ohne Milch, mit Zucker.",
+          "zh": "不加牛奶，加糖。"
         },
         {
-          "text": "Mit Milch und Zucker."
+          "text": "Mit Milch und Zucker.",
+          "zh": "加牛奶和糖。"
         }
       ],
       "correct": [
@@ -74,13 +80,16 @@
       "prompt": "Was soll auf dem Brötchen fehlen?",
       "options": [
         {
-          "text": "Käse."
+          "text": "Käse.",
+          "zh": "奶酪。"
         },
         {
-          "text": "Marmelade."
+          "text": "Marmelade.",
+          "zh": "果酱。"
         },
         {
-          "text": "Butter."
+          "text": "Butter.",
+          "zh": "黄油。"
         }
       ],
       "correct": [
@@ -120,13 +129,24 @@
       "prompt": "Wie möchte der Gast den Kaffee?",
       "options": [
         {
-          "text": "Mit Zucker, ohne Milch."
+          "text": "Mit Zucker, ohne Milch.",
+          "zh": "加糖，不加牛奶。",
+          "feedback": {
+            "de": "Der Gast lehnt Zucker ausdrücklich ab. Der Kaffee soll ohne Milch und Zucker sein.",
+            "zh": "客人明确拒绝加糖，咖啡不加牛奶也不加糖。"
+          }
         },
         {
-          "text": "Ohne Milch und ohne Zucker."
+          "text": "Ohne Milch und ohne Zucker.",
+          "zh": "不加牛奶，也不加糖。"
         },
         {
-          "text": "Mit Milch und Zucker."
+          "text": "Mit Milch und Zucker.",
+          "zh": "加牛奶和糖。",
+          "feedback": {
+            "de": "Der Gast möchte weder Milch noch Zucker. „Schwarz“ steht hier für Kaffee ohne Milch.",
+            "zh": "客人既不要牛奶，也不要糖。这里的 schwarz 指不加牛奶的黑咖啡。"
+          }
         }
       ],
       "correct": [
@@ -154,13 +174,24 @@
       "prompt": "Wie möchte der Gast den Kaffee?",
       "options": [
         {
-          "text": "Mit Zucker, ohne Milch."
+          "text": "Mit Zucker, ohne Milch.",
+          "zh": "加糖，不加牛奶。",
+          "feedback": {
+            "de": "Der Gast bestellt Milch und sagt zu Zucker „Nein danke“.",
+            "zh": "客人要加牛奶，对加糖的提议回答“不，谢谢”。"
+          }
         },
         {
-          "text": "Schwarz mit Zucker."
+          "text": "Schwarz mit Zucker.",
+          "zh": "加糖的黑咖啡。",
+          "feedback": {
+            "de": "„Schwarz“ bezeichnet Kaffee ohne Milch. Hier möchte der Gast aber gerade Milch und keinen Zucker.",
+            "zh": "schwarz 指不加牛奶，但这位客人恰好要加牛奶，不要糖。"
+          }
         },
         {
-          "text": "Mit Milch, ohne Zucker."
+          "text": "Mit Milch, ohne Zucker.",
+          "zh": "加牛奶，不加糖。"
         }
       ],
       "correct": [
@@ -188,13 +219,24 @@
       "prompt": "Was gibt es nur im großen Frühstück?",
       "options": [
         {
-          "text": "Käse und Ei."
+          "text": "Käse und Ei.",
+          "zh": "奶酪和鸡蛋。"
         },
         {
-          "text": "Brot und Kaffee."
+          "text": "Brot und Kaffee.",
+          "zh": "面包和咖啡。",
+          "feedback": {
+            "de": "Brot und Kaffee sind auch im kleinen Frühstück enthalten. Gefragt ist, was es nur im großen gibt.",
+            "zh": "小份早餐也有面包和咖啡，题目问的是只有大份早餐才有的内容。"
+          }
         },
         {
-          "text": "Nur Kaffee."
+          "text": "Nur Kaffee.",
+          "zh": "只有咖啡。",
+          "feedback": {
+            "de": "Kaffee gibt es bei beiden Frühstücken, nicht nur beim großen.",
+            "zh": "两份早餐都有咖啡，并非只有大份才有。"
+          }
         }
       ],
       "correct": [

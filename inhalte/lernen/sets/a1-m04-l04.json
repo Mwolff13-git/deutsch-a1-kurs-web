@@ -11,13 +11,16 @@
       "prompt": "Wann soll Sara kommen?",
       "options": [
         {
-          "text": "Um sechs."
+          "text": "Um sechs.",
+          "zh": "六点。"
         },
         {
-          "text": "Um sieben."
+          "text": "Um sieben.",
+          "zh": "七点。"
         },
         {
-          "text": "Um acht."
+          "text": "Um acht.",
+          "zh": "八点。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Was soll Ivo mitbringen?",
       "options": [
         {
-          "text": "Wasser."
+          "text": "Wasser.",
+          "zh": "水。"
         },
         {
-          "text": "Saft."
+          "text": "Saft.",
+          "zh": "果汁。"
         },
         {
-          "text": "Einen Kuchen."
+          "text": "Einen Kuchen.",
+          "zh": "一个蛋糕。"
         }
       ],
       "correct": [
@@ -71,13 +77,16 @@
       "prompt": "Was möchte Pia?",
       "options": [
         {
-          "text": "Ein Glas Wasser."
+          "text": "Ein Glas Wasser.",
+          "zh": "一杯水。"
         },
         {
-          "text": "Noch etwas Suppe."
+          "text": "Noch etwas Suppe.",
+          "zh": "再来一点汤。"
         },
         {
-          "text": "Ein anderes Gericht."
+          "text": "Ein anderes Gericht.",
+          "zh": "另一道菜。"
         }
       ],
       "correct": [
@@ -117,13 +126,24 @@
       "prompt": "Was soll die Person mitbringen?",
       "options": [
         {
-          "text": "Wasser."
+          "text": "Wasser.",
+          "zh": "水。"
         },
         {
-          "text": "Salat."
+          "text": "Salat.",
+          "zh": "沙拉。",
+          "feedback": {
+            "de": "Salat ist bereits vorhanden; Lan wird gebeten, Wasser mitzubringen.",
+            "zh": "已经有沙拉了。说话者请 Lan 带水来。"
+          }
         },
         {
-          "text": "Brot."
+          "text": "Brot.",
+          "zh": "面包。",
+          "feedback": {
+            "de": "Brot ist schon da. Noch gebraucht wird Wasser.",
+            "zh": "已经有面包了，现在还需要水。"
+          }
         }
       ],
       "correct": [
@@ -149,13 +169,24 @@
       "prompt": "Was soll die Person mitbringen?",
       "options": [
         {
-          "text": "Saft."
+          "text": "Saft.",
+          "zh": "果汁。",
+          "feedback": {
+            "de": "Saft kauft die sprechende Person selbst. Die andere Person soll Brot mitbringen.",
+            "zh": "说话者自己买果汁，请对方带面包。"
+          }
         },
         {
-          "text": "Ein Brot."
+          "text": "Ein Brot.",
+          "zh": "一个面包。"
         },
         {
-          "text": "Kuchen."
+          "text": "Kuchen.",
+          "zh": "蛋糕。",
+          "feedback": {
+            "de": "Yara bringt den Kuchen mit. Die angesprochene Person übernimmt das Brot.",
+            "zh": "Yara 负责带蛋糕，被问到的人负责带面包。"
+          }
         }
       ],
       "correct": [

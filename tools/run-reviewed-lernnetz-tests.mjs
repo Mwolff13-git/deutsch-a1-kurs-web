@@ -4,9 +4,19 @@
 import {spawnSync} from 'node:child_process';
 import {readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const manifest=fileURLToPath(new URL('./inventories/course-qa-overlay-v1.json',import.meta.url));
-const sha='0de35c223df2d858b35d6ef7307d83779e0cdc2d9c3ec57700f1a55a7c6b9def';
+const defaultManifest=fileURLToPath(new URL('./inventories/course-qa-overlay-v2.json',import.meta.url));
+const defaultSha='79a91867c454df915401fa41316f229ba8886e766fdf4fe190df1642ed245942';
+// Pre-release candidate testing requires both independently supplied inputs.
+// Do not change the default manifest/hash until independent review is complete.
+const args=process.argv.slice(2);
+assert.ok(args.length===0||(args.length===4&&args[0]==='--reviewed-overlay'&&args[2]==='--manifest-sha256'),
+ 'usage: run-reviewed-lernnetz-tests.mjs [--reviewed-overlay PATH --manifest-sha256 SHA256]');
+const manifest=args.length?resolve(args[1]):defaultManifest;
+const sha=args.length?args[3]:defaultSha;
+assert.match(sha,/^[a-f0-9]{64}$/,'explicit exact manifest SHA256 pin required');
 const env={...process.env,COURSE_QA_REVIEWED_OVERLAY:manifest,COURSE_QA_REVIEWED_OVERLAY_SHA256:sha};
 const check=spawnSync(process.execPath,['tools/check-course-qa-overlay.mjs','--verify',manifest,'--manifest-sha256',sha],{cwd:root,env,stdio:'inherit'});
 if(check.error||check.status!==0)process.exit(check.status??1);

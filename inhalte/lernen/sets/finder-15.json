@@ -11,13 +11,24 @@
       "prompt": "Welche Farbe gibt es in Größe L?",
       "options": [
         {
-          "text": "Blau."
+          "text": "Blau.",
+          "zh": "蓝色。",
+          "feedback": {
+            "de": "Blau gibt es nur in S und M, nicht in L.",
+            "zh": "蓝色只有S和M码，没有L码。"
+          }
         },
         {
-          "text": "Schwarz."
+          "text": "Schwarz.",
+          "zh": "黑色。"
         },
         {
-          "text": "Blau und Schwarz."
+          "text": "Blau und Schwarz.",
+          "zh": "蓝色和黑色。",
+          "feedback": {
+            "de": "Nur die schwarze Jacke gibt es in L; blau nicht.",
+            "zh": "只有黑色夹克有L码，蓝色没有。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Wo kann die Person die Hose anprobieren?",
       "options": [
         {
-          "text": "Im ersten Stock."
+          "text": "Im ersten Stock.",
+          "zh": "在二楼（德国称 1. Stock）。"
         },
         {
-          "text": "Hier hinten im Erdgeschoss."
+          "text": "Hier hinten im Erdgeschoss.",
+          "zh": "在这边地面层（中国通常叫一楼）的后面。",
+          "feedback": {
+            "de": "Die Umkleidekabinen hier hinten sind gerade geschlossen.",
+            "zh": "后面的试衣间目前关闭。"
+          }
         },
         {
-          "text": "Draußen vor dem Laden."
+          "text": "Draußen vor dem Laden.",
+          "zh": "在商店外面。",
+          "feedback": {
+            "de": "Draußen soll man die Hose nicht anprobieren; das Personal schickt die Person in den ersten Stock.",
+            "zh": "不是去店外试穿，店员让顾客去二楼（德国称 1. Stock）。"
+          }
         }
       ],
       "correct": [
@@ -76,7 +98,11 @@
       "options": [
         {
           "text": "9 Euro.",
-          "zh": "9欧元。"
+          "zh": "9欧元。",
+          "feedback": {
+            "de": "9 Euro kostet die Mütze, nicht das Hemd.",
+            "zh": "帽子卖9欧元，不是衬衫。"
+          }
         },
         {
           "text": "24 Euro.",
@@ -84,7 +110,11 @@
         },
         {
           "text": "33 Euro.",
-          "zh": "33欧元。"
+          "zh": "33欧元。",
+          "feedback": {
+            "de": "33 Euro sind der Gesamtbetrag für Hemd und Mütze.",
+            "zh": "33欧元是衬衫和帽子的总价。"
+          }
         }
       ],
       "correct": [
@@ -107,13 +137,21 @@
       "prompt": "Welche Größe möchte die Person anprobieren?",
       "options": [
         {
-          "text": "38."
+          "text": "38.",
+          "feedback": {
+            "de": "Größe 38 ist zu klein; die Person möchte die nächstgrößere Nummer.",
+            "zh": "38码太小，顾客想要大一码。"
+          }
         },
         {
           "text": "39."
         },
         {
-          "text": "40."
+          "text": "40.",
+          "feedback": {
+            "de": "Von Größe 40 ist nicht die Rede; gewünscht wird Größe 39.",
+            "zh": "顾客没有要求40码，而是想要39码。"
+          }
         }
       ],
       "correct": [

@@ -11,13 +11,16 @@
       "prompt": "Was kostet bei einem warmen Essen nichts extra?",
       "options": [
         {
-          "text": "Die Suppe."
+          "text": "Die Suppe.",
+          "zh": "汤。"
         },
         {
-          "text": "Der Fisch."
+          "text": "Der Fisch.",
+          "zh": "鱼。"
         },
         {
-          "text": "Ein Glas Wasser."
+          "text": "Ein Glas Wasser.",
+          "zh": "一杯水。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Welches warme Essen ist vegetarisch?",
       "options": [
         {
-          "text": "Reis mit Huhn."
+          "text": "Reis mit Huhn.",
+          "zh": "米饭配鸡肉。"
         },
         {
-          "text": "Nudeln mit Tomaten."
+          "text": "Nudeln mit Tomaten.",
+          "zh": "番茄意面。"
         },
         {
-          "text": "Reis mit Fisch."
+          "text": "Reis mit Fisch.",
+          "zh": "米饭配鱼。"
         }
       ],
       "correct": [
@@ -71,13 +77,16 @@
       "prompt": "Wie können Sie Ihr Essen heute bezahlen?",
       "options": [
         {
-          "text": "Mit Bargeld."
+          "text": "Mit Bargeld.",
+          "zh": "付现金。"
         },
         {
-          "text": "Mit Karte."
+          "text": "Mit Karte.",
+          "zh": "刷卡。"
         },
         {
-          "text": "Erst morgen."
+          "text": "Erst morgen.",
+          "zh": "明天才付款。"
         }
       ],
       "correct": [
@@ -118,13 +127,24 @@
       "prompt": "Welches Gericht ist vegetarisch?",
       "options": [
         {
-          "text": "Reis mit Hähnchen."
+          "text": "Reis mit Hähnchen.",
+          "zh": "米饭配鸡肉。",
+          "feedback": {
+            "de": "Der Reis wird mit Hähnchen angeboten. Hähnchen ist Fleisch.",
+            "zh": "米饭配鸡肉，而鸡肉属于肉类，并非素食。"
+          }
         },
         {
-          "text": "Suppe mit Wurst."
+          "text": "Suppe mit Wurst.",
+          "zh": "加香肠的汤。",
+          "feedback": {
+            "de": "Die Suppe enthält Wurst. Die Nudeln mit Gemüse sind ausdrücklich ohne Fleisch.",
+            "zh": "汤里有香肠，蔬菜意面才明确不含肉。"
+          }
         },
         {
-          "text": "Nudeln mit Gemüse."
+          "text": "Nudeln mit Gemüse.",
+          "zh": "蔬菜意面。"
         }
       ],
       "correct": [
@@ -150,13 +170,24 @@
       "prompt": "Welches Gericht ist vegetarisch?",
       "options": [
         {
-          "text": "Kartoffeln mit Quark."
+          "text": "Kartoffeln mit Quark.",
+          "zh": "土豆配新鲜凝乳奶酪（Quark）。"
         },
         {
-          "text": "Suppe mit Fleisch."
+          "text": "Suppe mit Fleisch.",
+          "zh": "加肉的汤。",
+          "feedback": {
+            "de": "Die Durchsage sagt ausdrücklich, dass Fleisch in der Suppe ist.",
+            "zh": "广播明确说汤里有肉。"
+          }
         },
         {
-          "text": "Salat mit Fisch."
+          "text": "Salat mit Fisch.",
+          "zh": "鱼肉沙拉。",
+          "feedback": {
+            "de": "Zum Salat gibt es Fisch. Als vegetarisch wird das Kartoffelgericht bezeichnet.",
+            "zh": "沙拉配鱼，广播明确指出土豆这道菜是素食。"
+          }
         }
       ],
       "correct": [
@@ -182,13 +213,24 @@
       "prompt": "Was kostet beim warmen Essen nichts extra?",
       "options": [
         {
-          "text": "Kuchen."
+          "text": "Kuchen.",
+          "zh": "蛋糕。",
+          "feedback": {
+            "de": "Kuchen kostet extra. Nur das Glas Wasser ist im Preis des warmen Essens enthalten.",
+            "zh": "蛋糕需要另付费，热餐价格只包含一杯水。"
+          }
         },
         {
-          "text": "Ein Glas Wasser."
+          "text": "Ein Glas Wasser.",
+          "zh": "一杯水。"
         },
         {
-          "text": "Tee."
+          "text": "Tee.",
+          "zh": "茶。",
+          "feedback": {
+            "de": "Tee kostet ebenfalls extra; gratis ist das Wasser.",
+            "zh": "茶也需要另付费，水才是免费提供的。"
+          }
         }
       ],
       "correct": [

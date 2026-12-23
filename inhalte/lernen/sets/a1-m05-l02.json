@@ -11,13 +11,16 @@
       "prompt": "Welche Bestellung kostet drei Euro?",
       "options": [
         {
-          "text": "Kaffee mit Apfelkuchen."
+          "text": "Kaffee mit Apfelkuchen.",
+          "zh": "咖啡配苹果蛋糕。"
         },
         {
-          "text": "Tee mit einer Brezel."
+          "text": "Tee mit einer Brezel.",
+          "zh": "茶配一个德国碱水结面包。"
         },
         {
-          "text": "Tee mit Apfelkuchen."
+          "text": "Tee mit Apfelkuchen.",
+          "zh": "茶配苹果蛋糕。"
         }
       ],
       "correct": [
@@ -79,13 +82,16 @@
       "prompt": "Was können Sie heute nicht bestellen?",
       "options": [
         {
-          "text": "Apfelkuchen."
+          "text": "Apfelkuchen.",
+          "zh": "苹果蛋糕。"
         },
         {
-          "text": "Käsekuchen."
+          "text": "Käsekuchen.",
+          "zh": "奶酪蛋糕。"
         },
         {
-          "text": "Brezeln."
+          "text": "Brezeln.",
+          "zh": "德国碱水结面包。"
         }
       ],
       "correct": [
@@ -176,13 +182,24 @@
       "prompt": "Wann möchte die Person das Brot abholen?",
       "options": [
         {
-          "text": "Am Donnerstag um zehn."
+          "text": "Am Donnerstag um zehn.",
+          "zh": "星期四10点。",
+          "feedback": {
+            "de": "Am Donnerstag ist die Bestellung fertig, aber der Kunde holt sie erst am Freitag ab.",
+            "zh": "订单星期四就做好，但顾客星期五才取。"
+          }
         },
         {
-          "text": "Am Freitag um acht."
+          "text": "Am Freitag um acht.",
+          "zh": "星期五8点。",
+          "feedback": {
+            "de": "Der Kunde nennt Freitag um zehn, nicht um acht Uhr.",
+            "zh": "顾客说星期五10点，不是八点。"
+          }
         },
         {
-          "text": "Am Freitag um zehn."
+          "text": "Am Freitag um zehn.",
+          "zh": "星期五10点。"
         }
       ],
       "correct": [
@@ -210,13 +227,24 @@
       "prompt": "Wann möchte die Person das Brot abholen?",
       "options": [
         {
-          "text": "Morgen um sieben."
+          "text": "Morgen um sieben.",
+          "zh": "明天七点。"
         },
         {
-          "text": "Heute um sieben."
+          "text": "Heute um sieben.",
+          "zh": "今天七点。",
+          "feedback": {
+            "de": "Die Person sagt, dass sie es heute nicht schafft. Sie kommt morgen um sieben.",
+            "zh": "说话者说今天来不及，明天七点来。"
+          }
         },
         {
-          "text": "Morgen um neun."
+          "text": "Morgen um neun.",
+          "zh": "明天九点。",
+          "feedback": {
+            "de": "Vereinbart wird morgen um sieben; neun Uhr wird nicht genannt.",
+            "zh": "约定的是明天七点，没提到九点。"
+          }
         }
       ],
       "correct": [
@@ -243,13 +271,24 @@
       "prompt": "Welche Bestellung kostet drei Euro?",
       "options": [
         {
-          "text": "Ein Kuchen."
+          "text": "Ein Kuchen.",
+          "zh": "一个蛋糕。",
+          "feedback": {
+            "de": "Laut Preisliste kostet ein Kuchen fünf Euro, nicht drei.",
+            "zh": "价格表上一个蛋糕5欧元，不是3欧元。"
+          }
         },
         {
-          "text": "Zwei Brezeln."
+          "text": "Zwei Brezeln.",
+          "zh": "两个德国碱水结面包。"
         },
         {
-          "text": "Ein Brot."
+          "text": "Ein Brot.",
+          "zh": "一个面包。",
+          "feedback": {
+            "de": "Ein Brot kostet vier Euro. Zwei Brezeln kosten drei Euro.",
+            "zh": "一个面包4欧元，两个碱水结面包3欧元。"
+          }
         }
       ],
       "correct": [

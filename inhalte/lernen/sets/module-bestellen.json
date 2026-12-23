@@ -100,13 +100,16 @@
       "zh": "根据菜单，哪种汤不含肉？",
       "options": [
         {
-          "text": "Die Kürbissuppe."
+          "text": "Die Kürbissuppe.",
+          "zh": "南瓜汤。"
         },
         {
-          "text": "Die Kartoffelsuppe."
+          "text": "Die Kartoffelsuppe.",
+          "zh": "土豆汤。"
         },
         {
-          "text": "Keine von beiden."
+          "text": "Keine von beiden.",
+          "zh": "两种都不是。"
         }
       ],
       "correct": [
@@ -150,13 +153,16 @@
       "zh": "这位顾客现在点什么？",
       "options": [
         {
-          "text": "Nur Kaffee."
+          "text": "Nur Kaffee.",
+          "zh": "只有咖啡。"
         },
         {
-          "text": "Tomatensuppe und Wasser."
+          "text": "Tomatensuppe und Wasser.",
+          "zh": "番茄汤和水。"
         },
         {
-          "text": "Tomatensuppe und Kaffee."
+          "text": "Tomatensuppe und Kaffee.",
+          "zh": "番茄汤和咖啡。"
         }
       ],
       "correct": [

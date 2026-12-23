@@ -12,13 +12,21 @@
       "zh": "你走到哪里？",
       "options": [
         {
-          "text": "Im Zimmer."
+          "text": "Im Zimmer.",
+          "feedback": {
+            "de": "„Im Zimmer“ bezeichnet den Ort, nicht das Ziel, nach dem „Wohin?“ fragt.",
+            "zh": "“im Zimmer”表示所在位置，而“Wohin?”问的是目的地。"
+          }
         },
         {
           "text": "Ins Zimmer."
         },
         {
-          "text": "Aus dem Zimmer."
+          "text": "Aus dem Zimmer.",
+          "feedback": {
+            "de": "„Aus dem Zimmer“ bezeichnet eine Bewegung hinaus; du gehst aber von draußen hinein.",
+            "zh": "“aus dem Zimmer”表示从房间出去，但你是从外面进去。"
+          }
         }
       ],
       "correct": [
@@ -44,10 +52,18 @@
           "text": "Aus dem Zimmer."
         },
         {
-          "text": "Ins Zimmer."
+          "text": "Ins Zimmer.",
+          "feedback": {
+            "de": "„Ins Zimmer“ bezeichnet ein Ziel im Zimmer; gesucht ist der Ausgangspunkt der Bewegung.",
+            "zh": "“ins Zimmer”表示进入房间的目的地，题目问的是出发点。"
+          }
         },
         {
-          "text": "Im Zimmer."
+          "text": "Im Zimmer.",
+          "feedback": {
+            "de": "„Im Zimmer“ beschreibt den Ort ohne Bewegung; „Woher?“ fragt nach dem Ausgangspunkt.",
+            "zh": "“im Zimmer”表示静态位置，而“Woher?”问从哪里出发。"
+          }
         }
       ],
       "correct": [
@@ -70,10 +86,18 @@
       "zh": "钥匙在哪里？",
       "options": [
         {
-          "text": "Auf der Tasche."
+          "text": "Auf der Tasche.",
+          "feedback": {
+            "de": "Das Innenfach ist innerhalb der Tasche, nicht auf ihrer Außenseite.",
+            "zh": "内袋在包的里面，不是在包的表面上。"
+          }
         },
         {
-          "text": "Unter der Tasche."
+          "text": "Unter der Tasche.",
+          "feedback": {
+            "de": "Der Schlüssel liegt im Innenfach, nicht unter der Tasche.",
+            "zh": "钥匙在包的内袋里，不在包的下面。"
+          }
         },
         {
           "text": "In der Tasche."
@@ -99,13 +123,21 @@
       "zh": "孩子们在哪里？",
       "options": [
         {
-          "text": "Drinnen."
+          "text": "Drinnen.",
+          "feedback": {
+            "de": "Die Eltern sind drinnen, aber die Kinder spielen im Hof.",
+            "zh": "在屋内的是父母，孩子在院子里。"
+          }
         },
         {
           "text": "Draußen."
         },
         {
-          "text": "Oben im Haus."
+          "text": "Oben im Haus.",
+          "feedback": {
+            "de": "Der Hof liegt außerhalb des Hauses; eine obere Etage wird nicht genannt.",
+            "zh": "院子位于房屋外部，题目没说孩子在楼上。"
+          }
         }
       ],
       "correct": [
@@ -128,13 +160,21 @@
       "zh": "你怎么走？",
       "options": [
         {
-          "text": "Um den Platz herum."
+          "text": "Um den Platz herum.",
+          "feedback": {
+            "de": "Du gehst ausdrücklich nicht um den Platz herum, sondern mitten hindurch.",
+            "zh": "题中明确说不绕着广场走，而是从中间穿过。"
+          }
         },
         {
           "text": "Über den Platz."
         },
         {
-          "text": "Vom Platz weg."
+          "text": "Vom Platz weg.",
+          "feedback": {
+            "de": "Du verlässt den Platz nicht einfach in eine andere Richtung, sondern überquerst ihn zur anderen Seite.",
+            "zh": "你不是简单地离开广场，而是穿过它走到另一边。"
+          }
         }
       ],
       "correct": [
@@ -157,10 +197,18 @@
       "zh": "卫生间在哪里？",
       "options": [
         {
-          "text": "Oben, rechts neben der Treppe."
+          "text": "Oben, rechts neben der Treppe.",
+          "feedback": {
+            "de": "Das Schild nennt das Erdgeschoss unter deinem Startstockwerk und links neben der Treppe.",
+            "zh": "牌子写的是你所在楼层下面的地面层，并在楼梯左侧。"
+          }
         },
         {
-          "text": "Unten, rechts neben der Treppe."
+          "text": "Unten, rechts neben der Treppe.",
+          "feedback": {
+            "de": "Unten stimmt, aber das Schild nennt ausdrücklich links neben der Treppe.",
+            "zh": "往下走正确，但牌子明确写的是楼梯左侧。"
+          }
         },
         {
           "text": "Unten, links neben der Treppe."

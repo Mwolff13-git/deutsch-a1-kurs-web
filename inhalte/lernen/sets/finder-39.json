@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Um 7:10 Uhr.",
-          "zh": "在7点10分。"
+          "zh": "在7点10分。",
+          "feedback": {
+            "de": "Um 7:10 Uhr ist der Bus schon vor 7:20 Uhr abgefahren.",
+            "zh": "7:10的公交车在7:20之前已经发车。"
+          }
         },
         {
           "text": "Um 7:30 Uhr.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Um 8:10 Uhr.",
-          "zh": "在8点10分。"
+          "zh": "在8点10分。",
+          "feedback": {
+            "de": "8:10 Uhr ist die erste Fahrt am Samstag, nicht die nächste Dienstagsfahrt.",
+            "zh": "8:10是星期六第一班车，不是星期二的下一班车。"
+          }
         }
       ],
       "correct": [
@@ -43,13 +51,24 @@
       "prompt": "Wo hält die Linie 8 heute?",
       "options": [
         {
-          "text": "Vor der Apotheke."
+          "text": "Vor der Apotheke.",
+          "zh": "在药店门口。"
         },
         {
-          "text": "Vor der Bäckerei."
+          "text": "Vor der Bäckerei.",
+          "zh": "在面包店门口。",
+          "feedback": {
+            "de": "Heute hält die Linie 8 ausdrücklich nicht vor der Bäckerei.",
+            "zh": "8路公交车今天明确不停在面包店门口。"
+          }
         },
         {
-          "text": "Vor dem Bahnhof."
+          "text": "Vor dem Bahnhof.",
+          "zh": "在火车站前。",
+          "feedback": {
+            "de": "Der Bahnhof wird nicht als neuer Halteort genannt.",
+            "zh": "广播没有说新停靠地点是火车站。"
+          }
         }
       ],
       "correct": [
@@ -79,11 +98,19 @@
       "options": [
         {
           "text": "Linie 8.",
-          "zh": "8路。"
+          "zh": "8路。",
+          "feedback": {
+            "de": "Linie 8 fährt zum Bahnhof.",
+            "zh": "8路车开往火车站。"
+          }
         },
         {
           "text": "Linie 4.",
-          "zh": "4路。"
+          "zh": "4路。",
+          "feedback": {
+            "de": "Linie 4 fährt zum Stadtpark, nicht zum Museum.",
+            "zh": "4路车开往城市公园，而不是博物馆。"
+          }
         },
         {
           "text": "Linie 6.",
@@ -111,7 +138,11 @@
       "options": [
         {
           "text": "Linie 4.",
-          "zh": "4路。"
+          "zh": "4路。",
+          "feedback": {
+            "de": "Linie 4 fährt vom Rathaus zum Bahnhof.",
+            "zh": "4路车从市政厅开往火车站。"
+          }
         },
         {
           "text": "Linie 6.",
@@ -119,7 +150,11 @@
         },
         {
           "text": "Linie 8.",
-          "zh": "8路。"
+          "zh": "8路。",
+          "feedback": {
+            "de": "Linie 8 wird für diese Fahrt nicht genannt.",
+            "zh": "录音没有说这段行程坐8路车。"
+          }
         }
       ],
       "correct": [

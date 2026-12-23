@@ -100,13 +100,16 @@
       "zh": "您应该先做什么？",
       "options": [
         {
-          "text": "Zum Schalter 3 gehen."
+          "text": "Zum Schalter 3 gehen.",
+          "zh": "去3号窗口。"
         },
         {
-          "text": "Das Formular ausfüllen."
+          "text": "Das Formular ausfüllen.",
+          "zh": "填写表格。"
         },
         {
-          "text": "Den Pass zeigen."
+          "text": "Den Pass zeigen.",
+          "zh": "出示护照。"
         }
       ],
       "correct": [

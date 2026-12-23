@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Donnerstag um 11 Uhr.",
-          "zh": "星期四 11点。"
+          "zh": "星期四 11点。",
+          "feedback": {
+            "de": "Donnerstag um 11 Uhr ist der ausgefallene alte Termin.",
+            "zh": "星期四11点是已取消的原预约。"
+          }
         },
         {
           "text": "Freitag um 9 Uhr.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Freitag um 11 Uhr.",
-          "zh": "星期五 11点。"
+          "zh": "星期五 11点。",
+          "feedback": {
+            "de": "Freitag ist richtig, aber der neue Termin ist um 9 Uhr.",
+            "zh": "星期五正确，但新的预约时间是9点。"
+          }
         }
       ],
       "correct": [
@@ -43,10 +51,18 @@
       "prompt": "Welche Uhrzeit bietet die Praxis an?",
       "options": [
         {
-          "text": "10 Uhr."
+          "text": "10 Uhr.",
+          "feedback": {
+            "de": "Um zehn Uhr ist ausdrücklich kein Termin mehr frei.",
+            "zh": "明确说10点已经没有空余预约。"
+          }
         },
         {
-          "text": "13 Uhr."
+          "text": "13 Uhr.",
+          "feedback": {
+            "de": "„Drei Uhr nachmittags“ bedeutet 15 Uhr, nicht 13 Uhr.",
+            "zh": "“drei Uhr nachmittags”是下午3点，即15点，而不是13点。"
+          }
         },
         {
           "text": "15 Uhr."
@@ -78,13 +94,24 @@
       "prompt": "Wohin sollen Sie zuerst gehen?",
       "options": [
         {
-          "text": "In Zimmer 4."
+          "text": "In Zimmer 4.",
+          "zh": "去4号房间。"
         },
         {
-          "text": "Direkt ins Wartezimmer."
+          "text": "Direkt ins Wartezimmer.",
+          "zh": "直接去候诊室。",
+          "feedback": {
+            "de": "Das Wartezimmer ist im Erdgeschoss; zuerst soll man sich aber in Zimmer 4 anmelden.",
+            "zh": "候诊室在地面层，但首先需要到4号房间登记。"
+          }
         },
         {
-          "text": "Zu Zimmer 1."
+          "text": "Zu Zimmer 1.",
+          "zh": "去1号房间。",
+          "feedback": {
+            "de": "Die Anmeldung ist in Zimmer 4; Zimmer 1 wird nicht als Ziel genannt.",
+            "zh": "登记处在4号房间，通知没有说去1号房间。"
+          }
         }
       ],
       "correct": [
@@ -107,13 +134,24 @@
       "prompt": "Was soll Herr Berger tun?",
       "options": [
         {
-          "text": "Morgen zur Praxis gehen."
+          "text": "Morgen zur Praxis gehen.",
+          "zh": "明天去诊所。",
+          "feedback": {
+            "de": "Morgen ist die Praxis nicht da; heute soll Herr Berger zurückrufen.",
+            "zh": "诊所明天不上班，Berger 先生需要今天回电话。"
+          }
         },
         {
-          "text": "Heute bis 14 Uhr zurückrufen."
+          "text": "Heute bis 14 Uhr zurückrufen.",
+          "zh": "今天最迟14点回电话。"
         },
         {
-          "text": "Heute ab 14 Uhr zurückrufen."
+          "text": "Heute ab 14 Uhr zurückrufen.",
+          "zh": "今天14点起回电话。",
+          "feedback": {
+            "de": "„Bis vierzehn Uhr“ bedeutet spätestens um 14 Uhr, nicht ab 14 Uhr.",
+            "zh": "“bis vierzehn Uhr”表示最迟14点，不是从14点起。"
+          }
         }
       ],
       "correct": [

@@ -101,13 +101,16 @@
       "zh": "Hana 现在住在哪里？",
       "options": [
         {
-          "text": "In Japan."
+          "text": "In Japan.",
+          "zh": "在日本。"
         },
         {
-          "text": "In Leipzig."
+          "text": "In Leipzig.",
+          "zh": "在 Leipzig（莱比锡）。"
         },
         {
-          "text": "In Köln."
+          "text": "In Köln.",
+          "zh": "在 Köln（科隆）。"
         }
       ],
       "correct": [

@@ -11,13 +11,24 @@
       "prompt": "Wo ist der Treffpunkt bei Regen?",
       "options": [
         {
-          "text": "Am Museum."
+          "text": "Am Museum.",
+          "zh": "在博物馆处。",
+          "feedback": {
+            "de": "Bei Regen besucht die Gruppe zwar das Stadtmuseum, trifft sich aber vor dem Rathaus.",
+            "zh": "下雨时小组会参观市立博物馆，但集合地点仍在市政厅前。"
+          }
         },
         {
-          "text": "Vor dem Rathaus."
+          "text": "Vor dem Rathaus.",
+          "zh": "在市政厅前。"
         },
         {
-          "text": "Im Park."
+          "text": "Im Park.",
+          "zh": "在公园里。",
+          "feedback": {
+            "de": "Im Park wird bei Sonne gepicknickt; der Treffpunkt ist bei jedem Wetter vor dem Rathaus.",
+            "zh": "晴天在公园野餐；无论天气如何都在市政厅前集合。"
+          }
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Was ist neu?",
       "options": [
         {
-          "text": "Der Tag."
+          "text": "Der Tag.",
+          "zh": "日期改了。"
         },
         {
-          "text": "Das Ziel."
+          "text": "Das Ziel.",
+          "zh": "目的地改了。",
+          "feedback": {
+            "de": "Der Ausflug geht weiterhin zum See.",
+            "zh": "目的地仍然是湖边。"
+          }
         },
         {
-          "text": "Die Uhrzeit."
+          "text": "Die Uhrzeit.",
+          "zh": "时间改了。",
+          "feedback": {
+            "de": "„Wie geplant um zehn“ bedeutet, dass die Uhrzeit gleich bleibt.",
+            "zh": "“Wie geplant um zehn”表示时间仍为原定的10点。"
+          }
         }
       ],
       "correct": [
@@ -71,13 +93,24 @@
       "prompt": "Was bedeutet das?",
       "options": [
         {
-          "text": "Es regnet den ganzen Morgen."
+          "text": "Es regnet den ganzen Morgen.",
+          "zh": "整个上午都下雨。",
+          "feedback": {
+            "de": "„Es bleibt trocken“ heißt, es regnet nicht.",
+            "zh": "“Es bleibt trocken”表示不会下雨。"
+          }
         },
         {
-          "text": "Es schneit."
+          "text": "Es schneit.",
+          "zh": "下雪。",
+          "feedback": {
+            "de": "„Bewölkt“ bedeutet, dass es Wolken gibt; von Schnee ist nicht die Rede.",
+            "zh": "“Bewölkt”指有云，没有提到降雪。"
+          }
         },
         {
-          "text": "Es gibt Wolken, aber keinen Regen."
+          "text": "Es gibt Wolken, aber keinen Regen.",
+          "zh": "天上有云，但不下雨。"
         }
       ],
       "correct": [
@@ -117,13 +150,24 @@
       "prompt": "Was ist neu?",
       "options": [
         {
-          "text": "Die Uhrzeit."
+          "text": "Die Uhrzeit.",
+          "zh": "时间改了。",
+          "feedback": {
+            "de": "Die Uhrzeit bleibt laut Nachricht bei zehn Uhr.",
+            "zh": "通知说时间仍是10点。"
+          }
         },
         {
-          "text": "Der Treffpunkt."
+          "text": "Der Treffpunkt.",
+          "zh": "集合地点改了。"
         },
         {
-          "text": "Der Wochentag."
+          "text": "Der Wochentag.",
+          "zh": "星期几改了。",
+          "feedback": {
+            "de": "Der Ausflug bleibt am Samstag.",
+            "zh": "出游日期仍为星期六。"
+          }
         }
       ],
       "correct": [
@@ -149,13 +193,24 @@
       "prompt": "Was ist neu?",
       "options": [
         {
-          "text": "Der Treffpunkt."
+          "text": "Der Treffpunkt.",
+          "zh": "集合地点改了。",
+          "feedback": {
+            "de": "Die Schule bleibt laut Nachricht der Treffpunkt.",
+            "zh": "通知说集合地点仍是学校。"
+          }
         },
         {
-          "text": "Der Wochentag."
+          "text": "Der Wochentag.",
+          "zh": "星期几改了。",
+          "feedback": {
+            "de": "„Morgen“ bleibt der Termin; geändert wurde die Uhrzeit von neun auf acht.",
+            "zh": "日期仍是明天；时间从9点提前到8点。"
+          }
         },
         {
-          "text": "Die Uhrzeit."
+          "text": "Die Uhrzeit.",
+          "zh": "时间改了。"
         }
       ],
       "correct": [
@@ -181,13 +236,24 @@
       "prompt": "Wo ist der Treffpunkt bei Regen?",
       "options": [
         {
-          "text": "Im Bahnhof neben der Kasse."
+          "text": "Im Bahnhof neben der Kasse.",
+          "zh": "在火车站售票处旁。"
         },
         {
-          "text": "Vor dem Theater."
+          "text": "Vor dem Theater.",
+          "zh": "在剧院前。",
+          "feedback": {
+            "de": "Vor dem Theater trifft man sich nur bei Sonne.",
+            "zh": "只有晴天才在剧院前集合。"
+          }
         },
         {
-          "text": "Am Rathaus."
+          "text": "Am Rathaus.",
+          "zh": "在市政厅处。",
+          "feedback": {
+            "de": "Bei Regen nennt die Nachricht den Bahnhof neben der Kasse, nicht das Rathaus.",
+            "zh": "下雨时通知指定在火车站售票处旁集合，不是市政厅。"
+          }
         }
       ],
       "correct": [

@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Um 8 Uhr.",
-          "zh": "在8点。"
+          "zh": "在8点。",
+          "feedback": {
+            "de": "Der Bankschalter öffnet erst um 9 Uhr.",
+            "zh": "银行柜台9点才开门。"
+          }
         },
         {
           "text": "Um 13 Uhr.",
-          "zh": "在13点。"
+          "zh": "在13点。",
+          "feedback": {
+            "de": "Um 13 Uhr ist der Schalter zwischen den beiden Öffnungszeiten geschlossen.",
+            "zh": "13点处在两段营业时间之间，柜台关闭。"
+          }
         },
         {
           "text": "Um 15 Uhr.",
@@ -44,11 +52,19 @@
       "options": [
         {
           "text": "14 Euro.",
-          "zh": "14欧元。"
+          "zh": "14欧元。",
+          "feedback": {
+            "de": "Man hört „vierzig“, nicht „vierzehn“.",
+            "zh": "听到的是40，而不是14。"
+          }
         },
         {
           "text": "20 Euro.",
-          "zh": "20欧元。"
+          "zh": "20欧元。",
+          "feedback": {
+            "de": "Zwanzig Euro ist der Wert eines Scheins; zwei Scheine sind insgesamt 40 Euro.",
+            "zh": "20欧元是一张钞票的金额，两张共40欧元。"
+          }
         },
         {
           "text": "40 Euro.",
@@ -86,11 +102,19 @@
         },
         {
           "text": "30 Euro.",
-          "zh": "30欧元。"
+          "zh": "30欧元。",
+          "feedback": {
+            "de": "30 Euro ist der Abhebebetrag, nicht die Gebühr.",
+            "zh": "30欧元是取款金额，不是手续费。"
+          }
         },
         {
           "text": "32 Euro.",
-          "zh": "32欧元。"
+          "zh": "32欧元。",
+          "feedback": {
+            "de": "32 Euro wären Abhebebetrag plus Gebühr; die Frage betrifft nur die Gebühr.",
+            "zh": "32欧元是取款金额加手续费，问题只问手续费。"
+          }
         }
       ],
       "correct": [
@@ -113,13 +137,24 @@
       "prompt": "Welcher Automat funktioniert?",
       "options": [
         {
-          "text": "Der Automat in der Halle."
+          "text": "Der Automat in der Halle.",
+          "zh": "大厅里的取款机。",
+          "feedback": {
+            "de": "Der Automat in der Halle funktioniert heute ausdrücklich nicht.",
+            "zh": "大厅里的取款机今天明确不能使用。"
+          }
         },
         {
-          "text": "Der Automat draußen links."
+          "text": "Der Automat draußen links.",
+          "zh": "外面左边的取款机。"
         },
         {
-          "text": "Der Automat draußen rechts."
+          "text": "Der Automat draußen rechts.",
+          "zh": "外面右边的取款机。",
+          "feedback": {
+            "de": "Draußen stimmt, aber der funktionierende Automat steht links neben dem Eingang.",
+            "zh": "在外面正确，但能使用的取款机在入口左侧。"
+          }
         }
       ],
       "correct": [

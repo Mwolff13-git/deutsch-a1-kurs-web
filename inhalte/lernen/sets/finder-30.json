@@ -11,13 +11,24 @@
       "prompt": "Welches Fenster ist kaputt?",
       "options": [
         {
-          "text": "Das Fenster im Schlafzimmer."
+          "text": "Das Fenster im Schlafzimmer.",
+          "zh": "卧室的窗户。",
+          "feedback": {
+            "de": "Das Fenster im Schlafzimmer ist laut Nachricht in Ordnung.",
+            "zh": "消息说卧室的窗户是好的。"
+          }
         },
         {
-          "text": "Das Fenster im Bad."
+          "text": "Das Fenster im Bad.",
+          "zh": "浴室的窗户。",
+          "feedback": {
+            "de": "Das Badfenster wird nicht als kaputt genannt.",
+            "zh": "消息没有说浴室的窗户坏了。"
+          }
         },
         {
-          "text": "Das Küchenfenster."
+          "text": "Das Küchenfenster.",
+          "zh": "厨房的窗户。"
         }
       ],
       "correct": [
@@ -40,13 +51,21 @@
       "prompt": "Wann soll die Person zu Hause sein?",
       "options": [
         {
-          "text": "Zwischen 9 und 10 Uhr."
+          "text": "Zwischen 9 und 10 Uhr.",
+          "feedback": {
+            "de": "Die Werkstatt sagt ausdrücklich, dass sie nicht um neun kommt.",
+            "zh": "维修店明确说不会9点来。"
+          }
         },
         {
           "text": "Zwischen 10 und 11 Uhr."
         },
         {
-          "text": "Zwischen 11 und 12 Uhr."
+          "text": "Zwischen 11 und 12 Uhr.",
+          "feedback": {
+            "de": "Die Werkstatt kündigt zehn bis elf Uhr an, nicht elf bis zwölf Uhr.",
+            "zh": "维修店通知10点到11点之间来，而不是11点到12点。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +94,24 @@
       "prompt": "An wen soll man bei einer kaputten Tür schreiben?",
       "options": [
         {
-          "text": "An die Hausverwaltung."
+          "text": "An die Hausverwaltung.",
+          "zh": "写信给物业管理处。"
         },
         {
-          "text": "An den Internetanbieter."
+          "text": "An den Internetanbieter.",
+          "zh": "写信给网络服务商。",
+          "feedback": {
+            "de": "Der Internetanbieter ist für Fragen zur Internetverbindung zuständig, nicht für Türen.",
+            "zh": "网络服务商负责网络连接的问题，不负责门的维修。"
+          }
         },
         {
-          "text": "An die Post."
+          "text": "An die Post.",
+          "zh": "写信给邮局。",
+          "feedback": {
+            "de": "Die Post wird im Hinweis nicht als Ansprechpartner genannt.",
+            "zh": "通知没有说需要联系邮局。"
+          }
         }
       ],
       "correct": [
@@ -104,13 +134,24 @@
       "prompt": "Welche Information fehlt dem Reparaturdienst?",
       "options": [
         {
-          "text": "Die Hausnummer."
+          "text": "Die Hausnummer.",
+          "zh": "门牌号码。",
+          "feedback": {
+            "de": "Die Hausnummer hat der Reparaturdienst bereits.",
+            "zh": "维修人员已经知道门牌号。"
+          }
         },
         {
-          "text": "Der Straßenname."
+          "text": "Der Straßenname.",
+          "zh": "街道名称。",
+          "feedback": {
+            "de": "Die Straße ist ebenfalls schon bekannt.",
+            "zh": "街道名称也已经知道了。"
+          }
         },
         {
-          "text": "Der Name auf der Klingel."
+          "text": "Der Name auf der Klingel.",
+          "zh": "门铃上的姓名。"
         }
       ],
       "correct": [

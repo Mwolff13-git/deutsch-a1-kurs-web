@@ -1,0 +1,184 @@
+{
+  "id": "module-dienste",
+  "title": "Post, Bank und Behörde",
+  "zh": "邮局、银行和政府办事处",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "dienste-word-1",
+      "type": "card",
+      "prompt": "das Paket",
+      "zh": "包裹",
+      "words": [
+        {
+          "text": "das Paket",
+          "zh": "包裹",
+          "ipa": "paˈkeːt"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich möchte ein Paket abholen."
+    },
+    {
+      "id": "dienste-word-2",
+      "type": "card",
+      "prompt": "der Schalter",
+      "zh": "柜台",
+      "words": [
+        {
+          "text": "der Schalter",
+          "zh": "柜台",
+          "ipa": "ˈʃaltɐ"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Bitte gehen Sie zum Schalter."
+    },
+    {
+      "id": "dienste-word-3",
+      "type": "card",
+      "prompt": "der Geldautomat",
+      "zh": "自动取款机",
+      "words": [
+        {
+          "text": "der Geldautomat",
+          "zh": "自动取款机",
+          "ipa": "ˈɡɛltʔaʊ̯tomaːt"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Wo ist der Geldautomat?"
+    },
+    {
+      "id": "dienste-word-4",
+      "type": "card",
+      "prompt": "das Formular",
+      "zh": "表格",
+      "words": [
+        {
+          "text": "das Formular",
+          "zh": "表格",
+          "ipa": "fɔʁmuˈlaːɐ̯"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Bitte füllen Sie das Formular aus."
+    },
+    {
+      "id": "dienste-frame",
+      "type": "choice",
+      "prompt": "Du möchtest bei der Bank Bargeld bekommen. Ergänze den Satz.",
+      "zh": "你想在银行取现金。补全句子。",
+      "options": [
+        {
+          "text": "Geld abheben"
+        },
+        {
+          "text": "ein Paket verschicken"
+        },
+        {
+          "text": "einen Brief abholen"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "dienste-frame",
+      "skill": "write",
+      "passage": "Ich möchte ___.",
+      "feedback": {
+        "de": "„Geld abheben“ bedeutet, dass du Bargeld bekommst.",
+        "zh": "Geld abheben 的意思是取现金。"
+      }
+    },
+    {
+      "id": "dienste-read",
+      "type": "choice",
+      "prompt": "Was sollen Sie zuerst machen?",
+      "zh": "您应该先做什么？",
+      "options": [
+        {
+          "text": "Zum Schalter 3 gehen.",
+          "zh": "去3号窗口。"
+        },
+        {
+          "text": "Das Formular ausfüllen.",
+          "zh": "填写表格。"
+        },
+        {
+          "text": "Den Pass zeigen.",
+          "zh": "出示护照。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-read",
+      "sourceId": "dienste-read",
+      "skill": "read",
+      "passage": "Bürgerbüro: Bitte füllen Sie zuerst das Formular aus. Bringen Sie dann das Formular und Ihren Pass zum Schalter 3.",
+      "feedback": {
+        "de": "„Zuerst“ bezieht sich auf das Ausfüllen, „dann“ auf den Schalter.",
+        "zh": "告示说先填表，然后再去柜台。"
+      }
+    },
+    {
+      "id": "dienste-write",
+      "type": "self",
+      "prompt": "Schreib dem Bürgerbüro. Bitte um einen Termin am Donnerstag. Frage, ob du deinen Pass mitbringen sollst.",
+      "zh": "给市民服务中心写消息：预约周四，并询问是否需要带护照。",
+      "solution": "Guten Tag, haben Sie am Donnerstag einen Termin frei? Soll ich meinen Pass mitbringen?",
+      "sourceType": "module-write",
+      "examples": [
+        "Guten Tag, haben Sie am Donnerstag einen Termin frei? Soll ich meinen Pass mitbringen?",
+        "Kann ich am Donnerstag ins Bürgerbüro kommen? Brauche ich meinen Pass?"
+      ],
+      "criteriaZh": [
+        "我想预约周四。",
+        "我询问是否需要带护照。"
+      ],
+      "sourceId": "dienste-write",
+      "skill": "write",
+      "criteria": [
+        "Ich bitte um einen Termin am Donnerstag.",
+        "Ich frage nach dem Pass."
+      ]
+    },
+    {
+      "id": "dienste-hear",
+      "type": "listen",
+      "prompt": "Wie lautet die Abholnummer?",
+      "zh": "取件号码是多少？",
+      "options": [
+        {
+          "text": "724"
+        },
+        {
+          "text": "472"
+        },
+        {
+          "text": "742"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/bfe4e1a156763e7569475aab981fd83959c9d85b2bd76f8739151fd4eade8fb8.wav",
+        "slow": "medien/lernen/a130b8c39432f33822ba9d2fca79a244ec138d67149be6c7f4452525604840d8.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-p04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Ansage nennt sieben, vier, zwei.",
+        "zh": "录音依次说：七、四、二。"
+      },
+      "transcript": [
+        "Ihre Abholnummer ist sieben, vier, zwei. Bitte sagen Sie diese Nummer am Schalter. Mit der Nummer finden wir Ihr Paket."
+      ]
+    }
+  ]
+}

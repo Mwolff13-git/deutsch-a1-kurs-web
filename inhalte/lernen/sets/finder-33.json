@@ -11,13 +11,24 @@
       "prompt": "Wie soll man den Pullover waschen?",
       "options": [
         {
-          "text": "In der Waschmaschine."
+          "text": "In der Waschmaschine.",
+          "zh": "用洗衣机洗。",
+          "feedback": {
+            "de": "„Nur mit der Hand waschen“ schließt Maschinenwäsche aus.",
+            "zh": "“只能手洗”表示不能用洗衣机洗。"
+          }
         },
         {
-          "text": "Mit der Hand."
+          "text": "Mit der Hand.",
+          "zh": "手洗。"
         },
         {
-          "text": "Im Trockner."
+          "text": "Im Trockner.",
+          "zh": "放进烘干机。",
+          "feedback": {
+            "de": "Der Trockner ist ausdrücklich verboten und kein Waschverfahren.",
+            "zh": "通知明确禁止使用烘干机，烘干也不是洗涤方式。"
+          }
         }
       ],
       "correct": [
@@ -45,11 +56,19 @@
         },
         {
           "text": "Zwanzig Euro.",
-          "zh": "20欧元。"
+          "zh": "20欧元。",
+          "feedback": {
+            "de": "Zwanzig Euro kostet der neue Reißverschluss, nicht das Kürzen der Hose.",
+            "zh": "20欧元是更换拉链的价格，不是改短裤子的价格。"
+          }
         },
         {
           "text": "Zwei Euro.",
-          "zh": "2欧元。"
+          "zh": "2欧元。",
+          "feedback": {
+            "de": "Man hört zwölf Euro, nicht zwei Euro.",
+            "zh": "听到的是12欧元，而不是2欧元。"
+          }
         }
       ],
       "correct": [
@@ -78,13 +97,24 @@
       "prompt": "Was soll die Person zur Abholung mitbringen?",
       "options": [
         {
-          "text": "Eine andere Jacke."
+          "text": "Eine andere Jacke.",
+          "zh": "另一件夹克。",
+          "feedback": {
+            "de": "In der Nachricht steht nichts davon, eine andere Jacke mitzubringen.",
+            "zh": "通知没有要求带另一件夹克。"
+          }
         },
         {
-          "text": "Geld für die Reinigung."
+          "text": "Geld für die Reinigung.",
+          "zh": "付清洗费的钱。",
+          "feedback": {
+            "de": "Die Reinigung ist schon bezahlt.",
+            "zh": "清洗费用已经支付。"
+          }
         },
         {
-          "text": "Den Zettel."
+          "text": "Den Zettel.",
+          "zh": "这张凭条。"
         }
       ],
       "correct": [
@@ -107,13 +137,24 @@
       "prompt": "Wie lange dauert die Änderung an der Hose?",
       "options": [
         {
-          "text": "Einen Tag."
+          "text": "Einen Tag.",
+          "zh": "一天。",
+          "feedback": {
+            "de": "Die Hose ist erst in drei Tagen fertig, nicht in einem Tag.",
+            "zh": "裤子三天后才改好，不是一天。"
+          }
         },
         {
-          "text": "Drei Tage."
+          "text": "Drei Tage.",
+          "zh": "三天。"
         },
         {
-          "text": "Eine Woche."
+          "text": "Eine Woche.",
+          "zh": "一周。",
+          "feedback": {
+            "de": "Eine Woche dauert die Änderung an der Jacke, nicht an der Hose.",
+            "zh": "一周是改夹克需要的时间，不是改裤子的时间。"
+          }
         }
       ],
       "correct": [

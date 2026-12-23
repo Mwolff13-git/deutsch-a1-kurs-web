@@ -11,13 +11,16 @@
       "prompt": "Wohin müssen Sie für den Umtausch gehen?",
       "options": [
         {
-          "text": "Zur Kasse im ersten Stock."
+          "text": "Zur Kasse im ersten Stock.",
+          "zh": "到地面层上一层（德国的一楼）的收银台。"
         },
         {
-          "text": "Zum Eingang im Untergeschoss."
+          "text": "Zum Eingang im Untergeschoss.",
+          "zh": "到地下层的入口。"
         },
         {
-          "text": "Zum Service im Erdgeschoss."
+          "text": "Zum Service im Erdgeschoss.",
+          "zh": "到地面层的服务台。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "An welcher Kasse kann man mit Karte bezahlen?",
       "options": [
         {
-          "text": "An Kasse zwei."
+          "text": "An Kasse zwei.",
+          "zh": "在2号收银台。"
         },
         {
-          "text": "An Kasse eins."
+          "text": "An Kasse eins.",
+          "zh": "在1号收银台。"
         },
         {
-          "text": "An Kasse drei."
+          "text": "An Kasse drei.",
+          "zh": "在3号收银台。"
         }
       ],
       "correct": [
@@ -72,13 +78,16 @@
       "prompt": "Ihr Einkauf kostet acht Euro. Wie können Sie bezahlen?",
       "options": [
         {
-          "text": "Bar."
+          "text": "Bar.",
+          "zh": "付现金。"
         },
         {
-          "text": "Nur mit Karte."
+          "text": "Nur mit Karte.",
+          "zh": "只能刷卡。"
         },
         {
-          "text": "Bar oder mit Karte."
+          "text": "Bar oder mit Karte.",
+          "zh": "现金或刷卡均可。"
         }
       ],
       "correct": [
@@ -118,13 +127,24 @@
       "prompt": "Wo kann man mit Karte bezahlen?",
       "options": [
         {
-          "text": "An Kasse 2."
+          "text": "An Kasse 2.",
+          "zh": "在2号收银台。",
+          "feedback": {
+            "de": "Kasse zwei nimmt laut Ansage heute nur Bargeld.",
+            "zh": "广播说2号收银台今天只收现金。"
+          }
         },
         {
-          "text": "An Kasse 3."
+          "text": "An Kasse 3.",
+          "zh": "在3号收银台。"
         },
         {
-          "text": "An Kasse 1."
+          "text": "An Kasse 1.",
+          "zh": "在1号收银台。",
+          "feedback": {
+            "de": "Auch Kasse eins nimmt heute nur Bargeld. Kartenzahlung ist an Kasse drei möglich.",
+            "zh": "1号收银台今天也只收现金，3号收银台可以刷卡。"
+          }
         }
       ],
       "correct": [
@@ -150,13 +170,24 @@
       "prompt": "Wo kann man mit Karte bezahlen?",
       "options": [
         {
-          "text": "An Kasse 5."
+          "text": "An Kasse 5.",
+          "zh": "在5号收银台。",
+          "feedback": {
+            "de": "An Kasse fünf kannst du nur bar bezahlen.",
+            "zh": "5号收银台只能付现金。"
+          }
         },
         {
-          "text": "An Kasse 6."
+          "text": "An Kasse 6.",
+          "zh": "在6号收银台。",
+          "feedback": {
+            "de": "Kasse sechs ist geschlossen. Kartenzahlung ist an Kasse vier möglich.",
+            "zh": "6号收银台关闭，4号收银台才可以刷卡。"
+          }
         },
         {
-          "text": "An Kasse 4."
+          "text": "An Kasse 4.",
+          "zh": "在4号收银台。"
         }
       ],
       "correct": [
@@ -182,13 +213,24 @@
       "prompt": "Wohin gehen Sie für den Umtausch?",
       "options": [
         {
-          "text": "In den ersten Stock."
+          "text": "In den ersten Stock.",
+          "zh": "到地面层上一层（德国的一楼）。"
         },
         {
-          "text": "Ins Erdgeschoss."
+          "text": "Ins Erdgeschoss.",
+          "zh": "到地面层。",
+          "feedback": {
+            "de": "Im Erdgeschoss ist nur Verkauf. Umtauschen kannst du im ersten Stock.",
+            "zh": "地面层只有销售服务；换货要到地面层上一层。"
+          }
         },
         {
-          "text": "Vor den Eingang."
+          "text": "Vor den Eingang.",
+          "zh": "到入口前。",
+          "feedback": {
+            "de": "Vor dem Eingang befindet sich die Information, nicht die Umtauschstelle.",
+            "zh": "入口前是咨询处，不是换货处。"
+          }
         }
       ],
       "correct": [

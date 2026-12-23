@@ -12,13 +12,21 @@
       "zh": "三个虚构的对话。请为每个情景选择合适的追问。",
       "options": [
         {
-          "text": "Können Sie Ihren Nachnamen bitte noch einmal sagen?"
+          "text": "Können Sie Ihren Nachnamen bitte noch einmal sagen?",
+          "feedback": {
+            "de": "Eine bloße Wiederholung des Nachnamens muss nicht seine Schreibweise klären.",
+            "zh": "仅仅再说一遍姓氏，不一定能弄清写法。"
+          }
         },
         {
           "text": "Können Sie Ihren Nachnamen bitte buchstabieren?"
         },
         {
-          "text": "Wie ist Ihr Vorname?"
+          "text": "Wie ist Ihr Vorname?",
+          "feedback": {
+            "de": "Der Vorname ist nicht der gesuchte Nachname.",
+            "zh": "问名字并不能弄清姓氏的写法。"
+          }
         }
       ],
       "correct": [
@@ -43,10 +51,18 @@
       "zh": "三个虚构的对话。请为每个情景选择合适的追问。",
       "options": [
         {
-          "text": "Können Sie mich hören?"
+          "text": "Können Sie mich hören?",
+          "feedback": {
+            "de": "Die Frage klärt die Hörverbindung, holt aber den verpassten Satz nicht nach.",
+            "zh": "这句确认能否听到，却不能让对方补说没听见的句子。"
+          }
         },
         {
-          "text": "Können Sie bitte ab jetzt langsamer sprechen?"
+          "text": "Können Sie bitte ab jetzt langsamer sprechen?",
+          "feedback": {
+            "de": "Langsameres Sprechen ab jetzt holt den bereits verpassten Satz nicht nach.",
+            "zh": "从现在起放慢语速，并不能补说已经漏听的句子。"
+          }
         },
         {
           "text": "Können Sie den letzten Satz bitte wiederholen?"
@@ -77,10 +93,18 @@
           "text": "Was bedeutet „Stichwort“?"
         },
         {
-          "text": "Wie schreibt man „Stichwort“?"
+          "text": "Wie schreibt man „Stichwort“?",
+          "feedback": {
+            "de": "Du hörst das Wort deutlich; dir fehlt seine Bedeutung, nicht seine Schreibweise.",
+            "zh": "你已经听清这个词，需要了解意思，不是写法。"
+          }
         },
         {
-          "text": "Können Sie den Satz bitte wiederholen?"
+          "text": "Können Sie den Satz bitte wiederholen?",
+          "feedback": {
+            "de": "Du hast den Satz bereits gehört. Eine Wiederholung erklärt die Bedeutung des Wortes nicht unbedingt.",
+            "zh": "你已经听清句子，再念一遍不一定能解释这个词的意思。"
+          }
         }
       ],
       "correct": [

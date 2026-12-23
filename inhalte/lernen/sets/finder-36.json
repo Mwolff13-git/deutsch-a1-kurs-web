@@ -11,13 +11,21 @@
       "prompt": "Was kostet eine A4-Seite in Farbe?",
       "options": [
         {
-          "text": "20 Cent."
+          "text": "20 Cent.",
+          "feedback": {
+            "de": "20 Cent kostet der Schwarz-Weiß-Ausdruck, nicht der Farbausdruck.",
+            "zh": "20欧分是黑白打印的价格，不是彩色打印。"
+          }
         },
         {
           "text": "60 Cent."
         },
         {
-          "text": "1 Euro."
+          "text": "1 Euro.",
+          "feedback": {
+            "de": "1 Euro kostet das Scannen einer Seite, nicht der Farbausdruck.",
+            "zh": "1欧元是扫描一页的价格，不是彩色打印。"
+          }
         }
       ],
       "correct": [
@@ -43,10 +51,18 @@
           "text": "Die erste Seite."
         },
         {
-          "text": "Die zweite Seite."
+          "text": "Die zweite Seite.",
+          "feedback": {
+            "de": "Die zweite Seite soll ausdrücklich nur schwarz-weiß sein.",
+            "zh": "第二页明确只需黑白打印。"
+          }
         },
         {
-          "text": "Alle drei Seiten."
+          "text": "Alle drei Seiten.",
+          "feedback": {
+            "de": "Nur die erste Seite soll farbig sein; zweite und dritte Seite bleiben schwarz-weiß.",
+            "zh": "只有第一页要彩印，第二和第三页用黑白打印。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +91,24 @@
       "prompt": "Welches Papierformat kann man heute benutzen?",
       "options": [
         {
-          "text": "Nur A3."
+          "text": "Nur A3.",
+          "zh": "只有A3。",
+          "feedback": {
+            "de": "Der Drucker für A3 ist kaputt.",
+            "zh": "A3打印机坏了。"
+          }
         },
         {
-          "text": "A3 und A4."
+          "text": "A3 und A4.",
+          "zh": "A3和A4。",
+          "feedback": {
+            "de": "A4 funktioniert, aber A3 ist heute nicht möglich.",
+            "zh": "A4可以使用，但今天不能打印A3。"
+          }
         },
         {
-          "text": "Nur A4."
+          "text": "Nur A4.",
+          "zh": "只有A4。"
         }
       ],
       "correct": [
@@ -104,13 +131,21 @@
       "prompt": "Wie viele Kopien möchte die Person von dieser Seite?",
       "options": [
         {
-          "text": "Zwei Kopien."
+          "text": "Zwei Kopien.",
+          "feedback": {
+            "de": "Zwei Kopien werden von der anderen Seite verlangt, nicht von dieser.",
+            "zh": "另一页需要复印两份，不是这一页。"
+          }
         },
         {
           "text": "Vier Kopien."
         },
         {
-          "text": "Sechs Kopien."
+          "text": "Sechs Kopien.",
+          "feedback": {
+            "de": "Sechs sind insgesamt vier plus zwei Kopien beider Seiten; gefragt wird nur nach dieser Seite.",
+            "zh": "6份是两页分别4份和2份的总数，问题只问这一页。"
+          }
         }
       ],
       "correct": [

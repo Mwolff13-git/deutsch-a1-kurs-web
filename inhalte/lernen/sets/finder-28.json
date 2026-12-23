@@ -14,10 +14,18 @@
           "text": "In Saal 3."
         },
         {
-          "text": "In Saal 7."
+          "text": "In Saal 7.",
+          "feedback": {
+            "de": "7 ist die Reihe, nicht der Saal.",
+            "zh": "7是排号，不是影厅号。"
+          }
         },
         {
-          "text": "In Saal 12."
+          "text": "In Saal 12.",
+          "feedback": {
+            "de": "12 ist der Sitzplatz, nicht der Saal.",
+            "zh": "12是座位号，不是影厅号。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +48,21 @@
       "prompt": "Ab wann darf man in den Saal?",
       "options": [
         {
-          "text": "Ab 19:14 Uhr."
+          "text": "Ab 19:14 Uhr.",
+          "feedback": {
+            "de": "Man hört „neunzehn Uhr vierzig“, nicht „neunzehn Uhr vierzehn“.",
+            "zh": "录音中说的是19:40，不是19:14。"
+          }
         },
         {
           "text": "Ab 19:40 Uhr."
         },
         {
-          "text": "Ab 20:00 Uhr."
+          "text": "Ab 20:00 Uhr.",
+          "feedback": {
+            "de": "Um 20 Uhr beginnt der Film; der Einlass ist zwanzig Minuten früher.",
+            "zh": "20点电影开始，提前20分钟就能入场。"
+          }
         }
       ],
       "correct": [
@@ -76,7 +92,11 @@
       "options": [
         {
           "text": "9 Euro.",
-          "zh": "9欧元。"
+          "zh": "9欧元。",
+          "feedback": {
+            "de": "9 Euro ist der Erwachsenenpreis.",
+            "zh": "9欧元是成人票价。"
+          }
         },
         {
           "text": "5 Euro.",
@@ -84,7 +104,11 @@
         },
         {
           "text": "14 Euro.",
-          "zh": "14欧元。"
+          "zh": "14欧元。",
+          "feedback": {
+            "de": "14 Euro wäre die Summe aus einer Erwachsenen- und einer Kinderkarte, nicht der Kinderpreis allein.",
+            "zh": "14欧元是一张成人票加一张儿童票的价格，不是单张儿童票价。"
+          }
         }
       ],
       "correct": [
@@ -107,13 +131,24 @@
       "prompt": "Wo findet das Konzert statt?",
       "options": [
         {
-          "text": "Im Garten."
+          "text": "Im Garten.",
+          "zh": "在花园里。",
+          "feedback": {
+            "de": "Im Garten findet das Konzert heute ausdrücklich nicht statt.",
+            "zh": "广播明确说今天音乐会不在花园举行。"
+          }
         },
         {
-          "text": "Im Café."
+          "text": "Im Café.",
+          "zh": "在咖啡馆里。",
+          "feedback": {
+            "de": "Der Saal liegt neben dem Café; das Konzert ist nicht im Café selbst.",
+            "zh": "音乐会在咖啡馆旁边的厅里，不在咖啡馆里面。"
+          }
         },
         {
-          "text": "Im Saal neben dem Café."
+          "text": "Im Saal neben dem Café.",
+          "zh": "在咖啡馆旁的厅里。"
         }
       ],
       "correct": [

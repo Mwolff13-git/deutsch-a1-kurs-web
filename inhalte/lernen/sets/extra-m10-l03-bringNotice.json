@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Nur ein Foto",
-          "zh": "只带一张照片"
+          "zh": "只带一张照片",
+          "feedback": {
+            "de": "Der Ausweis wird ausdrücklich verlangt; ein Foto ist nicht nötig.",
+            "zh": "原文明确要求带身份证件，不需要照片。"
+          }
         },
         {
           "text": "Nur den Ausweis",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Den Ausweis und ein Foto",
-          "zh": "身份证件和一张照片都带"
+          "zh": "身份证件和一张照片都带",
+          "feedback": {
+            "de": "Der Ausweis ist nötig, aber ein Foto wird ausdrücklich nicht verlangt.",
+            "zh": "需要身份证件，但明确不需要照片。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Nur ein Foto",
-          "zh": "只带一张照片"
+          "zh": "只带一张照片",
+          "feedback": {
+            "de": "Mit „und“ wird zusätzlich zum Foto auch der Ausweis verlangt.",
+            "zh": "“und”表明除了照片，还需要身份证件。"
+          }
         },
         {
           "text": "Nur den Ausweis",
-          "zh": "只带身份证件"
+          "zh": "只带身份证件",
+          "feedback": {
+            "de": "Mit „und“ wird zusätzlich zum Ausweis auch ein Foto verlangt.",
+            "zh": "“und”表明除了身份证件，还需要照片。"
+          }
         },
         {
           "text": "Den Ausweis und ein Foto",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Nur den Ausweis",
-          "zh": "只带身份证件"
+          "zh": "只带身份证件",
+          "feedback": {
+            "de": "Der Ausweis wird ausdrücklich nicht benötigt, ein Foto dagegen schon.",
+            "zh": "身份证件明确不需要，但照片需要。"
+          }
         },
         {
           "text": "Den Ausweis und ein Foto",
-          "zh": "身份证件和一张照片都带"
+          "zh": "身份证件和一张照片都带",
+          "feedback": {
+            "de": "„Nur ein Foto“ schließt den Ausweis aus.",
+            "zh": "“nur ein Foto”表示只需要一张照片，不用身份证件。"
+          }
         }
       ],
       "correct": [

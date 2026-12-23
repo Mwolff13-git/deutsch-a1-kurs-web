@@ -11,13 +11,21 @@
       "prompt": "An welchem Band kommt das Gepäck aus Linden an?",
       "options": [
         {
-          "text": "An Band 6."
+          "text": "An Band 6.",
+          "feedback": {
+            "de": "Band 6 ist für den Flug aus Sonnenstadt, nicht aus Linden.",
+            "zh": "6号传送带是来自 Sonnenstadt 的航班，不是来自 Linden 的。"
+          }
         },
         {
           "text": "An Band 9."
         },
         {
-          "text": "An Band 11."
+          "text": "An Band 11.",
+          "feedback": {
+            "de": "Band 11 gehört zum Flug aus Westheim.",
+            "zh": "11号传送带是来自 Westheim 的航班。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +48,21 @@
       "prompt": "Zu welchem Gate sollen die Reisenden gehen?",
       "options": [
         {
-          "text": "Zu Gate 2."
+          "text": "Zu Gate 2.",
+          "feedback": {
+            "de": "Gate 2 ist ausdrücklich nicht mehr das richtige Gate.",
+            "zh": "2号登机口明确不再适用。"
+          }
         },
         {
           "text": "Zu Gate 12."
         },
         {
-          "text": "Zu Gate 15."
+          "text": "Zu Gate 15.",
+          "feedback": {
+            "de": "Fünfzehn Uhr ist die unveränderte Abflugzeit, nicht die Gatenummer.",
+            "zh": "15点是不变的起飞时间，不是登机口号码。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +91,24 @@
       "prompt": "Wo wartet Sam?",
       "options": [
         {
-          "text": "Am Gepäckband."
+          "text": "Am Gepäckband.",
+          "zh": "在行李传送带旁。",
+          "feedback": {
+            "de": "Sam hat den Koffer schon. Laut Nachricht wartet Sam am Ausgang B, nicht am Gepäckband.",
+            "zh": "Sam 已经拿到行李了。消息说 Sam 在B出口等，而不是在行李传送带旁等。"
+          }
         },
         {
-          "text": "Am Ausgang A."
+          "text": "Am Ausgang A.",
+          "zh": "在A出口。",
+          "feedback": {
+            "de": "In der Nachricht steht Ausgang B, nicht Ausgang A.",
+            "zh": "消息写的是B出口，不是A出口。"
+          }
         },
         {
-          "text": "Am Ausgang B."
+          "text": "Am Ausgang B.",
+          "zh": "在B出口。"
         }
       ],
       "correct": [
@@ -109,11 +136,19 @@
         },
         {
           "text": "Um 9:00 Uhr.",
-          "zh": "在9点。"
+          "zh": "在9点。",
+          "feedback": {
+            "de": "Um neun möchten die Personen bereits eingecheckt haben; sie treffen sich vorher.",
+            "zh": "9点时他们想办完值机手续，所以需要提前见面。"
+          }
         },
         {
           "text": "Um 9:30 Uhr.",
-          "zh": "在9点30分。"
+          "zh": "在9点30分。",
+          "feedback": {
+            "de": "„Halb neun“ bedeutet 8:30 Uhr, nicht 9:30 Uhr.",
+            "zh": "“halb neun”表示8:30，不是9:30。"
+          }
         }
       ],
       "correct": [

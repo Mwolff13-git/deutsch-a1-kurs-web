@@ -100,13 +100,16 @@
       "zh": "诊所今天什么时候开门？",
       "options": [
         {
-          "text": "Von 8 bis 12 Uhr."
+          "text": "Von 8 bis 12 Uhr.",
+          "zh": "8点到12点。"
         },
         {
-          "text": "Von 12 bis 18 Uhr."
+          "text": "Von 12 bis 18 Uhr.",
+          "zh": "12点到18点。"
         },
         {
-          "text": "Den ganzen Tag."
+          "text": "Den ganzen Tag.",
+          "zh": "一整天。"
         }
       ],
       "correct": [
@@ -150,13 +153,16 @@
       "zh": "您最晚什么时候回电话？",
       "options": [
         {
-          "text": "Morgen um 14 Uhr."
+          "text": "Morgen um 14 Uhr.",
+          "zh": "明天14点。"
         },
         {
-          "text": "Heute bis 12 Uhr."
+          "text": "Heute bis 12 Uhr.",
+          "zh": "今天最迟12点回电话。"
         },
         {
-          "text": "Heute bis 14 Uhr."
+          "text": "Heute bis 14 Uhr.",
+          "zh": "今天最迟14点回电话。"
         }
       ],
       "correct": [

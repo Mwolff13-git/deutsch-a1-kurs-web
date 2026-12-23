@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Das steht hier nicht.",
-          "zh": "告示上没说。"
+          "zh": "告示上没说。",
+          "feedback": {
+            "de": "Der Rucksack steht ausdrücklich auf dem Schild: „Sie müssen Ihren Rucksack abgeben.“",
+            "zh": "牌子明确写着“Sie müssen Ihren Rucksack abgeben”，有说明背包的规定。"
+          }
         },
         {
           "text": "Ja, ich muss ihn abgeben.",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Nein, ich darf selbst entscheiden.",
-          "zh": "不必，我可以自己决定。"
+          "zh": "不必，我可以自己决定。",
+          "feedback": {
+            "de": "„Müssen“ schreibt die Abgabe verbindlich vor, eine Wahl besteht in diesem Beispiel nicht.",
+            "zh": "“müssen”表示必须寄存，在此情境中没有选择。"
+          }
         }
       ],
       "correct": [
@@ -51,11 +59,19 @@
         },
         {
           "text": "Das steht hier nicht.",
-          "zh": "告示上没说。"
+          "zh": "告示上没说。",
+          "feedback": {
+            "de": "Das Schild nennt ausdrücklich beide Möglichkeiten für den Rucksack.",
+            "zh": "牌子明确给出了关于背包的两种选择。"
+          }
         },
         {
           "text": "Ja, ich muss ihn abgeben.",
-          "zh": "必须寄存。"
+          "zh": "必须寄存。",
+          "feedback": {
+            "de": "„Sie können … oder …“ lässt hier die Wahl, statt die Abgabe vorzuschreiben.",
+            "zh": "“Sie können … oder …”在这里允许选择，并没有要求必须寄存。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Ja, ich muss ihn abgeben.",
-          "zh": "必须寄存。"
+          "zh": "必须寄存。",
+          "feedback": {
+            "de": "Die Pflicht gilt auf diesem Schild nur für Jacken, nicht ausdrücklich für Rucksäcke.",
+            "zh": "牌子只写了必须寄存外套，并没有明确要求寄存背包。"
+          }
         },
         {
           "text": "Nein, ich darf selbst entscheiden.",
-          "zh": "不必，我可以自己决定。"
+          "zh": "不必，我可以自己决定。",
+          "feedback": {
+            "de": "Der Text sagt nichts über Rucksäcke; daraus folgt nicht automatisch, dass die Abgabe freiwillig ist.",
+            "zh": "原文没有说明背包规则，不能因此认定可以自由选择。"
+          }
         },
         {
           "text": "Das steht hier nicht.",

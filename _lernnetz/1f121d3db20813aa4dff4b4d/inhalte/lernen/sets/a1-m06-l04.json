@@ -1,0 +1,380 @@
+{
+  "id": "a1-m06-l04",
+  "title": "Öffnungszeiten und Termine",
+  "zh": "营业时间与预约",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m06-l04-read",
+      "type": "choice",
+      "prompt": "An welchem Tag können Sie um 16 Uhr in die Bibliothek gehen?",
+      "options": [
+        {
+          "text": "Am Montag.",
+          "zh": "星期一。"
+        },
+        {
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
+        },
+        {
+          "text": "Am Freitag.",
+          "zh": "星期五。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m06-l04-read",
+      "skill": "read",
+      "passage": "Stadtbibliothek am Park\nMo: geschlossen\nDi–Do: 10–18 Uhr\nFr: 10–15 Uhr\nSa: 9–12 Uhr\nFür einen Bibliotheksausweis bringen Sie bitte Ihren Ausweis mit.",
+      "feedback": {
+        "de": "Mittwoch liegt zwischen Dienstag und Donnerstag. An diesen Tagen ist bis 18 Uhr geöffnet.",
+        "zh": "Di–Do 包括星期三，这几天营业到 18 点。星期一不开放，星期五 15 点关门。"
+      }
+    },
+    {
+      "id": "m06-l04-listen",
+      "type": "listen",
+      "prompt": "Wann ist der Termin?",
+      "options": [
+        {
+          "text": "Am Donnerstag um 14 Uhr.",
+          "zh": "星期四 14点。"
+        },
+        {
+          "text": "Am Dienstag um 14 Uhr.",
+          "zh": "星期二 14点。"
+        },
+        {
+          "text": "Am Donnerstag um 10 Uhr.",
+          "zh": "星期四 10点。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/878e0f9f51ca8f0c79dec689e1e345dc507380ed5bf0340d30cbe8e576aa5491.wav",
+        "slow": "medien/lernen/d98fec204b828d5bfcc734af6154483a7888d7348a449e505eb0ed0054989fc8.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m06-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Am Donnerstagvormittag ist alles voll. Beide bestätigen den Termin um 14 Uhr.",
+        "zh": "星期四上午没有空位，对方提出 14 点，来电者用 Um 14 Uhr geht es 确认了时间。"
+      },
+      "transcript": [
+        "Bürgerbüro Talstraße, guten Tag.",
+        "Guten Tag, ich möchte einen Termin vereinbaren. Geht Donnerstagvormittag?",
+        "Am Vormittag ist alles voll. Haben Sie um 14 Uhr Zeit?",
+        "Um 14 Uhr geht es. Was muss ich mitbringen?",
+        "Bitte bringen Sie Ihren Ausweis mit.",
+        "Danke, bis Donnerstag!"
+      ]
+    },
+    {
+      "id": "m06-l04-review",
+      "type": "choice",
+      "prompt": "Was müssen Sie vor einem Besuch tun?",
+      "options": [
+        {
+          "text": "Ihren Ausweis per E-Mail schicken.",
+          "zh": "用电子邮件发送您的身份证件。"
+        },
+        {
+          "text": "Erst um zwölf Uhr kommen.",
+          "zh": "十二点才来。"
+        },
+        {
+          "text": "Anrufen und einen Termin vereinbaren.",
+          "zh": "打电话预约。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m06-l04-review",
+      "skill": "read",
+      "passage": "Montag und Mittwoch von 9 bis 12 Uhr geöffnet. Termine bitte vorher telefonisch vereinbaren.",
+      "feedback": {
+        "de": "„Vorher telefonisch vereinbaren“ heißt, dass du vor dem Besuch einen Termin per Telefon machst.",
+        "zh": "vorher telefonisch vereinbaren 表示来之前要打电话约好时间。"
+      }
+    },
+    {
+      "id": "m06-l04-write",
+      "type": "self",
+      "prompt": "Vereinbaren Sie beim Bürgerbüro einen Termin. Füllen Sie die Anfrage aus und schreiben Sie eine Nachricht mit Ihrem Wunsch und einer Frage zum Ausweis.",
+      "solution": "Guten Tag, ich brauche eine Meldebescheinigung. Haben Sie am Mittwoch um 16 Uhr einen Termin frei? Soll ich meinen Ausweis mitbringen? Vielen Dank, Le Wu",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m06-l04-write",
+      "skill": "write",
+      "passage": "Terminanfrage\nSie heißen Le Wu. Sie möchten am Mittwoch um 16 Uhr zum Bürgerbüro am Markt. Sie brauchen eine Meldebescheinigung.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Le"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Nachname",
+          "answers": [
+            "Wu"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Wunschtag",
+          "answers": [
+            "Mittwoch",
+            "am Mittwoch"
+          ],
+          "zh": "希望预约的日期"
+        },
+        {
+          "label": "Uhrzeit",
+          "answers": [
+            "16 Uhr",
+            "16:00",
+            "16"
+          ],
+          "zh": "时间"
+        },
+        {
+          "label": "Grund",
+          "answers": [
+            "Meldebescheinigung",
+            "eine Meldebescheinigung"
+          ],
+          "zh": "原因"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
+        }
+      ],
+      "criteria": [
+        "Tragen Sie Name, Tag, Uhrzeit und Grund ein.",
+        "Bitten Sie um einen Termin.",
+        "Fragen Sie nach dem Ausweis."
+      ],
+      "criteriaZh": [
+        "填写姓名、日期、时间和原因。",
+        "请求预约。",
+        "询问身份证件的要求。"
+      ]
+    },
+    {
+      "id": "m06-l04-lh1",
+      "type": "listen",
+      "prompt": "Wann ist der vereinbarte Termin?",
+      "options": [
+        {
+          "text": "Heute um 16 Uhr.",
+          "zh": "今天16点。",
+          "feedback": {
+            "de": "Heute sind alle Termine voll. Der neue Termin wird für Donnerstag vereinbart.",
+            "zh": "今天的预约已经排满，新预约安排在星期四。"
+          }
+        },
+        {
+          "text": "Donnerstag um 6 Uhr.",
+          "zh": "星期四6点。",
+          "feedback": {
+            "de": "„Sechzehn Uhr“ bedeutet 16 Uhr. Sechs Uhr wäre eine andere Uhrzeit.",
+            "zh": "sechzehn Uhr 是16点，sechs Uhr 才是6点，两者不是同一时间。"
+          }
+        },
+        {
+          "text": "Donnerstag um 16 Uhr.",
+          "zh": "星期四16点。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/a2dfe0eb7bd1d9d207a234b46a9754081ce2c62601c5f7d56fdf3791b7d429cd.wav",
+        "slow": "medien/lernen/ab7bfd890a73a27a5668be924f8662b0122629a7cb61fe7b09ad653d65c65563.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m06-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Donnerstag um 16 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Heute sind alle Termine voll. Ich kann Ihnen Donnerstag um sechzehn Uhr anbieten.",
+        "Donnerstag um sechzehn passt, danke."
+      ]
+    },
+    {
+      "id": "m06-l04-lh2",
+      "type": "listen",
+      "prompt": "Wann ist der vereinbarte Termin?",
+      "options": [
+        {
+          "text": "Freitag um 11 Uhr.",
+          "zh": "星期五 11点。"
+        },
+        {
+          "text": "Dienstag um 9 Uhr.",
+          "zh": "星期二 9点。"
+        },
+        {
+          "text": "Freitag um 9 Uhr.",
+          "zh": "星期五 9点。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/edb30f3648f89c3acada4159865efa394e2d4595cd18a259aab58dd786ad816b.wav",
+        "slow": "medien/lernen/9cb32a9cd6f3a3589e5410dac7e90afc0cf09658f57ac8023d3bfb14302af314.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m06-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Freitag um 11 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Geht Dienstag um neun?",
+        "Da arbeite ich. Geht Freitag um elf?",
+        "Ja, dann sehen wir uns Freitag um elf."
+      ]
+    },
+    {
+      "id": "m06-l04-lr2",
+      "type": "choice",
+      "prompt": "Wann können Sie um 16 Uhr kommen?",
+      "options": [
+        {
+          "text": "Mittwoch.",
+          "zh": "星期三。"
+        },
+        {
+          "text": "Donnerstag.",
+          "zh": "星期四。"
+        },
+        {
+          "text": "Dienstag.",
+          "zh": "星期二。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m06-l04-lr2",
+      "skill": "read",
+      "passage": "Bibliothek West: Dienstag 8–12 Uhr. Mittwoch 8–12 Uhr. Donnerstag 14–18 Uhr.",
+      "feedback": {
+        "zh": "正确答案：Donnerstag. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m06-l04-review-write-1",
+      "type": "self",
+      "prompt": "Nia Lang möchte am Montag um 15 Uhr ins Bürgerbüro, weil sie einen Ausweis braucht.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m06-l04-review-write-1",
+      "skill": "write",
+      "passage": "Nia Lang möchte am Montag um 15 Uhr ins Bürgerbüro, weil sie einen Ausweis braucht.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Nia"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Nachname",
+          "answers": [
+            "Lang"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Wunschtag",
+          "answers": [
+            "Montag"
+          ],
+          "zh": "希望预约的日期"
+        },
+        {
+          "label": "Uhrzeit",
+          "answers": [
+            "15:00"
+          ],
+          "zh": "时间"
+        },
+        {
+          "label": "Grund",
+          "answers": [
+            "Ausweis",
+            "einen Ausweis"
+          ],
+          "zh": "原因"
+        }
+      ]
+    },
+    {
+      "id": "m06-l04-review-write-2",
+      "type": "self",
+      "prompt": "Bo Frank möchte am Dienstag um 10:30 Uhr ins Bürgerbüro. Er braucht eine Meldebescheinigung.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m06-l04-review-write-2",
+      "skill": "write",
+      "passage": "Bo Frank möchte am Dienstag um 10:30 Uhr ins Bürgerbüro. Er braucht eine Meldebescheinigung.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Bo"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Nachname",
+          "answers": [
+            "Frank"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Wunschtag",
+          "answers": [
+            "Dienstag"
+          ],
+          "zh": "希望预约的日期"
+        },
+        {
+          "label": "Uhrzeit",
+          "answers": [
+            "10:30"
+          ],
+          "zh": "时间"
+        },
+        {
+          "label": "Grund",
+          "answers": [
+            "Meldebescheinigung",
+            "eine Meldebescheinigung"
+          ],
+          "zh": "原因"
+        }
+      ]
+    }
+  ]
+}

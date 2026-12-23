@@ -11,10 +11,18 @@
       "prompt": "Ab wann können Sie das Paket bekommen?",
       "options": [
         {
-          "text": "Ab Montag."
+          "text": "Ab Montag.",
+          "feedback": {
+            "de": "Auf der Karte steht „ab Mittwoch“.",
+            "zh": "领取卡上写着“从星期三起”。"
+          }
         },
         {
-          "text": "Ab Dienstag."
+          "text": "Ab Dienstag.",
+          "feedback": {
+            "de": "Dienstag liegt vor dem auf der Karte genannten Mittwoch.",
+            "zh": "星期二早于卡片所写的星期三。"
+          }
         },
         {
           "text": "Ab Mittwoch."
@@ -41,10 +49,18 @@
           "text": "Nach Bonn."
         },
         {
-          "text": "Nach Berlin."
+          "text": "Nach Berlin.",
+          "feedback": {
+            "de": "Berlin ist die Adresse des Absenders, nicht das Paket-Ziel.",
+            "zh": "柏林是寄件人的地址，不是包裹寄往的地方。"
+          }
         },
         {
-          "text": "Nach Bern."
+          "text": "Nach Bern.",
+          "feedback": {
+            "de": "Der Absender korrigiert das Ziel zu Bonn; Bern kommt nicht vor.",
+            "zh": "寄件人纠正目的地为Bonn（波恩）；没有提到Bern（伯尔尼）。"
+          }
         }
       ],
       "correct": [
@@ -74,13 +90,24 @@
       "prompt": "Wer ist die Empfängerin?",
       "options": [
         {
-          "text": "Die Frau am Schalter."
+          "text": "Die Frau am Schalter.",
+          "zh": "柜台的女士。",
+          "feedback": {
+            "de": "Die Frau schickt den Brief ihrer Schwester, nicht der Frau am Schalter.",
+            "zh": "这位女士把信寄给自己的姐妹，不是柜台的女士。"
+          }
         },
         {
-          "text": "Die Schwester."
+          "text": "Die Schwester.",
+          "zh": "她的姐妹。"
         },
         {
-          "text": "Die Frau, die schreibt."
+          "text": "Die Frau, die schreibt.",
+          "zh": "写信的女士。",
+          "feedback": {
+            "de": "Wer schreibt und verschickt, ist der Absender; Empfängerin ist die Schwester.",
+            "zh": "写信并寄出的是寄件人；收信人是她的姐妹。"
+          }
         }
       ],
       "correct": [
@@ -159,10 +186,18 @@
           "text": "Nach Weimar."
         },
         {
-          "text": "Nach Dresden."
+          "text": "Nach Dresden.",
+          "feedback": {
+            "de": "Dresden ist das Ziel des Briefes, nicht des Pakets.",
+            "zh": "Dresden（德累斯顿）是信件的目的地，不是包裹的。"
+          }
         },
         {
-          "text": "Nach Berlin."
+          "text": "Nach Berlin.",
+          "feedback": {
+            "de": "Für das Paket wird Weimar genannt.",
+            "zh": "包裹的目的地明确是Weimar（魏玛）。"
+          }
         }
       ],
       "correct": [
@@ -189,13 +224,21 @@
       "prompt": "Wohin geht das Paket?",
       "options": [
         {
-          "text": "Nach Aachen."
+          "text": "Nach Aachen.",
+          "feedback": {
+            "de": "Das Paket geht laut Aussage an die Tante in Köln.",
+            "zh": "对方说包裹寄给住在科隆（Köln）的一位阿姨（Tante）。"
+          }
         },
         {
           "text": "Nach Köln."
         },
         {
-          "text": "Nach Bonn."
+          "text": "Nach Bonn.",
+          "feedback": {
+            "de": "Bonn ist der Wohnort der Person, nicht das Ziel des Pakets.",
+            "zh": "Bonn（波恩）是说话者的居住地，不是包裹目的地。"
+          }
         }
       ],
       "correct": [
@@ -221,10 +264,18 @@
       "prompt": "Ab wann können Sie das Paket abholen?",
       "options": [
         {
-          "text": "Donnerstag ab 18 Uhr."
+          "text": "Donnerstag ab 18 Uhr.",
+          "feedback": {
+            "de": "18 Uhr ist die Schließzeit der Post; das Paket ist bereits ab 10 Uhr da.",
+            "zh": "18点是邮局关门时间；包裹10点起就可领取。"
+          }
         },
         {
-          "text": "Heute ab 10 Uhr."
+          "text": "Heute ab 10 Uhr.",
+          "feedback": {
+            "de": "Heute wurde das Paket nicht zugestellt; zur Post kommt es erst ab Donnerstag um 10 Uhr.",
+            "zh": "今天没有送达；星期四10点起才可以在邮局领取。"
+          }
         },
         {
           "text": "Donnerstag ab 10 Uhr."

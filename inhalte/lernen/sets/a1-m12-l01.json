@@ -11,13 +11,24 @@
       "prompt": "Was machen Sie vor dem Hören?",
       "options": [
         {
-          "text": "Die Antworten lesen."
+          "text": "Die Antworten lesen.",
+          "zh": "阅读答案选项。"
         },
         {
-          "text": "Eine Antwort ankreuzen."
+          "text": "Eine Antwort ankreuzen.",
+          "zh": "选中一个答案。",
+          "feedback": {
+            "de": "Ankreuzen soll man erst nach dem Hören.",
+            "zh": "听完之后才勾选答案。"
+          }
         },
         {
-          "text": "Eine Nachricht schreiben."
+          "text": "Eine Nachricht schreiben.",
+          "zh": "写一条消息。",
+          "feedback": {
+            "de": "Die Anweisung verlangt Lesen, Hören und Ankreuzen, keine eigene Nachricht.",
+            "zh": "要求先读、再听、最后勾选答案，不是自己写消息。"
+          }
         }
       ],
       "correct": [
@@ -39,11 +50,19 @@
       "options": [
         {
           "text": "Bis 17 Uhr.",
-          "zh": "到17点。"
+          "zh": "到17点。",
+          "feedback": {
+            "de": "Um 17 Uhr schließt das große Becken.",
+            "zh": "17点关闭的是大泳池。"
+          }
         },
         {
           "text": "Bis 18:30 Uhr.",
-          "zh": "到18点30分。"
+          "zh": "到18点30分。",
+          "feedback": {
+            "de": "Bis halb sieben kann man seine Sachen abholen; das kleine Becken schließt früher.",
+            "zh": "18点半之前可以领取物品；小泳池更早关闭。"
+          }
         },
         {
           "text": "Bis 18 Uhr.",
@@ -74,13 +93,24 @@
       "prompt": "Was tun Sie?",
       "options": [
         {
-          "text": "Sie schreiben einen Brief."
+          "text": "Sie schreiben einen Brief.",
+          "zh": "您写一封信。",
+          "feedback": {
+            "de": "„Ankreuzen“ bezeichnet das Markieren einer vorgegebenen Antwort, nicht das Schreiben eines Briefes.",
+            "zh": "“Ankreuzen”指勾选给定答案，不是写信。"
+          }
         },
         {
-          "text": "Sie wählen eine Antwort und markieren sie."
+          "text": "Sie wählen eine Antwort und markieren sie.",
+          "zh": "您选一个答案并作标记。"
         },
         {
-          "text": "Sie sprechen alle Antworten laut."
+          "text": "Sie sprechen alle Antworten laut.",
+          "zh": "您把所有答案大声说出来。",
+          "feedback": {
+            "de": "Die Anweisung verlangt das Markieren einer Antwort, nicht das laute Vorlesen aller Antworten.",
+            "zh": "要求标记一个答案，而不是大声读出所有答案。"
+          }
         }
       ],
       "correct": [
@@ -121,10 +151,18 @@
       "prompt": "Bis wann kann man im kleinen Becken schwimmen?",
       "options": [
         {
-          "text": "Bis acht."
+          "text": "Bis acht.",
+          "feedback": {
+            "de": "Um acht öffnet das kleine Becken; gefragt ist, bis wann es geöffnet bleibt.",
+            "zh": "小泳池8点开放；问的是开放到几点。"
+          }
         },
         {
-          "text": "Bis siebzehn."
+          "text": "Bis siebzehn.",
+          "feedback": {
+            "de": "Bis siebzehn Uhr bleibt das große Becken offen.",
+            "zh": "开放到17点的是大泳池。"
+          }
         },
         {
           "text": "Bis zwölf."
@@ -156,10 +194,18 @@
           "text": "Bis vierzehn."
         },
         {
-          "text": "Bis neunzehn."
+          "text": "Bis neunzehn.",
+          "feedback": {
+            "de": "Bis neunzehn Uhr bleibt das große Becken offen.",
+            "zh": "开放到19点的是大泳池。"
+          }
         },
         {
-          "text": "Bis zwanzig."
+          "text": "Bis zwanzig.",
+          "feedback": {
+            "de": "Das kleine Becken schließt wegen eines Kurses schon um vierzehn Uhr.",
+            "zh": "因为有课程，小泳池提前在14点关闭。"
+          }
         }
       ],
       "correct": [
@@ -185,13 +231,24 @@
       "prompt": "Was machen Sie vor dem Hören?",
       "options": [
         {
-          "text": "Den Text schreiben."
+          "text": "Den Text schreiben.",
+          "zh": "写出文本。",
+          "feedback": {
+            "de": "Die Anleitung verlangt, zuerst die Frage zu lesen, nicht den Text zu schreiben.",
+            "zh": "说明要求先阅读问题，不是写出文本。"
+          }
         },
         {
-          "text": "Die Frage lesen."
+          "text": "Die Frage lesen.",
+          "zh": "阅读问题。"
         },
         {
-          "text": "Eine Antwort wählen."
+          "text": "Eine Antwort wählen.",
+          "zh": "选择一个答案。",
+          "feedback": {
+            "de": "Eine Antwort wählt man erst nach dem Hören.",
+            "zh": "听完以后才选择答案。"
+          }
         }
       ],
       "correct": [

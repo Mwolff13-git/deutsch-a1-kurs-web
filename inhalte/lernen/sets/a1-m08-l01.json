@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Um 08:15 Uhr.",
-          "zh": "在8点15分。"
+          "zh": "在8点15分。",
+          "feedback": {
+            "de": "08:15 Uhr liegt nach der Abfahrt um 08:00 Uhr.",
+            "zh": "08:15已经晚于08:00的发车时间。"
+          }
         },
         {
           "text": "Um 07:45 Uhr.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Um 17:15 Uhr.",
-          "zh": "在17点15分。"
+          "zh": "在17点15分。",
+          "feedback": {
+            "de": "17:30 Uhr ist die Rückfahrt am Sonntag; gefragt ist die Hinfahrt am Samstag.",
+            "zh": "17:30是星期日返程时间，问题问的是星期六去程。"
+          }
         }
       ],
       "correct": [
@@ -44,10 +52,18 @@
           "text": "Am vierzehnten Mai."
         },
         {
-          "text": "Am zwölften Mai."
+          "text": "Am zwölften Mai.",
+          "feedback": {
+            "de": "Der 12. Mai ist die Hinfahrt, nicht die Rückfahrt.",
+            "zh": "5月12日是去程，不是返程。"
+          }
         },
         {
-          "text": "Am dreizehnten Mai."
+          "text": "Am dreizehnten Mai.",
+          "feedback": {
+            "de": "Die Rückfahrt wird für den 14. Mai angegeben.",
+            "zh": "返程明确安排在5月14日。"
+          }
         }
       ],
       "correct": [
@@ -79,10 +95,18 @@
       "prompt": "Sie fahren zu zweit. Was kostet es insgesamt?",
       "options": [
         {
-          "text": "40 Euro."
+          "text": "40 Euro.",
+          "feedback": {
+            "de": "40 Euro ist der Preis für eine Person, nicht für zwei.",
+            "zh": "40欧元是一人价格，不是两人价格。"
+          }
         },
         {
-          "text": "60 Euro."
+          "text": "60 Euro.",
+          "feedback": {
+            "de": "Zwei Fahrkarten zu je 40 Euro ergeben 80 Euro, nicht 60 Euro.",
+            "zh": "两张各40欧元的车票共80欧元，不是60欧元。"
+          }
         },
         {
           "text": "80 Euro."
@@ -181,7 +205,11 @@
       "options": [
         {
           "text": "Samstag.",
-          "zh": "星期六。"
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Am Samstag steht der Museumsbesuch auf dem Plan.",
+            "zh": "星期六安排的是参观博物馆。"
+          }
         },
         {
           "text": "Sonntag.",
@@ -189,7 +217,11 @@
         },
         {
           "text": "Donnerstag.",
-          "zh": "星期四。"
+          "zh": "星期四。",
+          "feedback": {
+            "de": "Am Donnerstag fährt die Gruppe nach Rostock, nicht zurück.",
+            "zh": "星期四是前往罗斯托克的日期，不是返程日期。"
+          }
         }
       ],
       "correct": [
@@ -216,11 +248,19 @@
       "options": [
         {
           "text": "Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Am Mittwoch beginnt die Reise nach Erfurt.",
+            "zh": "星期三是前往埃尔福特的日期。"
+          }
         },
         {
           "text": "Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Am Freitag ist die Gruppe noch in Erfurt.",
+            "zh": "星期五大家还在埃尔福特。"
+          }
         },
         {
           "text": "Samstag.",
@@ -253,10 +293,18 @@
           "text": "8:40 Uhr."
         },
         {
-          "text": "9:00 Uhr."
+          "text": "9:00 Uhr.",
+          "feedback": {
+            "de": "9 Uhr ist die Abfahrt; man soll bereits um 8:40 Uhr da sein.",
+            "zh": "9点是发车时间；要求8:40已到达。"
+          }
         },
         {
-          "text": "9:40 Uhr."
+          "text": "9:40 Uhr.",
+          "feedback": {
+            "de": "9:40 Uhr liegt sogar nach der Abfahrt um 9 Uhr.",
+            "zh": "9:40甚至晚于9点发车时间。"
+          }
         }
       ],
       "correct": [

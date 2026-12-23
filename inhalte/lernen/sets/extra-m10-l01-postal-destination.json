@@ -12,13 +12,21 @@
       "zh": "读三段简短对话。每段对话中的包裹寄往哪里？",
       "options": [
         {
-          "text": "Berlin"
+          "text": "Berlin",
+          "feedback": {
+            "de": "Berlin wird zuerst vorgeschlagen, aber die Kundin verneint diese Stadt.",
+            "zh": "工作人员先提出柏林，但顾客否认了这个目的地。"
+          }
         },
         {
           "text": "Bonn"
         },
         {
-          "text": "Hamburg"
+          "text": "Hamburg",
+          "feedback": {
+            "de": "Hamburg wird in diesem Gespräch nicht als Ziel genannt.",
+            "zh": "这段对话中没有把汉堡作为寄达地。"
+          }
         }
       ],
       "correct": [
@@ -43,10 +51,18 @@
       "zh": "读三段简短对话。每段对话中的包裹寄往哪里？",
       "options": [
         {
-          "text": "Berlin"
+          "text": "Berlin",
+          "feedback": {
+            "de": "Hamburg wird ausdrücklich bestätigt; Berlin kommt in diesem Gespräch nicht als Ziel vor.",
+            "zh": "对话中明确确认了汉堡，并未提及柏林作为目的地。"
+          }
         },
         {
-          "text": "Bonn"
+          "text": "Bonn",
+          "feedback": {
+            "de": "Bonn wird in dieser Unterhaltung nicht als Ziel genannt.",
+            "zh": "这段对话没有提到波恩是寄达地。"
+          }
         },
         {
           "text": "Hamburg"
@@ -77,10 +93,18 @@
           "text": "Berlin"
         },
         {
-          "text": "Bonn"
+          "text": "Bonn",
+          "feedback": {
+            "de": "Bonn wird in dieser Unterhaltung nicht genannt.",
+            "zh": "这段对话没有提到波恩。"
+          }
         },
         {
-          "text": "Hamburg"
+          "text": "Hamburg",
+          "feedback": {
+            "de": "Hamburg ist das Ziel des Briefes, nicht des Pakets.",
+            "zh": "汉堡是信件的寄达地，不是包裹的寄达地。"
+          }
         }
       ],
       "correct": [

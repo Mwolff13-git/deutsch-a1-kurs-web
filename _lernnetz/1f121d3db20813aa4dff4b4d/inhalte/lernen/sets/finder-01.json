@@ -1,0 +1,219 @@
+{
+  "id": "finder-01",
+  "title": "Einkaufen",
+  "zh": "购物",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-e01",
+      "type": "choice",
+      "prompt": "Du kaufst etwas für 4 Euro. Wie kannst du bezahlen?",
+      "options": [
+        {
+          "text": "Mit Karte.",
+          "zh": "刷卡支付。",
+          "feedback": {
+            "de": "Mit Karte geht es erst ab 5 Euro; der Einkauf kostet 4 Euro.",
+            "zh": "购物金额是4欧元，5欧元起才能刷卡。"
+          }
+        },
+        {
+          "text": "Bar.",
+          "zh": "现金支付。"
+        },
+        {
+          "text": "Nur mit einem Gutschein.",
+          "zh": "只能用代金券支付。",
+          "feedback": {
+            "de": "Von einem Gutschein steht nichts auf dem Schild. Unter 5 Euro soll man bar zahlen.",
+            "zh": "牌子没有提到代金券，而是要求不到5欧元时用现金支付。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Schild an der Kasse",
+      "titleZh": "收银台告示",
+      "sourceId": "alltag-e01",
+      "skill": "read",
+      "passage": "Mit Karte ab 5 Euro. Unter 5 Euro bitte bar bezahlen.",
+      "feedback": {
+        "de": "Vier Euro liegen unter fünf Euro. Du bezahlst bar.",
+        "zh": "四欧元不到五欧元，所以要用现金付款。"
+      }
+    },
+    {
+      "id": "a1-alltag-e02",
+      "type": "listen",
+      "prompt": "Was soll Mira noch mitbringen?",
+      "options": [
+        {
+          "text": "Milch.",
+          "zh": "牛奶。"
+        },
+        {
+          "text": "Zwei Brötchen.",
+          "zh": "两个小面包。",
+          "feedback": {
+            "de": "Die zwei Brötchen wurden schon gekauft.",
+            "zh": "两个小面包已经买好了。"
+          }
+        },
+        {
+          "text": "Brot.",
+          "zh": "面包。",
+          "feedback": {
+            "de": "Brot wird heute ausdrücklich nicht gebraucht.",
+            "zh": "今天明确不需要面包。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/bbe39f4c63241085f80c902fd43e53ef7ce7c46697d8e581ba5c015efed1f5fc.wav",
+        "slow": "medien/lernen/944235f6e37706132defe80672eabed3d33347cd428c71fbfba18d1b383b87e6.wav"
+      },
+      "sourceType": "finder",
+      "title": "Nachricht aus der Bäckerei",
+      "titleZh": "面包店留言",
+      "sourceId": "alltag-e02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Am Ende hörst du: „Bring bitte noch Milch mit.“",
+        "zh": "最后一句是“请再带些牛奶来”。"
+      },
+      "transcript": [
+        "Hallo Mira, ich war schon beim Bäcker. Ich habe zwei Brötchen gekauft. Brot brauchen wir heute nicht. Bring bitte noch Milch mit."
+      ]
+    },
+    {
+      "id": "a1-alltag-e03",
+      "type": "choice",
+      "prompt": "Wann kannst du heute einkaufen?",
+      "options": [
+        {
+          "text": "Um 7 Uhr.",
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Um 7 Uhr ist das Geschäft noch nicht offen; es öffnet um 8 Uhr.",
+            "zh": "7点还没有营业，商店8点开门。"
+          }
+        },
+        {
+          "text": "Um 13 Uhr.",
+          "zh": "在13点。",
+          "feedback": {
+            "de": "Um 13 Uhr ist Mittagspause (12 bis 14 Uhr).",
+            "zh": "13点正值午休，休息时间为12点到14点。"
+          }
+        },
+        {
+          "text": "Um 15 Uhr.",
+          "zh": "在15点。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Bio-Laden",
+      "titleZh": "有机食品店",
+      "sourceId": "alltag-e03",
+      "skill": "read",
+      "passage": "Heute geöffnet: 8 bis 12 Uhr und 14 bis 18 Uhr. Von 12 bis 14 Uhr machen wir Mittagspause.",
+      "feedback": {
+        "de": "Um 15 Uhr ist der Laden wieder offen. Um 13 Uhr ist Mittagspause.",
+        "zh": "下午三点商店又开门了。下午一点是午休时间。"
+      }
+    },
+    {
+      "id": "a1-alltag-e04",
+      "type": "listen",
+      "prompt": "Wie viel kostet der Einkauf? Schreib den Betrag in Ziffern, z. B. 2,40.",
+      "answers": [
+        "3,20",
+        "3,2",
+        "3.20",
+        "3.2",
+        "3,20 €",
+        "3,2 €",
+        "3.20 €",
+        "3.2 €",
+        "3,20 Euro",
+        "3.20 Euro",
+        "3,20 EUR",
+        "3.20 EUR",
+        "3,2 EUR",
+        "3.2 EUR"
+      ],
+      "audio": {
+        "normal": "medien/lernen/e1d435088865ebf3371ea969769093661aef753fbccdbfaab1d61e3fb61d1f02.wav",
+        "slow": "medien/lernen/e4ab9fd4891edde3fbb70206eab6e19b7b2b9ec2b03e7e6be3bae2f4d47bfb8a.wav"
+      },
+      "sourceType": "finder",
+      "title": "Preis an der Kasse",
+      "titleZh": "收银台报价格",
+      "sourceId": "alltag-e04",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Drei Euro zwanzig“ sind 3,20 €.",
+        "zh": "“三欧元二十”就是 3.20 欧元。"
+      },
+      "transcript": [
+        "Das macht drei Euro zwanzig. Möchten Sie den Bon?"
+      ]
+    },
+    {
+      "id": "a1-alltag-e05",
+      "type": "choice",
+      "prompt": "Welcher Artikel passt?",
+      "options": [
+        {
+          "text": "ein"
+        },
+        {
+          "text": "eine"
+        },
+        {
+          "text": "einen"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Im Café bestellen",
+      "titleZh": "在咖啡馆点单",
+      "sourceId": "alltag-e05",
+      "skill": "write",
+      "passage": "Ich hätte gern ___ Kaffee.",
+      "feedback": {
+        "de": "„Kaffee“ ist maskulin. Hier steht das Wort im Akkusativ: einen Kaffee.",
+        "zh": "Kaffee 是阳性名词，这里用第四格：einen Kaffee。"
+      }
+    },
+    {
+      "id": "a1-alltag-e06",
+      "type": "text",
+      "prompt": "Ergänze nur ein Wort: Du möchtest nicht bar bezahlen.",
+      "answers": [
+        "Karte"
+      ],
+      "sourceType": "finder",
+      "title": "An der Kasse",
+      "titleZh": "在收银台",
+      "sourceId": "alltag-e06",
+      "skill": "write",
+      "passage": "Bargeld oder Karte?\nMit ___.",
+      "feedback": {
+        "de": "Wenn du nicht bar bezahlst, kannst du „mit Karte“ sagen.",
+        "zh": "不用现金付款时，可以说 mit Karte（刷卡）。"
+      }
+    }
+  ]
+}

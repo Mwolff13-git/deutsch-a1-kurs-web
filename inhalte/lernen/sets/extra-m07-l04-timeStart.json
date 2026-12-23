@@ -15,7 +15,11 @@
           "text": "seit"
         },
         {
-          "text": "ab"
+          "text": "ab",
+          "feedback": {
+            "de": "„Ab“ nennt einen Beginn, betont hier aber nicht den Fortbestand von gestern bis jetzt wie „seit“.",
+            "zh": "“ab”表示起始时间，但这里需要像“seit”那样强调昨天开始的状态一直持续到现在。"
+          }
         }
       ],
       "correct": [
@@ -40,7 +44,11 @@
       "zh": "哪个词表示你明天从几点起会在家？",
       "options": [
         {
-          "text": "seit"
+          "text": "seit",
+          "feedback": {
+            "de": "„Seit“ passt zu einem bereits begonnenen Zeitraum. In diesem Beispiel beginnt der Zeitraum erst morgen.",
+            "zh": "“seit”适合已经开始并持续的时间段，但题中的时间段明天才开始。"
+          }
         },
         {
           "text": "ab"

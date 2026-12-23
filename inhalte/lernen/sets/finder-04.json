@@ -11,13 +11,24 @@
       "prompt": "Was können alle im Haus nutzen?",
       "options": [
         {
-          "text": "Einen Balkon."
+          "text": "Einen Balkon.",
+          "zh": "一个阳台。",
+          "feedback": {
+            "de": "Die Wohnung hat laut Anzeige keinen Balkon.",
+            "zh": "广告明确说这套住房没有阳台。"
+          }
         },
         {
-          "text": "Einen kleinen Garten."
+          "text": "Einen kleinen Garten.",
+          "zh": "一个小花园。"
         },
         {
-          "text": "Eine gemeinsame Küche."
+          "text": "Eine gemeinsame Küche.",
+          "zh": "一个共用厨房。",
+          "feedback": {
+            "de": "Eine Küche gehört zur Wohnung; als gemeinsamer Bereich wird der kleine Garten genannt.",
+            "zh": "厨房属于住房；广告说小花园供全楼住户共用。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Wo ist die Wohnung?",
       "options": [
         {
-          "text": "Im zweiten Stock rechts."
+          "text": "Im zweiten Stock rechts.",
+          "zh": "三楼（德国称 2. Stock）右边。",
+          "feedback": {
+            "de": "Der Stock stimmt, aber die Wohnung ist links und nicht rechts.",
+            "zh": "楼层正确，但住房在左侧，不是在右侧。"
+          }
         },
         {
-          "text": "Im ersten Stock links."
+          "text": "Im ersten Stock links.",
+          "zh": "二楼（德国称 1. Stock）左边。",
+          "feedback": {
+            "de": "Links stimmt, aber die Wohnung liegt laut Nachricht im zweiten Stock.",
+            "zh": "左侧正确，但消息里说住房在三楼（德国称 2. Stock）。"
+          }
         },
         {
-          "text": "Im zweiten Stock links."
+          "text": "Im zweiten Stock links.",
+          "zh": "三楼（德国称 2. Stock）左边。"
         }
       ],
       "correct": [
@@ -80,11 +102,19 @@
         },
         {
           "text": "Das Treppenhaus putzen.",
-          "zh": "打扫楼梯间。"
+          "zh": "打扫楼梯间。",
+          "feedback": {
+            "de": "Das Treppenhaus wird am Montag geputzt; am Sonntagabend soll man keine Schuhe vor die Tür stellen.",
+            "zh": "楼道星期一打扫；星期日晚上需要注意不要把鞋放在门外。"
+          }
         },
         {
           "text": "Die Schuhe vor die Tür stellen.",
-          "zh": "把鞋放在门外。"
+          "zh": "把鞋放在门外。",
+          "feedback": {
+            "de": "„Keine Schuhe“ bedeutet, dass man gerade keine Schuhe vor die Tür stellen soll.",
+            "zh": "“Keine Schuhe”明确表示不要把鞋放在门外。"
+          }
         }
       ],
       "correct": [

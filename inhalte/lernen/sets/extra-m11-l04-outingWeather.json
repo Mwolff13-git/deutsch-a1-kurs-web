@@ -17,11 +17,19 @@
         },
         {
           "text": "Mit dem Fahrrad",
-          "zh": "骑自行车"
+          "zh": "骑自行车",
+          "feedback": {
+            "de": "Ein Fahrrad kommt in diesem Plan nicht vor; bei Regen ist der Bus vorgesehen.",
+            "zh": "这项计划没有自行车选项；雨天安排乘公交车。"
+          }
         },
         {
           "text": "Zu Fuß",
-          "zh": "步行"
+          "zh": "步行",
+          "feedback": {
+            "de": "Zu Fuß geht die Gruppe nur sonst, aber es regnet jetzt.",
+            "zh": "只有不下雨时才步行，而现在正在下雨。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "Mit dem Bus",
-          "zh": "坐公交车"
+          "zh": "坐公交车",
+          "feedback": {
+            "de": "Der Bus gehört zur Alternative ohne Sonnenschein. Jetzt scheint die Sonne.",
+            "zh": "没有阳光时才坐公交车，但现在阳光明媚。"
+          }
         },
         {
           "text": "Mit dem Fahrrad",
@@ -55,7 +67,11 @@
         },
         {
           "text": "Zu Fuß",
-          "zh": "步行"
+          "zh": "步行",
+          "feedback": {
+            "de": "Zu Fuß zu gehen ist keine der beiden Möglichkeiten dieses Plans.",
+            "zh": "这项计划中的两种方式没有步行。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Mit dem Bus",
-          "zh": "坐公交车"
+          "zh": "坐公交车",
+          "feedback": {
+            "de": "Der Bus ist ausdrücklich nur bei Regen vorgesehen. Wolken allein bedeuten noch keinen Regen.",
+            "zh": "只有下雨时才坐公交；多云本身不表示下雨。"
+          }
         },
         {
           "text": "Mit dem Fahrrad",
-          "zh": "骑自行车"
+          "zh": "骑自行车",
+          "feedback": {
+            "de": "Der Plan nennt kein Fahrrad, sondern Bus bei Regen und sonst zu Fuß.",
+            "zh": "这项计划没有自行车，只说下雨坐公交，其他情况步行。"
+          }
         },
         {
           "text": "Zu Fuß",

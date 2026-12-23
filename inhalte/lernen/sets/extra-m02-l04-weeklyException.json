@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Am Dienstag.",
-          "zh": "周二。"
+          "zh": "周二。",
+          "feedback": {
+            "de": "Dienstag ist der normale Termin. Diese Woche gilt stattdessen Donnerstag.",
+            "zh": "星期二是平时的时间，但本周改成星期四。"
+          }
         },
         {
           "text": "Am Donnerstag.",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Am Dienstag und am Donnerstag.",
-          "zh": "周二和周四。"
+          "zh": "周二和周四。",
+          "feedback": {
+            "de": "„Statt“ ersetzt Dienstag durch Donnerstag, es gibt nicht zwei Termine.",
+            "zh": "“statt”表示用星期四替代星期二，不是两个日期都上课。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Um 19 Uhr.",
-          "zh": "19点。"
+          "zh": "19点。",
+          "feedback": {
+            "de": "„Nur heute“ begrenzt die Ausnahme auf diesen Montag, nicht den nächsten.",
+            "zh": "“nur heute”表示只在今天例外，不包括下个星期一。"
+          }
         },
         {
           "text": "Die Probe fällt aus.",
-          "zh": "排练取消。"
+          "zh": "排练取消。",
+          "feedback": {
+            "de": "Die Probe wird heute verschoben, aber keine Absage für den nächsten Montag genannt.",
+            "zh": "今天排练只是改时间，没说下个星期一取消。"
+          }
         },
         {
           "text": "Um 18 Uhr.",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Wir treffen uns am Freitag im Café.",
-          "zh": "周五在咖啡馆见。"
+          "zh": "周五在咖啡馆见。",
+          "feedback": {
+            "de": "Der Freitag im Café ist der normale Termin, aber das Treffen fällt diese Woche ausdrücklich aus.",
+            "zh": "星期五在咖啡馆见面是平时安排，但本周明确取消。"
+          }
         },
         {
           "text": "Wir treffen uns am Freitag im Park.",
-          "zh": "周五在公园见。"
+          "zh": "周五在公园见。",
+          "feedback": {
+            "de": "Ein Ersatztreffen im Park wird nicht genannt; das Treffen fällt diese Woche aus.",
+            "zh": "没有提到改去公园见面，本周聚会已取消。"
+          }
         }
       ],
       "correct": [

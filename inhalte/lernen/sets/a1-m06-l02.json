@@ -41,13 +41,16 @@
       "prompt": "Welche Linie fährt vom Rathaus zum Bahnhof?",
       "options": [
         {
-          "text": "Linie vier."
+          "text": "Linie vier.",
+          "zh": "4路。"
         },
         {
-          "text": "Linie acht."
+          "text": "Linie acht.",
+          "zh": "8路。"
         },
         {
-          "text": "Linie zehn."
+          "text": "Linie zehn.",
+          "zh": "10路。"
         }
       ],
       "correct": [
@@ -75,13 +78,16 @@
       "prompt": "Wo müssen Sie für die Fahrt vom Markt zum Nordbad umsteigen?",
       "options": [
         {
-          "text": "Am Rathaus."
+          "text": "Am Rathaus.",
+          "zh": "在市政厅站。"
         },
         {
-          "text": "Am Nordbad."
+          "text": "Am Nordbad.",
+          "zh": "在 Nordbad 站。"
         },
         {
-          "text": "Am Markt."
+          "text": "Am Markt.",
+          "zh": "在市场站。"
         }
       ],
       "correct": [
@@ -191,10 +197,18 @@
       "prompt": "Wann fährt der nächste Bus?",
       "options": [
         {
-          "text": "8:05 Uhr."
+          "text": "8:05 Uhr.",
+          "feedback": {
+            "de": "Der Bus um 8:05 Uhr ist schon abgefahren, wenn du um 8:11 Uhr ankommst.",
+            "zh": "你8:11到达时，8:05那班车已经开走了。"
+          }
         },
         {
-          "text": "8:45 Uhr."
+          "text": "8:45 Uhr.",
+          "feedback": {
+            "de": "Nach deiner Ankunft um 8:11 Uhr fährt schon um 8:25 Uhr ein Bus. Du musst nicht bis 8:45 Uhr warten.",
+            "zh": "你8:11到站后，8:25就有一班车，不必等到8:45。"
+          }
         },
         {
           "text": "8:25 Uhr."

@@ -11,13 +11,24 @@
       "prompt": "Welches Gericht kostet acht Euro?",
       "options": [
         {
-          "text": "Die Tomatensuppe."
+          "text": "Die Tomatensuppe.",
+          "zh": "番茄汤。",
+          "feedback": {
+            "de": "Die Tomatensuppe kostet 5 Euro, nicht 8 Euro.",
+            "zh": "番茄汤卖5欧元，不是8欧元。"
+          }
         },
         {
-          "text": "Das Hähnchen mit Kartoffeln."
+          "text": "Das Hähnchen mit Kartoffeln.",
+          "zh": "鸡肉配土豆。",
+          "feedback": {
+            "de": "Das Hähnchen mit Kartoffeln kostet 10 Euro.",
+            "zh": "鸡肉配土豆卖10欧元。"
+          }
         },
         {
-          "text": "Das Gemüse mit Reis."
+          "text": "Das Gemüse mit Reis.",
+          "zh": "蔬菜配米饭。"
         }
       ],
       "correct": [
@@ -41,7 +52,11 @@
       "options": [
         {
           "text": "Kaffee.",
-          "zh": "咖啡。"
+          "zh": "咖啡。",
+          "feedback": {
+            "de": "Kaffee bestellt der Gast erst später.",
+            "zh": "客人稍后才点咖啡。"
+          }
         },
         {
           "text": "Wasser.",
@@ -49,7 +64,11 @@
         },
         {
           "text": "Tee.",
-          "zh": "茶。"
+          "zh": "茶。",
+          "feedback": {
+            "de": "Tee wird in der Bestellung nicht genannt.",
+            "zh": "点单时没有提到茶。"
+          }
         }
       ],
       "correct": [
@@ -78,13 +97,24 @@
       "prompt": "Wann ist der Tisch für Frau Winter frei?",
       "options": [
         {
-          "text": "Am Freitag ab 18 Uhr."
+          "text": "Am Freitag ab 18 Uhr.",
+          "zh": "星期五18点起。",
+          "feedback": {
+            "de": "Freitag stimmt, aber um 18 Uhr ist das Restaurant noch geschlossen.",
+            "zh": "星期五正确，但18点餐厅还没开门。"
+          }
         },
         {
-          "text": "Am Freitag ab 19 Uhr."
+          "text": "Am Freitag ab 19 Uhr.",
+          "zh": "星期五19点起。"
         },
         {
-          "text": "Am Samstag ab 19 Uhr."
+          "text": "Am Samstag ab 19 Uhr.",
+          "zh": "星期六19点起。",
+          "feedback": {
+            "de": "Der Tisch ist am Freitag reserviert, nicht am Samstag.",
+            "zh": "预订的是星期五，不是星期六。"
+          }
         }
       ],
       "correct": [
@@ -110,10 +140,18 @@
           "text": "9,50 Euro."
         },
         {
-          "text": "12 Euro."
+          "text": "12 Euro.",
+          "feedback": {
+            "de": "Zwölf Euro bezahlt die Freundin, nicht die angesprochene Person.",
+            "zh": "12欧元是对方的女性朋友要付的，不是被询问者要付的。"
+          }
         },
         {
-          "text": "9 Euro."
+          "text": "9 Euro.",
+          "feedback": {
+            "de": "Es sind neun Euro fünfzig, also zusätzlich 50 Cent.",
+            "zh": "应付9欧元50分，即还要加50分。"
+          }
         }
       ],
       "correct": [

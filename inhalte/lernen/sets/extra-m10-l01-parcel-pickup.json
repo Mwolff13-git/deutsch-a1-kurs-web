@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Ja",
-          "zh": "可以"
+          "zh": "可以",
+          "feedback": {
+            "de": "Die Abholzeit beginnt erst am Donnerstag; Dienstag ist zu früh.",
+            "zh": "包裹从星期四才能领取，星期二太早。"
+          }
         },
         {
           "text": "Nein",
@@ -43,7 +47,11 @@
       "options": [
         {
           "text": "Ja",
-          "zh": "可以"
+          "zh": "可以",
+          "feedback": {
+            "de": "Freitag liegt zwar im genannten Zeitraum, ist aber ausdrücklich geschlossen.",
+            "zh": "星期五虽在取件期限内，但当天明确不营业。"
+          }
         },
         {
           "text": "Nein",
@@ -77,7 +85,11 @@
         },
         {
           "text": "Nein",
-          "zh": "不可以"
+          "zh": "不可以",
+          "feedback": {
+            "de": "„Bis einschließlich Samstag“ schließt Samstag ein; innerhalb dieses Zeitraums ist nur Freitag geschlossen.",
+            "zh": "“bis einschließlich Samstag”表示包括星期六，规定的取件时段内只有星期五不营业。"
+          }
         }
       ],
       "correct": [

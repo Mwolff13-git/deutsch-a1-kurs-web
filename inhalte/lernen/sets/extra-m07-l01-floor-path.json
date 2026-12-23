@@ -12,10 +12,18 @@
       "zh": "三条不同的路线，每条都有自己的起点。你到达哪一层？",
       "options": [
         {
-          "text": "Im Erdgeschoss."
+          "text": "Im Erdgeschoss.",
+          "feedback": {
+            "de": "Das Erdgeschoss liegt unter dem ersten Stock; du gehst aber einen Stock nach oben.",
+            "zh": "地面层在地面层上一层（erster Stock）的下方，但你往上走一层。"
+          }
         },
         {
-          "text": "Im ersten Stock."
+          "text": "Im ersten Stock.",
+          "feedback": {
+            "de": "Im ersten Stock startest du. Nach einem Stock nach oben bist du nicht mehr dort.",
+            "zh": "地面层上一层（erster Stock）是起点，往上走一层后就不在这一层了。"
+          }
         },
         {
           "text": "Im zweiten Stock."
@@ -42,10 +50,18 @@
           "text": "Im Erdgeschoss."
         },
         {
-          "text": "Im ersten Stock."
+          "text": "Im ersten Stock.",
+          "feedback": {
+            "de": "Im ersten Stock ist der Start. Du gehst von dort einen Stock hinunter.",
+            "zh": "地面层上一层（erster Stock）是起点，你从这里向下走一层。"
+          }
         },
         {
-          "text": "Im zweiten Stock."
+          "text": "Im zweiten Stock.",
+          "feedback": {
+            "de": "Der zweite Stock liegt höher als der Start; der Weg führt aber nach unten.",
+            "zh": "地面层上两层（zweiter Stock）比起点高，但你的路线是往下走。"
+          }
         }
       ],
       "correct": [
@@ -66,13 +82,21 @@
       "zh": "三条不同的路线，每条都有自己的起点。你到达哪一层？",
       "options": [
         {
-          "text": "Im Erdgeschoss."
+          "text": "Im Erdgeschoss.",
+          "feedback": {
+            "de": "Im Erdgeschoss ist der Start, nicht das Ziel nach dem Aufstieg.",
+            "zh": "地面层是起点，不是往上走一层后的终点。"
+          }
         },
         {
           "text": "Im ersten Stock."
         },
         {
-          "text": "Im zweiten Stock."
+          "text": "Im zweiten Stock.",
+          "feedback": {
+            "de": "Zum zweiten Stock müsstest du vom Erdgeschoss zwei Stockwerke nach oben gehen.",
+            "zh": "从地面层到 zweiter Stock 需要向上走两层，而题中只走一层。"
+          }
         }
       ],
       "correct": [

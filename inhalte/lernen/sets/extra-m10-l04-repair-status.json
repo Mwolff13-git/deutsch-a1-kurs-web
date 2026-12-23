@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Nein, noch nicht.",
-          "zh": "还没修好。"
+          "zh": "还没修好。",
+          "feedback": {
+            "de": "„Noch nicht fertig“ gehört zur Auftragsnummer 63, nicht zu deinem Auftrag 36.",
+            "zh": "“尚未完成”对应订单号 63，不是你的订单 36。"
+          }
         },
         {
           "text": "Ja.",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Das steht hier nicht.",
-          "zh": "这里没写。"
+          "zh": "这里没写。",
+          "feedback": {
+            "de": "Deine Nummer 36 steht ausdrücklich in der Liste mit „fertig“.",
+            "zh": "你的订单号 36 明确列在清单中，状态为“fertig”。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Das steht hier nicht.",
-          "zh": "这里没写。"
+          "zh": "这里没写。",
+          "feedback": {
+            "de": "Deine Auftragsnummer 24 steht in der Liste: Für diesen Auftrag wartet die Werkstatt noch auf ein Teil.",
+            "zh": "清单中明确列出了维修单号 24，并说明该维修单还在等待零件。"
+          }
         },
         {
           "text": "Ja.",
-          "zh": "修好了。"
+          "zh": "修好了。",
+          "feedback": {
+            "de": "„Fertig“ gehört zu Nummer 42, nicht zu deinem Auftrag 24.",
+            "zh": "“已完成”对应订单号 42，而非你的订单 24。"
+          }
         },
         {
           "text": "Nein, noch nicht.",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Nein, noch nicht.",
-          "zh": "还没修好。"
+          "zh": "还没修好。",
+          "feedback": {
+            "de": "„Noch nicht fertig“ gehört zu 56. Deine Nummer ist 57 und kommt nicht vor.",
+            "zh": "“尚未完成”对应 56；你的订单号是 57，清单中没有。"
+          }
         },
         {
           "text": "Ja.",
-          "zh": "修好了。"
+          "zh": "修好了。",
+          "feedback": {
+            "de": "„Fertig“ gehört zu 75. Das sagt nichts über deine Auftragsnummer 57.",
+            "zh": "“已完成”对应 75，不能说明你的订单号 57 的状态。"
+          }
         }
       ],
       "correct": [

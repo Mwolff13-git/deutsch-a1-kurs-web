@@ -11,10 +11,18 @@
       "prompt": "Sie haben nur abends Zeit. Welcher Kurs passt?",
       "options": [
         {
-          "text": "D11 für 48 Euro."
+          "text": "D11 für 48 Euro.",
+          "feedback": {
+            "de": "D11 findet am Vormittag von 9 bis 11 Uhr statt.",
+            "zh": "D11课程在上午9点至11点。"
+          }
         },
         {
-          "text": "D12 für 48 Euro."
+          "text": "D12 für 48 Euro.",
+          "feedback": {
+            "de": "D12 ist der passende Abendkurs, kostet aber 60 Euro.",
+            "zh": "D12是合适的晚间课程，但价格为60欧元。"
+          }
         },
         {
           "text": "D12 für 60 Euro."
@@ -39,7 +47,11 @@
       "options": [
         {
           "text": "In Raum 7.",
-          "zh": "在7号房间。"
+          "zh": "在7号房间。",
+          "feedback": {
+            "de": "Raum 7 ist der spätere Unterrichtsraum, nicht die Anmeldung.",
+            "zh": "7号教室是之后上课的地方，不是报名处。"
+          }
         },
         {
           "text": "In Raum 3.",
@@ -47,7 +59,11 @@
         },
         {
           "text": "In Raum 1.",
-          "zh": "在1号房间。"
+          "zh": "在1号房间。",
+          "feedback": {
+            "de": "Die Anmeldung ist ausdrücklich in Raum 3.",
+            "zh": "报名处明确在3号教室。"
+          }
         }
       ],
       "correct": [
@@ -77,10 +93,18 @@
           "text": "Kostenlos."
         },
         {
-          "text": "Spät."
+          "text": "Spät.",
+          "feedback": {
+            "de": "„Spät“ beschreibt eine späte Uhrzeit, nicht einen Preis von null.",
+            "zh": "“Spät”表示时间晚，不表示价格为零。"
+          }
         },
         {
-          "text": "Besetzt."
+          "text": "Besetzt.",
+          "feedback": {
+            "de": "„Besetzt“ bedeutet, dass ein Platz nicht frei ist; es bedeutet nicht „kostet nichts“.",
+            "zh": "“Besetzt”表示位置已被占用，并非“不花钱”。"
+          }
         }
       ],
       "correct": [
@@ -149,13 +173,24 @@
       "prompt": "Wo ist die Anmeldung?",
       "options": [
         {
-          "text": "In Raum 5."
+          "text": "In Raum 5.",
+          "zh": "在5号房间。",
+          "feedback": {
+            "de": "In Raum 5 ist die Zahlstelle.",
+            "zh": "5号房间是缴费处。"
+          }
         },
         {
-          "text": "Draußen."
+          "text": "Draußen.",
+          "zh": "在室外。",
+          "feedback": {
+            "de": "Draußen findet die Beratung statt, nicht die Anmeldung.",
+            "zh": "室外是咨询地点，不是报名地点。"
+          }
         },
         {
-          "text": "In Raum 3."
+          "text": "In Raum 3.",
+          "zh": "在3号房间。"
         }
       ],
       "correct": [
@@ -181,13 +216,24 @@
       "prompt": "Wo ist die Anmeldung?",
       "options": [
         {
-          "text": "In Raum 12."
+          "text": "In Raum 12.",
+          "zh": "在12号房间。"
         },
         {
-          "text": "Ins Café."
+          "text": "Ins Café.",
+          "zh": "在咖啡馆。",
+          "feedback": {
+            "de": "Im Erdgeschoss ist das Café; die Anmeldung ist im ersten Stock.",
+            "zh": "咖啡馆在底层；报名处在上面一层。"
+          }
         },
         {
-          "text": "In Raum 20."
+          "text": "In Raum 20.",
+          "zh": "在20号房间。",
+          "feedback": {
+            "de": "Für die Anmeldung wird Raum zwölf genannt, nicht Raum zwanzig.",
+            "zh": "报名地点是12号房间，不是20号房间。"
+          }
         }
       ],
       "correct": [
@@ -213,13 +259,21 @@
       "prompt": "Sie können erst nach der Arbeit um 17 Uhr. Welcher Kurs passt?",
       "options": [
         {
-          "text": "Kurs B."
+          "text": "Kurs B.",
+          "feedback": {
+            "de": "Kurs B endet bereits um 15 Uhr.",
+            "zh": "B课程15点已经结束。"
+          }
         },
         {
           "text": "Kurs C."
         },
         {
-          "text": "Kurs A."
+          "text": "Kurs A.",
+          "feedback": {
+            "de": "Kurs A findet von 9 bis 11 Uhr statt, also vor dem Feierabend.",
+            "zh": "A课程在9点至11点，早于下班时间。"
+          }
         }
       ],
       "correct": [

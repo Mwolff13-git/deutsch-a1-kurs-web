@@ -15,7 +15,11 @@
           "text": "16:15"
         },
         {
-          "text": "16:30"
+          "text": "16:30",
+          "feedback": {
+            "de": "16:30 Uhr ist der Filmbeginn, nicht die Treffzeit 15 Minuten davor.",
+            "zh": "16:30 是电影开始时间，不是提前 15 分钟的见面时间。"
+          }
         }
       ],
       "correct": [
@@ -39,7 +43,11 @@
       "zh": "请阅读三个看电影的安排。每次选出见面时间，不是开场时间。",
       "options": [
         {
-          "text": "18:45"
+          "text": "18:45",
+          "feedback": {
+            "de": "18:45 ist der Filmbeginn; die Treffzeit wird ausdrücklich separat angegeben.",
+            "zh": "18:45 是开场时间，见面时间在题中另有说明。"
+          }
         },
         {
           "text": "18:20"
@@ -66,7 +74,11 @@
       "zh": "请阅读三个看电影的安排。每次选出见面时间，不是开场时间。",
       "options": [
         {
-          "text": "15:30"
+          "text": "15:30",
+          "feedback": {
+            "de": "15:30 liegt 20 Minuten nach 15:10; „vorher“ bedeutet früher.",
+            "zh": "15:30 是 15:10 之后 20 分钟，而“vorher”表示之前。"
+          }
         },
         {
           "text": "14:50"

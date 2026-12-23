@@ -82,13 +82,16 @@
       "prompt": "Was müssen Sie vor einem Besuch tun?",
       "options": [
         {
-          "text": "Ihren Ausweis per E-Mail schicken."
+          "text": "Ihren Ausweis per E-Mail schicken.",
+          "zh": "用电子邮件发送您的身份证件。"
         },
         {
-          "text": "Erst um zwölf Uhr kommen."
+          "text": "Erst um zwölf Uhr kommen.",
+          "zh": "十二点才来。"
         },
         {
-          "text": "Anrufen und einen Termin vereinbaren."
+          "text": "Anrufen und einen Termin vereinbaren.",
+          "zh": "打电话预约。"
         }
       ],
       "correct": [
@@ -175,13 +178,24 @@
       "prompt": "Wann ist der vereinbarte Termin?",
       "options": [
         {
-          "text": "Heute um 16 Uhr."
+          "text": "Heute um 16 Uhr.",
+          "zh": "今天16点。",
+          "feedback": {
+            "de": "Heute sind alle Termine voll. Der neue Termin wird für Donnerstag vereinbart.",
+            "zh": "今天的预约已经排满，新预约安排在星期四。"
+          }
         },
         {
-          "text": "Donnerstag um 6 Uhr."
+          "text": "Donnerstag um 6 Uhr.",
+          "zh": "星期四6点。",
+          "feedback": {
+            "de": "„Sechzehn Uhr“ bedeutet 16 Uhr. Sechs Uhr wäre eine andere Uhrzeit.",
+            "zh": "sechzehn Uhr 是16点，sechs Uhr 才是6点，两者不是同一时间。"
+          }
         },
         {
-          "text": "Donnerstag um 16 Uhr."
+          "text": "Donnerstag um 16 Uhr.",
+          "zh": "星期四16点。"
         }
       ],
       "correct": [

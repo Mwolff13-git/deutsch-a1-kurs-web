@@ -17,11 +17,19 @@
         },
         {
           "text": "Das Heft",
-          "zh": "练习本"
+          "zh": "练习本",
+          "feedback": {
+            "de": "Das Heft liegt schon in der Tasche.",
+            "zh": "练习本已经在包里。"
+          }
         },
         {
           "text": "Nichts",
-          "zh": "什么都不用再装"
+          "zh": "什么都不用再装",
+          "feedback": {
+            "de": "Das Buch steht auf der Liste, fehlt aber noch in der Tasche.",
+            "zh": "清单上有书，包里还没有。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "Das Buch",
-          "zh": "课本"
+          "zh": "课本",
+          "feedback": {
+            "de": "Laut Angabe zum Tascheninhalt liegt das Buch bereits darin.",
+            "zh": "包内物品清单显示书已经在包里。"
+          }
         },
         {
           "text": "Das Heft",
@@ -55,7 +67,11 @@
         },
         {
           "text": "Nichts",
-          "zh": "什么都不用再装"
+          "zh": "什么都不用再装",
+          "feedback": {
+            "de": "Das Heft wird benötigt und fehlt noch.",
+            "zh": "练习本是必需物品，包里还没有。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Das Buch",
-          "zh": "课本"
+          "zh": "课本",
+          "feedback": {
+            "de": "Das Buch liegt schon zusammen mit Heft und Stift in der Tasche.",
+            "zh": "书已经与练习本、笔一起放在包里。"
+          }
         },
         {
           "text": "Das Heft",
-          "zh": "练习本"
+          "zh": "练习本",
+          "feedback": {
+            "de": "Das Heft liegt bereits in der Tasche.",
+            "zh": "练习本已经在包里。"
+          }
         },
         {
           "text": "Nichts",

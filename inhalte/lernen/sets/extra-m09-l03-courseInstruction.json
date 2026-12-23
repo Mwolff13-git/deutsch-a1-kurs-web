@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Seite 3, Aufgabe 12",
-          "zh": "第3页第12题"
+          "zh": "第3页第12题",
+          "feedback": {
+            "de": "Seite 12 und Aufgabe 3 wurden vertauscht.",
+            "zh": "第 12 页和第 3 题的位置颠倒了。"
+          }
         },
         {
           "text": "Seite 12, Aufgabe 3",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Seite 12, Aufgabe 12",
-          "zh": "第12页第12题"
+          "zh": "第12页第12题",
+          "feedback": {
+            "de": "Die Seite ist richtig, aber die Aufgabe trägt die Nummer 3.",
+            "zh": "页码正确，但题号是 3。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Seite 12, Aufgabe 3",
-          "zh": "第12页第3题"
+          "zh": "第12页第3题",
+          "feedback": {
+            "de": "In diesem Satz ist 12 die Aufgabennummer und 3 die Seite.",
+            "zh": "这句话中 12 是题号，3 是页码。"
+          }
         },
         {
           "text": "Seite 3, Aufgabe 3",
-          "zh": "第3页第3题"
+          "zh": "第3页第3题",
+          "feedback": {
+            "de": "Die Seite ist richtig, die Aufgabe heißt jedoch Nummer 12.",
+            "zh": "页码正确，但题号是 12。"
+          }
         },
         {
           "text": "Seite 3, Aufgabe 12",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Seite 8, Aufgabe 4",
-          "zh": "第8页第4题"
+          "zh": "第8页第4题",
+          "feedback": {
+            "de": "Aufgabe 4 kommt laut „dann“ erst nach Aufgabe 2.",
+            "zh": "根据“dann”，第 4 题是在第 2 题之后做。"
+          }
         },
         {
           "text": "Seite 2, Aufgabe 8",
-          "zh": "第2页第8题"
+          "zh": "第2页第8题",
+          "feedback": {
+            "de": "Seite 8 ist die Seite; 2 und 4 sind die Aufgabennummern.",
+            "zh": "8 是页码，2 和 4 是题号。"
+          }
         }
       ],
       "correct": [
@@ -115,11 +139,19 @@
       "options": [
         {
           "text": "Seite 14, Aufgabe 2",
-          "zh": "第14页第2题"
+          "zh": "第14页第2题",
+          "feedback": {
+            "de": "„Nicht Aufgabe 2, sondern Aufgabe 5“ schließt Nummer 2 ausdrücklich aus.",
+            "zh": "“nicht Aufgabe 2, sondern Aufgabe 5”明确排除第 2 题。"
+          }
         },
         {
           "text": "Seite 5, Aufgabe 14",
-          "zh": "第5页第14题"
+          "zh": "第5页第14题",
+          "feedback": {
+            "de": "Die Seite ist 14 und die gewünschte Aufgabe ist Nummer 5.",
+            "zh": "正确页码是 14，需要做的是第 5 题。"
+          }
         },
         {
           "text": "Seite 14, Aufgabe 5",

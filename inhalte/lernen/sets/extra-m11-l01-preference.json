@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Lesen",
-          "zh": "读书"
+          "zh": "读书",
+          "feedback": {
+            "de": "Lesen macht die Person gern, aber „lieber“ nennt ausdrücklich das Schwimmen als stärkere Vorliebe.",
+            "zh": "此人喜欢阅读，但“lieber”明确表示更喜欢游泳。"
+          }
         },
         {
           "text": "Schwimmen",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Das sagt die Person nicht.",
-          "zh": "这人没说。"
+          "zh": "这人没说。",
+          "feedback": {
+            "de": "Die Person vergleicht ihre Interessen direkt mit „lieber“.",
+            "zh": "此人使用“lieber”直接比较了喜好。"
+          }
         }
       ],
       "correct": [
@@ -46,11 +54,19 @@
       "options": [
         {
           "text": "Tanzen",
-          "zh": "跳舞"
+          "zh": "跳舞",
+          "feedback": {
+            "de": "Tanzen macht sie gern, aber es gibt keinen Vergleich, welcher Tätigkeit sie den Vorzug gibt.",
+            "zh": "此人喜欢跳舞，但没有说更喜欢哪项活动。"
+          }
         },
         {
           "text": "Musik hören",
-          "zh": "听音乐"
+          "zh": "听音乐",
+          "feedback": {
+            "de": "Musikhören macht sie gern, aber „gern“ allein bedeutet nicht „lieber“.",
+            "zh": "此人喜欢听音乐，但“gern”不等于“lieber”。"
+          }
         },
         {
           "text": "Das sagt die Person nicht.",
@@ -83,11 +99,19 @@
         },
         {
           "text": "Schwimmen",
-          "zh": "游泳"
+          "zh": "游泳",
+          "feedback": {
+            "de": "Schwimmen macht sie gern, Radfahren aber ausdrücklich noch lieber.",
+            "zh": "此人喜欢游泳，但明确说更喜欢骑自行车。"
+          }
         },
         {
           "text": "Das sagt die Person nicht.",
-          "zh": "这人没说。"
+          "zh": "这人没说。",
+          "feedback": {
+            "de": "„Noch lieber“ bezeichnet ausdrücklich die stärkere Vorliebe.",
+            "zh": "“noch lieber”明确说明更偏爱的活动。"
+          }
         }
       ],
       "correct": [

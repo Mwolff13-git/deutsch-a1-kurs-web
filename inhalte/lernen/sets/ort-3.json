@@ -12,13 +12,21 @@
       "zh": "书在哪里？选出正确的德语表达。",
       "options": [
         {
-          "text": "auf den"
+          "text": "auf den",
+          "feedback": {
+            "de": "Bei „Wo?“ beschreibt „liegt“ den Ort. Mit „auf“ steht hier der Dativ, nicht der Akkusativ „den“.",
+            "zh": "“Wo?”问位置，“liegt”描述所在处。这里的“auf”使用第三格 dem，不是第四格 den。"
+          }
         },
         {
           "text": "auf dem"
         },
         {
-          "text": "unter dem"
+          "text": "unter dem",
+          "feedback": {
+            "de": "„Unter dem Tisch“ bedeutet darunter; der Ausgangstext nennt aber die Tischplatte.",
+            "zh": "“unter dem Tisch”是桌子下面，但原文说的是桌面上。"
+          }
         }
       ],
       "correct": [
@@ -41,10 +49,18 @@
       "zh": "我把书放到哪里？选出正确的德语表达。",
       "options": [
         {
-          "text": "hinter den"
+          "text": "hinter den",
+          "feedback": {
+            "de": "„Hinter den Tisch“ bezeichnet das Ziel hinter dem Tisch; das Buch soll auf die Tischplatte.",
+            "zh": "“hinter den Tisch”指放到桌子后面，而题中要放到桌面上。"
+          }
         },
         {
-          "text": "auf dem"
+          "text": "auf dem",
+          "feedback": {
+            "de": "Bei „Wohin?“ ist die Tischplatte das neue Ziel. Der Dativ „auf dem“ beschreibt einen Ort, nicht dieses Ziel.",
+            "zh": "“Wohin?”问新目的地，即桌面。“auf dem”第三格描述位置，不表示这里的目标。"
+          }
         },
         {
           "text": "auf den"
@@ -70,13 +86,21 @@
       "zh": "我把包放到哪里？选出正确的德语表达。",
       "options": [
         {
-          "text": "unter dem"
+          "text": "unter dem",
+          "feedback": {
+            "de": "„Unter dem Tisch“ beschreibt die Lage; beim Stellen an einen neuen Ort ist hier der Akkusativ nötig.",
+            "zh": "“unter dem Tisch”描述位置；把包放到新位置时，这里需要第四格。"
+          }
         },
         {
           "text": "unter den"
         },
         {
-          "text": "über den"
+          "text": "über den",
+          "feedback": {
+            "de": "„Über den Tisch“ bezeichnet ein Ziel oberhalb des Tisches, aber die Tasche soll darunter stehen.",
+            "zh": "“über den Tisch”指桌子上方的目标，但包应放在桌下。"
+          }
         }
       ],
       "correct": [
@@ -99,10 +123,18 @@
       "zh": "这是朝哪个方向移动？",
       "options": [
         {
-          "text": "Nach links."
+          "text": "Nach links.",
+          "feedback": {
+            "de": "Das Buch geht ins untere Regalfach; eine Bewegung nach links wird nicht beschrieben.",
+            "zh": "书要移到下面的格子，没有描述向左移动。"
+          }
         },
         {
-          "text": "Nach oben."
+          "text": "Nach oben.",
+          "feedback": {
+            "de": "Das Zielfach ist niedriger als das Startfach, nicht höher.",
+            "zh": "目标格子低于起始格子，不是更高。"
+          }
         },
         {
           "text": "Nach unten."
@@ -131,10 +163,18 @@
           "text": "Nach oben."
         },
         {
-          "text": "Nach unten."
+          "text": "Nach unten.",
+          "feedback": {
+            "de": "Der erste Stock liegt oberhalb des Erdgeschosses, nicht darunter.",
+            "zh": "地面层上一层（erster Stock）位于地面层上方，不在下方。"
+          }
         },
         {
-          "text": "Nach rechts."
+          "text": "Nach rechts.",
+          "feedback": {
+            "de": "Der Wechsel vom Erdgeschoss zum ersten Stock beschreibt eine Höhenänderung, keine Rechtsbewegung.",
+            "zh": "从底层（Erdgeschoss）到楼上一层（erster Stock）是向上移动，不是向右移动。"
+          }
         }
       ],
       "correct": [
@@ -160,10 +200,18 @@
           "text": "im Park"
         },
         {
-          "text": "in den Park"
+          "text": "in den Park",
+          "feedback": {
+            "de": "„In den Park“ beschreibt den Weg hinein; das Kind ist während des ganzen Wegs bereits innerhalb des Parks.",
+            "zh": "“in den Park”表示进入公园，但孩子一路都已经在公园里面。"
+          }
         },
         {
-          "text": "aus dem Park"
+          "text": "aus dem Park",
+          "feedback": {
+            "de": "„Aus dem Park“ beschreibt das Verlassen; das Kind verlässt den Park laut Beschreibung nicht.",
+            "zh": "“aus dem Park”表示离开公园，但题中孩子没有离开。"
+          }
         }
       ],
       "correct": [

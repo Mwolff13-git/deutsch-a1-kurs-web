@@ -12,13 +12,21 @@
       "zh": "书在哪里？",
       "options": [
         {
-          "text": "Rechts von der Tasse."
+          "text": "Rechts von der Tasse.",
+          "feedback": {
+            "de": "In der Reihe Buch – Tasse – Schlüssel liegt das Buch vor der Tasse auf der linken Seite.",
+            "zh": "在“书—杯子—钥匙”的排列中，书在杯子的左侧。"
+          }
         },
         {
           "text": "Links von der Tasse."
         },
         {
-          "text": "Auf der Tasse."
+          "text": "Auf der Tasse.",
+          "feedback": {
+            "de": "Das Buch und die Tasse liegen in einer Reihe; das Buch ist nicht auf der Tasse.",
+            "zh": "书和杯子在一排，书没有放在杯子上。"
+          }
         }
       ],
       "correct": [
@@ -44,10 +52,18 @@
           "text": "Rechts von der Tasse."
         },
         {
-          "text": "Unter der Tasse."
+          "text": "Unter der Tasse.",
+          "feedback": {
+            "de": "Die Reihe zeigt den Schlüssel seitlich neben der Tasse, nicht darunter.",
+            "zh": "这一排中钥匙在杯子旁边，而非下面。"
+          }
         },
         {
-          "text": "Links von der Tasse."
+          "text": "Links von der Tasse.",
+          "feedback": {
+            "de": "Der Schlüssel steht in der dargestellten Reihe nach der Tasse, also rechts.",
+            "zh": "图示中钥匙排列在杯子之后，即右侧。"
+          }
         }
       ],
       "correct": [
@@ -70,10 +86,18 @@
       "zh": "杯子在哪里？",
       "options": [
         {
-          "text": "Links vom Buch."
+          "text": "Links vom Buch.",
+          "feedback": {
+            "de": "Die Tasse steht rechts vom Buch, nicht links.",
+            "zh": "杯子在书的右边，不在左边。"
+          }
         },
         {
-          "text": "Rechts vom Schlüssel."
+          "text": "Rechts vom Schlüssel.",
+          "feedback": {
+            "de": "Die Tasse steht links vom Schlüssel, nicht rechts.",
+            "zh": "杯子在钥匙的左边，不在右边。"
+          }
         },
         {
           "text": "Zwischen dem Buch und dem Schlüssel."
@@ -99,13 +123,21 @@
       "zh": "玻璃杯在哪里？",
       "options": [
         {
-          "text": "In der Tasse."
+          "text": "In der Tasse.",
+          "feedback": {
+            "de": "Tasse und Glas stehen Seite an Seite; das Glas ist nicht in der Tasse.",
+            "zh": "杯子和玻璃杯并排放着，玻璃杯不在杯子里。"
+          }
         },
         {
           "text": "Neben der Tasse."
         },
         {
-          "text": "Über der Tasse."
+          "text": "Über der Tasse.",
+          "feedback": {
+            "de": "Die Gegenstände stehen Seite an Seite auf dem Schreibtisch, nicht übereinander.",
+            "zh": "两件物品在书桌上并排放置，不是上下关系。"
+          }
         }
       ],
       "correct": [
@@ -128,10 +160,18 @@
       "zh": "药店在哪里？",
       "options": [
         {
-          "text": "Direkt neben dir."
+          "text": "Direkt neben dir.",
+          "feedback": {
+            "de": "Die Apotheke liegt auf der anderen Straßenseite, nicht direkt auf deiner Seite neben dir.",
+            "zh": "药店在街道对面，不是在你同侧的身旁。"
+          }
         },
         {
-          "text": "Hinter dir."
+          "text": "Hinter dir.",
+          "feedback": {
+            "de": "Die Apotheke liegt vor dir auf der anderen Straßenseite, nicht hinter dir.",
+            "zh": "药店在你前方的街道对面，不是在你身后。"
+          }
         },
         {
           "text": "Dir gegenüber."
@@ -160,10 +200,18 @@
           "text": "Die Tasse."
         },
         {
-          "text": "Das Buch."
+          "text": "Das Buch.",
+          "feedback": {
+            "de": "In der gezeigten Reihe Glas – Tasse – Pflanze kommt das Buch gar nicht vor.",
+            "zh": "所示排列为“玻璃杯—杯子—植物”，其中没有书。"
+          }
         },
         {
-          "text": "Der Schlüssel."
+          "text": "Der Schlüssel.",
+          "feedback": {
+            "de": "In der gezeigten Reihe kommt der Schlüssel nicht vor.",
+            "zh": "所示排列中没有钥匙。"
+          }
         }
       ],
       "correct": [

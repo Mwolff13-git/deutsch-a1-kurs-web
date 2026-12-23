@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Das Bad putzen",
-          "zh": "打扫浴室"
+          "zh": "打扫浴室",
+          "feedback": {
+            "de": "Das Bad putzt Nuri morgen selbst; gesucht ist die Bitte an dich für heute.",
+            "zh": "Nuri 明天自己打扫浴室，题目问今天请你做什么。"
+          }
         },
         {
           "text": "Die Tassen waschen",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Die Küche aufräumen",
-          "zh": "收拾厨房"
+          "zh": "收拾厨房",
+          "feedback": {
+            "de": "Die Küche wird in dieser Nachricht nicht erwähnt.",
+            "zh": "这条消息没有提到厨房。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Den Müll rausbringen",
-          "zh": "把垃圾拿出去"
+          "zh": "把垃圾拿出去",
+          "feedback": {
+            "de": "Den Müll sollst du morgen rausbringen, nicht Nuri heute.",
+            "zh": "明天倒垃圾是请你做的，不是 Nuri 今天做的。"
+          }
         },
         {
           "text": "Die Tassen waschen",
-          "zh": "洗杯子"
+          "zh": "洗杯子",
+          "feedback": {
+            "de": "Die Tassen werden in dieser Nachricht nicht erwähnt.",
+            "zh": "这条消息没有提到杯子。"
+          }
         },
         {
           "text": "Die Küche aufräumen",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Das Bad putzen",
-          "zh": "打扫浴室"
+          "zh": "打扫浴室",
+          "feedback": {
+            "de": "Das Bad sollst du heute putzen, nicht Nuri morgen.",
+            "zh": "打扫浴室是请你今天做的，不是 Nuri 明天做的。"
+          }
         },
         {
           "text": "Die Küche aufräumen",
-          "zh": "收拾厨房"
+          "zh": "收拾厨房",
+          "feedback": {
+            "de": "Die Küche wird in der Nachricht nicht erwähnt.",
+            "zh": "这条消息没有提到整理厨房。"
+          }
         }
       ],
       "correct": [

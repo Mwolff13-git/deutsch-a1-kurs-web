@@ -11,13 +11,16 @@
       "prompt": "Was beginnt um Viertel nach acht?",
       "options": [
         {
-          "text": "Deutsch."
+          "text": "Deutsch.",
+          "zh": "德语课。"
         },
         {
-          "text": "Die Pause."
+          "text": "Die Pause.",
+          "zh": "休息。"
         },
         {
-          "text": "Musik."
+          "text": "Musik.",
+          "zh": "音乐课。"
         }
       ],
       "correct": [
@@ -118,10 +121,18 @@
       "prompt": "Wann beginnt der Kurs?",
       "options": [
         {
-          "text": "9:45 Uhr."
+          "text": "9:45 Uhr.",
+          "feedback": {
+            "de": "„Viertel nach neun“ ist 15 Minuten nach neun, nicht 9:45 Uhr.",
+            "zh": "Viertel nach neun 是九点过一刻，即9:15，不是9:45。"
+          }
         },
         {
-          "text": "10:00 Uhr."
+          "text": "10:00 Uhr.",
+          "feedback": {
+            "de": "Um zehn beginnt die erste Pause. Der Kurs beginnt schon um 9:15 Uhr.",
+            "zh": "十点是第一次休息时间，课程早在9:15开始。"
+          }
         },
         {
           "text": "9:15 Uhr."
@@ -153,10 +164,18 @@
           "text": "14:30 Uhr."
         },
         {
-          "text": "15:00 Uhr."
+          "text": "15:00 Uhr.",
+          "feedback": {
+            "de": "Um drei Uhr kommt der zweite Lehrer. Der Kurs beginnt schon um halb drei.",
+            "zh": "三点是第二位老师到达的时间，课程在两点半就开始了。"
+          }
         },
         {
-          "text": "15:30 Uhr."
+          "text": "15:30 Uhr.",
+          "feedback": {
+            "de": "„Halb drei“ bedeutet eine halbe Stunde vor drei, nicht eine halbe Stunde nach drei.",
+            "zh": "halb drei 是差半小时到三点，即两点半，不是三点半。"
+          }
         }
       ],
       "correct": [
@@ -182,13 +201,24 @@
       "prompt": "Was beginnt um Viertel nach acht?",
       "options": [
         {
-          "text": "Das Fußballspiel."
+          "text": "Das Fußballspiel.",
+          "zh": "足球比赛。",
+          "feedback": {
+            "de": "Das Fußballspiel ist erst ab zehn Uhr. Viertel nach acht ist 8:15 Uhr.",
+            "zh": "足球十点才开始。Viertel nach acht 是8:15。"
+          }
         },
         {
-          "text": "Der Schwimmkurs."
+          "text": "Der Schwimmkurs.",
+          "zh": "游泳课。"
         },
         {
-          "text": "Das Frühstück."
+          "text": "Das Frühstück.",
+          "zh": "早餐。",
+          "feedback": {
+            "de": "Das Frühstück beginnt laut Plan ab 9:30 Uhr, nicht um 8:15 Uhr.",
+            "zh": "按时间表，早餐从9:30开始，不是8:15。"
+          }
         }
       ],
       "correct": [

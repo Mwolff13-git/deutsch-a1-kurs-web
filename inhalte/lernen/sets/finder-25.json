@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Bis 16 Uhr.",
-          "zh": "到16点。"
+          "zh": "到16点。",
+          "feedback": {
+            "de": "Die Kasse schließt erst um 17 Uhr; 16 Uhr ist noch innerhalb der Öffnungszeit.",
+            "zh": "售票处17点才关门，16点还在营业时间内。"
+          }
         },
         {
           "text": "Bis 17 Uhr.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Bis 18 Uhr.",
-          "zh": "到18点。"
+          "zh": "到18点。",
+          "feedback": {
+            "de": "18 Uhr ist die Schließzeit des Museums; die Kasse schließt früher.",
+            "zh": "18点是博物馆关门时间，售票处提前关门。"
+          }
         }
       ],
       "correct": [
@@ -44,7 +52,11 @@
       "options": [
         {
           "text": "Um 14:20 Uhr.",
-          "zh": "在14点20分。"
+          "zh": "在14点20分。",
+          "feedback": {
+            "de": "14:20 Uhr ist die frühere Ankunftszeit an der Kasse, nicht der Führungsbeginn.",
+            "zh": "14:20是提前到售票处的时间，不是导览开始时间。"
+          }
         },
         {
           "text": "Um 14:30 Uhr.",
@@ -52,7 +64,11 @@
         },
         {
           "text": "Um 15:00 Uhr.",
-          "zh": "在15点。"
+          "zh": "在15点。",
+          "feedback": {
+            "de": "Die Führung beginnt um 14:30 Uhr, nicht erst um 15 Uhr.",
+            "zh": "导览14:30开始，不是15点才开始。"
+          }
         }
       ],
       "correct": [
@@ -81,13 +97,24 @@
       "prompt": "Was dürfen Besucher in der Ausstellung tun?",
       "options": [
         {
-          "text": "Fotos mit Blitz machen."
+          "text": "Fotos mit Blitz machen.",
+          "zh": "用闪光灯拍照。",
+          "feedback": {
+            "de": "Blitzlicht ist laut Hinweis ausdrücklich nicht erlaubt.",
+            "zh": "通知明确禁止使用闪光灯。"
+          }
         },
         {
-          "text": "Im Ausstellungsraum essen."
+          "text": "Im Ausstellungsraum essen.",
+          "zh": "在展厅里吃东西。",
+          "feedback": {
+            "de": "Essen und Trinken sind nur im Café erlaubt.",
+            "zh": "只允许在咖啡馆吃东西和喝饮料。"
+          }
         },
         {
-          "text": "Fotos ohne Blitz machen."
+          "text": "Fotos ohne Blitz machen.",
+          "zh": "不用闪光灯拍照。"
         }
       ],
       "correct": [
@@ -110,13 +137,24 @@
       "prompt": "Wo trifft sich die Gruppe heute?",
       "options": [
         {
-          "text": "Am Café im Erdgeschoss."
+          "text": "Am Café im Erdgeschoss.",
+          "zh": "在地面层（中国通常叫一楼）的咖啡馆旁。"
         },
         {
-          "text": "Am Haupteingang."
+          "text": "Am Haupteingang.",
+          "zh": "在主入口处。",
+          "feedback": {
+            "de": "Der Haupteingang wird als alter, nicht mehr gültiger Treffpunkt genannt.",
+            "zh": "主入口是已更改的旧集合地点。"
+          }
         },
         {
-          "text": "Im ersten Stock."
+          "text": "Im ersten Stock.",
+          "zh": "在二楼（德国称 1. Stock）。",
+          "feedback": {
+            "de": "Das Café liegt im Erdgeschoss; der erste Stock ist nicht der Treffpunkt.",
+            "zh": "咖啡馆在地面层，不在二楼（德国称 1. Stock）。"
+          }
         }
       ],
       "correct": [

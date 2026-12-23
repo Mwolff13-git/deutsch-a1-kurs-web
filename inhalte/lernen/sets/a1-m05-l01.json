@@ -82,13 +82,16 @@
       "prompt": "Sie möchten 500 Gramm Erdbeeren. Was bezahlen Sie?",
       "options": [
         {
-          "text": "Zwei Euro."
+          "text": "Zwei Euro.",
+          "zh": "2欧元。"
         },
         {
-          "text": "Acht Euro."
+          "text": "Acht Euro.",
+          "zh": "8欧元。"
         },
         {
-          "text": "Vier Euro."
+          "text": "Vier Euro.",
+          "zh": "4欧元。"
         }
       ],
       "correct": [

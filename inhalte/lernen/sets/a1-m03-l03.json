@@ -11,13 +11,16 @@
       "prompt": "Was sollen die Bewohner heute tun?",
       "options": [
         {
-          "text": "Die Maschine auslassen."
+          "text": "Die Maschine auslassen.",
+          "zh": "不使用洗衣机。"
         },
         {
-          "text": "Die Maschine verkaufen."
+          "text": "Die Maschine verkaufen.",
+          "zh": "把洗衣机卖掉。"
         },
         {
-          "text": "Um zehn Wäsche waschen."
+          "text": "Um zehn Wäsche waschen.",
+          "zh": "十点洗衣服。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Was macht Tim jetzt?",
       "options": [
         {
-          "text": "Er putzt das Bad."
+          "text": "Er putzt das Bad.",
+          "zh": "他打扫浴室。"
         },
         {
-          "text": "Er macht die Küche sauber."
+          "text": "Er macht die Küche sauber.",
+          "zh": "他打扫厨房。"
         },
         {
-          "text": "Er bringt den Müll raus."
+          "text": "Er bringt den Müll raus.",
+          "zh": "他出去倒垃圾。"
         }
       ],
       "correct": [
@@ -74,13 +80,16 @@
       "prompt": "Was möchte Ole?",
       "options": [
         {
-          "text": "Die Küche putzen."
+          "text": "Die Küche putzen.",
+          "zh": "打扫厨房。"
         },
         {
-          "text": "Das Fenster schließen."
+          "text": "Das Fenster schließen.",
+          "zh": "关窗。"
         },
         {
-          "text": "Das Zimmer wechseln."
+          "text": "Das Zimmer wechseln.",
+          "zh": "换房间。"
         }
       ],
       "correct": [
@@ -120,13 +129,24 @@
       "prompt": "Was macht die Person jetzt?",
       "options": [
         {
-          "text": "Die Jacke waschen."
+          "text": "Die Jacke waschen.",
+          "zh": "洗外套。",
+          "feedback": {
+            "de": "Die Jacke wird später gewaschen. „Jetzt“ räumt die Person die Küche auf.",
+            "zh": "洗外套是之后的安排。现在正在收拾厨房。"
+          }
         },
         {
-          "text": "Die Küche aufräumen."
+          "text": "Die Küche aufräumen.",
+          "zh": "收拾厨房。"
         },
         {
-          "text": "Den Boden putzen."
+          "text": "Den Boden putzen.",
+          "zh": "清洁地板。",
+          "feedback": {
+            "de": "Der Boden ist schon sauber. Jetzt ist die Küche an der Reihe.",
+            "zh": "地板已经干净了，现在轮到收拾厨房。"
+          }
         }
       ],
       "correct": [
@@ -152,13 +172,24 @@
       "prompt": "Was macht die Person jetzt?",
       "options": [
         {
-          "text": "Müll rausbringen."
+          "text": "Müll rausbringen.",
+          "zh": "出去倒垃圾。",
+          "feedback": {
+            "de": "Bo bringt den Müll erst nach dem Essen hinaus, nicht jetzt.",
+            "zh": "Bo 要等吃完饭才出去倒垃圾，不是现在。"
+          }
         },
         {
-          "text": "Essen."
+          "text": "Essen.",
+          "zh": "吃饭。",
+          "feedback": {
+            "de": "Bo sagt „Ich koche gerade“, also ist das Essen noch nicht die aktuelle Tätigkeit.",
+            "zh": "Bo 说 Ich koche gerade，意思是他正在做饭，现在并不是在吃饭。"
+          }
         },
         {
-          "text": "Kochen."
+          "text": "Kochen.",
+          "zh": "做饭。"
         }
       ],
       "correct": [
@@ -185,13 +216,24 @@
       "prompt": "Was sollen die Bewohner heute tun?",
       "options": [
         {
-          "text": "Den Keller aufräumen."
+          "text": "Den Keller aufräumen.",
+          "zh": "收拾地下室。"
         },
         {
-          "text": "Die Treppe putzen."
+          "text": "Die Treppe putzen.",
+          "zh": "打扫楼梯。",
+          "feedback": {
+            "de": "Die Treppe wird erst morgen geputzt. Heute wird der Keller aufgeräumt.",
+            "zh": "楼梯明天才打扫，今天要收拾地下室。"
+          }
         },
         {
-          "text": "Den Garten gießen."
+          "text": "Den Garten gießen.",
+          "zh": "给花园浇水。",
+          "feedback": {
+            "de": "Gartenarbeit steht nicht in der Hausnachricht. Heute geht es um den Keller.",
+            "zh": "楼栋通知没有提到花园工作，今天的任务是收拾地下室。"
+          }
         }
       ],
       "correct": [

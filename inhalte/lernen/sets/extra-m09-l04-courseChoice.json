@@ -17,11 +17,19 @@
         },
         {
           "text": "Anfängerkurs · morgens um 9 Uhr",
-          "zh": "初级班 · 上午9点"
+          "zh": "初级班 · 上午9点",
+          "feedback": {
+            "de": "Der Kurs ist zwar für Anfänger, findet aber morgens statt.",
+            "zh": "课程虽然适合初学者，却安排在早上。"
+          }
         },
         {
           "text": "Kurs für Fortgeschrittene · abends um 18 Uhr",
-          "zh": "进阶班 · 晚上6点"
+          "zh": "进阶班 · 晚上6点",
+          "feedback": {
+            "de": "Die Abendzeit passt, aber der Kurs ist für Fortgeschrittene statt für Anfänger.",
+            "zh": "晚上的时间合适，但课程针对进阶者而非初学者。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Dienstag · 20 €",
-          "zh": "星期二 · 20欧元"
+          "zh": "星期二 · 20欧元",
+          "feedback": {
+            "de": "Der Wochentag passt, aber 20 € sind nicht kostenlos.",
+            "zh": "星期几符合要求，但价格是 20 欧元，并非免费。"
+          }
         },
         {
           "text": "Mittwoch · 0 €",
-          "zh": "星期三 · 0欧元"
+          "zh": "星期三 · 0欧元",
+          "feedback": {
+            "de": "Der Kurs ist kostenlos, aber du möchtest ihn am Dienstag, nicht am Mittwoch besuchen.",
+            "zh": "课程免费，但你要求星期二，而不是星期三。"
+          }
         },
         {
           "text": "Dienstag · 0 €",
@@ -81,7 +97,11 @@
       "options": [
         {
           "text": "17–19 Uhr",
-          "zh": "17点至19点"
+          "zh": "17点至19点",
+          "feedback": {
+            "de": "17 Uhr ist nicht nach 17 Uhr, sondern genau um 17 Uhr.",
+            "zh": "17 点不是 17 点以后，而是恰好 17 点。"
+          }
         },
         {
           "text": "18–19 Uhr",
@@ -89,7 +109,11 @@
         },
         {
           "text": "18–20 Uhr",
-          "zh": "18点至20点"
+          "zh": "18点至20点",
+          "feedback": {
+            "de": "20 Uhr ist nicht vor 20 Uhr, sondern genau um 20 Uhr.",
+            "zh": "20 点不是 20 点以前，而是恰好 20 点。"
+          }
         }
       ],
       "correct": [

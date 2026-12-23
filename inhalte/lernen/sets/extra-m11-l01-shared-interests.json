@@ -17,11 +17,19 @@
         },
         {
           "text": "Tanzen",
-          "zh": "跳舞"
+          "zh": "跳舞",
+          "feedback": {
+            "de": "Tanzen nennt nur Ben, nicht Mia.",
+            "zh": "只有 Ben 提到喜欢跳舞，Mia 没有提到。"
+          }
         },
         {
           "text": "Schwimmen",
-          "zh": "游泳"
+          "zh": "游泳",
+          "feedback": {
+            "de": "Schwimmen nennt nur Mia, nicht Ben.",
+            "zh": "只有 Mia 提到喜欢游泳，Ben 没有提到。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "Kochen",
-          "zh": "做饭"
+          "zh": "做饭",
+          "feedback": {
+            "de": "Kochen nennt nur Mia, nicht Ben.",
+            "zh": "只有 Mia 提到喜欢做饭，Ben 没有提到。"
+          }
         },
         {
           "text": "Tanzen",
@@ -55,7 +67,11 @@
         },
         {
           "text": "Schwimmen",
-          "zh": "游泳"
+          "zh": "游泳",
+          "feedback": {
+            "de": "Schwimmen nennt nur Ben, nicht Mia.",
+            "zh": "只有 Ben 提到喜欢游泳，Mia 没有提到。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Kochen",
-          "zh": "做饭"
+          "zh": "做饭",
+          "feedback": {
+            "de": "Kochen nennt nur Ben, nicht Mia.",
+            "zh": "只有 Ben 提到喜欢做饭，Mia 没有提到。"
+          }
         },
         {
           "text": "Tanzen",
-          "zh": "跳舞"
+          "zh": "跳舞",
+          "feedback": {
+            "de": "Tanzen nennt nur Mia, nicht Ben.",
+            "zh": "只有 Mia 提到喜欢跳舞，Ben 没有提到。"
+          }
         },
         {
           "text": "Schwimmen",

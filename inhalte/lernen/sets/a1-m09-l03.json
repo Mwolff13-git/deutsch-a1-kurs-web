@@ -11,13 +11,24 @@
       "prompt": "Was sollen die Teilnehmer mitbringen?",
       "options": [
         {
-          "text": "Das Kursbuch."
+          "text": "Das Kursbuch.",
+          "zh": "课本。",
+          "feedback": {
+            "de": "Die Bücher liegen bereits im Raum.",
+            "zh": "书已经放在教室里。"
+          }
         },
         {
-          "text": "Eine Tafel."
+          "text": "Eine Tafel.",
+          "zh": "黑板。",
+          "feedback": {
+            "de": "Die Kursleiterin verlangt ein Heft, keine Tafel.",
+            "zh": "老师要求带练习本，不是黑板。"
+          }
         },
         {
-          "text": "Ein Heft."
+          "text": "Ein Heft.",
+          "zh": "练习本。"
         }
       ],
       "correct": [
@@ -38,13 +49,21 @@
       "prompt": "Welche Seite brauchen alle jetzt?",
       "options": [
         {
-          "text": "Seite 60."
+          "text": "Seite 60.",
+          "feedback": {
+            "de": "Seite 60 ist die Hausaufgabe, nicht die Seite für jetzt.",
+            "zh": "第60页是家庭作业，不是现在要看的页。"
+          }
         },
         {
           "text": "Seite 16."
         },
         {
-          "text": "Seite 6."
+          "text": "Seite 6.",
+          "feedback": {
+            "de": "Die Lehrkraft wiederholt „sechzehn“; das ist 16, nicht 6.",
+            "zh": "老师重复的是“sechzehn”，即16，不是6。"
+          }
         }
       ],
       "correct": [
@@ -76,10 +95,18 @@
           "text": "Können Sie bitte langsamer sprechen?"
         },
         {
-          "text": "Welches Heft gehört Ihnen?"
+          "text": "Welches Heft gehört Ihnen?",
+          "feedback": {
+            "de": "Die Frage nach dem Heft löst das Problem mit dem zu schnellen Sprechen nicht.",
+            "zh": "询问练习本属于谁不能解决说话太快的问题。"
+          }
         },
         {
-          "text": "Wann ist die Pause?"
+          "text": "Wann ist die Pause?",
+          "feedback": {
+            "de": "Die Pause ist nicht das Problem; die sprechende Person soll langsamer sprechen.",
+            "zh": "问题不在休息时间，而在对方说话太快。"
+          }
         }
       ],
       "correct": [
@@ -119,13 +146,21 @@
       "prompt": "Welche Seite sollen alle öffnen?",
       "options": [
         {
-          "text": "Seite 3."
+          "text": "Seite 3.",
+          "feedback": {
+            "de": "„Dreißig“ bedeutet 30, nicht drei.",
+            "zh": "“dreißig”是30，不是3。"
+          }
         },
         {
           "text": "Seite 30."
         },
         {
-          "text": "Seite 13."
+          "text": "Seite 13.",
+          "feedback": {
+            "de": "Seite 13 ist die Hausaufgabe und wird später behandelt.",
+            "zh": "第13页是家庭作业，稍后才处理。"
+          }
         }
       ],
       "correct": [
@@ -151,10 +186,18 @@
       "prompt": "Welche Seite sollen alle öffnen?",
       "options": [
         {
-          "text": "Seite 40."
+          "text": "Seite 40.",
+          "feedback": {
+            "de": "Seite 40 ist die Aufgabe für morgen.",
+            "zh": "第40页是明天的任务。"
+          }
         },
         {
-          "text": "Seite 4."
+          "text": "Seite 4.",
+          "feedback": {
+            "de": "„Vierzehn“ ist 14, nicht vier.",
+            "zh": "“vierzehn”是14，不是4。"
+          }
         },
         {
           "text": "Seite 14."
@@ -183,13 +226,24 @@
       "prompt": "Was sollen die Teilnehmer mitbringen?",
       "options": [
         {
-          "text": "Einen Stift und ein Heft."
+          "text": "Einen Stift und ein Heft.",
+          "zh": "一支笔和一本练习本。"
         },
         {
-          "text": "Das Kursbuch."
+          "text": "Das Kursbuch.",
+          "zh": "课本。",
+          "feedback": {
+            "de": "Das Buch bekommt man im Kursraum.",
+            "zh": "课本在教室领取。"
+          }
         },
         {
-          "text": "Nur Wasser."
+          "text": "Nur Wasser.",
+          "zh": "只带水。",
+          "feedback": {
+            "de": "Ausdrücklich benötigt werden Stift und Heft; Wasser allein reicht nicht.",
+            "zh": "明确要求带笔和练习本；只带水不够。"
+          }
         }
       ],
       "correct": [

@@ -12,13 +12,21 @@
       "zh": "你们在同一个班，明天还会见面。哪句德语回应合适？",
       "options": [
         {
-          "text": "Gut, danke!"
+          "text": "Gut, danke!",
+          "feedback": {
+            "de": "„Gut, danke“ beschreibt, wie es dir geht, nicht wie du heißt.",
+            "zh": "“Gut, danke”回答的是你过得怎么样，不是你的名字。"
+          }
         },
         {
           "text": "Ich heiße Tom."
         },
         {
-          "text": "Bis morgen!"
+          "text": "Bis morgen!",
+          "feedback": {
+            "de": "Mit „Bis morgen“ verabschiedest du dich; die Frage möchte deinen Namen wissen.",
+            "zh": "“Bis morgen”用于告别，这里的问题是问你的名字。"
+          }
         }
       ],
       "correct": [
@@ -42,10 +50,18 @@
       "zh": "你们在同一个班，明天还会见面。哪句德语回应合适？",
       "options": [
         {
-          "text": "Bis morgen!"
+          "text": "Bis morgen!",
+          "feedback": {
+            "de": "„Bis morgen“ passt zum Abschied, nicht zur Frage nach deinem Befinden.",
+            "zh": "“Bis morgen”用于告别，不回答你过得怎么样。"
+          }
         },
         {
-          "text": "Ich heiße Tom."
+          "text": "Ich heiße Tom.",
+          "feedback": {
+            "de": "Dein Name beantwortet „Wie heißt du?“, nicht „Wie geht es dir?“",
+            "zh": "名字回答的是“你叫什么”，而非“你过得怎么样”。"
+          }
         },
         {
           "text": "Gut, danke!"
@@ -75,10 +91,18 @@
           "text": "Bis morgen!"
         },
         {
-          "text": "Gut, danke!"
+          "text": "Gut, danke!",
+          "feedback": {
+            "de": "„Gut, danke“ ist eine Antwort auf die Frage nach deinem Befinden, keine Verabschiedung.",
+            "zh": "“Gut, danke”是在回答对方关于你近况的问候，不是告别语。"
+          }
         },
         {
-          "text": "Ich heiße Tom."
+          "text": "Ich heiße Tom.",
+          "feedback": {
+            "de": "„Ich heiße Tom“ stellt dich vor; die andere Person verabschiedet sich.",
+            "zh": "“Ich heiße Tom”是自我介绍，对方此时是在告别。"
+          }
         }
       ],
       "correct": [

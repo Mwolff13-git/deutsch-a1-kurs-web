@@ -117,13 +117,21 @@
       "prompt": "Welche Nummer wählen Sie für Fragen zum Kurs?",
       "options": [
         {
-          "text": "9."
+          "text": "9.",
+          "feedback": {
+            "de": "Die neun wird in dieser Ansage nicht genannt. Für Fragen zum Kurs sollst du die sieben wählen.",
+            "zh": "广播没有提到9。咨询课程要按7。"
+          }
         },
         {
           "text": "7."
         },
         {
-          "text": "4."
+          "text": "4.",
+          "feedback": {
+            "de": "Die vier ist für Fragen zur Rechnung, nicht zum Kurs.",
+            "zh": "4是咨询账单的号码，不是咨询课程的号码。"
+          }
         }
       ],
       "correct": [
@@ -149,10 +157,18 @@
       "prompt": "Welche Nummer wählen Sie für die Rezeption?",
       "options": [
         {
-          "text": "3."
+          "text": "3.",
+          "feedback": {
+            "de": "Die drei ist für das Restaurant, nicht für die Rezeption.",
+            "zh": "3对应餐厅，不是前台。"
+          }
         },
         {
-          "text": "6."
+          "text": "6.",
+          "feedback": {
+            "de": "Die sechs wird in dieser Ansage nicht genannt. Für die Rezeption ist die zwei angegeben.",
+            "zh": "广播没有提到6，前台的号码是2。"
+          }
         },
         {
           "text": "2."
@@ -184,10 +200,18 @@
           "text": "17."
         },
         {
-          "text": "42."
+          "text": "42.",
+          "feedback": {
+            "de": "Die 42 steht in der Liste für Licht, nicht für Wasser.",
+            "zh": "列表中的42对应照明问题，不是用水问题。"
+          }
         },
         {
-          "text": "50."
+          "text": "50.",
+          "feedback": {
+            "de": "Die 50 ist die Nummer für den Aufzug, nicht für Wasser.",
+            "zh": "50是电梯问题的联系电话，不是用水问题的联系电话。"
+          }
         }
       ],
       "correct": [

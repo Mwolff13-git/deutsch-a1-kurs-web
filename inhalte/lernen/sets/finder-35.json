@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Am Samstag um 12 Uhr.",
-          "zh": "星期六 12点。"
+          "zh": "星期六 12点。",
+          "feedback": {
+            "de": "Am Samstag ist das Fundbüro laut Schild geschlossen.",
+            "zh": "牌子说失物招领处星期六关闭。"
+          }
         },
         {
           "text": "Am Freitag um 12 Uhr.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Am Montag um 17 Uhr.",
-          "zh": "星期一 17点。"
+          "zh": "星期一 17点。",
+          "feedback": {
+            "de": "Montag ist zwar ein Öffnungstag, aber 17 Uhr ist nach der Schließzeit um 16 Uhr.",
+            "zh": "星期一虽然营业，但17点已经超过16点的关门时间。"
+          }
         }
       ],
       "correct": [
@@ -48,11 +56,19 @@
         },
         {
           "text": "Blau.",
-          "zh": "蓝色。"
+          "zh": "蓝色。",
+          "feedback": {
+            "de": "Blau ist die Farbe des gesuchten Schirms; dieser ist nicht im Fundbüro.",
+            "zh": "蓝色是来找的伞的颜色，但招领处没有那把伞。"
+          }
         },
         {
           "text": "Grau.",
-          "zh": "灰色。"
+          "zh": "灰色。",
+          "feedback": {
+            "de": "Grau wird in der Nachricht nicht als Farbe des gefundenen Schirms genannt.",
+            "zh": "消息没有说找到的伞是灰色。"
+          }
         }
       ],
       "correct": [
@@ -82,11 +98,19 @@
       "options": [
         {
           "text": "Den Schlüssel.",
-          "zh": "钥匙。"
+          "zh": "钥匙。",
+          "feedback": {
+            "de": "Der Schlüssel ist bereits im Fundbüro und soll abgeholt werden.",
+            "zh": "钥匙已经在招领处，需要去领取。"
+          }
         },
         {
           "text": "Eine Fahrkarte.",
-          "zh": "一张车票。"
+          "zh": "一张车票。",
+          "feedback": {
+            "de": "Eine Fahrkarte wird in der Abholnachricht nicht verlangt.",
+            "zh": "领取通知没有要求带车票。"
+          }
         },
         {
           "text": "Den Ausweis.",
@@ -113,13 +137,24 @@
       "prompt": "Wo lag der Rucksack?",
       "options": [
         {
-          "text": "Im Bus."
+          "text": "Im Bus.",
+          "zh": "在公交车里。",
+          "feedback": {
+            "de": "Die Nachricht sagt ausdrücklich „nicht im Bus“.",
+            "zh": "消息明确说不是在公交车里找到的。"
+          }
         },
         {
-          "text": "Auf einer Bank vor dem Museum."
+          "text": "Auf einer Bank vor dem Museum.",
+          "zh": "在博物馆前的长椅上。"
         },
         {
-          "text": "Im Museum."
+          "text": "Im Museum.",
+          "zh": "在博物馆里。",
+          "feedback": {
+            "de": "Der Rucksack lag auf einer Bank vor dem Museum, nicht im Gebäude selbst.",
+            "zh": "背包在博物馆前的长椅上，不是在博物馆里面。"
+          }
         }
       ],
       "correct": [

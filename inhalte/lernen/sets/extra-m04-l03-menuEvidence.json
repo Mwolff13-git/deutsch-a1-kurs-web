@@ -17,11 +17,19 @@
         },
         {
           "text": "Nein",
-          "zh": "没有"
+          "zh": "没有",
+          "feedback": {
+            "de": "Das Menü nennt Hähnchen als Zutat; Hähnchen ist Fleisch.",
+            "zh": "菜单列出了鸡肉，鸡肉属于肉类。"
+          }
         },
         {
           "text": "Das steht nicht da",
-          "zh": "菜单上没写"
+          "zh": "菜单上没写",
+          "feedback": {
+            "de": "Hähnchen steht ausdrücklich im Menü, die Information fehlt also nicht.",
+            "zh": "菜单明确写了鸡肉，所以并非没说明。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "Ja",
-          "zh": "有"
+          "zh": "有",
+          "feedback": {
+            "de": "„Ohne Fleisch“ bedeutet ausdrücklich, dass die Nudeln kein Fleisch enthalten.",
+            "zh": "“ohne Fleisch”明确表示面条里没有肉。"
+          }
         },
         {
           "text": "Nein",
@@ -55,7 +67,11 @@
         },
         {
           "text": "Das steht nicht da",
-          "zh": "菜单上没写"
+          "zh": "菜单上没写",
+          "feedback": {
+            "de": "Die Information zu Fleisch steht ausdrücklich dort: „ohne Fleisch“.",
+            "zh": "菜单明确写了“ohne Fleisch”，有无肉的信息并没有缺失。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Ja",
-          "zh": "有"
+          "zh": "有",
+          "feedback": {
+            "de": "Kartoffelsuppe und Brot werden genannt, aber kein Fleisch als Zutat bestätigt.",
+            "zh": "菜单只提及土豆汤和面包，没有确认含肉。"
+          }
         },
         {
           "text": "Nein",
-          "zh": "没有"
+          "zh": "没有",
+          "feedback": {
+            "de": "Das Menü sagt nicht ausdrücklich „ohne Fleisch“. Aus fehlender Angabe folgt nicht, dass kein Fleisch drin ist.",
+            "zh": "菜单没有明确写不含肉；没写肉不等于没有肉。"
+          }
         },
         {
           "text": "Das steht nicht da",

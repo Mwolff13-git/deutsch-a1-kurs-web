@@ -27,7 +27,10 @@ test('every untranslated ordinary task has Chinese guidance, and no translated o
     }
   }
   assert.equal(regular,1709);
-  assert.deepEqual(counts,{choice:243,listen:228,text:39,order:36,self:82});
+  assert.deepEqual(counts,{choice:231,listen:217,text:39,order:36,self:76});
+  const beginner=rows.filter(([entry,set])=>/^a1-m01-l0[1-4]$/.test(set.id));
+  assert.equal(beginner.length,30);
+  assert.ok(beginner.every(([entry,set])=>/\p{Script=Han}/u.test(entry.zh)&&instruction(entry,set)===null));
 });
 
 test('sentence ordering preserves the instructed opener, alternative starts and intended kind of sentence',()=>{
@@ -39,7 +42,8 @@ test('sentence ordering preserves the instructed opener, alternative starts and 
 
 test('different interaction modes receive appropriate actionable Chinese instructions',()=>{
   assert.match(forEntry('finder-08','a1-alltag-r03'),/哪项.*收费/);
-  assert.match(forEntry('a1-m01-l01','m01-l01-read'),/名字/);
+  assert.equal(forEntry('a1-m01-l01','m01-l01-read'),null);
+  assert.match(rows.find(([entry,set])=>set.id==='a1-m01-l01'&&entry.id==='m01-l01-read')[0].zh,/名字/);
   assert.match(forEntry('finder-01','a1-alltag-e04'),/金额.*逗号/);
   assert.match(forEntry('finder-02','a1-alltag-t02'),/时间.*冒号/);
   assert.match(forEntry('finder-03','a1-alltag-w04'),/只填写站台号码/);
@@ -49,7 +53,8 @@ test('different interaction modes receive appropriate actionable Chinese instruc
   assert.match(forEntry('finder-08','a1-alltag-r05'),/过去分词/);
   assert.match(forEntry('finder-41','a1-d-w1-02'),/订票单.*票数.*日期.*邮箱/);
   assert.match(forEntry('finder-41','a1-d-w2-01'),/30 词.*哪天到.*住几晚.*早餐.*称呼和落款/);
-  assert.match(forEntry('a1-m01-l03','m01-l03-review-write-1'),/填入对应栏位/);
+  assert.equal(forEntry('a1-m01-l03','m01-l03-review-write-1'),null);
+  assert.match(rows.find(([entry,set])=>set.id==='a1-m01-l03'&&entry.id==='m01-l03-review-write-1')[0].zh,/分别填写名、姓/);
   assert.match(forEntry('special-m07-l02-room-gap','special-m07-l02-room-gap-1'),/介词和冠词合在一起/);
 });
 

@@ -210,7 +210,8 @@ try{
  const exerciseDirectory="location.hash==='#ueben'&&document.querySelector('a[data-course-link=start][aria-current=location]')&&document.querySelectorAll('.study-list li').length>20";
  await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await call('Page.navigate',{url:home});
- await eventually("document.querySelectorAll('.course-module-grid a').length===6",'all six module doors');
+ await eventually("document.querySelectorAll('.course-module-grid a').length===7",'all seven module doors');
+ assert.deepEqual(await ev("[...document.querySelectorAll('.course-module-grid a')].map(a=>a.getAttribute('href'))"),['#modul/wortschatz','./verben/','./verben/?ansicht=grammatik','./uhr/','#modul/zahlen','#modul/hoeren','#modul/satzbau']);
  assert.equal(await ev("document.documentElement.scrollWidth"),320);
  // Navigation remains legible and keeps its one-row touch targets.
  for(const width of [320,390]){
@@ -274,9 +275,10 @@ try{
  assert.equal(await ev("document.querySelectorAll('.study-resume a').length"),1);
  await tap('.study-resume-action');
  await eventually("location.hash==="+JSON.stringify(resumeHash)+"&&!!document.querySelector('#inhalt h2')",'resume opens real course activity');
- console.log('PASS Chromium 320px: four navigation targets, six module doors, exact resume and local progress.');
- await call('Page.navigate',{url:home+'faehigkeiten-baum.html'});
- await eventually("document.querySelector('#graph > svg').hasAttribute('viewBox')",'graph initialized');
+ console.log('PASS Chromium 320px: four navigation targets, seven module doors, exact resume and local progress.');
+ // This block explicitly exercises the retained legacy map; the default Themen/Lernschritte view has separate browser tests.
+ await call('Page.navigate',{url:home+'faehigkeiten-baum.html?netz-v4=legacy'});
+ await eventually("document.querySelector('#graph > svg').hasAttribute('viewBox')",'legacy graph initialized');
  const layout=await ev(`(() => {
    const q = s => document.querySelector(s).getBoundingClientRect();
    return {y:q('#graph > svg').top, toolbar:q('.zoom-actions').height,
@@ -357,7 +359,7 @@ try{
    }
  }
  console.log('PASS Chromium 320/390px: separate full map title by touch, scoped Escape and focus restoration, bilingual mode/status, original activity route.');
- await call('Page.navigate',{url:home+'faehigkeiten-baum.html#alle-kursinhalte/module-wege'});
+ await call('Page.navigate',{url:home+'faehigkeiten-baum.html?netz-v4=legacy#alle-kursinhalte/module-wege'});
  const catalogGroup='#alle-kursinhalte [data-course-group="unterwegs"]';
  const catalogSet=catalogGroup+' [data-course-set="module-wege"]';
  const catalogQuery=catalogGroup+' input[type="search"]';

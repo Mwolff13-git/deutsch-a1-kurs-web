@@ -1,0 +1,187 @@
+{
+  "id": "module-bestellen",
+  "title": "Bestellen und Zutaten",
+  "zh": "点餐与食材",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "bestellen-word-1",
+      "type": "card",
+      "prompt": "die Zwiebel",
+      "zh": "洋葱",
+      "words": [
+        {
+          "text": "die Zwiebel",
+          "zh": "洋葱",
+          "ipa": "ˈtsviːbl̩"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Sind Zwiebeln in der Suppe?"
+    },
+    {
+      "id": "bestellen-word-2",
+      "type": "card",
+      "prompt": "ohne",
+      "zh": "不加；没有",
+      "words": [
+        {
+          "text": "ohne",
+          "zh": "不加；没有",
+          "ipa": "ˈoːnə"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Für mich ohne Zwiebeln, bitte."
+    },
+    {
+      "id": "bestellen-word-3",
+      "type": "card",
+      "prompt": "die Speisekarte",
+      "zh": "菜单",
+      "words": [
+        {
+          "text": "die Speisekarte",
+          "zh": "菜单",
+          "ipa": "ˈʃpaɪ̯zəˌkaʁtə"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Kann ich bitte die Speisekarte haben?"
+    },
+    {
+      "id": "bestellen-word-4",
+      "type": "card",
+      "prompt": "ein Glas Wasser",
+      "zh": "一杯水",
+      "words": [
+        {
+          "text": "ein Glas Wasser",
+          "zh": "一杯水",
+          "ipa": "aɪ̯n ɡlaːs ˈvasɐ"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich nehme ein Glas Wasser."
+    },
+    {
+      "id": "bestellen-frame",
+      "type": "choice",
+      "prompt": "Du willst einen Salat. Darin sollen keine Zwiebeln sein. Ergänze den Satz.",
+      "zh": "你要一份沙拉，不要放洋葱。请补全句子。",
+      "options": [
+        {
+          "text": "mit"
+        },
+        {
+          "text": "und"
+        },
+        {
+          "text": "ohne"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "bestellen-frame",
+      "skill": "write",
+      "passage": "Einen Salat ___ Zwiebeln, bitte.",
+      "feedback": {
+        "de": "„Ohne Zwiebeln“ heißt: keine Zwiebeln im Salat.",
+        "zh": "「ohne Zwiebeln」表示沙拉里不要放洋葱。"
+      }
+    },
+    {
+      "id": "bestellen-read",
+      "type": "choice",
+      "prompt": "Welche Suppe ist laut Karte ohne Fleisch?",
+      "zh": "根据菜单，哪种汤不含肉？",
+      "options": [
+        {
+          "text": "Die Kürbissuppe.",
+          "zh": "南瓜汤。"
+        },
+        {
+          "text": "Die Kartoffelsuppe.",
+          "zh": "土豆汤。"
+        },
+        {
+          "text": "Keine von beiden.",
+          "zh": "两种都不是。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "module-read",
+      "sourceId": "bestellen-read",
+      "skill": "read",
+      "passage": "Speisekarte: Kartoffelsuppe mit Speck – 5 Euro. Kürbissuppe ohne Fleisch – 6 Euro. Nudeln mit Käse – 8 Euro.",
+      "feedback": {
+        "de": "Auf der Karte steht „Kürbissuppe ohne Fleisch“. Die Kartoffelsuppe enthält Speck.",
+        "zh": "菜单写着南瓜汤不含肉；土豆汤里有培根。"
+      }
+    },
+    {
+      "id": "bestellen-write",
+      "type": "self",
+      "prompt": "Du möchtest Nudeln bestellen, aber keinen Käse essen. Frage, ob Käse drin ist. Bitte danach um Nudeln ohne Käse.",
+      "zh": "你想点面条，但不吃奶酪。先问面条里是否有奶酪，再点一份不加奶酪的面条。",
+      "solution": "Sind die Nudeln mit Käse? Ich hätte sie gern ohne Käse.",
+      "sourceType": "module-write",
+      "examples": [
+        "Sind die Nudeln mit Käse? Ich hätte sie gern ohne Käse.",
+        "Ist Käse in den Nudeln? Einmal Nudeln ohne Käse, bitte."
+      ],
+      "criteriaZh": [
+        "问了有没有奶酪",
+        "点了不加奶酪的面条"
+      ],
+      "sourceId": "bestellen-write",
+      "skill": "write",
+      "criteria": [
+        "Nach Käse gefragt",
+        "Nudeln ohne Käse bestellt"
+      ]
+    },
+    {
+      "id": "bestellen-hear",
+      "type": "listen",
+      "prompt": "Was bestellt die Person jetzt?",
+      "zh": "这位顾客现在点什么？",
+      "options": [
+        {
+          "text": "Nur Kaffee.",
+          "zh": "只有咖啡。"
+        },
+        {
+          "text": "Tomatensuppe und Wasser.",
+          "zh": "番茄汤和水。"
+        },
+        {
+          "text": "Tomatensuppe und Kaffee.",
+          "zh": "番茄汤和咖啡。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/c46974203937d92bb4ae5141f82e660987c2654e290f4e7f67a369b0b3601b35.wav",
+        "slow": "medien/lernen/24f855516d5d801447d31492388a78edfe746bfdc1c0923ab5b4e61c4d5cfb38.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-s02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Person bestellt Tomatensuppe und ein Glas Wasser. Den Kaffee bestellt sie erst später.",
+        "zh": "顾客现在点番茄汤和一杯水，咖啡待会儿再点。"
+      },
+      "transcript": [
+        "Für mich bitte die Tomatensuppe. Dazu nehme ich ein Glas Wasser. Den Kaffee bestelle ich später."
+      ]
+    }
+  ]
+}

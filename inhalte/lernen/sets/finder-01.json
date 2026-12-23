@@ -11,13 +11,24 @@
       "prompt": "Du kaufst etwas für 4 Euro. Wie kannst du bezahlen?",
       "options": [
         {
-          "text": "Mit Karte."
+          "text": "Mit Karte.",
+          "zh": "刷卡支付。",
+          "feedback": {
+            "de": "Mit Karte geht es erst ab 5 Euro; der Einkauf kostet 4 Euro.",
+            "zh": "购物金额是4欧元，5欧元起才能刷卡。"
+          }
         },
         {
-          "text": "Bar."
+          "text": "Bar.",
+          "zh": "现金支付。"
         },
         {
-          "text": "Nur mit einem Gutschein."
+          "text": "Nur mit einem Gutschein.",
+          "zh": "只能用代金券支付。",
+          "feedback": {
+            "de": "Von einem Gutschein steht nichts auf dem Schild. Unter 5 Euro soll man bar zahlen.",
+            "zh": "牌子没有提到代金券，而是要求不到5欧元时用现金支付。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Was soll Mira noch mitbringen?",
       "options": [
         {
-          "text": "Milch."
+          "text": "Milch.",
+          "zh": "牛奶。"
         },
         {
-          "text": "Zwei Brötchen."
+          "text": "Zwei Brötchen.",
+          "zh": "两个小面包。",
+          "feedback": {
+            "de": "Die zwei Brötchen wurden schon gekauft.",
+            "zh": "两个小面包已经买好了。"
+          }
         },
         {
-          "text": "Brot."
+          "text": "Brot.",
+          "zh": "面包。",
+          "feedback": {
+            "de": "Brot wird heute ausdrücklich nicht gebraucht.",
+            "zh": "今天明确不需要面包。"
+          }
         }
       ],
       "correct": [
@@ -76,11 +98,19 @@
       "options": [
         {
           "text": "Um 7 Uhr.",
-          "zh": "在7点。"
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Um 7 Uhr ist das Geschäft noch nicht offen; es öffnet um 8 Uhr.",
+            "zh": "7点还没有营业，商店8点开门。"
+          }
         },
         {
           "text": "Um 13 Uhr.",
-          "zh": "在13点。"
+          "zh": "在13点。",
+          "feedback": {
+            "de": "Um 13 Uhr ist Mittagspause (12 bis 14 Uhr).",
+            "zh": "13点正值午休，休息时间为12点到14点。"
+          }
         },
         {
           "text": "Um 15 Uhr.",

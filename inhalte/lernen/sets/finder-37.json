@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "9 Euro.",
-          "zh": "9欧元。"
+          "zh": "9欧元。",
+          "feedback": {
+            "de": "9 Euro kostet die blaue Wandfarbe.",
+            "zh": "9欧元是蓝色墙面漆的价格。"
+          }
         },
         {
           "text": "12 Euro.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "2 Euro.",
-          "zh": "2欧元。"
+          "zh": "2欧元。",
+          "feedback": {
+            "de": "2 ist die Literzahl der weißen Farbe, nicht ihr Preis.",
+            "zh": "2是白色墙面漆的升数，不是价格。"
+          }
         }
       ],
       "correct": [
@@ -46,10 +54,18 @@
           "text": "In Gang 13."
         },
         {
-          "text": "In Gang 3."
+          "text": "In Gang 3.",
+          "feedback": {
+            "de": "Dreizehn und drei unterscheiden sich; man hört Gang dreizehn.",
+            "zh": "“三”和“十三”不同；录音说的是13号通道。"
+          }
         },
         {
-          "text": "In Gang 30."
+          "text": "In Gang 30.",
+          "feedback": {
+            "de": "Gang 30 ist für die Farbe, nicht für die Pinsel.",
+            "zh": "30号通道放的是油漆，不是刷子。"
+          }
         }
       ],
       "correct": [
@@ -78,10 +94,18 @@
       "prompt": "Wie breit ist das Brett?",
       "options": [
         {
-          "text": "5 Zentimeter."
+          "text": "5 Zentimeter.",
+          "feedback": {
+            "de": "5 Euro ist der Preis des Bretts, nicht die Breite.",
+            "zh": "5欧元是木板价格，不是宽度。"
+          }
         },
         {
-          "text": "80 Zentimeter."
+          "text": "80 Zentimeter.",
+          "feedback": {
+            "de": "80 Zentimeter ist die Länge; gefragt wird nach der Breite.",
+            "zh": "80厘米是长度，问题问的是宽度。"
+          }
         },
         {
           "text": "20 Zentimeter."
@@ -107,13 +131,21 @@
       "prompt": "Wie viele Dosen Farbe kauft die Person?",
       "options": [
         {
-          "text": "Zwei Dosen."
+          "text": "Zwei Dosen.",
+          "feedback": {
+            "de": "Die Person möchte keine zweite Dose.",
+            "zh": "顾客不想再要第二罐。"
+          }
         },
         {
           "text": "Eine Dose."
         },
         {
-          "text": "Drei Dosen."
+          "text": "Drei Dosen.",
+          "feedback": {
+            "de": "Drei ist die Zahl der Pinsel, nicht die Zahl der Farbdosen.",
+            "zh": "3是刷子的数量，不是油漆罐的数量。"
+          }
         }
       ],
       "correct": [

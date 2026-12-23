@@ -17,11 +17,19 @@
         },
         {
           "text": "links",
-          "zh": "左边"
+          "zh": "左边",
+          "feedback": {
+            "de": "Links liegt später die Apotheke. Bis zur Ampel sollst du geradeaus gehen.",
+            "zh": "药店最后在左边；到红绿灯之前应一直直走。"
+          }
         },
         {
           "text": "rechts",
-          "zh": "右边"
+          "zh": "右边",
+          "feedback": {
+            "de": "Rechts biegst du erst an der Ampel ab, nicht vorher.",
+            "zh": "到了红绿灯才右转，并非之前。"
+          }
         }
       ],
       "correct": [
@@ -46,11 +54,19 @@
       "options": [
         {
           "text": "geradeaus",
-          "zh": "直走"
+          "zh": "直走",
+          "feedback": {
+            "de": "Geradeaus führt der Weg nur bis zur Ampel. Dort sollst du abbiegen.",
+            "zh": "直走只到红绿灯为止，到那里需要转弯。"
+          }
         },
         {
           "text": "links",
-          "zh": "左边"
+          "zh": "左边",
+          "feedback": {
+            "de": "Links ist die spätere Lage der Apotheke, nicht die Abbiegerichtung an der Ampel.",
+            "zh": "左边是药店的位置，并不是红绿灯处的转弯方向。"
+          }
         },
         {
           "text": "rechts",
@@ -79,7 +95,11 @@
       "options": [
         {
           "text": "geradeaus",
-          "zh": "直走"
+          "zh": "直走",
+          "feedback": {
+            "de": "„Geradeaus“ beschreibt den Weg bis zur Ampel, nicht die Seite mit der Apotheke.",
+            "zh": "“geradeaus”描述到红绿灯的路线，不是药店所在的一侧。"
+          }
         },
         {
           "text": "links",
@@ -87,7 +107,11 @@
         },
         {
           "text": "rechts",
-          "zh": "右边"
+          "zh": "右边",
+          "feedback": {
+            "de": "Rechts ist die Abbiegerichtung, nicht die Seite der Apotheke.",
+            "zh": "右边是转弯方向，不是药店所在的一侧。"
+          }
         }
       ],
       "correct": [

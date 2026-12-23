@@ -1,0 +1,820 @@
+{
+  "id": "lernweg-tag-17",
+  "title": "Tag 17 · Freizeit und Einladungen",
+  "zh": "休闲、喜好和邀请",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d17-m11-l01-listen-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d17-m11-l01-listen-wort1",
+      "type": "card",
+      "prompt": "schwimmen",
+      "zh": "游泳",
+      "words": [
+        {
+          "text": "schwimmen",
+          "zh": "游泳",
+          "ipa": "ˈʃvɪmən",
+          "audio": {
+            "normal": "medien/lernen/1bd6f692a0231c4076675cdd5a630c62d1707c6c15dd1d9eab1e5b23dd86c18d.wav",
+            "slow": "medien/lernen/cf3ce613fb145559e9b0554651329aaed7224f189814fc597c6175c957066987.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/1bd6f692a0231c4076675cdd5a630c62d1707c6c15dd1d9eab1e5b23dd86c18d.wav",
+        "slow": "medien/lernen/cf3ce613fb145559e9b0554651329aaed7224f189814fc597c6175c957066987.wav"
+      },
+      "ipa": "ˈʃvɪmən",
+      "sourceType": "lernweg-karte",
+      "help": "Im Sommer schwimmen wir oft.",
+      "helpZh": "夏天我们常去游泳。"
+    },
+    {
+      "id": "d17-m11-l01-listen-quiz",
+      "type": "listen",
+      "prompt": "Was macht die Person am Samstag?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "macht",
+          "zh": "做",
+          "ipa": "maxt",
+          "audio": {
+            "normal": "medien/lernen/afbe5798792e256ecf85be7cfbfb3738587709006c1426702c943ad2268fc0f3.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Person",
+          "ipa": "diː",
+          "start": 10
+        },
+        {
+          "text": "Person",
+          "zh": "这个人",
+          "ipa": "pɛʁˈzoːn",
+          "start": 14
+        },
+        {
+          "text": "am",
+          "zh": "在（am Samstag：在星期六）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 21
+        },
+        {
+          "text": "Samstag",
+          "zh": "星期六",
+          "ipa": "ˈzamstaːk",
+          "start": 24
+        }
+      ],
+      "options": [
+        {
+          "text": "Sie schwimmt.",
+          "zh": "去游泳。",
+          "feedback": {
+            "de": "Auf die Frage zum Schwimmen folgt eine Verneinung.",
+            "zh": "关于游泳的问题后面有一个否定回答。"
+          }
+        },
+        {
+          "text": "Sie fährt Rad.",
+          "zh": "骑自行车。"
+        },
+        {
+          "text": "Sie liest zu Hause.",
+          "zh": "在家看书。",
+          "feedback": {
+            "de": "Unterscheide die Antworten für Samstag und Sonntag.",
+            "zh": "区分星期六和星期天的回答。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/a713290e92de4fe32dfc46824146ed93fb813dd055952ab0a7de3c873d6707a3.wav",
+        "slow": "medien/lernen/7e29a5506d8182fe3fc0ef94c047454a1d23df814d57f16995fb16bed3e8eda5.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Am Samstag ist das Schwimmbad geschlossen. Die Person fährt dann Rad. Lesen will sie erst am Sonntag.",
+        "zh": "星期六游泳馆关门，所以这个人星期六去骑车，星期天才看书。"
+      },
+      "transcript": "Gehst du am Samstag wieder schwimmen? Nein, das Bad ist zu. Ich fahre mit Lea Rad. Schön! Und am Sonntag? Da bleibe ich zu Hause und lese."
+    },
+    {
+      "id": "d17-m11-l01-read-wort1",
+      "type": "card",
+      "prompt": "tanzen",
+      "zh": "跳舞",
+      "words": [
+        {
+          "text": "tanzen",
+          "zh": "跳舞",
+          "ipa": "ˈtantsən",
+          "audio": {
+            "normal": "medien/lernen/c4a73edde5299138eebfaf85ffdd27ba470e69f533100b46305fc08e5cea3a0e.wav",
+            "slow": "medien/lernen/6350314dcb47db3573b2561bc60168cb8c4af99fe2966c9373542335730cefca.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c4a73edde5299138eebfaf85ffdd27ba470e69f533100b46305fc08e5cea3a0e.wav",
+        "slow": "medien/lernen/6350314dcb47db3573b2561bc60168cb8c4af99fe2966c9373542335730cefca.wav"
+      },
+      "ipa": "ˈtantsən",
+      "sourceType": "lernweg-karte",
+      "help": "Meine Eltern tanzen gern.",
+      "helpZh": "我父母喜欢跳舞。"
+    },
+    {
+      "id": "d17-m11-l01-read-wort2",
+      "type": "card",
+      "prompt": "Musik hören",
+      "zh": "听音乐",
+      "words": [
+        {
+          "text": "Musik",
+          "zh": "音乐",
+          "ipa": "muːzˈiːk",
+          "start": 0
+        },
+        {
+          "text": "hören",
+          "zh": "听",
+          "ipa": "ˈhøːrən",
+          "audio": {
+            "normal": "medien/lernen/bac6138a73fa05ffd916c1059370ce856a19db5fe14040422156d67bc3424444.wav",
+            "slow": "medien/lernen/9cfd216b09162958d603a6c328868f5cc48dd4ec51227be95d4c0b17f136ab1b.wav"
+          },
+          "start": 6
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/6df9f7c7baef38d13ef19700e825ce446a37a7ff16b6629706fe517c967d25ed.wav",
+        "slow": "medien/lernen/67b36765dbf5f495c568a8bec6ad6e80892acfd9df14b5327d6a10dfd326439b.wav"
+      },
+      "ipa": "muːzˈiːk ˈhøːrən",
+      "sourceType": "lernweg-karte",
+      "help": "Am Abend möchte ich Musik hören.",
+      "helpZh": "我晚上想听音乐。"
+    },
+    {
+      "id": "d17-m11-l01-read-quiz",
+      "type": "choice",
+      "prompt": "Sie möchten zeichnen. Wann gehen Sie hin?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "möchten",
+          "zh": "想要",
+          "ipa": "ˈmœçtn̩",
+          "audio": {
+            "normal": "medien/lernen/942492a80b0e5fd923c0a8b3306c9429ec017132e4e0b6581ba40937886d084a.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "zeichnen",
+          "zh": "画画",
+          "ipa": "ˈt͡saɪ̯çnən",
+          "audio": {
+            "normal": "medien/lernen/2cfa8dc60d1869aaa37144072437187da22049e57bf506214c3c08421dd7ee44.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "gehen",
+          "zh": "去（gehen … hin：去那里）",
+          "ipa": "ˈɡeːən",
+          "audio": {
+            "normal": "medien/lernen/fcffdfe77505ea1b75ca5ec985122a926c0a19ae8c483c2234f5f664ca4219f3.wav"
+          },
+          "start": 27
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 33
+        },
+        {
+          "text": "hin",
+          "zh": "去那里；指向前面提到的地方",
+          "start": 37
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Freitag.",
+          "zh": "星期五。"
+        },
+        {
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
+        },
+        {
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Hobbytreff am Markt • Dienstag: zusammen zeichnen • Mittwoch: Musik hören und tanzen • Freitag: mit dem Rad durch die Stadt. Alle Treffen beginnen um 18 Uhr.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Der Kurs zum Zeichnen findet am Dienstag statt.",
+        "zh": "绘画课安排在星期二。"
+      }
+    },
+    {
+      "id": "d17-m11-l01-review-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d17-m11-l01-review-wort1",
+      "type": "card",
+      "prompt": "gern",
+      "zh": "乐意；喜欢",
+      "words": [
+        {
+          "text": "gern",
+          "zh": "乐意；想要；乐意；喜欢",
+          "ipa": "ɡɛʁn",
+          "audio": {
+            "normal": "medien/lernen/9798b7ed419e534dbe281ee0a87e4424398db3acce1965b1a161dfb0115ad317.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/10dcd60a46bea0448775faa4bff83a3d1778941ab6f186fa526decef2e774b62.wav",
+        "slow": "medien/lernen/efbadd1009035a1f9536cdd5a4b55274c1901f965a18cbe46efefe64c779f93e.wav"
+      },
+      "ipa": "ˈɡɛɾn",
+      "sourceType": "lernweg-karte",
+      "help": "Ich koche gern.",
+      "helpZh": "我喜欢做饭。"
+    },
+    {
+      "id": "d17-m11-l01-review-quiz",
+      "type": "choice",
+      "prompt": "Was mag Eva mehr?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "mag",
+          "zh": "喜欢",
+          "start": 4
+        },
+        {
+          "text": "Eva",
+          "zh": "人名：Eva",
+          "start": 8
+        },
+        {
+          "text": "mehr",
+          "zh": "更；更加（mag … mehr：更喜欢）",
+          "ipa": "meːɐ̯",
+          "start": 12
+        }
+      ],
+      "options": [
+        {
+          "text": "Lesen.",
+          "zh": "看书。"
+        },
+        {
+          "text": "Tanzen.",
+          "zh": "跳舞。"
+        },
+        {
+          "text": "Radfahren.",
+          "zh": "骑自行车。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Eva tanzt gern, aber sie liest lieber.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Lieber“ sagt, was Eva mehr mag. Sie liest lieber.",
+        "zh": "「Lieber」表示更喜欢做哪件事。埃娃更喜欢阅读。"
+      }
+    },
+    {
+      "id": "d17-m11-l03-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d17-m11-l03-listen-wort1",
+      "type": "card",
+      "prompt": "der Film",
+      "zh": "电影",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Film",
+          "zh": "电影",
+          "ipa": "ˈfɪlm",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/b8e6363aecea374e488ae802bf303720cd1dca1b5d5c2a25deeacf86052dac96.wav",
+        "slow": "medien/lernen/5693902d458662fc1bf9728bcfd2887be2ab5e50a7ae6984072208ec2df65378.wav"
+      },
+      "ipa": "dɛɾ ˈfɪlm",
+      "sourceType": "lernweg-karte",
+      "help": "Der Film dauert neunzig Minuten.",
+      "helpZh": "电影长九十分钟。"
+    },
+    {
+      "id": "d17-m11-l03-listen-quiz",
+      "type": "listen",
+      "prompt": "Wann treffen sich die beiden?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "treffen",
+          "zh": "见面（treffen sich：彼此见面）",
+          "ipa": "ˈtʁɛfən",
+          "audio": {
+            "normal": "medien/lernen/a397a6db6f955cca0b8bb80db482c18bbf0727eae2d0930deea81e2ce485d38e.wav",
+            "slow": "medien/lernen/04374ff1af92dd91a4716efafdee6c8985dba3704b928307ecad17a44630e45b.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "sich",
+          "zh": "彼此；与 treffen 连用",
+          "ipa": "zɪç",
+          "audio": {
+            "normal": "medien/lernen/88187c51550236df562a98516d38ee541ab6a42a4b0f215d87d27ab764f3055c.wav"
+          },
+          "start": 13
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 beiden",
+          "ipa": "diː",
+          "start": 18
+        },
+        {
+          "text": "beiden",
+          "zh": "这两个人",
+          "start": 22
+        }
+      ],
+      "options": [
+        {
+          "text": "Um 19 Uhr.",
+          "zh": "19 点。"
+        },
+        {
+          "text": "Um 19:30 Uhr.",
+          "zh": "19 点半。"
+        },
+        {
+          "text": "Um 20 Uhr.",
+          "zh": "20 点。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/2a1c365e10eec5fc11091076862ca485a83774c719d5a6b12b52a05c6f1077f2.wav",
+        "slow": "medien/lernen/1b50f8b4f0138021207c034ae4b8c75ea4322f70a194ba29f8288ce70faf7ddb.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Die beiden treffen sich um 19 Uhr an der Kasse. Der Film beginnt um 19:30 Uhr.",
+        "zh": "两人十九点在售票处见，电影十九点半开始。"
+      },
+      "transcript": "Fängt der Film um halb acht an? Ja, um neunzehn Uhr dreißig. Treffen wir uns um sieben an der Kasse? Super, dann haben wir genug Zeit."
+    },
+    {
+      "id": "d17-m11-l03-read-wort1",
+      "type": "card",
+      "prompt": "das Kino",
+      "zh": "电影院",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Kino",
+          "zh": "电影院",
+          "ipa": "ˈkiːnoː",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav",
+        "slow": "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav"
+      },
+      "ipa": "das ˈkiːnoː",
+      "sourceType": "lernweg-karte",
+      "help": "Das Kino ist neben dem Bahnhof.",
+      "helpZh": "电影院在火车站旁边。"
+    },
+    {
+      "id": "d17-m11-l03-read-wort2",
+      "type": "card",
+      "prompt": "besetzt",
+      "zh": "被占用的",
+      "words": [
+        {
+          "text": "besetzt",
+          "zh": "被占用的",
+          "ipa": "bəzˈɛtst",
+          "audio": {
+            "normal": "medien/lernen/8224997a28d7598c8638c691d8cd9f1c67cce71b4ab1aad015450116239486ec.wav",
+            "slow": "medien/lernen/8cb0733ccfff2025dbeb6bd45d41ad7052c6ce7b961059b0d76b163c3baf0239.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/8224997a28d7598c8638c691d8cd9f1c67cce71b4ab1aad015450116239486ec.wav",
+        "slow": "medien/lernen/8cb0733ccfff2025dbeb6bd45d41ad7052c6ce7b961059b0d76b163c3baf0239.wav"
+      },
+      "ipa": "bəzˈɛtst",
+      "sourceType": "lernweg-karte",
+      "help": "Dieser Platz ist schon besetzt.",
+      "helpZh": "这个座位已经有人了。"
+    },
+    {
+      "id": "d17-m11-l03-read-quiz",
+      "type": "choice",
+      "prompt": "Für welchen Film gibt es keine Karten mehr?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Für",
+          "zh": "针对；这里表示哪部电影的票",
+          "ipa": "fyːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/9b5c46866d8cc518128712b9ebc974ed791b44a4e47e3eaf25ff771ab7b30d6a.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "welchen",
+          "zh": "哪一部（修饰 Film，阳性宾格）",
+          "ipa": "ˈvɛlçən",
+          "start": 4
+        },
+        {
+          "text": "Film",
+          "zh": "电影",
+          "ipa": "fɪlm",
+          "start": 12
+        },
+        {
+          "text": "gibt",
+          "zh": "有（gibt es：有）",
+          "ipa": "ɡiːpt",
+          "start": 17
+        },
+        {
+          "text": "es",
+          "zh": "与 gibt 连用表示存在；不用单独翻译",
+          "ipa": "ɛs",
+          "audio": {
+            "normal": "medien/lernen/cf8d56ebb2408d1c5d741944d2eb79e37ebacb63b596fed0eeaf4f7ea3b3151d.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "keine",
+          "zh": "没有（keine … mehr：不再有）",
+          "ipa": "ˈkaɪ̯nə",
+          "audio": {
+            "normal": "medien/lernen/e75b0b1d4b50101fc18c3fcacf0e950df1bd803b40ea9f96616e1cab5bd636e7.wav"
+          },
+          "start": 25
+        },
+        {
+          "text": "Karten",
+          "zh": "票（复数）",
+          "ipa": "ˈkaʁtən",
+          "start": 31
+        },
+        {
+          "text": "mehr",
+          "zh": "再；与 keine 连用表示不再有",
+          "ipa": "meːɐ̯",
+          "start": 38
+        }
+      ],
+      "options": [
+        {
+          "text": "Für „Ein Tag am Meer“.",
+          "zh": "《海边的一天》。"
+        },
+        {
+          "text": "Für „Im Wald“.",
+          "zh": "《在森林里》。"
+        },
+        {
+          "text": "Für „Das kleine Haus“.",
+          "zh": "《小房子》。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Kino Luna • „Im Wald“ um 17 Uhr: noch fünf Plätze • „Ein Tag am Meer“ um 19 Uhr: alles besetzt • „Das kleine Haus“ um 21 Uhr: noch zwei Plätze.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Für diesen Film sind alle Plätze besetzt. Deshalb gibt es keine Karten mehr.",
+        "zh": "这场电影的座位已经满了，所以没有票了。"
+      }
+    },
+    {
+      "id": "d17-m11-l03-review-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d17-m11-l03-review-wort1",
+      "type": "card",
+      "prompt": "der Platz",
+      "zh": "座位；位置",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Platz",
+          "zh": "座位，名额；座位；位置",
+          "ipa": "ˈplats",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/8e368a7c59f3df87733d74452d21a2d5f37bcfdf6fe8796e83419e9901ec9ade.wav",
+        "slow": "medien/lernen/ed83327a23f1360e1da915f555ad7775ab5aa29e32ecb554ced3c1639f286341.wav"
+      },
+      "ipa": "dɛɾ ˈplats",
+      "sourceType": "lernweg-karte",
+      "help": "Ist der Platz noch frei?",
+      "helpZh": "这个座位还空着吗？"
+    },
+    {
+      "id": "d17-m11-l03-review-quiz",
+      "type": "choice",
+      "prompt": "Was ist hier der Treffpunkt?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "hier",
+          "zh": "这里",
+          "ipa": "hiːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/f66ad2e2561baea2371e3c16fd77197d5f4cec7cd02e2bd4822a281a1579956a.wav"
+          },
+          "start": 8
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Treffpunkt",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 13
+        },
+        {
+          "text": "Treffpunkt",
+          "zh": "集合地点；见面的地方",
+          "start": 17
+        }
+      ],
+      "options": [
+        {
+          "text": "Der Bereich vor dem Kino.",
+          "zh": "电影院前面。"
+        },
+        {
+          "text": "Der Platz im Kinosaal.",
+          "zh": "影厅里。"
+        },
+        {
+          "text": "Das Café.",
+          "zh": "咖啡馆。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Vor dem Kino um 18 Uhr. Bitte warte dort auf mich.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Vor dem Kino“ bezeichnet den Platz vor dem Gebäude, an dem ihr euch treffen wollt.",
+        "zh": "「在电影院前面」指你们约好见面的地方，就在电影院那栋楼前。"
+      }
+    },
+    {
+      "id": "d17-web-write",
+      "type": "self",
+      "prompt": "Lade jemanden ein und nenne eine Alternative.",
+      "zh": "邀请某人，并提出备选活动。",
+      "solution": "Möchtest du ins Kino? Wir können auch spazieren gehen.",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

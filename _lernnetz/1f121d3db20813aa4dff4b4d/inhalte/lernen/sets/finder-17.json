@@ -1,0 +1,234 @@
+{
+  "id": "finder-17",
+  "title": "Handy und Nachrichten",
+  "zh": "手机与消息",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-n01",
+      "type": "choice",
+      "prompt": "Wann soll Lin Nora anrufen?",
+      "options": [
+        {
+          "text": "Um 14 Uhr.",
+          "zh": "在14点。",
+          "feedback": {
+            "de": "14 Uhr war der alte Zeitpunkt; er passt heute nicht.",
+            "zh": "14点是原定时间，今天不合适。"
+          }
+        },
+        {
+          "text": "Um 16 Uhr.",
+          "zh": "在16点。"
+        },
+        {
+          "text": "Um 18 Uhr.",
+          "zh": "在18点。",
+          "feedback": {
+            "de": "18 Uhr wird nicht vorgeschlagen; Nora bittet um 16 Uhr.",
+            "zh": "Nora 没有提议18点，她要求16点打电话。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Eine Änderung im Chat",
+      "titleZh": "聊天里改了时间",
+      "sourceId": "alltag-n01",
+      "skill": "read",
+      "passage": "Hallo Lin! Wir wollten um 14 Uhr telefonieren. Das geht heute nicht. Kannst du mich um 16 Uhr anrufen? Viele Grüße, Nora",
+      "feedback": {
+        "de": "Nora schlägt 16 Uhr vor. Um 14 Uhr kann sie heute nicht telefonieren.",
+        "zh": "Nora 建议十六点打电话，今天十四点不行。"
+      }
+    },
+    {
+      "id": "a1-alltag-n02",
+      "type": "listen",
+      "prompt": "Wann soll die Person Mara zurückrufen?",
+      "options": [
+        {
+          "text": "Heute um 16 Uhr.",
+          "zh": "今天16点。",
+          "feedback": {
+            "de": "Vier Uhr ist das Arbeitsende. Der Rückruf ist erst heute Abend geplant.",
+            "zh": "16点是下班时间，回电话安排在今天晚上。"
+          }
+        },
+        {
+          "text": "Morgen um 19 Uhr.",
+          "zh": "明天19点。",
+          "feedback": {
+            "de": "Sieben Uhr abends stimmt, aber Mara ist morgen nicht da.",
+            "zh": "晚上7点正确，但 Mara 明天不在。"
+          }
+        },
+        {
+          "text": "Heute um 19 Uhr.",
+          "zh": "今天19点。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/03461c219649c797159bc8b5f5ae30d7b55946036504bac7f6a091b4cb1e1a56.wav",
+        "slow": "medien/lernen/841d96542058903ed01b388ad52d818a09a313056597988cb714364e82ad31f5.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wann soll ich zurückrufen?",
+      "titleZh": "什么时候回电话？",
+      "sourceId": "alltag-n02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Sieben Uhr am Abend ist 19 Uhr. Um vier Uhr ist Mara noch bei der Arbeit.",
+        "zh": "晚上七点就是十九点。Mara 四点还在上班。"
+      },
+      "transcript": [
+        "Hallo, hier ist Mara. Ich bin bis vier Uhr bei der Arbeit. Ruf mich bitte heute Abend um sieben Uhr zurück. Morgen bin ich nicht da. Danke!"
+      ]
+    },
+    {
+      "id": "a1-alltag-n03",
+      "type": "choice",
+      "prompt": "Was soll Ben jetzt tun?",
+      "options": [
+        {
+          "text": "Ein Foto schicken.",
+          "zh": "发一张照片。"
+        },
+        {
+          "text": "Sofort anrufen.",
+          "zh": "马上打电话。",
+          "feedback": {
+            "de": "Im Zug kann die Person nicht telefonieren; reden wollen sie später.",
+            "zh": "对方在火车上无法打电话，他们打算之后再聊。"
+          }
+        },
+        {
+          "text": "Eine Karte kaufen.",
+          "zh": "买一张卡。",
+          "feedback": {
+            "de": "Ben soll ein Foto von der Karte schicken, nicht eine neue Karte kaufen.",
+            "zh": "Ben 应该发一张卡片的照片，不是买新卡片。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Foto oder Anruf?",
+      "titleZh": "发照片还是打电话？",
+      "sourceId": "alltag-n03",
+      "skill": "read",
+      "passage": "Hi Ben, hier im Zug kann ich nicht telefonieren. Schick mir bitte ein Foto von der Karte. Den Rest besprechen wir später.",
+      "feedback": {
+        "de": "Ben soll jetzt ein Foto von der Karte schicken. Reden können sie später.",
+        "zh": "Ben 现在应该发一张卡片的照片，之后再聊。"
+      }
+    },
+    {
+      "id": "a1-alltag-n04",
+      "type": "listen",
+      "prompt": "Wie lautet der neue Code?",
+      "options": [
+        {
+          "text": "381",
+          "feedback": {
+            "de": "381 ist ausdrücklich der alte Code.",
+            "zh": "381 明确是旧代码。"
+          }
+        },
+        {
+          "text": "318"
+        },
+        {
+          "text": "813",
+          "feedback": {
+            "de": "Der neue Code beginnt mit drei, dann eins; nicht mit acht.",
+            "zh": "新代码以3、1开头，而不是8。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/b3f992203cd27370ebb22e652ecf19aad062a2c30a3332194414b5e6219233bf.wav",
+        "slow": "medien/lernen/e2153a9ee2a01485b0b9a78beeb5b54280bef0f27eb2059aa48cb6c5d1bf966b.wav"
+      },
+      "sourceType": "finder",
+      "title": "Der Code für die App",
+      "titleZh": "应用的验证码",
+      "sourceId": "alltag-n04",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Drei, eins, acht“ ergibt 318. 381 war der alte Code.",
+        "zh": "drei、eins、acht 依次是 3、1、8，所以新验证码是 318。381 是旧的。"
+      },
+      "transcript": [
+        "Zum Üben: Dein alter Code ist drei, acht, eins. Der neue Code für die App ist drei, eins, acht. Gib bitte den neuen Code ein."
+      ]
+    },
+    {
+      "id": "a1-alltag-n05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich rufe dich heute Abend ___.",
+      "answers": [
+        "an"
+      ],
+      "sourceType": "finder",
+      "title": "Der Anruf am Abend",
+      "titleZh": "晚上的电话",
+      "sourceId": "alltag-n05",
+      "skill": "write",
+      "passage": "Sie wollen Mia am Abend anrufen. Das Verb heißt „anrufen“.",
+      "feedback": {
+        "de": "„Anrufen“ ist trennbar: „Ich rufe dich heute Abend an.“",
+        "zh": "anrufen 是可分动词。在这个句子里，an 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-n06",
+      "type": "order",
+      "prompt": "Bilden Sie eine höfliche Frage. Beginnen Sie mit „Können Sie“.",
+      "options": [
+        {
+          "text": "morgen zurückrufen"
+        },
+        {
+          "text": "mich bitte"
+        },
+        {
+          "text": "Können Sie"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Höflich um einen Rückruf bitten",
+      "titleZh": "礼貌地请人回电",
+      "sourceId": "alltag-n06",
+      "skill": "write",
+      "passage": "Sie sprechen mit Frau Weber. Sie möchten, dass sie Sie morgen zurückruft.",
+      "feedback": {
+        "de": "„Können Sie mich bitte morgen zurückrufen?“ Das Modalverb „Können“ steht am Anfang, „zurückrufen“ am Ende.",
+        "zh": "Können Sie mich bitte morgen zurückrufen?（您明天能给我回个电话吗？）情态动词 Können 在句首，zurückrufen 在句末。"
+      }
+    }
+  ]
+}

@@ -12,10 +12,18 @@
       "zh": "每张明信片都要写清楚：我现在在哪里？天气怎么样？我明天做什么？请选择缺少的那句话。",
       "options": [
         {
-          "text": "Heute gehe ich schwimmen."
+          "text": "Heute gehe ich schwimmen.",
+          "feedback": {
+            "de": "Die Karte braucht einen Plan für morgen; der Satz spricht von heute.",
+            "zh": "明信片缺的是明天的计划，而这句说的是今天。"
+          }
         },
         {
-          "text": "Morgen ist es warm."
+          "text": "Morgen ist es warm.",
+          "feedback": {
+            "de": "Der Satz beschreibt das Wetter morgen. Gesucht ist Leas morgige Aktivität.",
+            "zh": "这句描述明天的天气，但缺的是 Lea 明天做什么。"
+          }
         },
         {
           "text": "Morgen fahre ich mit dem Schiff."
@@ -46,10 +54,18 @@
           "text": "Ich bin in Bonn."
         },
         {
-          "text": "Ich komme aus Bonn."
+          "text": "Ich komme aus Bonn.",
+          "feedback": {
+            "de": "„Ich komme aus Bonn“ nennt die Herkunft, nicht zwingend den aktuellen Ort.",
+            "zh": "“Ich komme aus Bonn”说明来自波恩，不一定表示现在就在波恩。"
+          }
         },
         {
-          "text": "Morgen fahre ich nach Bonn."
+          "text": "Morgen fahre ich nach Bonn.",
+          "feedback": {
+            "de": "„Morgen fahre ich nach Bonn“ beschreibt einen morgigen Plan, nicht den jetzigen Ort.",
+            "zh": "“Morgen fahre ich nach Bonn”说的是明天的行程，不是现在的位置。"
+          }
         }
       ],
       "correct": [
@@ -74,13 +90,21 @@
       "zh": "每张明信片都要写清楚：我现在在哪里？天气怎么样？我明天做什么？请选择缺少的那句话。",
       "options": [
         {
-          "text": "Heute besuche ich Tom."
+          "text": "Heute besuche ich Tom.",
+          "feedback": {
+            "de": "Dieser Satz nennt eine Aktivität heute, nicht das Wetter.",
+            "zh": "这句说明今天做什么，并未描述天气。"
+          }
         },
         {
           "text": "Heute ist es windig."
         },
         {
-          "text": "Der Hafen ist groß."
+          "text": "Der Hafen ist groß.",
+          "feedback": {
+            "de": "Die Größe des Hafens beschreibt kein Wetter.",
+            "zh": "港口的大小不是天气情况。"
+          }
         }
       ],
       "correct": [

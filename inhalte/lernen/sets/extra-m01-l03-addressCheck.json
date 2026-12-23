@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Straße",
-          "zh": "街道"
+          "zh": "街道",
+          "feedback": {
+            "de": "Gartenstraße steht sowohl in der Nachricht als auch im Formular.",
+            "zh": "消息和表格中的街道都写的是 Gartenstraße。"
+          }
         },
         {
           "text": "Hausnummer",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Wohnort",
-          "zh": "城市"
+          "zh": "城市",
+          "feedback": {
+            "de": "Kiel ist in beiden Texten derselbe Wohnort.",
+            "zh": "两个文本中的居住地都是 Kiel。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Hausnummer",
-          "zh": "门牌号"
+          "zh": "门牌号",
+          "feedback": {
+            "de": "Die Hausnummer ist in beiden Texten 5.",
+            "zh": "两个文本中的门牌号都是 5。"
+          }
         },
         {
           "text": "Wohnort",
-          "zh": "城市"
+          "zh": "城市",
+          "feedback": {
+            "de": "Leipzig stimmt in Nachricht und Formular überein.",
+            "zh": "消息和表格中的城市 Leipzig 一致。"
+          }
         },
         {
           "text": "Postleitzahl",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Wohnort",
-          "zh": "城市"
+          "zh": "城市",
+          "feedback": {
+            "de": "Bonn stimmt in beiden Angaben überein.",
+            "zh": "两处填写的居住地 Bonn 一致。"
+          }
         },
         {
           "text": "Hausnummer",
-          "zh": "门牌号"
+          "zh": "门牌号",
+          "feedback": {
+            "de": "Die Hausnummer 8 stimmt mit der Nachricht überein.",
+            "zh": "门牌号 8 与消息一致。"
+          }
         }
       ],
       "correct": [

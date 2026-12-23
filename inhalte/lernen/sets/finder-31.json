@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Am Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Freitag wird nicht als Arbeitstag für die Aushilfe genannt.",
+            "zh": "招聘信息没有说星期五需要临时帮工。"
+          }
         },
         {
           "text": "Am Samstag.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Am Sonntag.",
-          "zh": "星期天。"
+          "zh": "星期天。",
+          "feedback": {
+            "de": "Sonntags ist das Café geschlossen.",
+            "zh": "咖啡馆星期日不营业。"
+          }
         }
       ],
       "correct": [
@@ -48,11 +56,19 @@
         },
         {
           "text": "Um 10:00 Uhr.",
-          "zh": "在10点。"
+          "zh": "在10点。",
+          "feedback": {
+            "de": "Um zehn Uhr hat das Café schon den nächsten Termin.",
+            "zh": "10点已经安排了下一场面谈。"
+          }
         },
         {
           "text": "Um 10:30 Uhr.",
-          "zh": "在10点30分。"
+          "zh": "在10点30分。",
+          "feedback": {
+            "de": "„Halb zehn“ bedeutet 9:30 Uhr, nicht 10:30 Uhr.",
+            "zh": "“halb zehn”表示9:30，不是10:30。"
+          }
         }
       ],
       "correct": [
@@ -81,13 +97,24 @@
       "prompt": "Was soll die Person mitbringen?",
       "options": [
         {
-          "text": "Einen Kalender."
+          "text": "Einen Kalender.",
+          "zh": "一个日历。",
+          "feedback": {
+            "de": "Ein Kalender wird in der Einladung nicht verlangt.",
+            "zh": "邀请中没有要求带日历。"
+          }
         },
         {
-          "text": "Den Lebenslauf."
+          "text": "Den Lebenslauf.",
+          "zh": "个人简历。"
         },
         {
-          "text": "Eine Fahrkarte."
+          "text": "Eine Fahrkarte.",
+          "zh": "一张车票。",
+          "feedback": {
+            "de": "Von einer Fahrkarte steht in der Einladung nichts.",
+            "zh": "邀请中没有提到车票。"
+          }
         }
       ],
       "correct": [
@@ -111,11 +138,19 @@
       "options": [
         {
           "text": "In Raum 13.",
-          "zh": "在13号房间。"
+          "zh": "在13号房间。",
+          "feedback": {
+            "de": "Raum 13 ist der alte Raum, nicht der neue.",
+            "zh": "13号房间是原来的房间，不是新房间。"
+          }
         },
         {
           "text": "In Raum 3.",
-          "zh": "在3号房间。"
+          "zh": "在3号房间。",
+          "feedback": {
+            "de": "Man hört „dreißig“, nicht „drei“.",
+            "zh": "录音说的是30，不是3。"
+          }
         },
         {
           "text": "In Raum 30.",

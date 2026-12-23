@@ -1,0 +1,184 @@
+{
+  "id": "module-lebensmittel",
+  "title": "Lebensmittel und Mengen",
+  "zh": "食品与数量",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "lebensmittel-word-1",
+      "type": "card",
+      "prompt": "der Käse",
+      "zh": "奶酪",
+      "words": [
+        {
+          "text": "der Käse",
+          "zh": "奶酪",
+          "ipa": "ˈkɛːzə"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich kaufe Käse."
+    },
+    {
+      "id": "lebensmittel-word-2",
+      "type": "card",
+      "prompt": "das Brötchen",
+      "zh": "小面包",
+      "words": [
+        {
+          "text": "das Brötchen",
+          "zh": "小面包",
+          "ipa": "ˈbʁøːtçən"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Zwei Brötchen, bitte."
+    },
+    {
+      "id": "lebensmittel-word-3",
+      "type": "card",
+      "prompt": "das Gramm",
+      "zh": "克",
+      "words": [
+        {
+          "text": "das Gramm",
+          "zh": "克",
+          "ipa": "ɡʁam"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich nehme 200 Gramm Käse."
+    },
+    {
+      "id": "lebensmittel-word-4",
+      "type": "card",
+      "prompt": "das Kilo",
+      "zh": "公斤；千克",
+      "words": [
+        {
+          "text": "das Kilo",
+          "zh": "公斤；千克",
+          "ipa": "ˈkiːlo"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ein Kilo sind 1000 Gramm."
+    },
+    {
+      "id": "lebensmittel-frame",
+      "type": "choice",
+      "prompt": "Du möchtest 300 g Käse. Ergänze die Bestellung.",
+      "zh": "你要 300 克奶酪。请补全订单。",
+      "options": [
+        {
+          "text": "Kilo"
+        },
+        {
+          "text": "Gramm"
+        },
+        {
+          "text": "Flaschen"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "lebensmittel-frame",
+      "skill": "write",
+      "passage": "Ich hätte gern 300 ___ Käse.",
+      "feedback": {
+        "de": "„g“ steht für Gramm. 300 g sind weniger als ein Kilo.",
+        "zh": "「g」表示克；300 克不到一公斤。"
+      }
+    },
+    {
+      "id": "lebensmittel-read",
+      "type": "choice",
+      "prompt": "Was kostet eine Schale Erdbeeren?",
+      "zh": "一盒草莓多少钱？",
+      "options": [
+        {
+          "text": "3 Euro.",
+          "zh": "3欧元。"
+        },
+        {
+          "text": "2 Euro.",
+          "zh": "2欧元。"
+        },
+        {
+          "text": "4 Euro.",
+          "zh": "4欧元。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-read",
+      "sourceId": "lebensmittel-read",
+      "skill": "read",
+      "passage": "Obststand: Äpfel 3 Euro pro Kilo. Birnen 4 Euro pro Kilo. Heute: eine Schale Erdbeeren für 2 Euro.",
+      "feedback": {
+        "de": "„Eine Schale Erdbeeren für 2 Euro“ nennt den Preis für die Schale.",
+        "zh": "招牌上写的是一盒草莓 2 欧元。"
+      }
+    },
+    {
+      "id": "lebensmittel-write",
+      "type": "self",
+      "prompt": "Schreib eine Bestellung für ein halbes Kilo Äpfel und drei Birnen. Nenne beide Mengen.",
+      "zh": "请写一句话，买 500 克苹果和三个梨。写明两种商品的数量。",
+      "solution": "Ich hätte gern ein halbes Kilo Äpfel und drei Birnen.",
+      "sourceType": "module-write",
+      "examples": [
+        "Ich hätte gern ein halbes Kilo Äpfel und drei Birnen.",
+        "500 Gramm Äpfel und drei Birnen, bitte."
+      ],
+      "criteriaZh": [
+        "点明要 500 克苹果",
+        "点明要三个梨"
+      ],
+      "sourceId": "lebensmittel-write",
+      "skill": "write",
+      "criteria": [
+        "500 Gramm Äpfel bestellt",
+        "Drei Birnen bestellt"
+      ]
+    },
+    {
+      "id": "lebensmittel-hear",
+      "type": "listen",
+      "prompt": "Wie viel Käse möchte die Person?",
+      "zh": "这位顾客要多少奶酪？",
+      "options": [
+        {
+          "text": "Ein Kilo."
+        },
+        {
+          "text": "Zwei Kilo."
+        },
+        {
+          "text": "200 Gramm."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/b46b12ecd29db7cca2b9486b5648045b3a3cce09a8b097d5f089c6082fe8e0c2.wav",
+        "slow": "medien/lernen/5bde43bfe2f915606529d21182a201b91fae834206cfa4a866fcc0140ddea614.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-aa02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Person sagt „zweihundert Gramm Käse“, ausdrücklich nicht ein ganzes Kilo.",
+        "zh": "顾客要两百克奶酪，特意说明不是一整公斤。"
+      },
+      "transcript": [
+        "Guten Morgen. Ich hätte gern zweihundert Gramm Käse. Nicht ein ganzes Kilo, bitte. Und dazu zwei Brötchen."
+      ]
+    }
+  ]
+}

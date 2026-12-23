@@ -11,13 +11,24 @@
       "prompt": "Wann regnet es am Samstag?",
       "options": [
         {
-          "text": "Vor 10 Uhr."
+          "text": "Vor 10 Uhr.",
+          "zh": "10点之前。",
+          "feedback": {
+            "de": "Am Samstagvormittag ist es sonnig; der Regen beginnt erst ab 14 Uhr.",
+            "zh": "星期六上午晴朗，14点起才下雨。"
+          }
         },
         {
-          "text": "Ab 14 Uhr."
+          "text": "Ab 14 Uhr.",
+          "zh": "14点起。"
         },
         {
-          "text": "Den ganzen Tag."
+          "text": "Den ganzen Tag.",
+          "zh": "一整天。",
+          "feedback": {
+            "de": "Es regnet nicht den ganzen Tag: Am Vormittag scheint die Sonne.",
+            "zh": "不是一整天都下雨，上午是晴天。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Wo trifft sich die Gruppe?",
       "options": [
         {
-          "text": "Vor dem Eingang."
+          "text": "Vor dem Eingang.",
+          "zh": "在入口外。",
+          "feedback": {
+            "de": "„Nicht vor dem Eingang“ schließt den alten Treffpunkt ausdrücklich aus.",
+            "zh": "“nicht vor dem Eingang”明确排除了入口外的旧集合地点。"
+          }
         },
         {
-          "text": "Im Garten."
+          "text": "Im Garten.",
+          "zh": "在花园里。",
+          "feedback": {
+            "de": "Im Garten wird in der Durchsage kein Treffpunkt angekündigt.",
+            "zh": "广播没有说在花园集合。"
+          }
         },
         {
-          "text": "In der Eingangshalle."
+          "text": "In der Eingangshalle.",
+          "zh": "在入口大厅。"
         }
       ],
       "correct": [
@@ -75,13 +97,24 @@
       "prompt": "Was wollen die beiden morgen machen?",
       "options": [
         {
-          "text": "Ins Museum gehen."
+          "text": "Ins Museum gehen.",
+          "zh": "去博物馆。"
         },
         {
-          "text": "Mit dem Rad zum See fahren."
+          "text": "Mit dem Rad zum See fahren.",
+          "zh": "骑自行车去湖边。",
+          "feedback": {
+            "de": "Leila schreibt ausdrücklich, dass sie nicht mit dem Rad zum See fahren.",
+            "zh": "Leila 明确写道，他们不会骑自行车去湖边。"
+          }
         },
         {
-          "text": "Am See schwimmen."
+          "text": "Am See schwimmen.",
+          "zh": "在湖里游泳。",
+          "feedback": {
+            "de": "Die beiden wollen ins Museum; Schwimmen ist nicht geplant.",
+            "zh": "两人想去博物馆，没有安排游泳。"
+          }
         }
       ],
       "correct": [
@@ -105,7 +138,11 @@
       "options": [
         {
           "text": "Um 9:15 Uhr.",
-          "zh": "在9点15分。"
+          "zh": "在9点15分。",
+          "feedback": {
+            "de": "„Viertel vor zehn“ ist 9:45 Uhr, nicht 9:15 Uhr.",
+            "zh": "“Viertel vor zehn”是9:45，不是9:15。"
+          }
         },
         {
           "text": "Um 9:45 Uhr.",
@@ -113,7 +150,11 @@
         },
         {
           "text": "Um 11 Uhr.",
-          "zh": "在11点。"
+          "zh": "在11点。",
+          "feedback": {
+            "de": "Um 11 Uhr fährt der nächste Bus; gefragt ist der erste.",
+            "zh": "11点是下一班车，问题问的是第一班。"
+          }
         }
       ],
       "correct": [

@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Am Dienstag.",
-          "zh": "星期二。"
+          "zh": "星期二。",
+          "feedback": {
+            "de": "Die Wiederöffnung wird für Donnerstag angekündigt, nicht Dienstag.",
+            "zh": "通知说星期四重新营业，不是星期二。"
+          }
         },
         {
           "text": "Am Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Am Mittwoch bleibt die Werkstatt ausdrücklich geschlossen.",
+            "zh": "维修店星期三明确不营业。"
+          }
         },
         {
           "text": "Am Donnerstag.",
@@ -44,7 +52,11 @@
       "options": [
         {
           "text": "15 Euro.",
-          "zh": "15欧元。"
+          "zh": "15欧元。",
+          "feedback": {
+            "de": "Fünfzehn ist die Uhrzeit der Fertigstellung, kein Preis.",
+            "zh": "15指的是修好的时间（15点），而不是价格。"
+          }
         },
         {
           "text": "30 Euro.",
@@ -52,7 +64,11 @@
         },
         {
           "text": "50 Euro.",
-          "zh": "50欧元。"
+          "zh": "50欧元。",
+          "feedback": {
+            "de": "Fünfzig Euro wird nicht als Preis genannt.",
+            "zh": "录音没有说维修费是50欧元。"
+          }
         }
       ],
       "correct": [
@@ -81,13 +97,24 @@
       "prompt": "Was soll Niko mitbringen?",
       "options": [
         {
-          "text": "Den Abholschein."
+          "text": "Den Abholschein.",
+          "zh": "取件凭证。"
         },
         {
-          "text": "Das Fahrrad."
+          "text": "Das Fahrrad.",
+          "zh": "自行车。",
+          "feedback": {
+            "de": "Das Fahrrad ist schon in der Werkstatt und fertig; Niko soll den Abholschein mitbringen.",
+            "zh": "自行车已经在维修店修好，Niko 应该带取件凭证。"
+          }
         },
         {
-          "text": "Einen neuen Reifen."
+          "text": "Einen neuen Reifen.",
+          "zh": "一条新轮胎。",
+          "feedback": {
+            "de": "Ein neuer Reifen wird in der Abholnachricht nicht verlangt.",
+            "zh": "取车通知没有要求带新轮胎。"
+          }
         }
       ],
       "correct": [
@@ -110,13 +137,24 @@
       "prompt": "Wann kann die Person ihr Fahrrad frühestens abholen?",
       "options": [
         {
-          "text": "Heute ab zwölf Uhr."
+          "text": "Heute ab zwölf Uhr.",
+          "zh": "今天12点起。",
+          "feedback": {
+            "de": "Heute kann das Fahrrad noch nicht repariert werden; der Reifen fehlt.",
+            "zh": "轮胎还没到，今天无法修好自行车。"
+          }
         },
         {
-          "text": "Morgen ab zwölf Uhr."
+          "text": "Morgen ab zwölf Uhr.",
+          "zh": "明天12点起。"
         },
         {
-          "text": "Morgen erst ab fünfzehn Uhr."
+          "text": "Morgen erst ab fünfzehn Uhr.",
+          "zh": "明天15点才可以。",
+          "feedback": {
+            "de": "Morgen stimmt, aber fertig ist es schon ab zwölf Uhr, nicht erst ab fünfzehn Uhr.",
+            "zh": "明天正确，但中午12点起就修好了，不是15点才行。"
+          }
         }
       ],
       "correct": [

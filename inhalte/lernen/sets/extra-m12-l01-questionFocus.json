@@ -12,13 +12,21 @@
       "zh": "谁在等？",
       "options": [
         {
-          "text": "Am Bahnhof"
+          "text": "Am Bahnhof",
+          "feedback": {
+            "de": "„Am Bahnhof“ beantwortet die Frage nach dem Ort, nicht nach der Person.",
+            "zh": "“Am Bahnhof”回答地点，不是问人。"
+          }
         },
         {
           "text": "Mia"
         },
         {
-          "text": "Um acht"
+          "text": "Um acht",
+          "feedback": {
+            "de": "„Um acht“ beantwortet die Frage nach der Uhrzeit, nicht nach der Person.",
+            "zh": "“Um acht”回答几点，不是问谁。"
+          }
         }
       ],
       "correct": [
@@ -43,10 +51,18 @@
       "zh": "保罗和安娜在哪里见面？",
       "options": [
         {
-          "text": "Paul und Anna"
+          "text": "Paul und Anna",
+          "feedback": {
+            "de": "Paul und Anna sind die Personen; gefragt ist, wo das Treffen ist.",
+            "zh": "Paul 和 Anna 是人物，题目问见面的地点。"
+          }
         },
         {
-          "text": "Um zehn"
+          "text": "Um zehn",
+          "feedback": {
+            "de": "„Um zehn“ nennt die Uhrzeit, nicht den Ort.",
+            "zh": "“Um zehn”说明时间，不说明地点。"
+          }
         },
         {
           "text": "Im Café"
@@ -77,10 +93,18 @@
           "text": "Um zwölf"
         },
         {
-          "text": "Am Schultor"
+          "text": "Am Schultor",
+          "feedback": {
+            "de": "„Am Schultor“ nennt den Ort, nicht wann Ben dort steht.",
+            "zh": "“Am Schultor”说明地点，不说明 Ben 几点在那里。"
+          }
         },
         {
-          "text": "Ben"
+          "text": "Ben",
+          "feedback": {
+            "de": "Ben ist die Person. Die Frage „Wann?“ richtet sich auf die Zeit.",
+            "zh": "Ben 是人物；“Wann?”问的是时间。"
+          }
         }
       ],
       "correct": [

@@ -11,13 +11,16 @@
       "prompt": "Wie viele Personen besuchen die Oma?",
       "options": [
         {
-          "text": "Drei."
+          "text": "Drei.",
+          "zh": "三人。"
         },
         {
-          "text": "Fünf."
+          "text": "Fünf.",
+          "zh": "五人。"
         },
         {
-          "text": "Vier."
+          "text": "Vier.",
+          "zh": "四人。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Wer ist Milo?",
       "options": [
         {
-          "text": "Der Bruder von Emma."
+          "text": "Der Bruder von Emma.",
+          "zh": "Emma 的兄弟。"
         },
         {
-          "text": "Der Sohn von Emma."
+          "text": "Der Sohn von Emma.",
+          "zh": "Emma 的儿子。"
         },
         {
-          "text": "Der Sohn von Jonas."
+          "text": "Der Sohn von Jonas.",
+          "zh": "Jonas 的儿子。"
         }
       ],
       "correct": [
@@ -74,13 +80,16 @@
       "prompt": "Wer ist Ute für Lina?",
       "options": [
         {
-          "text": "Ihre Schwester."
+          "text": "Ihre Schwester.",
+          "zh": "她的姐妹。"
         },
         {
-          "text": "Ihre Tochter."
+          "text": "Ihre Tochter.",
+          "zh": "她的女儿。"
         },
         {
-          "text": "Ihre Mutter."
+          "text": "Ihre Mutter.",
+          "zh": "她的母亲。"
         }
       ],
       "correct": [
@@ -145,10 +154,18 @@
       "prompt": "Wer ist das Kind?",
       "options": [
         {
-          "text": "Tim."
+          "text": "Tim.",
+          "feedback": {
+            "de": "Tim ist der Vater der sprechenden Person, nicht Amiras Kind.",
+            "zh": "Tim 是说话者的父亲，不是 Amira 的孩子。"
+          }
         },
         {
-          "text": "Amira."
+          "text": "Amira.",
+          "feedback": {
+            "de": "Amira ist die Schwester der sprechenden Person. Ihr Sohn heißt Malik.",
+            "zh": "Amira 是说话者的姐妹，她的儿子叫 Malik。"
+          }
         },
         {
           "text": "Malik."
@@ -180,10 +197,18 @@
           "text": "Jule."
         },
         {
-          "text": "Oskar."
+          "text": "Oskar.",
+          "feedback": {
+            "de": "Oskar ist schon erwachsen. Das Mädchen auf dem Foto heißt Jule.",
+            "zh": "Oskar 已成年，照片中的小女孩叫 Jule。"
+          }
         },
         {
-          "text": "Paula."
+          "text": "Paula.",
+          "feedback": {
+            "de": "Paula ist die Nachbarin; ihre Tochter auf dem Foto heißt Jule.",
+            "zh": "Paula 是邻居，照片中的女孩是她的女儿 Jule。"
+          }
         }
       ],
       "correct": [
@@ -209,13 +234,24 @@
       "prompt": "Wie viele Personen besuchen den Opa?",
       "options": [
         {
-          "text": "Vier."
+          "text": "Vier.",
+          "zh": "四人。",
+          "feedback": {
+            "de": "Der Mann arbeitet und bleibt zu Hause. Rita fährt nur mit ihren beiden Kindern.",
+            "zh": "丈夫要工作，留在家里。Rita 只和两个孩子一起去。"
+          }
         },
         {
-          "text": "Drei."
+          "text": "Drei.",
+          "zh": "三人。"
         },
         {
-          "text": "Zwei."
+          "text": "Zwei.",
+          "zh": "两人。",
+          "feedback": {
+            "de": "Die zwei Kinder kommen mit. Rita selbst besucht den Opa ebenfalls, also sind es drei Personen.",
+            "zh": "两个孩子同行，Rita 自己也去看望爷爷或外公，因此共有三人。"
+          }
         }
       ],
       "correct": [

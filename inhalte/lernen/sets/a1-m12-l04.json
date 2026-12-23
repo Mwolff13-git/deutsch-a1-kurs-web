@@ -11,13 +11,24 @@
       "prompt": "Was machen Sie im zweiten Teil?",
       "options": [
         {
-          "text": "Sie sagen Ihren Wohnort."
+          "text": "Sie sagen Ihren Wohnort.",
+          "zh": "您说出自己的居住地。",
+          "feedback": {
+            "de": "Den Wohnort nennt man im ersten Teil.",
+            "zh": "第一部分才需要说居住地。"
+          }
         },
         {
-          "text": "Sie geben jemandem etwas."
+          "text": "Sie geben jemandem etwas.",
+          "zh": "您给别人一样东西。",
+          "feedback": {
+            "de": "Im zweiten Teil geht es um eine Frage zur Karte; im dritten bittet man jemanden um etwas.",
+            "zh": "第二部分要根据卡片提问；第三部分才向他人提出请求。"
+          }
         },
         {
-          "text": "Sie stellen eine Frage zur Karte."
+          "text": "Sie stellen eine Frage zur Karte.",
+          "zh": "您根据卡片提一个问题。"
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Was buchstabiert Ari?",
       "options": [
         {
-          "text": "Den Familiennamen."
+          "text": "Den Familiennamen.",
+          "zh": "姓氏。",
+          "feedback": {
+            "de": "Voß ist der Familienname; buchstabiert wird Ari.",
+            "zh": "Voß是姓；对方逐个说出的是Ari的字母。"
+          }
         },
         {
-          "text": "Den Vornamen."
+          "text": "Den Vornamen.",
+          "zh": "名字（名）。"
         },
         {
-          "text": "Den Wohnort."
+          "text": "Den Wohnort.",
+          "zh": "居住地。",
+          "feedback": {
+            "de": "Gefragt wird nach der Schreibweise des Vornamens, nicht des Wohnorts.",
+            "zh": "问题是在问名字的拼写，不是居住地。"
+          }
         }
       ],
       "correct": [
@@ -77,10 +99,18 @@
           "text": "Ja, gern. Ich mache es auf."
         },
         {
-          "text": "Mein Name ist Paul."
+          "text": "Mein Name ist Paul.",
+          "feedback": {
+            "de": "Die Bitte betrifft das Öffnen des Fensters und nicht deinen Namen.",
+            "zh": "请求是打开窗户，不是询问你的姓名。"
+          }
         },
         {
-          "text": "Es kostet fünf Euro."
+          "text": "Es kostet fünf Euro.",
+          "feedback": {
+            "de": "Es geht um eine Bitte, das Fenster zu öffnen, nicht um einen Preis.",
+            "zh": "对方请求开窗，不是在询问价格。"
+          }
         }
       ],
       "correct": [
@@ -120,10 +150,18 @@
       "prompt": "Welches Wort buchstabiert die Person?",
       "options": [
         {
-          "text": "Leo."
+          "text": "Leo.",
+          "feedback": {
+            "de": "Leo ist der Vorname; ausdrücklich buchstabiert wird der Nachname.",
+            "zh": "Leo是名；对方明确逐个说出的是姓氏的字母。"
+          }
         },
         {
-          "text": "Köln."
+          "text": "Köln.",
+          "feedback": {
+            "de": "Die Buchstaben K, L, E, I, N bilden „Klein“, nicht Köln.",
+            "zh": "字母K、L、E、I、N组成“Klein”，不是“Köln”。"
+          }
         },
         {
           "text": "Klein."
@@ -155,10 +193,18 @@
           "text": "Emi."
         },
         {
-          "text": "Roth."
+          "text": "Roth.",
+          "feedback": {
+            "de": "Roth ist der Nachname; die Person buchstabiert ihren Vornamen.",
+            "zh": "Roth是姓；对方逐个说出的是自己名字（名）的字母。"
+          }
         },
         {
-          "text": "Ema."
+          "text": "Ema.",
+          "feedback": {
+            "de": "Der letzte Buchstabe ist I, nicht A: E, M, I.",
+            "zh": "最后一个字母是I，不是A：E、M、I。"
+          }
         }
       ],
       "correct": [
@@ -184,13 +230,24 @@
       "prompt": "Was machen Sie im zweiten Teil?",
       "options": [
         {
-          "text": "Um Hilfe bitten."
+          "text": "Um Hilfe bitten.",
+          "zh": "请求帮助。",
+          "feedback": {
+            "de": "Um Hilfe bitten soll man im dritten Teil.",
+            "zh": "第三部分才请求帮助。"
+          }
         },
         {
-          "text": "Fragen und antworten."
+          "text": "Fragen und antworten.",
+          "zh": "提问并回答。"
         },
         {
-          "text": "Sich vorstellen."
+          "text": "Sich vorstellen.",
+          "zh": "自我介绍。",
+          "feedback": {
+            "de": "Sich vorstellen gehört zum ersten Teil.",
+            "zh": "自我介绍属于第一部分。"
+          }
         }
       ],
       "correct": [

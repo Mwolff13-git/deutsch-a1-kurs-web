@@ -159,7 +159,8 @@
           "text": "Jan."
         },
         {
-          "text": "Das sagt die Person nicht."
+          "text": "Das sagt die Person nicht.",
+          "zh": "说话的人没有提到。"
         }
       ],
       "correct": [

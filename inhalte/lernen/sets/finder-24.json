@@ -11,13 +11,24 @@
       "prompt": "Wann ist die Rückfahrt?",
       "options": [
         {
-          "text": "Samstag, 9:15 Uhr."
+          "text": "Samstag, 9:15 Uhr.",
+          "zh": "星期六，9:15。",
+          "feedback": {
+            "de": "Samstag um 9:15 Uhr ist die Hinfahrt, nicht die Rückfahrt.",
+            "zh": "星期六9:15是去程，不是返程。"
+          }
         },
         {
-          "text": "Samstag, 16:45 Uhr."
+          "text": "Samstag, 16:45 Uhr.",
+          "zh": "星期六，16:45。",
+          "feedback": {
+            "de": "16:45 Uhr stimmt für die Rückfahrt, aber sie findet am Sonntag statt.",
+            "zh": "16:45是返程的时间，但日期是星期日。"
+          }
         },
         {
-          "text": "Sonntag, 16:45 Uhr."
+          "text": "Sonntag, 16:45 Uhr.",
+          "zh": "星期日，16:45。"
         }
       ],
       "correct": [
@@ -40,13 +51,21 @@
       "prompt": "Von welchem Gleis fährt der Zug nach Neustadt heute?",
       "options": [
         {
-          "text": "Von Gleis 4."
+          "text": "Von Gleis 4.",
+          "feedback": {
+            "de": "Gleis 4 war das alte Gleis; die Änderung ist Gleis 7.",
+            "zh": "4号站台是原站台，改为7号站台。"
+          }
         },
         {
           "text": "Von Gleis 7."
         },
         {
-          "text": "Von Gleis 10."
+          "text": "Von Gleis 10.",
+          "feedback": {
+            "de": "Zehn gehört zur Abfahrtszeit (10:20 Uhr), nicht zur Gleisnummer.",
+            "zh": "10指发车时间（10:20），不是站台号码。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +94,21 @@
       "prompt": "Wo muss man umsteigen?",
       "options": [
         {
-          "text": "In Westheim."
+          "text": "In Westheim.",
+          "feedback": {
+            "de": "Westheim ist der Abfahrtsort, nicht der Umsteigeort.",
+            "zh": "Westheim 是出发地，不是换乘地。"
+          }
         },
         {
           "text": "In Linden."
         },
         {
-          "text": "In Neustadt."
+          "text": "In Neustadt.",
+          "feedback": {
+            "de": "Neustadt ist das Ziel der Fahrt. Umgestiegen wird vorher in Linden.",
+            "zh": "Neustadt 是目的地，之前要在 Linden 换乘。"
+          }
         }
       ],
       "correct": [
@@ -109,11 +136,19 @@
         },
         {
           "text": "Um 11:00 Uhr.",
-          "zh": "在11点。"
+          "zh": "在11点。",
+          "feedback": {
+            "de": "Elf Uhr ist die ursprüngliche Abfahrtszeit; der Zug hat 15 Minuten Verspätung.",
+            "zh": "11点是原发车时间，列车晚点15分钟。"
+          }
         },
         {
           "text": "Um 11:50 Uhr.",
-          "zh": "在11点50分。"
+          "zh": "在11点50分。",
+          "feedback": {
+            "de": "Fünfzehn Minuten später als 11 Uhr ist 11:15 Uhr, nicht 11:50 Uhr.",
+            "zh": "11点晚15分钟是11:15，不是11:50。"
+          }
         }
       ],
       "correct": [

@@ -11,13 +11,24 @@
       "prompt": "Was macht Ada jetzt?",
       "options": [
         {
-          "text": "Sie arbeitet im Büro."
+          "text": "Sie arbeitet im Büro.",
+          "zh": "她在办公室工作。"
         },
         {
-          "text": "Sie verkauft Kleidung."
+          "text": "Sie verkauft Kleidung.",
+          "zh": "她卖衣服。",
+          "feedback": {
+            "de": "Ada war vorher Verkäuferin. Jetzt arbeitet sie im Büro.",
+            "zh": "Ada以前是售货员，现在在办公室工作。"
+          }
         },
         {
-          "text": "Sie arbeitet als Köchin."
+          "text": "Sie arbeitet als Köchin.",
+          "zh": "她当厨师。",
+          "feedback": {
+            "de": "Ada stellt sich als neue Kollegin im Büro vor.",
+            "zh": "Ada介绍自己是办公室的新同事。"
+          }
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Wo arbeitet Ben im Hotel?",
       "options": [
         {
-          "text": "Im Büro."
+          "text": "Im Büro.",
+          "zh": "在办公室。",
+          "feedback": {
+            "de": "Im Büro arbeitet die andere Person, nicht Ben.",
+            "zh": "在办公室工作的是另一位对话者，不是Ben。"
+          }
         },
         {
-          "text": "In der Küche."
+          "text": "In der Küche.",
+          "zh": "在厨房。"
         },
         {
-          "text": "Am Eingang."
+          "text": "Am Eingang.",
+          "zh": "在入口处。",
+          "feedback": {
+            "de": "Ben sagt, er sei Koch; damit ist die Küche gemeint.",
+            "zh": "Ben说自己是厨师，因此指的是厨房。"
+          }
         }
       ],
       "correct": [
@@ -73,10 +95,18 @@
       "prompt": "Wie stellt sich die Frau vor?",
       "options": [
         {
-          "text": "Ich bin Koch."
+          "text": "Ich bin Koch.",
+          "feedback": {
+            "de": "„Koch“ bezeichnet die männliche Berufsform; die Frau verwendet „Köchin“.",
+            "zh": "“Koch”是男性职业形式；这位女士使用“Köchin”。"
+          }
         },
         {
-          "text": "Ich arbeite als Verkäuferin."
+          "text": "Ich arbeite als Verkäuferin.",
+          "feedback": {
+            "de": "Sie sagt, sie arbeitet in der Küche als Köchin, nicht als Verkäuferin.",
+            "zh": "她说自己是在厨房工作的女厨师，不是女售货员。"
+          }
         },
         {
           "text": "Ich bin Köchin."
@@ -119,13 +149,24 @@
       "prompt": "Wo arbeitet die Person im Hotel?",
       "options": [
         {
-          "text": "In der Küche."
+          "text": "In der Küche.",
+          "zh": "在厨房。",
+          "feedback": {
+            "de": "In der Küche arbeitete die Person früher; jetzt ist sie an der Rezeption.",
+            "zh": "对方以前在厨房工作，现在在前台。"
+          }
         },
         {
-          "text": "Im Restaurant."
+          "text": "Im Restaurant.",
+          "zh": "在餐厅。",
+          "feedback": {
+            "de": "Als aktueller Arbeitsort wird die Rezeption genannt.",
+            "zh": "现在的工作地点明确说是前台。"
+          }
         },
         {
-          "text": "An der Rezeption."
+          "text": "An der Rezeption.",
+          "zh": "在前台。"
         }
       ],
       "correct": [
@@ -151,13 +192,24 @@
       "prompt": "Wo arbeitet die Person im Hotel?",
       "options": [
         {
-          "text": "Im Restaurant."
+          "text": "Im Restaurant.",
+          "zh": "在餐厅。"
         },
         {
-          "text": "In den Zimmern."
+          "text": "In den Zimmern.",
+          "zh": "在客房。",
+          "feedback": {
+            "de": "In den Zimmern arbeitet die Schwester, nicht die sprechende Person.",
+            "zh": "在客房工作的是妹妹或姐姐，不是说话者。"
+          }
         },
         {
-          "text": "An der Rezeption."
+          "text": "An der Rezeption.",
+          "zh": "在前台。",
+          "feedback": {
+            "de": "Die sprechende Person arbeitet unten im Restaurant.",
+            "zh": "说话者在楼下的餐厅工作。"
+          }
         }
       ],
       "correct": [
@@ -183,13 +235,24 @@
       "prompt": "Was macht Rami jetzt?",
       "options": [
         {
-          "text": "Er kocht."
+          "text": "Er kocht.",
+          "zh": "他在做饭。",
+          "feedback": {
+            "de": "Rami arbeitet im Büro; er beantwortet gerade eine E-Mail.",
+            "zh": "Rami在办公室工作，正在回复电子邮件。"
+          }
         },
         {
-          "text": "Er schreibt eine Antwort."
+          "text": "Er schreibt eine Antwort.",
+          "zh": "他在写回复。"
         },
         {
-          "text": "Er macht Pause."
+          "text": "Er macht Pause.",
+          "zh": "他在休息。",
+          "feedback": {
+            "de": "Die Pause ist erst um 13 Uhr.",
+            "zh": "休息时间在13点才开始。"
+          }
         }
       ],
       "correct": [

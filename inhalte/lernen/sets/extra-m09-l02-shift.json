@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Mia macht Pause.",
-          "zh": "米娅在休息。"
+          "zh": "米娅在休息。",
+          "feedback": {
+            "de": "11:45 liegt vor dem Pausenbeginn um 12 Uhr.",
+            "zh": "11:45 在 12 点休息开始之前。"
+          }
         },
         {
           "text": "Mia arbeitet.",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Mia hat Feierabend.",
-          "zh": "米娅下班了。"
+          "zh": "米娅下班了。",
+          "feedback": {
+            "de": "Die Schicht endet erst um 16 Uhr, also noch nicht um 11:45.",
+            "zh": "工作到 16 点才结束，不是 11:45。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Mia hat Feierabend.",
-          "zh": "米娅下班了。"
+          "zh": "米娅下班了。",
+          "feedback": {
+            "de": "Die Schicht endet erst um 16 Uhr. 12:15 liegt noch davor.",
+            "zh": "工作到 16 点才结束，12:15 尚未下班。"
+          }
         },
         {
           "text": "Mia arbeitet.",
-          "zh": "米娅在工作。"
+          "zh": "米娅在工作。",
+          "feedback": {
+            "de": "12:15 liegt in der angegebenen Pause zwischen 12 und 12:30.",
+            "zh": "12:15 在 12 点至 12:30 的休息时段内。"
+          }
         },
         {
           "text": "Mia macht Pause.",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Mia macht Pause.",
-          "zh": "米娅在休息。"
+          "zh": "米娅在休息。",
+          "feedback": {
+            "de": "Die Pause dauert von 12 bis 12:30; um 16:15 ist sie längst vorbei.",
+            "zh": "休息在 12 点到 12:30，16:15 时早已结束。"
+          }
         },
         {
           "text": "Mia arbeitet.",
-          "zh": "米娅在工作。"
+          "zh": "米娅在工作。",
+          "feedback": {
+            "de": "16:15 liegt nach dem Schichtende um 16 Uhr.",
+            "zh": "16:15 已过 16 点的下班时间。"
+          }
         }
       ],
       "correct": [

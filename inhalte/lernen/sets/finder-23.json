@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "22 Euro.",
-          "zh": "22欧元。"
+          "zh": "22欧元。",
+          "feedback": {
+            "de": "22 Euro kostet nur das Schneiden, ohne Waschen.",
+            "zh": "22欧元只是剪发的价格，不包括洗头。"
+          }
         },
         {
           "text": "29 Euro.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "37 Euro.",
-          "zh": "37欧元。"
+          "zh": "37欧元。",
+          "feedback": {
+            "de": "37 Euro schließt auch Föhnen ein; gefragt ist ausdrücklich ohne Föhnen.",
+            "zh": "37欧元还包括吹干头发，但问题明确问不含吹干的价格。"
+          }
         }
       ],
       "correct": [
@@ -43,13 +51,24 @@
       "prompt": "Wann kann die Person stattdessen kommen?",
       "options": [
         {
-          "text": "Heute um 14 Uhr."
+          "text": "Heute um 14 Uhr.",
+          "zh": "今天14点。",
+          "feedback": {
+            "de": "Heute um 14 Uhr geht ausdrücklich nicht; der Termin soll verschoben werden.",
+            "zh": "今天14点明确不行，需要改时间。"
+          }
         },
         {
-          "text": "Morgen um 16 Uhr."
+          "text": "Morgen um 16 Uhr.",
+          "zh": "明天16点。",
+          "feedback": {
+            "de": "Morgen ist der Salon geschlossen.",
+            "zh": "明天理发店不营业。"
+          }
         },
         {
-          "text": "Heute um 16 Uhr."
+          "text": "Heute um 16 Uhr.",
+          "zh": "今天16点。"
         }
       ],
       "correct": [
@@ -78,13 +97,24 @@
       "prompt": "Wann kann man ohne Termin kommen?",
       "options": [
         {
-          "text": "Am Samstag von 9 bis 12 Uhr."
+          "text": "Am Samstag von 9 bis 12 Uhr.",
+          "zh": "星期六9点至12点。"
         },
         {
-          "text": "Am Freitag von 9 bis 12 Uhr."
+          "text": "Am Freitag von 9 bis 12 Uhr.",
+          "zh": "星期五9点至12点。",
+          "feedback": {
+            "de": "Am Freitag kann man nur mit Termin kommen.",
+            "zh": "星期五只能预约后前往。"
+          }
         },
         {
-          "text": "Am Sonntag von 9 bis 12 Uhr."
+          "text": "Am Sonntag von 9 bis 12 Uhr.",
+          "zh": "星期日9点至12点。",
+          "feedback": {
+            "de": "Der Salon ist am Sonntag geschlossen.",
+            "zh": "理发店星期日不营业。"
+          }
         }
       ],
       "correct": [
@@ -107,13 +137,24 @@
       "prompt": "Was möchte die Person?",
       "options": [
         {
-          "text": "Nur die Spitzen schneiden."
+          "text": "Nur die Spitzen schneiden.",
+          "zh": "只剪发梢。"
         },
         {
-          "text": "Die Haare vorne kürzer schneiden."
+          "text": "Die Haare vorne kürzer schneiden.",
+          "zh": "把前面的头发剪短。",
+          "feedback": {
+            "de": "Die Haare vorne sollen so bleiben und nicht kürzer werden.",
+            "zh": "前面的头发要保持原样，不要剪短。"
+          }
         },
         {
-          "text": "Die Haare nur waschen."
+          "text": "Die Haare nur waschen.",
+          "zh": "只洗头。",
+          "feedback": {
+            "de": "Die Person sagt ausdrücklich, dass Waschen heute nicht nötig ist.",
+            "zh": "顾客明确说今天不需要洗头。"
+          }
         }
       ],
       "correct": [

@@ -11,13 +11,21 @@
       "prompt": "Sie haben am Mittwoch keine Zeit. Bis wann sollen Sie Herrn Weber anrufen?",
       "options": [
         {
-          "text": "Bis Mittwoch um 16 Uhr."
+          "text": "Bis Mittwoch um 16 Uhr.",
+          "feedback": {
+            "de": "Mittwoch zwischen 15 und 16 Uhr ist der Besuch; die Absage muss vorher kommen.",
+            "zh": "星期三15点至16点是上门时间，有事应提前联系。"
+          }
         },
         {
           "text": "Bis Dienstagabend."
         },
         {
-          "text": "Bis Donnerstagmorgen."
+          "text": "Bis Donnerstagmorgen.",
+          "feedback": {
+            "de": "Donnerstag wäre bereits nach dem geplanten Besuch; die Frist ist Dienstagabend.",
+            "zh": "星期四已经过了预约时间；截止时间是星期二晚上。"
+          }
         }
       ],
       "correct": [
@@ -38,13 +46,24 @@
       "prompt": "Welches Problem meldet Wei Lin?",
       "options": [
         {
-          "text": "In der Küche gibt es kein warmes Wasser."
+          "text": "In der Küche gibt es kein warmes Wasser.",
+          "zh": "厨房没有热水。",
+          "feedback": {
+            "de": "Wei Lin sagt, in der Küche sei das Wasser warm.",
+            "zh": "Wei Lin说厨房的水是热的。"
+          }
         },
         {
-          "text": "Das Fenster im Bad geht nicht auf."
+          "text": "Das Fenster im Bad geht nicht auf.",
+          "zh": "浴室的窗户打不开。",
+          "feedback": {
+            "de": "Wei Lin meldet fehlendes warmes Wasser im Bad, kein Problem mit einem Fenster.",
+            "zh": "Wei Lin报的是浴室没有热水，不是窗户有问题。"
+          }
         },
         {
-          "text": "Im Bad gibt es kein warmes Wasser."
+          "text": "Im Bad gibt es kein warmes Wasser.",
+          "zh": "浴室没有热水。"
         }
       ],
       "correct": [
@@ -79,10 +98,18 @@
           "text": "Ab 13 Uhr."
         },
         {
-          "text": "Um 10 Uhr."
+          "text": "Um 10 Uhr.",
+          "feedback": {
+            "de": "Um 10 Uhr ist die Person noch bei der Arbeit.",
+            "zh": "10点对方还在上班。"
+          }
         },
         {
-          "text": "Um 12 Uhr."
+          "text": "Um 12 Uhr.",
+          "feedback": {
+            "de": "Bis 12 Uhr arbeitet die Person; zu Hause ist sie erst ab 13 Uhr.",
+            "zh": "对方工作到12点；13点起才在家。"
+          }
         }
       ],
       "correct": [
@@ -178,13 +205,24 @@
       "prompt": "Was ist in der Wohnung kaputt?",
       "options": [
         {
-          "text": "Die Dusche."
+          "text": "Die Dusche.",
+          "zh": "淋浴设备。"
         },
         {
-          "text": "Die Heizung."
+          "text": "Die Heizung.",
+          "zh": "暖气。",
+          "feedback": {
+            "de": "Die Heizung funktioniert laut Nachricht noch.",
+            "zh": "通知明确说暖气还能正常使用。"
+          }
         },
         {
-          "text": "Die Klingel."
+          "text": "Die Klingel.",
+          "zh": "门铃。",
+          "feedback": {
+            "de": "Es geht um die Dusche ohne Wasser, nicht um die Klingel.",
+            "zh": "问题是淋浴设备没水，不是门铃。"
+          }
         }
       ],
       "correct": [
@@ -210,13 +248,24 @@
       "prompt": "Was funktioniert am Eingang nicht?",
       "options": [
         {
-          "text": "Die Haustür."
+          "text": "Die Haustür.",
+          "zh": "楼门。",
+          "feedback": {
+            "de": "Die Störung betrifft die Klingel neben dem Eingang, nicht die Tür selbst.",
+            "zh": "故障在入口处的门铃，不是门本身。"
+          }
         },
         {
-          "text": "Die Klingel."
+          "text": "Die Klingel.",
+          "zh": "门铃。"
         },
         {
-          "text": "Das Fenster."
+          "text": "Das Fenster.",
+          "zh": "窗户。",
+          "feedback": {
+            "de": "Die Fenster sind ausdrücklich in Ordnung.",
+            "zh": "对方明确说窗户没有问题。"
+          }
         }
       ],
       "correct": [
@@ -243,11 +292,19 @@
       "options": [
         {
           "text": "Donnerstag um 12 Uhr.",
-          "zh": "星期四 12点。"
+          "zh": "星期四 12点。",
+          "feedback": {
+            "de": "Donnerstag ist der Besuch der Hausverwaltung; die Anruffrist ist vorher.",
+            "zh": "星期四是管理方上门的日期；电话截止时间在此前。"
+          }
         },
         {
           "text": "Mittwoch um 22 Uhr.",
-          "zh": "星期三 22点。"
+          "zh": "星期三 22点。",
+          "feedback": {
+            "de": "Es heißt Mittwoch um 12 Uhr, nicht 22 Uhr.",
+            "zh": "要求的是星期三12点，不是22点。"
+          }
         },
         {
           "text": "Mittwoch um 12 Uhr.",

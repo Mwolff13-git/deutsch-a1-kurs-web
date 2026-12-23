@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Um 14 Uhr.",
-          "zh": "在14点。"
+          "zh": "在14点。",
+          "feedback": {
+            "de": "14 Uhr war der alte Zeitpunkt; er passt heute nicht.",
+            "zh": "14点是原定时间，今天不合适。"
+          }
         },
         {
           "text": "Um 16 Uhr.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Um 18 Uhr.",
-          "zh": "在18点。"
+          "zh": "在18点。",
+          "feedback": {
+            "de": "18 Uhr wird nicht vorgeschlagen; Nora bittet um 16 Uhr.",
+            "zh": "Nora 没有提议18点，她要求16点打电话。"
+          }
         }
       ],
       "correct": [
@@ -43,13 +51,24 @@
       "prompt": "Wann soll die Person Mara zurückrufen?",
       "options": [
         {
-          "text": "Heute um 16 Uhr."
+          "text": "Heute um 16 Uhr.",
+          "zh": "今天16点。",
+          "feedback": {
+            "de": "Vier Uhr ist das Arbeitsende. Der Rückruf ist erst heute Abend geplant.",
+            "zh": "16点是下班时间，回电话安排在今天晚上。"
+          }
         },
         {
-          "text": "Morgen um 19 Uhr."
+          "text": "Morgen um 19 Uhr.",
+          "zh": "明天19点。",
+          "feedback": {
+            "de": "Sieben Uhr abends stimmt, aber Mara ist morgen nicht da.",
+            "zh": "晚上7点正确，但 Mara 明天不在。"
+          }
         },
         {
-          "text": "Heute um 19 Uhr."
+          "text": "Heute um 19 Uhr.",
+          "zh": "今天19点。"
         }
       ],
       "correct": [
@@ -78,13 +97,24 @@
       "prompt": "Was soll Ben jetzt tun?",
       "options": [
         {
-          "text": "Ein Foto schicken."
+          "text": "Ein Foto schicken.",
+          "zh": "发一张照片。"
         },
         {
-          "text": "Sofort anrufen."
+          "text": "Sofort anrufen.",
+          "zh": "马上打电话。",
+          "feedback": {
+            "de": "Im Zug kann die Person nicht telefonieren; reden wollen sie später.",
+            "zh": "对方在火车上无法打电话，他们打算之后再聊。"
+          }
         },
         {
-          "text": "Eine Karte kaufen."
+          "text": "Eine Karte kaufen.",
+          "zh": "买一张卡。",
+          "feedback": {
+            "de": "Ben soll ein Foto von der Karte schicken, nicht eine neue Karte kaufen.",
+            "zh": "Ben 应该发一张卡片的照片，不是买新卡片。"
+          }
         }
       ],
       "correct": [
@@ -107,13 +137,21 @@
       "prompt": "Wie lautet der neue Code?",
       "options": [
         {
-          "text": "381"
+          "text": "381",
+          "feedback": {
+            "de": "381 ist ausdrücklich der alte Code.",
+            "zh": "381 明确是旧代码。"
+          }
         },
         {
           "text": "318"
         },
         {
-          "text": "813"
+          "text": "813",
+          "feedback": {
+            "de": "Der neue Code beginnt mit drei, dann eins; nicht mit acht.",
+            "zh": "新代码以3、1开头，而不是8。"
+          }
         }
       ],
       "correct": [

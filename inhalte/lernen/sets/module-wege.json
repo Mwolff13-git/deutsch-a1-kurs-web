@@ -108,13 +108,16 @@
       "zh": "面包店旁边是什么？",
       "options": [
         {
-          "text": "Der Park."
+          "text": "Der Park.",
+          "zh": "公园。"
         },
         {
-          "text": "Die Ampel."
+          "text": "Die Ampel.",
+          "zh": "红绿灯。"
         },
         {
-          "text": "Die Bibliothek."
+          "text": "Die Bibliothek.",
+          "zh": "图书馆。"
         }
       ],
       "correct": [
@@ -158,13 +161,16 @@
       "zh": "在哪里向左走？",
       "options": [
         {
-          "text": "An der Ampel."
+          "text": "An der Ampel.",
+          "zh": "在红绿灯处。"
         },
         {
-          "text": "Bei der Post."
+          "text": "Bei der Post.",
+          "zh": "在邮局旁。"
         },
         {
-          "text": "Am Bahnhof."
+          "text": "Am Bahnhof.",
+          "zh": "在火车站。"
         }
       ],
       "correct": [

@@ -12,7 +12,11 @@
       "options": [
         {
           "text": "Am Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Die Nachricht bittet ausdrücklich um Samstag, nicht Freitag.",
+            "zh": "消息明确拜托 Mei 星期六帮忙，不是星期五。"
+          }
         },
         {
           "text": "Am Samstag.",
@@ -20,7 +24,11 @@
         },
         {
           "text": "Am Sonntag.",
-          "zh": "星期天。"
+          "zh": "星期天。",
+          "feedback": {
+            "de": "Am Sonntag ist Tom da; Mei soll am Samstag nach der Katze sehen.",
+            "zh": "星期日 Tom 在，Mei 需要星期六照看猫。"
+          }
         }
       ],
       "correct": [
@@ -44,7 +52,11 @@
       "options": [
         {
           "text": "Um 16:00 Uhr.",
-          "zh": "在16点。"
+          "zh": "在16点。",
+          "feedback": {
+            "de": "Um vier Uhr ist Alex noch bei der Arbeit.",
+            "zh": "4点 Alex 还在工作。"
+          }
         },
         {
           "text": "Um 16:30 Uhr.",
@@ -52,7 +64,11 @@
         },
         {
           "text": "Um 17:30 Uhr.",
-          "zh": "在17点30分。"
+          "zh": "在17点30分。",
+          "feedback": {
+            "de": "„Halb fünf“ bedeutet 16:30 Uhr, nicht 17:30 Uhr.",
+            "zh": "“halb fünf”在这里表示16:30，不是17:30。"
+          }
         }
       ],
       "correct": [
@@ -81,13 +97,24 @@
       "prompt": "Was soll Tim mitbringen?",
       "options": [
         {
-          "text": "Einen Ball."
+          "text": "Einen Ball.",
+          "zh": "一个球。",
+          "feedback": {
+            "de": "Einen Ball hat die Person schon.",
+            "zh": "对方已经有球了。"
+          }
         },
         {
-          "text": "Die Leine."
+          "text": "Die Leine.",
+          "zh": "牵引绳。"
         },
         {
-          "text": "Einen Schlüssel."
+          "text": "Einen Schlüssel.",
+          "zh": "一把钥匙。",
+          "feedback": {
+            "de": "Ein Schlüssel wird in der Nachricht nicht verlangt.",
+            "zh": "消息没有要求带钥匙。"
+          }
         }
       ],
       "correct": [
@@ -110,13 +137,24 @@
       "prompt": "Wo treffen sich die Personen?",
       "options": [
         {
-          "text": "An der Bushaltestelle."
+          "text": "An der Bushaltestelle.",
+          "zh": "在公交车站。"
         },
         {
-          "text": "Am Spielplatz im Park."
+          "text": "Am Spielplatz im Park.",
+          "zh": "在公园的游乐场。",
+          "feedback": {
+            "de": "Der Treffpunkt ist vor dem Park an der Haltestelle; erst danach gehen sie gemeinsam hinein.",
+            "zh": "集合地点在公园外的公交车站，然后大家一起进公园。"
+          }
         },
         {
-          "text": "Vor dem Supermarkt."
+          "text": "Vor dem Supermarkt.",
+          "zh": "在超市门口。",
+          "feedback": {
+            "de": "Vom Supermarkt ist im Treffpunkt nichts zu hören.",
+            "zh": "录音没有说在超市门口集合。"
+          }
         }
       ],
       "correct": [

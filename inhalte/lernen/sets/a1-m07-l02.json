@@ -11,13 +11,24 @@
       "prompt": "Sie möchten den Tisch holen. Was sollen Sie zuerst tun?",
       "options": [
         {
-          "text": "Frau Becker anrufen."
+          "text": "Frau Becker anrufen.",
+          "zh": "给Becker女士打电话。"
         },
         {
-          "text": "Am Montag kommen."
+          "text": "Am Montag kommen.",
+          "zh": "星期一来。",
+          "feedback": {
+            "de": "Die Abholung ist am Dienstag ab 17 Uhr, nicht am Montag.",
+            "zh": "领取时间是星期二17点起，不是星期一。"
+          }
         },
         {
-          "text": "Den Tisch in den zweiten Stock tragen."
+          "text": "Den Tisch in den zweiten Stock tragen.",
+          "zh": "把桌子搬到地面层以上第二层（2. Stock）。",
+          "feedback": {
+            "de": "Der Tisch steht im Erdgeschoss; zuerst sollen Sie anrufen.",
+            "zh": "桌子在底层（Erdgeschoss）；您应该先打电话。"
+          }
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Wo steht die Lampe?",
       "options": [
         {
-          "text": "Im Flur."
+          "text": "Im Flur.",
+          "zh": "在走廊里。",
+          "feedback": {
+            "de": "Im Flur steht der Stuhl, nicht die Lampe.",
+            "zh": "走廊里的是椅子，不是灯。"
+          }
         },
         {
-          "text": "Im Wohnzimmer."
+          "text": "Im Wohnzimmer.",
+          "zh": "在客厅里。",
+          "feedback": {
+            "de": "Im Wohnzimmer steht der kleine Tisch; die Lampe steht im Schlafzimmer neben dem Bett.",
+            "zh": "客厅里的是小桌子；灯在卧室床边。"
+          }
         },
         {
-          "text": "Im Schlafzimmer."
+          "text": "Im Schlafzimmer.",
+          "zh": "在卧室里。"
         }
       ],
       "correct": [
@@ -76,13 +98,24 @@
       "prompt": "Wo finden Sie das Regal?",
       "options": [
         {
-          "text": "Im Flur."
+          "text": "Im Flur.",
+          "zh": "在走廊里。",
+          "feedback": {
+            "de": "Im Flur steht der Schrank, nicht das Regal.",
+            "zh": "走廊里的是柜子，不是架子。"
+          }
         },
         {
-          "text": "Im Wohnzimmer."
+          "text": "Im Wohnzimmer.",
+          "zh": "在客厅里。"
         },
         {
-          "text": "Neben dem Bett."
+          "text": "Neben dem Bett.",
+          "zh": "在床边。",
+          "feedback": {
+            "de": "Neben dem Bett steht die Lampe.",
+            "zh": "床边的是灯。"
+          }
         }
       ],
       "correct": [
@@ -122,13 +155,24 @@
       "prompt": "Wo steht die Lampe?",
       "options": [
         {
-          "text": "Neben dem Bett."
+          "text": "Neben dem Bett.",
+          "zh": "在床边。",
+          "feedback": {
+            "de": "Neben dem Bett liegt das Buch.",
+            "zh": "床边放的是书。"
+          }
         },
         {
-          "text": "Auf dem Tisch."
+          "text": "Auf dem Tisch.",
+          "zh": "在桌子上。"
         },
         {
-          "text": "Über der Tür."
+          "text": "Über der Tür.",
+          "zh": "在门上方。",
+          "feedback": {
+            "de": "Über der Tür hängt die Uhr, nicht die Lampe.",
+            "zh": "门上方挂的是钟，不是灯。"
+          }
         }
       ],
       "correct": [
@@ -154,13 +198,24 @@
       "prompt": "Wo steht die Lampe?",
       "options": [
         {
-          "text": "Am Fenster."
+          "text": "Am Fenster.",
+          "zh": "在窗边。",
+          "feedback": {
+            "de": "Am Fenster steht jetzt der Stuhl; die Lampe wurde umgestellt.",
+            "zh": "窗边现在是椅子；灯已经挪走了。"
+          }
         },
         {
-          "text": "Neben der Tür."
+          "text": "Neben der Tür.",
+          "zh": "在门旁。",
+          "feedback": {
+            "de": "Die neue Position wird als „neben dem Sofa“ angegeben, nicht neben der Tür.",
+            "zh": "新位置明确说是沙发旁，不是门旁。"
+          }
         },
         {
-          "text": "Neben dem Sofa."
+          "text": "Neben dem Sofa.",
+          "zh": "在沙发旁。"
         }
       ],
       "correct": [
@@ -187,13 +242,24 @@
       "prompt": "Was sollen Sie zuerst tun?",
       "options": [
         {
-          "text": "Anrufen."
+          "text": "Anrufen.",
+          "zh": "打电话。"
         },
         {
-          "text": "Den Tisch bezahlen."
+          "text": "Den Tisch bezahlen.",
+          "zh": "付桌子的钱。",
+          "feedback": {
+            "de": "„Zu verschenken“ bedeutet, der Tisch ist kostenlos.",
+            "zh": "“Zu verschenken”表示桌子免费赠送。"
+          }
         },
         {
-          "text": "Um 19 Uhr kommen."
+          "text": "Um 19 Uhr kommen.",
+          "zh": "19点来。",
+          "feedback": {
+            "de": "Abholen ist zwischen 17 und 19 Uhr möglich; zuerst soll man anrufen.",
+            "zh": "17点至19点可以领取，但应先打电话。"
+          }
         }
       ],
       "correct": [

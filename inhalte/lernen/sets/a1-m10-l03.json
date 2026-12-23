@@ -11,13 +11,24 @@
       "prompt": "Was machen Sie zuerst?",
       "options": [
         {
-          "text": "In Raum 8 warten."
+          "text": "In Raum 8 warten.",
+          "zh": "在8号房间等待。",
+          "feedback": {
+            "de": "Raum 8 ist der Terminraum; man soll sich zuerst am Eingang melden.",
+            "zh": "8号房间是办事地点，但先要到入口报到。"
+          }
         },
         {
-          "text": "Sich am Eingang melden."
+          "text": "Sich am Eingang melden.",
+          "zh": "到入口处报到。"
         },
         {
-          "text": "Ein Foto machen."
+          "text": "Ein Foto machen.",
+          "zh": "拍一张照片。",
+          "feedback": {
+            "de": "Im Hinweis geht es um die Anmeldung am Eingang, nicht um ein Foto.",
+            "zh": "通知要求先到入口报到，不是拍照。"
+          }
         }
       ],
       "correct": [
@@ -39,11 +50,19 @@
       "options": [
         {
           "text": "Donnerstag um 15 Uhr.",
-          "zh": "星期四 15点。"
+          "zh": "星期四 15点。",
+          "feedback": {
+            "de": "Donnerstag kann die Person nicht kommen und möchte deshalb verschieben.",
+            "zh": "对方星期四不能来，因此要改约。"
+          }
         },
         {
           "text": "Freitag um 11 Uhr.",
-          "zh": "星期五 11点。"
+          "zh": "星期五 11点。",
+          "feedback": {
+            "de": "Freitag um elf wird vorgeschlagen, aber wegen der Arbeit am Vormittag abgelehnt.",
+            "zh": "星期五11点是建议时间，但对方上午上班，不能来。"
+          }
         },
         {
           "text": "Freitag um 15 Uhr.",
@@ -77,13 +96,24 @@
       "prompt": "Was soll die Person tun?",
       "options": [
         {
-          "text": "Den Ausweis zum Termin mitnehmen."
+          "text": "Den Ausweis zum Termin mitnehmen.",
+          "zh": "带上身份证件去赴约。"
         },
         {
-          "text": "Den Ausweis zu Hause lassen."
+          "text": "Den Ausweis zu Hause lassen.",
+          "zh": "把身份证件留在家里。",
+          "feedback": {
+            "de": "„Mitbringen“ bedeutet, den Ausweis dabei zu haben, nicht zu Hause zu lassen.",
+            "zh": "“Mitbringen”表示把证件带上，不是留在家里。"
+          }
         },
         {
-          "text": "Den Termin absagen."
+          "text": "Den Termin absagen.",
+          "zh": "取消预约。",
+          "feedback": {
+            "de": "Der Hinweis nennt nur den mitzubringenden Ausweis, keine Absage.",
+            "zh": "通知只要求带身份证件，没有要求取消。"
+          }
         }
       ],
       "correct": [
@@ -123,10 +153,18 @@
       "prompt": "Wann ist der neue Termin?",
       "options": [
         {
-          "text": "Donnerstag um neun."
+          "text": "Donnerstag um neun.",
+          "feedback": {
+            "de": "Der Termin am Donnerstag fällt aus.",
+            "zh": "星期四原定的预约取消。"
+          }
         },
         {
-          "text": "Freitag um zehn."
+          "text": "Freitag um zehn.",
+          "feedback": {
+            "de": "Der neue Termin ist Freitag um neun, nicht um zehn.",
+            "zh": "新预约是星期五9点，不是10点。"
+          }
         },
         {
           "text": "Freitag um neun."
@@ -158,10 +196,18 @@
           "text": "Dienstag um elf."
         },
         {
-          "text": "Montag um zehn."
+          "text": "Montag um zehn.",
+          "feedback": {
+            "de": "Montag um zehn war der alte Termin.",
+            "zh": "星期一10点是原定预约。"
+          }
         },
         {
-          "text": "Dienstag um zehn."
+          "text": "Dienstag um zehn.",
+          "feedback": {
+            "de": "Am Dienstag soll die Person um elf kommen, nicht um zehn.",
+            "zh": "星期二要求11点到，不是10点。"
+          }
         }
       ],
       "correct": [
@@ -187,13 +233,24 @@
       "prompt": "Was machen Sie zuerst?",
       "options": [
         {
-          "text": "Den Ausweis abgeben."
+          "text": "Den Ausweis abgeben.",
+          "zh": "交出身份证件。",
+          "feedback": {
+            "de": "Zuerst soll man eine Nummer ziehen; ein Abgeben des Ausweises steht nicht in der Anweisung.",
+            "zh": "先取号；指示中没有要求先交证件。"
+          }
         },
         {
-          "text": "Eine Nummer ziehen."
+          "text": "Eine Nummer ziehen.",
+          "zh": "取一个排队号码。"
         },
         {
-          "text": "In den Raum gehen."
+          "text": "In den Raum gehen.",
+          "zh": "走进房间。",
+          "feedback": {
+            "de": "In den Raum geht man erst nach dem Aufruf.",
+            "zh": "叫号之后才能进入房间。"
+          }
         }
       ],
       "correct": [

@@ -17,11 +17,19 @@
         },
         {
           "text": "Nur Milch",
-          "zh": "只加牛奶"
+          "zh": "只加牛奶",
+          "feedback": {
+            "de": "Die Bestellung nennt ausdrücklich „und Zucker“.",
+            "zh": "顾客明确说了“und Zucker”，即还要加糖。"
+          }
         },
         {
           "text": "Nur Zucker",
-          "zh": "只加糖"
+          "zh": "只加糖",
+          "feedback": {
+            "de": "Die Bestellung nennt ausdrücklich „mit Milch“.",
+            "zh": "顾客明确说了“mit Milch”，即要加牛奶。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "Milch und Zucker",
-          "zh": "加牛奶和糖"
+          "zh": "加牛奶和糖",
+          "feedback": {
+            "de": "„Ohne Zucker“ schließt den Zucker aus.",
+            "zh": "“ohne Zucker”表示不加糖。"
+          }
         },
         {
           "text": "Nur Milch",
@@ -55,7 +67,11 @@
         },
         {
           "text": "Nur Zucker",
-          "zh": "只加糖"
+          "zh": "只加糖",
+          "feedback": {
+            "de": "„Aber mit Milch“ verlangt Milch, während Zucker ausgeschlossen ist.",
+            "zh": "“aber mit Milch”表示要加牛奶，但不加糖。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Ohne Milch, ohne Zucker",
-          "zh": "不加牛奶，不加糖"
+          "zh": "不加牛奶，不加糖",
+          "feedback": {
+            "de": "„Mit Zucker“ verlangt ausdrücklich Zucker.",
+            "zh": "“mit Zucker”明确表示加糖。"
+          }
         },
         {
           "text": "Milch und Zucker",
-          "zh": "加牛奶和糖"
+          "zh": "加牛奶和糖",
+          "feedback": {
+            "de": "„Ohne Milch“ schließt Milch aus.",
+            "zh": "“ohne Milch”表示不加牛奶。"
+          }
         },
         {
           "text": "Nur Zucker",

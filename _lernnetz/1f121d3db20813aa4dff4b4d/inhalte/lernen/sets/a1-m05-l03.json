@@ -1,0 +1,254 @@
+{
+  "id": "a1-m05-l03",
+  "title": "Kleidung kaufen",
+  "zh": "买衣服",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m05-l03-read",
+      "type": "choice",
+      "prompt": "Welche Aussage stimmt?",
+      "options": [
+        {
+          "text": "Man kann Kleidung anprobieren.",
+          "zh": "可以试穿衣服。"
+        },
+        {
+          "text": "Die Jacken sind für Kinder.",
+          "zh": "外套是儿童款。"
+        },
+        {
+          "text": "Die Schuhe kosten 15 Euro.",
+          "zh": "鞋子15欧元。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m05-l03-read",
+      "skill": "read",
+      "passage": "Kleiderbasar am Samstag\nJacken für Erwachsene: 15 €\nSchuhe für Kinder: 8 €\nAnprobieren möglich. Umkleide im Raum 2.",
+      "feedback": {
+        "de": "„Anprobieren möglich“ erlaubt es, die Kleidung anzuziehen und zu prüfen, ob sie passt.",
+        "zh": "通知中的 Anprobieren möglich 表示可以试穿，试衣间在 2 号房。"
+      }
+    },
+    {
+      "id": "m05-l03-listen",
+      "type": "listen",
+      "prompt": "Welche Jacke kauft die Person?",
+      "options": [
+        {
+          "text": "Eine schwarze in Größe S.",
+          "zh": "一件S码的黑色外套。"
+        },
+        {
+          "text": "Eine blaue in Größe M.",
+          "zh": "一件M码的蓝色外套。"
+        },
+        {
+          "text": "Eine schwarze in Größe M.",
+          "zh": "一件M码的黑色外套。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/553a8843c874fc21a54706a138a4a23497c0ba8dbead006bbdf368ba791a4f0c.wav",
+        "slow": "medien/lernen/f124d325fb1b302b966d4fb8c6eff689aaa8e585f39141c0e064eccd7b60e994.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m05-l03-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "In Größe M gibt es die Jacke nur in Schwarz. Nach dem Anprobieren kauft die Person sie.",
+        "zh": "店员说 M 码只有黑色。顾客试穿后说 Ich nehme sie，表示决定买这件。"
+      },
+      "transcript": [
+        "Hallo, ich suche diese Jacke in Größe M.",
+        "In M haben wir die Jacke nur in Schwarz.",
+        "Kann ich sie anprobieren?",
+        "Ja, die Umkleide ist gleich hier links.",
+        "Sie passt gut. Ich nehme sie.",
+        "Gut, dann kommen Sie bitte mit zur Kasse."
+      ]
+    },
+    {
+      "id": "m05-l03-review",
+      "type": "choice",
+      "prompt": "Welche Größe möchte die Person probieren?",
+      "options": [
+        {
+          "text": "Größe 40.",
+          "zh": "40码。"
+        },
+        {
+          "text": "Größe 38.",
+          "zh": "38码。"
+        },
+        {
+          "text": "Größe 42.",
+          "zh": "42码。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m05-l03-review",
+      "skill": "read",
+      "passage": "Die Hose in Größe 40 ist mir zu groß. Haben Sie sie in Größe 38?",
+      "feedback": {
+        "de": "Größe 40 ist zu groß. Die Person fragt nach derselben Hose in Größe 38.",
+        "zh": "40 码太大，所以说话人询问同一条裤子有没有 38 码。"
+      }
+    },
+    {
+      "id": "m05-l03-write",
+      "type": "self",
+      "prompt": "Sie haben im Laden eine blaue Jacke gesehen. Schreiben Sie an den Laden. Fragen Sie nach Größe M und nach dem Preis.",
+      "solution": "Guten Tag, ich suche die blaue Jacke in Größe M. Haben Sie die Jacke noch? Was kostet sie? Vielen Dank, Lin Chen",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m05-l03-write",
+      "skill": "write",
+      "criteria": [
+        "Nennen Sie die Jacke und ihre Farbe.",
+        "Fragen Sie nach Größe M.",
+        "Fragen Sie nach dem Preis."
+      ],
+      "criteriaZh": [
+        "说明夹克及其颜色。",
+        "询问 M 码。",
+        "询问价格。"
+      ]
+    },
+    {
+      "id": "m05-l03-lh1",
+      "type": "listen",
+      "prompt": "Welche Jacke kauft die Person?",
+      "options": [
+        {
+          "text": "Die graue.",
+          "zh": "灰色那件。"
+        },
+        {
+          "text": "Die rote.",
+          "zh": "红色那件。",
+          "feedback": {
+            "de": "Die rote Jacke ist zu klein. Die Person entscheidet sich für die passende graue.",
+            "zh": "红色外套太小，顾客选择了合身的灰色外套。"
+          }
+        },
+        {
+          "text": "Die blaue.",
+          "zh": "蓝色那件。",
+          "feedback": {
+            "de": "Eine blaue Jacke wird nicht genannt. Die Person sagt: „Ich nehme die graue.“",
+            "zh": "对话没有提到蓝色外套。顾客说“我要灰色的那件”。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/01c2dfd3e4c262acdbd4b3a5c9e1d08f624284315c7f6746c9160702ae79e363.wav",
+        "slow": "medien/lernen/e448d2d10a2ba8d1ed68aa08044ac4e78626b815fe742b18c35fb04c031bca5a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m05-l03-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Die graue. 请对照听力原文。"
+      },
+      "transcript": [
+        "Die rote Jacke ist zu klein. Die graue kostet mehr, passt aber gut. Ich nehme die graue."
+      ]
+    },
+    {
+      "id": "m05-l03-lh2",
+      "type": "listen",
+      "prompt": "Welche Jacke kauft die Person?",
+      "options": [
+        {
+          "text": "Keine Jacke.",
+          "zh": "不买外套。",
+          "feedback": {
+            "de": "Die Person kauft ausdrücklich die grüne Jacke, also nicht „keine Jacke“.",
+            "zh": "顾客明确说要买绿色外套，并非不买外套。"
+          }
+        },
+        {
+          "text": "Die grüne.",
+          "zh": "绿色那件。"
+        },
+        {
+          "text": "Die schwarze.",
+          "zh": "黑色那件。",
+          "feedback": {
+            "de": "Die schwarze Jacke ist zu groß. Die Person entscheidet sich für die grüne.",
+            "zh": "黑色外套太大，顾客决定买绿色那件。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/8cad6a7cffc0bd1f8366de200ae652f3c573372b2d96810702a15b198d8418e9.wav",
+        "slow": "medien/lernen/78b9bc345932bcfffb4d339aaaed85db2ea675bcce2faf44508bd4cd58b93727.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m05-l03-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Die grüne. 请对照听力原文。"
+      },
+      "transcript": [
+        "Ich möchte die grüne Jacke anprobieren.",
+        "Wie passt sie?",
+        "Gut. Die schwarze ist mir zu groß. Ich kaufe die grüne."
+      ]
+    },
+    {
+      "id": "m05-l03-lr2",
+      "type": "choice",
+      "prompt": "Welche Aussage stimmt?",
+      "options": [
+        {
+          "text": "Die Jacken gibt es nur in S.",
+          "zh": "外套只有S码。",
+          "feedback": {
+            "de": "Die Jacken sind in S, M und L verfügbar, nicht nur in S.",
+            "zh": "外套有S、M、L三种尺码，不只有S码。"
+          }
+        },
+        {
+          "text": "Die blauen Hosen gibt es in L.",
+          "zh": "蓝色裤子有L码。",
+          "feedback": {
+            "de": "Die blauen Hosen gibt es nur in Größe M; L wird nur bei den Jacken genannt.",
+            "zh": "蓝色裤子只有M码，L码只在外套的尺码中提到。"
+          }
+        },
+        {
+          "text": "Die Jacken kosten 30 Euro.",
+          "zh": "外套30欧元。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m05-l03-lr2",
+      "skill": "read",
+      "passage": "Heute: Jacken in S, M und L, je 30 Euro. Die blauen Hosen gibt es nur in Größe M.",
+      "feedback": {
+        "zh": "正确答案：Die Jacken kosten 30 Euro. 请对照阅读材料。"
+      }
+    }
+  ]
+}

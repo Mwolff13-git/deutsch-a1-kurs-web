@@ -11,13 +11,16 @@
       "prompt": "An welchem Tag trifft sich die Gruppe?",
       "options": [
         {
-          "text": "Jeden Mittwoch."
+          "text": "Jeden Mittwoch.",
+          "zh": "每周三。"
         },
         {
-          "text": "Jeden Dienstag."
+          "text": "Jeden Dienstag.",
+          "zh": "每周二。"
         },
         {
-          "text": "Jeden Freitag."
+          "text": "Jeden Freitag.",
+          "zh": "每周五。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "An welchem Datum ist das Fest?",
       "options": [
         {
-          "text": "Am 12.05."
+          "text": "Am 12.05.",
+          "zh": "5月12日。"
         },
         {
-          "text": "Am 20.06."
+          "text": "Am 20.06.",
+          "zh": "6月20日。"
         },
         {
-          "text": "Am 20.05."
+          "text": "Am 20.05.",
+          "zh": "5月20日。"
         }
       ],
       "correct": [
@@ -74,13 +80,16 @@
       "prompt": "Wann ist der Sprachtreff?",
       "options": [
         {
-          "text": "Am Mittwoch."
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
         },
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "zh": "星期六。"
         }
       ],
       "correct": [
@@ -148,13 +157,24 @@
       "prompt": "An welchem Datum ist das Fest?",
       "options": [
         {
-          "text": "Am Sonntag."
+          "text": "Am Sonntag.",
+          "zh": "星期日。",
+          "feedback": {
+            "de": "Die Ansage sagt ausdrücklich, dass am Sonntag nicht gefeiert wird.",
+            "zh": "广播明确说星期日不庆祝。"
+          }
         },
         {
-          "text": "Am 9. Juli."
+          "text": "Am 9. Juli.",
+          "zh": "7月9日。"
         },
         {
-          "text": "Am 8. Juli."
+          "text": "Am 8. Juli.",
+          "zh": "7月8日。",
+          "feedback": {
+            "de": "Am achten Juli werden die Tische aufgebaut. Das Fest ist am neunten Juli.",
+            "zh": "7月8日是布置桌子的日子，庆祝活动在7月9日。"
+          }
         }
       ],
       "correct": [
@@ -180,13 +200,24 @@
       "prompt": "An welchem Datum ist das Fest?",
       "options": [
         {
-          "text": "Am 15. September."
+          "text": "Am 15. September.",
+          "zh": "9月15日。",
+          "feedback": {
+            "de": "Am fünfzehnten September ist normaler Unterricht, noch nicht das Fest.",
+            "zh": "9月15日正常上课，还不是庆祝活动的日期。"
+          }
         },
         {
-          "text": "Am 6. September."
+          "text": "Am 6. September.",
+          "zh": "9月6日。",
+          "feedback": {
+            "de": "In der Ansage steht „am sechzehnten September“, nicht „am sechsten“.",
+            "zh": "广播说的是 am sechzehnten September（9月16日），不是 am sechsten（9月6日）。"
+          }
         },
         {
-          "text": "Am 16. September."
+          "text": "Am 16. September.",
+          "zh": "9月16日。"
         }
       ],
       "correct": [

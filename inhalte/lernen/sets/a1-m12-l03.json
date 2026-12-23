@@ -11,13 +11,24 @@
       "prompt": "Welche Angabe braucht die Bücherei für die Lesekarte?",
       "options": [
         {
-          "text": "Die Schuhgröße."
+          "text": "Die Schuhgröße.",
+          "zh": "鞋码。",
+          "feedback": {
+            "de": "Genannt werden Name, Geburtsdatum und Wohnort, keine Schuhgröße.",
+            "zh": "要求提供姓名、出生日期和居住地，没有要求鞋码。"
+          }
         },
         {
-          "text": "Den Wohnort."
+          "text": "Den Wohnort.",
+          "zh": "居住地。"
         },
         {
-          "text": "Den Beruf."
+          "text": "Den Beruf.",
+          "zh": "职业。",
+          "feedback": {
+            "de": "Der Beruf wird nicht als notwendige Angabe genannt.",
+            "zh": "职业不在列出的必填信息中。"
+          }
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Was fehlt auf dem Formular?",
       "options": [
         {
-          "text": "Die Adresse."
+          "text": "Die Adresse.",
+          "zh": "地址。",
+          "feedback": {
+            "de": "Die Adresse steht schon auf dem Formular.",
+            "zh": "地址已经填在表格上。"
+          }
         },
         {
-          "text": "Der Name."
+          "text": "Der Name.",
+          "zh": "姓名。",
+          "feedback": {
+            "de": "Auch der Name steht schon auf dem Formular.",
+            "zh": "姓名也已经填在表格上。"
+          }
         },
         {
-          "text": "Die Unterschrift."
+          "text": "Die Unterschrift.",
+          "zh": "签名。"
         }
       ],
       "correct": [
@@ -71,13 +93,24 @@
       "prompt": "Was verlangt die Aufgabe?",
       "options": [
         {
-          "text": "Alle drei Punkte in der Nachricht behandeln."
+          "text": "Alle drei Punkte in der Nachricht behandeln.",
+          "zh": "在消息里写到全部三个要点。"
         },
         {
-          "text": "Drei Namen auswählen."
+          "text": "Drei Namen auswählen.",
+          "zh": "选择三个名字。",
+          "feedback": {
+            "de": "Mit „Punkte“ sind die drei vorgegebenen Inhaltspunkte gemeint, keine Namen.",
+            "zh": "“Punkte”指三个给定的内容要点，不是姓名。"
+          }
         },
         {
-          "text": "Eine Zeile frei lassen."
+          "text": "Eine Zeile frei lassen.",
+          "zh": "留一行空白。",
+          "feedback": {
+            "de": "Zu jedem der drei Punkte soll man etwas schreiben. Die Aufgabe verlangt nicht, eine Zeile freizulassen.",
+            "zh": "三个要点都要写一些内容；题目并没有要求留一行空白。"
+          }
         }
       ],
       "correct": [
@@ -156,13 +189,24 @@
       "prompt": "Welche Angabe fehlt im Formular?",
       "options": [
         {
-          "text": "Der Name."
+          "text": "Der Name.",
+          "zh": "姓名。",
+          "feedback": {
+            "de": "Der Name steht bereits im Formular.",
+            "zh": "姓名已填在表格里。"
+          }
         },
         {
-          "text": "Die Telefonnummer."
+          "text": "Die Telefonnummer.",
+          "zh": "电话号码。"
         },
         {
-          "text": "Die Adresse."
+          "text": "Die Adresse.",
+          "zh": "地址。",
+          "feedback": {
+            "de": "Auch die Adresse steht bereits im Formular.",
+            "zh": "地址也已经填了。"
+          }
         }
       ],
       "correct": [
@@ -188,13 +232,24 @@
       "prompt": "Welche Angabe fehlt im Formular?",
       "options": [
         {
-          "text": "Der Name."
+          "text": "Der Name.",
+          "zh": "姓名。",
+          "feedback": {
+            "de": "Die Person sieht den Namen bereits.",
+            "zh": "对方已经看到了姓名。"
+          }
         },
         {
-          "text": "Die Unterschrift."
+          "text": "Die Unterschrift.",
+          "zh": "签名。",
+          "feedback": {
+            "de": "Auch die Unterschrift ist vorhanden.",
+            "zh": "签名也已经有了。"
+          }
         },
         {
-          "text": "Das Geburtsdatum."
+          "text": "Das Geburtsdatum.",
+          "zh": "出生日期。"
         }
       ],
       "correct": [
@@ -220,13 +275,24 @@
       "prompt": "Welche zusätzliche Angabe braucht sie neben dem Namen?",
       "options": [
         {
-          "text": "Die E-Mail-Adresse."
+          "text": "Die E-Mail-Adresse.",
+          "zh": "电子邮件地址。"
         },
         {
-          "text": "Die Telefonnummer."
+          "text": "Die Telefonnummer.",
+          "zh": "电话号码。",
+          "feedback": {
+            "de": "Die Telefonnummer wird ausdrücklich als freiwillig bezeichnet.",
+            "zh": "明确说明电话号码是选填项。"
+          }
         },
         {
-          "text": "Die Schuhgröße."
+          "text": "Die Schuhgröße.",
+          "zh": "鞋码。",
+          "feedback": {
+            "de": "Eine Schuhgröße wird nicht verlangt.",
+            "zh": "没有要求鞋码。"
+          }
         }
       ],
       "correct": [

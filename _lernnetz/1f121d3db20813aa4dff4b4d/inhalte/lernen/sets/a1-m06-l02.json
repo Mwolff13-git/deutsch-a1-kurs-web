@@ -1,0 +1,229 @@
+{
+  "id": "a1-m06-l02",
+  "title": "Mit Bus und Bahn fahren",
+  "zh": "乘坐公交车和轨道交通工具",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m06-l02-read",
+      "type": "choice",
+      "prompt": "Sie sind um 8:00 Uhr am Nordbad und möchten zum Bahnhof. Wann fährt heute der erste Bus dorthin?",
+      "options": [
+        {
+          "text": "Um 8:10 Uhr.",
+          "zh": "在8点10分。"
+        },
+        {
+          "text": "Um 8:25 Uhr.",
+          "zh": "在8点25分。"
+        },
+        {
+          "text": "Um 8:30 Uhr.",
+          "zh": "在8点30分。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m06-l02-read",
+      "skill": "read",
+      "passage": "Haltestelle Nordbad\nLinie 4 → Markt: 8:05, 8:25, 8:45\nLinie 7 → Bahnhof: 8:10, 8:30, 8:50\nHeute fährt Linie 7 erst ab 8:30 Uhr.",
+      "feedback": {
+        "de": "Die Linie sieben fährt zum Bahnhof. Heute startet sie wegen der Änderung erst um 8:30 Uhr.",
+        "zh": "去火车站的是 7 路，临时通知写着今天 erst ab 8:30 Uhr，表示 8:30 才开始发车。"
+      }
+    },
+    {
+      "id": "m06-l02-listen",
+      "type": "listen",
+      "prompt": "Welche Linie fährt vom Rathaus zum Bahnhof?",
+      "options": [
+        {
+          "text": "Linie vier.",
+          "zh": "4路。"
+        },
+        {
+          "text": "Linie acht.",
+          "zh": "8路。"
+        },
+        {
+          "text": "Linie zehn.",
+          "zh": "10路。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/3e3572c86e2264de6c1e3567a0e326f48052d1f183851cff2ebeffd0d515ae93.wav",
+        "slow": "medien/lernen/15a47e0b4ba20fcce8ce81b2521c7c5b1effd74604738459dbc622ff84c07d73.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m06-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Durchsage schickt die Fahrgäste der Richtung Bahnhof in die Linie acht.",
+        "zh": "广播说 Linie acht Richtung Bahnhof，指从市政厅去火车站要换乘 8 路。"
+      },
+      "transcript": [
+        "Nächste Haltestelle: Rathaus.",
+        "Hier können Sie in die Linie acht Richtung Bahnhof und in die Linie vier Richtung Stadtpark umsteigen."
+      ]
+    },
+    {
+      "id": "m06-l02-review",
+      "type": "choice",
+      "prompt": "Wo müssen Sie für die Fahrt vom Markt zum Nordbad umsteigen?",
+      "options": [
+        {
+          "text": "Am Rathaus.",
+          "zh": "在市政厅站。"
+        },
+        {
+          "text": "Am Nordbad.",
+          "zh": "在 Nordbad 站。"
+        },
+        {
+          "text": "Am Markt.",
+          "zh": "在市场站。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m06-l02-review",
+      "skill": "read",
+      "passage": "Linie 2: Markt → Rathaus. Linie 6: Rathaus → Nordbad. Umstieg am Rathaus.",
+      "feedback": {
+        "de": "Linie zwei fährt zum Rathaus, und Linie sechs fährt dort ab. Am Rathaus kannst du umsteigen.",
+        "zh": "2 路到市政厅，6 路从市政厅出发，所以两条线路在 Rathaus 衔接。"
+      }
+    },
+    {
+      "id": "m06-l02-write",
+      "type": "self",
+      "prompt": "Ein Freund kommt mit dem Bus zu Ihnen. Schreiben Sie ihm eine Nachricht. Er soll Linie 4 nehmen, am Markt aussteigen und auf Sie warten.",
+      "solution": "Hallo Jun, nimm bitte den Bus 4 Richtung Markt. Steig am Markt aus und warte an der Haltestelle. Ich hole dich dort ab. Bis gleich, Ming",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m06-l02-write",
+      "skill": "write",
+      "criteria": [
+        "Nennen Sie die Buslinie.",
+        "Schreiben Sie, wo Ihr Freund aussteigen soll.",
+        "Sagen Sie, dass er an der Haltestelle warten soll."
+      ],
+      "criteriaZh": [
+        "说明公交线路。",
+        "写出您的朋友应该在哪一站下车。",
+        "告诉他在车站等候。"
+      ]
+    },
+    {
+      "id": "m06-l02-lh1",
+      "type": "listen",
+      "prompt": "Welche Linie fährt zum Bahnhof?",
+      "options": [
+        {
+          "text": "Linie 12.",
+          "zh": "12路。"
+        },
+        {
+          "text": "Linie 4.",
+          "zh": "4路。"
+        },
+        {
+          "text": "Linie 7.",
+          "zh": "7路。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/4ef378b9518051ebb2f63e0cc39626457be2472bbae6d95cde070f13cb749f16.wav",
+        "slow": "medien/lernen/bed4b3c41da8f00753dce121b67c68354ec2727c683b12517cdad3573b5019ab.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m06-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Linie 12. 请对照听力原文。"
+      },
+      "transcript": [
+        "Die Linie zwölf fährt vom Rathaus direkt zum Bahnhof. Die vier fährt zum Markt, die sieben zur Schule."
+      ]
+    },
+    {
+      "id": "m06-l02-lh2",
+      "type": "listen",
+      "prompt": "Welche Linie fährt zum Bahnhof?",
+      "options": [
+        {
+          "text": "Linie 9.",
+          "zh": "9路。"
+        },
+        {
+          "text": "Linie 3.",
+          "zh": "3路。"
+        },
+        {
+          "text": "Linie 7.",
+          "zh": "7路。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/9e5b30e1199d4a138f56a51f050b46eca73b9ee258243a393f8e88155d775f1d.wav",
+        "slow": "medien/lernen/be77b1204689879298df1d0ce6670cf4744bc79e5d8c32ea6d9d2a1e37216561.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m06-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Linie 3. 请对照听力原文。"
+      },
+      "transcript": [
+        "Nehmen Sie die Linie drei zum Bahnhof. Die sieben hält hier heute nicht. Die neun fährt zum Hafen."
+      ]
+    },
+    {
+      "id": "m06-l02-lr2",
+      "type": "choice",
+      "prompt": "Wann fährt der nächste Bus?",
+      "options": [
+        {
+          "text": "8:05 Uhr.",
+          "feedback": {
+            "de": "Der Bus um 8:05 Uhr ist schon abgefahren, wenn du um 8:11 Uhr ankommst.",
+            "zh": "你8:11到达时，8:05那班车已经开走了。"
+          }
+        },
+        {
+          "text": "8:45 Uhr.",
+          "feedback": {
+            "de": "Nach deiner Ankunft um 8:11 Uhr fährt schon um 8:25 Uhr ein Bus. Du musst nicht bis 8:45 Uhr warten.",
+            "zh": "你8:11到站后，8:25就有一班车，不必等到8:45。"
+          }
+        },
+        {
+          "text": "8:25 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m06-l02-lr2",
+      "skill": "read",
+      "passage": "Bus zum Bahnhof ab Westbad: 8:05, 8:25, 8:45 Uhr. Sie sind um 8:11 Uhr am Westbad.",
+      "feedback": {
+        "zh": "正确答案：8:25 Uhr. 请对照阅读材料。"
+      }
+    }
+  ]
+}

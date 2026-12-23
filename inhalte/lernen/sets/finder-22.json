@@ -11,13 +11,22 @@
       "prompt": "Was kostet der Eintritt für ein achtjähriges Kind?",
       "options": [
         {
-          "text": "Nichts."
+          "text": "Nichts.",
+          "zh": "免费。",
+          "feedback": {
+            "de": "Freien Eintritt haben nur Kinder unter 6; das Kind ist 8 Jahre alt.",
+            "zh": "只有未满6岁的儿童免费，题目中的孩子8岁。"
+          }
         },
         {
           "text": "3 Euro."
         },
         {
-          "text": "6 Euro."
+          "text": "6 Euro.",
+          "feedback": {
+            "de": "6 Euro ist der Erwachsenenpreis; für Kinder von 6 bis 15 gilt ein anderer Preis.",
+            "zh": "6欧元是成人票价；6至15岁的儿童票价不同。"
+          }
         }
       ],
       "correct": [
@@ -41,7 +50,11 @@
       "options": [
         {
           "text": "Um 17:15 Uhr.",
-          "zh": "在17点15分。"
+          "zh": "在17点15分。",
+          "feedback": {
+            "de": "17:15 Uhr wird nicht genannt; man hört „siebzehn Uhr fünfzig“.",
+            "zh": "录音没有说17:15，而是17:50。"
+          }
         },
         {
           "text": "Um 17:50 Uhr.",
@@ -49,7 +62,11 @@
         },
         {
           "text": "Um 18:00 Uhr.",
-          "zh": "在18点。"
+          "zh": "在18点。",
+          "feedback": {
+            "de": "Um 18 Uhr beginnt der Kurs; die Gruppe soll zehn Minuten vorher am Eingang sein.",
+            "zh": "18点课程开始，小组要提前十分钟到入口处。"
+          }
         }
       ],
       "correct": [
@@ -79,11 +96,19 @@
       "options": [
         {
           "text": "Um 9 Uhr.",
-          "zh": "在9点。"
+          "zh": "在9点。",
+          "feedback": {
+            "de": "9 Uhr ist die sonst übliche Öffnungszeit, nicht die geänderte Samstagszeit.",
+            "zh": "9点是平时的开门时间，不是星期六调整后的时间。"
+          }
         },
         {
           "text": "Um 10 Uhr.",
-          "zh": "在10点。"
+          "zh": "在10点。",
+          "feedback": {
+            "de": "10 Uhr steht nicht im Hinweis; Samstag öffnet das Bad um 11 Uhr.",
+            "zh": "通知没有提到10点；星期六11点开门。"
+          }
         },
         {
           "text": "Um 11 Uhr.",
@@ -110,13 +135,24 @@
       "prompt": "Wo trifft sich die Gruppe?",
       "options": [
         {
-          "text": "Vor der Halle."
+          "text": "Vor der Halle.",
+          "zh": "在体育馆门口。"
         },
         {
-          "text": "In der Halle."
+          "text": "In der Halle.",
+          "zh": "在体育馆里。",
+          "feedback": {
+            "de": "In der Halle wird gespielt, aber der Treffpunkt liegt davor.",
+            "zh": "大家在体育馆里面运动，但集合地点在体育馆门口。"
+          }
         },
         {
-          "text": "Am Sportplatz."
+          "text": "Am Sportplatz.",
+          "zh": "在运动场。",
+          "feedback": {
+            "de": "Ben bittet ausdrücklich, nicht zum Sportplatz zu kommen.",
+            "zh": "Ben 明确要求不要去运动场。"
+          }
         }
       ],
       "correct": [

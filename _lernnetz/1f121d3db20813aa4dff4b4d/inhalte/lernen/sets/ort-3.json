@@ -1,0 +1,231 @@
+{
+  "id": "ort-3",
+  "title": "Wo oder wohin?",
+  "zh": "在哪里，还是到哪里去？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "ort-book-on",
+      "type": "choice",
+      "prompt": "Wo liegt das Buch? Es liegt __ Tisch.",
+      "zh": "书在哪里？选出正确的德语表达。",
+      "options": [
+        {
+          "text": "auf den",
+          "feedback": {
+            "de": "Bei „Wo?“ beschreibt „liegt“ den Ort. Mit „auf“ steht hier der Dativ, nicht der Akkusativ „den“.",
+            "zh": "“Wo?”问位置，“liegt”描述所在处。这里的“auf”使用第三格 dem，不是第四格 den。"
+          }
+        },
+        {
+          "text": "auf dem"
+        },
+        {
+          "text": "unter dem",
+          "feedback": {
+            "de": "„Unter dem Tisch“ bedeutet darunter; der Ausgangstext nennt aber die Tischplatte.",
+            "zh": "“unter dem Tisch”是桌子下面，但原文说的是桌面上。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "ort",
+      "passageZh": "书放在桌面上。",
+      "sourceId": "ort-book-on",
+      "skill": "read",
+      "passage": "Das Buch liegt auf der Tischplatte.",
+      "feedback": {
+        "de": "Wo? Das Buch bleibt liegen. Auf dem Tisch.",
+        "zh": "问位置：书已经在桌上。用 auf dem Tisch。"
+      }
+    },
+    {
+      "id": "ort-book-to",
+      "type": "choice",
+      "prompt": "Wohin lege ich das Buch? Ich lege es __ Tisch.",
+      "zh": "我把书放到哪里？选出正确的德语表达。",
+      "options": [
+        {
+          "text": "hinter den",
+          "feedback": {
+            "de": "„Hinter den Tisch“ bezeichnet das Ziel hinter dem Tisch; das Buch soll auf die Tischplatte.",
+            "zh": "“hinter den Tisch”指放到桌子后面，而题中要放到桌面上。"
+          }
+        },
+        {
+          "text": "auf dem",
+          "feedback": {
+            "de": "Bei „Wohin?“ ist die Tischplatte das neue Ziel. Der Dativ „auf dem“ beschreibt einen Ort, nicht dieses Ziel.",
+            "zh": "“Wohin?”问新目的地，即桌面。“auf dem”第三格描述位置，不表示这里的目标。"
+          }
+        },
+        {
+          "text": "auf den"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "ort",
+      "passageZh": "起初书在椅子上，后来书在桌上。",
+      "sourceId": "ort-book-to",
+      "skill": "read",
+      "passage": "Zuerst: Das Buch liegt auf dem Stuhl. Danach: Das Buch liegt auf dem Tisch.",
+      "feedback": {
+        "de": "Wohin? Das Buch hat ein neues Ziel: auf den Tisch.",
+        "zh": "问目的地：把书放到桌面上。用 auf den Tisch。"
+      }
+    },
+    {
+      "id": "ort-bag-to",
+      "type": "choice",
+      "prompt": "Wohin stelle ich die Tasche? Ich stelle sie __ Tisch.",
+      "zh": "我把包放到哪里？选出正确的德语表达。",
+      "options": [
+        {
+          "text": "unter dem",
+          "feedback": {
+            "de": "„Unter dem Tisch“ beschreibt die Lage; beim Stellen an einen neuen Ort ist hier der Akkusativ nötig.",
+            "zh": "“unter dem Tisch”描述位置；把包放到新位置时，这里需要第四格。"
+          }
+        },
+        {
+          "text": "unter den"
+        },
+        {
+          "text": "über den",
+          "feedback": {
+            "de": "„Über den Tisch“ bezeichnet ein Ziel oberhalb des Tisches, aber die Tasche soll darunter stehen.",
+            "zh": "“über den Tisch”指桌子上方的目标，但包应放在桌下。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "ort",
+      "passageZh": "包起初在床边，后来在桌板正下方。",
+      "sourceId": "ort-bag-to",
+      "skill": "read",
+      "passage": "Die Tasche steht zuerst neben dem Bett, danach direkt unter der Tischplatte.",
+      "feedback": {
+        "de": "Das Ziel liegt unter dem Tisch. Deshalb: Ich stelle sie unter den Tisch.",
+        "zh": "目的地在桌子下面。表示放过去，用 unter den Tisch。"
+      }
+    },
+    {
+      "id": "ort-down",
+      "type": "choice",
+      "prompt": "Welche Richtung ist gemeint?",
+      "zh": "这是朝哪个方向移动？",
+      "options": [
+        {
+          "text": "Nach links.",
+          "feedback": {
+            "de": "Das Buch geht ins untere Regalfach; eine Bewegung nach links wird nicht beschrieben.",
+            "zh": "书要移到下面的格子，没有描述向左移动。"
+          }
+        },
+        {
+          "text": "Nach oben.",
+          "feedback": {
+            "de": "Das Zielfach ist niedriger als das Startfach, nicht höher.",
+            "zh": "目标格子低于起始格子，不是更高。"
+          }
+        },
+        {
+          "text": "Nach unten."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "ort",
+      "passageZh": "书要从书架上层移到下层。",
+      "sourceId": "ort-down",
+      "skill": "read",
+      "passage": "Das Buch soll vom oberen ins untere Regalfach.",
+      "feedback": {
+        "de": "Das Ziel liegt tiefer als der Start.",
+        "zh": "目的地比起点低。"
+      }
+    },
+    {
+      "id": "ort-up",
+      "type": "choice",
+      "prompt": "Welche Richtung ist gemeint?",
+      "zh": "这是朝哪个方向走？",
+      "options": [
+        {
+          "text": "Nach oben."
+        },
+        {
+          "text": "Nach unten.",
+          "feedback": {
+            "de": "Der erste Stock liegt oberhalb des Erdgeschosses, nicht darunter.",
+            "zh": "地面层上一层（erster Stock）位于地面层上方，不在下方。"
+          }
+        },
+        {
+          "text": "Nach rechts.",
+          "feedback": {
+            "de": "Der Wechsel vom Erdgeschoss zum ersten Stock beschreibt eine Höhenänderung, keine Rechtsbewegung.",
+            "zh": "从底层（Erdgeschoss）到楼上一层（erster Stock）是向上移动，不是向右移动。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "ort",
+      "passageZh": "孩子从底层走到上一层。",
+      "sourceId": "ort-up",
+      "skill": "read",
+      "passage": "Das Kind geht vom Erdgeschoss in den ersten Stock.",
+      "feedback": {
+        "de": "Der erste Stock liegt über dem Erdgeschoss.",
+        "zh": "上一层在底层上方。"
+      }
+    },
+    {
+      "id": "ort-park-in",
+      "type": "choice",
+      "prompt": "Wo läuft das Kind? Es läuft __.",
+      "zh": "孩子在哪里跑？",
+      "options": [
+        {
+          "text": "im Park"
+        },
+        {
+          "text": "in den Park",
+          "feedback": {
+            "de": "„In den Park“ beschreibt den Weg hinein; das Kind ist während des ganzen Wegs bereits innerhalb des Parks.",
+            "zh": "“in den Park”表示进入公园，但孩子一路都已经在公园里面。"
+          }
+        },
+        {
+          "text": "aus dem Park",
+          "feedback": {
+            "de": "„Aus dem Park“ beschreibt das Verlassen; das Kind verlässt den Park laut Beschreibung nicht.",
+            "zh": "“aus dem Park”表示离开公园，但题中孩子没有离开。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "ort",
+      "passageZh": "孩子一直在公园里面跑，没有穿过入口或出口。",
+      "sourceId": "ort-park-in",
+      "skill": "read",
+      "passage": "Das Kind läuft die ganze Zeit innerhalb des Parks. Es geht nicht durch den Eingang oder Ausgang.",
+      "feedback": {
+        "de": "Der ganze Weg bleibt im Park.",
+        "zh": "跑步的整个路线都在公园里。"
+      }
+    }
+  ]
+}

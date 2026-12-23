@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Nein, ich habe den Kassenbon nicht dabei.",
-          "zh": "不能，我没带小票。"
+          "zh": "不能，我没带小票。",
+          "feedback": {
+            "de": "Der Kunde hat den Kassenbon laut Text dabei.",
+            "zh": "原文说顾客随身带了购物小票。"
+          }
         },
         {
           "text": "Ja, die Frist passt und ich habe den Kassenbon dabei.",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Nein, 14 Tage sind schon vorbei.",
-          "zh": "不能，已经超过14天了。"
+          "zh": "不能，已经超过14天了。",
+          "feedback": {
+            "de": "Der Kauf liegt nur fünf Tage zurück, nicht mehr als 14 Tage.",
+            "zh": "购买才过去五天，未超过 14 天。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Nein, 14 Tage sind schon vorbei.",
-          "zh": "不能，已经超过14天了。"
+          "zh": "不能，已经超过14天了。",
+          "feedback": {
+            "de": "Drei Tage liegen innerhalb der 14-Tage-Frist des erfundenen Geschäfts.",
+            "zh": "三天仍在这个虚构商店的 14 天期限内。"
+          }
         },
         {
           "text": "Ja, die Frist passt und ich habe den Kassenbon dabei.",
-          "zh": "能，没超过期限，而且我带了小票。"
+          "zh": "能，没超过期限，而且我带了小票。",
+          "feedback": {
+            "de": "Die Frist passt, aber der Kassenbon liegt zu Hause.",
+            "zh": "期限符合要求，但购物小票在家里。"
+          }
         },
         {
           "text": "Nein, ich habe den Kassenbon nicht dabei.",
@@ -85,11 +101,19 @@
         },
         {
           "text": "Nein, ich habe den Kassenbon nicht dabei.",
-          "zh": "不能，我没带小票。"
+          "zh": "不能，我没带小票。",
+          "feedback": {
+            "de": "Der Kassenbon ist laut Text vorhanden.",
+            "zh": "原文说购物小票已经带来了。"
+          }
         },
         {
           "text": "Ja, die Frist passt und ich habe den Kassenbon dabei.",
-          "zh": "能，没超过期限，而且我带了小票。"
+          "zh": "能，没超过期限，而且我带了小票。",
+          "feedback": {
+            "de": "20 Tage überschreiten die im Beispiel genannten 14 Tage trotz vorhandenem Bon.",
+            "zh": "虽然带了购物小票，但 20 天已超过题中规定的 14 天。"
+          }
         }
       ],
       "correct": [

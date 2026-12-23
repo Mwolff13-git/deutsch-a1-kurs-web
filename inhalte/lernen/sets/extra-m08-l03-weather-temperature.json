@@ -17,11 +17,19 @@
         },
         {
           "text": "In Kiel",
-          "zh": "基尔更暖和"
+          "zh": "基尔更暖和",
+          "feedback": {
+            "de": "Kiel hat 15 Grad; die Temperatur liegt damit unter Bonns 18 Grad.",
+            "zh": "Kiel 是 15 度，低于 Bonn 的 18 度。"
+          }
         },
         {
           "text": "In beiden Städten ist es gleich warm",
-          "zh": "两座城市一样暖和"
+          "zh": "两座城市一样暖和",
+          "feedback": {
+            "de": "18 und 15 Grad sind nicht gleich, unabhängig von Sonne oder Regen.",
+            "zh": "18 度和 15 度不同，无论天气是晴是雨。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "In Bonn",
-          "zh": "波恩更暖和"
+          "zh": "波恩更暖和",
+          "feedback": {
+            "de": "Bonn hat 14 Grad, Kiel 17; Sonnenschein allein macht Bonn hier nicht wärmer.",
+            "zh": "Bonn 是 14 度，Kiel 是 17 度，晴天不代表 Bonn 就更暖。"
+          }
         },
         {
           "text": "In Kiel",
@@ -55,7 +67,11 @@
         },
         {
           "text": "In beiden Städten ist es gleich warm",
-          "zh": "两座城市一样暖和"
+          "zh": "两座城市一样暖和",
+          "feedback": {
+            "de": "Die Temperaturen 14 und 17 Grad unterscheiden sich um drei Grad.",
+            "zh": "14 度与 17 度相差三度。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "In Bonn",
-          "zh": "波恩更暖和"
+          "zh": "波恩更暖和",
+          "feedback": {
+            "de": "Bonn hat Sonne, aber ebenfalls 16 Grad wie Kiel.",
+            "zh": "Bonn 虽然晴天，却与 Kiel 一样都是 16 度。"
+          }
         },
         {
           "text": "In Kiel",
-          "zh": "基尔更暖和"
+          "zh": "基尔更暖和",
+          "feedback": {
+            "de": "Kiel hat Regen, aber ebenfalls 16 Grad wie Bonn.",
+            "zh": "Kiel 虽然下雨，却与 Bonn 一样都是 16 度。"
+          }
         },
         {
           "text": "In beiden Städten ist es gleich warm",

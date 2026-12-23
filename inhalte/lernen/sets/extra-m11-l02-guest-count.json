@@ -13,11 +13,19 @@
       "options": [
         {
           "text": "1 Person",
-          "zh": "1 位客人"
+          "zh": "1 位客人",
+          "feedback": {
+            "de": "Die Mutter und die schreibende Person kommen beide.",
+            "zh": "母亲和写信人都会来。"
+          }
         },
         {
           "text": "3 Personen",
-          "zh": "3 位客人"
+          "zh": "3 位客人",
+          "feedback": {
+            "de": "Der Vater kann nicht kommen und wird deshalb nicht mitgezählt.",
+            "zh": "父亲不能来，所以不计入人数。"
+          }
         },
         {
           "text": "2 Personen",
@@ -51,11 +59,19 @@
         },
         {
           "text": "2 Personen",
-          "zh": "2 位客人"
+          "zh": "2 位客人",
+          "feedback": {
+            "de": "Lea, Ben und „ich“ sind drei verschiedene Personen.",
+            "zh": "Lea、Ben 与写信人是三个人。"
+          }
         },
         {
           "text": "1 Person",
-          "zh": "1 位客人"
+          "zh": "1 位客人",
+          "feedback": {
+            "de": "„Zu dritt“ bedeutet ausdrücklich drei Personen.",
+            "zh": "“zu dritt”明确表示三个人一起。"
+          }
         }
       ],
       "correct": [
@@ -81,7 +97,11 @@
       "options": [
         {
           "text": "2 Personen",
-          "zh": "2 位客人"
+          "zh": "2 位客人",
+          "feedback": {
+            "de": "Die beiden Freunde können nicht kommen; sie zählen nicht als Gäste.",
+            "zh": "两位朋友不能来，不能算入客人人数。"
+          }
         },
         {
           "text": "1 Person",
@@ -89,7 +109,11 @@
         },
         {
           "text": "3 Personen",
-          "zh": "3 位客人"
+          "zh": "3 位客人",
+          "feedback": {
+            "de": "Die beiden Freunde bleiben fern. „Allein“ meint nur die schreibende Person.",
+            "zh": "两位朋友不参加；“allein”指写信人独自一人。"
+          }
         }
       ],
       "correct": [

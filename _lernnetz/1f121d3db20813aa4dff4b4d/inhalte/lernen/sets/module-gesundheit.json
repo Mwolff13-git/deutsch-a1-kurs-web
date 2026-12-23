@@ -1,0 +1,187 @@
+{
+  "id": "module-gesundheit",
+  "title": "Gesundheit und Hilfe",
+  "zh": "健康和求助",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "gesundheit-word-1",
+      "type": "card",
+      "prompt": "der Schmerz",
+      "zh": "疼痛",
+      "words": [
+        {
+          "text": "der Schmerz",
+          "zh": "疼痛",
+          "ipa": "ʃmɛʁt͡s"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich habe Schmerzen im Rücken."
+    },
+    {
+      "id": "gesundheit-word-2",
+      "type": "card",
+      "prompt": "die Praxis",
+      "zh": "诊所",
+      "words": [
+        {
+          "text": "die Praxis",
+          "zh": "诊所",
+          "ipa": "ˈpʁaksɪs"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich rufe in der Praxis an."
+    },
+    {
+      "id": "gesundheit-word-3",
+      "type": "card",
+      "prompt": "der Termin",
+      "zh": "预约",
+      "words": [
+        {
+          "text": "der Termin",
+          "zh": "预约",
+          "ipa": "tɛʁˈmiːn"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich brauche einen Termin."
+    },
+    {
+      "id": "gesundheit-word-4",
+      "type": "card",
+      "prompt": "die Hilfe",
+      "zh": "帮助",
+      "words": [
+        {
+          "text": "die Hilfe",
+          "zh": "帮助",
+          "ipa": "ˈhɪlfə"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich brauche Hilfe."
+    },
+    {
+      "id": "gesundheit-frame",
+      "type": "choice",
+      "prompt": "Du möchtest sagen, was dir fehlt. Ergänze den Satz mit einer passenden Beschwerde.",
+      "zh": "你想说哪里不舒服。补全句子，描述症状。",
+      "options": [
+        {
+          "text": "um zehn Uhr"
+        },
+        {
+          "text": "in der Praxis"
+        },
+        {
+          "text": "Kopfschmerzen"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "gesundheit-frame",
+      "skill": "write",
+      "passage": "Ich habe ___.",
+      "feedback": {
+        "de": "„Kopfschmerzen“ sagt, was dir fehlt.",
+        "zh": "Kopfschmerzen 表示头疼。"
+      }
+    },
+    {
+      "id": "gesundheit-read",
+      "type": "choice",
+      "prompt": "Wann ist die Praxis heute geöffnet?",
+      "zh": "诊所今天什么时候开门？",
+      "options": [
+        {
+          "text": "Von 8 bis 12 Uhr.",
+          "zh": "8点到12点。"
+        },
+        {
+          "text": "Von 12 bis 18 Uhr.",
+          "zh": "12点到18点。"
+        },
+        {
+          "text": "Den ganzen Tag.",
+          "zh": "一整天。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "module-read",
+      "sourceId": "gesundheit-read",
+      "skill": "read",
+      "passage": "Praxis am Markt: Heute ist die Praxis von 8 bis 12 Uhr geöffnet. Am Nachmittag bleibt sie geschlossen.",
+      "feedback": {
+        "de": "„Von 8 bis 12 Uhr“ ist die Öffnungszeit.",
+        "zh": "诊所今天从 8 点开到 12 点。"
+      }
+    },
+    {
+      "id": "gesundheit-write",
+      "type": "self",
+      "prompt": "Schreib der Praxis: Du hast seit gestern Halsschmerzen. Bitte um einen Termin am Freitag.",
+      "zh": "给诊所写消息：你从昨天起就喉咙疼，想预约周五看诊。",
+      "solution": "Guten Tag, ich habe seit gestern Halsschmerzen. Haben Sie am Freitag einen Termin frei?",
+      "sourceType": "module-write",
+      "examples": [
+        "Guten Tag, ich habe seit gestern Halsschmerzen. Haben Sie am Freitag einen Termin frei?",
+        "Seit gestern tut mein Hals weh. Kann ich am Freitag kommen?"
+      ],
+      "criteriaZh": [
+        "我说喉咙疼，并说明是从昨天开始的。",
+        "我想预约周五看诊。"
+      ],
+      "sourceId": "gesundheit-write",
+      "skill": "write",
+      "criteria": [
+        "Ich nenne Halsschmerzen und „seit gestern“.",
+        "Ich bitte um einen Termin am Freitag."
+      ]
+    },
+    {
+      "id": "gesundheit-hear",
+      "type": "listen",
+      "prompt": "Bis wann sollen Sie zurückrufen?",
+      "zh": "您最晚什么时候回电话？",
+      "options": [
+        {
+          "text": "Morgen um 14 Uhr.",
+          "zh": "明天14点。"
+        },
+        {
+          "text": "Heute bis 12 Uhr.",
+          "zh": "今天最迟12点回电话。"
+        },
+        {
+          "text": "Heute bis 14 Uhr.",
+          "zh": "今天最迟14点回电话。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/a314b97c43caa6927fa8c6f9f7cbd27eb2cdd0011a060c5c65b0d891b507d871.wav",
+        "slow": "medien/lernen/a93ad8e929020e0bfc442c31dad923b5ad7724fd3efc4803a88a2d4d869b7bcb.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-m04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Frau Kern sagt „heute bis vierzehn Uhr“.",
+        "zh": "科恩女士说今天 14 点前回电话。"
+      },
+      "transcript": [
+        "Guten Tag, Herr Berger. Hier spricht Frau Kern aus der Praxis am Park. Bitte rufen Sie uns heute bis vierzehn Uhr zurück. Morgen sind wir nicht da."
+      ]
+    }
+  ]
+}

@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Erst ab 22 Uhr leise sein.",
-          "zh": "从22点起才需要保持安静。"
+          "zh": "从22点起才需要保持安静。",
+          "feedback": {
+            "de": "Die Bitte gilt ab 20 Uhr, nicht erst ab 22 Uhr.",
+            "zh": "要求从 20 点开始保持安静，不是 22 点。"
+          }
         },
         {
           "text": "Jetzt leise sein.",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Nur bis 20 Uhr leise sein.",
-          "zh": "只需要保持安静到20点。"
+          "zh": "只需要保持安静到20点。",
+          "feedback": {
+            "de": "„Ab“ bezeichnet den Beginn um 20 Uhr, nicht das Ende.",
+            "zh": "“ab”表示从 20 点开始，并不是到这时结束。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "Die Pause beginnt um 15 Uhr.",
-          "zh": "电梯从15点开始停运。"
+          "zh": "电梯从15点开始停运。",
+          "feedback": {
+            "de": "„Bis 15 Uhr nicht“ bezeichnet das Ende der Pause, nicht ihren Beginn.",
+            "zh": "“bis 15 Uhr nicht”表示暂停到 15 点为止，不是从那时开始。"
+          }
         },
         {
           "text": "Die Pause dauert den ganzen Tag.",
-          "zh": "电梯全天停运。"
+          "zh": "电梯全天停运。",
+          "feedback": {
+            "de": "Der Zettel begrenzt die Pause ausdrücklich bis 15 Uhr.",
+            "zh": "通知明确说停运至 15 点，不是全天。"
+          }
         },
         {
           "text": "Um 14 Uhr hat der Aufzug noch Pause.",
@@ -85,11 +101,19 @@
         },
         {
           "text": "In den Flur.",
-          "zh": "放到楼道里。"
+          "zh": "放到楼道里。",
+          "feedback": {
+            "de": "Im Flur sollen ausdrücklich keine Schuhe stehen.",
+            "zh": "通知明确说走廊里不要放鞋子。"
+          }
         },
         {
           "text": "In den Hof.",
-          "zh": "放到院子里。"
+          "zh": "放到院子里。",
+          "feedback": {
+            "de": "Die Wohnung ist ausdrücklich als Ziel genannt; ein Hof kommt nicht vor.",
+            "zh": "通知明确要求放进家里，并未提及院子。"
+          }
         }
       ],
       "correct": [

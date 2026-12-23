@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Äpfel",
-          "zh": "苹果"
+          "zh": "苹果",
+          "feedback": {
+            "de": "Äpfel sind laut Nachricht noch vorhanden.",
+            "zh": "原文说苹果还有。"
+          }
         },
         {
           "text": "Tomaten",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Kartoffeln",
-          "zh": "土豆"
+          "zh": "土豆",
+          "feedback": {
+            "de": "Kartoffeln sind laut Nachricht noch vorhanden.",
+            "zh": "原文说土豆还有。"
+          }
         }
       ],
       "correct": [
@@ -51,11 +59,19 @@
         },
         {
           "text": "Tomaten",
-          "zh": "西红柿"
+          "zh": "西红柿",
+          "feedback": {
+            "de": "Die Tomaten hat die Person bereits gekauft.",
+            "zh": "原文说西红柿已经买了。"
+          }
         },
         {
           "text": "Kartoffeln",
-          "zh": "土豆"
+          "zh": "土豆",
+          "feedback": {
+            "de": "Die Kartoffeln hat die Person bereits gekauft.",
+            "zh": "原文说土豆已经买了。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Äpfel",
-          "zh": "苹果"
+          "zh": "苹果",
+          "feedback": {
+            "de": "Äpfel werden für die Suppe nicht benötigt.",
+            "zh": "汤不需要苹果。"
+          }
         },
         {
           "text": "Tomaten",
-          "zh": "西红柿"
+          "zh": "西红柿",
+          "feedback": {
+            "de": "Tomaten sind vorhanden, laut Nachricht fehlt die andere Zutat.",
+            "zh": "西红柿已经有了，缺的是另一种食材。"
+          }
         },
         {
           "text": "Kartoffeln",

@@ -11,13 +11,24 @@
       "prompt": "Wie bekommen Sie den Termin?",
       "options": [
         {
-          "text": "Mit der Post."
+          "text": "Mit der Post.",
+          "zh": "通过邮寄。",
+          "feedback": {
+            "de": "Ein Brief oder eine Postsendung wird nicht erwähnt. Achte auf den letzten Satz.",
+            "zh": "原文没有提到邮寄信件或包裹。请看最后一句。"
+          }
         },
         {
-          "text": "Per E-Mail."
+          "text": "Per E-Mail.",
+          "zh": "通过电子邮件。"
         },
         {
-          "text": "Am Telefon."
+          "text": "Am Telefon.",
+          "zh": "通过电话。",
+          "feedback": {
+            "de": "Im Text wird keine Telefonnummer verlangt. Achte auf die Art der Kontaktaufnahme im letzten Satz.",
+            "zh": "原文没有要求填写电话号码。请看最后一句说明了哪种联系方式。"
+          }
         }
       ],
       "correct": [
@@ -30,7 +41,8 @@
       "feedback": {
         "de": "Die Zeit für den Termin kommt per E-Mail.",
         "zh": "通知最后说明用电子邮件发送时间。"
-      }
+      },
+      "zh": "您会通过什么方式收到预约信息？"
     },
     {
       "id": "m01-l03-listen",
@@ -38,10 +50,18 @@
       "prompt": "Welche Hausnummer ist richtig?",
       "options": [
         {
-          "text": "80."
+          "text": "80.",
+          "feedback": {
+            "de": "„Achtzig“ wird nicht als Hausnummer genannt. Achte auf die Zahl, mit der Frau Kaya die erste Angabe korrigiert.",
+            "zh": "录音里没有把“achtzig（80）”说成门牌号。留意 Kaya 女士纠正门牌号时说出的数字。"
+          }
         },
         {
-          "text": "8."
+          "text": "8.",
+          "feedback": {
+            "de": "Acht ist nur die erste, falsche Angabe. Frau Kaya korrigiert sie.",
+            "zh": "acht（8）只是最初报出的错误号码。Kaya 女士随后纠正了它。"
+          }
         },
         {
           "text": "18."
@@ -66,7 +86,8 @@
         "In der Seestraße, ja. Aber meine Hausnummer ist achtzehn.",
         "Danke. Und ist Bremen richtig?",
         "Ja, genau."
-      ]
+      ],
+      "zh": "哪个门牌号是正确的？"
     },
     {
       "id": "m01-l03-review",
@@ -74,13 +95,22 @@
       "prompt": "Was schreibt Ana bei „Wohnort“?",
       "options": [
         {
-          "text": "Köln."
+          "text": "Köln.",
+          "zh": "科隆。"
         },
         {
-          "text": "Parkweg."
+          "text": "Parkweg.",
+          "feedback": {
+            "de": "Parkweg ist der Straßenname. „Wohnort“ fragt nach der Stadt oder Gemeinde.",
+            "zh": "Parkweg 是街道名。“Wohnort”一栏要填居住的城市或城镇。"
+          }
         },
         {
-          "text": "6."
+          "text": "6.",
+          "feedback": {
+            "de": "6 ist die Hausnummer. Das Feld „Wohnort“ verlangt den Ort, nicht die Hausnummer.",
+            "zh": "6 是门牌号。“Wohnort”一栏要填居住地，不是门牌号。"
+          }
         }
       ],
       "correct": [
@@ -93,7 +123,8 @@
       "feedback": {
         "de": "Der Wohnort ist die Stadt, in der Ana wohnt. Sie trägt Köln ein.",
         "zh": "Wohnort 填居住的城市或镇，这里写 Köln。"
-      }
+      },
+      "zh": "Ana 应该在“Wohnort（居住地）”一栏填写什么？"
     },
     {
       "id": "m01-l03-write",
@@ -143,7 +174,8 @@
         "正确区分名和姓",
         "街道及门牌号",
         "居住地"
-      ]
+      ],
+      "zh": "替这个人报名参加课程。根据给出的信息，填写四个栏目。"
     },
     {
       "id": "m01-l03-lh1",
@@ -151,10 +183,18 @@
       "prompt": "Welche Hausnummer ist richtig?",
       "options": [
         {
-          "text": "12."
+          "text": "12.",
+          "feedback": {
+            "de": "Zwölf war die frühere Hausnummer. Gesucht ist die heutige Nummer.",
+            "zh": "zwölf（12）是以前的门牌号。题目问的是现在的号码。"
+          }
         },
         {
-          "text": "2."
+          "text": "2.",
+          "feedback": {
+            "de": "Zwei wird nicht genannt. Hör auf die Zahl hinter „jetzt“.",
+            "zh": "录音里没有提到 zwei（2）。留意“jetzt（现在）”后面的数字。"
+          }
         },
         {
           "text": "20."
@@ -175,7 +215,8 @@
       },
       "transcript": [
         "Das Büro ist in der Birkenstraße. Früher war es Nummer zwölf, jetzt ist es Nummer zwanzig."
-      ]
+      ],
+      "zh": "哪个门牌号是正确的？"
     },
     {
       "id": "m01-l03-lh2",
@@ -186,10 +227,18 @@
           "text": "47."
         },
         {
-          "text": "74."
+          "text": "74.",
+          "feedback": {
+            "de": "Vierundsiebzig ist die Hausnummer der Apotheke, nicht der Schule.",
+            "zh": "vierundsiebzig（74）是药店的门牌号，不是学校的。"
+          }
         },
         {
-          "text": "17."
+          "text": "17.",
+          "feedback": {
+            "de": "Siebzehn wird nicht genannt. Hör auf die Zahl direkt nach dem Straßennamen der Schule.",
+            "zh": "录音里没有提到 siebzehn（17）。留意学校街道名称后面的数字。"
+          }
         }
       ],
       "correct": [
@@ -207,7 +256,8 @@
       },
       "transcript": [
         "Sie finden die Schule in der Lindenallee siebenundvierzig. Die Tür mit der Nummer vierundsiebzig ist die Apotheke."
-      ]
+      ],
+      "zh": "学校的门牌号是多少？"
     },
     {
       "id": "m01-l03-lr2",
@@ -215,13 +265,24 @@
       "prompt": "Wie bekommen Sie einen Termin?",
       "options": [
         {
-          "text": "Nur per Telefon."
+          "text": "Nur per Telefon.",
+          "zh": "只能通过电话。",
+          "feedback": {
+            "de": "Der Text nennt keinen telefonischen Weg zur Terminvereinbarung. Achte auf „nur“.",
+            "zh": "原文没有说可以通过电话预约。留意“nur（只、仅）”。"
+          }
         },
         {
-          "text": "Per E-Mail."
+          "text": "Per E-Mail.",
+          "zh": "通过电子邮件。"
         },
         {
-          "text": "Am Montag in der Praxis."
+          "text": "Am Montag in der Praxis.",
+          "zh": "周一到诊所预约。",
+          "feedback": {
+            "de": "Montags bleibt die Praxis geschlossen. An diesem Tag kann man dort keinen Termin vereinbaren.",
+            "zh": "诊所周一不营业，因此那天不能到诊所预约。"
+          }
         }
       ],
       "correct": [
@@ -233,7 +294,8 @@
       "passage": "Die Praxis nimmt Termine nur per E-Mail an. Schreiben Sie an praxis@example.org. Montags bleibt die Praxis zu.",
       "feedback": {
         "zh": "正确答案：Per E-Mail. 请对照阅读材料。"
-      }
+      },
+      "zh": "您可以怎样预约？"
     },
     {
       "id": "m01-l03-review-write-1",
@@ -272,7 +334,8 @@
           ],
           "zh": "居住地"
         }
-      ]
+      ],
+      "zh": "根据上面的德语信息，分别填写名、姓、街道和门牌号，以及居住地。"
     },
     {
       "id": "m01-l03-review-write-2",
@@ -311,7 +374,8 @@
           ],
           "zh": "居住地"
         }
-      ]
+      ],
+      "zh": "根据上面的德语信息，分别填写名、姓、街道和门牌号，以及居住地。"
     }
   ]
 }

@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Bis 10 Uhr.",
-          "zh": "到10点。"
+          "zh": "到10点。",
+          "feedback": {
+            "de": "10 Uhr ist das Ende des Frühstücks, nicht die Auscheckfrist.",
+            "zh": "10点是早餐截止时间，不是退房截止时间。"
+          }
         },
         {
           "text": "Bis 7 Uhr.",
-          "zh": "到7点。"
+          "zh": "到7点。",
+          "feedback": {
+            "de": "Um 7 Uhr beginnt das Frühstück; das Auschecken ist bis 11 Uhr möglich.",
+            "zh": "7点开始供应早餐；退房截止时间是11点。"
+          }
         },
         {
           "text": "Bis 11 Uhr.",
@@ -42,7 +50,11 @@
       "options": [
         {
           "text": "Im zweiten Stock.",
-          "zh": "在地面层上两层。"
+          "zh": "在地面层上两层。",
+          "feedback": {
+            "de": "Im zweiten Stock ist das Zimmer; Frühstück gibt es im Erdgeschoss.",
+            "zh": "客房在地面层以上第二层（2. Stock）；早餐在底层。"
+          }
         },
         {
           "text": "Im Erdgeschoss.",
@@ -50,7 +62,11 @@
         },
         {
           "text": "Auf dem Zimmer.",
-          "zh": "在客房里。"
+          "zh": "在客房里。",
+          "feedback": {
+            "de": "Das Frühstück wird für das Erdgeschoss angekündigt, nicht für das Zimmer.",
+            "zh": "早餐安排在底层，不是在客房。"
+          }
         }
       ],
       "correct": [
@@ -85,10 +101,18 @@
           "text": "68 Euro."
         },
         {
-          "text": "59 Euro."
+          "text": "59 Euro.",
+          "feedback": {
+            "de": "59 Euro deckt nur die Übernachtung, ohne Frühstück.",
+            "zh": "59欧元只包括住宿，不含早餐。"
+          }
         },
         {
-          "text": "9 Euro."
+          "text": "9 Euro.",
+          "feedback": {
+            "de": "9 Euro ist nur das Frühstück; die Übernachtung kommt hinzu.",
+            "zh": "9欧元只是早餐费，还要加上住宿费。"
+          }
         }
       ],
       "correct": [
@@ -183,13 +207,24 @@
       "prompt": "Wo gibt es Frühstück?",
       "options": [
         {
-          "text": "In der Halle."
+          "text": "In der Halle.",
+          "zh": "在大厅里。",
+          "feedback": {
+            "de": "In der Halle gibt es nur Kaffee, kein Frühstück.",
+            "zh": "大厅里只有咖啡，没有早餐。"
+          }
         },
         {
-          "text": "Im Zimmer."
+          "text": "Im Zimmer.",
+          "zh": "在客房里。",
+          "feedback": {
+            "de": "Auf das Zimmer wird kein Frühstück gebracht.",
+            "zh": "这里不提供客房早餐。"
+          }
         },
         {
-          "text": "Im Café unten."
+          "text": "Im Café unten.",
+          "zh": "在楼下的咖啡馆里。"
         }
       ],
       "correct": [
@@ -215,13 +250,24 @@
       "prompt": "Wo gibt es Frühstück?",
       "options": [
         {
-          "text": "Im kleinen Saal."
+          "text": "Im kleinen Saal.",
+          "zh": "在小厅里。"
         },
         {
-          "text": "Im Restaurant."
+          "text": "Im Restaurant.",
+          "zh": "在餐厅里。",
+          "feedback": {
+            "de": "Das Restaurant ist heute geschlossen.",
+            "zh": "今天餐厅关闭。"
+          }
         },
         {
-          "text": "Im Zimmer."
+          "text": "Im Zimmer.",
+          "zh": "在客房里。",
+          "feedback": {
+            "de": "Das Frühstück wird im kleinen Saal neben der Rezeption angeboten.",
+            "zh": "早餐安排在前台旁的小厅。"
+          }
         }
       ],
       "correct": [
@@ -248,7 +294,11 @@
       "options": [
         {
           "text": "Bis 18 Uhr.",
-          "zh": "到18点。"
+          "zh": "到18点。",
+          "feedback": {
+            "de": "Bis 18 Uhr kann man Gepäck an der Rezeption lassen; das Zimmer muss früher frei sein.",
+            "zh": "行李可寄存在前台直到18点；客房需要更早腾出。"
+          }
         },
         {
           "text": "Bis 11 Uhr.",
@@ -256,7 +306,11 @@
         },
         {
           "text": "Bis 10 Uhr.",
-          "zh": "到10点。"
+          "zh": "到10点。",
+          "feedback": {
+            "de": "10 Uhr ist das Ende des Frühstücks, nicht die Abreisezeit.",
+            "zh": "10点是早餐结束时间，不是退房时间。"
+          }
         }
       ],
       "correct": [

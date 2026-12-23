@@ -11,13 +11,24 @@
       "prompt": "Was soll das Kind mitbringen?",
       "options": [
         {
-          "text": "Eine Flasche Wasser."
+          "text": "Eine Flasche Wasser.",
+          "zh": "一瓶水。"
         },
         {
-          "text": "Ein Mittagessen."
+          "text": "Ein Mittagessen.",
+          "zh": "一份午餐。",
+          "feedback": {
+            "de": "Das Mittagessen bekommen die Kinder vor Ort.",
+            "zh": "孩子们会在当地得到午餐，不需要自带。"
+          }
         },
         {
-          "text": "Ein Schulbuch."
+          "text": "Ein Schulbuch.",
+          "zh": "一本课本。",
+          "feedback": {
+            "de": "Ein Schulbuch wird für den Ausflug nicht verlangt.",
+            "zh": "出游通知没有要求带课本。"
+          }
         }
       ],
       "correct": [
@@ -41,11 +52,19 @@
       "options": [
         {
           "text": "In Raum 18.",
-          "zh": "在18号房间。"
+          "zh": "在18号房间。",
+          "feedback": {
+            "de": "Achtzehn Uhr ist der Beginn des Elternabends, nicht die Raumnummer.",
+            "zh": "18点是家长会开始的时间，不是教室号码。"
+          }
         },
         {
           "text": "In Raum 40.",
-          "zh": "在40号房间。"
+          "zh": "在40号房间。",
+          "feedback": {
+            "de": "Raum vierzig ist ausdrücklich nicht der Treffpunkt.",
+            "zh": "录音明确说不是在40号房间集合。"
+          }
         },
         {
           "text": "In Raum 14.",
@@ -79,7 +98,11 @@
       "options": [
         {
           "text": "Am Montag.",
-          "zh": "星期一。"
+          "zh": "星期一。",
+          "feedback": {
+            "de": "Am Montag wird keine Öffnung um 12:30 Uhr genannt.",
+            "zh": "通知没有说星期一12:30开门。"
+          }
         },
         {
           "text": "Am Dienstag.",
@@ -87,7 +110,11 @@
         },
         {
           "text": "Am Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Am Mittwoch öffnet die Schulbücherei um 14 Uhr.",
+            "zh": "星期三学校图书馆14点开门。"
+          }
         }
       ],
       "correct": [
@@ -115,11 +142,19 @@
         },
         {
           "text": "Montag um 16 Uhr.",
-          "zh": "星期一 16点。"
+          "zh": "星期一 16点。",
+          "feedback": {
+            "de": "Montag um 16 Uhr passt Frau Sommer nicht; das ist der alte Termin.",
+            "zh": "Sommer 女士星期一16点没有空，这是原预约时间。"
+          }
         },
         {
           "text": "Mittwoch um 16 Uhr.",
-          "zh": "星期三 16点。"
+          "zh": "星期三 16点。",
+          "feedback": {
+            "de": "Mittwoch ist richtig, aber der Vorschlag lautet 17 Uhr.",
+            "zh": "星期三正确，但提议的是17点。"
+          }
         }
       ],
       "correct": [

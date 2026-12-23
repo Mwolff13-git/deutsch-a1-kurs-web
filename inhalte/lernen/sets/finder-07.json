@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "In Raum 12.",
-          "zh": "在12号房间。"
+          "zh": "在12号房间。",
+          "feedback": {
+            "de": "Raum 12 ist ausdrücklich nicht der Raum für heute.",
+            "zh": "通知明确说今天不是在12号教室上课。"
+          }
         },
         {
           "text": "In Raum 18.",
-          "zh": "在18号房间。"
+          "zh": "在18号房间。",
+          "feedback": {
+            "de": "18 ist die Beginnzeit des Kurses, nicht die Raumnummer.",
+            "zh": "18指的是上课时间（18点），不是教室号码。"
+          }
         },
         {
           "text": "In Raum 24.",
@@ -43,13 +51,24 @@
       "prompt": "Was sollen Sie morgen mitbringen?",
       "options": [
         {
-          "text": "Das Kursbuch und einen Bleistift."
+          "text": "Das Kursbuch und einen Bleistift.",
+          "zh": "课本和一支铅笔。"
         },
         {
-          "text": "Das Wörterbuch und einen Bleistift."
+          "text": "Das Wörterbuch und einen Bleistift.",
+          "zh": "词典和一支铅笔。",
+          "feedback": {
+            "de": "Der Bleistift stimmt, aber morgen soll man das Kursbuch statt des Wörterbuchs mitbringen.",
+            "zh": "铅笔正确，但明天需带课本，不是词典。"
+          }
         },
         {
-          "text": "Nur das Wörterbuch."
+          "text": "Nur das Wörterbuch.",
+          "zh": "只有词典。",
+          "feedback": {
+            "de": "Das Wörterbuch wird morgen ausdrücklich nicht gebraucht.",
+            "zh": "明天明确不需要词典。"
+          }
         }
       ],
       "correct": [
@@ -78,13 +97,24 @@
       "prompt": "Was soll in der E-Mail stehen?",
       "options": [
         {
-          "text": "Die Adresse und der Geburtstag."
+          "text": "Die Adresse und der Geburtstag.",
+          "zh": "地址和出生日期。",
+          "feedback": {
+            "de": "Adresse und Geburtstag werden nicht verlangt; es geht um Name und Telefonnummer.",
+            "zh": "通知没有要求写地址和出生日期，而是姓名和电话号码。"
+          }
         },
         {
-          "text": "Der Name und die Telefonnummer."
+          "text": "Der Name und die Telefonnummer.",
+          "zh": "姓名和电话号码。"
         },
         {
-          "text": "Nur der Name."
+          "text": "Nur der Name.",
+          "zh": "只有姓名。",
+          "feedback": {
+            "de": "Der Name allein reicht nicht: Auch die Telefonnummer soll in der E-Mail stehen.",
+            "zh": "只有姓名不够，电子邮件还需要写上电话号码。"
+          }
         }
       ],
       "correct": [
@@ -107,10 +137,18 @@
       "prompt": "Wie schreibt man den Nachnamen?",
       "options": [
         {
-          "text": "Meyer"
+          "text": "Meyer",
+          "feedback": {
+            "de": "Das Buchstabieren ergibt M-E-I-E-R, nicht M-E-Y-E-R.",
+            "zh": "录音拼读的是 M-E-I-E-R，而不是 M-E-Y-E-R。"
+          }
         },
         {
-          "text": "Maier"
+          "text": "Maier",
+          "feedback": {
+            "de": "Nach M hört man E-I, nicht A-I.",
+            "zh": "在 M 之后听到的是 E-I，而不是 A-I。"
+          }
         },
         {
           "text": "Meier"

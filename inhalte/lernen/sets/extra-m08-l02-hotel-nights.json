@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "2 Nächte",
-          "zh": "2晚"
+          "zh": "2晚",
+          "feedback": {
+            "de": "Die Nächte 18.–19., 19.–20. und 20.–21. liegen alle innerhalb der Buchung.",
+            "zh": "18 至 19 日、19 至 20 日、20 至 21 日的三晚都在预订内。"
+          }
         },
         {
           "text": "3 Nächte",
@@ -21,7 +25,11 @@
         },
         {
           "text": "4 Nächte",
-          "zh": "4晚"
+          "zh": "4晚",
+          "feedback": {
+            "de": "Am 21. Mai ist Abreise; die Nacht danach gehört nicht zur Buchung.",
+            "zh": "5 月 21 日离店，当晚不在预订内。"
+          }
         }
       ],
       "correct": [
@@ -47,7 +55,11 @@
       "options": [
         {
           "text": "0 Nächte",
-          "zh": "0晚"
+          "zh": "0晚",
+          "feedback": {
+            "de": "Zwischen 30. April und 1. Mai liegt eine Nacht, auch wenn der Monat wechselt.",
+            "zh": "4 月 30 日到 5 月 1 日有一晚，虽然跨月也是一晚。"
+          }
         },
         {
           "text": "1 Nacht",
@@ -55,7 +67,11 @@
         },
         {
           "text": "2 Nächte",
-          "zh": "2晚"
+          "zh": "2晚",
+          "feedback": {
+            "de": "Am 1. Mai reist man ab. Die darauffolgende Nacht zählt nicht.",
+            "zh": "5 月 1 日离店，之后那一晚不计入。"
+          }
         }
       ],
       "correct": [

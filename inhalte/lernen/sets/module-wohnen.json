@@ -100,13 +100,16 @@
       "zh": "广告里写了什么？",
       "options": [
         {
-          "text": "Die Wohnung hat einen Balkon."
+          "text": "Die Wohnung hat einen Balkon.",
+          "zh": "这套住房有阳台。"
         },
         {
-          "text": "Die Wohnung kostet 620 Euro im Monat."
+          "text": "Die Wohnung kostet 620 Euro im Monat.",
+          "zh": "这套住房每月620欧元。"
         },
         {
-          "text": "Die Wohnung ist ab Mai frei."
+          "text": "Die Wohnung ist ab Mai frei.",
+          "zh": "这套住房从5月起可入住。"
         }
       ],
       "correct": [
@@ -150,13 +153,16 @@
       "zh": "Li 在哪里能找到这套住房？",
       "options": [
         {
-          "text": "Im ersten Stock links."
+          "text": "Im ersten Stock links.",
+          "zh": "在二楼（德国称 1. Stock）左侧。"
         },
         {
-          "text": "Im zweiten Stock rechts."
+          "text": "Im zweiten Stock rechts.",
+          "zh": "在三楼（德国称 2. Stock）右侧。"
         },
         {
-          "text": "Im zweiten Stock links."
+          "text": "Im zweiten Stock links.",
+          "zh": "在三楼（德国称 2. Stock）左侧。"
         }
       ],
       "correct": [

@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "40 Cent",
-          "zh": "40 欧分"
+          "zh": "40 欧分",
+          "feedback": {
+            "de": "40 Cent ist der Preis für eine Banane; gesucht ist der Preis für zwei.",
+            "zh": "40 欧分是一根香蕉的价格，题目问的是两根。"
+          }
         },
         {
           "text": "80 Cent",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Bitte erst wiegen.",
-          "zh": "请先称一下。"
+          "zh": "请先称一下。",
+          "feedback": {
+            "de": "Der Preis gilt pro Stück; bei zwei Bananen muss man nicht zuerst wiegen.",
+            "zh": "香蕉按个数计价，买两根无需先称重。"
+          }
         }
       ],
       "correct": [
@@ -47,11 +55,19 @@
       "options": [
         {
           "text": "2 Euro",
-          "zh": "2 欧元"
+          "zh": "2 欧元",
+          "feedback": {
+            "de": "2 Euro ist der Preis für ein ganzes Kilo, bestellt wird ein halbes.",
+            "zh": "2 欧元是一整公斤的价格，顾客只要半公斤。"
+          }
         },
         {
           "text": "4 Euro",
-          "zh": "4 欧元"
+          "zh": "4 欧元",
+          "feedback": {
+            "de": "4 Euro entsprächen zwei Kilo; gefragt ist nur ein halbes Kilo.",
+            "zh": "4 欧元是两公斤的价格，题中只买半公斤。"
+          }
         },
         {
           "text": "1 Euro",
@@ -85,11 +101,19 @@
         },
         {
           "text": "3 Euro",
-          "zh": "3 欧元"
+          "zh": "3 欧元",
+          "feedback": {
+            "de": "3 Euro wäre der Preis für ein ganzes Kilo; das Gewicht von vier Tomaten ist noch unbekannt.",
+            "zh": "3 欧元是一公斤的价格，但四个西红柿的重量尚不清楚。"
+          }
         },
         {
           "text": "12 Euro",
-          "zh": "12 欧元"
+          "zh": "12 欧元",
+          "feedback": {
+            "de": "Man darf nicht viermal den Kilopreis rechnen, wenn vier Stück bestellt werden.",
+            "zh": "买四个西红柿，不能直接把每公斤单价乘以四。"
+          }
         }
       ],
       "correct": [

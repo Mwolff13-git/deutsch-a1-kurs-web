@@ -11,13 +11,22 @@
       "prompt": "Wer putzt die Küche?",
       "options": [
         {
-          "text": "Lea."
+          "text": "Lea.",
+          "feedback": {
+            "de": "Lea putzt am Dienstag das Bad, nicht die Küche.",
+            "zh": "Lea 星期二打扫浴室，不是厨房。"
+          }
         },
         {
           "text": "Tom."
         },
         {
-          "text": "Lea und Tom."
+          "text": "Lea und Tom.",
+          "zh": "Lea 和 Tom。",
+          "feedback": {
+            "de": "Die Küche putzt Tom allein am Donnerstag.",
+            "zh": "星期四由 Tom 一个人打扫厨房。"
+          }
         }
       ],
       "correct": [
@@ -40,10 +49,18 @@
       "prompt": "Ab wann kann Kim die Waschmaschine benutzen?",
       "options": [
         {
-          "text": "Ab 15 Uhr."
+          "text": "Ab 15 Uhr.",
+          "feedback": {
+            "de": "Drei Uhr nachmittags wäre 15 Uhr; die Maschine ist erst ab fünf Uhr frei.",
+            "zh": "下午3点是15点，洗衣机要到下午5点才能用。"
+          }
         },
         {
-          "text": "Ab 16 Uhr."
+          "text": "Ab 16 Uhr.",
+          "feedback": {
+            "de": "Um 16 Uhr ist die Waschmaschine laut Nachricht noch nicht frei.",
+            "zh": "按照消息，16点洗衣机还不能使用。"
+          }
         },
         {
           "text": "Ab 17 Uhr."
@@ -75,13 +92,24 @@
       "prompt": "Wo liegt der Schlüssel?",
       "options": [
         {
-          "text": "Auf dem Küchentisch."
+          "text": "Auf dem Küchentisch.",
+          "zh": "在厨房桌子上。"
         },
         {
-          "text": "In der Obstschale."
+          "text": "In der Obstschale.",
+          "zh": "在水果盘里。",
+          "feedback": {
+            "de": "Der Schlüssel liegt neben der Obstschale, nicht darin.",
+            "zh": "钥匙在水果盘旁边，不是在里面。"
+          }
         },
         {
-          "text": "Vor der Haustür."
+          "text": "Vor der Haustür.",
+          "zh": "在家门外。",
+          "feedback": {
+            "de": "Vor der Haustür liegt der Schlüssel nicht; er liegt auf dem Küchentisch.",
+            "zh": "钥匙不在家门外，而在厨房桌子上。"
+          }
         }
       ],
       "correct": [
@@ -105,11 +133,19 @@
       "options": [
         {
           "text": "Brot.",
-          "zh": "面包。"
+          "zh": "面包。",
+          "feedback": {
+            "de": "Brot ist laut Nachricht noch vorhanden.",
+            "zh": "消息说家里还有面包。"
+          }
         },
         {
           "text": "Wasser.",
-          "zh": "水。"
+          "zh": "水。",
+          "feedback": {
+            "de": "Wasser ist ebenfalls noch da.",
+            "zh": "家里也还有水。"
+          }
         },
         {
           "text": "Milch.",

@@ -11,13 +11,16 @@
       "prompt": "Es regnet am Samstag. Was macht die Gruppe?",
       "options": [
         {
-          "text": "Sie geht zum See."
+          "text": "Sie geht zum See.",
+          "zh": "他们去湖边。"
         },
         {
-          "text": "Sie trifft sich am Tor."
+          "text": "Sie trifft sich am Tor.",
+          "zh": "他们在大门见面。"
         },
         {
-          "text": "Sie bleibt zu Hause."
+          "text": "Sie bleibt zu Hause.",
+          "zh": "他们待在家里。"
         }
       ],
       "correct": [
@@ -77,13 +80,16 @@
       "prompt": "Welcher Vorschlag passt zu Juri?",
       "options": [
         {
-          "text": "Gehen wir am Sonntag ins Kino?"
+          "text": "Gehen wir am Sonntag ins Kino?",
+          "zh": "我们星期日去看电影，好吗？"
         },
         {
-          "text": "Treffen wir uns Samstag um fünf?"
+          "text": "Treffen wir uns Samstag um fünf?",
+          "zh": "我们星期六5点见面，好吗？"
         },
         {
-          "text": "Komm Samstag um sieben zu mir!"
+          "text": "Komm Samstag um sieben zu mir!",
+          "zh": "星期六7点来我家吧！"
         }
       ],
       "correct": [
@@ -123,13 +129,24 @@
       "prompt": "Wann treffen sie sich?",
       "options": [
         {
-          "text": "Um fünf."
+          "text": "Um fünf.",
+          "zh": "五点。",
+          "feedback": {
+            "de": "Fünf Uhr wird zuerst vorgeschlagen, dann ändern die beiden den Termin auf sechs.",
+            "zh": "一开始建议五点，后来两人把见面时间改为六点。"
+          }
         },
         {
-          "text": "Um sieben."
+          "text": "Um sieben.",
+          "zh": "七点。",
+          "feedback": {
+            "de": "Sie vereinbaren sechs Uhr; sieben Uhr wird nicht genannt.",
+            "zh": "他们约定六点，没有提到七点。"
+          }
         },
         {
-          "text": "Um sechs."
+          "text": "Um sechs.",
+          "zh": "六点。"
         }
       ],
       "correct": [
@@ -157,13 +174,24 @@
       "prompt": "Wann treffen sie sich?",
       "options": [
         {
-          "text": "Um sieben."
+          "text": "Um sieben.",
+          "zh": "七点。"
         },
         {
-          "text": "Um halb acht."
+          "text": "Um halb acht.",
+          "zh": "七点半。",
+          "feedback": {
+            "de": "Um halb acht beginnt der Film. Das Treffen vor dem Kino ist schon um sieben Uhr.",
+            "zh": "电影七点半开始，两人约定七点就在电影院前见面。"
+          }
         },
         {
-          "text": "Um halb sieben."
+          "text": "Um halb sieben.",
+          "zh": "六点半。",
+          "feedback": {
+            "de": "Halb sieben ist 6:30 Uhr. Die beiden sagen ausdrücklich „um sieben“.",
+            "zh": "halb sieben 是六点半，两人明确约的是七点。"
+          }
         }
       ],
       "correct": [
@@ -190,13 +218,24 @@
       "prompt": "Es regnet am Sonntag. Was macht die Gruppe?",
       "options": [
         {
-          "text": "Sie geht ins Kino."
+          "text": "Sie geht ins Kino.",
+          "zh": "他们去电影院。",
+          "feedback": {
+            "de": "Bei Regen geht die Gruppe ins Schwimmbad. Ein Kinobesuch steht nicht im Text.",
+            "zh": "下雨时大家去游泳馆，文中没有安排看电影。"
+          }
         },
         {
-          "text": "Sie geht ins Schwimmbad."
+          "text": "Sie geht ins Schwimmbad.",
+          "zh": "他们去游泳馆。"
         },
         {
-          "text": "Sie geht an den See."
+          "text": "Sie geht an den See.",
+          "zh": "他们去湖边。",
+          "feedback": {
+            "de": "Der Ausflug an den See ist nur bei Sonne geplant. Bei Regen gilt der andere Plan.",
+            "zh": "只有晴天才去湖边，下雨时采用另一个计划。"
+          }
         }
       ],
       "correct": [

@@ -41,13 +41,16 @@
       "prompt": "Was kauft die Person?",
       "options": [
         {
-          "text": "Ein Kilo Tomaten."
+          "text": "Ein Kilo Tomaten.",
+          "zh": "一公斤番茄。"
         },
         {
-          "text": "Zwei Kilo Äpfel."
+          "text": "Zwei Kilo Äpfel.",
+          "zh": "两公斤苹果。"
         },
         {
-          "text": "Ein Kilo Äpfel."
+          "text": "Ein Kilo Äpfel.",
+          "zh": "一公斤苹果。"
         }
       ],
       "correct": [
@@ -77,13 +80,16 @@
       "prompt": "Wie viel bezahlen Sie?",
       "options": [
         {
-          "text": "80 Cent."
+          "text": "80 Cent.",
+          "zh": "80欧分。"
         },
         {
-          "text": "1 Euro 60."
+          "text": "1 Euro 60.",
+          "zh": "1欧元60欧分。"
         },
         {
-          "text": "2 Euro 80."
+          "text": "2 Euro 80.",
+          "zh": "2欧元80欧分。"
         }
       ],
       "correct": [
@@ -148,13 +154,24 @@
       "prompt": "Was kauft die Person?",
       "options": [
         {
-          "text": "Birnen."
+          "text": "Birnen.",
+          "zh": "梨。"
         },
         {
-          "text": "Äpfel."
+          "text": "Äpfel.",
+          "zh": "苹果。",
+          "feedback": {
+            "de": "Äpfel werden angeboten, aber die Person lehnt ab und kauft nur Birnen.",
+            "zh": "店员推荐苹果，但顾客拒绝了，只买梨。"
+          }
         },
         {
-          "text": "Pflaumen."
+          "text": "Pflaumen.",
+          "zh": "李子。",
+          "feedback": {
+            "de": "Pflaumen werden nicht genannt. Die Person bestellt ein Kilo Birnen.",
+            "zh": "对话没有提到李子，顾客买的是一公斤梨。"
+          }
         }
       ],
       "correct": [
@@ -182,13 +199,24 @@
       "prompt": "Was kauft die Person?",
       "options": [
         {
-          "text": "Kartoffeln."
+          "text": "Kartoffeln.",
+          "zh": "土豆。",
+          "feedback": {
+            "de": "Kartoffeln werden nicht erwähnt. Die Person nimmt zwei Paprika.",
+            "zh": "对话没有提到土豆，顾客买的是两个甜椒。"
+          }
         },
         {
-          "text": "Paprika."
+          "text": "Paprika.",
+          "zh": "甜椒。"
         },
         {
-          "text": "Tomaten."
+          "text": "Tomaten.",
+          "zh": "番茄。",
+          "feedback": {
+            "de": "Die Person fragt nach Tomaten, aber es gibt heute keine. Sie entscheidet sich für Paprika.",
+            "zh": "顾客先问番茄，但今天没有，最后选择了甜椒。"
+          }
         }
       ],
       "correct": [

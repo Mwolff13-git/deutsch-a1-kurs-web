@@ -12,10 +12,18 @@
       "zh": "三个虚构的约定。每个情境都在同一周，时间都是 18:00。星期几 A 和 B 都有空？",
       "options": [
         {
-          "text": "Montag"
+          "text": "Montag",
+          "feedback": {
+            "de": "Montag hat nur A Zeit; B ist an diesem Tag nicht verfügbar.",
+            "zh": "星期一只有 A 有空，B 没空。"
+          }
         },
         {
-          "text": "Dienstag"
+          "text": "Dienstag",
+          "feedback": {
+            "de": "Dienstag hat nur B Zeit; A ist an diesem Tag nicht verfügbar.",
+            "zh": "星期二只有 B 有空，A 没空。"
+          }
         },
         {
           "text": "Mittwoch"
@@ -39,13 +47,21 @@
       "zh": "三个虚构的约定。每个情境都在同一周，时间都是 18:00。星期几 A 和 B 都有空？",
       "options": [
         {
-          "text": "Montag"
+          "text": "Montag",
+          "feedback": {
+            "de": "Montag hat A Zeit, aber B nicht.",
+            "zh": "星期一 A 有空，但 B 没空。"
+          }
         },
         {
           "text": "Dienstag"
         },
         {
-          "text": "Mittwoch"
+          "text": "Mittwoch",
+          "feedback": {
+            "de": "Mittwoch hat B Zeit, aber A nicht.",
+            "zh": "星期三 B 有空，但 A 没空。"
+          }
         }
       ],
       "correct": [
@@ -69,10 +85,18 @@
           "text": "Montag"
         },
         {
-          "text": "Dienstag"
+          "text": "Dienstag",
+          "feedback": {
+            "de": "Dienstag hat nur B Zeit, nicht A.",
+            "zh": "星期二只有 B 有空，A 没空。"
+          }
         },
         {
-          "text": "Mittwoch"
+          "text": "Mittwoch",
+          "feedback": {
+            "de": "Mittwoch hat nur A Zeit, nicht B.",
+            "zh": "星期三只有 A 有空，B 没空。"
+          }
         }
       ],
       "correct": [

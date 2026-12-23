@@ -12,11 +12,19 @@
       "options": [
         {
           "text": "Am Mittwoch.",
-          "zh": "星期三。"
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Am Mittwoch hört die Gruppe Musik und tanzt.",
+            "zh": "星期三小组听音乐、跳舞。"
+          }
         },
         {
           "text": "Am Freitag.",
-          "zh": "星期五。"
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Am Freitag fährt die Gruppe Rad.",
+            "zh": "星期五小组骑自行车。"
+          }
         },
         {
           "text": "Am Dienstag.",
@@ -41,13 +49,24 @@
       "prompt": "Was macht die Person am Samstag?",
       "options": [
         {
-          "text": "Sie fährt Rad."
+          "text": "Sie fährt Rad.",
+          "zh": "对方骑自行车。"
         },
         {
-          "text": "Sie liest zu Hause."
+          "text": "Sie liest zu Hause.",
+          "zh": "对方在家看书。",
+          "feedback": {
+            "de": "Zu Hause lesen will die Person erst am Sonntag.",
+            "zh": "对方打算星期日才在家看书。"
+          }
         },
         {
-          "text": "Sie schwimmt."
+          "text": "Sie schwimmt.",
+          "zh": "对方游泳。",
+          "feedback": {
+            "de": "Das Schwimmbad ist geschlossen; am Samstag fährt die Person stattdessen Rad.",
+            "zh": "游泳馆关闭；对方星期六改为骑自行车。"
+          }
         }
       ],
       "correct": [
@@ -77,13 +96,24 @@
       "prompt": "Was mag Eva mehr?",
       "options": [
         {
-          "text": "Radfahren."
+          "text": "Radfahren.",
+          "zh": "骑自行车。",
+          "feedback": {
+            "de": "Im Satz geht es um Lesen und Tanzen; Radfahren wird nicht genannt.",
+            "zh": "句子比较看书和跳舞，没有提到骑自行车。"
+          }
         },
         {
-          "text": "Lesen."
+          "text": "Lesen.",
+          "zh": "看书。"
         },
         {
-          "text": "Tanzen."
+          "text": "Tanzen.",
+          "zh": "跳舞。",
+          "feedback": {
+            "de": "Eva tanzt gern, aber „lieber“ zeigt, dass sie Lesen vorzieht.",
+            "zh": "Eva喜欢跳舞，但“lieber”说明她更喜欢看书。"
+          }
         }
       ],
       "correct": [
@@ -123,13 +153,24 @@
       "prompt": "Was macht die Person am Samstag?",
       "options": [
         {
-          "text": "Sie liest."
+          "text": "Sie liest.",
+          "zh": "对方看书。",
+          "feedback": {
+            "de": "Lesen ist für Sonntag geplant.",
+            "zh": "看书安排在星期日。"
+          }
         },
         {
-          "text": "Sie schwimmt."
+          "text": "Sie schwimmt.",
+          "zh": "对方游泳。"
         },
         {
-          "text": "Sie tanzt."
+          "text": "Sie tanzt.",
+          "zh": "对方跳舞。",
+          "feedback": {
+            "de": "Tanzen ist für Freitag geplant.",
+            "zh": "跳舞安排在星期五。"
+          }
         }
       ],
       "correct": [
@@ -155,13 +196,24 @@
       "prompt": "Was macht die Person am Samstag?",
       "options": [
         {
-          "text": "Sie geht spazieren."
+          "text": "Sie geht spazieren.",
+          "zh": "对方散步。",
+          "feedback": {
+            "de": "Spazieren gehen die beiden am Sonntag.",
+            "zh": "两人星期日散步。"
+          }
         },
         {
-          "text": "Sie schwimmt."
+          "text": "Sie schwimmt.",
+          "zh": "对方游泳。",
+          "feedback": {
+            "de": "Am Samstag haben die beiden das gemeinsame Malen vereinbart.",
+            "zh": "两人约好星期六一起画画。"
+          }
         },
         {
-          "text": "Sie malt."
+          "text": "Sie malt.",
+          "zh": "对方画画。"
         }
       ],
       "correct": [
@@ -193,11 +245,19 @@
         },
         {
           "text": "Donnerstag.",
-          "zh": "星期四。"
+          "zh": "星期四。",
+          "feedback": {
+            "de": "Am Donnerstag ist Tanzen geplant.",
+            "zh": "星期四安排的是跳舞。"
+          }
         },
         {
           "text": "Samstag.",
-          "zh": "星期六。"
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Am Samstag steht Schwimmen auf dem Plan.",
+            "zh": "星期六安排的是游泳。"
+          }
         }
       ],
       "correct": [

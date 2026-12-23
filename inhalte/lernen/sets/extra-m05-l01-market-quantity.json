@@ -12,10 +12,18 @@
       "zh": "在德国的露天市场，三位顾客分别买东西。他们最后各要多少？",
       "options": [
         {
-          "text": "1 kg Birnen, 500 g Äpfel"
+          "text": "1 kg Birnen, 500 g Äpfel",
+          "feedback": {
+            "de": "Ein Pfund Birnen sind hier 500 g, nicht 1 kg.",
+            "zh": "这里一个 Pfund 的梨是 500 克，不是 1 公斤。"
+          }
         },
         {
-          "text": "500 g Birnen, 500 g Äpfel"
+          "text": "500 g Birnen, 500 g Äpfel",
+          "feedback": {
+            "de": "Die Birnenmenge stimmt, aber bei den Äpfeln ist ein ganzes Kilo gemeint.",
+            "zh": "梨的数量对了，但苹果需要整整 1 公斤。"
+          }
         },
         {
           "text": "500 g Birnen, 1 kg Äpfel"
@@ -46,10 +54,18 @@
           "text": "2 Tomaten, 1 kg Kartoffeln"
         },
         {
-          "text": "2 kg Tomaten, 1 kg Kartoffeln"
+          "text": "2 kg Tomaten, 1 kg Kartoffeln",
+          "feedback": {
+            "de": "„Zwei Tomaten“ zählt Stücke, nicht zwei Kilogramm.",
+            "zh": "“Zwei Tomaten”按个数计量，不是 2 公斤。"
+          }
         },
         {
-          "text": "2 Tomaten, 1 Kartoffel"
+          "text": "2 Tomaten, 1 Kartoffel",
+          "feedback": {
+            "de": "„Ein Kilo Kartoffeln“ meint das Gewicht, nicht eine einzige Kartoffel.",
+            "zh": "“Ein Kilo Kartoffeln”指重量，并非一个土豆。"
+          }
         }
       ],
       "correct": [
@@ -74,13 +90,21 @@
       "zh": "在德国的露天市场，三位顾客分别买东西。他们最后各要多少？",
       "options": [
         {
-          "text": "1 kg Äpfel, 2 Birnen"
+          "text": "1 kg Äpfel, 2 Birnen",
+          "feedback": {
+            "de": "Die Kundin korrigiert ein Kilo auf ein halbes Kilo.",
+            "zh": "顾客把 1 公斤改成了半公斤。"
+          }
         },
         {
           "text": "500 g Äpfel, 2 Birnen"
         },
         {
-          "text": "1,5 kg Äpfel, 2 Birnen"
+          "text": "1,5 kg Äpfel, 2 Birnen",
+          "feedback": {
+            "de": "Ein halbes Kilo sind 500 g, nicht 1,5 kg.",
+            "zh": "半公斤是 500 克，不是 1.5 公斤。"
+          }
         }
       ],
       "correct": [

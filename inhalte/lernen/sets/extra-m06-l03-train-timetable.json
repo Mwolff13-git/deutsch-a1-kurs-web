@@ -12,13 +12,21 @@
       "zh": "火车几点到达波恩？",
       "options": [
         {
-          "text": "09:10"
+          "text": "09:10",
+          "feedback": {
+            "de": "09:10 ist die Abfahrt in Köln, nicht die Ankunft in Bonn.",
+            "zh": "09:10 是从科隆出发的时间，不是抵达波恩的时间。"
+          }
         },
         {
           "text": "09:35"
         },
         {
-          "text": "09:40"
+          "text": "09:40",
+          "feedback": {
+            "de": "09:40 ist die Abfahrt in Bonn; gefragt ist die Ankunft.",
+            "zh": "09:40 是从波恩出发的时间，题目问的是抵达。"
+          }
         }
       ],
       "correct": [
@@ -45,10 +53,18 @@
           "text": "09:10"
         },
         {
-          "text": "09:35"
+          "text": "09:35",
+          "feedback": {
+            "de": "09:35 steht in der Zeile Bonn unter Ankunft.",
+            "zh": "09:35 是波恩一行的抵达时间。"
+          }
         },
         {
-          "text": "09:40"
+          "text": "09:40",
+          "feedback": {
+            "de": "09:40 ist die Abfahrt in Bonn, nicht in Köln.",
+            "zh": "09:40 是从波恩出发，不是从科隆出发。"
+          }
         }
       ],
       "correct": [
@@ -72,10 +88,18 @@
       "zh": "火车几点从波恩发车？",
       "options": [
         {
-          "text": "09:10"
+          "text": "09:10",
+          "feedback": {
+            "de": "09:10 gehört zur Abfahrt in Köln.",
+            "zh": "09:10 是从科隆出发的时间。"
+          }
         },
         {
-          "text": "09:35"
+          "text": "09:35",
+          "feedback": {
+            "de": "09:35 ist die Ankunft in Bonn. Gesucht ist die Abfahrt.",
+            "zh": "09:35 是抵达波恩的时间，题目问的是出发。"
+          }
         },
         {
           "text": "09:40"

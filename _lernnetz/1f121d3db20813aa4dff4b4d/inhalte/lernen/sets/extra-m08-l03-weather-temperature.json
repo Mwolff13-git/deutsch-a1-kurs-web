@@ -1,0 +1,135 @@
+{
+  "id": "extra-m08-l03-weather-temperature",
+  "title": "Wo ist es wärmer?",
+  "zh": "哪里更暖和？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m08-l03-weather-temperature-1",
+      "type": "choice",
+      "prompt": "Vergleiche die Temperaturen am Nachmittag. Die drei Vorhersagen sind unabhängig voneinander.",
+      "zh": "比较下午的气温。三份天气预报互不相关。",
+      "options": [
+        {
+          "text": "In Bonn",
+          "zh": "波恩更暖和"
+        },
+        {
+          "text": "In Kiel",
+          "zh": "基尔更暖和",
+          "feedback": {
+            "de": "Kiel hat 15 Grad; die Temperatur liegt damit unter Bonns 18 Grad.",
+            "zh": "Kiel 是 15 度，低于 Bonn 的 18 度。"
+          }
+        },
+        {
+          "text": "In beiden Städten ist es gleich warm",
+          "zh": "两座城市一样暖和",
+          "feedback": {
+            "de": "18 und 15 Grad sind nicht gleich, unabhängig von Sonne oder Regen.",
+            "zh": "18 度和 15 度不同，无论天气是晴是雨。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "波恩18度，下雨。基尔15度，晴。",
+      "title": "Wo ist es wärmer?",
+      "titleZh": "哪里更暖和？",
+      "sourceId": "m08-l03",
+      "skill": "read",
+      "passage": "Bonn: 18 Grad, Regen. Kiel: 15 Grad, Sonne.",
+      "feedback": {
+        "de": "In Bonn sind es 18 Grad. Das sind 3 Grad mehr als in Kiel.",
+        "zh": "波恩18度，比基尔高3度。"
+      }
+    },
+    {
+      "id": "extra-m08-l03-weather-temperature-2",
+      "type": "choice",
+      "prompt": "Vergleiche die Temperaturen am Nachmittag. Die drei Vorhersagen sind unabhängig voneinander.",
+      "zh": "比较下午的气温。三份天气预报互不相关。",
+      "options": [
+        {
+          "text": "In Bonn",
+          "zh": "波恩更暖和",
+          "feedback": {
+            "de": "Bonn hat 14 Grad, Kiel 17; Sonnenschein allein macht Bonn hier nicht wärmer.",
+            "zh": "Bonn 是 14 度，Kiel 是 17 度，晴天不代表 Bonn 就更暖。"
+          }
+        },
+        {
+          "text": "In Kiel",
+          "zh": "基尔更暖和"
+        },
+        {
+          "text": "In beiden Städten ist es gleich warm",
+          "zh": "两座城市一样暖和",
+          "feedback": {
+            "de": "Die Temperaturen 14 und 17 Grad unterscheiden sich um drei Grad.",
+            "zh": "14 度与 17 度相差三度。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "波恩14度，晴。基尔17度，多云。",
+      "title": "Wo ist es wärmer?",
+      "titleZh": "哪里更暖和？",
+      "sourceId": "m08-l03",
+      "skill": "read",
+      "passage": "Bonn: 14 Grad, Sonne. Kiel: 17 Grad, Wolken.",
+      "feedback": {
+        "de": "In Kiel sind es 17 Grad. Das sind 3 Grad mehr als in Bonn.",
+        "zh": "基尔17度，比波恩高3度。"
+      }
+    },
+    {
+      "id": "extra-m08-l03-weather-temperature-3",
+      "type": "choice",
+      "prompt": "Vergleiche die Temperaturen am Nachmittag. Die drei Vorhersagen sind unabhängig voneinander.",
+      "zh": "比较下午的气温。三份天气预报互不相关。",
+      "options": [
+        {
+          "text": "In Bonn",
+          "zh": "波恩更暖和",
+          "feedback": {
+            "de": "Bonn hat Sonne, aber ebenfalls 16 Grad wie Kiel.",
+            "zh": "Bonn 虽然晴天，却与 Kiel 一样都是 16 度。"
+          }
+        },
+        {
+          "text": "In Kiel",
+          "zh": "基尔更暖和",
+          "feedback": {
+            "de": "Kiel hat Regen, aber ebenfalls 16 Grad wie Bonn.",
+            "zh": "Kiel 虽然下雨，却与 Bonn 一样都是 16 度。"
+          }
+        },
+        {
+          "text": "In beiden Städten ist es gleich warm",
+          "zh": "两座城市一样暖和"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "波恩16度，晴。基尔16度，下雨。",
+      "title": "Wo ist es wärmer?",
+      "titleZh": "哪里更暖和？",
+      "sourceId": "m08-l03",
+      "skill": "read",
+      "passage": "Bonn: 16 Grad, Sonne. Kiel: 16 Grad, Regen.",
+      "feedback": {
+        "de": "In beiden Städten sind es 16 Grad. Das Wetter ist verschieden, die Temperatur ist gleich.",
+        "zh": "两地都是16度。天气不同，气温相同。"
+      }
+    }
+  ]
+}

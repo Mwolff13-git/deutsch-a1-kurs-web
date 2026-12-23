@@ -15,10 +15,18 @@
           "text": "Ich möchte eine Lesekarte."
         },
         {
-          "text": "Ich habe eine Lesekarte."
+          "text": "Ich habe eine Lesekarte.",
+          "feedback": {
+            "de": "„Ich habe“ bedeutet, dass du die Karte schon besitzt, nicht dass du eine möchtest.",
+            "zh": "“Ich habe”表示你已经有借书证，而不是想办理。"
+          }
         },
         {
-          "text": "Was kostet eine Lesekarte?"
+          "text": "Was kostet eine Lesekarte?",
+          "feedback": {
+            "de": "Dieser Satz fragt nach den Kosten, äußert aber keinen Wunsch nach einer Karte.",
+            "zh": "这句问费用，却没有表达想办理借书证的愿望。"
+          }
         }
       ],
       "correct": [
@@ -43,13 +51,21 @@
       "zh": "你正在给图书馆写信。每次选出符合要求的一句话。",
       "options": [
         {
-          "text": "Wann kann ich die Karte abholen?"
+          "text": "Wann kann ich die Karte abholen?",
+          "feedback": {
+            "de": "Du fragst hier nach der Abholung einer Karte, nicht nach den allgemeinen Öffnungszeiten.",
+            "zh": "这句询问何时领取证件，而不是图书馆的日常开放时间。"
+          }
         },
         {
           "text": "Wann haben Sie geöffnet?"
         },
         {
-          "text": "Ich komme um zehn Uhr."
+          "text": "Ich komme um zehn Uhr.",
+          "feedback": {
+            "de": "Der Satz nennt deine eigene Ankunftszeit, stellt aber keine Frage zu den Öffnungszeiten.",
+            "zh": "这句说明你自己的到达时间，并没有询问开放时间。"
+          }
         }
       ],
       "correct": [
@@ -74,10 +90,18 @@
       "zh": "你正在给图书馆写信。每次选出符合要求的一句话。",
       "options": [
         {
-          "text": "Haben Sie am Freitag geöffnet?"
+          "text": "Haben Sie am Freitag geöffnet?",
+          "feedback": {
+            "de": "Du fragst nach der Öffnungszeit der Bücherei, statt deine mögliche Ankunft mitzuteilen.",
+            "zh": "这句询问图书馆是否开放，而不是告知你何时能来。"
+          }
         },
         {
-          "text": "Am Freitag um zehn Uhr kann ich nicht kommen."
+          "text": "Am Freitag um zehn Uhr kann ich nicht kommen.",
+          "feedback": {
+            "de": "„Kann ich nicht“ sagt ausdrücklich, dass du zu der Zeit nicht kommen kannst.",
+            "zh": "“kann ich nicht”明确表示你那个时间不能来。"
+          }
         },
         {
           "text": "Ich kann am Freitag um zehn Uhr kommen."

@@ -11,13 +11,21 @@
       "prompt": "Was ist Maras Familienname?",
       "options": [
         {
-          "text": "Mara."
+          "text": "Mara.",
+          "feedback": {
+            "de": "Mara steht im Feld „Vorname“, nicht „Familienname“.",
+            "zh": "Mara 在“名”一栏，不是在“姓”一栏。"
+          }
         },
         {
           "text": "Fink."
         },
         {
-          "text": "Altdorf."
+          "text": "Altdorf.",
+          "feedback": {
+            "de": "Altdorf ist der Wohnort, nicht Maras Familienname.",
+            "zh": "Altdorf 是居住地，不是 Mara 的姓。"
+          }
         }
       ],
       "correct": [
@@ -40,10 +48,18 @@
       "prompt": "Vor welchem Raum sollen Sie warten?",
       "options": [
         {
-          "text": "Vor Raum 6."
+          "text": "Vor Raum 6.",
+          "feedback": {
+            "de": "Man hört sechzehn, nicht sechs.",
+            "zh": "听到的是16，不是6。"
+          }
         },
         {
-          "text": "Vor Raum 17."
+          "text": "Vor Raum 17.",
+          "feedback": {
+            "de": "Die Raumnummer lautet sechzehn, nicht siebzehn.",
+            "zh": "房间号码是16，不是17。"
+          }
         },
         {
           "text": "Vor Raum 16."
@@ -75,13 +91,21 @@
       "prompt": "Welche Stadt gehört ins Feld „Geburtsort“?",
       "options": [
         {
-          "text": "Kassel."
+          "text": "Kassel.",
+          "feedback": {
+            "de": "Kassel ist Lenas heutiger Wohnort, nicht ihr Geburtsort.",
+            "zh": "Kassel 是 Lena 现在的居住地，不是出生地。"
+          }
         },
         {
           "text": "Bremen."
         },
         {
-          "text": "Hamburg."
+          "text": "Hamburg.",
+          "feedback": {
+            "de": "Hamburg wird in den Angaben über Lena nicht genannt.",
+            "zh": "Lena 的信息中没有提到 Hamburg。"
+          }
         }
       ],
       "correct": [
@@ -104,13 +128,24 @@
       "prompt": "Wann ist der Termin?",
       "options": [
         {
-          "text": "Mittwoch, 14:15 Uhr."
+          "text": "Mittwoch, 14:15 Uhr.",
+          "zh": "星期三，14:15。"
         },
         {
-          "text": "Mittwoch, 14:00 Uhr."
+          "text": "Mittwoch, 14:00 Uhr.",
+          "zh": "星期三，14:00。",
+          "feedback": {
+            "de": "„Viertel nach zwei“ bedeutet 14:15 Uhr am Nachmittag, nicht 14:00 Uhr.",
+            "zh": "“Viertel nach zwei”指下午2点15分，不是下午2点整。"
+          }
         },
         {
-          "text": "Donnerstag, 14:15 Uhr."
+          "text": "Donnerstag, 14:15 Uhr.",
+          "zh": "星期四，14:15。",
+          "feedback": {
+            "de": "Die Uhrzeit stimmt, aber der Mittwoch bleibt unverändert.",
+            "zh": "时间正确，但日期仍然是星期三。"
+          }
         }
       ],
       "correct": [

@@ -12,13 +12,21 @@
       "zh": "你每次先试穿 M 码。可选尺码有 S、M、L。接下来你想试哪件外套？",
       "options": [
         {
-          "text": "Rot M"
+          "text": "Rot M",
+          "feedback": {
+            "de": "Rot bleibt dieselbe Farbe, aber du möchtest Blau.",
+            "zh": "红色还是原来的颜色，但你想要蓝色。"
+          }
         },
         {
           "text": "Blau M"
         },
         {
-          "text": "Blau L"
+          "text": "Blau L",
+          "feedback": {
+            "de": "M passt schon, deshalb brauchst du nicht die größere Größe L.",
+            "zh": "M 码已经合身，不需要更大的 L 码。"
+          }
         }
       ],
       "correct": [
@@ -43,10 +51,18 @@
       "zh": "你每次先试穿 M 码。可选尺码有 S、M、L。接下来你想试哪件外套？",
       "options": [
         {
-          "text": "Blau L"
+          "text": "Blau L",
+          "feedback": {
+            "de": "L ist größer und passt zur Größenänderung, aber du möchtest weiterhin Rot.",
+            "zh": "L 码更大，符合尺码要求，但你还是想要红色。"
+          }
         },
         {
-          "text": "Rot S"
+          "text": "Rot S",
+          "feedback": {
+            "de": "S ist noch kleiner als M, obwohl M bereits zu klein ist.",
+            "zh": "S 比 M 更小，而 M 本来已经太小。"
+          }
         },
         {
           "text": "Rot L"
@@ -77,10 +93,18 @@
           "text": "Blau S"
         },
         {
-          "text": "Rot S"
+          "text": "Rot S",
+          "feedback": {
+            "de": "S ist kleiner als M, doch du willst auch die Farbe auf Blau ändern.",
+            "zh": "S 比 M 小，但你还想把颜色改成蓝色。"
+          }
         },
         {
-          "text": "Blau M"
+          "text": "Blau M",
+          "feedback": {
+            "de": "Blau ist richtig, aber M bleibt zu groß.",
+            "zh": "蓝色符合要求，但 M 码仍然太大。"
+          }
         }
       ],
       "correct": [

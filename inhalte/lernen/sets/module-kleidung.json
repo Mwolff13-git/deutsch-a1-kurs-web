@@ -100,13 +100,16 @@
       "zh": "根据牌子，什么商品有 44 码？",
       "options": [
         {
-          "text": "Rote Jacken."
+          "text": "Rote Jacken.",
+          "zh": "红色夹克。"
         },
         {
-          "text": "Rote Jacken und schwarze Hosen."
+          "text": "Rote Jacken und schwarze Hosen.",
+          "zh": "红色夹克和黑色裤子。"
         },
         {
-          "text": "Schwarze Hosen."
+          "text": "Schwarze Hosen.",
+          "zh": "黑色裤子。"
         }
       ],
       "correct": [
@@ -150,13 +153,16 @@
       "zh": "这位顾客问了什么尺码和颜色？",
       "options": [
         {
-          "text": "Größe 38 in Schwarz."
+          "text": "Größe 38 in Schwarz.",
+          "zh": "黑色38码。"
         },
         {
-          "text": "Größe 39 in Schwarz."
+          "text": "Größe 39 in Schwarz.",
+          "zh": "黑色39码。"
         },
         {
-          "text": "Größe 39 in Blau."
+          "text": "Größe 39 in Blau.",
+          "zh": "蓝色39码。"
         }
       ],
       "correct": [

@@ -11,13 +11,24 @@
       "prompt": "Was sollen die Nachbarn tun?",
       "options": [
         {
-          "text": "Den Platz vor der Haustür frei lassen."
+          "text": "Den Platz vor der Haustür frei lassen.",
+          "zh": "把家门前的地方空出来。"
         },
         {
-          "text": "Die Haustür abschließen."
+          "text": "Die Haustür abschließen.",
+          "zh": "锁上家门。",
+          "feedback": {
+            "de": "Die Nachricht bittet darum, den Bereich vor der Haustür frei zu halten. Sie fordert nicht dazu auf, die Tür abzuschließen.",
+            "zh": "消息要求把家门前的地方空出来，并没有要求锁门。"
+          }
         },
         {
-          "text": "Am Samstag die Treppe putzen."
+          "text": "Am Samstag die Treppe putzen.",
+          "zh": "星期六打扫楼梯。",
+          "feedback": {
+            "de": "Vom Treppenputzen steht nichts in der Umzugsnachricht.",
+            "zh": "搬家通知没有提到打扫楼梯。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Wann kommt der Schrank?",
       "options": [
         {
-          "text": "Am Freitag zwischen 8 und 10 Uhr."
+          "text": "Am Freitag zwischen 8 und 10 Uhr.",
+          "zh": "星期五8点到10点之间。",
+          "feedback": {
+            "de": "Freitag stimmt, aber der Schrank kommt zwischen zehn und zwölf Uhr.",
+            "zh": "星期五正确，但柜子在10点到12点之间送达。"
+          }
         },
         {
-          "text": "Am Freitag zwischen 10 und 12 Uhr."
+          "text": "Am Freitag zwischen 10 und 12 Uhr.",
+          "zh": "星期五10点到12点之间。"
         },
         {
-          "text": "Am Montag zwischen 10 und 12 Uhr."
+          "text": "Am Montag zwischen 10 und 12 Uhr.",
+          "zh": "星期一10点到12点之间。",
+          "feedback": {
+            "de": "Am Montag wird der Tisch geliefert, nicht der Schrank.",
+            "zh": "星期一送的是桌子，不是柜子。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +97,24 @@
       "prompt": "Was muss die Käuferin tun?",
       "options": [
         {
-          "text": "Auf eine Lieferung warten."
+          "text": "Auf eine Lieferung warten.",
+          "zh": "等送货。",
+          "feedback": {
+            "de": "Der Verkäufer kann den Tisch nicht bringen; die Käuferin muss ihn abholen.",
+            "zh": "卖家不能送桌子，买家需要自己去取。"
+          }
         },
         {
-          "text": "Am Samstag den Tisch abholen."
+          "text": "Am Samstag den Tisch abholen.",
+          "zh": "星期六去取桌子。",
+          "feedback": {
+            "de": "Abholung ist am Sonntag angegeben, nicht am Samstag.",
+            "zh": "取货日期明确是星期日，不是星期六。"
+          }
         },
         {
-          "text": "Am Sonntag den Tisch abholen."
+          "text": "Am Sonntag den Tisch abholen.",
+          "zh": "星期日去取桌子。"
         }
       ],
       "correct": [
@@ -104,13 +137,24 @@
       "prompt": "Wohin sollen die Kartons?",
       "options": [
         {
-          "text": "Vor die Wohnungstür im dritten Stock."
+          "text": "Vor die Wohnungstür im dritten Stock.",
+          "zh": "四楼（德国称 3. Stock）的住户门前。"
         },
         {
-          "text": "Unten in den Flur."
+          "text": "Unten in den Flur.",
+          "zh": "楼下的过道里。",
+          "feedback": {
+            "de": "Die Durchsage sagt ausdrücklich „nicht unten in den Flur“.",
+            "zh": "录音明确说不要放在楼下的过道里。"
+          }
         },
         {
-          "text": "Vor die Wohnungstür im zweiten Stock."
+          "text": "Vor die Wohnungstür im zweiten Stock.",
+          "zh": "三楼（德国称 2. Stock）的住户门前。",
+          "feedback": {
+            "de": "Frau Berger wohnt im dritten Stock, nicht im zweiten Stock.",
+            "zh": "Berger 女士住在四楼（德国称 3. Stock），而不是三楼（德国称 2. Stock）。"
+          }
         }
       ],
       "correct": [

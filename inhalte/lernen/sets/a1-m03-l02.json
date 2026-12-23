@@ -11,13 +11,16 @@
       "prompt": "Was macht Ines direkt vor dem Heimweg?",
       "options": [
         {
-          "text": "Sie steht auf."
+          "text": "Sie steht auf.",
+          "zh": "她起床。"
         },
         {
-          "text": "Sie kauft ein."
+          "text": "Sie kauft ein.",
+          "zh": "她去购物。"
         },
         {
-          "text": "Sie isst mit Emma."
+          "text": "Sie isst mit Emma.",
+          "zh": "她和 Emma 一起吃饭。"
         }
       ],
       "correct": [
@@ -77,13 +80,16 @@
       "prompt": "Was macht Mara zuerst?",
       "options": [
         {
-          "text": "Sie fährt mit dem Bus."
+          "text": "Sie fährt mit dem Bus.",
+          "zh": "她坐公交车。"
         },
         {
-          "text": "Sie arbeitet im Büro."
+          "text": "Sie arbeitet im Büro.",
+          "zh": "她在办公室工作。"
         },
         {
-          "text": "Sie frühstückt."
+          "text": "Sie frühstückt.",
+          "zh": "她吃早餐。"
         }
       ],
       "correct": [
@@ -195,13 +201,24 @@
       "prompt": "Was macht Dana direkt vor dem Heimweg?",
       "options": [
         {
-          "text": "Sie arbeitet."
+          "text": "Sie arbeitet.",
+          "zh": "她工作。",
+          "feedback": {
+            "de": "Dana arbeitet zwar bis 17 Uhr, kauft danach aber noch Brot, bevor sie nach Hause geht.",
+            "zh": "Dana 工作到17点，但回家前还去买面包。"
+          }
         },
         {
-          "text": "Sie frühstückt."
+          "text": "Sie frühstückt.",
+          "zh": "她吃早餐。",
+          "feedback": {
+            "de": "Frühstück wird hier nicht erwähnt. Vor dem Heimweg kauft Dana Brot.",
+            "zh": "文中没有提到吃早餐，Dana 回家前买了面包。"
+          }
         },
         {
-          "text": "Sie kauft Brot."
+          "text": "Sie kauft Brot.",
+          "zh": "她买面包。"
         }
       ],
       "correct": [

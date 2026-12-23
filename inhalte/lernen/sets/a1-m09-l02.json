@@ -11,13 +11,21 @@
       "prompt": "Wer arbeitet am Dienstag um 15 Uhr?",
       "options": [
         {
-          "text": "Nuri."
+          "text": "Nuri.",
+          "feedback": {
+            "de": "Nuris Schicht endet um 13 Uhr; um 15 Uhr arbeitet Eva.",
+            "zh": "Nuri的班到13点结束；15点是Eva在工作。"
+          }
         },
         {
           "text": "Eva."
         },
         {
-          "text": "Leo."
+          "text": "Leo.",
+          "feedback": {
+            "de": "Leo hat an diesem Dienstag frei.",
+            "zh": "Leo这个星期二休息。"
+          }
         }
       ],
       "correct": [
@@ -38,10 +46,18 @@
       "prompt": "Wann beginnt Ritas Schicht am Freitag?",
       "options": [
         {
-          "text": "Um acht."
+          "text": "Um acht.",
+          "feedback": {
+            "de": "Acht Uhr wird ausdrücklich als zu früh genannt.",
+            "zh": "对话明确说8点来太早。"
+          }
         },
         {
-          "text": "Um zwölf."
+          "text": "Um zwölf.",
+          "feedback": {
+            "de": "Um zwölf ist Ritas Pause, nicht der Schichtbeginn.",
+            "zh": "12点是Rita的休息时间，不是上班时间。"
+          }
         },
         {
           "text": "Um zehn."
@@ -74,10 +90,18 @@
           "text": "Vier Stunden."
         },
         {
-          "text": "Acht Stunden."
+          "text": "Acht Stunden.",
+          "feedback": {
+            "de": "Von vier bis acht Uhr sind vier Stunden, nicht acht.",
+            "zh": "从4点到8点经过4小时，不是8小时。"
+          }
         },
         {
-          "text": "Zwei Stunden."
+          "text": "Zwei Stunden.",
+          "feedback": {
+            "de": "Die Differenz zwischen vier und acht Uhr beträgt vier Stunden.",
+            "zh": "4点和8点之间相差4小时。"
+          }
         }
       ],
       "correct": [
@@ -120,10 +144,18 @@
           "text": "Um 14 Uhr."
         },
         {
-          "text": "Um 8 Uhr."
+          "text": "Um 8 Uhr.",
+          "feedback": {
+            "de": "Um 8 Uhr beginnt Omars Schicht am Donnerstag.",
+            "zh": "Omar星期四8点上班。"
+          }
         },
         {
-          "text": "Gar nicht."
+          "text": "Gar nicht.",
+          "feedback": {
+            "de": "Frei hat Omar am Samstag und nicht am Freitag.",
+            "zh": "Omar休息的日期是星期六，不是星期五。"
+          }
         }
       ],
       "correct": [
@@ -150,7 +182,11 @@
       "options": [
         {
           "text": "Um 7 Uhr.",
-          "zh": "在7点。"
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Die Nachricht nennt elf Uhr als Beginn der späten Schicht.",
+            "zh": "通知说较晚的班次11点开始。"
+          }
         },
         {
           "text": "Um 11 Uhr.",
@@ -158,7 +194,11 @@
         },
         {
           "text": "Um 9 Uhr.",
-          "zh": "在9点。"
+          "zh": "在9点。",
+          "feedback": {
+            "de": "Neun Uhr ist ihr gewöhnlicher Beginn; diesen Freitag hat sie die späte Schicht.",
+            "zh": "9点是平时的上班时间；这个星期五她的班次较晚。"
+          }
         }
       ],
       "correct": [
@@ -184,10 +224,18 @@
       "prompt": "Wer arbeitet am Dienstag um 15 Uhr?",
       "options": [
         {
-          "text": "Ayla."
+          "text": "Ayla.",
+          "feedback": {
+            "de": "Aylas Schicht endet um 12 Uhr.",
+            "zh": "Ayla的班到12点结束。"
+          }
         },
         {
-          "text": "Fabian."
+          "text": "Fabian.",
+          "feedback": {
+            "de": "Fabians Schicht beginnt erst um 16 Uhr.",
+            "zh": "Fabian的班16点才开始。"
+          }
         },
         {
           "text": "Yun."

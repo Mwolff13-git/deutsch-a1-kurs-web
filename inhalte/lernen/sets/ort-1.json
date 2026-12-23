@@ -15,7 +15,11 @@
           "text": "Oben."
         },
         {
-          "text": "Unten."
+          "text": "Unten.",
+          "feedback": {
+            "de": "Der Punkt ● steht in Zeile 1; Zeile 2 liegt darunter.",
+            "zh": "实心点 ● 在第一行，第二行在它下面。"
+          }
         }
       ],
       "correct": [
@@ -38,7 +42,11 @@
       "zh": "球在哪一行？",
       "options": [
         {
-          "text": "Oben."
+          "text": "Oben.",
+          "feedback": {
+            "de": "Der Punkt ● steht in Zeile 2, nicht in der oberen Zeile 1.",
+            "zh": "实心点 ● 在第二行，而不是上方的第一行。"
+          }
         },
         {
           "text": "Unten."
@@ -64,10 +72,18 @@
       "zh": "自行车停在哪里？",
       "options": [
         {
-          "text": "Hinter dem Haus."
+          "text": "Hinter dem Haus.",
+          "feedback": {
+            "de": "Die Haustür ist hier auf der Vorderseite mit dem Eingang, nicht auf der Rückseite.",
+            "zh": "这题中房门在入口所在的前侧，而不是后侧。"
+          }
         },
         {
-          "text": "Im Haus."
+          "text": "Im Haus.",
+          "feedback": {
+            "de": "Das Fahrrad steht an der Haustür, nicht innerhalb des Hauses.",
+            "zh": "自行车停在门口，不是在房屋里面。"
+          }
         },
         {
           "text": "Vor dem Haus."
@@ -93,13 +109,21 @@
       "zh": "花园在哪里？",
       "options": [
         {
-          "text": "Vor dem Haus."
+          "text": "Vor dem Haus.",
+          "feedback": {
+            "de": "Die Vorderseite liegt an der Straße; der Garten liegt auf der anderen Seite.",
+            "zh": "前侧朝街道，花园在房子的另一侧。"
+          }
         },
         {
           "text": "Hinter dem Haus."
         },
         {
-          "text": "Im Haus."
+          "text": "Im Haus.",
+          "feedback": {
+            "de": "Der Garten liegt auf der anderen Seite des Hauses, nicht im Haus.",
+            "zh": "花园在房屋另一侧，不是在房屋内部。"
+          }
         }
       ],
       "correct": [
@@ -125,10 +149,18 @@
           "text": "Unter dem Tisch."
         },
         {
-          "text": "Auf dem Tisch."
+          "text": "Auf dem Tisch.",
+          "feedback": {
+            "de": "Der Ball liegt auf dem Boden, nicht auf der Tischplatte.",
+            "zh": "球在地上，而非桌面上。"
+          }
         },
         {
-          "text": "Über dem Tisch."
+          "text": "Über dem Tisch.",
+          "feedback": {
+            "de": "Der Tisch steht über dem Ball; der Ball liegt also nicht darüber.",
+            "zh": "桌子在球的上方，球不是在桌子上方。"
+          }
         }
       ],
       "correct": [
@@ -151,10 +183,18 @@
       "zh": "灯挂在哪里？",
       "options": [
         {
-          "text": "Auf dem Tisch."
+          "text": "Auf dem Tisch.",
+          "feedback": {
+            "de": "Die Lampe hängt höher und berührt die Tischplatte nicht.",
+            "zh": "灯挂在较高的位置，不与桌面接触。"
+          }
         },
         {
-          "text": "Unter dem Tisch."
+          "text": "Unter dem Tisch.",
+          "feedback": {
+            "de": "Die Lampe ist höher als der Tisch, nicht darunter.",
+            "zh": "灯比桌子高，不在桌子下面。"
+          }
         },
         {
           "text": "Über dem Tisch."

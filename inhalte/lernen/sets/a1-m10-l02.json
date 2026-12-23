@@ -14,10 +14,18 @@
           "text": "Im Bus 6."
         },
         {
-          "text": "Im Bus 8."
+          "text": "Im Bus 8.",
+          "feedback": {
+            "de": "In Bus 8 wurde ein schwarzer Rucksack gefunden.",
+            "zh": "8路公交车上找到的是黑色背包。"
+          }
         },
         {
-          "text": "Im Bus 18."
+          "text": "Im Bus 18.",
+          "feedback": {
+            "de": "Die blaue Sporttasche wird bei Bus 6 genannt, nicht bei Bus 18.",
+            "zh": "蓝色运动包是在6路公交车上找到的，不是18路。"
+          }
         }
       ],
       "correct": [
@@ -38,13 +46,24 @@
       "prompt": "Was kann die Person abholen?",
       "options": [
         {
-          "text": "Die Tasche."
+          "text": "Die Tasche.",
+          "zh": "手提包。",
+          "feedback": {
+            "de": "Die Tasche hat das Fundbüro ausdrücklich noch nicht.",
+            "zh": "失物招领处明确说还没找到包。"
+          }
         },
         {
-          "text": "Die Brille."
+          "text": "Die Brille.",
+          "zh": "眼镜。"
         },
         {
-          "text": "Den Schlüssel."
+          "text": "Den Schlüssel.",
+          "zh": "钥匙。",
+          "feedback": {
+            "de": "Abholen kann man die rote Brille; Schlüssel werden nicht als Fund genannt.",
+            "zh": "能领取的是红色眼镜；没有提到找到钥匙。"
+          }
         }
       ],
       "correct": [
@@ -71,13 +90,24 @@
       "prompt": "Wessen Handy ist das?",
       "options": [
         {
-          "text": "Das Handy der Fahrerin."
+          "text": "Das Handy der Fahrerin.",
+          "zh": "女司机的手机。",
+          "feedback": {
+            "de": "Der Satz nennt Herrn Wolf als Eigentümer, nicht die Fahrerin.",
+            "zh": "句子说明手机属于Wolf先生，不是女司机。"
+          }
         },
         {
-          "text": "Mein Handy."
+          "text": "Mein Handy.",
+          "zh": "我的手机。",
+          "feedback": {
+            "de": "Das Handy gehört ausdrücklich Herrn Wolf.",
+            "zh": "手机明确属于Wolf先生。"
+          }
         },
         {
-          "text": "Das Handy von Herrn Wolf."
+          "text": "Das Handy von Herrn Wolf.",
+          "zh": "Wolf先生的手机。"
         }
       ],
       "correct": [
@@ -158,13 +188,24 @@
       "prompt": "Was kann man abholen?",
       "options": [
         {
-          "text": "Eine schwarze Tasche."
+          "text": "Eine schwarze Tasche.",
+          "zh": "一个黑色手提包。",
+          "feedback": {
+            "de": "Gefunden wurde eine rote Jacke, keine schwarze Tasche.",
+            "zh": "找到的是一件红色外套，不是黑色手提包。"
+          }
         },
         {
-          "text": "Eine rote Jacke."
+          "text": "Eine rote Jacke.",
+          "zh": "一件红色外套。"
         },
         {
-          "text": "Die Schlüssel."
+          "text": "Die Schlüssel.",
+          "zh": "钥匙。",
+          "feedback": {
+            "de": "Die Schlüssel sind laut Fundbüro leider nicht da.",
+            "zh": "失物招领处说，钥匙不在这里。"
+          }
         }
       ],
       "correct": [
@@ -190,13 +231,24 @@
       "prompt": "Was kann man abholen?",
       "options": [
         {
-          "text": "Das Handy."
+          "text": "Das Handy.",
+          "zh": "手机。",
+          "feedback": {
+            "de": "Das Handy wurde noch nicht gefunden.",
+            "zh": "手机还没有找到。"
+          }
         },
         {
-          "text": "Einen roten Rucksack."
+          "text": "Einen roten Rucksack.",
+          "zh": "一个红色背包。",
+          "feedback": {
+            "de": "Die Farbe des abholbaren Rucksacks ist blau, nicht rot.",
+            "zh": "能领取的背包是蓝色，不是红色。"
+          }
         },
         {
-          "text": "Einen blauen Rucksack."
+          "text": "Einen blauen Rucksack.",
+          "zh": "一个蓝色背包。"
         }
       ],
       "correct": [
@@ -225,10 +277,18 @@
           "text": "Im Bus 6."
         },
         {
-          "text": "Im Bus 4."
+          "text": "Im Bus 4.",
+          "feedback": {
+            "de": "In Bus 4 war eine grüne Tasche.",
+            "zh": "4路公交车上找到的是绿色包。"
+          }
         },
         {
-          "text": "Im Bus 8."
+          "text": "Im Bus 8.",
+          "feedback": {
+            "de": "In Bus 8 war ein schwarzer Rucksack.",
+            "zh": "8路公交车上找到的是黑色背包。"
+          }
         }
       ],
       "correct": [

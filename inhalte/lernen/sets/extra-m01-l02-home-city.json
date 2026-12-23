@@ -13,7 +13,11 @@
       "options": [
         {
           "text": "Aachen",
-          "zh": "亚琛"
+          "zh": "亚琛",
+          "feedback": {
+            "de": "Aachen ist der Herkunftsort, eingetragen wird aber der aktuelle Wohnort.",
+            "zh": "此人来自 Aachen，但表格要求填写现在的居住地。"
+          }
         },
         {
           "text": "Kassel",
@@ -21,7 +25,11 @@
         },
         {
           "text": "Dresden",
-          "zh": "德累斯顿"
+          "zh": "德累斯顿",
+          "feedback": {
+            "de": "Dresden ist nur das Besuchsziel heute, nicht der Wohnort.",
+            "zh": "Dresden 只是今天去探望家人的城市，不是居住地。"
+          }
         }
       ],
       "correct": [
@@ -51,11 +59,19 @@
         },
         {
           "text": "Hamburg",
-          "zh": "汉堡"
+          "zh": "汉堡",
+          "feedback": {
+            "de": "Heute ist die Person in Hamburg, aber sie wohnt nicht dort.",
+            "zh": "此人今天在 Hamburg，但不住在那里。"
+          }
         },
         {
           "text": "Lübeck",
-          "zh": "吕贝克"
+          "zh": "吕贝克",
+          "feedback": {
+            "de": "Lübeck ist die Herkunft, nicht der aktuelle Wohnort.",
+            "zh": "此人来自 Lübeck，但目前并不住在那里。"
+          }
         }
       ],
       "correct": [
@@ -81,11 +97,19 @@
       "options": [
         {
           "text": "Essen",
-          "zh": "埃森"
+          "zh": "埃森",
+          "feedback": {
+            "de": "In Essen wohnen die Eltern, nicht die Person selbst.",
+            "zh": "Essen 是父母住的地方，不是本人居住地。"
+          }
         },
         {
           "text": "Trier",
-          "zh": "特里尔"
+          "zh": "特里尔",
+          "feedback": {
+            "de": "Trier ist der Herkunftsort, nicht der Wohnort.",
+            "zh": "此人来自 Trier，但目前并不住在那里。"
+          }
         },
         {
           "text": "Mainz",

@@ -11,13 +11,24 @@
       "prompt": "Was kann man heute auf dem Spielplatz benutzen?",
       "options": [
         {
-          "text": "Die Schaukel."
+          "text": "Die Schaukel.",
+          "zh": "秋千。",
+          "feedback": {
+            "de": "Die Schaukel ist heute gesperrt.",
+            "zh": "秋千今天暂时关闭。"
+          }
         },
         {
-          "text": "Die Rutsche."
+          "text": "Die Rutsche.",
+          "zh": "滑梯。"
         },
         {
-          "text": "Beides."
+          "text": "Beides.",
+          "zh": "两种都可以。",
+          "feedback": {
+            "de": "Nicht beides ist offen: Die Schaukel ist gesperrt, die Rutsche ist offen.",
+            "zh": "不是两种都开着：秋千关闭，滑梯开放。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Wo treffen sich die Personen zuerst?",
       "options": [
         {
-          "text": "Am Brunnen."
+          "text": "Am Brunnen.",
+          "zh": "在喷泉旁。"
         },
         {
-          "text": "Im Café."
+          "text": "Im Café.",
+          "zh": "在咖啡馆里。",
+          "feedback": {
+            "de": "Ins Café gehen sie nur später, falls es regnet.",
+            "zh": "如果下雨，大家之后才去咖啡馆。"
+          }
         },
         {
-          "text": "Am Parkeingang."
+          "text": "Am Parkeingang.",
+          "zh": "在公园入口处。",
+          "feedback": {
+            "de": "Der Parkeingang wird nicht als erster Treffpunkt genannt.",
+            "zh": "录音没有说先在公园入口见面。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +97,24 @@
       "prompt": "Wo darf man laut Hinweis Fußball spielen?",
       "options": [
         {
-          "text": "Auf dieser Wiese."
+          "text": "Auf dieser Wiese.",
+          "zh": "在这片草地上。",
+          "feedback": {
+            "de": "Auf dieser Wiese darf man sitzen, essen und lesen; zum Fußballspielen soll man auf eine andere Wiese gehen.",
+            "zh": "这片草地可以坐着、吃东西和阅读；踢足球需要去另一片草地。"
+          }
         },
         {
-          "text": "Auf dem Spielplatz."
+          "text": "Auf dem Spielplatz.",
+          "zh": "在游乐场上。",
+          "feedback": {
+            "de": "Zum Fußballspielen soll man auf die Wiese hinter dem Spielplatz gehen, nicht auf den Spielplatz selbst.",
+            "zh": "踢足球要到游乐场后面的草地上，而不是在游乐场内。"
+          }
         },
         {
-          "text": "Auf der Wiese hinter dem Spielplatz."
+          "text": "Auf der Wiese hinter dem Spielplatz.",
+          "zh": "在游乐场后面的草地上。"
         }
       ],
       "correct": [
@@ -105,7 +138,11 @@
       "options": [
         {
           "text": "Um 2:30 Uhr.",
-          "zh": "在2点30分。"
+          "zh": "在2点30分。",
+          "feedback": {
+            "de": "Halb drei war der alte Treffzeitpunkt; die Person kommt später.",
+            "zh": "2:30是原来的集合时间，对方会晚到。"
+          }
         },
         {
           "text": "Um 3:00 Uhr.",
@@ -113,7 +150,11 @@
         },
         {
           "text": "Um 3:30 Uhr.",
-          "zh": "在3点30分。"
+          "zh": "在3点30分。",
+          "feedback": {
+            "de": "Die neue Zeit lautet drei Uhr, nicht halb vier.",
+            "zh": "新时间是3点，不是3:30。"
+          }
         }
       ],
       "correct": [

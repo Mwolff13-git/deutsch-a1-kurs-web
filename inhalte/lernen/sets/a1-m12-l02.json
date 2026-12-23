@@ -11,13 +11,24 @@
       "prompt": "Sie möchten am Samstag ein Fahrrad kaufen. Welche Anzeige passt?",
       "options": [
         {
-          "text": "Nur Anzeige B."
+          "text": "Nur Anzeige B.",
+          "zh": "只选广告B。",
+          "feedback": {
+            "de": "Anzeige B bietet Reparaturen an, aber ausdrücklich keinen Verkauf.",
+            "zh": "广告B提供维修，但明确不出售自行车。"
+          }
         },
         {
-          "text": "Beide Anzeigen."
+          "text": "Beide Anzeigen.",
+          "zh": "两则广告都选。",
+          "feedback": {
+            "de": "Anzeige B verkauft keine Fahrräder; deshalb passt nicht beides.",
+            "zh": "广告B不卖自行车；因此不是两个广告都合适。"
+          }
         },
         {
-          "text": "Nur Anzeige A."
+          "text": "Nur Anzeige A.",
+          "zh": "只选广告A。"
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Was möchte die Person auf dem Markt machen?",
       "options": [
         {
-          "text": "Ein Rad verkaufen."
+          "text": "Ein Rad verkaufen.",
+          "zh": "卖一辆自行车。",
+          "feedback": {
+            "de": "Auf die Frage nach dem Verkauf antwortet die Person mit „Nein“.",
+            "zh": "有人问是不是要卖车，对方回答“不是”。"
+          }
         },
         {
-          "text": "Ein Rad für ihr Kind kaufen."
+          "text": "Ein Rad für ihr Kind kaufen.",
+          "zh": "给孩子买一辆自行车。"
         },
         {
-          "text": "Ein Rad reparieren."
+          "text": "Ein Rad reparieren.",
+          "zh": "修一辆自行车。",
+          "feedback": {
+            "de": "Die Person sucht ein kleines Fahrrad für ihre Tochter, keine Reparatur.",
+            "zh": "对方在为女儿找一辆小自行车，不是要修车。"
+          }
         }
       ],
       "correct": [
@@ -76,10 +98,18 @@
           "text": "Am Montag."
         },
         {
-          "text": "Am Dienstag."
+          "text": "Am Dienstag.",
+          "feedback": {
+            "de": "„Außer montags“ bedeutet täglich außer Montag; Dienstag ist geöffnet.",
+            "zh": "“Außer montags”表示除星期一外每天开放；星期二开放。"
+          }
         },
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "feedback": {
+            "de": "Samstag ist geöffnet; nur Montag ist ausgenommen.",
+            "zh": "星期六开放，只有星期一例外。"
+          }
         }
       ],
       "correct": [
@@ -119,13 +149,24 @@
       "prompt": "Was möchte die Person auf dem Markt tun?",
       "options": [
         {
-          "text": "Ein Buch kaufen."
+          "text": "Ein Buch kaufen.",
+          "zh": "买一本书。"
         },
         {
-          "text": "Eine CD kaufen."
+          "text": "Eine CD kaufen.",
+          "zh": "买一张CD。",
+          "feedback": {
+            "de": "Die Person sagt, sie brauche heute keine CDs.",
+            "zh": "对方说今天不需要CD。"
+          }
         },
         {
-          "text": "Ein Buch verkaufen."
+          "text": "Ein Buch verkaufen.",
+          "zh": "卖一本书。",
+          "feedback": {
+            "de": "Sie sucht ein Buch für ihre Mutter; sie bietet kein Buch zum Verkauf an.",
+            "zh": "对方在为妈妈找一本书，不是要出售书。"
+          }
         }
       ],
       "correct": [
@@ -151,13 +192,24 @@
       "prompt": "Was möchte die Person auf dem Markt tun?",
       "options": [
         {
-          "text": "Einen Tisch kaufen."
+          "text": "Einen Tisch kaufen.",
+          "zh": "买一张桌子。",
+          "feedback": {
+            "de": "Die Person hat zwei alte Stühle zu Hause; von einem Tisch spricht sie nicht.",
+            "zh": "对方家里有两把旧椅子，没有提到要买桌子。"
+          }
         },
         {
-          "text": "Zwei Stühle verkaufen."
+          "text": "Zwei Stühle verkaufen.",
+          "zh": "卖两把椅子。"
         },
         {
-          "text": "Zwei Stühle kaufen."
+          "text": "Zwei Stühle kaufen.",
+          "zh": "买两把椅子。",
+          "feedback": {
+            "de": "Die Frage lautet, ob sie die vorhandenen Stühle verkaufen kann; sie möchte keine kaufen.",
+            "zh": "对方问是否能卖掉已有椅子，不是要买椅子。"
+          }
         }
       ],
       "correct": [
@@ -183,13 +235,24 @@
       "prompt": "Sie möchten Samstag ein Fahrrad kaufen. Was passt?",
       "options": [
         {
-          "text": "Anzeige B."
+          "text": "Anzeige B.",
+          "zh": "广告B。",
+          "feedback": {
+            "de": "Das Fahrrad aus Anzeige B kann man nur am Montag abholen.",
+            "zh": "广告B的自行车只能在星期一取。"
+          }
         },
         {
-          "text": "Anzeige C."
+          "text": "Anzeige C.",
+          "zh": "广告C。",
+          "feedback": {
+            "de": "Anzeige C bietet einen Tisch an, kein Fahrrad.",
+            "zh": "广告C出售的是桌子，不是自行车。"
+          }
         },
         {
-          "text": "Anzeige A."
+          "text": "Anzeige A.",
+          "zh": "广告A。"
         }
       ],
       "correct": [

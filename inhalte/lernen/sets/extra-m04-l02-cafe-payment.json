@@ -12,13 +12,24 @@
       "zh": "以下是三种不同的情况。",
       "options": [
         {
-          "text": "Nur den Kaffee"
+          "text": "Nur den Kaffee",
+          "zh": "只付咖啡的钱",
+          "feedback": {
+            "de": "„Für uns beide“ schließt auch den Tee der anderen Person ein.",
+            "zh": "“für uns beide”包括另一人的茶，不只自己的咖啡。"
+          }
         },
         {
-          "text": "Nur den Tee"
+          "text": "Nur den Tee",
+          "zh": "只付茶的钱",
+          "feedback": {
+            "de": "„Für uns beide“ schließt auch Toms eigenen Kaffee ein.",
+            "zh": "“für uns beide”也包括 Tom 自己的咖啡。"
+          }
         },
         {
-          "text": "Kaffee und Tee"
+          "text": "Kaffee und Tee",
+          "zh": "付咖啡和茶的钱"
         }
       ],
       "correct": [
@@ -42,13 +53,24 @@
       "zh": "以下是三种不同的情况。",
       "options": [
         {
-          "text": "Nur den Kaffee"
+          "text": "Nur den Kaffee",
+          "zh": "只付咖啡的钱"
         },
         {
-          "text": "Nur den Tee"
+          "text": "Nur den Tee",
+          "zh": "只付茶的钱",
+          "feedback": {
+            "de": "„Meinen Kaffee“ bezeichnet Toms Kaffee, nicht deinen Tee.",
+            "zh": "“meinen Kaffee”指 Tom 的咖啡，不是你的茶。"
+          }
         },
         {
-          "text": "Kaffee und Tee"
+          "text": "Kaffee und Tee",
+          "zh": "付咖啡和茶的钱",
+          "feedback": {
+            "de": "Das Wort „nur“ begrenzt seine Zahlung auf den eigenen Kaffee.",
+            "zh": "“nur”表示他只付自己的咖啡，不付两杯。"
+          }
         }
       ],
       "correct": [
@@ -72,13 +94,24 @@
       "zh": "以下是三种不同的情况。",
       "options": [
         {
-          "text": "Nur den Kaffee"
+          "text": "Nur den Kaffee",
+          "zh": "只付咖啡的钱",
+          "feedback": {
+            "de": "„Deinen Tee“ ist das Getränk der anderen Person, nicht Toms Kaffee.",
+            "zh": "“deinen Tee”指对方的茶，不是 Tom 的咖啡。"
+          }
         },
         {
-          "text": "Nur den Tee"
+          "text": "Nur den Tee",
+          "zh": "只付茶的钱"
         },
         {
-          "text": "Kaffee und Tee"
+          "text": "Kaffee und Tee",
+          "zh": "付咖啡和茶的钱",
+          "feedback": {
+            "de": "„Nur deinen Tee“ schließt seinen eigenen Kaffee aus.",
+            "zh": "“nur deinen Tee”不包括他自己的咖啡。"
+          }
         }
       ],
       "correct": [

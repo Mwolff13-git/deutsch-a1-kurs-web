@@ -12,13 +12,21 @@
       "zh": "只看这三个人：Rita 是 Eva 和 Leo 的妈妈。Eva 是她的女儿，Leo 是她的儿子。",
       "options": [
         {
-          "text": "Eva"
+          "text": "Eva",
+          "feedback": {
+            "de": "Eva ist die genannte Tochter und kann in dieser Dreiergruppe nicht ihre eigene Mutter sein.",
+            "zh": "Eva 是被提到的女儿，在这三人关系中她不是自己的母亲。"
+          }
         },
         {
           "text": "Rita"
         },
         {
-          "text": "Leo"
+          "text": "Leo",
+          "feedback": {
+            "de": "Leo ist Evas Bruder; er ist in dieser Dreiergruppe nicht ihre Mutter.",
+            "zh": "Leo 是 Eva 的哥哥或弟弟，在题中的三人关系里，他不是 Eva 的母亲。"
+          }
         }
       ],
       "correct": [
@@ -43,10 +51,18 @@
       "zh": "只看这三个人：Rita 是 Eva 和 Leo 的妈妈。Eva 是她的女儿，Leo 是她的儿子。",
       "options": [
         {
-          "text": "Leo"
+          "text": "Leo",
+          "feedback": {
+            "de": "Leo ist der genannte Bruder und nicht die Person, die „mein Bruder“ sagt.",
+            "zh": "Leo 正是句中被提到的哥哥或弟弟，不是说出“mein Bruder”的那个人。"
+          }
         },
         {
-          "text": "Rita"
+          "text": "Rita",
+          "feedback": {
+            "de": "Rita ist Leos Mutter, nicht seine Schwester.",
+            "zh": "Rita 是 Leo 的母亲，不是他的姐姐或妹妹。"
+          }
         },
         {
           "text": "Eva"
@@ -77,10 +93,18 @@
           "text": "Leo"
         },
         {
-          "text": "Eva"
+          "text": "Eva",
+          "feedback": {
+            "de": "Eva ist die genannte Schwester; in dieser Gruppe kann sie nicht ihre eigene Schwester sein.",
+            "zh": "Eva 是句中提到的姐姐或妹妹。在题中的三人关系里，她不是自己的姐妹。"
+          }
         },
         {
-          "text": "Rita"
+          "text": "Rita",
+          "feedback": {
+            "de": "Rita ist Evas Mutter, nicht ihr Bruder oder ihre Schwester.",
+            "zh": "Rita 是 Eva 的母亲，不是她的兄弟姐妹。"
+          }
         }
       ],
       "correct": [

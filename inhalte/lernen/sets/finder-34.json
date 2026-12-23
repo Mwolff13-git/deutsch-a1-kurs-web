@@ -11,13 +11,24 @@
       "prompt": "Wo ist der Eingang ohne Stufen?",
       "options": [
         {
-          "text": "Rechts um die Ecke."
+          "text": "Rechts um die Ecke.",
+          "zh": "向右转过拐角。"
         },
         {
-          "text": "Links um die Ecke."
+          "text": "Links um die Ecke.",
+          "zh": "向左转过拐角。",
+          "feedback": {
+            "de": "Im Hinweis steht rechts um die Ecke, nicht links.",
+            "zh": "指示牌说向右转过拐角，不是向左。"
+          }
         },
         {
-          "text": "Am Haupteingang."
+          "text": "Am Haupteingang.",
+          "zh": "在主入口处。",
+          "feedback": {
+            "de": "Am Haupteingang gibt es drei Stufen.",
+            "zh": "主入口有三级台阶。"
+          }
         }
       ],
       "correct": [
@@ -40,13 +51,24 @@
       "prompt": "Welcher Aufzug funktioniert heute?",
       "options": [
         {
-          "text": "Der Aufzug am Eingang Nord."
+          "text": "Der Aufzug am Eingang Nord.",
+          "zh": "北入口的电梯。",
+          "feedback": {
+            "de": "Der Aufzug am Eingang Nord ist heute kaputt.",
+            "zh": "北入口的电梯今天坏了。"
+          }
         },
         {
-          "text": "Der Aufzug am Eingang Süd."
+          "text": "Der Aufzug am Eingang Süd.",
+          "zh": "南入口的电梯。"
         },
         {
-          "text": "Kein Aufzug."
+          "text": "Kein Aufzug.",
+          "zh": "没有电梯可用。",
+          "feedback": {
+            "de": "Der Aufzug am Eingang Süd kann weiterhin benutzt werden.",
+            "zh": "南入口的电梯仍然可以使用。"
+          }
         }
       ],
       "correct": [
@@ -75,13 +97,24 @@
       "prompt": "Wo ist der Aufzug?",
       "options": [
         {
-          "text": "Geradeaus."
+          "text": "Geradeaus.",
+          "zh": "一直往前。",
+          "feedback": {
+            "de": "Geradeaus liegt die Treppe, nicht der Aufzug.",
+            "zh": "一直往前是楼梯，不是电梯。"
+          }
         },
         {
-          "text": "Rechts neben der Information."
+          "text": "Rechts neben der Information.",
+          "zh": "在咨询台右边。",
+          "feedback": {
+            "de": "Der Aufzug ist links neben der Information, nicht rechts.",
+            "zh": "电梯在咨询台左侧，不是右侧。"
+          }
         },
         {
-          "text": "Links neben der Information."
+          "text": "Links neben der Information.",
+          "zh": "在咨询台左边。"
         }
       ],
       "correct": [
@@ -104,13 +137,24 @@
       "prompt": "An welcher Tür soll man auf die Rampe warten?",
       "options": [
         {
-          "text": "An der zweiten Tür."
+          "text": "An der zweiten Tür.",
+          "zh": "在第二扇门旁。"
         },
         {
-          "text": "An der ersten Tür."
+          "text": "An der ersten Tür.",
+          "zh": "在第一扇门旁。",
+          "feedback": {
+            "de": "An der ersten Tür gibt es ausdrücklich keine Rampe.",
+            "zh": "第一扇门明确没有坡道。"
+          }
         },
         {
-          "text": "An der dritten Tür."
+          "text": "An der dritten Tür.",
+          "zh": "在第三扇门旁。",
+          "feedback": {
+            "de": "Genannt wird die zweite Tür, nicht die dritte.",
+            "zh": "录音提到第二扇门，而不是第三扇。"
+          }
         }
       ],
       "correct": [

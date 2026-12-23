@@ -12,13 +12,21 @@
       "zh": "顾客点了几个小面包？",
       "options": [
         {
-          "text": "5"
+          "text": "5",
+          "feedback": {
+            "de": "Fünf Brötchen sind noch im Laden; das ist nicht die Bestellung.",
+            "zh": "五个是店里剩下的小面包数量，并不是顾客要买的数量。"
+          }
         },
         {
           "text": "2"
         },
         {
-          "text": "3"
+          "text": "3",
+          "feedback": {
+            "de": "In der Bestellung nennt die Kundin zwei, nicht drei Brötchen.",
+            "zh": "顾客点的是两个，不是三个小面包。"
+          }
         }
       ],
       "correct": [
@@ -45,10 +53,18 @@
           "text": "1"
         },
         {
-          "text": "2"
+          "text": "2",
+          "feedback": {
+            "de": "Die zwei Stück gehören zu den Brezeln, nicht zum Kuchen.",
+            "zh": "两个指碱水面包，不是蛋糕。"
+          }
         },
         {
-          "text": "3"
+          "text": "3",
+          "feedback": {
+            "de": "Ein Stück Kuchen und zwei Brezeln sind drei Teile insgesamt, aber nur eines davon ist Kuchen.",
+            "zh": "一块蛋糕加两个碱水面包共三样，但只有一块是蛋糕。"
+          }
         }
       ],
       "correct": [
@@ -72,10 +88,18 @@
       "zh": "顾客点了几个小面包？",
       "options": [
         {
-          "text": "3"
+          "text": "3",
+          "feedback": {
+            "de": "Drei ist die erfragte Vorratsmenge; sie bestellt am Ende nur zwei.",
+            "zh": "三个是询问的库存数量，顾客最后只买两个。"
+          }
         },
         {
-          "text": "1"
+          "text": "1",
+          "feedback": {
+            "de": "Die Kundin sagt am Ende „nur zwei“, nicht eins.",
+            "zh": "顾客最后说“nur zwei”，不是一个。"
+          }
         },
         {
           "text": "2"

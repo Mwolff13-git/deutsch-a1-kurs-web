@@ -15,10 +15,18 @@
           "text": "Wohnung A"
         },
         {
-          "text": "Wohnung B"
+          "text": "Wohnung B",
+          "feedback": {
+            "de": "B ist zwar unter 650 €, hat aber keinen Balkon.",
+            "zh": "B 的租金虽然不到 650 欧元，但没有阳台。"
+          }
         },
         {
-          "text": "Wohnung C"
+          "text": "Wohnung C",
+          "feedback": {
+            "de": "C hat einen Balkon, überschreitet mit 690 € aber dein Budget.",
+            "zh": "C 有阳台，但 690 欧元超过了你的预算。"
+          }
         }
       ],
       "correct": [
@@ -43,13 +51,21 @@
       "zh": "阅读并比较下面三则虚构的房源广告。",
       "options": [
         {
-          "text": "Wohnung A"
+          "text": "Wohnung A",
+          "feedback": {
+            "de": "620 € sind mehr als dein Budget von höchstens 600 €.",
+            "zh": "620 欧元超过最多 600 欧元的预算。"
+          }
         },
         {
           "text": "Wohnung B"
         },
         {
-          "text": "Wohnung C"
+          "text": "Wohnung C",
+          "feedback": {
+            "de": "C kostet 690 € und liegt damit sowohl über dem Budget als auch über Bs Preis.",
+            "zh": "C 的租金是 690 欧元，既超过预算，也比 B 贵。"
+          }
         }
       ],
       "correct": [
@@ -74,10 +90,18 @@
       "zh": "阅读并比较下面三则虚构的房源广告。",
       "options": [
         {
-          "text": "Wohnung A"
+          "text": "Wohnung A",
+          "feedback": {
+            "de": "A hat einen Balkon, kostet mit 620 € aber weniger als C.",
+            "zh": "A 有阳台，但租金是 620 欧元，比 C 低。"
+          }
         },
         {
-          "text": "Wohnung B"
+          "text": "Wohnung B",
+          "feedback": {
+            "de": "B hat keinen Balkon und gehört nicht in diesen Vergleich.",
+            "zh": "B 没有阳台，不属于这次比较的范围。"
+          }
         },
         {
           "text": "Wohnung C"

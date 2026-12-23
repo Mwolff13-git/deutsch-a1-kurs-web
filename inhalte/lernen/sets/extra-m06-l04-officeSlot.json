@@ -12,13 +12,21 @@
       "zh": "三个不同的办公室，三个虚构的例子。今天上午10点是什么情况？你还没有预约。",
       "options": [
         {
-          "text": "Geschlossen"
+          "text": "Geschlossen",
+          "feedback": {
+            "de": "Zehn Uhr liegt innerhalb der Öffnungszeit von 9 bis 12 Uhr.",
+            "zh": "十点在 9 至 12 点的办公时间内，不是关门。"
+          }
         },
         {
           "text": "Geöffnet, aber um 10 Uhr kein Termin frei"
         },
         {
-          "text": "Geöffnet und um 10 Uhr ein Termin frei"
+          "text": "Geöffnet und um 10 Uhr ein Termin frei",
+          "feedback": {
+            "de": "Laut Hinweis ist heute kein Termin mehr frei.",
+            "zh": "通知明确说今天已没有可预约的时间。"
+          }
         }
       ],
       "correct": [
@@ -46,10 +54,18 @@
           "text": "Geschlossen"
         },
         {
-          "text": "Geöffnet, aber um 10 Uhr kein Termin frei"
+          "text": "Geöffnet, aber um 10 Uhr kein Termin frei",
+          "feedback": {
+            "de": "Das Büro ist um 10 Uhr noch nicht geöffnet, denn es öffnet erst um 13 Uhr.",
+            "zh": "办事处 13 点才开放，因此 10 点还没开门。"
+          }
         },
         {
-          "text": "Geöffnet und um 10 Uhr ein Termin frei"
+          "text": "Geöffnet und um 10 Uhr ein Termin frei",
+          "feedback": {
+            "de": "Der freie Termin ist um 14 Uhr, nicht um 10 Uhr.",
+            "zh": "空余的预约时间是 14 点，不是 10 点。"
+          }
         }
       ],
       "correct": [
@@ -74,10 +90,18 @@
       "zh": "三个不同的办公室，三个虚构的例子。今天上午10点是什么情况？你还没有预约。",
       "options": [
         {
-          "text": "Geschlossen"
+          "text": "Geschlossen",
+          "feedback": {
+            "de": "Zehn Uhr liegt innerhalb der angegebenen Öffnungszeit.",
+            "zh": "十点在所列办公时间内。"
+          }
         },
         {
-          "text": "Geöffnet, aber um 10 Uhr kein Termin frei"
+          "text": "Geöffnet, aber um 10 Uhr kein Termin frei",
+          "feedback": {
+            "de": "Der Hinweis nennt ausdrücklich einen freien Termin um 10 Uhr.",
+            "zh": "通知明确写着十点仍可预约。"
+          }
         },
         {
           "text": "Geöffnet und um 10 Uhr ein Termin frei"

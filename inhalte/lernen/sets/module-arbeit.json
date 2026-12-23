@@ -153,13 +153,16 @@
       "zh": "明天您需要带什么？",
       "options": [
         {
-          "text": "Das Kursbuch und einen Bleistift."
+          "text": "Das Kursbuch und einen Bleistift.",
+          "zh": "课本和一支铅笔。"
         },
         {
-          "text": "Einen Bleistift und das Wörterbuch."
+          "text": "Einen Bleistift und das Wörterbuch.",
+          "zh": "一支铅笔和词典。"
         },
         {
-          "text": "Nur das Wörterbuch."
+          "text": "Nur das Wörterbuch.",
+          "zh": "只有词典。"
         }
       ],
       "correct": [

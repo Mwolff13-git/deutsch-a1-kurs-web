@@ -77,13 +77,16 @@
       "prompt": "Wann kann Frau Chen das Buch holen?",
       "options": [
         {
-          "text": "Am Dienstag um elf."
+          "text": "Am Dienstag um elf.",
+          "zh": "星期二11点。"
         },
         {
-          "text": "Am Freitag ab zehn."
+          "text": "Am Freitag ab zehn.",
+          "zh": "星期五10点起。"
         },
         {
-          "text": "Am Freitag vor zehn."
+          "text": "Am Freitag vor zehn.",
+          "zh": "星期五10点前。"
         }
       ],
       "correct": [
@@ -123,13 +126,24 @@
       "prompt": "Wann ist der neue Termin?",
       "options": [
         {
-          "text": "Am Freitag um zehn."
+          "text": "Am Freitag um zehn.",
+          "zh": "星期五10点。"
         },
         {
-          "text": "Am Donnerstag um elf."
+          "text": "Am Donnerstag um elf.",
+          "zh": "星期四11点。",
+          "feedback": {
+            "de": "Donnerstag um elf war der alte Termin. Er fällt aus.",
+            "zh": "星期四11点是旧预约，已取消。"
+          }
         },
         {
-          "text": "Am Freitag ab elf."
+          "text": "Am Freitag ab elf.",
+          "zh": "星期五11点起。",
+          "feedback": {
+            "de": "Der neue Termin ist am Freitag um zehn. Es heißt nicht „ab elf“.",
+            "zh": "新预约是星期五10点，不是十一点起。"
+          }
         }
       ],
       "correct": [
@@ -155,13 +169,24 @@
       "prompt": "Wann ist der neue Termin?",
       "options": [
         {
-          "text": "Am Montag um neun."
+          "text": "Am Montag um neun.",
+          "zh": "星期一9点。",
+          "feedback": {
+            "de": "Montag um neun war der alte Termin. Die Werkstatt nennt jetzt Dienstag.",
+            "zh": "星期一9点是旧预约，修理厂现在改为星期二。"
+          }
         },
         {
-          "text": "Am Dienstag um 15:30 Uhr."
+          "text": "Am Dienstag um 15:30 Uhr.",
+          "zh": "星期二15:30。"
         },
         {
-          "text": "Am Dienstag um 16:30 Uhr."
+          "text": "Am Dienstag um 16:30 Uhr.",
+          "zh": "星期二16:30。",
+          "feedback": {
+            "de": "„Halb vier“ bedeutet 30 Minuten vor vier Uhr, also 15:30 Uhr am Nachmittag, nicht 16:30 Uhr.",
+            "zh": "halb vier 是四点前半小时，下午即15:30，不是16:30。"
+          }
         }
       ],
       "correct": [

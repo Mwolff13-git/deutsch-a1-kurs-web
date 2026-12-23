@@ -11,13 +11,24 @@
       "prompt": "Ihre Waschmaschine ist kaputt. Wie bekommen Sie einen Besuchstermin?",
       "options": [
         {
-          "text": "Mit einem Brief."
+          "text": "Mit einem Brief.",
+          "zh": "通过写信。",
+          "feedback": {
+            "de": "Termine werden laut Anzeige nur am Telefon vereinbart.",
+            "zh": "广告说只能通过电话预约。"
+          }
         },
         {
-          "text": "Im Supermarkt."
+          "text": "Im Supermarkt.",
+          "zh": "在超市。",
+          "feedback": {
+            "de": "In der Anzeige wird für große Geräte ein Hausbesuch nach telefonischer Terminvereinbarung angeboten.",
+            "zh": "广告说大型设备可以上门维修，需要电话预约。"
+          }
         },
         {
-          "text": "Mit einem Anruf."
+          "text": "Mit einem Anruf.",
+          "zh": "通过打电话。"
         }
       ],
       "correct": [
@@ -38,13 +49,24 @@
       "prompt": "Wie meldet sich die Technikerin vor dem Haus?",
       "options": [
         {
-          "text": "Sie klingelt."
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。",
+          "feedback": {
+            "de": "Die Klingel ist kaputt; deshalb ruft die Technikerin an.",
+            "zh": "门铃坏了，所以技术人员会打电话。"
+          }
         },
         {
-          "text": "Sie ruft an."
+          "text": "Sie ruft an.",
+          "zh": "她打电话。"
         },
         {
-          "text": "Sie schreibt einen Brief."
+          "text": "Sie schreibt einen Brief.",
+          "zh": "她写信。",
+          "feedback": {
+            "de": "Die Nachricht kündigt einen Anruf an, keinen Brief.",
+            "zh": "通知说会打电话，不是写信。"
+          }
         }
       ],
       "correct": [
@@ -71,13 +93,24 @@
       "prompt": "Was bedeutet das?",
       "options": [
         {
-          "text": "Man kann es wieder benutzen."
+          "text": "Man kann es wieder benutzen.",
+          "zh": "又可以使用这个设备了。"
         },
         {
-          "text": "Der Termin fällt aus."
+          "text": "Der Termin fällt aus.",
+          "zh": "预约被取消了。",
+          "feedback": {
+            "de": "„Funktioniert wieder“ beschreibt den Zustand des Geräts, nicht einen abgesagten Termin.",
+            "zh": "“Funktioniert wieder”说明设备恢复正常，不是取消预约。"
+          }
         },
         {
-          "text": "Das Gerät ist weg."
+          "text": "Das Gerät ist weg.",
+          "zh": "设备不见了。",
+          "feedback": {
+            "de": "Es heißt, dass das Gerät wieder funktioniert, nicht dass es verschwunden ist.",
+            "zh": "句子说设备又能用了，不是设备不见了。"
+          }
         }
       ],
       "correct": [
@@ -117,13 +150,24 @@
       "prompt": "Wie meldet sich die Technikerin?",
       "options": [
         {
-          "text": "Sie ruft an."
+          "text": "Sie ruft an.",
+          "zh": "她打电话。"
         },
         {
-          "text": "Sie klingelt."
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。",
+          "feedback": {
+            "de": "Es heißt ausdrücklich, sie klingelt nicht.",
+            "zh": "通知明确说她不按门铃。"
+          }
         },
         {
-          "text": "Sie schreibt eine E-Mail."
+          "text": "Sie schreibt eine E-Mail.",
+          "zh": "她写电子邮件。",
+          "feedback": {
+            "de": "Die Technikerin ruft an, wenn sie vor dem Haus steht; eine E-Mail wird nicht angekündigt.",
+            "zh": "技术人员到楼前会打电话；没有说会发电子邮件。"
+          }
         }
       ],
       "correct": [
@@ -149,13 +193,24 @@
       "prompt": "Wie meldet sich die Technikerin?",
       "options": [
         {
-          "text": "Sie schickt einen Brief."
+          "text": "Sie schickt einen Brief.",
+          "zh": "她寄信。",
+          "feedback": {
+            "de": "Die Technikerin soll um vier klingeln, nicht einen Brief schicken.",
+            "zh": "技术人员将在4点按门铃，不是寄信。"
+          }
         },
         {
-          "text": "Sie klingelt."
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。"
         },
         {
-          "text": "Sie ruft an."
+          "text": "Sie ruft an.",
+          "zh": "她打电话。",
+          "feedback": {
+            "de": "Sie hat die Telefonnummer der Person nicht.",
+            "zh": "她没有对方的电话号码。"
+          }
         }
       ],
       "correct": [
@@ -181,13 +236,24 @@
       "prompt": "Wie vereinbaren Sie einen Besuchstermin?",
       "options": [
         {
-          "text": "Sie rufen an."
+          "text": "Sie rufen an.",
+          "zh": "您打电话。",
+          "feedback": {
+            "de": "Telefonisch gibt es nur Auskunft, keine Terminvereinbarung.",
+            "zh": "电话只提供咨询，不负责预约。"
+          }
         },
         {
-          "text": "Sie warten vor dem Haus."
+          "text": "Sie warten vor dem Haus.",
+          "zh": "您在楼前等待。",
+          "feedback": {
+            "de": "Für einen Termin verlangt der Service eine E-Mail mit Adresse und Problem.",
+            "zh": "预约要求发电子邮件，写明地址和问题。"
+          }
         },
         {
-          "text": "Sie schreiben eine E-Mail."
+          "text": "Sie schreiben eine E-Mail.",
+          "zh": "您写电子邮件。"
         }
       ],
       "correct": [

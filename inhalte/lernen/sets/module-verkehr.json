@@ -100,13 +100,16 @@
       "zh": "周六这条公交线路的首班车几点发车？",
       "options": [
         {
-          "text": "Um 8 Uhr."
+          "text": "Um 8 Uhr.",
+          "zh": "8点。"
         },
         {
-          "text": "Um 9 Uhr."
+          "text": "Um 9 Uhr.",
+          "zh": "9点。"
         },
         {
-          "text": "Am Samstag fährt sie nicht."
+          "text": "Am Samstag fährt sie nicht.",
+          "zh": "星期六没有车。"
         }
       ],
       "correct": [

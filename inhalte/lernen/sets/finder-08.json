@@ -11,13 +11,21 @@
       "prompt": "Ab wann können Sie am Freitag ins Zimmer?",
       "options": [
         {
-          "text": "Ab 12 Uhr."
+          "text": "Ab 12 Uhr.",
+          "feedback": {
+            "de": "Ab 12 Uhr kann man nur den Koffer an der Rezeption lassen.",
+            "zh": "12点起只能把行李寄存在前台。"
+          }
         },
         {
           "text": "Ab 15 Uhr."
         },
         {
-          "text": "Ab 16 Uhr."
+          "text": "Ab 16 Uhr.",
+          "feedback": {
+            "de": "Das Zimmer ist bereits ab 15 Uhr frei, also früher als 16 Uhr.",
+            "zh": "房间15点起就可以入住，比16点早。"
+          }
         }
       ],
       "correct": [
@@ -40,10 +48,18 @@
       "prompt": "Welche Zimmernummer hören Sie?",
       "options": [
         {
-          "text": "215"
+          "text": "215",
+          "feedback": {
+            "de": "Die Folge lautet zwei-null-fünf, nicht zwei-eins-fünf.",
+            "zh": "听到的数字顺序是2-0-5，而不是2-1-5。"
+          }
         },
         {
-          "text": "250"
+          "text": "250",
+          "feedback": {
+            "de": "Die letzte Ziffer ist fünf; die Null steht in der Mitte.",
+            "zh": "最后一位是5，0在中间。"
+          }
         },
         {
           "text": "205"
@@ -75,13 +91,24 @@
       "prompt": "Was kostet extra?",
       "options": [
         {
-          "text": "Der Parkplatz."
+          "text": "Der Parkplatz.",
+          "zh": "停车位。"
         },
         {
-          "text": "Das Frühstück."
+          "text": "Das Frühstück.",
+          "zh": "早餐。",
+          "feedback": {
+            "de": "Das Frühstück ist bereits im Preis enthalten.",
+            "zh": "早餐已经包含在价格内。"
+          }
         },
         {
-          "text": "Das Doppelzimmer."
+          "text": "Das Doppelzimmer.",
+          "zh": "双人间。",
+          "feedback": {
+            "de": "Das Doppelzimmer gehört zur Buchung; extra kostet laut Text der Parkplatz.",
+            "zh": "双人间是预订内容，文中说停车位另收费。"
+          }
         }
       ],
       "correct": [
@@ -105,7 +132,11 @@
       "options": [
         {
           "text": "Um sieben Uhr.",
-          "zh": "在7点。"
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Sieben Uhr gilt von Montag bis Samstag, nicht am Sonntag.",
+            "zh": "7点适用于星期一到星期六，不是星期日。"
+          }
         },
         {
           "text": "Um acht Uhr.",
@@ -113,7 +144,11 @@
         },
         {
           "text": "Um zehn Uhr.",
-          "zh": "在10点。"
+          "zh": "在10点。",
+          "feedback": {
+            "de": "Zehn Uhr ist das Ende der Frühstückszeit, nicht der Beginn.",
+            "zh": "10点是早餐结束时间，不是开始时间。"
+          }
         }
       ],
       "correct": [

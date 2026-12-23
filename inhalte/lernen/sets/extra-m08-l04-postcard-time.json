@@ -12,13 +12,21 @@
       "zh": "莱娅星期一写明信片。两天后，你在星期三读到了它。她星期几去的博物馆？",
       "options": [
         {
-          "text": "Dienstag"
+          "text": "Dienstag",
+          "feedback": {
+            "de": "Dienstag ist einen Tag nach Montag, nicht gestern aus Leas Sicht.",
+            "zh": "星期二是星期一之后一天，不是 Lea 写信时的昨天。"
+          }
         },
         {
           "text": "Sonntag"
         },
         {
-          "text": "Montag"
+          "text": "Montag",
+          "feedback": {
+            "de": "Montag ist der Tag des Schreibens. „Gestern“ meint den Tag davor.",
+            "zh": "星期一是写信的日期，“gestern”指前一天。"
+          }
         }
       ],
       "correct": [
@@ -46,10 +54,18 @@
           "text": "Montag"
         },
         {
-          "text": "Mittwoch"
+          "text": "Mittwoch",
+          "feedback": {
+            "de": "Am Mittwoch liest du die Karte. „Heute“ bezieht sich aber auf den Tag, an dem Lea sie schreibt.",
+            "zh": "星期三是你读明信片的日子，但“heute”指 Lea 写明信片的那一天。"
+          }
         },
         {
-          "text": "Sonntag"
+          "text": "Sonntag",
+          "feedback": {
+            "de": "Sonntag ist der Tag vor dem Schreibtag. Lea schreibt vom Meer aber „heute“.",
+            "zh": "星期日是写卡片的前一天，而 Lea 写的是“今天”在海边。"
+          }
         }
       ],
       "correct": [
@@ -74,10 +90,18 @@
       "zh": "莱娅星期一写明信片。两天后，你在星期三读到了它。她计划星期几回家？",
       "options": [
         {
-          "text": "Donnerstag"
+          "text": "Donnerstag",
+          "feedback": {
+            "de": "Donnerstag ist der Tag nach Mittwoch. Maßgeblich ist Leas Schreibtag Montag.",
+            "zh": "星期四是星期三的后一天，但应以 Lea 写信的星期一为准。"
+          }
         },
         {
-          "text": "Mittwoch"
+          "text": "Mittwoch",
+          "feedback": {
+            "de": "Mittwoch ist bereits zwei Tage nach Montag; Lea plant die Heimfahrt für morgen, also einen Tag danach.",
+            "zh": "星期三是星期一之后两天；Lea 说的是“明天”回家，也就是一天后。"
+          }
         },
         {
           "text": "Dienstag"
