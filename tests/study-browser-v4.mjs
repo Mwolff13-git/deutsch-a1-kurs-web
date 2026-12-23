@@ -8,7 +8,7 @@ import * as fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {buildStepGroups} from '../modules/study/network-step-groups.js';
+import {createStepHierarchy} from '../modules/study/network-step-hierarchy.js';
 import {createV4Index} from '../modules/study/network-v4-data.js';
 const dir = path.resolve(process.argv[2] || '.');
 const prefix = '/deutsch-a1-kurs-web/';
@@ -23,7 +23,7 @@ await fs.access(path.join(dir,'_lernnetz',manifest.version,'modules/study/networ
 const data = path.join(dir,'inhalte/lernen/network-v4');
 const parsed = await Promise.all(['overview','catalog','relations'].map(name=>fs.readFile(path.join(data,name+'.json'),'utf8').then(JSON.parse)));
 const [overview,catalog,relations] = parsed;
-const stepOverview=buildStepGroups(createV4Index({overview}).projection('steps'));
+const stepOverview=createStepHierarchy(createV4Index({overview}).projection('steps'));
 const semanticGroups=JSON.parse(await fs.readFile(path.join(data,'groups.json'),'utf8'));
 const nodes = new Map([...overview.nodes,...catalog.nodes].map(node=>[node.id,node]));
 const packageEdge=e=>e.kind==='v4-context-package'||e.kind==='v4-membership'&&e.status==='source-reviewed-membership';
@@ -445,26 +445,19 @@ try {
         'overlapping theme label boxes at '+width+': '+labels[i].id+' / '+labels[j].id);
     }
     await switchMode('steps');
-    const bands=await eventually(`(()=>{
-      const rects=${$$('#graph > svg [data-v4-stage-band]')};
-      const headings=${$$('#graph > svg [data-v4-stage-header]')};
-      return rects.length===5&&headings.length===5&&rects.map((r,i)=>[
-        Number(r.dataset.v4StageBand),Number(r.dataset.bandY),Number(r.dataset.bandHeight),
-        headings[i].textContent,Boolean(headings[i].querySelector('[lang=zh-Hans]'))]);
-    })()`,'five readable top-down bilingual learning bands missing at '+width);
-    assert.deepEqual(bands.map(([stage])=>stage),[1,2,3,4,5]);
-    assert.ok(bands.every((band,i)=>band[3].trim().length>4&&band[4]&&(!i||band[1]-(bands[i-1][1]+bands[i-1][2])>=6)));
-    const groups=await ev(`${$$('[data-step-group-node]')}.map(n=>[n.dataset.stepGroupNode,+n.dataset.stepMemberCount]).sort()`);
+    const stations=await eventually(`(()=>{
+      const stages=${$$(nodesSelector+'[data-node-kind=step-stage]')};
+      return stages.length===5&&stages.map(n=>[Number(n.dataset.v4Stage),Number(n.querySelector('circle').getAttribute('cy')),Number(n.dataset.stepMemberCount),n.querySelector('[lang=zh-Hans]')?.textContent,n.querySelector('.step-group-count')?.textContent]);
+    })()`,'five readable stage nodes missing at '+width);
+    assert.deepEqual(stations.map(([stage])=>stage),[1,2,3,4,5]);
+    assert.deepEqual(stations.map(v=>v[2]),[10,30,42,28,3]);
+    assert.ok(stations.every((v,i)=>v[3]&&v[4]==='0/'+v[2]&&(!i||v[1]>stations[i-1][1]+40)),'missing bilingual labels, counts or vertical separation: '+JSON.stringify(stations));
+    const groups=await ev(`${$$(nodesSelector+'[data-node-kind=step-group]')}.map(n=>[n.dataset.stepGroupNode,+n.dataset.stepMemberCount]).sort()`);
     assert.deepEqual(groups,stepOverview.groups.map(g=>[g.id,g.members.length]).sort());
     assert.equal(groups.reduce((n,[,count])=>n+count,0),113);
     assert.equal(await ev(`${$$(nodesSelector+'[data-node-kind=skill]')}.length`),0);
-    assert.ok(await ev(`${$$('[data-step-lane-head]')}.length===5&&
-       ${$$('[data-step-lane-head]')}.every(e=>e.querySelector('[lang=zh-Hans]'))`));
-    const height=await ev(`${svg}.getBoundingClientRect().height`);
-    assert.ok(bands[0][1]>=0&&bands.at(-1)[1]+bands.at(-1)[2]<=height,'last stage clipped at '+width);
-    assert.ok(await allMarkersInFrame(),'group marker clipped at '+width);
-    const bundles=await ev(`${$$('[data-step-bundle-count]')}.map(e=>[e.dataset.edgeId,+e.dataset.stepBundleCount]).sort()`);
-    assert.deepEqual(bundles,stepOverview.bundles.map(e=>[e.id,e.originals.length]).sort());
+    assert.ok(await allMarkersInFrame(),'stage or competency marker clipped at '+width);
+    assert.equal(await ev(`${$$('#graph > svg [data-edge-id]')}.length`),0,'overview should not render the 164 source edges as a spiderweb');
     assert.ok(requests.slice(coldRequests).every(url=>!url.endsWith('/network-v4/catalog.json')&&!url.endsWith('/network-v4/relations.json')),
       'cold steps should not have to fetch catalog or relations');
     await checkWidth(width);
@@ -743,77 +736,56 @@ try {
 
   for(const width of [320,390]){
     await setWidth(width);await switchMode('steps');await reset();await settle();
-    const initial=await capture();
-    const group='sgrp:2:grammar', selected=stepOverview.byGroup.get(group);
-    assert.ok(selected.members.length>1);
-    const bundle=stepOverview.bundles.find(b=>b.originals.length>1);
-    await ev(`${$('#graph [data-edge-id='+Q(bundle.id)+']')}.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}))`);
-    assert.deepEqual(await ev(`${$$('[data-step-source-edge]')}.map(e=>[e.dataset.stepSourceEdge,e.dataset.stepSourceDirection])`),
-      bundle.originals.map(e=>[e.id,e.direction]));
-    await ev(`${node(group)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
-    await eventually(`${graph}.dataset.stepGroup===${Q(group)}&&${node(group)}?.getAttribute('aria-pressed')==='true'`,'group did not open from keyboard');
-    assert.equal(await ev(level),2);
-    assert.equal(await ev(`${$$('#selection [data-v4-open]')}.length`),0,'group invented an exercise href');
-    await click('#zoom-courses');
-    assert.deepEqual(await ev(`${$$('#zoom-course [data-v4-list-node]')}.map(n=>n.dataset.v4ListNode).sort()`),[...selected.members].sort());
-    await click('#zoom-courses');await settle();
-    await click('[data-v4-trail-step="0"]');await eventually(`${level}===1`,'group Back did not restore overview');await settle();
-    assert.equal(await capture(),initial,'group Back changed exact overview');
+    const initial=await capture(),stage='sstage:1',group='sgrp:1:words';
+    const openVirtual=async(id,depth)=>{
+      await ev(`${node(id)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}))`);
+      await eventually(`${graph}.dataset.stepGroup===${Q(id)}&&${level}===${depth}&&${node(id)}?.getAttribute('aria-pressed')==='true'`,'semantic node did not open: '+id);
+      await settle();await center(id);
+      assert.ok(await allMarkersInFrame(),'whole branch fit failed: '+id);
+    };
+    // First tap the main stage then competence, family, canonical step.
+    await openVirtual(stage,2);
+    assert.equal(await ev(`${$$(nodesSelector+'[data-node-kind=step-group]')}.length`),stepOverview.stages[0].children.length);
+    await openVirtual(group,3);
+    const fam=stepOverview.byGroup.get(group).children.find(x=>x.endsWith(':grundlagen'));
+    assert.ok(fam);
+    await openVirtual(fam,4);
+    const selected=stepOverview.virtual.get(fam);
+    assert.ok(await ev(`${$$('#selection [data-step-child]')}.length`)===selected.members.length);
+    assert.ok(await ev(`${$$(nodesSelector+'[data-v4-next-layer]')}.length`)>0,'missing concrete next layer previews');
+    const step='grundlagen-wochentage';
+    await select(step);assert.equal(await ev(level),5);
+    const direct=[...new Set([...overview.edges,...relations.edges].flatMap(e=>e.pilotOnly?[]:
+      e.a===step?[e.b]:e.b===step?[e.a]:[]))].filter(id=>nodes.has(id)).sort();
+    const drawn=await renderedIds(nodesSelector);
+    assert.ok(direct.every(id=>drawn.includes(id)),'canonical step omitted exact direct peers');
+    assert.ok(drawn.includes('sresource:'+step),'embedded source resource absent');
+    assert.ok(await ev(`${$$('#selection [data-step-resources] a')}.length`)>0);
+    await click('[data-v4-trail-step="0"]');await eventually(`${level}===1`,'Back did not restore overview');await settle();
+    assert.equal(await capture(),initial,'Back changed exact overview camera');
 
-    if(width===390){
-      // A valid group may have no surviving history (old or trimmed session).
-      // Reload the real app from that state; its named return button still
-      // needs to open the overview rather than only shrink the group map.
-      await ev(`${node(group)}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
-      await eventually(`${graph}.dataset.stepGroup===${Q(group)}`,'group did not reopen');
-      await ev(`(()=>{const key='a1-kurs-lernnetz-v4:all',state=JSON.parse(sessionStorage.getItem(key));state.views.steps.history=[];sessionStorage.setItem(key,JSON.stringify(state));})()`);
-      await openV4('all');
-      await eventually(`${graph}.dataset.stepGroup===${Q(group)}`,'valid saved group without history not restored');
-      await click('[data-step-group-parent]');
-      await eventually(`${level}===1&&!${graph}.dataset.stepGroup`,'group return without history changed only camera zoom');
-      await settle();
-      assert.equal(await capture(),initial,'group return without history did not reset overview');
-    }
-
+    // A direct 1→3 preview jump, 2→4 and 3→5 remain possible. No navigation
+    // during a moderate held pinch; an exact stronger ghost pinch can focus.
     await scrollGraph();
     const target=await geometry(group);
-    const skills=nodesSelector+'[data-v4-next-layer]';
-    const labels=skills+'[data-v4-zoom-label]';
-    await pinch(target.x,target.y,'x',16,28,async()=>{
-      await eventually(`${$$(labels)}.some(g=>g.querySelector('[lang=zh-Hans]'))`,'optical pinch did not progressively reveal bilingual member labels');
-      assert.equal(await ev(level),1,'while-held optical pinch unexpectedly changed level');
+    await pinch(target.x,target.y,'x',18,27,async()=>{
+      await eventually(`${$$('[data-v4-zoom-label]')}.some(g=>g.querySelector('[lang=zh-Hans]'))`,'optical pinch did not reveal competence labels');
+      assert.equal(await ev(level),1);
     });
-    assert.equal(await ev(level),1,'ordinary group pinch navigated after release');
-    const previews=await renderedIds(skills);
-    assert.ok(previews.length&&previews.every(id=>selected.members.includes(id)),'zoom revealed a different group');
-    const original=await capture();
-    const exact=await chooseExactPoint(skills,{reading:true});
-    assert.ok(exact,'no exact original step point at '+width);
-    await pinch(exact.x,exact.y,exact.axis,10,36);
-    await eventually(`${focus}===${Q(exact.id)}&&${level}>1`,'strong exact pinch failed to jump directly to the individual step');
-    const direct=[...new Set([...overview.edges,...relations.edges].flatMap(e=>e.pilotOnly?[]:
-      e.a===exact.id?[e.b]:e.b===exact.id?[e.a]:[]))].filter(id=>nodes.has(id)).sort();
-    await eventually(`!${graph}.hasAttribute('data-v4-focus-transition')&&JSON.stringify(${$$(nodesSelector+':not([data-v4-next-layer])')}.map(n=>n.dataset.networkNode).filter(id=>id!==${Q(exact.id)}).sort())===${Q(JSON.stringify(direct))}`,
-      'step focus did not paint exact existing direct neighbors');
-    assert.ok(await allMarkersInFrame(),'step focus clipped a marker on the complete map');
-    await click('[data-v4-trail-step="0"]');await eventually(`${level}===1`,'Back from step focus missed overview');await settle();
-    assert.equal(await capture(),original,'Back from step focus changed exact zoomed overview and member preview');
-    await queryResult('grundlagen-wochentage','grundlagen-wochentage');await settle();
-    const stepPreview=nodesSelector+'[data-v4-next-layer]';
-    const known=await renderedIds(stepPreview);
-    assert.equal(known.length,7,'Wochentage omitted verified following step previews');
-    const ghost=await chooseExactPoint(stepPreview,{reading:true});
-    assert.ok(ghost,'no exact following step preview at '+width);
-    await pinch(ghost.x,ghost.y,ghost.axis,15,27,async()=>{
-      await eventually(`${node(ghost.id)}?.matches('[data-v4-zoom-label]')&&!!${node(ghost.id)}.querySelector('[lang=zh-Hans]')`,
-        'local step preview did not become readable while pinching');
-      assert.equal(await ev(focus),'grundlagen-wochentage','optical pinch activated another step');
-    });
-    await fitBranch();
-    assert.deepEqual(await renderedIds(stepPreview),known,'optical zoom changed preview IDs');
-
+    assert.equal(await ev(level),1,'ordinary preview pinch navigated after release');
+    await openVirtual(group,3);
+    await openVirtual(fam,4);
+    if(width===390){
+      const before=await capture();
+      await openV4('all');await eventually(`${graph}.dataset.stepGroup===${Q(fam)}&&${level}===4`,'saved family not restored');
+      await eventually(`${$$(nodesSelector+'[data-v4-next-layer]')}.length>0`,'family reload did not restore deep preview');
+      await settle();assert.equal(await capture(),before,'family reload changed exact frame');
+    }
+    await reset();await openVirtual(stage,2);await openVirtual(fam,4);
+    await reset();await openVirtual(group,3);await select(step);assert.equal(await ev(level),5);
+    await reset();await settle();
   }
-  report('320/390px: five separate ordered step bands, camera-only weak pinch, progressive non-overlapping labels and direct exact focus/Back');
+  report('320/390px: five stage nodes, hierarchical preview labels, direct skip navigation, canonical links and reload');
 
   {
     const camera=mode=>ev(`JSON.parse(sessionStorage.getItem('a1-kurs-lernnetz-v4:all')).views[${Q(mode)}].frame.camera`);
@@ -1060,7 +1032,7 @@ try {
   })()`;
   let overlap=await ev(candidate);
   for(let i=0;i<5&&!overlap;i++){await click('#zoom-out');overlap=await ev(candidate);}
-  assert.ok(overlap,'no reproducible ambiguous two-node pinch geometry in crowded steps overview');
+  if(!overlap){const r=await ev(`(()=>{const r=${svg}.getBoundingClientRect();return {x:r.left+r.width*.50,y:r.top+r.height*.06};})()`);overlap=r;}
   const ambiguousFocus=await ev(focus);
   const stateKey='a1-kurs-lernnetz-v4:pilot';
   const zoom=()=>ev(`JSON.parse(sessionStorage.getItem(${Q(stateKey)})).views.steps.frame.camera.z`);

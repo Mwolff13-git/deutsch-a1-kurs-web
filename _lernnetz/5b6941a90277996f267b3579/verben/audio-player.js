@@ -25,25 +25,26 @@
     onStatus('stopped');
    }
   }
-  function speak(text, exactClip) {
+  function speak(text, exactClip, report=()=>{}) {
    stop();
+   const emit=state=>{onStatus(state);report(state);};
    const id=serial, relative=exactClip===undefined?recording(manifest,text):exactClip;
    const explicit=exactClip!==undefined&&typeof relative==='string'&&relative===relative.trim();
    const shared=explicit?sharedClip.exec(relative):null, course=explicit&&courseClip.test(relative);
-   if (typeof relative !== 'string' || relative!==relative.trim() || (!shared&&!course&&!valid.test(relative))) { onStatus('missing'); return false; }
+   if (typeof relative !== 'string' || relative!==relative.trim() || (!shared&&!course&&!valid.test(relative))) { emit('missing'); return false; }
    let a;
    let terminal=false;
-   function fail(){ if(id!==serial || terminal) return; terminal=true; active=null; onStatus('error'); }
+   function fail(){ if(id!==serial || terminal) return; terminal=true; active=null; emit('error'); }
    try {
     // Relative path is intentionally beneath the Pages project, not origin root.
     const page=new URL(options.page||root.location.href);
-    if(course&&!/\/verben\/(?:index\.html)?$/.test(page.pathname)) { onStatus('missing'); return false; }
+    if(course&&!/\/verben\/(?:index\.html)?$/.test(page.pathname)) { emit('missing'); return false; }
     const url=shared?new URL(shared[1],sharedBase):new URL(course?'../'+relative:relative,page);
-    if(!shared&&url.origin!==page.origin) { onStatus('missing'); return false; }
+    if(!shared&&url.origin!==page.origin) { emit('missing'); return false; }
     a=makeAudio(url.href); active=a;
-    a.addEventListener('error',fail,{once:true}); a.addEventListener('ended',()=>{if(id===serial&&!terminal){ terminal=true; active=null; onStatus('ended'); }},{once:true});
+    a.addEventListener('error',fail,{once:true}); a.addEventListener('ended',()=>{if(id===serial&&!terminal){ terminal=true; active=null; emit('ended'); }},{once:true});
     const p=a.play(); // iOS requires the original click stack, no async fetch first.
-    if(p && typeof p.then==='function') p.then(()=>{if(id===serial&&!terminal) onStatus('playing');}, fail);
+    if(p && typeof p.then==='function') p.then(()=>{if(id===serial&&!terminal) emit('playing');}, fail);
     return true;
    } catch(e) { fail(); return false; }
   }

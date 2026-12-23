@@ -584,3 +584,13 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] .step-lane-legend p{margin:0 0 .25rem}
 #graph[data-network-v4] .step-lane-legend ul{display:flex;flex-wrap:wrap;gap:.15rem .8rem;margin:0;padding:0;list-style:none}
 #graph[data-network-v4] .step-lane-legend .zh{display:inline}
+
+/* Five-step curriculum view; scoped so themes keep their existing geometry. */
+#graph[data-view-mode="steps"] [data-node-kind="step-stage"] .v4-dot,
+#graph[data-view-mode="steps"] [data-node-kind="step-family"] .v4-dot{fill:#151d25;stroke:var(--v4-color);stroke-width:1.6}
+#graph[data-view-mode="steps"] .step-progress-track{fill:none;stroke:#46515e;stroke-width:2}
+#graph[data-view-mode="steps"] .step-progress-arc{fill:none;stroke:var(--v4-color);stroke-width:2.8;stroke-linecap:round}
+#graph[data-view-mode="steps"] .step-group-count{font-size:10px}
+#graph[data-view-mode="steps"] .step-stage-guide{stroke:#93a1ad;stroke-opacity:.52;stroke-width:2.5;stroke-dasharray:none}
+#graph[data-view-mode="steps"] [data-node-kind="step-stage"] .v4-label{fill:var(--v4-color)}
+#graph[data-view-mode="steps"] [data-step-child]{margin-block:.2rem}

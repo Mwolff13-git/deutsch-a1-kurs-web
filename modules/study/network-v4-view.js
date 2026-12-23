@@ -1,9 +1,9 @@
 import {numberGroups} from './course-number-groups.js';
 import {createV4Index} from './network-v4-data.js';
-import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_LANES} from './network-step-groups.js';
+import {createStepHierarchy,stepHierarchyProjection,layoutStepHierarchyOverview,layoutLocalStepHierarchy,isStepVirtual,stepVirtualLevel,stepCompletion,embeddedStepId,STEP_LEVELS} from './network-step-hierarchy.js';
 import {layoutV5Graph} from './network-v5-layout.js';
 import {createV5GroupIndex} from './network-v5-groups.js';
-import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
+import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
 import {toScreen,panCamera,zoomCamera,focusCamera,changeCamera} from './network-v4-camera.js';
 import {themeSpreadLens} from './network-v4-perspective.js';
 import {canUseNetwork,canOpenNetworkTarget,canShowNetworkConnection} from './exam-network-policy.js';
@@ -24,7 +24,6 @@ const themePalette=['#b4fa69','#5cebd0','#6acaff','#aea7ff','#fda2e0','#ffab94',
 const stagePalette=['#b4fa69','#72d4ff','#ffda77','#ffa791','#d4abff'];
 const captions=[['Übersicht','总览'],['Unterthemen','子主题'],['Themenpakete','主题包'],['Kursinhalte','课程内容']];
 const SHARED_CONTEXT='v4-shared-context';
-const laneCaptions=[['Wörter','词汇'],['Grammatik','语法'],['Hören','听力'],['Lesen','阅读'],['Antworten','应答']];
 const crossKinds=new Set(['cross','crosslink','related','relation','transfer','recommendation','tool','reference','reviewed-skill','reviewed-entry',SHARED_CONTEXT]);
 const isSequence=e=>['sequence','graph-sequence','prerequisite'].includes(e.kind);
 const isCrossEdge=e=>crossKinds.has(e.kind)||/crosslink|relation|reviewed-|original-entry-link|resource-recommendation/.test(e.kind);
@@ -67,7 +66,7 @@ const hrefFor=n=>{
    return u.origin===location.origin&&/^https?:$/.test(u.protocol)&&canOpenNetworkTarget({...n,href:u.href})?u.href:null;
  }catch{return null;}
 };
-const isLeaf=n=>['entry','tool','verb','grammar'].includes(n?.kind);
+const isLeaf=n=>['entry','tool','verb','grammar','step-resource'].includes(n?.kind);
 const rank=n=>n?.kind==='root'?1:n?.kind==='theme'?2:n?.kind==='subtopic'?3:['package','set','entry','tool','retention','verb','grammar'].includes(n?.kind)?4:2;
 const title=n=>n?.kind==='root'?['A1','']:Array.isArray(n?.title)?n.title:[n?.id??'',''];
 const getFile=(name,signal)=>{
@@ -111,7 +110,7 @@ export async function mountNetworkV4(scope){
  let overview=null,catalog=null,relations=null,groupIndex=null,pendingOverview=null,pendingDeep=null,listOpen=false;
  let groupsFile=null,groupsPending=null,groupsRetryAfter=0;
  let stack=[],frame={width:1,height:1},projection=null,hotEdge=null,raf=0,queryLimit=40,stepPickerGroup='';
- let drawn=new Map(), activePointers=new Map(), gesture=null, focusMotion=null, svgLayers=null, stepHover=null, stepPreviewAnchor=null, stepPreviewKey=null;
+ let drawn=new Map(), activePointers=new Map(), gesture=null, focusMotion=null, svgLayers=null;
  const button=(parent,copy,fn,attrs={})=>{
    const b=dual(parent,'button',copy);b.type='button';for(const [k,v] of Object.entries(attrs))b.setAttribute(k,v);
    b.addEventListener('click',()=>{if(allowed())void fn();});return b;
@@ -153,9 +152,8 @@ export async function mountNetworkV4(scope){
  svg.after(branchTools);
  const stepLegend=add(graph,'div',null,'step-lane-legend');stepLegend.hidden=true;
  branchTools.after(stepLegend);
- dual(stepLegend,'p',['Die Zahl zeigt die Lernschritte im Bereich. Antippen öffnet die Gruppe.','数字表示该分组的学习步骤数。点按即可打开分组。']);
- const laneList=add(stepLegend,'ul');
- for(const lane of STEP_LANES)dual(add(laneList,'li'),'span',lane.title);
+ dual(stepLegend,'p',['Große Knoten: Lernstufen mit Fortschritt. Kleine Punkte: Kompetenzgruppen. Linien zeigen hier nur die Orientierung; die tatsächlichen Verbindungen erscheinen am Lernschritt.','大节点显示学习阶段与进度，小点显示技能分组。这里的线仅用于导航；真实关联在学习步骤中显示。']);
+
 
  const branchFit=button(branchTools,['Ast komplett','整个分支'],toggleBranchFit,{'data-v5-branch-fit':''});
  const branchHint=add(branchTools,'p',null,'v5-branch-hint');branchHint.dataset.v5BranchHint='';
@@ -255,26 +253,18 @@ export async function mountNetworkV4(scope){
  const packageChoices=(id,theme)=>mode==='themes'&&theme?owned(theme).map(s=>contextualPackage(id,s.id)).filter(Boolean):[];
  const packageGroups=(id,context)=>mode==='themes'&&groupIndex&&permit(index.get(id))
    ?groupIndex.forPackage(id,{...opts,permit,edgeAllowed:displayed,subtopicId:context?.from.id??null,allowedEntryIds:context?.matchingIds}):null;
- const visualFocus=()=>projection?.stepGroup?.id??projection?.activeGroup?.id??focusId;
+ const visualFocus=()=>projection?.stepVirtual?.id??projection?.activeGroup?.id??focusId;
  let cachedStepGroups=null,stepGroupsEpoch=-1;
  function stepGroups(){
    if(stepGroupsEpoch!==indexEpoch){
-     cachedStepGroups=buildStepGroups(index?.projection('steps',opts),{permit,edgeAllowed:displayed});
+     cachedStepGroups=createStepHierarchy(index?.projection('steps',opts),{permit,edgeAllowed:displayed});
      stepGroupsEpoch=indexEpoch;
    }
    return allowed()?cachedStepGroups:null;
  }
- function stepProjection(raw){
-   const grouped=stepGroups();if(!grouped)return null;
-   const stepGroup=grouped.byGroup.get(stepGroupKey)??null;
-   const nodes=stepGroup?[stepGroup,...stepGroup.rows.map(r=>r.node)]:
-     [...grouped.interfaceNodes,...grouped.groups,...grouped.groups.flatMap(g=>g.rows.map(r=>r.node))];
-   const nextIds=new Set(stepGroup?[]:grouped.memberGroup.keys());
-   const edges=stepGroup?stepGroup.internal:grouped.bundles;
-   return {mode,local:Boolean(stepGroup),rootId:raw.rootId,nodes,edges,stepGroup,stepOverview:!stepGroup,stepGroups:grouped,
-     stepEvidence:stepGroup?stepGroup.internal:grouped.exact,groups:[],activeGroup:null,groupedEntries:new Set(),
-     navLinks:stepGroup?stepGroup.members.map(id=>({a:stepGroup.id,b:id})):[],available:stepGroup?nodes:raw.nodes.filter(permit),
-     byId:new Map(nodes.map(n=>[n.id,n])),nextIds,nextEdgeIds:new Set(),nextTotal:0,packageOptions:[]};
+ function stepProjection(){
+   const hierarchy=stepGroups();if(!hierarchy)return null;
+   return stepHierarchyProjection(hierarchy,index,{focusId,virtualId:stepGroupKey,permit,edgeAllowed:displayed,...opts,deep:Boolean(catalog&&relations)});
  }
 
  const sceneNode=id=>projection?.byId.get(id)??index?.get(id);
@@ -282,7 +272,7 @@ export async function mountNetworkV4(scope){
    const root=rootFor(),local=focusId!==root;
    const raw=index?.projection(mode,local?{...opts,focusId}:opts);
    if(!raw||!allowed())return null;
-   if(mode==='steps'&&!local)return stepProjection(raw);
+   if(mode==='steps')return stepProjection();
    let available=raw.nodes.filter(permit);
    const themeFocus=local&&mode==='themes'&&index.get(focusId)?.kind==='theme';
    const packageView=contextualPackage(focusId,packageSubtopicId);
@@ -333,8 +323,8 @@ export async function mountNetworkV4(scope){
  }
  const stepsOverview=()=>mode==='steps'&&level===1&&!stepGroupKey;
  const themeOverview=()=>mode==='themes'&&level===1;
- const frameLayoutVersion=()=>stepsOverview()?layoutVersion+'-stepgroups':
-   mode==='themes'?layoutVersion+'-theme-v6-complete-fit':layoutVersion+'-step-complete-fit';
+ const frameLayoutVersion=()=>stepsOverview()?layoutVersion+'-step-stages-five':
+   mode==='themes'?layoutVersion+'-theme-v6-complete-fit':layoutVersion+'-step-hierarchy-five';
  function setGeometry(){
    const size=[Math.round(frame.width),Math.round(frame.height),document.fonts?.status??''];
    const groupsReady=mode==='themes'&&isPackageId(focusId)&&groupIndex?.valid===true;
@@ -343,7 +333,10 @@ export async function mountNetworkV4(scope){
    projection=getProjection();
    if(!projection){geometry=null;return;}
    if(projection.stepOverview){
-     geometry={key,...layoutStepGroups(projection.stepGroups,frame)};return;
+     geometry={key,...layoutStepHierarchyOverview(projection.stepGroups,frame)};return;
+   }
+   if(mode==='steps'&&(projection.stepVirtual||projection.stepGroups.memberGroup.has(focusId))){
+     geometry={key,...layoutLocalStepHierarchy(projection,frame,visualFocus())};return;
    }
    const parentIdsByChild=new Map();
    const parent=({a,b})=>{if(!parentIdsByChild.has(b))parentIdsByChild.set(b,new Set());parentIdsByChild.get(b).add(a);};
@@ -396,7 +389,7 @@ export async function mountNetworkV4(scope){
  }
  function labelVariants(n,{reading=false}={}){
    const [de,zh='']=title(n),selected=n.id===visualFocus();
-   const cap=Math.min(frame.width*(selected ? .37 : .28),144);
+   const cap=Math.min(frame.width*(selected ? (mode==='steps'?.43:.37) : n.kind==='step-stage'?.58:.28),n.kind==='step-stage'?260:144);
    const variants=[];
    const add=(d,z)=>{
      if(!d||!z)return;
@@ -407,7 +400,7 @@ export async function mountNetworkV4(scope){
    };
    // On a small branch or closer reading zoom, prefer the actual two-language
    // title. A shorter form remains optional for a crowded edge of the screen.
-   if((mode==='themes'||projection.stepGroup)&&projection.local&&(reading||projection.nodes.length<=8)){
+   if((mode==='themes'||mode==='steps')&&projection.local&&(reading||projection.nodes.length<=8)){
      for(const ratio of [selected ? .68 : .56,selected ? .53 : .42]){
        const width=Math.min(frame.width*ratio,280);
        add(wrapTitle(de,width,false),wrapTitle(zh,width,true));
@@ -448,7 +441,7 @@ export async function mountNetworkV4(scope){
    graph.dataset.v5Adaptive=String(adaptive);
    graph.dataset.v5SceneNodes=String(projection.nodes.length-projection.groups.length);
    graph.dataset.v5SceneGroups=String(projection.groups.length);
-   graph.dataset.v4DirectCount=String(projection.stepGroup?.members.length??projection.available.length-1);
+   graph.dataset.v4DirectCount=String(projection.stepVirtual?.members.length??projection.available.length-1);
    graph.dataset.v5SceneEdges=String(projection.edges.length);
    if(!projection.local)return;
    branchFit.setAttribute('aria-pressed',String(wholeBranch));
@@ -462,19 +455,6 @@ export async function mountNetworkV4(scope){
      if(hide&&document.activeElement===panButtons[key])branchFit.focus({preventScroll:true});
      panButtons[key].hidden=hide;
    }
- }
- function nearStepGroup(point){
-   if(!projection?.stepOverview||!point)return null;
-   const nearest=projection.stepGroups.groups.flatMap(g=>{
-     const p=toScreen(geometry.positions.get(g.id),camera,frame);
-     return inFrame(p,frame,20)?[{id:g.id,d:dist(p,point)}]:[];
-   }).sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id))[0];
-   return nearest?.d<=Math.max(72,Math.min(frame.width,frame.height)*.34)?nearest.id:null;
- }
- function laneEdgeOffset(edge,a,b){
-   const d=Math.hypot(b.x-a.x,b.y-a.y)||1;
-   const n=edge.kind==='graph-sequence'?1:edge.kind==='graph-relation'?3:5;
-   return {x:(a.y-b.y)*n/d,y:(b.x-a.x)*n/d};
  }
  function paintSvg(){
    if(!allowed()||!geometry||!projection||!camera)return;
@@ -491,40 +471,15 @@ export async function mountNetworkV4(scope){
    const lens=activeGraphLens(), visual=visualFocus(), adaptive=Boolean(geometry.density?.adaptive);
    const stepMap=stepsOverview(), zoomPreview=previewReady(), labelRects=[];
    const middle={x:frame.width/2,y:frame.height/2};
-   const trackedGroup=stepMap&&focusMotion?.returning?projection.stepGroups.memberGroup.get(focusMotion.trackId):null;
-   const previewGroup=trackedGroup??(stepMap&&zoomPreview?(stepPreviewKey??nearStepGroup(stepPreviewAnchor??middle)):null);
-   const previewEdges=previewGroup?projection.stepGroups.byGroup.get(previewGroup)?.internal??[]:[];
    const allDots=projection.nodes.flatMap(n=>{
-     if(stepMap&&projection.nextIds.has(n.id)&&projection.stepGroups.memberGroup.get(n.id)!==previewGroup)return [];
-
      const world=geometry.positions.get(n.id);if(!world)return [];
      const p=toScreen(lens?lens.forward(world,camera.z):world,camera,frame);
      const tilt=lens?.marker&&n.stage?lens.marker(world.y,camera.z):1;
      const ghost=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)||!projection.local&&!stepMap&&n.kind!=='root'&&n.kind!=='theme';
-     const base=stepMap&&isStepGroup(n)?15:stepMap&&n.kind==='navigation'?9:n.id===visual?8:ghost?3.5:6;
+     const base=n.kind==='step-stage'&&!ghost?18:isStepVirtual(n)&&!ghost?12:n.id===visual?8:ghost?3.5:6;
      const r=(n.id===focusMotion?.trackId?focusMotion.radius+(base-focusMotion.radius)*focusMotion.progress:base)*tilt;
      return Number.isFinite(p.x)&&Number.isFinite(p.y)?[{...p,n,r,ghost}]:[];
    });
-   if(stepMap&&camera.z<=1.18)for(const [i,caption] of laneCaptions.entries()){
-     const point=toScreen({x:geometry.columns[i],y:geometry.columnY},camera,frame);
-     if(!inFrame(point,frame))continue;
-     const label=sv(svgStage,'text',{x:point.x,y:point.y,class:'step-lane-caption','text-anchor':'middle','data-step-lane-head':STEP_LANES[i].id});
-     label.textContent=caption[0];sv(label,'tspan',{x:point.x,dy:12,lang:'zh-Hans'}).textContent=caption[1];
-   }
-   if(stepMap)for(const {stage,rect,header,polygon} of stepOverviewBands(geometry,camera,frame,lens)){
-     const style='--v4-stage-color:'+stagePalette[stage-1];
-     const bandAttrs={class:'v4-stage',style,'data-v4-stage-band':stage,'data-band-y':rect.y,'data-band-height':rect.h};
-     if(polygon)sv(svgStage,'polygon',{...bandAttrs,points:polygon.map(p=>p.join(',')).join(' '),'stroke-linejoin':'round'});
-     else sv(svgStage,'rect',{...bandAttrs,x:rect.x,y:rect.y,width:rect.w,height:rect.h,rx:6});
-     if(!header)continue;
-     const [de,zh]=stages[stage-1],text=sv(svgStage,'text',{x:header.x,y:header.y+11,class:'v4-stage-label',style,'data-v4-stage-header':stage});
-     text.textContent=stage+' '+de+' · ';
-     sv(text,'tspan',{lang:'zh-Hans'}).textContent=zh;
-     const copy=stage+' '+de+' · '+zh;
-     if(cacheMetrics)cacheMetrics.font='600 11px system-ui';
-     const w=Math.ceil(cacheMetrics?.measureText(copy).width??copy.length*7)+5;
-     labelRects.push({...header,x:header.x-1,w:Math.min(header.w,w)});
-   }
    paintBranchTools(allDots);
    const where=new Map(allDots.map(p=>[p.n.id,p]));
    const visible=allDots.filter(p=>inFrame(p,frame,20));
@@ -535,13 +490,13 @@ export async function mountNetworkV4(scope){
    const edgeLayer=e=>e.kind===SHARED_CONTEXT?0:1;
    const edgeRows=[];
    let visibleSequence=false;
-   for(const edge of [...projection.edges,...previewEdges].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
+   for(const edge of [...projection.edges].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
      const a=where.get(edge.a),b=where.get(edge.b),isCross=isCrossEdge(edge);
      if(!a||!b||(cross.checked&&!isCross))continue;
      const emphasize=hotEdge?.id===edge.id||sequence.checked&&isSequence(edge);
-     const highlighted=stepMap&&(edge.a===(stepHover??previewGroup)||edge.b===(stepHover??previewGroup));
      if(stepMap&&!intersectsFrame(a,b,frame))continue;
      const next=projection.nextEdgeIds.has(edge.id)||projection.groupedEntries.has(edge.b)||stepMap&&!edge.originals;
+     if(mode==='steps'&&projection.stepVirtual&&next&&!zoomPreview&&!emphasize&&!cross.checked)continue;
      const activeEdge=emphasize||(!wholeBranch&&(edge.a===visual||edge.b===visual||edge.a===nearby||edge.b===nearby));
      if(adaptive){
        if(!intersectsFrame(a,b,frame))continue;
@@ -550,10 +505,10 @@ export async function mountNetworkV4(scope){
        if(!emphasize&&!cross.checked&&!wholeBranch&&next&&!activeEdge&&(!zoomPreview||!onscreen.has(edge.a)||!onscreen.has(edge.b)))continue;
      }
      if(sequence.checked&&isSequence(edge)&&intersectsFrame(a,b,frame))visibleSequence=true;
-     const shift=edge.originals?laneEdgeOffset(edge,a,b):{x:0,y:0};
+     const shift={x:0,y:0};
      edgeRows.push({id:edge.id,attrs:{x1:a.x+shift.x,y1:a.y+shift.y,x2:b.x+shift.x,y2:b.y+shift.y,'data-edge-id':edge.id,'data-edge-kind':edge.kind,
        ...(edge.originals?{'data-step-bundle-count':edge.originals.length}:{}),
-       class:'v4-edge'+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle'+(highlighted?' step-bundle-active':''):'')+
+       class:'v4-edge'+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle':'')+
          (edge.kind===SHARED_CONTEXT&&!projection.local&&!cross.checked?' v4-context-overview':'')+
          (emphasize?' v4-hot-edge':adaptive?(activeEdge&&!next?' v5-edge-active':!activeEdge?' v5-edge-muted':''):'')}});
    }
@@ -561,7 +516,8 @@ export async function mountNetworkV4(scope){
      const a=where.get(from),b=where.get(to);
      if(!a||!b||!intersectsFrame(a,b,frame))continue;
      if(!projection.activeGroup&&projection.groupedEntries.has(to)&&!zoomPreview&&from!==nearby)continue;
-     edgeRows.push({id:JSON.stringify(['view',from,to]),attrs:{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'v5-view-link','aria-hidden':'true'}});
+     if(mode==='steps'&&projection.stepVirtual&&projection.nextIds.has(to)&&!zoomPreview)continue;
+     edgeRows.push({id:JSON.stringify(['view',from,to]),attrs:{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'v5-view-link'+(stepMap&&from.startsWith('sstage:')&&to.startsWith('sstage:')?' step-stage-guide':''),'aria-hidden':'true'}});
    }
    syncSvg(lines,edgeCache,edgeRows,()=>({el:document.createElementNS(ns,'line')}),(item,row)=>replaceAttrs(item.el,row.attrs));
    if(sequence.checked)dualText(sequenceStatus,visibleSequence?
@@ -587,23 +543,23 @@ export async function mountNetworkV4(scope){
      const canPreview=onscreen.has(n.id)&&ghost&&zoomPreview&&(stepMap||lookAhead||n.kind==='subtopic')&&previewSubtopicLabel(p,visible,frame,{step:mode==='steps'});
      const pocket=reserved?.get(n.id);
      if(pocket)labelRects.push(pocket);
-     const compact=stepMap&&!ghost;
-     const labels=compact?null:pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview}):null);
+     const labels=pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview}):null);
      const ownedCount=mode==='themes'&&n.kind==='theme'?owned(n.id).length:null;
      const accessible=[...title(n).filter(Boolean),...(ownedCount==null?[]:[ownedCount+' Unterthemen',ownedCount+' 个子主题']),
        ...(n.kind==='group'?[n.members.length+' Kursinhalte',n.members.length+' 项课程内容']:[]),
-       ...(isStepGroup(n)?[stages[n.stage-1].join(' · '),n.members.length+' Lernschritte',n.members.length+' 个学习步骤']:[])].join(' · ');
+       ...(isStepVirtual(n)?[n.members.length+' Lernschritte',n.members.length+' 个学习步骤']:[])].join(' · ');
      const result=n.progressId?statusLabel[progressState(snapshot,n.progressId)]:null;
+     const completion=isStepVirtual(n)?stepCompletion(n.members,projection.stepGroups.canonical,snapshot):null;
      // Aim for a 44px active target when the scene is actually separated.
      // Miniature/ghost targets must never expand into a different node.
      const separated=adaptive&&(!ghost||canPreview)&&visible.every(q=>q===p||dist(p,q)>=45);
-     const hit=compact&&isStepGroup(n)?22:separated?22:ghost?8:14;
-     rows.push({id:n.id,p,n,ghost,r,hit,labels,accessible,result,selected,
+     const hit=isStepVirtual(n)&&!ghost?Math.max(16,r+3):separated?22:ghost?8:14;
+     rows.push({id:n.id,p,n,ghost,r,hit,labels,accessible,result,selected,completion,
        attrs:{'data-network-node':n.id,'data-node-kind':n.kind,role:'button',tabindex:!onscreen.has(n.id)||ghost&&!labels?'-1':'0',
-         ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[])].join(' · '),'aria-pressed':selected,class:ghost?'v4-ghost':'',
+         ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[]),...(completion?[completion.done+' von '+completion.total+' abgeschlossen',completion.done+'/'+completion.total+' 已完成']:[])].join(' · '),'aria-pressed':selected,class:ghost?'v4-ghost':'',
          style:'--v4-color:'+color(n),...(focusMotion?.returning&&focusMotion.trackId===n.id?{'data-v4-back-track':''}:{}),...(n.stage?{'data-v4-stage':n.stage}:{}),
          ...(n.kind==='group'?{'data-v5-group-node':n.key}:{}),
-         ...(isStepGroup(n)?{'data-step-group-node':n.id,'data-step-member-count':n.members.length,'data-step-lane':n.lane.id}:{}),
+         ...(isStepVirtual(n)?{'data-step-group-node':n.id,'data-step-member-count':n.members.length,'data-step-done':completion.done,...(n.lane?{'data-step-lane':n.lane.id}:{})}:{}),
          ...(ownedCount==null?{}:{'data-v4-owned-count':ownedCount}),
          ...(canPreview&&labels?{'data-v4-zoom-label':''}:{}),...(lookAhead?{'data-v4-next-layer':n.kind}:{}),
          ...(labels?.side?{'data-v4-label-side':labels.side}:{}),
@@ -612,17 +568,17 @@ export async function mountNetworkV4(scope){
    syncSvg(dots,nodeCache,rows,()=>{
      const el=document.createElementNS(ns,'g');
      return {el,hit:sv(el,'circle'),dot:sv(el,'circle'),title:sv(el,'title'),extra:[]};
-   },(item,{id,p,n,ghost,r,hit,labels,accessible,result,selected,attrs})=>{
+   },(item,{id,p,n,ghost,r,hit,labels,accessible,result,selected,attrs,completion})=>{
      replaceAttrs(item.el,attrs);
      replaceAttrs(item.hit,{cx:p.x,cy:p.y,r:hit,fill:'transparent'});
      replaceAttrs(item.dot,{cx:p.x,cy:p.y,r,class:'v4-dot'});
      if(item.title.textContent!==accessible)item.title.textContent=accessible;
      const extras=[];
-     if(stepMap&&isStepGroup(n))extras.push(['text',{x:p.x,y:p.y+4,class:'step-group-count','text-anchor':'middle'},String(n.members.length)]);
-     if(stepMap&&n.kind==='root')extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'A1']);
-     if(stepMap&&n.kind==='navigation'){
-       extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'Zugpilot']);
-       extras.push(['text',{x:p.x+13,y:p.y+16,class:'step-lane-caption',lang:'zh-Hans'},'火车试学']);
+     if(completion&&!ghost){
+       const circumference=2*Math.PI*(r+3);
+       extras.push(['circle',{cx:p.x,cy:p.y,r:r+3,class:'step-progress-track','aria-hidden':'true'},'']);
+       if(completion.done)extras.push(['circle',{cx:p.x,cy:p.y,r:r+3,class:'step-progress-arc','stroke-dasharray':(circumference*completion.done/completion.total)+' '+circumference,transform:'rotate(-90 '+p.x+' '+p.y+')','aria-hidden':'true'},'']);
+       extras.push(['text',{x:p.x,y:p.y+3.5,class:'step-group-count','text-anchor':'middle'},completion.done+'/'+completion.total]);
      }
      if(labels){
        extras.push(['rect',{x:labels.x,y:labels.y,width:labels.w,height:labels.h,fill:'transparent'},'']);
@@ -649,8 +605,7 @@ export async function mountNetworkV4(scope){
    writeNetworkState(scope,{mode,views:saved});
  }
  function capture(){
-   const stepPreview=stepsOverview()&&previewReady()?
-     stepPreviewKey??nearStepGroup(stepPreviewAnchor??{x:frame.width/2,y:frame.height/2}):null;
+   const stepPreview=null;
    return {mode,focus:focusId,level,camera:{...camera},viewport:{...frame},layoutVersion:frameLayoutVersion(),
      packageSubtopicId,packageThemeId,groupKey,stepGroupKey,stepPreview,wholeBranch};
  }
@@ -776,7 +731,7 @@ export async function mountNetworkV4(scope){
    const current=index.get(focusId);
    const themeIds=projection.packageView?.from.themeIds??current?.themeIds??[];
    const chosen=mode==='themes'?themeIds.length===1?themeIds[0]:packageThemeId??'':
-     stepPickerGroup||((projection.stepGroup?.stage??current?.stage)?'stage:'+(projection.stepGroup?.stage??current.stage):'');
+     stepPickerGroup||((projection.stepVirtual?.stage??current?.stage)?'stage:'+(projection.stepVirtual?.stage??current.stage):'');
    group.replaceChildren();
    function opt(el,value,label){const o=add(el,'option',label);o.value=value;return o;}
    opt(group,'','Gesamtes Netz · 全部');
@@ -784,8 +739,9 @@ export async function mountNetworkV4(scope){
    if(mode==='steps')for(const [i,copy] of stages.entries())opt(group,'stage:'+(i+1),copy.join(' · '));
    if([...group.options].some(o=>o.value===chosen))group.value=chosen;
    const stage=mode==='steps'&&group.value.startsWith('stage:')?Number(group.value.slice(6)):null;
-   const candidates=projection.stepGroup&&!stepPickerGroup?projection.stepGroup.rows.map(({node})=>node):
-     stage?whole.nodes.filter(n=>n.stage===stage):projection.stepOverview?projection.available:projection.nodes.filter(n=>!projection.nextIds.has(n.id));
+   const candidates=mode==='steps'?(stepPickerGroup&&stage?
+     [...projection.stepGroups.virtual.values()].filter(n=>n.stage===stage).concat(whole.nodes.filter(n=>n.stage===stage)):
+     projection.nodes):projection.nodes.filter(n=>!projection.nextIds.has(n.id));
    picker.replaceChildren();opt(picker,'','Knoten auswählen · 选择节点');
    for(const n of candidates.filter(permit))opt(picker,n.id,title(n).filter(Boolean).join(' · '));
    if([...picker.options].some(o=>o.value===visualFocus()))picker.value=visualFocus();
@@ -803,7 +759,7 @@ export async function mountNetworkV4(scope){
    if(!hasRoot)addCrumb(['A1'],'root',()=>{reset();focusPaintedNode();});
    stack.forEach((f,i)=>{
      const n=index.get(f.focus);if(!permit(n))return;
-     const group=f.stepGroupKey?stepGroups()?.byGroup.get(f.stepGroupKey):
+     const group=f.stepGroupKey?stepGroups()?.virtual.get(f.stepGroupKey):
        f.groupKey?packageGroups(f.focus,contextualPackage(f.focus,f.packageSubtopicId))?.groups.find(g=>g.key===f.groupKey):null;
      addCrumb(title(group??n),i,()=>{
        nextFrame();
@@ -811,6 +767,12 @@ export async function mountNetworkV4(scope){
        focusPaintedNode({listOrigin:listOpen});
      });
    });
+   if(mode==='steps'){
+     const hierarchy=stepGroups(),seen=new Set(stack.map(f=>f.stepGroupKey??f.focus)),chain=[];
+     let parent=projection.stepVirtual?.parentId??hierarchy?.memberFamily.get(focusId);
+     while(parent){const v=hierarchy.virtual.get(parent);if(!v)break;chain.unshift(v);parent=v.parentId;}
+     for(const v of chain)if(!seen.has(v.id))addCrumb(title(v),'parent:'+v.id,()=>focusNode(v.id,{keyboard:true}));
+   }
    dual(add(list,'li'),'span',title(sceneNode(visualFocus()))).setAttribute('aria-current','location');
    const restored=active&&trail.querySelector('[data-v4-trail-step="'+active.dataset.v4TrailStep+'"]');
    if(restored)restored.focus({preventScroll:true});
@@ -820,7 +782,7 @@ export async function mountNetworkV4(scope){
    if(!allowed()||!projection)return;
    graph.dataset.viewMode=mode;graph.dataset.focusId=focusId;graph.dataset.level=String(level);
    stepLegend.hidden=!projection.stepOverview;
-   if(projection.stepGroup)graph.dataset.stepGroup=projection.stepGroup.id;else delete graph.dataset.stepGroup;
+   if(projection.stepVirtual)graph.dataset.stepGroup=projection.stepVirtual.id;else delete graph.dataset.stepGroup;
    if(projection.packageView)graph.dataset.packageSubtopic=projection.packageView.from.id;
    else delete graph.dataset.packageSubtopic;
    if(projection.activeGroup)graph.dataset.v5Group=projection.activeGroup.id;
@@ -829,15 +791,15 @@ export async function mountNetworkV4(scope){
    paintTrail();
    status.replaceChildren();counts.replaceChildren();
    const n=index.get(focusId);
-   const stage=mode==='steps'&&(projection.stepGroup?.stage??n?.stage)?stages[(projection.stepGroup?.stage??n.stage)-1]:null;
-   const caption=stage??captions[level-1];
+   const stage=mode==='steps'&&(projection.stepVirtual?.stage??n?.stage)?stages[(projection.stepVirtual?.stage??n.stage)-1]:null;
+   const caption=mode==='steps'?STEP_LEVELS[level-1]:stage??captions[level-1];
    dual(status,'span',projection.activeGroup?['Gruppe ·','分组']:[level+' · '+caption[0]+' ·',caption[1]]);
    if(projection.themeFocus){
      const count=owned(focusId).length;
      dual(counts,'small',[count+' Unterthemen',count+' 个子主题']).dataset.v4OwnedCount=String(count);
    }
    if(projection.stepOverview){
-     const total=projection.stepGroups.memberGroup.size;
+     const total=projection.stepGroups.canonical.size-projection.stepGroups.interfaceNodes.length;
      dual(counts,'small',[total+' Lernschritte in '+projection.stepGroups.groups.length+' Gruppen',
        total+' 个学习步骤，分为 '+projection.stepGroups.groups.length+' 组']).dataset.stepTotal=String(total);
    }
@@ -849,14 +811,28 @@ export async function mountNetworkV4(scope){
    detail.replaceChildren();quick.replaceChildren();quick.hidden=true;
    note.replaceChildren();note.hidden=true;
    if(!permit(n))return;
-   const heading=dual(detail,'h2',title(projection.stepGroup??projection.activeGroup??n));heading.tabIndex=-1;
-   if(projection.stepGroup){
-     const {members,stage}=projection.stepGroup;
+   const heading=dual(detail,'h2',title(projection.stepVirtual??projection.activeGroup??n));heading.tabIndex=-1;
+   if(projection.stepVirtual){
+     const active=projection.stepVirtual,{members,stage}=active;
+     const progress=stepCompletion(members,projection.stepGroups.canonical,progressSnapshot());
      dual(detail,'p',[stages[stage-1][0]+' · '+members.length+' Lernschritte',stages[stage-1][1]+' · '+members.length+' 个学习步骤']);
-     button(detail,['Zur Lernschritt-Übersicht','返回学习步骤总览'],()=>{if(stack.length)back();else reset();focusPaintedNode();},{'data-step-group-parent':''});
+     dual(detail,'p',[progress.done+'/'+progress.total+' abgeschlossen',progress.done+'/'+progress.total+' 已完成']).dataset.stepProgress='';
+     button(detail,['Eine Ebene zurück','返回上一级'],()=>{
+       if(stack.length)back();else if(active.parentId)void focusNode(active.parentId);else reset();
+       focusPaintedNode();},{'data-step-group-parent':''});
    }else if(projection.stepOverview){
      const portal=projection.stepGroups.interfaceNodes.find(n=>n.kind==='navigation');
      if(portal)makeLink(add(detail,'p'),portal,['Zugpilot öffnen','打开火车试学'])?.setAttribute('data-step-portal-link','');
+   }
+   if(mode==='steps'&&(projection.stepOverview||projection.stepVirtual)){
+     const section=add(detail,'section');section.dataset.stepBranchNavigation='';
+     dual(section,'h3',projection.stepOverview?['Fünf Lernstufen','五个学习阶段']:['In diesem Bereich','当前学习范围']);
+     const ul=add(section,'ul');
+     for(const child of projection.available.filter(v=>v.id!==visualFocus())){
+       const count=child.members?.length;
+       const copy=count?[title(child)[0]+' · '+count+' Lernschritte',title(child)[1]+' · '+count+' 个学习步骤']:title(child);
+       button(add(ul,'li'),copy,()=>focusNode(child.id,{keyboard:true,fromGraph:true}),{'data-step-child':child.id});
+     }
    }
    if(projection.activeGroup){
      dual(detail,'p',[projection.activeGroup.members.length+' Kursinhalte in dieser Gruppe',projection.activeGroup.members.length+' 项课程内容']);
@@ -875,7 +851,7 @@ export async function mountNetworkV4(scope){
      },{'data-v5-show-individual':''});
    }
    const openLabel=n.kind==='root'?['A1-Lernweg öffnen','打开 A1 学习路径']:n.kind==='tool'?['Lernwerkzeug öffnen','打开学习工具']:['Lerninhalt öffnen','打开学习内容'];
-   const link=projection.activeGroup||projection.stepGroup?null:makeLink(detail,n,openLabel,'open-step');if(link){link.dataset.v4Open=n.id;link.dataset.canonicalTarget=n.id;}
+   const link=projection.activeGroup||projection.stepVirtual?null:makeLink(detail,n,openLabel,'open-step');if(link){link.dataset.v4Open=n.id;link.dataset.canonicalTarget=n.id;}
    if(link&&n.kind!=='root'){
      const fast=makeLink(quick,n,openLabel,'focus-open-step');if(fast){fast.dataset.v4QuickOpen=n.id;quick.hidden=false;}
    }
@@ -907,14 +883,14 @@ export async function mountNetworkV4(scope){
    const numberRelated=numberGroups.some(g=>g.ids.includes(n.id));
    const clockRelated=n.kind==='entry'&&/^(?:lernweg-tag-(08|09|10|14)|module-termine|special-m02-l02-clock-reveal)\//u.test(n.id)
      && /Uhrzeit|halb (acht|neun)|Zeit|Beginn/i.test(title(n)[0]);
-   if(!projection.stepGroup&&(n.kind==='root'||numberRelated||clockRelated)){
+   if(!projection.stepVirtual&&(n.kind==='root'||numberRelated||clockRelated)){
      const section=add(detail,'section');section.dataset.v4RelatedTools='';
      dual(section,'h3',['Verwandte Lernwerkzeuge','相关学习工具']);
      const tools=[{id:'tool:course-numbers',kind:'tool',href:'./#modul/zahlen',title:['Zahlen & Mengen','数字与数量']},
        {id:'tool:course-clock',kind:'tool',href:'./uhr/',title:['Uhrzeit','时间']}];
      for(const tool of tools)makeLink(add(section,'p'),tool);
    }
-   if(!projection.stepGroup&&(n.kind==='tool'||n.kind==='verb')&&n.id.startsWith('verb:')){
+   if(!projection.stepVirtual&&(n.kind==='tool'||n.kind==='verb')&&n.id.startsWith('verb:')){
      const verbId=n.id.slice(5);
      const lessons=[
        {id:'personalpronomen',de:'Personalpronomen: ich, mich, mir',zh:'人称代词：第一格、第四格和第三格',
@@ -942,7 +918,7 @@ export async function mountNetworkV4(scope){
    }else if(n.status?.includes('source-reviewed-round2')){
      dual(detail,'p',['Geprüftes Beispiel; keine vollständige Paketfreigabe.','已核验示例；不代表整个主题包已审核。']);
    }
-   const peers=(projection.stepGroup?[]:index.neighbors(n.id,opts)).filter(row=>permit(row.node)&&displayed(row.edge,n,row.node));
+   const peers=(projection.stepVirtual?[]:index.neighbors(n.id,opts)).filter(row=>permit(row.node)&&displayed(row.edge,n,row.node));
    const crossLinks=peers.filter(row=>projection.byId.has(row.node.id)&&row.edges.some(e=>isCrossEdge(e)&&displayed(e,n,row.node)));
    if(projection.themeFocus){
      const own=owned(n.id), ownIds=new Set(own.map(s=>s.id)), seen=new Map();
@@ -972,6 +948,15 @@ export async function mountNetworkV4(scope){
        const why=row.edges.find(e=>isCrossEdge(e)&&displayed(e,n,row.node)&&Array.isArray(e.reason));if(why)dual(li,'small',why.reason);
      }
    }
+   if(mode==='steps'&&level===5){
+     const resources=projection.nodes.filter(v=>v.id!==n.id&&isLeaf(v));
+     if(resources.length){
+       const section=add(detail,'section');section.dataset.stepResources='';
+       dual(section,'h3',['Lerninhalte','学习内容']);
+       const ul=add(section,'ul');
+       for(const resource of resources)makeLink(add(ul,'li'),resource);
+     }
+   }
    addEdgePicker();
    if(!projection.local&&index.get('ret:v4-catalog'))button(detail,['Weitere Kursinhalte','更多课程内容'],()=>focusNode('ret:v4-catalog'));
    list.hidden=!listOpen;listToggle.setAttribute('aria-expanded',String(listOpen));
@@ -979,7 +964,7 @@ export async function mountNetworkV4(scope){
    if(listOpen){
      list.replaceChildren();const h=dual(list,'h3',projection.activeGroup?['In dieser Gruppe','当前分组']:projection.packageView?['In diesem Unterthema','当前子主题']:['Knoten in dieser Ansicht','此视图中的节点']);h.tabIndex=-1;
      const ul=add(list,'ul');
-     const all=projection.stepGroup?projection.stepGroup.rows.map(r=>r.node):projection.stepOverview?projection.available:projection.activeGroup?[...projection.available,projection.activeGroup]:
+     const all=mode==='steps'?projection.nodes:projection.activeGroup?[...projection.available,projection.activeGroup]:
        projection.packageView?[...projection.groups,...projection.packageView.matching]:projection.themeFocus||mode==='themes'&&level===3?projection.available:
        projection.local?[n,...projection.groups,...peers.map(v=>v.node),...index.children(n.id,opts)]:projection.nodes;
      const seen=new Set();for(const a of all){if(!permit(a)||seen.has(a.id))continue;seen.add(a.id);const li=add(ul,'li');
@@ -989,6 +974,8 @@ export async function mountNetworkV4(scope){
  }
  function refreshSelectedProgress(){
    const current=index?.get(focusId),progress=$('selected-progress');
+   const groupProgress=detail.querySelector('[data-step-progress]');
+   if(groupProgress&&projection?.stepVirtual){const p=stepCompletion(projection.stepVirtual.members,projection.stepGroups.canonical,progressSnapshot());dualText(groupProgress,[p.done+'/'+p.total+' abgeschlossen',p.done+'/'+p.total+' 已完成']);}
    if(progress&&current?.progressId){
      const [,de,zh]=statusLabel[progressState(progressSnapshot(),current.progressId)];
      dualText(progress,[de,zh]);
@@ -1031,8 +1018,8 @@ export async function mountNetworkV4(scope){
    const wanted=s?.focus??s?.frame?.focus;
    focusId=wanted&&permit(index.get(wanted))?wanted:rootFor();
    const v=s?.frame?.focus===focusId?s.frame:null;
-   stepGroupKey=mode==='steps'&&focusId===rootFor()?stepGroups()?.byGroup.get(v?.stepGroupKey)?.id??null:null;
-   level=focusId===rootFor()?(stepGroupKey?2:1):v?.level??rank(index.get(focusId));
+   stepGroupKey=mode==='steps'&&focusId===rootFor()?stepGroups()?.virtual.get(v?.stepGroupKey)?.id??null:null;
+   level=mode==='steps'?(stepGroupKey?stepVirtualLevel(stepGroups().virtual.get(stepGroupKey)):focusId===rootFor()?1:5):focusId===rootFor()?1:v?.level??rank(index.get(focusId));
    packageSubtopicId=contextualPackage(focusId,v?.packageSubtopicId)?.from.id??null;
    packageThemeId=!packageSubtopicId&&packageChoices(focusId,v?.packageThemeId).length>1?v.packageThemeId:null;
    const groups=v?.groupKey?packageGroups(focusId,contextualPackage(focusId,packageSubtopicId)):null;
@@ -1040,8 +1027,8 @@ export async function mountNetworkV4(scope){
    const staleGroup=Boolean(v?.groupKey&&!groupKey||v?.stepGroupKey&&!stepGroupKey);
    wholeBranch=!staleGroup&&v?.wholeBranch===true;
    stack=(s?.history??[]).filter(f=>f.mode===mode&&permit(index.get(f.focus))).slice(-24);
-   listOpen=Boolean(s?.list);group.value='';stepPickerGroup='';stepPreviewAnchor=null;stepHover=null;
-   stepPreviewKey=stepsOverview()&&stepGroups()?.byGroup.has(v?.stepPreview)?v.stepPreview:null;clearEdge();camera=null;
+   listOpen=Boolean(s?.list);group.value='';stepPickerGroup='';
+   clearEdge();camera=null;
    update({reset:true,previous:!staleGroup&&v?.focus===focusId?v:null});if(write)save();
  }
  function focusPaintedNode({reveal=false,listOrigin=false}={}){
@@ -1059,15 +1046,18 @@ export async function mountNetworkV4(scope){
    const currentRoot=rootFor();
    if(id===currentRoot){reset();if(reveal)focusPaintedNode({reveal});return;}
    const last=prior??(camera&&focusId?capture():null);
-   const stepVirtual=projection?.stepOverview&&projection.stepGroups.byGroup.get(id);
+   const stepVirtual=mode==='steps'&&stepGroups()?.virtual.get(id);
    if(stepVirtual&&permit(stepVirtual)){
-     nextFrame();
-     if(last?.mode===mode)stack=[...stack,last].slice(-24);
-     stepGroupKey=stepVirtual.id;level=2;wholeBranch=false;clearEdge();camera=null;
-     update({reset:true});save();beginFocusMotion(handoff);
-     if(keyboard||reveal)focusPaintedNode({reveal});
-     return true;
+     if(stepVirtual.id===stepGroupKey)return true;
+     return withData(stepVirtual.kind==='step-family',()=>{
+       if(last?.mode===mode)stack=[...stack,last].slice(-24);
+       focusId=currentRoot;stepGroupKey=stepVirtual.id;level=stepVirtualLevel(stepVirtual);
+       wholeBranch=false;clearEdge();camera=null;stepPickerGroup='';
+       update({reset:true});save();beginFocusMotion(handoff);
+       if(keyboard||reveal)focusPaintedNode({reveal});
+     });
    }
+   if(mode==='steps'&&embeddedStepId(id))id=embeddedStepId(id);
    const virtual=projection?.groups.find(g=>g.id===id&&g.parentId===focusId&&permit(g));
    if(virtual){
      if(virtual.key===groupKey)return true;
@@ -1097,14 +1087,16 @@ export async function mountNetworkV4(scope){
      if((focusId!==id||packageSubtopicId!==nextSubtopic||packageThemeId!==nextTheme||groupKey||stepGroupKey)&&last?.mode===mode)
        stack=[...stack,last].slice(-24);
      packageSubtopicId=nextSubtopic;packageThemeId=nextTheme;groupKey=null;stepGroupKey=null;wholeBranch=false;
-     focusId=id;level=rank(target);stepPickerGroup='';clearEdge();camera=null;
+     focusId=id;level=mode==='steps'?5:rank(target);stepPickerGroup='';clearEdge();camera=null;
      update({reset:true});save();beginFocusMotion(handoff);
      if(keyboard||reveal)focusPaintedNode({reveal});
    },{groups:mode==='themes'&&isPackageId(id)});
  }
  function activateNode(n,{keyboard=false,prior=null}={}){
    if(!permit(n))return;
-   const url=isLeaf(n)?hrefFor(n):null;
+   if(mode==='steps'&&n.kind==='step-resource'){const url=hrefFor(n);if(url)location.assign(url);return;}
+   const ranked=mode==='steps'&&stepGroups()?.memberGroup.has(n.id);
+   const url=isLeaf(n)&&(!ranked||level===5&&n.id===visualFocus())?hrefFor(n):null;
    if(!url)return focusNode(n.id,{keyboard,prior,fromGraph:true});
    const ticket=frameToken+1;
    return focusNode(n.id,{prior}).then(ok=>{
@@ -1155,7 +1147,6 @@ export async function mountNetworkV4(scope){
  function zoom(factor,point={x:frame.width/2,y:frame.height/2},allowHit=true){
    if(!allowed()||!camera||!geometry)return;
    stopFocusMotion();
-   if(stepsOverview()){stepPreviewAnchor=point;stepPreviewKey=null;}
    if(factor>1&&allowHit){
      const hit=pinchHit(point);
      if(hit&&hit!==visualFocus()){void focusNode(hit,{fromGraph:true});return;}
@@ -1165,7 +1156,7 @@ export async function mountNetworkV4(scope){
  const hitAt=p=>hitNetworkTarget(drawn,p);
  function pinchContext(point){
    const hit=hitAt(point),labelled=Boolean(drawn.get(hit)?.label),local=projection?.local;
-   if(stepsOverview()&&hit&&isStepGroup(sceneNode(hit)))return {hit,mode,local,previewReady:previewReady(),labelled:false,lookAhead:true};
+   if(mode==='steps'&&hit&&hit!==visualFocus())return {hit,mode,local,previewReady:previewReady(),labelled,lookAhead:projection.nextIds.has(hit)};
    const thematicGhost=Boolean(mode==='themes'&&hit&&(projection?.nextIds.has(hit)||projection?.groupedEntries.has(hit)||
      !local&&index.get(hit)?.kind==='subtopic'));
    const lookAhead=thematicGhost||projection?.nextIds.has(hit)||Boolean(mode==='themes'&&local&&hit&&hit!==visualFocus()&&!labelled);
@@ -1198,13 +1189,11 @@ export async function mountNetworkV4(scope){
      wholeBranch=false;
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
      const lens=activeGraphLens(),factor=distance/gesture.distance;
-     if(stepsOverview()){stepPreviewAnchor=center;stepPreviewKey=null;}
      const minZoom=gesture.branchFit?gesture.branchFit*PINCH_BACK_FLOOR:Infinity;
      camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens,minZoom);
      Object.assign(gesture,{center,distance,ratio:distance/gesture.initial,moved:true});paint();
    }else if(!gesture.pinch&&(gesture.moved||dist(p,gesture.start)>5)){
      const origin=gesture.moved?was:gesture.start;gesture.moved=true;wholeBranch=false;
-     if(stepsOverview()){stepPreviewAnchor=null;stepPreviewKey=null;}
      camera=panCamera(camera,{x:p.x-origin.x,y:p.y-origin.y},frame,cameraBounds(camera));paint();
    }
  });
@@ -1262,17 +1251,6 @@ export async function mountNetworkV4(scope){
      e.preventDefault();listOpen=false;paintPanels();listToggle.focus({preventScroll:true});save();
    }
  });
- svg.addEventListener('pointerover',e=>{
-   if(!stepsOverview()||e.pointerType==='touch')return;
-   const next=e.target.closest('[data-step-group-node]')?.dataset.stepGroupNode??null;
-   if(next!==stepHover){stepHover=next;paint();}
- });
- svg.addEventListener('focusin',e=>{
-   if(!stepsOverview())return;
-   const next=e.target.closest('[data-step-group-node]')?.dataset.stepGroupNode??null;
-   if(next!==stepHover){stepHover=next;paint();}
- });
- svg.addEventListener('pointerleave',()=>{if(stepHover){stepHover=null;paint();}});
  svg.addEventListener('pointerup',e=>finish(e));
  for(const t of ['pointercancel','lostpointercapture'])svg.addEventListener(t,e=>finish(e,true));
  svg.addEventListener('wheel',e=>{if(!allowed()||!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY<0?1.18:1/1.18,pt(e));},{passive:false});
@@ -1280,7 +1258,7 @@ export async function mountNetworkV4(scope){
  $('zoom-center').addEventListener('click',()=>{
    if(!allowed()||!geometry||!camera)return;
    stopFocusMotion();
-   const point=geometry.positions.get(visualFocus());if(point){wholeBranch=false;camera=focusCamera(point,camera,frame,cameraBounds(camera));paint();save();}
+   const point=geometry.positions.get(visualFocus());if(stepsOverview()){camera=initialFit();paint();save();}else if(point){wholeBranch=false;camera=focusCamera(point,camera,frame,cameraBounds(camera));paint();save();}
  });
  $('zoom-reset').addEventListener('click',reset);
  listToggle.addEventListener('click',()=>{if(allowed()&&projection){listOpen=!listOpen;paintPanels();if(listOpen)list.querySelector('h3')?.focus();save();}});
@@ -1389,7 +1367,7 @@ export async function mountNetworkV4(scope){
  const legacyFocus=Object.keys(saved).length===0
    ?readGraphContext(new Map(legacyNetwork.nodes.map(n=>[n.id,n])))?.selected:null;
  const wanted=prior?.frame?.focus??legacyFocus;
- const willRestore=Boolean(wanted&&wanted!=='a1-root');
+ const willRestore=Boolean(wanted&&wanted!=='a1-root'||mode==='steps'&&prior?.frame?.stepGroupKey?.startsWith('sfam:'));
  const initial=()=>withData(false,()=>{
    restore(willRestore?{list:prior?.list}:prior,{write:!willRestore});
    if(willRestore)void withData(true,()=>restore(prior??{focus:legacyFocus}),{groups:mode==='themes'&&isPackageId(wanted)});

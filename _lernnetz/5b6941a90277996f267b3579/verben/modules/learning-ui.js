@@ -28,9 +28,9 @@ import {roundMarkup} from './v16-round-view.js';
 import {appendRules,openTraining} from './grammar-training.js';
 import {enhanceRules,practiceEntry,renderLesson} from './v20-grammar-view.js';
 import {grammarSearchValue,mountGrammarSearch} from './grammar-search.js';
-import {pilot} from './v20-grammar-pilot.js';
-import {more} from './v20-grammar-more.js';
-const newGrammar=[...pilot,...more];
+import {grammarTopics as newGrammar,newGrammarTopics} from './v20-grammar-registry.js';
+import {grammarTopicLinks,grammarVerbLinks} from './v20-grammar-view.js';
+import {exactGrammarRecordings,grammarWordMeaning} from './v20-grammar-exact-media.js';
 import {wordTips} from './v16-wordtip.js';
 import {createSatzumbau,applySatzumbau,satzumbauMarkup} from './v18-satzumbau.js';
 import {MIXED_KEY,blankMixed,validateMixed,nextMixed,scoreMixedMain,scoreMixedEleven} from './v18-mixed.js';
@@ -410,7 +410,22 @@ export async function boot(legacy){
   const tips=wordTips(mount), ui={esc,words,pair,title,note,action,audio,repeatPin:repeatPinMarkup,
     performance:performanceMarkup,audioNames:Object.keys(window.A1_VERBEN_GOOGLE_AUDIO||{}),
     hasAudio:t=>!!window.A1VerbenAudio?.hasRecording(window.A1_VERBEN_GOOGLE_AUDIO,t)};
+  ui.grammarLinks=id=>grammarTopicLinks(newGrammarTopics.filter(t=>t.relatedVerbIds?.includes(id)));
+  const grammarLinks=t=>grammarTopicLinks((t.relatedTopicIds??[]).map(id=>grammarById.get(id)).filter(Boolean))+
+    grammarVerbLinks((t.relatedVerbIds??[]).map(id=>byId.get(id)).filter(Boolean));
+  const grammarText=(text,id,opts={})=>ui.exercise.textMarkup(text,{id,...opts});
+  const exactGrammarClip=clip=>clip.replace(/^audio\//,'shared-audio/');
+  const playGrammar=(recording,report)=>legacy.play(recording.text,exactGrammarClip(recording.clip),report);
+  const grammarAllowed=()=>view==='legacy'&&!document.body.hasAttribute('data-exam-blocked');
   const exercisePlaybacks=new Map();
+  const grammarListenRecordings=new Map(newGrammarTopics.flatMap(t=>t.drills.filter(d=>d.listen).map(d=>[d.listen.text,d.listen.clip])));
+  const grammarExampleAudio=text=>{
+    const clip=Object.hasOwn(exactGrammarRecordings,text)?exactGrammarRecordings[text]:grammarListenRecordings.get(text);
+    if(typeof text!=='string'||typeof clip!=='string'||!/^audio\/[a-f0-9]{24}\.mp3$/.test(clip))return '';
+    const id='grammar-example:'+text;
+    exercisePlaybacks.set(id,{text,clip:exactGrammarClip(clip)});
+    return action('exerciseSentence','听整句','Ganzen Satz anhören','data-exercise-id="'+esc(id)+'"');
+  };
   const exerciseMedia=createExerciseMedia(exerciseRecordings,ui.hasAudio,window.A1_VERBEN_GOOGLE_AUDIO);
   ui.exercise=createExerciseMarkup(ui,exerciseMedia,(id,recording)=>exercisePlaybacks.set(id,recording));
   function clearExerciseMedia(){stopCourseLevelAudio();tips.close();exercisePlaybacks.clear();legacy.stop();}
@@ -657,7 +672,9 @@ export async function boot(legacy){
       const key=w.toLocaleLowerCase('de-DE');
       const v=byId.get(wordVerb);
       const detail=exerciseWordDetail(w,sentence);
-      const meaning=applicationWordTip(w,sentence,wordVerb)||exerciseMeaning(v,w,sentence)||detail.contextualZh||
+      const grammarMeaning=view==='legacy'&&(exerciseView==='grammar'||exerciseView?.startsWith('depth:'))?
+        grammarWordMeaning(sentence,w,wordId):null;
+      const meaning=grammarMeaning||applicationWordTip(w,sentence,wordVerb)||exerciseMeaning(v,w,sentence)||detail.contextualZh||
         (v?.newGoethe&&v.forms.some(f=>f.toLocaleLowerCase('de-DE')===key)?v.zh:null)||
         legacy.wordMeaning(w,sentence)||detail.zh||verbs.find(x=>[x.de,...x.forms].some(f=>f.toLocaleLowerCase('de-DE')===key))?.zh;
       const clip=exerciseMedia.word(wordId,w);
@@ -1189,7 +1206,8 @@ export async function boot(legacy){
       if(exerciseView?.startsWith('depth:')){
         const t=grammarById.get(exerciseView.slice(6));
         if(t){legacy.open('grammar');if(focus)scrollToTop();renderLesson(mount,t,grammarSessions,{onBack:backToGrammar,onZh:refreshGrammarZh,focus,
-          newSessionId:newInsightRoundId,onObjective:(topic,prior,result)=>insights.recordGrammar(topic,prior,result)});return;}
+          newSessionId:newInsightRoundId,onObjective:(topic,prior,result)=>insights.recordGrammar(topic,prior,result),
+          related:grammarLinks,text:grammarText,exampleAudio:grammarExampleAudio,playRecording:playGrammar,stopRecording:legacy.stop,allowed:grammarAllowed});return;}
         exerciseView='grammar';
       }
       if(exerciseView==='practice' || exerciseView?.startsWith('grammar:')){
@@ -1203,7 +1221,7 @@ export async function boot(legacy){
       legacy.open(exerciseView==='practice-v17'?'practice':exerciseView);
       if(exerciseView==='grammar'){
         appendRules(mount,id=>{grammarFocus=id;rh.replace(snapshot());exerciseView='grammar:'+id;go('legacy',true);});
-        const entries=enhanceRules(mount,newGrammar,{open:openDepth,onZh:refreshGrammarZh,restoreId:focus?grammarFocus:null});
+        const entries=enhanceRules(mount,newGrammar,{open:openDepth,onZh:refreshGrammarZh,restoreId:focus?grammarFocus:null,related:grammarLinks,text:grammarText,exampleAudio:grammarExampleAudio});
         mountGrammarSearch(entries,{value:grammarQuery,onQuery:value=>{grammarQuery=value;rh.replace(snapshot());}});
       }
       if(focus){mount.querySelector('h2')?.setAttribute('tabindex','-1');mount.querySelector('h2')?.focus();scrollToTop();}return;
