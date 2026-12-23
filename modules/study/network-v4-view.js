@@ -370,7 +370,7 @@ export async function mountNetworkV4(scope){
  function labelWidth(s,zh=false){
    if(!cacheMetrics)return [...s].length*(zh?11:7);
    const compact=matchMedia('(max-width:420px)').matches;
-   const font=(zh?'500 ':'600 ')+(geometry?.reading?(zh?13:14):zh?(compact?11:12):(compact?12:13))+'px system-ui';
+   const font=(zh?'500 ':'600 ')+(stepsOverview()&&geometry?.reading?(zh?13:14):zh?(compact?11:12):(compact?12:13))+'px system-ui';
    const key=font+':'+(document.fonts?.status??'')+':'+s;
    if(!textWidths.has(key)){
      if(textWidths.size>6000)textWidths.clear();
@@ -1192,7 +1192,7 @@ export async function mountNetworkV4(scope){
    }
    wholeBranch=false;camera=zoomCamera(camera,factor,point,frame,geometry.bounds,activeGraphLens());paint();save();
  }
- const hitAt=p=>hitNetworkTarget(drawn,p);
+ const hitAt=p=>{const id=hitNetworkTarget(drawn,p);return stepsOverview()&&geometry?.reading&&sceneNode(id)?.stage&&!inStepReading(geometry.reading,p)?null:id;};
  function nearestStepAnchor(stage,point){
    return [...drawn].filter(([id,d])=>sceneNode(id)?.stage===stage).sort((a,b)=>dist(a[1],point)-dist(b[1],point))[0]?.[0]??null;
  }
@@ -1210,7 +1210,7 @@ export async function mountNetworkV4(scope){
    return c.lookAhead&&c.labelled&&c.previewReady?c.hit:pinchFocusCandidate(c);
  }
  function pt(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,clientX:e.clientX,clientY:e.clientY};}
- function freshPoint(p){return pt(p);}
+ function freshPoint(p){return stepsOverview()?pt(p):p;}
  function openFieldStage(stage){if(!stepsOverview()||!Number.isInteger(stage)||stage<1||stage>5)return;
    setStepField({stage,scale:Math.max(7,stepField?.scale??7)});
  }
@@ -1248,7 +1248,7 @@ export async function mountNetworkV4(scope){
      const minZoom=gesture.branchFit?gesture.branchFit*PINCH_BACK_FLOOR:Infinity;
      camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens,minZoom);
      Object.assign(gesture,{center,distance,ratio:distance/gesture.initial,moved:true});paint();
-   }else if(!gesture.pinch&&(gesture.moved||Math.hypot(e.clientX-gesture.clientStart.x,e.clientY-gesture.clientStart.y)>5)){
+   }else if(!gesture.pinch&&(gesture.moved||(stepsOverview()?Math.hypot(e.clientX-gesture.clientStart.x,e.clientY-gesture.clientStart.y):dist(p,gesture.start))>5)){
      const origin=gesture.moved?was:gesture.start;gesture.moved=true;wholeBranch=false;
      if(stepsOverview()){
        // Client coordinates are invariant under page scrolling. One finger
@@ -1257,8 +1257,8 @@ export async function mountNetworkV4(scope){
        if(gesture.readingDrag&&geometry.reading){
          const prior=geometry.field,next=panStepReading(projection.stepGroups,frame,prior,delta);
          const excessY=delta.y-(next.panY-prior.panY);setStepField(next,{persist:false});
-         if(e.pointerType==='touch'&&Math.abs(excessY)>1)window.scrollBy(0,-excessY);
-       }else if(e.pointerType==='touch')window.scrollBy(0,-delta.y);
+         if(e.pointerType==='touch'&&Math.abs(excessY)>1)window.scrollBy({top:-excessY,left:0,behavior:'instant'});
+       }else if(e.pointerType==='touch')window.scrollBy({top:-delta.y,left:0,behavior:'instant'});
        return;
      }
      camera=panCamera(camera,{x:p.x-origin.x,y:p.y-origin.y},frame,cameraBounds(camera));paint();

@@ -593,3 +593,14 @@ svg:active{cursor:grabbing}
 
 #graph[data-network-v4] .step-member-label{font-size:11px;stroke-width:2;pointer-events:none}
 #graph[data-network-v4] .step-member-label.v4-zh{font-size:10px}
+
+/* Reading zoom uses a virtual plane instead of making other stages disappear. */
+#graph[data-network-v4] .step-collapsed-strip{pointer-events:all;cursor:pointer;stroke-opacity:.75}
+#graph[data-network-v4] [data-step-field-target]:focus .step-collapsed-strip{stroke:#fff;stroke-width:2.5}
+#graph[data-network-v4] .step-orientation-arrow{fill:none;stroke:#dce8f0;stroke-width:1.4;pointer-events:none}
+#graph[data-network-v4] .step-sequence-arrow:not(.v4-hot-edge){opacity:.88;stroke-width:1.8}
+#graph[data-network-v4][data-step-reading] .step-member-label{font-size:14px;stroke-width:2.5}
+#graph[data-network-v4][data-step-reading] .step-member-label.v4-zh{font-size:13px}
+#graph[data-network-v4][data-step-reading] .step-competence-label{font-size:14px;stroke-width:2.5}
+#graph[data-network-v4] .step-recommend-ring{stroke:#f7fbff;stroke-width:1.6;fill:none;pointer-events:none}
+#graph[data-network-v4] .step-recommended .v4-dot{stroke:#fff;stroke-width:2}
