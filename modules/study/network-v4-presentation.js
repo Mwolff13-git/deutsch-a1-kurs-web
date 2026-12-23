@@ -29,6 +29,17 @@ export function initialNetworkFit(geometry,frame,{local=false,center=null,level=
  const outline=fitCamera({minX:center.x-dx,maxX:center.x+dx,minY:center.y-dy,maxY:center.y+dy},frame,14);
  return {...main,z:Math.min(main.z,outline.z,full.z*(level===2?1.35:1.22))};
 }
+// Screen-space padding is independent of zoom. All markers fit around
+// the selected node; the lens is exactly identity at this scale.
+export function completeBranchFit(positions,center,frame){
+ const {x,y}=[...positions.values()].reduce((extent,p)=>({
+   x:Math.max(extent.x,Math.abs(p.x-center.x)),
+   y:Math.max(extent.y,Math.abs(p.y-center.y)),
+ }),{x:1,y:1});
+ const horizontal=Math.max(1,frame.width/2-14),vertical=Math.max(1,frame.height/2-18);
+ const z=Math.min(horizontal/x,vertical/y,8);
+ return {x:center.x,y:center.y,z};
+}
 export function closeThemeOverview({mode,zoom,fitScale}){
  return mode==='themes'&&fitScale>0&&zoom/fitScale>=OVERVIEW_LABEL_SCALE;
 }
@@ -87,7 +98,7 @@ const turn=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // primary heading pockets by reseating conflicting regular dots, not hiding
 // them. The root and 10 fixed theme anchors never move; neither do edges or
 // assignments. Panning/zooming thereafter use these same stable coordinates.
-export function reserveThemeOverviewLabels(geometry,nodes,frame,boxesFor){
+export function reserveThemeOverviewLabels(geometry,nodes,frame,boxesFor,pockets=null){
  const camera=initialNetworkFit(geometry,frame), root=geometry.positions.get('a1-root');
  if(!root)return geometry.positions;
  const points=nodes.flatMap(n=>{
@@ -97,14 +108,39 @@ export function reserveThemeOverviewLabels(geometry,nodes,frame,boxesFor){
  });
  const main=points.filter(p=>p.main).sort((a,b)=>Number(b.n.kind==='root')-Number(a.n.kind==='root'));
  const secondary=points.filter(p=>!p.main);
- const lanes=[];
+ const lanes=[],out=new Map(geometry.positions);
+ const unproject=(x,y)=>({x:camera.x+(x-frame.width/2)/camera.z,y:camera.y+(y-frame.height/2)/camera.z});
  for(const p of main){
-   for(const {w,h} of boxesFor(p.n)){
-     const proposed=chooseAboveLabelBox(p,w,h,frame,lanes,main,{radius:p.r});
-     if(proposed){lanes.push(proposed);break;}
+   const variants=boxesFor(p.n);
+   const choose=q=>{
+     for(const {w,h,lines} of variants){
+       const box=chooseAboveLabelBox(q,w,h,frame,lanes,main.filter(other=>other!==p),{radius:p.r});
+       if(box)return {...box,lines};
+     }
+     return null;
+   };
+   let box=choose(p);
+   // Rare fallback metrics can use more space than the standard theme
+   // anchor leaves. Move the point and its title together, once on layout,
+   // to the closest safe seat; never move A1 and never relayout in pinch.
+   if(!box&&p.n.kind==='theme'){
+     let best=null;
+     for(let dy=-32;dy<=32;dy+=4)for(let dx=-32;dx<=32;dx+=4){
+       const d=Math.hypot(dx,dy);
+       if(best&&d>=best.d)continue;
+       const q={...p,x:p.x+dx,y:p.y+dy};
+       if(q.x<10||q.x>frame.width-10||q.y<10||q.y>frame.height-10||
+          main.some(o=>o!==p&&Math.hypot(q.x-o.x,q.y-o.y)<p.r+o.r+3)||
+          lanes.some(l=>dotOverlap(l,q)))continue;
+       const proposed=choose(q);if(proposed)best={q,box:proposed,d};
+     }
+     if(best){
+       p.x=best.q.x;p.y=best.q.y;p.world=unproject(p.x,p.y);
+       out.set(p.n.id,p.world);box=best.box;
+     }
    }
+   if(box){lanes.push(box);pockets?.set(p.n.id,box);}
  }
- const out=new Map(geometry.positions);
  const owners=new Map(main.filter(p=>p.n.kind==='theme').map(p=>[p.n.id,Math.atan2(p.world.y-root.y,p.world.x-root.x)]));
  const fixed=[...main,...secondary.filter(p=>!lanes.some(b=>dotOverlap(b,p)))];
  for(const p of secondary.filter(p=>lanes.some(b=>dotOverlap(b,p)))){
@@ -122,6 +158,19 @@ export function reserveThemeOverviewLabels(geometry,nodes,frame,boxesFor){
      if(lanes.some(b=>dotOverlap(b,candidate))||
        fixed.some(other=>Math.hypot(candidate.x-other.x,candidate.y-other.y)<candidate.r+other.r+2))continue;
      seat=candidate;break;
+   }
+   // A fixed-radius sector may be full, especially with CJK fallback
+   // metrics. Try the nearest clean in-frame grid seat before giving up.
+   if(!seat){
+     let nearest=Infinity;
+     for(let y=12;y<frame.height-12;y+=5)for(let x=12;x<frame.width-12;x+=5){
+       const d=Math.hypot(x-p.x,y-p.y);
+       if(d>=nearest)continue;
+       const candidate={x,y,r:p.r,n:p.n,world:unproject(x,y)};
+       if(lanes.some(box=>dotOverlap(box,candidate))||
+         fixed.some(other=>Math.hypot(x-other.x,y-other.y)<candidate.r+other.r+2))continue;
+       nearest=d;seat=candidate;
+     }
    }
    const placed=seat??p;fixed.push(placed);out.set(p.n.id,placed.world);
  }
@@ -192,8 +241,7 @@ export function packageInSubtopic(index,packageId,subtopicId,{pilot=false,permit
    entryEdges:contained.filter(({node})=>matchingIds.has(node.id)).map(({edge})=>edge)};
 }
 
-// Include all verified next-layer nodes. On level three only the current
-// package page contributes entries; the explicit page control reveals the rest.
+// Include all verified next-layer nodes from the complete contextual branch.
 export function nextThemeLayer(index,level,focusId,current,{pilot=false,permit=()=>true,edgeAllowed=()=>true}={}){
  const opts={pilot,permit,edgeAllowed}, byId=new Map(), existing=new Set(current.map(n=>n.id));
  const include=(node,edges)=>{
@@ -217,4 +265,22 @@ export function nextThemeLayer(index,level,focusId,current,{pilot=false,permit=(
  }
  const rows=[...byId.values()];
  return {total:rows.length,nodes:rows.map(x=>x.node),edges:rows.flatMap(x=>[...x.edges.values()])};
+}
+
+// Local step previews follow recorded successors or containment edges.
+// Do not infer a connection between unrelated nodes sharing a stage.
+export function nextStepLayer(index,level,focusId,current,{pilot=false,permit=()=>true,edgeAllowed=()=>true}={}){
+ const existing=new Set(current.map(n=>n.id)),nodes=new Map(),edges=new Map();
+ const allowedKinds=new Set(['sequence','graph-sequence','prerequisite','v4-containment']);
+ for(const parent of current){
+   if(parent.id===focusId||parent.kind==='root'||!permit(parent))continue;
+   for(const {node,edges:relations} of index.neighbors(parent.id,{pilot})){
+     if(existing.has(node.id)||!permit(node))continue;
+     for(const edge of relations){
+       if(edge.a!==parent.id||edge.b!==node.id||!allowedKinds.has(edge.kind)||!edgeAllowed(edge,parent,node))continue;
+       nodes.set(node.id,node);edges.set(edge.id,edge);
+     }
+   }
+ }
+ return {total:nodes.size,nodes:[...nodes.values()],edges:[...edges.values()]};
 }

@@ -27,13 +27,13 @@ export function stepOverviewLens(geometry,fitScale){
  };
 }
 
-// The themed detail uses initially available outer space, and as the camera
-// zooms, moves every point progressively farther from the very same focus.
-export function themeSpreadLens({mode,local,level,center,fitScale,frame,extent,adaptive=false}){
- if(mode!=='themes'||!local||level<2||!center||!Number.isFinite(fitScale)||fitScale<=0)return null;
+// Local detail spreads points out around the same focus as the camera
+// zooms. A complete fit starts at identity to preserve all visible markers.
+export function themeSpreadLens({mode,local,level,center,fitScale,frame,extent,adaptive=false,complete=false}){
+ if((!complete&&mode!=='themes')||!local||level<2||!center||!Number.isFinite(fitScale)||fitScale<=0)return null;
  const edgeRoom=frame&&extent?Math.min(
    (frame.width/2-6)/Math.max(1,fitScale*extent.x),(frame.height/2-6)/Math.max(1,fitScale*extent.y)):1.18;
- const base=adaptive?1:Math.max(1,Math.min(1.18,edgeRoom));
+ const base=adaptive||complete?1:Math.max(1,Math.min(1.18,edgeRoom));
  const scale=z=>{
    const r=clamp01(z/fitScale-1);
    return base+((adaptive?1.25:1.55)-base)*r*r*(3-2*r);

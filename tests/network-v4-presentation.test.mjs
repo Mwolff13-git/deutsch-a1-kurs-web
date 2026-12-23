@@ -5,7 +5,8 @@ import {layoutGraph,stepOverviewColumns} from '../modules/study/network-v4-layou
 import {toScreen,fromScreen,focusCamera,zoomCamera,pinchCamera,panCamera} from '../modules/study/network-v4-camera.js';
 import {stepOverviewLens,STEP_DEPTH_FADE,themeSpreadLens} from '../modules/study/network-v4-perspective.js';
 import {createV4Index} from '../modules/study/network-v4-data.js';
-import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,initialNetworkFit,stepOverviewBands,showStepOverviewEdge,chooseAboveLabelBox,reserveThemeOverviewLabels,overlapArea,themeFocusCameraAt,THEME_LAYER_PINCH,completedPinchTarget,canAnimateThemeFocus} from '../modules/study/network-v4-presentation.js';
+import {layoutV5Graph} from "../modules/study/network-v5-layout.js";
+import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,showStepOverviewEdge,chooseAboveLabelBox,reserveThemeOverviewLabels,overlapArea,themeFocusCameraAt,THEME_LAYER_PINCH,completedPinchTarget,canAnimateThemeFocus} from '../modules/study/network-v4-presentation.js';
 
 const doc=name=>JSON.parse(fs.readFileSync(new URL('../inhalte/lernen/network-v4/'+name+'.json',import.meta.url)));
 const overview=doc('overview'),catalog=doc('catalog'),relations=doc('relations');
@@ -98,7 +99,7 @@ test('all ten themes preview exact package IDs and keep primary coordinates sepa
    }
  }
 });
-test('level three shows every proven entry from its current package page, not the entire subtopic',()=>{
+test('level three previews proven entries only from its supplied packages',()=>{
  const sub='sub:person:personal-contact';
  const packages=index.projection('themes',{focusId:sub}).nodes.filter(n=>n.kind==='package');
  const all=new Set();
@@ -357,5 +358,67 @@ test('theme view handoff starts on the outgoing pixel, then centers at a common 
      if(screenTrace)for(const [i,p] of trace.entries())assert.ok(Math.hypot(p.x-screenTrace[i].x,p.y-screenTrace[i].y)<1e-9);
      screenTrace=trace;
    }
+ }
+});
+
+test('complete branch fits every real dense theme node and keeps radial direction under pinch',()=>{
+ for(const focusId of ['sub:person:personal-contact','sub:reisen:directions-transport']){
+  const scene=index.projection('themes',{focusId});
+  const next=nextThemeLayer(index,3,focusId,scene.nodes);
+  const nodes=[...scene.nodes,...next.nodes],edges=[...scene.edges,...next.edges];
+  for(const width of [286,320,390,768,1280]){
+   const frame={width,height:400};
+   const layout=layoutV5Graph({mode:'themes',local:true,level:3,completeFit:true,focusId,rootId:scene.rootId,nodes,edges,frame,previewIds:new Set(next.nodes.map(n=>n.id)),nextEdgeIds:new Set(next.edges.map(e=>e.id))});
+   const center=layout.positions.get(focusId),camera=completeBranchFit(layout.positions,center,frame);
+   assert.equal(layout.positions.size,nodes.length);
+   assert.deepEqual(toScreen(center,camera,frame),{x:width/2,y:200});
+   for(const p of layout.positions.values()){
+    const {x,y}=toScreen(p,camera,frame);
+    assert.ok(x>=14-1e-6&&y>=18-1e-6&&x<=width-14+1e-6&&y<=382+1e-6);
+   }
+   const lens=themeSpreadLens({mode:'themes',local:true,level:3,center,fitScale:camera.z,complete:true});
+   const p=[...layout.positions.values()].find(q=>q.x!==center.x&&q.y!==center.y);
+   const far=lens.forward(p,2*camera.z);
+   const gap=(q)=>Math.hypot(q.x-center.x,q.y-center.y);
+   assert.equal(lens.scale(camera.z),1);assert.ok(gap(far)>1.5*gap(p));
+   assert.ok(Math.abs((far.x-center.x)*(p.y-center.y)-(far.y-center.y)*(p.x-center.x))<1e-6);
+  }
+ }
+});
+
+test('local step preview contains only genuine outgoing progression or containment edges',()=>{
+ const ids=overview.nodes.filter(n=>n.kind==='skill').map(n=>n.id);
+ let proven=0;
+ for(const focusId of ids){
+  const scene=index.projection('steps',{focusId});
+  const next=nextStepLayer(index,2,focusId,scene.nodes);
+  const current=new Set(scene.nodes.map(n=>n.id)),visible=new Set(next.nodes.map(n=>n.id));
+  assert.equal(visible.size,next.nodes.length);
+  assert.ok(next.nodes.every(n=>!current.has(n.id)));
+  assert.ok(next.edges.every(e=>e.a!==focusId&&current.has(e.a)&&visible.has(e.b)&&['sequence','graph-sequence','prerequisite','v4-containment'].includes(e.kind)));
+  if(next.nodes.length)proven++;
+ }
+ assert.ok(proven>0);
+});
+
+test('compact bilingual title pockets survive wider fallback glyphs without hiding graph IDs',()=>{
+ const scene=index.projection('themes'),layout=layoutGraph(scene),frame={width:286,height:400};
+ const pockets=new Map(),boxes=n=>n.kind==='root'?[{w:22,h:15}]:[{w:114,h:30},{w:84,h:30},{w:40,h:30}];
+ const positions=reserveThemeOverviewLabels(layout,scene.nodes,frame,boxes,pockets);
+ const cam=initialNetworkFit(layout,frame);
+ assert.equal(positions.size,scene.nodes.length);
+ assert.equal(pockets.size,11);
+ assert.deepEqual(positions.get('a1-root'),layout.positions.get('a1-root'));
+ for(const [id,box] of pockets){
+  const center=toScreen(positions.get(id),cam,frame);
+  assert.equal(box.textX,center.x);
+  assert.equal(box.side,'above');
+  assert.ok(box.x>=2&&box.y>=2&&box.x+box.w<=frame.width-2&&box.y+box.h<=frame.height-2);
+  for(const [peer,p] of positions){
+   if(peer===id)continue;
+   const q=toScreen(p,cam,frame),r=peer==='a1-root'?9:peer.startsWith('t:')?7:4.5;
+   assert.equal(overlapArea(box,{x:q.x-r,y:q.y-r,w:r*2,h:r*2}),0);
+  }
+  assert.ok([...pockets].every(([peer,other])=>peer===id||overlapArea(box,other)===0));
  }
 });

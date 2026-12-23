@@ -175,9 +175,11 @@ function settleCohorts(cohorts,validatedLinks,ownerOf,root,bridges=[]) {
  }
 }
 
-function clusterLayout(nodes,edges,baseline,focusId,frame,previewIds,labelBoxes,parents,grouped) {
+function clusterLayout(nodes,edges,baseline,focusId,frame,previewIds,labelBoxes,parents,grouped,compactPreviews=false) {
  const sorted=[...nodes].sort(byOrder), links=edges.filter(eligible).sort((a,b)=>cmp(a.a,b.a)||cmp(a.b,b.b)||cmp(a.kind??'',b.kind??''));
- const shapes=new Map(sorted.map(n=>[n.id,footprint(n,frame,labelBoxes,focusId,previewIds)]));
+ const shapes=new Map(sorted.map(n=>[n.id,compactPreviews&&previewIds.has(n.id)
+   ? {minX:-10,maxX:10,minY:-10,maxY:10}
+   : footprint(n,frame,labelBoxes,focusId,previewIds)]));
  const byId=new Map(sorted.map(n=>[n.id,n]));
  const primary=sorted.filter(n=>!previewIds.has(n.id)&&!grouped.has(n.id));
  const primaryIds=new Set(primary.map(n=>n.id));
@@ -236,14 +238,27 @@ function clusterLayout(nodes,edges,baseline,focusId,frame,previewIds,labelBoxes,
  return {positions,shapes,parents:childParents,bounds:union(reserved),primaryBounds:union(primary.map(n=>shifted(shapes.get(n.id),positions.get(n.id))))};
 }
 
-function readingCamera(g,frame,focusId) {
+function readingCamera(g,frame,focusId,focusLabel) {
  const anchor=g.positions.get(focusId);
  const basic={...anchor,z:1};
  const pairVisible=(child,id,cam)=>[child,id].every(n=>inside(toScreen(g.positions.get(n),cam,frame),frame,26));
  if([...g.parents].some(([child,ids])=>ids.some(id=>pairVisible(child,id,basic))))return basic;
- // Small shift is preferable to reducing the entire map to a miniature.
- // Try the nearest real preview + its parent, ensuring the focus stays on
- // screen. If there is no viable triplet, stay centered on the selection.
+ // Keep the measured selected title above its circle, not just the circle
+ // itself. Shift toward a real preview pair only within the intersection of
+ // its sightlines and the selected title's on-screen envelope.
+ const reserveX=Math.max(24,focusLabel.w/2+3),reserveTop=Math.max(24,8+4+focusLabel.h+3);
+ const focusBounds={left:reserveX,right:frame.width-reserveX,top:reserveTop,bottom:frame.height-24};
+ const previewBounds={left:26,right:frame.width-26,top:26,bottom:frame.height-26};
+ const fitTriplet=(child,id,z,preferred)=>{
+  let left=-Infinity,right=Infinity,top=-Infinity,bottom=Infinity;
+  for(const [world,screen] of [[anchor,focusBounds],[g.positions.get(id),previewBounds],[g.positions.get(child),previewBounds]]){
+   left=Math.max(left,world.x+(frame.width/2-screen.right)/z);
+   right=Math.min(right,world.x+(frame.width/2-screen.left)/z);
+   top=Math.max(top,world.y+(frame.height/2-screen.bottom)/z);
+   bottom=Math.min(bottom,world.y+(frame.height/2-screen.top)/z);
+  }
+  return left<=right&&top<=bottom?{x:clamp(preferred.x,left,right),y:clamp(preferred.y,top,bottom),z}:null;
+ };
  const pairs=[...g.parents].flatMap(([id,ids])=>ids.map(parent=>[id,parent]))
   .sort((a,b)=>distance(g.positions.get(a[0]),anchor)-distance(g.positions.get(b[0]),anchor)||
    cmp(a[0],b[0])||cmp(a[1],b[1]));
@@ -253,9 +268,12 @@ function readingCamera(g,frame,focusId) {
   }));
   const fit=fitCamera(dotBounds,frame,6);
   if(fit.z<ADAPTIVE_READING_SCALE)continue;
-  const cam={...centerOf(dotBounds),z:Math.min(1,fit.z)};
-  if(inside(toScreen(anchor,cam,frame),frame,24)&&pairVisible(child,id,cam))return cam;
+  const preferred=centerOf(dotBounds);
+  const cam=fitTriplet(child,id,Math.min(1,fit.z),preferred)??fitTriplet(child,id,ADAPTIVE_READING_SCALE,preferred);
+  if(cam)return cam;
  }
+ // If the viewport cannot hold the three points at a useful reading
+ // scale, preserve the focus and leave the other nodes reachable by pan.
  return basic;
 }
 
@@ -265,7 +283,7 @@ function readingCamera(g,frame,focusId) {
  * Exact measured title boxes are optional for deterministic non-DOM tests.
  */
 export function layoutV5Graph(args) {
- const {mode,local,nodes,edges,focusId,frame,level=3,labelBoxes,previewIds=new Set(),parentIdsByChild,nextEdgeIds}=args;
+ const {mode,local,nodes,edges,focusId,frame,level=3,labelBoxes,previewIds=new Set(),parentIdsByChild,nextEdgeIds,completeFit=false}=args;
  const base=layoutGraph(args);
  if(mode!=='themes'||!local||!frame||!finitePositive(frame.width)||!finitePositive(frame.height)||!base.positions.has(focusId))return base;
  const center=base.positions.get(focusId);
@@ -277,8 +295,11 @@ export function layoutV5Graph(args) {
  const byId=new Map(nodes.map(n=>[n.id,n]));
  const grouped=new Set(nodes.filter(n=>n.id!==focusId&&groupParents(n,parents,byId).some(id=>id!==focusId)).map(n=>n.id));
  if(!grouped.size&&!isDense(baseline))return {...base,density:{adaptive:false,baseline}};
- const dense=clusterLayout(nodes,edges,base,focusId,frame,previewIds,labelBoxes,parents,grouped);
- const homeCamera=readingCamera(dense,frame,focusId),wholeCamera=fitCamera(dense.bounds,frame,22);
+ const dense=clusterLayout(nodes,edges,base,focusId,frame,previewIds,labelBoxes,parents,grouped,completeFit);
+ const measuredFocus=labelBoxes?.get(focusId);
+ const focusLabel=finitePositive(measuredFocus?.w)&&finitePositive(measuredFocus?.h)?
+  measuredFocus:labelSize(byId.get(focusId),frame,labelBoxes,focusId);
+ const wholeCamera=fitCamera(dense.bounds,frame,22),homeCamera=completeFit?wholeCamera:readingCamera(dense,frame,focusId,focusLabel);
  const current=measureThemeDensity({nodes,positions:dense.positions,camera:homeCamera,frame,previewIds,labelBoxes,focusId});
  return {positions:dense.positions,bounds:dense.bounds,primaryBounds:dense.primaryBounds,homeCamera,wholeCamera,
   density:{adaptive:true,baseline,current},previewParents:dense.parents};

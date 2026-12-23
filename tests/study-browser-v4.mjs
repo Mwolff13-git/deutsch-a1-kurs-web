@@ -59,6 +59,7 @@ const server = createServer(async (req,res)=>{
 
 const profile = await fs.mkdtemp(path.join(os.tmpdir(),'lernnetz-v4-browser-'));
 let child,ws;
+const errors=[];
 try {
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   const home = `http://127.0.0.1:${server.address().port}${prefix}`;
@@ -82,7 +83,7 @@ try {
   ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
   let serial=0;
-  const pending=new Map(), errors=[];
+  const pending=new Map();
   ws.addEventListener('message',event=>{
     const message=JSON.parse(event.data);
     if (message.id && pending.has(message.id)) {
@@ -153,13 +154,21 @@ try {
     await eventually(`${mode}===${Q(selected)}`,'mode selector did not change projection');
     await settle();
   }
-  const fitBranch=async (whole)=>{
+  const fitBranch=async ()=>{
     const fit='[data-v5-branch-fit]';
-    if(await ev(active(fit))&&await ev($(fit)+".getAttribute('aria-pressed')")!==String(whole)){
+    if(await ev(active(fit))&&await ev($(fit)+".getAttribute('aria-pressed')")!=='true'){
       await click(fit);
-      await eventually($(fit)+".getAttribute('aria-pressed')==="+Q(String(whole)), 'local fit did not change');
+      await eventually($(fit)+".getAttribute('aria-pressed')==='true'", 'local fit did not restore complete branch');
     }
   };
+  const renderedIds=(selector=nodesSelector)=>ev(`${$$(selector)}.map(n=>n.dataset.networkNode).sort()`);
+  const allMarkersInFrame=()=>ev(`(()=>{
+    const f=${svg}.getBoundingClientRect();
+    return ${$$(nodesSelector+' .v4-dot')}.every(c=>{
+      const b=c.getBoundingClientRect();
+      return b.left>=f.left-1&&b.top>=f.top-1&&b.right<=f.right+1&&b.bottom<=f.bottom+1;
+    });
+  })()`);
   const select = async id=>{
     const expr=node(id);
     const actionable=`!!${expr} && ${expr}.getAttribute('aria-hidden')!=='true'`;
@@ -206,7 +215,7 @@ try {
     ${svg}.contains(document.elementFromPoint(${p.x}+(${Q(p.axis)}==='x'?amount:0),
       ${p.y}+(${Q(p.axis)}==='y'?amount:0))))`).then(ok=>assert.ok(ok,'CDP pinch target or finger would miss SVG: '+p.id));
   const capture=()=>ev(`JSON.stringify({mode:${mode},level:${level},focus:${focus},viewBox:${svg}.getAttribute('viewBox'),
-    group:${graph}.dataset.v5Group,page:${graph}.dataset.v5Page,nodes:${$$(nodesSelector)}.map(x=>[x.dataset.networkNode,x.querySelector('circle')?.getAttribute('cx'),x.querySelector('circle')?.getAttribute('cy')]).sort((a,b)=>a[0].localeCompare(b[0]))})`);
+    group:${graph}.dataset.v5Group,nodes:${$$(nodesSelector)}.map(x=>[x.dataset.networkNode,x.querySelector('circle')?.getAttribute('cx'),x.querySelector('circle')?.getAttribute('cy')]).sort((a,b)=>a[0].localeCompare(b[0]))})`);
   const scrollGraph=()=>ev(svg+".scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})");
   async function pinchOn(id,{enough=36}={}) {
     await scrollGraph();
@@ -299,7 +308,7 @@ try {
     await queryResult('sub:person:personal-contact','sub:person:personal-contact');
     await click('#zoom-courses');
     const lastPackage='#zoom-course [data-v4-list-node="package:set:themenwortschatz-m10"]';
-    await eventually('!!'+$(lastPackage),'branch list omitted a package on the next map page');
+    await eventually('!!'+$(lastPackage),'branch list omitted an actual package');
     await ev(`window.testSelectedListButton=${$(lastPackage)};window.testSelectedListButton.focus();window.dispatchEvent(new StorageEvent('storage',{key:null}))`);
     assert.ok(await ev('document.activeElement===window.testSelectedListButton&&window.testSelectedListButton.isConnected'),'progress refresh replaced focused list control');
     await click('#zoom-courses');
@@ -370,6 +379,7 @@ try {
     await checkWidth(width);
     const allThemes=await themeIds();
     assert.equal(new Set(allThemes).size,10,'ten overview themes at '+width);
+    await ev('document.fonts.ready.then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))');
     const labelRects=await ev(`(()=>{const s=${svg}.getBoundingClientRect();
       return ${$$(nodesSelector+'[data-node-kind=theme]')}.map(g=>({
         id:g.dataset.networkNode,zh:!!g.querySelector('.v4-label[lang=zh-Hans]'),
@@ -378,7 +388,7 @@ try {
       }));
     })()`);
     const labels=labelRects.flatMap(row=>row.labels.map(rect=>({id:row.id,rect,size:row.size})));
-    assert.ok(labelRects.every(row=>row.zh&&row.labels.length===2),'missing rendered DE/ZH theme labels at '+width);
+    assert.ok(labelRects.every(row=>row.zh&&row.labels.length===2),'missing rendered DE/ZH theme labels at '+width+': '+JSON.stringify(labelRects.filter(row=>!row.zh||row.labels.length!==2)));
     for(const {id:labelId,rect:[l,t,r,b],size:[w,h]} of labels)assert.ok(l>=-1&&t>=-1&&r<=w+1&&b<=h+1,'clipped label '+labelId+' at '+width);
     for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
       if(labels[i].id===labels[j].id)continue;
@@ -458,7 +468,6 @@ try {
     const centers=selector=>ev(`${$$(selector)}.map(g=>[g.dataset.networkNode,...['cx','cy'].map(k=>+g.querySelector('circle').getAttribute(k))])`);
     await fitBranch(true);
     assert.equal((await centers(ghosts)).length,58,'whole branch fit lost Freizeit packages');
-    await fitBranch(false);
     const candidates=nodesSelector+'[data-node-kind=subtopic]';
     const before=await centers(candidates);
     const count=await ev(`${graph}.dataset.v5SceneNodes`);
@@ -481,8 +490,9 @@ try {
       const toolbar=${$('#graph [data-v4-map-toolbar]')},visible=${svg}.getBoundingClientRect();
       const header=toolbar.getBoundingClientRect(), info=${$('#graph [data-v4-map-info]')}.getBoundingClientRect();
       const done=${$('#graph-zoom-level')}.getBoundingClientRect();
+      const trail=${$('[data-v4-trail]')}.getBoundingClientRect();
       const controls=[...toolbar.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
-      return {h:header.height,below:header.bottom<=visible.top+.5,infoBelow:info.top>=visible.bottom,caption:done.height,canvas:visible.height,
+      return {h:header.height,below:header.bottom<=trail.top+.5&&trail.bottom<=visible.top+.5,infoBelow:info.top>=visible.bottom,caption:done.height,canvas:visible.height,
         controlsFit:controls.every(r=>r.height>=43&&r.left>=header.left-1&&r.right<=header.right+1)};
     })()`);
     assert.ok(screen.below&&screen.infoBelow&&screen.controlsFit&&screen.canvas>=380,'map toolbar overlaps, omits or clips controls at '+width);
@@ -595,19 +605,27 @@ try {
     await eventually(`${level}===2&&${$$(packageGhost+'[data-v4-zoom-label]')}.length===0`,
       'local zoom-out popped history instead of hiding preview labels');
     if(width===390){
-      const nearTop=await chooseExactPoint(packageGhost+'[data-network-node="package:set:finder-13"]');
-      assert.ok(nearTop,'missing actual near-top package preview for pan-to-read');
-      const start=await geometry(nearTop.id);
-      assert.ok(nearTop.y-start.svg[1]<39,'near-top fixture must start without space for centered bilingual text');
+      const edgeId='package:set:finder-13',start=await geometry(edgeId);
+      assert.ok(start,'missing actual package preview for pan-to-read');
+      // A full branch fit no longer has to begin with this fixed dot near
+      // the top. Deliberately pan it there using the same touch API learners use.
+      const drag=async (dx,dy)=>{
+        const [x,y]=await ev(`(()=>{const s=${svg}.getBoundingClientRect();return [s.left+s.width/2,s.top+s.height/2];})()`);
+        const point=f=>[{x:x+dx*f,y:y+dy*f,id:7,radiusX:1,radiusY:1}];
+        await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:point(0)});
+        for(const f of [.2,.4,.6,.8,1])await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:point(f)});
+        await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      };
+      await drag(start.cx-start.x,start.svg[1]+30-start.y);await settle();
+      const nearTop=await chooseExactPoint(packageGhost+'[data-network-node="'+edgeId+'"]');
+      assert.ok(nearTop,'panning lost the exact package preview');
+      const pose=await geometry(nearTop.id);
+      assert.ok(nearTop.y-pose.svg[1]<37,'fixture was not panned to a clipped-title position');
       await assertTouchOnGraph(nearTop,27);
       await pinch(nearTop.x,nearTop.y,nearTop.axis,15,27);await settle();
       assert.equal(await ev(level),2);
       assert.ok(!await ev(`${node(nearTop.id)}.hasAttribute('data-v4-label-side')`),'clipped caption detached instead of waiting for space');
-      const pose=await geometry(nearTop.id), x=pose.cx,y=pose.cy;
-      const point=delta=>[{x,y:y+delta,id:7,radiusX:1,radiusY:1}];
-      await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:point(0)});
-      for(const delta of [12,26,40,55,68])await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:point(delta)});
-      await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await drag(0,68);
       await eventually(`${node(nearTop.id)}?.dataset.v4LabelSide==='above'&&!!${node(nearTop.id)}.querySelector('[lang=zh-Hans]')`,
         'real one-finger pan did not reveal the exact previously clipped label above its node');
       assert.equal(await ev(level),2,'pan incorrectly changed semantic levels');
@@ -628,43 +646,26 @@ try {
 
     const social='sub:person:personal-contact';
     await select(social);await settle();
-    await eventually(active('[data-v4-more]'),'crowded subtopic is missing explicit paging');
-    const packagePages=async()=>ev(`${$$(nodesSelector+'[data-node-kind=package]')}.map(n=>n.dataset.networkNode).sort()`);
-    const currentPage=()=>ev(`Number(${graph}.dataset.v5Page)`);
-    const nodeCount=()=>ev(`Number(${graph}.dataset.v5SceneNodes)`);
-    assert.equal(await ev(`${graph}.dataset.v5Adaptive`),'true','Contact’s first page did not use adaptive geometry');
-    assert.equal(await nodeCount(),160);
-    assert.equal(await ev(`Number(${graph}.dataset.v5SceneEdges)`),159);
-    assert.ok((await packagePages()).length<31,'local camera still shrinks every package into the viewport');
-    assert.ok(await ev(active('[data-v5-branch-hint]')),'dense branch has no offscreen affordance');
-    assert.match(await ev($('[data-v5-branch-hint]')+'.textContent'),/Knoten außerhalb/);
-    await fitBranch(true);
-    const full=await packagePages();
-    assert.equal(full.length,31);assert.equal(new Set(full).size,31);
-    const entries=await ev(`${$$(nodesSelector+'[data-v4-next-layer=entry]')}.map(n=>n.dataset.networkNode)`);
-    assert.equal(entries.length,128);assert.equal(new Set(entries).size,128);
-    assert.equal(await ev(`${$$('#graph > svg [data-edge-id]')}.length`),159);
-    await fitBranch(false);
-    const page=await currentPage(),old=await capture();
-    const blank=await ev(`(()=>{
-      const s=${svg}.getBoundingClientRect(), rects=${$$(nodesSelector)}.flatMap(g=>[...g.querySelectorAll('circle,rect')]).map(r=>r.getBoundingClientRect());
-      for(let x=s.left+18;x<s.right-18;x+=12)for(let y=s.top+16;y<s.bottom-16;y+=12){
-        if(rects.every(r=>x<r.left-1||x>r.right+1||y<r.top-1||y>r.bottom+1)&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight)return [x,y];
-      }
-    })()`);
-    assert.ok(blank,'no blank Ctrl-wheel location');
-    await ev(`${svg}.dispatchEvent(new WheelEvent('wheel',{ctrlKey:true,deltaY:-40,clientX:${blank[0]},clientY:${blank[1]},bubbles:true,cancelable:true}))`);
-    await settle();
-    assert.notEqual(await capture(),old,'blank Ctrl-wheel did not move the camera');
-    assert.equal(await currentPage(),page,'blank Ctrl-wheel paged rather than zooming');
-    assert.equal(await nodeCount(),160);
-    await click('#zoom-in');
-    assert.equal(await currentPage(),page,'zoom button paged rather than zooming');
-    await click('[data-v4-more]');
-    assert.notEqual(await currentPage(),page,'explicit page control did not advance');
-    await click('[data-v4-more]');await settle();
-    assert.equal(await currentPage(),page,'explicit paging did not return to first page');
-    assert.equal(await nodeCount(),160,'paging replaced actual scene IDs on the original page');
+    assert.equal(await ev(active('[data-v4-more]')),false,'crowded subtopic still needs paging');
+    for(const sub of [social,'sub:reisen:directions-transport']){
+      if(!nodes.has(sub))continue;
+      if(await ev(focus)!==sub)await queryResult(sub,sub);
+      await settle();
+      const expected=exactPackageIds([sub]);
+      assert.ok(expected.length>20,'fixture is not a dense canonical branch: '+sub);
+      assert.deepEqual(await renderedIds(nodesSelector+'[data-node-kind=package]'),expected,
+        'initial focus did not fit all true direct package IDs: '+sub);
+      assert.ok(await allMarkersInFrame(),'initial fit clipped actual markers: '+sub);
+      const entryPreview=await renderedIds(nodesSelector+'[data-v4-next-layer=entry]');
+      assert.ok(entryPreview.length>0&&entryPreview.length===new Set(entryPreview).size,'preview IDs missing or duplicated');
+    }
+    if(await ev(focus)!==social)await queryResult(social,social);
+    const old=await capture(),count=await ev(`${graph}.dataset.v5SceneNodes`);
+    await click('#zoom-in');await settle();
+    assert.notEqual(await capture(),old,'zoom did not move the camera');
+    assert.equal(await ev(`${graph}.dataset.v5SceneNodes`),count,'optical zoom changed projection membership');
+    await fitBranch();
+    assert.ok(await allMarkersInFrame(),'Ast komplett did not restore all markers');
     const entryGhost=nodesSelector+'[data-v4-next-layer=entry]';
     const entry=await chooseExactPoint(entryGhost);assert.ok(entry,'no exact entry preview at '+width);
     const contactFrame=await capture();await assertTouchOnGraph(entry,36);
@@ -675,7 +676,13 @@ try {
       'entry shortcut opened a learning exercise without activation');
     await click('#zoom-out');
     await eventually(`${focus}===${Q(social)}&&${level}===3`,'entry shortcut Back lost subtopic');await settle();
-    assert.equal(await capture(),contactFrame,'dense entry Back changed exact prior page or camera');
+    assert.equal(await capture(),contactFrame,'dense entry Back changed exact prior branch or camera');
+    await select(entry.id);await settle();
+    const trailLink=await ev(`${$$('[data-v4-trail-step]')}.findLast(e=>e.textContent.includes('Kontakt'))?.dataset.v4TrailStep`);
+    assert.ok(trailLink,'breadcrumb is missing the actual Contact ancestor');
+    await click('[data-v4-trail-step="'+trailLink+'"]');
+    await eventually(`${focus}===${Q(social)}`,'breadcrumb did not return to Contact');
+    assert.equal(await capture(),contactFrame,'breadcrumb changed the prior branch geometry');
   }
   report('320/390px: bilingual previews during pinch, deliberate 1 → 3 / 2 → 4 / 3 → entry, and Back');
 
@@ -723,8 +730,28 @@ try {
     await eventually(`${focus}===${Q(exact.id)}&&${level}>1`,'strong exact step pinch failed to enter focus');
     const edges=await ev(`${$$('#graph [data-edge-id]')}.map(e=>e.dataset.edgeId)`);
     assert.ok(edges.length>0,'selected step lost its existing incident edges');
-    await click('#zoom-out');await eventually(`${level}===1`,'Back from step focus missed overview');await settle();
+    const direct=[...new Set([...overview.edges,...relations.edges].flatMap(e=>e.pilotOnly?[]:
+      e.a===exact.id?[e.b]:e.b===exact.id?[e.a]:[]))].filter(id=>nodes.has(id)).sort();
+    assert.deepEqual((await renderedIds(nodesSelector+':not([data-v4-next-layer])')).filter(id=>id!==exact.id),
+      direct,'step focus did not fit exact existing direct neighbors');
+    assert.ok(await allMarkersInFrame(),'step focus clipped a marker on the complete map');
+    assert.ok(await ev(active('[data-v4-trail-step="0"]')),'step focus lacks a root breadcrumb');
+    await click('[data-v4-trail-step="0"]');await eventually(`${level}===1`,'Back from step focus missed overview');await settle();
     assert.equal(await capture(),original,'Back from step focus changed the previous exact stage geometry');
+    await queryResult('grundlagen-wochentage','grundlagen-wochentage');await settle();
+    const stepPreview=nodesSelector+'[data-v4-next-layer]';
+    const known=await renderedIds(stepPreview);
+    assert.equal(known.length,7,'Wochentage omitted verified following step previews');
+    const ghost=await chooseExactPoint(stepPreview,{reading:true});
+    assert.ok(ghost,'no exact following step preview at '+width);
+    await pinch(ghost.x,ghost.y,ghost.axis,15,27,async()=>{
+      await eventually(`${node(ghost.id)}?.matches('[data-v4-zoom-label]')&&!!${node(ghost.id)}.querySelector('[lang=zh-Hans]')`,
+        'local step preview did not become readable while pinching');
+      assert.equal(await ev(focus),'grundlagen-wochentage','optical pinch activated another step');
+    });
+    await fitBranch();
+    assert.deepEqual(await renderedIds(stepPreview),known,'optical zoom changed preview IDs');
+
   }
   report('320/390px: five separate ordered step bands, camera-only weak pinch, progressive non-overlapping labels and direct exact focus/Back');
   await switchMode('themes');
@@ -752,7 +779,6 @@ try {
     await setWidth(390);await reset();await select(theme);await select(scope);
     const pkg='package:set:'+set, gid='view-group:'+pkg+':'+key;
     if(!await ev('!!'+node(pkg))){await fitBranch(true);}
-    if(!await ev('!!'+node(pkg))&&await ev(active('[data-v4-more]'))){await click('[data-v4-more]');await fitBranch(true);}
     await select(pkg);
     assert.equal(await ev(`${graph}.dataset.packageSubtopic`),scope);
     const groupSelector='[data-v5-package-group='+Q(gid)+']';
@@ -896,10 +922,6 @@ try {
   await select(subtopic);
   assert.equal(await ev(level),3);
   await center(subtopic);
-  for(let page=0;page<12&&!await ev('!!'+node(pkg));page++){
-    if(!await ev(active('[data-v4-more]')))break;
-    await click('[data-v4-more]');
-  }
   await select(pkg);
   assert.equal(await ev(level),4);
   await center(pkg);
@@ -1113,6 +1135,10 @@ try {
   }
   assert.deepEqual(errors,[],'uncaught browser exception(s)');
   console.log('Browser coverage: CDP emulated viewport & touch only; no physical device test.');
+} catch(error){
+  if(errors.length)console.error('Browser exceptions:',JSON.stringify(errors));
+  console.error('Last network requests:',JSON.stringify(requests.slice(-12)));
+  throw error;
 } finally {
   try {ws?.close();} catch {}
   if (child && child.exitCode===null) {

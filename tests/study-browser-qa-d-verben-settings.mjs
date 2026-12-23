@@ -69,7 +69,7 @@ test('QA D: actual 320/390 grammar, meter and hints, two-tab insights and deferr
   const fresh=await browser.newContext({viewport:{width:390,height:820},isMobile:true,hasTouch:true});
   const a=await fresh.newPage(),b=await fresh.newPage();for(const tab of [a,b]){tab.on('pageerror',e=>error.push(e.message));await tab.goto(url);await nav(tab,'home').waitFor();}
   await nav(a,'progress').click();assert.match(await a.locator('#content').innerText(),/Noch keine auswertbaren Erstantworten/);
-  await nav(b,'practice').click();await b.locator('[data-action=application]').click();await b.locator('#gv-application-verb').selectOption('sein');await b.locator('[data-action=applicationTyped]').click();
+  await nav(b,'practice').click();await b.locator('[data-action=application]').click();await b.locator('[data-application-choice="sein"]').click();await b.locator('[data-action=applicationTyped]').click();
   await b.locator('#gv-application-answer').fill('bin');await b.locator('#gv-application-answer').press('Enter');await b.locator('[data-application-feedback]').waitFor();
   await a.waitForFunction(()=>document.querySelector('[data-insight-key="typed"]')?.getAttribute('data-attempts')==='1');
   const before=await answers(b);
