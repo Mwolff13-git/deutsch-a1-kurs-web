@@ -52,7 +52,7 @@ const googlePlayer=window.A1VerbenAudio?.create(window.A1_VERBEN_GOOGLE_AUDIO,{o
 // but never resume a recording implicitly.
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden)googlePlayer?.stop();});
 window.addEventListener?.('pagehide',()=>googlePlayer?.stop());
-function speak(t,exactClip){if(!googlePlayer){mediaStatus.textContent=statusAudio.missing;return false;}return googlePlayer.speak(t,exactClip);}
+function speak(t,exactClip,report){if(!googlePlayer){mediaStatus.textContent=statusAudio.missing;report?.('missing');return false;}return googlePlayer.speak(t,exactClip,report);}
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const deText=t=>'<span lang="de">'+escapeHtml(t)+'</span>';
 const zhText=t=>'<span lang="zh-Hans">'+escapeHtml(t)+'</span>';

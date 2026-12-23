@@ -2734,6 +2734,24 @@
       "id": "wuensche",
       "de": "Höfliche Wünsche und Bitten",
       "zh": "礼貌表达愿望与请求"
+    },
+    {
+      "id": "personalpronomen",
+      "de": "Personalpronomen: ich, mich, mir",
+      "zh": "人称代词：第一格、第四格和第三格",
+      "aliases": ["Nominativ", "Akkusativ", "Dativ", "Reflexivpronomen", "反身代词"]
+    },
+    {
+      "id": "trennbare-verben",
+      "de": "Trennbare Verben",
+      "zh": "可分动词",
+      "aliases": ["Präfix", "Vorsilbe", "Satzklammer", "前缀"]
+    },
+    {
+      "id": "zeitformen",
+      "de": "Zeitformen und ihre Verwendung",
+      "zh": "德语时态及其用法",
+      "aliases": ["Tempus", "Präsens", "Perfekt", "Präteritum", "Futur", "Plusquamperfekt", "现在时", "过去时", "完成时", "将来时"]
     }
   ],
   "groups": [
