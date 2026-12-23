@@ -32,9 +32,14 @@ export function importScopeCopy(result){
      '课程：备份文件包含 '+result.course+' 条记录，只导入缺少或较新的学习结果。']);
   else lines.push(['Keine Kursdaten in dieser Datei. Der Kurs-Lernstand bleibt unverändert.',
     '此文件不含课程数据，原课程进度不会改变。']);
+  const levels=result.verbLevels===true
+    ? [' Die Lernstufen werden mit dem Stand aus der Sicherung ersetzt.',' 各等级的学习进度将替换为备份中的进度。']
+    : result.verbLevels===false
+      ? [' Die Datei enthält keine Lernstufen; bereits gespeicherte Stufen bleiben erhalten.',' 此文件没有等级进度，已有的等级记录会保留。']
+      : ['',''];
   if(result.verbs!==null)lines.push(
-    ['Verben: '+result.verbs+' gelernte Einträge in der Datei. Der bisherige Lern- und Übungsstand der integrierten Verben wird ersetzt. Antwortanalysen und Wiederholungstermine werden zusammengeführt. Fehlen manuelle Markierungen oder Analysen in älteren Dateien, bleiben die vorhandenen erhalten. Exportiere deinen Stand zuerst, wenn du ihn behalten möchtest.',
-     '动词：备份文件包含 '+result.verbs+' 个已学习的条目。导入会替换此设备上的动词学习和练习进度，合并答题分析与复习计划。旧备份中缺少手动标记或分析时，保留现有数据。如需保留原进度，请先导出。']);
+    ['Verben: '+result.verbs+' gelernte Einträge in der Datei. Der bisherige Lern- und Übungsstand der integrierten Verben wird ersetzt. Antwortanalysen und Wiederholungstermine werden zusammengeführt. Fehlen manuelle Markierungen oder Analysen in älteren Dateien, bleiben die vorhandenen erhalten. Exportiere deinen Stand zuerst, wenn du ihn behalten möchtest.'+levels[0],
+     '动词：备份文件包含 '+result.verbs+' 个已学习的条目。导入会替换此设备上的动词学习和练习进度，合并答题分析与复习计划。旧备份中缺少手动标记或分析时，保留现有数据。如需保留原进度，请先导出。'+levels[1]]);
   else lines.push(['Keine Verben in dieser Datei. Der Verben-Lernstand bleibt unverändert.',
     '此文件不含动词进度，原动词进度不会改变。']);
   if(result.clock!==undefined)lines.push(['Uhrzeit: '+result.clock+' bereits beantwortete Lektionen. Der integrierte Uhrzeit-Lernstand wird ersetzt; die eigenständige Uhr bleibt unverändert.','时间：备份含 '+result.clock+' 个已作答课程，将替换内置时间进度；独立网站不受影响。']);

@@ -1,6 +1,6 @@
 import {INSIGHTS_KEY} from '../../verben/modules/verb-insights-store.js';
-import {pilot} from '../../verben/modules/v20-grammar-pilot.js';
-import {more} from '../../verben/modules/v20-grammar-more.js';
+import {LEVELS_KEY} from '../../verben/modules/verb-level-store.js';
+import {grammarTopics} from '../../verben/modules/v20-grammar-registry.js';
 import {CLOCK_PROGRESS_KEY, readClockProgress,validateClockProgress,clockSummary} from './course-clock-progress.js';
 import {createLearningProgress} from './learning-progress-v2.js';
 import {isExamSet} from './exam-attempts.js';
@@ -20,8 +20,9 @@ const domainNames=['course','verbs','clock'];
 const courseFormat='a1-kurs-lernstand', verbFormat='a1-verben-lernstand';
 const prefix='a1-kurs:verben:';
 const guidedKey='a1-verben-guided-v15', roundKey='a1-verben-round-v16';
-const ownVerbKeys=[guidedKey,roundKey,MIXED_KEY,'a1-verben-v2','a1-verben-errors-v3',
-  'a1-verben-success-v1','a1-grammar-history-v1',INSIGHTS_KEY,'a1-verben-navigation-epoch-v16'];
+const verbRecordKeys=[guidedKey,roundKey,MIXED_KEY,'a1-verben-v2','a1-verben-errors-v3',
+  'a1-verben-success-v1','a1-grammar-history-v1',INSIGHTS_KEY,LEVELS_KEY];
+const ownVerbKeys=[...verbRecordKeys,'a1-verben-navigation-epoch-v16'];
 const verbValueKey=key=>prefix+key;
 function readStoredVerbRecord(storage,key){
   const source=storage.getItem(key);
@@ -44,7 +45,7 @@ export async function loadVerbBackupCorpus(read=readReleaseFile){
     practice.verbs[verb.id].round.map(row=>row.answer.toLocaleLowerCase('de-DE')),[]]);
   const original=corpus(base,expansion);
   const {verbs,groups,entries}=extendGoethe(original,meta,batches);
-  return {verbs,groups,grammarTopics:[...pilot,...more],exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
+  return {verbs,groups,grammarTopics,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
 }
 
 function verbTransfer(store, corpusData) {
@@ -56,7 +57,7 @@ function verbTransfer(store, corpusData) {
   return createProgressTransfer({storage,...corpusData,live(){
     // Do not recover a damaged slot as empty for export. Reuse the canonical
     // validator on the actual round/mixed state, not the UI's salvage defaults.
-    for(const key of ownVerbKeys.slice(0,-1))readStoredVerbRecord(storage,key);
+    for(const key of verbRecordKeys)readStoredVerbRecord(storage,key);
     return {guided:readStoredVerbRecord(storage,guidedKey),
       round:readStoredVerbRecord(storage,roundKey),mixed:readStoredVerbRecord(storage,MIXED_KEY)};
   }});
@@ -210,7 +211,8 @@ export function createCourseSiteBackup({
       const before=verbs?[...ownVerbKeys,...corpusData.verbs.map(v=>repeatPinKey(v.id))]
         .map(verbValueKey).map(key=>[key,storage.getItem(key)]):[];
       if(doc.clock)before.push([CLOCK_PROGRESS_KEY,storage.getItem(CLOCK_PROGRESS_KEY)]);
-      return {ok:true,course:existing?.total??null,verbs:verbs?.summary.completed??null,...(summary?{clock:summary.answered}:{}),
+      return {ok:true,course:existing?.total??null,verbs:verbs?.summary.completed??null,
+        ...(verbs?{verbLevels:Object.hasOwn(verbs.state.guided??{},'levelsV1')}:{}),...(summary?{clock:summary.answered}:{}),
         async apply(stillHere=()=>true){
           try {
             return await coordinate(()=>{

@@ -41,7 +41,10 @@ test('audit inventories the canonical targets and preserves distinct source role
   assert.ok(audit.summary.entries >= 1785);
   assert.equal(audit.summary.modules, 14);
   assert.equal(audit.summary.verbs, 152);
-  assert.equal(audit.summary.grammar, 12);
+  assert.equal(audit.summary.grammar, 14);
+  for (const id of ['personalpronomen', 'trennbare-verben']) {
+    assert.equal(ids.get('grammar:' + id)?.href, './verben/?grammatik=' + id);
+  }
   assert.equal(audit.summary.directVerbSites, 53);
   assert.ok([...ids.values()].filter(row => row.kind === 'entry').every(row => /^\.\/#(?:lernweg|ueben)\//u.test(row.href)));
   const authored = audit.overlaps.find(row => row.from === 'zug-gleiswechsel-hoeren' && row.to === 'unterwegs-transfer');

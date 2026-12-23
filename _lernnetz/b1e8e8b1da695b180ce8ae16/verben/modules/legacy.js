@@ -52,7 +52,7 @@ const googlePlayer=window.A1VerbenAudio?.create(window.A1_VERBEN_GOOGLE_AUDIO,{o
 // but never resume a recording implicitly.
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden)googlePlayer?.stop();});
 window.addEventListener?.('pagehide',()=>googlePlayer?.stop());
-function speak(t,exactClip){if(!googlePlayer){mediaStatus.textContent=statusAudio.missing;return false;}return googlePlayer.speak(t,exactClip);}
+function speak(t,exactClip,report){if(!googlePlayer){mediaStatus.textContent=statusAudio.missing;report?.('missing');return false;}return googlePlayer.speak(t,exactClip,report);}
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const deText=t=>'<span lang="de">'+escapeHtml(t)+'</span>';
 const zhText=t=>'<span lang="zh-Hans">'+escapeHtml(t)+'</span>';
@@ -324,6 +324,12 @@ window.A1Legacy={
  header:writeHeader,
  open:mode=>{tab=mode;render();},
  play:speak,
+ playLevelClip(record){
+   if(document.body?.hasAttribute('data-exam-blocked')||!record||typeof record.text!=='string'||typeof record.clip!=='string')return false;
+   if(record.repo==='kurs'&&/^medien\/lernen\/[0-9a-f]{64}\.wav$/.test(record.clip))return speak(record.text,record.clip);
+   if(record.repo==='verben'&&/^audio\/[0-9a-f]{24}\.(?:mp3|wav)$/.test(record.clip))return speak(record.text,'shared-'+record.clip);
+   return false;
+ },
  stop:()=>{googlePlayer?.stop();mediaStatus.textContent='';},
  wordMeaning:(w,sentence)=>wordInSentence[sentence]?.[w.toLocaleLowerCase('de-DE')]||wordZh[w.toLocaleLowerCase('de-DE')]
 };

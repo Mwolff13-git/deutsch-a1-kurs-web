@@ -2,11 +2,15 @@ import {accuracyCopy,answerResultCopy} from '../../modules/study/course-learning
 import {resolveCourseEntry,restorableCourseRoute} from './course-entry.js';
 import {readReleaseFile} from '../../modules/study/release-files.js';
 import {exactTableAudio} from './v21-conjugation.js';
+import {createLevelBank,assessedL1History,canStartLevel,gradeLevelAnswer,isBankRound,levelAudioPath,pickLevelRows,planVerbDay} from './verb-level-model.js';
+import {createLevelStore,LEVELS_KEY} from './verb-level-store.js';
+import {levelBadge,levelFilters,levelName,levelOptionMatch,levelResultMarkup,levelsPracticeMarkup,levelsProgressMarkup,levelTaskMarkup,verbLevelMenu} from './verb-level-view.js';
+import {scoreParts,verbScore} from './verb-eleven-score.js';
 import {createApplicationCorpus,eligibleDialogues,newApplicationSession,answerApplication,retryApplication,advanceApplication} from './verb-application-model.js';
 import {applicationMenuMarkup,applicationSessionMarkup,applicationExplanation,applicationSelectionRows,applicationSelectionCount,applicationDifficultyNote} from './verb-application-view.js';
 import {filterApplicationVerbs,difficultApplicationVerbs,selectedApplicationItems} from './verb-application-selection.js';
 import {INSIGHTS_KEY,createVerbInsights,insightResetWrite} from './verb-insights-store.js';
-import {newInsightRoundId,validInsightRoundId} from './verb-insights-model.js';
+import {INSIGHT_PERSONS,INSIGHT_SKILLS,newInsightRoundId,validInsightRoundId} from './verb-insights-model.js';
 import {homeDueMarkup,progressInsightsMarkup,coachingItem,coachingMarkup} from './verb-insight-ui.js';
 import exerciseRecordings from './verb-exercise-recordings.js';
 import {createExerciseMarkup,createExerciseMedia,exerciseMeaning,exerciseWordDetail,mediaKey} from './verb-exercise-media.js';
@@ -24,9 +28,9 @@ import {roundMarkup} from './v16-round-view.js';
 import {appendRules,openTraining} from './grammar-training.js';
 import {enhanceRules,practiceEntry,renderLesson} from './v20-grammar-view.js';
 import {grammarSearchValue,mountGrammarSearch} from './grammar-search.js';
-import {pilot} from './v20-grammar-pilot.js';
-import {more} from './v20-grammar-more.js';
-const newGrammar=[...pilot,...more];
+import {grammarTopics as newGrammar,newGrammarTopics} from './v20-grammar-registry.js';
+import {grammarTopicLinks,grammarVerbLinks} from './v20-grammar-view.js';
+import {exactGrammarRecordings,grammarWordMeaning} from './v20-grammar-exact-media.js';
 import {wordTips} from './v16-wordtip.js';
 import {createSatzumbau,applySatzumbau,satzumbauMarkup} from './v18-satzumbau.js';
 import {MIXED_KEY,blankMixed,validateMixed,nextMixed,scoreMixedMain,scoreMixedEleven} from './v18-mixed.js';
@@ -84,7 +88,7 @@ export async function boot(legacy){
   });
   document.addEventListener?.('click',e=>{if(settings?.open&&e.target instanceof Node&&!settings.contains(e.target)&&!e.target.closest?.('[data-action=settings]'))closeSettings();});
   const legacyTabs=document.querySelector('.tabs');if(legacyTabs)legacyTabs.hidden=true;
-  let s=normalizeState(read(),legacy.mastered(),verbs), view='home', manual=null, query={query:'',group:'',progress:'',grammar:''}, listScroll=0,lastVerb='';
+  let s=normalizeState(read(),legacy.mastered(),verbs), view='home', manual=null, query={query:'',group:'',progress:'',grammar:'',level:''}, listScroll=0,lastVerb='';
   const pendingCard=c=>({cardPending:c.kind==='review'||c.kind==='reviewFeedback'});
   const savedGuided=read(roundKey);
   let guided=roundModes.has(s.cursor?.kind)?sanitizePracticeRound(savedGuided,s.cursor.id,pendingCard(s.cursor)):null;
@@ -104,6 +108,203 @@ export async function boot(legacy){
   const insights=createVerbInsights({storage,verbs,groups,exercises,grammarTopics:newGrammar});
   const insightSummary=()=>insights.summary(id=>status(s,id));
   let coaching=null;
+  const levelViews=new Set(['levelMenu','levelSession','levelResult','levelDay']);
+  const levelBankUrl=new URL('../data/verb-levels-v1.json',import.meta.url);
+  let levelBank=new Map(), levelLoad='idle', levelVerb='', levelToken=null, levelError=null, levelResult=null,
+    levelQueue=[], dailyIndex=-1, levelUnsaved=false, levelAudio=null, levelAudioGeneration=0, levelRendered=null;
+  let levelStore;
+  const levelState=()=>levelStore.read();
+  const liveLevelFilter=value=>value==='2'||value==='3';
+  const dayUsesLevelBank=()=>Object.keys(levelState().verbs).length>0;
+  const routeUsesLevelBank=()=>view==='levelMenu'||view==='levelSession'||(view==='levelDay'&&dayUsesLevelBank());
+  const levelGuard=()=>!document.body.hasAttribute?.('data-exam-blocked')&&(Number(read(epochKey))||0)===epoch;
+  const localDay=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86_400_000);};
+  async function fetchLevels(){
+    if(!levelGuard()||levelLoad==='loading'||levelLoad==='ready')return;
+    levelLoad='loading';
+    try{
+      const data=await readReleaseFile(levelBankUrl,'json',{recover:false});
+      if(!levelGuard()){levelLoad='idle';return;}
+      if(!levelGuard()){levelLoad='idle';return;}
+      if(data?.version!==1)throw Error('level catalogue version');
+      levelBank=createLevelBank(data,mixedIds);
+      levelLoad='ready';
+    }catch{levelLoad='failed';}
+    if(view==='overview')overviewRows();
+    if(view==='levelSession'&&!activeLevelRound()&&levelState().verbs[levelVerb]?.l1){view='levelMenu';rh.replace(snapshot());}
+    if(view==='levelMenu'||view==='levelDay'||view==='levelSession')render(false);
+  }
+  function rememberedL1(){
+    const scored=mixedIds.filter(id=>[s.performance?.[id],mixed.scores?.[id]].some(raw=>{
+      const score=scoreParts(raw);
+      return score&&Math.round(5*score.correct/score.total)===5;
+    }));
+    const historical=assessedL1History(insights.read());
+    if(scored.length||historical.size){const saved=levelStore.earnL1([...scored,...historical]);storage.report?.('levels',saved);}
+  }
+  function captureL1(id,first){
+    const raw=verbScore(first),score=scoreParts(raw);
+    if(score&&Math.round(5*score.correct/score.total)===5){const saved=levelStore.earnL1([id]);storage.report?.('levels',saved);}
+  }
+  function menuLevel(id,{history='push',inDaily=false}={}){
+    if(!byId.has(id)||!levelState().verbs[id]?.l1||!levelGuard())return;
+    if(!inDaily)dailyIndex=-1;
+    levelVerb=id;levelToken=null;levelError=null;levelUnsaved=false;
+    void fetchLevels();
+    go('levelMenu',true,history);
+  }
+  function launchLevel1(id,origin='levelMenu',{card=false,dailyReview=false}={}){
+    if(!byId.has(id)||!levelGuard())return;
+    const previous=manualRounds.get(id);
+    manual=!card&&!dailyReview&&!previous?.dailyReview&&activeRound(previous?.cursor,previous?.round,id)?{...previous,origin,navDepth:1}:
+      {cursor:{kind:'card',id},feedback:null,origin,navDepth:1,dailyReview};
+    mixedRoute=false;
+    if(!go('flow',true)){manual.navDepth=0;rh.replace(snapshot());}
+  }
+  function startVerbLevel(n,errorMode=false,history='push'){
+    if(!levelGuard()||!levelVerb)return;
+    const state=levelState();
+    if(n===1&&!errorMode){launchLevel1(levelVerb);return;}
+    if(!canStartLevel(levelBank,state,levelVerb,n))return;
+    const entry=levelBank.get(levelVerb)[n], row=state.verbs[levelVerb]?.[n];
+    const token=newInsightRoundId();
+    levelUnsaved=false;
+    if(errorMode){
+      const picked=(row?.errors??[]).filter(id=>entry.byId.has(id));
+      if(!picked.length)return;
+      levelError={id:levelVerb,level:n,token,picked,results:[],i:0,feedback:false,objective:false,errors:true};
+      levelToken=token;go('levelSession',true,history);return;
+    }
+    levelError=null;
+    if(state.active?.id===levelVerb&&state.active.level===n&&isBankRound(levelBank,state.active)){
+      levelToken=state.active.token;go('levelSession',true,history);return;
+    }
+    if(state.active&&!window.confirm('Eine andere Levelrunde ist noch offen. Soll sie durch diese Runde ersetzt werden? · 已有一轮练习尚未完成。要开始新的一轮并替换它吗？'))return;
+    const picked=pickLevelRows(entry,row?.picked);
+    if(!picked){levelUnsaved=true;render(false);return;}
+    const next={id:levelVerb,level:n,token,picked,results:[],i:0,feedback:false,objective:false,day:localDay()};
+    if(!levelStore.start(next,state.active?.token??null)){levelUnsaved=true;render(false);return;}
+    levelToken=token;go('levelSession',true,history);
+  }
+  const activeLevelRound=()=>{
+    const r=levelError?.token===levelToken?levelError:levelState().active;
+    return r?.token===levelToken&&r.id===levelVerb&&(levelLoad!=='ready'||isBankRound(levelBank,r))?r:null;
+  };
+  const levelTask=r=>levelBank.get(r?.id)?.[r?.level]?.byId.get(r.picked[r.i]);
+  function displayedLevelRound(){
+    const current=activeLevelRound(), shown=levelRendered;
+    if(shown&&current&&current.token===shown.token&&current.i===shown.i&&
+       current.feedback===shown.feedback&&current.objective===shown.objective&&
+       current.picked[current.i]===shown.picked[shown.i]&&current.results.every((r,i)=>r===shown.results[i]))return current;
+    // Never evaluate text typed for an old card against a peer tab's newer
+    // card. Show the newly authoritative task without recording that input.
+    render(true);
+    rh.replace(snapshot());
+    const p=document.createElement('p');p.setAttribute('role','status');
+    p.className='hint';p.innerHTML=words('练习已在另一个页面中更新。这次输入没有评分。','Die Runde wurde in einem anderen Tab geändert. Diese Eingabe wurde nicht bewertet.');
+    mount.querySelector('article')?.prepend(p);
+    return null;
+  }
+  function levelTransition(round,next){
+    if(!levelGuard())return false;
+    if(round.errors){
+      if(round!==levelError)return false;
+      levelError=next;
+    }else if(!levelStore.transition(round,next)){
+      levelUnsaved=true;
+      const active=document.activeElement;
+      if(!mount.querySelector('[data-level-save-error]')){
+        const message=document.createElement('p');
+        message.dataset.levelSaveError='';message.setAttribute('role','alert');
+        message.innerHTML=words('保存失败。请重试或返回动词菜单。','Nicht gespeichert. Bitte versuche es erneut oder gehe zum Verbmenü zurück.');
+        mount.querySelector('.gv-level-task')?.append(message);
+      }
+      active?.focus?.({preventScroll:true});
+      return false;
+    }
+    levelUnsaved=false;return true;
+  }
+  function levelAnswer(raw,{skip=false}={}){
+    if(!levelGuard())return;
+    const r=displayedLevelRound(), task=levelTask(r);
+    if(!r||!task||r.feedback)return;
+    let outcome=skip?'skip':gradeLevelAnswer(task,raw,r.objective,r.level);
+    if(outcome===null)return;
+    // Unknown free-form answers can still earn evidence through a different,
+    // constrained task. Do not reveal either model before the alternative.
+    const objective=outcome==='unclear'&&!r.objective&&!!task.objective;
+    const next=objective?{...r,objective:true}:{...r,feedback:true,results:[...r.results,outcome==='right'?1:outcome==='wrong'?0:null]};
+    if(levelTransition(r,next)){
+      render(objective);rh.replace(snapshot());
+      mount.querySelector(objective?'#gv-level-answer':'[data-level-feedback]')?.focus({preventScroll:true});
+    }
+  }
+  function advanceVerbLevel(){
+    if(!levelGuard())return;
+    const r=displayedLevelRound();
+    if(!r?.feedback)return;
+    const next={...r,i:r.i+1,feedback:false,objective:false};
+    if(!levelTransition(r,next))return;
+    if(next.i===r.picked.length){
+      levelResult={id:r.id,level:r.level,results:next.results,errorMode:!!r.errors};
+      levelError=null;go('levelResult',true,'replace');return;
+    }
+    render(true);rh.replace(snapshot());
+  }
+  function stopCourseLevelAudio(){
+    levelAudioGeneration++;
+    if(levelAudio){levelAudio.pause();levelAudio=null;}
+  }
+  function playLevelAudio(index){
+    if(!levelGuard())return;
+    const r=displayedLevelRound(), row=levelTask(r);
+    const clip=row?.audio?.[index];
+    if(!levelGuard()||!clip||!Number.isInteger(index)||!levelAudioPath(clip.repo,clip.clip)||
+       (clip.role==='model'&&!r.feedback)||
+       (clip.role==='prompt'&&row.kind!=='listen'))return;
+    stopCourseLevelAudio();
+    tips.close();legacy.stop();
+    if(legacy.playLevelClip)return legacy.playLevelClip(clip);
+    if(clip.repo==='verben')return legacy.play(clip.text,clip.clip);
+    const statusEl=document.getElementById('mediaStatus'), version=levelAudioGeneration;
+    const announce=(z,d)=>{if(version===levelAudioGeneration&&statusEl)statusEl.textContent=z+' · '+d;};
+    const fail=()=>announce('音频播放失败。','Audio konnte nicht abgespielt werden.');
+    try {
+      const uri=new URL(clip.clip,'https://mwolff13-git.github.io/deutsch-a1-kurs-web/');
+      const p=levelAudio=new Audio(uri.href);
+      p.addEventListener('error',fail,{once:true});
+      p.addEventListener('ended',()=>{if(levelAudio===p){levelAudio=null;announce('播放完毕。','Wiedergabe beendet.');}},{once:true});
+      const played=p.play();
+      if(played?.then)played.then(()=>announce('正在播放。','Wiedergabe läuft.'),fail);
+      return true;
+    }catch{fail();return false;}
+  }
+  function dayPlan(){
+    return planVerbDay(verbs,levelState(),levelBank,{
+      due:[...insightSummary().due.map(row=>row.id),...reviewVerbIds(s)],
+      fresh:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id),day:localDay()
+    });
+  }
+  function beginDay(index){
+    if(!levelGuard())return;
+    if(index===0||!levelQueue.length)levelQueue=dayPlan();
+    const item=levelQueue[index];if(!item)return;
+    dailyIndex=index;levelVerb=item.id;levelUnsaved=false;
+    if(item.level===1)launchLevel1(item.id,'levelDay',{dailyReview:item.lane==='due'});
+    else startVerbLevel(item.level,item.lane==='due');
+  }
+  function dayMarkup(){
+    const available=dayPlan(), queue=dailyIndex>=0?levelQueue:available;
+    const names={due:['到期复习','Fällig zur Wiederholung'],new:['新动词','Neues Verb'],open:['继续下一等级','Offenes Level']};
+    return '<article class="card">'+title('今日练习','Tagesrunde')+
+      note('混合练习新动词、待复习的动词和已解锁的较高级别。','Eine Runde mit neuen Verben, fälligen Wiederholungen und freigeschalteten höheren Leveln.')+
+      (queue.length?'<ol class="gv-level-day-rows">'+queue.map((item,i)=>'<li>'+
+        '<strong>'+words(byId.get(item.id).zh,byId.get(item.id).de)+'</strong><br>'+words(...names[item.lane])+' · '+levelName(item.level,ui)+
+        (i===dailyIndex+1?' '+ui.action('levelDayRun','开始','Starten','data-level-index="'+i+'"',true):'')+'</li>').join('')+'</ol>':
+        note('目前没有建议的练习。','Heute sind keine Übungen für diese Runde vorgemerkt.'))+
+      (dailyIndex>=0?ui.action('levelDayReset','重新安排今日练习','Tagesrunde neu zusammenstellen'):'')+'</article>';
+  }
+
   const applicationCorpus=createApplicationCorpus({verbs,exercises});
   const applicationSessions=new Map();
   let applicationSession=null, applicationLast=null;
@@ -171,6 +372,22 @@ export async function boot(legacy){
     }
     return null;
   }
+  function levelL1Mistake(id){
+    const rows=insights.read().rounds;
+    for(const [token,lane,verb,attempts,date] of rows.slice().reverse()){
+      if(verb!==id||lane!=='verb'||date===null)continue;
+      for(const [pos,detail,ok] of attempts){
+        if(ok)continue;
+        const kind=pos<6?'person':'skill', key=pos<6?INSIGHT_PERSONS[detail]:INSIGHT_SKILLS[detail-6];
+        if(!key)continue;
+        const c={kind,key,verbId:id,insightId:token,origin:'levelMenu',choice:null};
+        if(coachingItem(c,byId.get(id),exercises.get(id),plus?.get(id)))return c;
+      }
+      // Use only the latest full first-answer round with reliable details.
+      break;
+    }
+    return null;
+  }
   const coachedQuestion=()=>coaching?coachingItem(coaching,byId.get(coaching.verbId),exercises.get(coaching.verbId),plus?.get(coaching.verbId)):null;
   const pinKeys=new Map(mixedIds.map(id=>[repeatPinKey(id),id]));
   useRepeatPins(s,readRepeatPins(storage,mixedIds));
@@ -181,6 +398,7 @@ export async function boot(legacy){
     [MIXED_KEY,mixed.turn||mixed.normalScored.length?JSON.stringify(mixed):null]
   ]);
   let exerciseView=null, pendingBack=0, epoch=Number(read(epochKey))||0;
+  levelStore=createLevelStore({storage,ids:mixedIds,epoch});rememberedL1();
   const basicGrammarSessions=new Map(), grammarSessions=new Map(), grammarById=new Map(newGrammar.map(t=>[t.id,t]));
   let grammarFocus=null, grammarQuery='';
   const refreshGrammarZh=()=>translations(mount,legacy.zh());
@@ -192,23 +410,46 @@ export async function boot(legacy){
   const tips=wordTips(mount), ui={esc,words,pair,title,note,action,audio,repeatPin:repeatPinMarkup,
     performance:performanceMarkup,audioNames:Object.keys(window.A1_VERBEN_GOOGLE_AUDIO||{}),
     hasAudio:t=>!!window.A1VerbenAudio?.hasRecording(window.A1_VERBEN_GOOGLE_AUDIO,t)};
+  ui.grammarLinks=id=>grammarTopicLinks(newGrammarTopics.filter(t=>t.relatedVerbIds?.includes(id)));
+  const grammarLinks=t=>grammarTopicLinks((t.relatedTopicIds??[]).map(id=>grammarById.get(id)).filter(Boolean))+
+    grammarVerbLinks((t.relatedVerbIds??[]).map(id=>byId.get(id)).filter(Boolean));
+  const grammarText=(text,id,opts={})=>ui.exercise.textMarkup(text,{id,...opts});
+  const exactGrammarClip=clip=>clip.replace(/^audio\//,'shared-audio/');
+  const playGrammar=(recording,report)=>legacy.play(recording.text,exactGrammarClip(recording.clip),report);
+  const grammarAllowed=()=>view==='legacy'&&!document.body.hasAttribute('data-exam-blocked');
   const exercisePlaybacks=new Map();
+  const grammarListenRecordings=new Map(newGrammarTopics.flatMap(t=>t.drills.filter(d=>d.listen).map(d=>[d.listen.text,d.listen.clip])));
+  const grammarExampleAudio=text=>{
+    const clip=Object.hasOwn(exactGrammarRecordings,text)?exactGrammarRecordings[text]:grammarListenRecordings.get(text);
+    if(typeof text!=='string'||typeof clip!=='string'||!/^audio\/[a-f0-9]{24}\.mp3$/.test(clip))return '';
+    const id='grammar-example:'+text;
+    exercisePlaybacks.set(id,{text,clip:exactGrammarClip(clip)});
+    return action('exerciseSentence','听整句','Ganzen Satz anhören','data-exercise-id="'+esc(id)+'"');
+  };
   const exerciseMedia=createExerciseMedia(exerciseRecordings,ui.hasAudio,window.A1_VERBEN_GOOGLE_AUDIO);
   ui.exercise=createExerciseMarkup(ui,exerciseMedia,(id,recording)=>exercisePlaybacks.set(id,recording));
-  function clearExerciseMedia(){tips.close();exercisePlaybacks.clear();legacy.stop();}
+  function clearExerciseMedia(){stopCourseLevelAudio();tips.close();exercisePlaybacks.clear();legacy.stop();}
   const rh=createRouteHistory(window,{onRestore:restore});
   function snapshot(){
     const k=manual?.cursor?.kind??s.cursor?.kind;
-    return {view,manual,epoch,applicationToken:view==='applicationSession'?applicationSession:null,coaching:view==='insight'?coaching:null,routeKey:view==='applicationSession'?'application:'+applicationSession:view==='legacy'?'legacy:'+exerciseView:view==='flow'?
+    return {view,manual,epoch,levelVerb,levelToken,applicationToken:view==='applicationSession'?applicationSession:null,coaching:view==='insight'?coaching:null,routeKey:view==='levelMenu'?'level-menu:'+levelVerb:view==='levelSession'?'level-session:'+levelToken:view==='applicationSession'?'application:'+applicationSession:view==='legacy'?'legacy:'+exerciseView:view==='flow'?
       (mixedRoute?'mixed':manual?'free:'+manual.cursor.id+':'+(k==='card'?'card':'task'):'guided'):view,
       query,listScroll,focusVerb:lastVerb,exerciseView,grammarFocus,grammarQuery};
   }
   function restore(data){
     clearTimeout(pendingBack);pendingBack=0;
-    if(!['home','overview','practice','progress','legacy','flow','insight','application','applicationSession'].includes(data?.view))return;
+    if(!['home','overview','practice','progress','legacy','flow','insight','application','applicationSession',...levelViews].includes(data?.view))return;
     legacy.stop();
     if(data.epoch!==epoch){view='home';mixedRoute=false;manual=null;exerciseView=null;render(true);return;}
     view=data.view;coaching=null;
+    if(levelViews.has(view)){
+      levelVerb=byId.has(data.levelVerb)?data.levelVerb:'';
+      levelToken=typeof data.levelToken==='string'?data.levelToken:null;
+      if(view==='levelMenu'&&!levelState().verbs[levelVerb]?.l1)view='overview';
+      if(view==='levelSession'&&!activeLevelRound())view=levelState().verbs[levelVerb]?.l1?'levelMenu':'overview';
+      if(view==='levelResult'&&levelResult?.id!==levelVerb)view=levelState().verbs[levelVerb]?.l1?'levelMenu':'overview';
+      if(routeUsesLevelBank())void fetchLevels();
+    }
     applicationSession=null;
     if(view==='applicationSession'){
       if(validInsightRoundId(data.applicationToken)&&applicationSessions.has(data.applicationToken))applicationSession=data.applicationToken;
@@ -217,7 +458,7 @@ export async function boot(legacy){
     if(view==='insight'){
       const c=data.coaching;
       if(byId.has(c?.verbId)&&['person','skill'].includes(c.kind)&&typeof c.key==='string'&&validInsightRoundId(c.insightId)){
-        coaching={kind:c.kind,key:c.key,verbId:c.verbId,insightId:c.insightId,choice:null};
+        coaching={kind:c.kind,key:c.key,verbId:c.verbId,insightId:c.insightId,choice:null,origin:c.origin==='levelMenu'?'levelMenu':null};
         const q=coachedQuestion();
         if(Number.isInteger(c.choice)&&c.choice>=0&&c.choice<(q?.options.length??0))coaching.choice=c.choice;
       }else view='progress';
@@ -239,10 +480,10 @@ export async function boot(legacy){
     else if(view==='flow'&&!manual&&!s.cursor)view='home';
     exerciseView=data.exerciseView;grammarFocus=grammarById.has(data.grammarFocus)?data.grammarFocus:null;
     grammarQuery=grammarSearchValue(data.grammarQuery);
-    query={query:String(data.query?.query??'').slice(0,150),group:String(data.query?.group??''),progress:String(data.query?.progress??''),grammar:['regular','irregular'].includes(data.query?.grammar)?data.query.grammar:''};
+    query={query:String(data.query?.query??'').slice(0,150),group:String(data.query?.group??''),progress:String(data.query?.progress??''),grammar:['regular','irregular'].includes(data.query?.grammar)?data.query.grammar:'',level:/^(?:done-)?[123]$/.test(data.query?.level)?data.query.level:''};
     listScroll=Number.isFinite(data.listScroll)?Math.max(0,data.listScroll):0;
     lastVerb=byId.has(data.focusVerb)?data.focusVerb:'';
-    if(view==='overview'){render(false);restoreList();}else render(true);
+    if(view==='overview'){if(liveLevelFilter(query.level))void fetchLevels();render(false);restoreList();}else render(true);
   }
   function restoreList(){
     const scroll=listScroll, id=lastVerb;
@@ -267,17 +508,18 @@ export async function boot(legacy){
   };
   const reset=(entries=[])=>{
     const next=blank();
-    if(!storage.save('reset',[...entries,[key,JSON.stringify(next)],[roundKey,null],[MIXED_KEY,null],...repeatPinWrites(mixedIds),insightResetWrite(),[epochKey,JSON.stringify(epoch+1)]]))return false;
+    if(!storage.save('reset',[...entries,[key,JSON.stringify(next)],[roundKey,null],[MIXED_KEY,null],...repeatPinWrites(mixedIds),insightResetWrite(),[LEVELS_KEY,null],[epochKey,JSON.stringify(epoch+1)]]))return false;
     transformRounds.clear();manualRounds.clear();finishedManualRounds.clear();activeRoundBonus=null;grammarSessions.clear();basicGrammarSessions.clear();grammarFocus=null;grammarQuery='';coaching=null;applicationSessions.clear();applicationSession=applicationLast=null;applicationSelected.clear();applicationFilters={query:'',group:'',progress:'',selectedOnly:false};epoch++;
+    levelStore=createLevelStore({storage,ids:mixedIds,epoch});levelVerb='';levelToken=null;levelError=null;levelResult=null;levelQueue=[];dailyIndex=-1;
     s=next;useRepeatPins(s,{});lastTargetedReview='';guided=null;guidedResumable=false;mixed=blankMixed();mixedRoute=false;manual=null;listScroll=0;lastVerb='';
-    query={query:'',group:'',progress:'',grammar:''};
+    query={query:'',group:'',progress:'',grammar:'',level:''};
     go('home',true,'replace');return true;
   };
   const resumeLabels={manual:['继续单独练习','Einzelrunde fortsetzen'],guided:['继续学习路径','Lernpfad fortsetzen'],mixed:['继续随机练习','Gemischte Runde fortsetzen']};
   const activeRound=(cursor,round,id)=>!!cursor&&cursor.id===id&&roundModes.has(cursor.kind)&&round?.id===id&&practicePhase(round).kind!=='done';
   function rememberManual(){
     const id=manual?.cursor.id;
-    if(activeRound(manual?.cursor,manual?.round,id))manualRounds.set(id,manual);
+    if(!manual?.dailyReview&&activeRound(manual?.cursor,manual?.round,id))manualRounds.set(id,manual);
   }
   function resumeModes(id){
     const local=manualRounds.get(id);
@@ -289,6 +531,9 @@ export async function boot(legacy){
   }
   function launch(id,requested){
     if(!byId.has(id)||view!=='overview')return;
+    if(!requested&&levelState().verbs[id]?.l1){
+      listScroll=window.scrollY;lastVerb=id;rh.replace(snapshot());menuLevel(id);return;
+    }
     const modes=resumeModes(id);
     if(requested&&!modes.includes(requested))return;
     const mode=requested??modes[0];
@@ -343,7 +588,7 @@ export async function boot(legacy){
     return mode==='replace'?rh.replace(snapshot()):rh.push(snapshot());
   }
   function nav(){
-    const active=view==='flow'?(['overview','progress'].includes(manual?.origin)?manual.origin:manual?'practice':'home'):['legacy','application','applicationSession'].includes(view)?'practice':view==='insight'?'progress':view;
+    const active=view==='flow'?(['overview','progress'].includes(manual?.origin)?manual.origin:manual?.origin==='levelMenu'?'overview':manual?'practice':'home'):['legacy','application','applicationSession'].includes(view)?'practice':view==='insight'?'progress':view==='levelMenu'?'overview':levelViews.has(view)?'practice':view;
     if(!anchors.innerHTML)anchors.innerHTML=navMarkup(active);
     else for(const b of anchors.querySelectorAll('[data-action]')){
       if(b.dataset.action===active)b.setAttribute('aria-current','page');
@@ -358,7 +603,13 @@ export async function boot(legacy){
     }
     toList();
   }
-  function finish(nextView=manual?.origin==='progress'?'progress':'overview'){
+  function finish(nextView=['progress','levelMenu','levelDay'].includes(manual?.origin)?manual.origin:'overview'){
+    if(nextView==='levelMenu'){
+      manual=null;menuLevel(levelVerb,{history:'replace',inDaily:dailyIndex>=0});return;
+    }
+    if(nextView==='levelDay'){
+      manual=null;go('levelDay',true,'replace');return;
+    }
     const depth=nextView===manual?.origin?manual.navDepth:0;
     returnTo(nextView,depth);
   }
@@ -366,19 +617,64 @@ export async function boot(legacy){
     const el=event.target.closest('button[data-action]');
     if(!el||!root.contains(el)||document.body.hasAttribute?.('data-exam-blocked'))return;
     const kind=el.dataset.action;
+    if(kind.startsWith('level')){
+      if(!levelGuard())return;
+      const n=Number(el.dataset.level);
+      if(kind==='levelFilter'&&['practice','progress'].includes(view)){
+        const filter=el.dataset.level;
+        if(!/^(?:done-)?[123]$/.test(filter))return;
+        query={query:'',group:'',progress:'',grammar:'',level:filter};
+        listScroll=0;lastVerb='';manual=null;if(liveLevelFilter(filter))void fetchLevels();go('overview',true);return;
+      }
+      if(kind==='levelFromL1'&&view==='flow'){
+        const id=current().cursor?.id;
+        if(levelState().verbs[id]?.l1)menuLevel(id);
+        return;
+      }
+      if(kind==='levelDay'&&['home','practice'].includes(view)){
+        dailyIndex=-1;levelQueue=[];if(dayUsesLevelBank())void fetchLevels();go('levelDay',true);return;
+      }
+      if(kind==='levelBack'&&view==='levelMenu'){manual=null;go('overview',true,'replace');restoreList();return;}
+      if(kind==='levelRetry'&&view==='levelMenu'){void fetchLevels();render(false);return;}
+      if(kind==='levelCard'&&view==='levelMenu'){launchLevel1(levelVerb,'levelMenu',{card:true});return;}
+      if(kind==='levelStart'&&view==='levelMenu'){startVerbLevel(n);return;}
+      if(kind==='levelErrors'&&view==='levelMenu'){
+        if(n===1){
+          const c=levelL1Mistake(levelVerb);
+          if(c){coaching={...c,insightId:newInsightRoundId()};go('insight',true);}
+        }else startVerbLevel(n,true);
+        return;
+      }
+      if(kind==='levelMenuPause'&&['levelSession','levelResult'].includes(view)){
+        levelError=null;levelResult=null;menuLevel(levelVerb,{history:'replace',inDaily:dailyIndex>=0});return;
+      }
+      if(kind==='levelDayReset'&&view==='levelDay'){dailyIndex=-1;levelQueue=[];render(true);return;}
+      if(kind==='levelDayRun'&&view==='levelDay'&&Number(el.dataset.levelIndex)===dailyIndex+1){beginDay(dailyIndex+1);return;}
+      if(kind==='levelDayNext'&&view==='levelResult'){go('levelDay',true,'replace');return;}
+      if(view==='levelSession'){
+        if(kind==='levelAudio')playLevelAudio(Number(el.dataset.levelAudio));
+        if(kind==='levelSkip')levelAnswer('',{skip:true});
+        if(kind==='levelNext')advanceVerbLevel();
+      }
+      return;
+    }
     if(kind==='exerciseSentence'){
+      stopCourseLevelAudio();
       const clip=exercisePlaybacks.get(el.dataset.exerciseId);
       tips.close();
       if(clip)legacy.play(clip.text,clip.clip);
       return;
     }
     if(kind==='exerciseWord'){
+      stopCourseLevelAudio();
       const {spoken:w,wordSentence:sentence,wordId,wordVerb}=el.dataset;
       if(!w)return;
       const key=w.toLocaleLowerCase('de-DE');
       const v=byId.get(wordVerb);
       const detail=exerciseWordDetail(w,sentence);
-      const meaning=applicationWordTip(w,sentence,wordVerb)||exerciseMeaning(v,w,sentence)||detail.contextualZh||
+      const grammarMeaning=view==='legacy'&&(exerciseView==='grammar'||exerciseView?.startsWith('depth:'))?
+        grammarWordMeaning(sentence,w,wordId):null;
+      const meaning=grammarMeaning||applicationWordTip(w,sentence,wordVerb)||exerciseMeaning(v,w,sentence)||detail.contextualZh||
         (v?.newGoethe&&v.forms.some(f=>f.toLocaleLowerCase('de-DE')===key)?v.zh:null)||
         legacy.wordMeaning(w,sentence)||detail.zh||verbs.find(x=>[x.de,...x.forms].some(f=>f.toLocaleLowerCase('de-DE')===key))?.zh;
       const clip=exerciseMedia.word(wordId,w);
@@ -388,7 +684,7 @@ export async function boot(legacy){
       }
       return;
     }
-    if(kind==='audio'){legacy.play(el.dataset.spoken);return;}
+    if(kind==='audio'){stopCourseLevelAudio();legacy.play(el.dataset.spoken);return;}
     if(kind==='tableWord'||kind==='word'){
       const w=el.dataset.spoken, table=kind==='tableWord';
       const grammar=!table&&!!el.closest('[data-grammar-wordtips]');
@@ -471,9 +767,10 @@ export async function boot(legacy){
     }
     if(kind==='insightDue'&&['home','progress'].includes(view)){launchDue(el.dataset.insightVerb);return;}
     if(kind==='insightRecommend'&&view==='progress'){launchRecommended();return;}
-    if(kind==='insightBack'&&view==='insight'){returnTo('progress',1);return;}
+    if(kind==='insightBack'&&view==='insight'){if(coaching?.origin==='levelMenu')returnTo('levelMenu',1);else returnTo('progress',1);return;}
     if(view==='insight'&&kind==='retryPlusData'){recoverPlus();return;}
     if(view==='insight'&&kind==='insightAnswer'){
+      if(coaching?.origin==='levelMenu'&&!levelGuard())return;
       const item=coachedQuestion(), choice=Number(el.dataset.choice);
       if(!item||coaching.choice!==null||!Number.isInteger(choice)||choice<0||choice>=item.options.length)return;
       const {kind:keyKind,key,verbId,insightId}=coaching;
@@ -494,7 +791,7 @@ export async function boot(legacy){
     }
     if(kind==='launch'||kind==='resumeListed'){launch(el.dataset.verb??el.dataset.resumeVerb,el.dataset.resumeMode);return;}
     if(kind==='backList'){finish();return;}
-    if(kind==='resetFilters'){query={query:'',group:'',progress:'',grammar:''};render(false);rh.replace(snapshot());mount.querySelector('#gv-query')?.focus();return;}
+    if(kind==='resetFilters'){query={query:'',group:'',progress:'',grammar:'',level:''};render(false);rh.replace(snapshot());mount.querySelector('#gv-query')?.focus();return;}
     if(kind==='legacy'){exerciseView=el.dataset.mode;go('legacy',true);return;}
     if(kind==='resume'){mixedRoute=false;manual=null;if(s.cursor?.kind==='complete'){s.cursor={kind:'card',id:(verbs.find(v=>!s.done[v.id]&&status(s,v.id)!=='learned')||verbs[0]).id};s.feedback=null;save();}go('flow',true);return;}
     if(kind==='resumeMixed'){
@@ -557,7 +854,7 @@ export async function boot(legacy){
       if(r.plus&&!plus)return;
       const item=practicePrompt(r,v,exercises.get(v.id),plus?.get(v.id));
       if(!answerPracticeRound(r,item,Number(el.dataset.choice)))return;
-      if(item.kind==='main'||item.kind==='plus'){
+      if(!manual?.dailyReview&&(item.kind==='main'||item.kind==='plus')){
         if(!r.insightId)r.insightId=newInsightRoundId();
         insights.recordVerb(r,item,item.kind==='main'?r.feedback.ok:r.plus.choice===item.key);
       }
@@ -572,18 +869,20 @@ export async function boot(legacy){
       if(!advancePracticeRound(r,practicePrompt(r,v,exercises.get(v.id),plus?.get(v.id))))return;
       if(r.plus)settleElevenRound(r,(first,end)=>{
         if(manual)finishedManualRounds.add(manualRoundKey(r));
-        recordVerbPerformance(s,v.id,first);
+        if(!manual?.dailyReview){captureL1(v.id,first);recordVerbPerformance(s,v.id,first);}
         record(s,v.id,end.still===0);
         if(owner===mixed)scoreMixedEleven(mixed,v.id,r);
       });
       else if(completingLegacyMain){
-        recordVerbPerformance(s,v.id,r.main);
+        if(!manual?.dailyReview){captureL1(v.id,r.main);recordVerbPerformance(s,v.id,r.main);}
         if(owner===mixed)scoreMixedMain(mixed,c.id,r.main,'mixed');
         if(owner===s&&c.kind==='task')scoreMixedMain(mixed,c.id,r.main,'normal');
       }
-      if(practicePhase(r).kind==='done')insights.completeVerb(r);
+      if(practicePhase(r).kind==='done'){
+        if(manual?.dailyReview)insights.recordDailyVerbReview(r);else insights.completeVerb(r);
+      }
     }else if(kind==='roundPause'&&roundModes.has(c.kind)){
-      save();manual=null;go('home',true);return;
+      save();if(manual?.origin==='levelDay'){manual=null;go('levelDay',true,'replace');return;}manual=null;go('home',true);return;
     }else if(kind==='roundFinish'&&roundModes.has(c.kind)){
       const r=roundFor(owner,c),end=practicePhase(r);
       if(end.kind!=='done'||(r.plus&&!r.settled))return;
@@ -624,6 +923,11 @@ export async function boot(legacy){
   anchors.addEventListener('click',e=>clicked(anchors,e));mount.addEventListener('click',e=>clicked(mount,e));
   mount.addEventListener('submit',e=>{
     const form=e.target;
+    if(form.matches?.('[data-level-form]')){
+      e.preventDefault();
+      if(view==='levelSession'&&mount.contains(form)&&levelGuard())levelAnswer(form.querySelector('#gv-level-answer')?.value??'');
+      return;
+    }
     if(!form.matches?.('[data-application-form]'))return;
     e.preventDefault();
     if(view!=='applicationSession'||!mount.contains(form)||document.body.hasAttribute?.('data-exam-blocked'))return;
@@ -692,7 +996,7 @@ export async function boot(legacy){
   mount.addEventListener('change',e=>{
     const box=e.target;
     const id=box.dataset?.repeatPin;
-    if(view!=='flow'||!byId.has(id)||box!==mount.querySelector('[data-repeat-pin]'))return;
+    if(!['flow','levelMenu'].includes(view)||!byId.has(id)||box!==mount.querySelector('[data-repeat-pin]'))return;
     if(document.body.hasAttribute?.('data-exam-blocked')){updateRepeatControl();return;}
     if((Number(read(epochKey))||0)!==epoch){window.location.reload();return;}
     const enabled=box.checked;
@@ -731,7 +1035,7 @@ export async function boot(legacy){
       overviewRows();
       if(focused)([...mount.querySelectorAll('[data-verb]')].find(el=>el.dataset.verb===focused)??mount.querySelector('#gv-query'))?.focus({preventScroll:true});
       legacy.header(verbs.filter(v=>status(s,v.id)==='learned').length,verbs.length,'learned');
-    }else if(view==='flow')updateRepeatControl();
+    }else if(view==='flow'||view==='levelMenu')updateRepeatControl();
     else if(view==='application')refreshApplicationMenu();
     else if(view==='applicationSession'){
       // Preserve all scored answers and avoid replacing unrelated input drafts.
@@ -764,6 +1068,11 @@ export async function boot(legacy){
     window.scrollTo(0,scroll);
   }
   window.addEventListener('storage',e=>{
+    if(e.key===verbStoragePrefix+LEVELS_KEY){
+      if(view==='overview')overviewRows();
+      else if(view==='levelMenu'||view==='progress')render(false);
+      return;
+    }
     if(e.key===null){syncAllPins();if(['application','applicationSession'].includes(view))updatePinView();else refreshPassiveInsights();return;}
     if(e.key===verbStoragePrefix+INSIGHTS_KEY){if(view==='application')refreshApplicationDifficult();else refreshPassiveInsights();return;}
     if((e.key===verbStoragePrefix+key||e.key===verbStoragePrefix+'a1-verben-v2')&&['application','applicationSession'].includes(view)){updatePinView();return;}
@@ -779,15 +1088,17 @@ export async function boot(legacy){
     return '<small class="gv-performance" data-stars="'+stars+'" data-scored="'+(correct!==null)+'"><span class="gv-stars" aria-hidden="true"><span class="gv-stars-filled">'+'★'.repeat(stars)+'</span>'+'☆'.repeat(5-stars)+'</span><span>'+label+'</span></small>';
   }
   function overviewRows(){
-    const found=search(verbs,s,query), label=mount.querySelector('#gv-count'), list=mount.querySelector('#gv-results');
+    const progress=levelState();
+    const found=search(verbs,s,query).filter(v=>levelOptionMatch(progress,levelBank,v.id,query.level)), label=mount.querySelector('#gv-count'), list=mount.querySelector('#gv-results');
     if(!list||!label)return;
     label.textContent=found.length+' 个动词 · '+found.length+' Verben';
     list.innerHTML=found.length?found.map(v=>{
-      const [first,...others]=resumeModes(v.id), id=esc(v.id), state=status(s,v.id);
+      const modes=resumeModes(v.id), mastered=progress.verbs[v.id]?.l1;
+      const first=mastered?undefined:modes[0], others=mastered?modes:modes.slice(1), id=esc(v.id), state=status(s,v.id);
       return '<li class="gv-result"><button type="button" class="gv-name" data-action="launch" data-verb="'+id+'"'+
         (first?' data-resume-mode="'+first+'"':'')+'><strong lang="de">'+esc(v.de)+'</strong><span lang="zh-Hans"> '+esc(v.zh)+'</span>'+
         (v.disambiguationZh?'<small lang="zh-Hans">'+esc(v.disambiguationZh)+'</small>':'')+
-        '<small class="gv-state" data-state="'+state+'">'+words(...msg[state])+(manualRepeatStatus(s,v.id)?' · '+words('手动','Manuell'):'')+'</small>'+
+        '<small class="gv-state" data-state="'+state+'">'+words(...msg[state])+(manualRepeatStatus(s,v.id)?' · '+words('手动','Manuell'):'')+'</small>'+levelBadge(progress.verbs[v.id],ui)+
         (first?'<small class="gv-resume-label">'+words(...resumeLabels[first])+'</small>':'')+performanceMarkup(v.id)+
         '<small class="gv-grammar-line">'+grammarMarkup(v,words)+'</small></button>'+
         (ui.hasAudio(v.spokenLemma||v.de)?audio(v.spokenLemma||v.de):'')+
@@ -808,7 +1119,7 @@ export async function boot(legacy){
     const c=s.cursor, currentVerb=byId.get(c?.id);
     const liveExtra=c?.kind.startsWith('contrast')||c?.kind.startsWith('dialogue');
     const resume=liveExtra&&!availableExtras(s,groups).some(e=>e.key===c.extra)?null:resumeInfo(currentVerb,c,guided);
-    return homeMarkup({resume,mixedVerb:byId.get(mixed.cursor?.id),learned:counts().learned,total:verbs.length,dueMarkup:homeDueMarkup(insightSummary().due)});
+    return homeMarkup({resume,mixedVerb:byId.get(mixed.cursor?.id),learned:counts().learned,total:verbs.length,dueMarkup:homeDueMarkup(insightSummary().due)+tile('levelDay','mixed','Tagesrunde','今日练习','verb')});
   }
   function overview(){
     const opts=groups.map(g=>'<option value="'+esc(g.id)+'"'+selected(query.group,g.id)+'>'+esc(g.zh+' · '+g.de)+'</option>').join('');
@@ -817,7 +1128,7 @@ export async function boot(legacy){
       '<label for="gv-query">'+words('搜索原形、变位或中文','Grundform, Verbform oder Chinesisch suchen')+'</label>'+
       '<input type="search" enterkeyhint="search" id="gv-query" value="'+esc(query.query)+'" placeholder="付款 / bezahlst" autocomplete="off">'+
       '<div class="gv-filters"><label>'+words('主题','Thema')+' <select id="gv-group"><option value="">所有主题 · Alle Themen</option>'+opts+'</select></label>'+
-      '<label>'+words('进度','Lernstand')+' <select id="gv-progress"><option value="">全部 · Alle</option>'+prog+'</select></label><label>'+words('动词类型','Verbtyp')+' <select id="gv-grammar"><option value="">全部类型 · Alle Verbtypen</option><option value="regular"'+selected(query.grammar,'regular')+'>规则动词 · regelmäßig</option><option value="irregular"'+selected(query.grammar,'irregular')+'>不规则动词 · unregelmäßig</option></select></label></div>'+
+      '<label>'+words('进度','Lernstand')+' <select id="gv-progress"><option value="">全部 · Alle</option>'+prog+'</select></label><label>'+words('动词类型','Verbtyp')+' <select id="gv-grammar"><option value="">全部类型 · Alle Verbtypen</option><option value="regular"'+selected(query.grammar,'regular')+'>规则动词 · regelmäßig</option><option value="irregular"'+selected(query.grammar,'irregular')+'>不规则动词 · unregelmäßig</option></select></label>'+levelFilters(query.level,ui)+'</div>'+
       action('resetFilters','清除筛选','Filter löschen')+'<p id="gv-count" aria-live="polite"></p>'+
       note('星级按最近一轮 11 道题首次答对的比例计算。旧版 6 题的评分保留到下一轮完整练习。复习不计分。','Die Sterne zeigen die richtigen Erstantworten der letzten 11er-Runde. Eine alte Bewertung aus sechs Aufgaben bleibt bis zur nächsten vollständigen Runde erhalten. Wiederholungen zählen nicht.')+'<ul id="gv-results" class="gv-results"></ul></article>';
   }
@@ -828,7 +1139,7 @@ export async function boot(legacy){
       '<div class="gv-design-grid">'+practiceModes.map(([mode,icon,de,zh,accent])=>tile('legacy',icon,de,zh,accent,mode)).join('')+
       tile('application','practice','Anwenden','运用动词','syntax')+
       tile('resumeMixed','mixed',mixed.cursor?'Gemischt weiterlernen':'Gemischt lernen','随机学习','verb')+
-      (reviewVerbIds(s).length?tile('reviewJump','repeat','Schwieriges wiederholen','复习薄弱动词','review'):'')+'</div>'+
+      (reviewVerbIds(s).length?tile('reviewJump','repeat','Schwieriges wiederholen','复习薄弱动词','review'):'')+'</div>'+levelsPracticeMarkup(ui)+
       (deferred.length?'<h3>'+words('稍后练习','Zurückgestellte Übungen')+'</h3><div class="gv-actions">'+deferred.map(e=>action('retryExtra',e.g.zh+' · '+(e.kind==='dialogue'?'迷你对话':'辨别动词'),e.g.de+' · '+(e.kind==='dialogue'?'Dialog':'Verben unterscheiden'),'data-extra="'+esc(e.key)+'"')).join('')+'</div>':'')+'</article>';
   }
   function extra(c,fb){
@@ -857,7 +1168,7 @@ export async function boot(legacy){
   function screen(){
     const {cursor:c,feedback}=current(),v=byId.get(c.id);
     if(c.kind==='complete')return '<article class="card">'+title('本轮已完成','Lernrunde beendet')+note('可通过专项练习或动词列表继续。','Weiter über „Gezielt üben“ oder die Verbliste.')+action('home','返回首页','Zur Startseite','',true)+'</article>';
-    const mixedLabel=mixedRoute?'<p class="hint"><span lang="de">Gemischt lernen</span> · <span lang="zh-Hans">随机学习</span></p>':'';
+    const mixedLabel=manual?.dailyReview?note('今日复习：本轮不会改变星级。','Tageswiederholung: Diese Runde verändert keine Sterne.'):mixedRoute?'<p class="hint"><span lang="de">Gemischt lernen</span> · <span lang="zh-Hans">随机学习</span></p>':'';
     const card=()=>cardMarkup(v,exercises.get(v.id),groups.find(g=>g.id===v.group),verbs.indexOf(v)+1,verbs.length,ui,!!manual,includeAlternates);
     if(c.kind==='card')return mixedLabel+card();
     if(roundModes.has(c.kind)){
@@ -870,13 +1181,14 @@ export async function boot(legacy){
       const transform=transformState(v,r);
       const bonus=(!r.plus||activeRoundBonus===transformKey(r))?satzumbauMarkup(transform,ui,!!manual):null;
       if(r.plus&&item.kind==='done'&&!bonus)return mixedLabel+elevenResultMarkup(v,item,ui,!!manual,
-        !!transform&&transform.status!=='finished'&&transform.status!=='skipped');
+        !!transform&&transform.status!=='finished'&&transform.status!=='skipped')+
+        (levelState().verbs[v.id]?.l1&&dailyIndex<0?'<div class="gv-actions">'+action('levelFromL1','查看此动词的学习级别','Zu den Leveln dieses Verbs','',true)+'</div>':'');
       return mixedLabel+(bonus||roundMarkup(v,item,r,ui,!!manual));
     }
     return extra(c,feedback);
   }
   function render(focus){
-    clearExerciseMedia();nav();
+    levelRendered=null;clearExerciseMedia();nav();
     document.body.setAttribute('data-verben-view',view);
     document.body.classList.toggle('course-verb-grammar',view==='legacy'&&(/^(grammar|practice|depth)/).test(exerciseView??''));
     mount.setAttribute('data-verb-accent',view==='legacy'?
@@ -885,7 +1197,7 @@ export async function boot(legacy){
     if(view==='insight'){
       const v=byId.get(coaching?.verbId);
       mount.innerHTML=coachingMarkup(coaching,v,coachedQuestion(),ui)+
-        '<div class="gv-actions">'+action('insightBack','返回学习进度','Zurück zum Fortschritt')+'</div>';
+        '<div class="gv-actions">'+action('insightBack',...(coaching?.origin==='levelMenu'?['返回动词菜单','Zum Verbmenü']:['返回学习进度','Zurück zum Fortschritt']))+'</div>';
       translations(mount,legacy.zh());
       if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
       return;
@@ -894,7 +1206,8 @@ export async function boot(legacy){
       if(exerciseView?.startsWith('depth:')){
         const t=grammarById.get(exerciseView.slice(6));
         if(t){legacy.open('grammar');if(focus)scrollToTop();renderLesson(mount,t,grammarSessions,{onBack:backToGrammar,onZh:refreshGrammarZh,focus,
-          newSessionId:newInsightRoundId,onObjective:(topic,prior,result)=>insights.recordGrammar(topic,prior,result)});return;}
+          newSessionId:newInsightRoundId,onObjective:(topic,prior,result)=>insights.recordGrammar(topic,prior,result),
+          related:grammarLinks,text:grammarText,exampleAudio:grammarExampleAudio,playRecording:playGrammar,stopRecording:legacy.stop,allowed:grammarAllowed});return;}
         exerciseView='grammar';
       }
       if(exerciseView==='practice' || exerciseView?.startsWith('grammar:')){
@@ -908,10 +1221,30 @@ export async function boot(legacy){
       legacy.open(exerciseView==='practice-v17'?'practice':exerciseView);
       if(exerciseView==='grammar'){
         appendRules(mount,id=>{grammarFocus=id;rh.replace(snapshot());exerciseView='grammar:'+id;go('legacy',true);});
-        const entries=enhanceRules(mount,newGrammar,{open:openDepth,onZh:refreshGrammarZh,restoreId:focus?grammarFocus:null});
+        const entries=enhanceRules(mount,newGrammar,{open:openDepth,onZh:refreshGrammarZh,restoreId:focus?grammarFocus:null,related:grammarLinks,text:grammarText,exampleAudio:grammarExampleAudio});
         mountGrammarSearch(entries,{value:grammarQuery,onQuery:value=>{grammarQuery=value;rh.replace(snapshot());}});
       }
       if(focus){mount.querySelector('h2')?.setAttribute('tabindex','-1');mount.querySelector('h2')?.focus();scrollToTop();}return;
+    }
+    if(levelViews.has(view)){
+      const id=levelVerb, verb=byId.get(id);
+      if(view==='levelDay')mount.innerHTML=dayMarkup();
+      else if(view==='levelMenu'&&verb&&levelState().verbs[id]?.l1){
+        mount.innerHTML=verbLevelMenu({verb,progress:levelState(),bank:levelBank,l1Mistakes:!!levelL1Mistake(id),performance:verbPerformance(s,id,mixed.scores),loading:levelLoad==='loading',failed:levelLoad==='failed'},ui);
+        if(levelUnsaved)mount.insertAdjacentHTML('beforeend',note('未能保存新的学习轮次。','Die neue Runde konnte nicht gespeichert werden.'));
+      }else if(view==='levelResult'&&verb&&levelResult?.id===id)mount.innerHTML=levelResultMarkup({verb,...levelResult,daily:dailyIndex>=0},ui);
+      else {
+        const round=activeLevelRound(), task=levelTask(round);
+        if(view==='levelSession'&&verb&&round&&task){
+          levelRendered=round;
+          mount.innerHTML=levelTaskMarkup({verb,round,task,unsaved:levelUnsaved},ui);
+        }
+        else mount.innerHTML='<article class="card">'+title('练习暂不可用','Runde gerade nicht verfügbar')+
+          (levelLoad==='loading'?note('正在加载练习。','Aufgaben werden geladen.'):action('levelMenuPause','返回动词菜单','Zum Verbmenü'))+'</article>';
+      }
+      translations(mount,legacy.zh());
+      if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
+      return;
     }
     if(view==='application'||view==='applicationSession'){
       const active=applicationRecord(),last=applicationSessions.get(applicationLast);
@@ -924,10 +1257,10 @@ export async function boot(legacy){
       if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
       return;
     }
-    mount.innerHTML=view==='home'?home():view==='overview'?overview():view==='practice'?practice():view==='progress'?progressMarkup(counts())+progressInsightsMarkup(insightSummary(),byId,newGrammar):screen();
+    mount.innerHTML=view==='home'?home():view==='overview'?overview():view==='practice'?practice():view==='progress'?progressMarkup(counts())+levelsProgressMarkup(verbs,levelState(),ui)+progressInsightsMarkup(insightSummary(),byId,newGrammar):screen();
     if(view==='overview'){
-      for(const [id,k,type] of [['gv-query','query','input'],['gv-group','group','change'],['gv-progress','progress','change'],['gv-grammar','grammar','change']]){
-        mount.querySelector('#'+id).addEventListener(type,e=>{query[k]=e.target.value;
+      for(const [id,k,type] of [['gv-query','query','input'],['gv-group','group','change'],['gv-progress','progress','change'],['gv-grammar','grammar','change'],['gv-level-filter','level','change']]){
+        mount.querySelector('#'+id).addEventListener(type,e=>{query[k]=e.target.value;if(k==='level'&&liveLevelFilter(query.level))void fetchLevels();
           mount.querySelector('.gv-design-overview')?.setAttribute('data-verb-accent',query.progress==='review'?'review':'vocab');
           overviewRows();rh.replace(snapshot());});
       }
@@ -950,17 +1283,21 @@ export async function boot(legacy){
   window.addEventListener('pageshow',e=>{if(e.persisted)refreshImportedProgress();});
   const previous=rh.current();
   const linked=resolveCourseEntry(window.location.search,byId,grammarById);
-  if(restorableCourseRoute(previous,{epoch,verbs:byId,grammar:grammarById,guided:s.cursor,mixed:mixed.cursor}))restore(previous);
+  if(restorableCourseRoute(previous,{epoch,verbs:byId,grammar:grammarById,guided:s.cursor,mixed:mixed.cursor,levels:levelState()}))restore(previous);
   else if(linked?.type==='verb'){
-    // Open a manual round without moving the guided course cursor or scoring anything.
-    // There is no in-app list state in browser history when entering directly.
-    manual={cursor:{kind:'card',id:linked.id},feedback:null,origin:'overview',navDepth:0};
-    lastVerb=linked.id;view='flow';render(true);
+    // Explicit course entry opens the card directly until Level 1 was mastered.
+    if(levelState().verbs[linked.id]?.l1){levelVerb=linked.id;view='levelMenu';void fetchLevels();render(true);}
+    else {
+      manual={cursor:{kind:'card',id:linked.id},feedback:null,origin:'overview',navDepth:0};
+      lastVerb=linked.id;view='flow';render(true);
+    }
   }else if(linked?.type==='grammatik'){
     grammarFocus=linked.id;exerciseView='depth:'+linked.id;view='legacy';render(true);
   }else if(linked?.type==='basics'){
     exerciseView='grammar';view='legacy';render(true);
   }else render(false);
-  rh.init(snapshot());document.querySelector('#jsWarning')?.setAttribute('hidden','');
+  rh.init(snapshot());
+  window.addEventListener('pagehide',stopCourseLevelAudio);
+  document.querySelector('#jsWarning')?.setAttribute('hidden','');
 }
 export const startup=window.A1Legacy&&!document.body.hasAttribute?.('data-exam-blocked')?boot(window.A1Legacy):Promise.resolve();

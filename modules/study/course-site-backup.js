@@ -1,7 +1,6 @@
 import {INSIGHTS_KEY} from '../../verben/modules/verb-insights-store.js';
 import {LEVELS_KEY} from '../../verben/modules/verb-level-store.js';
-import {pilot} from '../../verben/modules/v20-grammar-pilot.js';
-import {more} from '../../verben/modules/v20-grammar-more.js';
+import {grammarTopics} from '../../verben/modules/v20-grammar-registry.js';
 import {CLOCK_PROGRESS_KEY, readClockProgress,validateClockProgress,clockSummary} from './course-clock-progress.js';
 import {createLearningProgress} from './learning-progress-v2.js';
 import {isExamSet} from './exam-attempts.js';
@@ -46,7 +45,7 @@ export async function loadVerbBackupCorpus(read=readReleaseFile){
     practice.verbs[verb.id].round.map(row=>row.answer.toLocaleLowerCase('de-DE')),[]]);
   const original=corpus(base,expansion);
   const {verbs,groups,entries}=extendGoethe(original,meta,batches);
-  return {verbs,groups,grammarTopics:[...pilot,...more],exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
+  return {verbs,groups,grammarTopics,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
 }
 
 function verbTransfer(store, corpusData) {

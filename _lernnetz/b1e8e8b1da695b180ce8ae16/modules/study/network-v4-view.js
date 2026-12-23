@@ -914,6 +914,24 @@ export async function mountNetworkV4(scope){
        {id:'tool:course-clock',kind:'tool',href:'./uhr/',title:['Uhrzeit','时间']}];
      for(const tool of tools)makeLink(add(section,'p'),tool);
    }
+   if(!projection.stepGroup&&(n.kind==='tool'||n.kind==='verb')&&n.id.startsWith('verb:')){
+     const verbId=n.id.slice(5);
+     const lessons=[
+       {id:'personalpronomen',de:'Personalpronomen: ich, mich, mir',zh:'人称代词：第一格、第四格和第三格',
+        verbs:['sehen','fragen','besuchen','helfen','danken','antworten','geben','anmelden']},
+       {id:'trennbare-verben',de:'Trennbare Verben',zh:'可分动词',
+        verbs:['aufstehen','anrufen','anmelden','abholen','einkaufen','ausfüllen','ankommen','abfahren','verstehen','bezahlen','besuchen']}
+     ].filter(topic=>topic.verbs.includes(verbId));
+     if(lessons.length){
+       const section=add(detail,'section');section.dataset.v4RelatedGrammar=verbId;
+       dual(section,'h3',['Passende Grammatik','相关语法']);
+       for(const topic of lessons){
+         const target={id:'grammar:'+topic.id,kind:'grammar',href:'./verben/?grammatik='+encodeURIComponent(topic.id),title:[topic.de,topic.zh]};
+         const grammarLink=makeLink(add(section,'p'),target);
+         if(grammarLink)grammarLink.dataset.grammarTopic=topic.id;
+       }
+     }
+   }
    if(n.progressId){add(detail,'p').id='selected-progress';refreshSelectedProgress();}
    if(n.status&&/propos|unreview|provision|neutral|ungepr|inherited|needs-content-evidence/i.test(n.status)){
      dual(detail,'p',['Zuordnung noch nicht fachlich bestätigt. Der Inhalt bleibt erreichbar.','分类尚未审核；仍可打开此内容。']);
