@@ -286,13 +286,15 @@ function reviewAnswer(panel, entry, result) {
     node('p', Array.isArray(entry.transcript) ? entry.transcript.join('\n') : entry.transcript, 'study-answer')));
 }
 
-export function renderExamReview(page, {set, entries, fingerprint, attempt, key, mediaFig, move}) {
+export function renderExamReview(page, {set, entries, fingerprint, attempt, key, mediaFig, move, dispose, allowed}) {
   const view = node('section', null, 'panel study-area');
   const heading = dual('h2', 'Nachbereitung · ' + set.title, '考试复盘 · ' + set.zh);
   const back = link('Zum Prüfungstraining', '返回考试练习', examRoute(set.id));
   view.append(heading, back);
   const index = key ? entries.findIndex(entry => entry.id === key) : 0;
-  if (!attempt || !setMatches(attempt, entries, fingerprint)) {
+  if (typeof allowed==='function'&&!allowed()) {
+    view.append(examHelpBlocked());
+  } else if (!attempt || (typeof allowed==='function'&&attempt.status!=='completed') || !setMatches(attempt, entries, fingerprint)) {
     view.append(message('Die Nachbereitung ist nach Abgabe eines vollständigen Versuchs verfügbar.', '完成并提交考试后可查看复盘。'));
   } else if (index < 0) {
     view.append(message('Diese Aufgabe gehört nicht zu dieser Nachbereitung.', '本次复盘中没有这道题。'),
@@ -303,6 +305,12 @@ export function renderExamReview(page, {set, entries, fingerprint, attempt, key,
     panel.dataset.examReview = entry.id;
     view.append(dual('p', 'Aufgabe ' + (index + 1) + ' von ' + entries.length, '第 ' + (index + 1) + ' / ' + entries.length + ' 题'), panel);
     question(panel, entry, mediaFig);
+    // Replay the exact original recording only inside a completed and currently
+    // permitted review. This player neither scores nor unlocks any exercise.
+    if(entry.type==='listen'&&attempt.status==='completed'&&Array.isArray(dispose)&&typeof allowed==='function'&&allowed()){
+      const audio=audioControl(entry.audio,dispose,undefined,{normalOnly:true,allowed});
+      panel.append(audio??message('Dieses Hörbeispiel ist gerade nicht verfügbar.', '暂时无法播放此听力题。'));
+    }
     if (entry.zh) panel.append(dual('p', '', entry.zh, 'study-answer'));
     reviewAnswer(panel, entry, attempt.results[entry.id]);
     taskLinks(panel, set, entry);

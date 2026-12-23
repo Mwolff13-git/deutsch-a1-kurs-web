@@ -38,13 +38,16 @@
       "prompt": "Wann beginnt der Kurs?",
       "options": [
         {
-          "text": "Um 10:30 Uhr."
+          "text": "Um 10:30 Uhr.",
+          "zh": "在10点30分。"
         },
         {
-          "text": "Um 11:00 Uhr."
+          "text": "Um 11:00 Uhr.",
+          "zh": "在11点。"
         },
         {
-          "text": "Um 9:30 Uhr."
+          "text": "Um 9:30 Uhr.",
+          "zh": "在9点30分。"
         }
       ],
       "correct": [
@@ -103,6 +106,10 @@
       "criteria": [
         "Beginn des Films",
         "eine Zeit für das Treffen"
+      ],
+      "criteriaZh": [
+        "电影开始时间",
+        "见面时间"
       ]
     },
     {

@@ -75,13 +75,16 @@
       "prompt": "Was hat die Person für das Hemd bezahlt?",
       "options": [
         {
-          "text": "9 Euro."
+          "text": "9 Euro.",
+          "zh": "9欧元。"
         },
         {
-          "text": "24 Euro."
+          "text": "24 Euro.",
+          "zh": "24欧元。"
         },
         {
-          "text": "33 Euro."
+          "text": "33 Euro.",
+          "zh": "33欧元。"
         }
       ],
       "correct": [

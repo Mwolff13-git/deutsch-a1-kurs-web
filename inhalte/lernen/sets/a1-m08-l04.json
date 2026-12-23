@@ -109,6 +109,11 @@
         "Nennen Sie Ihren Urlaubsort.",
         "Beschreiben Sie das Wetter kurz.",
         "Schreiben Sie eine Aktivität für morgen und einen Gruß."
+      ],
+      "criteriaZh": [
+        "说明您的度假地点。",
+        "简要描述天气。",
+        "写出明天的一项活动和一句问候语。"
       ]
     },
     {

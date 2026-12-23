@@ -38,13 +38,16 @@
       "prompt": "Wohin gehen Sie zur Anmeldung?",
       "options": [
         {
-          "text": "In Raum 7."
+          "text": "In Raum 7.",
+          "zh": "在7号房间。"
         },
         {
-          "text": "In Raum 3."
+          "text": "In Raum 3.",
+          "zh": "在3号房间。"
         },
         {
-          "text": "In Raum 1."
+          "text": "In Raum 1.",
+          "zh": "在1号房间。"
         }
       ],
       "correct": [
@@ -122,12 +125,22 @@
             "D15"
           ],
           "zh": "课程编号"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Vor- und Familiennamen richtig eintragen",
         "Kursnummer eintragen",
         "Um Anmeldung bitten"
+      ],
+      "criteriaZh": [
+        "正确填写名和姓",
+        "填写课程编号",
+        "请求报名"
       ]
     },
     {

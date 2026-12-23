@@ -11,13 +11,16 @@
       "prompt": "Sie möchten zeichnen. Wann gehen Sie hin?",
       "options": [
         {
-          "text": "Am Mittwoch."
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
         },
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Am Dienstag."
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
         }
       ],
       "correct": [
@@ -107,6 +110,11 @@
         "Sich vorstellen",
         "Zwei Hobbys nennen",
         "Freie Zeit nennen"
+      ],
+      "criteriaZh": [
+        "自我介绍",
+        "说出两项爱好",
+        "说明空闲时间"
       ]
     },
     {
@@ -180,13 +188,16 @@
       "prompt": "Wann können Sie Bilder malen?",
       "options": [
         {
-          "text": "Mittwoch."
+          "text": "Mittwoch.",
+          "zh": "星期三。"
         },
         {
-          "text": "Donnerstag."
+          "text": "Donnerstag.",
+          "zh": "星期四。"
         },
         {
-          "text": "Samstag."
+          "text": "Samstag.",
+          "zh": "星期六。"
         }
       ],
       "correct": [

@@ -1,0 +1,301 @@
+{
+  "id": "a1-m09-l04",
+  "title": "Einen Kurs buchen",
+  "zh": "报名上课",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m09-l04-read",
+      "type": "choice",
+      "prompt": "Sie haben nur abends Zeit. Welcher Kurs passt?",
+      "options": [
+        {
+          "text": "D11 für 48 Euro."
+        },
+        {
+          "text": "D12 für 48 Euro."
+        },
+        {
+          "text": "D12 für 60 Euro."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m09-l04-read",
+      "skill": "read",
+      "passage": "Deutsch A1 • D11: Mo und Mi, 9–11 Uhr, 48 Euro • D12: Di und Do, 18–20 Uhr, 60 Euro • Anmeldung im Büro.",
+      "feedback": {
+        "de": "Der Kurs D12 kostet 60 Euro und findet abends von 18 bis 20 Uhr statt.",
+        "zh": "D12 是十八点到二十点上课，价格为六十欧元。"
+      }
+    },
+    {
+      "id": "m09-l04-listen",
+      "type": "listen",
+      "prompt": "Wohin gehen Sie zur Anmeldung?",
+      "options": [
+        {
+          "text": "In Raum 7.",
+          "zh": "在7号房间。"
+        },
+        {
+          "text": "In Raum 3.",
+          "zh": "在3号房间。"
+        },
+        {
+          "text": "In Raum 1.",
+          "zh": "在1号房间。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/044549f0529c090b426bbbe8f05d8289ca94ce4d3c76dd02413a5f1690082385.wav",
+        "slow": "medien/lernen/6ad6706ec0237c47e7e2dc4d70ac3c88a2d5a7d29a717d486a6c4b8b8706edcb.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m09-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Anmeldung ist in Raum drei. In Raum sieben beginnt später der Kurs.",
+        "zh": "登记在三号房间，七号房间稍后才上课。"
+      },
+      "transcript": [
+        "Willkommen in der Sprachschule Nord. Die Anmeldung für den Abendkurs ist heute in Raum drei. Der Unterricht ist später in Raum sieben."
+      ]
+    },
+    {
+      "id": "m09-l04-review",
+      "type": "choice",
+      "prompt": "Welches Wort passt?",
+      "options": [
+        {
+          "text": "Kostenlos."
+        },
+        {
+          "text": "Spät."
+        },
+        {
+          "text": "Besetzt."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m09-l04-review",
+      "skill": "read",
+      "passage": "Ein Kurs kostet nichts.",
+      "feedback": {
+        "de": "„Kostenlos“ bedeutet, dass du nichts bezahlen musst.",
+        "zh": "kostenlos 表示免费。"
+      }
+    },
+    {
+      "id": "m09-l04-write",
+      "type": "self",
+      "prompt": "Melden Sie Pia Kern für den Kurs D15 an. Schreiben Sie auch eine kurze Nachricht an das Kursbüro.",
+      "solution": "Guten Tag, mein Name ist Pia Kern. Ich möchte mich für den Kurs D15 anmelden. Vielen Dank!",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m09-l04-write",
+      "skill": "write",
+      "passage": "Anmeldung für Pia Kern. Sie wählt den Kurs D15.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Pia"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Familienname",
+          "answers": [
+            "Kern"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Kursnummer",
+          "answers": [
+            "D15"
+          ],
+          "zh": "课程编号"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
+        }
+      ],
+      "criteria": [
+        "Vor- und Familiennamen richtig eintragen",
+        "Kursnummer eintragen",
+        "Um Anmeldung bitten"
+      ],
+      "criteriaZh": [
+        "正确填写名和姓",
+        "填写课程编号",
+        "请求报名"
+      ]
+    },
+    {
+      "id": "m09-l04-lh1",
+      "type": "listen",
+      "prompt": "Wo ist die Anmeldung?",
+      "options": [
+        {
+          "text": "In Raum 5."
+        },
+        {
+          "text": "Draußen."
+        },
+        {
+          "text": "In Raum 3."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/4c1065b84a30ab5afab8dec95d8ad4514482ce3312a662f3c749ddbf08732739.wav",
+        "slow": "medien/lernen/33762b591d28a412239ffa565713f8a97a60b38e6cdafd866b7f8c3a9bee9fe8.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：In Raum 3. 请对照听力原文。"
+      },
+      "transcript": [
+        "Die Kursanmeldung ist heute im Raum drei. Die Zahlstelle ist in Raum fünf. Die Beratung machen wir draußen."
+      ]
+    },
+    {
+      "id": "m09-l04-lh2",
+      "type": "listen",
+      "prompt": "Wo ist die Anmeldung?",
+      "options": [
+        {
+          "text": "In Raum 12."
+        },
+        {
+          "text": "Ins Café."
+        },
+        {
+          "text": "In Raum 20."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/153020ea15f60ad8ab77473b9dc392d1f0d5c298b29fb10d53326c72c3db2d00.wav",
+        "slow": "medien/lernen/75972b4685cd28a111d22a7aa858010a1f8eec7ccd1ba80fd1a2060044413659.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：In Raum 12. 请对照听力原文。"
+      },
+      "transcript": [
+        "Für die Anmeldung gehen Sie bitte in den ersten Stock, Raum zwölf. Im Erdgeschoss ist nur das Café."
+      ]
+    },
+    {
+      "id": "m09-l04-lr2",
+      "type": "choice",
+      "prompt": "Sie können erst nach der Arbeit um 17 Uhr. Welcher Kurs passt?",
+      "options": [
+        {
+          "text": "Kurs B."
+        },
+        {
+          "text": "Kurs C."
+        },
+        {
+          "text": "Kurs A."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m09-l04-lr2",
+      "skill": "read",
+      "passage": "Kurs A: Dienstag 9–11 Uhr. Kurs B: Dienstag 13–15 Uhr. Kurs C: Donnerstag 18–20 Uhr.",
+      "feedback": {
+        "zh": "正确答案：Kurs C. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m09-l04-review-write-1",
+      "type": "self",
+      "prompt": "Emi Berger meldet sich für den Kurs A23 an.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m09-l04-review-write-1",
+      "skill": "write",
+      "passage": "Emi Berger meldet sich für den Kurs A23 an.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Emi"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Familienname",
+          "answers": [
+            "Berger"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Kursnummer",
+          "answers": [
+            "A23"
+          ],
+          "zh": "课程编号"
+        }
+      ]
+    },
+    {
+      "id": "m09-l04-review-write-2",
+      "type": "self",
+      "prompt": "Leon Blum möchte sich für den Kurs B18 anmelden.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m09-l04-review-write-2",
+      "skill": "write",
+      "passage": "Leon Blum möchte sich für den Kurs B18 anmelden.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Leon"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Familienname",
+          "answers": [
+            "Blum"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Kursnummer",
+          "answers": [
+            "B18"
+          ],
+          "zh": "课程编号"
+        }
+      ]
+    }
+  ]
+}

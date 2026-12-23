@@ -32,6 +32,11 @@ test('release snapshots are reproducible and advance together when content chang
     ['faehigkeiten-baum.html', page('study.css', 'modules/study/app.js')],
     ['verben/index.html', page('modules/verb.css', 'modules/verb.js').replace('</head>',
       '<link rel="stylesheet" href="../study.css"></head>')],
+    ['uhr/index.html',page('styles.css','modules/clock.js')],
+    ['uhr/styles.css','body {}'],
+    ['uhr/modules/clock.js','export const clock=true;'],
+    ['uhr/inhalte/module.json','{}'],
+    ['uhr/medien/manifest.json','{}'],
     ['study.css', 'body {}'],
     ['modules/study/app.js', "import {dep} from './dep.js?v=first';"],
     ['modules/study/dep.js', 'export const dep = 1;'],
@@ -73,7 +78,7 @@ test('release snapshots are reproducible and advance together when content chang
   assert.deepEqual(await versions(), [first, second].sort());
   assert.equal(await read(`_lernnetz/${first}/inhalte/lernen/sets/zug.json`), '{"id":"zug"}');
   assert.equal(await read(`_lernnetz/${second}/inhalte/lernen/sets/zug.json`), '{"id":"zug","title":"Zug fahren"}');
-  for (const file of ['index.html', 'faehigkeiten-baum.html', 'verben/index.html']) {
+  for (const file of ['index.html', 'faehigkeiten-baum.html', 'verben/index.html','uhr/index.html']) {
     const html = await read(file);
     assert.match(html, new RegExp(`_lernnetz/${second}/`));
     assert.match(html, new RegExp(`void loadRelease\\('${second}'`));

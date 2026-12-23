@@ -111,7 +111,11 @@
       "options": [
         {
           "text": "Seite 60.",
-          "zh": "第 60 页。"
+          "zh": "第 60 页。",
+          "feedback": {
+            "de": "Die Seite für die Hausaufgabe ist nicht die Seite, die jetzt geöffnet wird.",
+            "zh": "家庭作业的页码不同于现在要打开的页码。"
+          }
         },
         {
           "text": "Seite 16.",
@@ -119,7 +123,11 @@
         },
         {
           "text": "Seite 6.",
-          "zh": "第 6 页。"
+          "zh": "第 6 页。",
+          "feedback": {
+            "de": "Achte auf den Unterschied zwischen „sechs“ und „sechzehn“.",
+            "zh": "注意“sechs（六）”和“sechzehn（十六）”的区别。"
+          }
         }
       ],
       "correct": [

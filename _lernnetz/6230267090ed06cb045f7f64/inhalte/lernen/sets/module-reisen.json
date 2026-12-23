@@ -1,0 +1,184 @@
+{
+  "id": "module-reisen",
+  "title": "Reisen und Übernachten",
+  "zh": "旅行与住宿",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "reisen-word-1",
+      "type": "card",
+      "prompt": "das Zimmer",
+      "zh": "房间",
+      "words": [
+        {
+          "text": "das Zimmer",
+          "zh": "房间",
+          "ipa": "ˈt͡sɪmɐ"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich habe ein Zimmer reserviert."
+    },
+    {
+      "id": "reisen-word-2",
+      "type": "card",
+      "prompt": "die Nacht",
+      "zh": "夜；晚",
+      "words": [
+        {
+          "text": "die Nacht",
+          "zh": "夜；晚",
+          "ipa": "naxt"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich bleibe zwei Nächte."
+    },
+    {
+      "id": "reisen-word-3",
+      "type": "card",
+      "prompt": "die Rezeption",
+      "zh": "前台",
+      "words": [
+        {
+          "text": "die Rezeption",
+          "zh": "前台",
+          "ipa": "ʁet͡sɛpˈt͡si̯oːn"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Die Rezeption ist im Erdgeschoss."
+    },
+    {
+      "id": "reisen-word-4",
+      "type": "card",
+      "prompt": "das Frühstück",
+      "zh": "早餐",
+      "words": [
+        {
+          "text": "das Frühstück",
+          "zh": "早餐",
+          "ipa": "ˈfʁyːʃtʏk"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Das Frühstück beginnt um sieben."
+    },
+    {
+      "id": "reisen-frame",
+      "type": "choice",
+      "prompt": "Du schläfst Freitag und Samstag im Hotel. Am Sonntag fährst du nach Hause.",
+      "zh": "你周五和周六晚上住酒店，周日回家。",
+      "options": [
+        {
+          "text": "eine"
+        },
+        {
+          "text": "drei"
+        },
+        {
+          "text": "zwei"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "reisen-frame",
+      "skill": "write",
+      "passage": "Ich bleibe ___ Nächte.",
+      "feedback": {
+        "de": "Freitagnacht und Samstagnacht sind zwei Nächte, auch wenn die Reise drei Kalendertage dauert.",
+        "zh": "周五和周六各住一晚，所以是两晚。"
+      }
+    },
+    {
+      "id": "reisen-read",
+      "type": "choice",
+      "prompt": "Bis wann muss man am Abreisetag den Schlüssel abgeben?",
+      "zh": "离店当天最晚几点交钥匙？",
+      "options": [
+        {
+          "text": "Bis 10 Uhr.",
+          "zh": "到10点。"
+        },
+        {
+          "text": "Bis 11 Uhr.",
+          "zh": "到11点。"
+        },
+        {
+          "text": "Bis 15 Uhr.",
+          "zh": "到15点。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-read",
+      "sourceId": "reisen-read",
+      "skill": "read",
+      "passage": "Hotel am See: Zimmer ab 15 Uhr. Frühstück von 7 bis 10 Uhr. Bitte geben Sie den Schlüssel am Abreisetag bis 11 Uhr ab.",
+      "feedback": {
+        "de": "Für die Schlüsselabgabe steht „bis 11 Uhr“. 10 Uhr ist das Ende der Frühstückszeit.",
+        "zh": "离店当天最晚 11 点交钥匙；10 点是早餐结束时间。"
+      }
+    },
+    {
+      "id": "reisen-write",
+      "type": "self",
+      "prompt": "Frag schriftlich nach einem Zimmer für eine Person und zwei Nächte.",
+      "zh": "写信问有没有住两晚的单人房。",
+      "solution": "Haben Sie für zwei Nächte ein Zimmer für eine Person frei?",
+      "sourceType": "module-write",
+      "examples": [
+        "Haben Sie für zwei Nächte ein Zimmer für eine Person frei?",
+        "Ich suche ein Einzelzimmer für zwei Nächte. Haben Sie noch ein Zimmer frei?"
+      ],
+      "criteriaZh": [
+        "询问单人住宿",
+        "写了两晚"
+      ],
+      "sourceId": "reisen-write",
+      "skill": "write",
+      "criteria": [
+        "Zimmer für eine Person angefragt",
+        "Zwei Nächte genannt"
+      ]
+    },
+    {
+      "id": "reisen-hear",
+      "type": "listen",
+      "prompt": "Welche Nummer hat das neue Zimmer?",
+      "zh": "换的新房间是几号？",
+      "options": [
+        {
+          "text": "205."
+        },
+        {
+          "text": "250."
+        },
+        {
+          "text": "502."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/3bfb1da5c82f693387533229ec06aa98b488599d6fb548c7696c9f77733b3074.wav",
+        "slow": "medien/lernen/de2d3893362a924a37377c77311d7805239eff8f657b05b8f131176feffae37e.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-r02",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Zwei null fünf“ bedeutet 205. „Im zweiten Stock“ nennt die Etage, nicht die Zimmernummer.",
+        "zh": "「二、零、五」是 205 号；后面说的是楼层，不是房间号。"
+      },
+      "transcript": [
+        "Guten Abend. Ihr Zimmer ist leider noch nicht fertig. Sie bekommen ein anderes Zimmer: Nummer zwei null fünf, im zweiten Stock."
+      ]
+    }
+  ]
+}

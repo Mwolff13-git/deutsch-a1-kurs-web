@@ -1,0 +1,207 @@
+{
+  "id": "a1-m12-l02",
+  "title": "Schilder und Anzeigen lesen",
+  "zh": "读标牌和广告",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m12-l02-read",
+      "type": "choice",
+      "prompt": "Sie möchten am Samstag ein Fahrrad kaufen. Welche Anzeige passt?",
+      "options": [
+        {
+          "text": "Nur Anzeige B."
+        },
+        {
+          "text": "Beide Anzeigen."
+        },
+        {
+          "text": "Nur Anzeige A."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m12-l02-read",
+      "skill": "read",
+      "passage": "Anzeige A: Fahrradmarkt im Hof, Samstag 9–13 Uhr. Räder für Kinder und Erwachsene. • Anzeige B: Werkstatt West, Samstag 10–14 Uhr. Wir reparieren Ihr Fahrrad. Kein Verkauf.",
+      "feedback": {
+        "de": "Auf dem Markt in Anzeige A werden Räder verkauft. Anzeige B bietet nur Reparaturen an.",
+        "zh": "A 是卖自行车的集市。B 是维修店，Kein Verkauf 表示不销售。"
+      }
+    },
+    {
+      "id": "m12-l02-listen",
+      "type": "listen",
+      "prompt": "Was möchte die Person auf dem Markt machen?",
+      "options": [
+        {
+          "text": "Ein Rad verkaufen."
+        },
+        {
+          "text": "Ein Rad für ihr Kind kaufen."
+        },
+        {
+          "text": "Ein Rad reparieren."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/3c4a6301d053d12b3029f2918bd7f36eb10d82f67fd7d66a5ad4f41152e494e1.wav",
+        "slow": "medien/lernen/4959840b750aa1202132ef577b652d515a60c7d3565ee20cd8c5c54a561be526.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m12-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Sie sucht ein kleines Fahrrad für ihre Tochter. Sie will eines kaufen.",
+        "zh": "她说自己要给女儿找一辆小自行车，而不是去卖车。"
+      },
+      "transcript": [
+        "Ist der Fahrradmarkt auch am Sonntag geöffnet?",
+        "Nein, nur am Samstag. Willst du ein Rad verkaufen?",
+        "Nein. Ich suche ein kleines Rad für meine Tochter."
+      ]
+    },
+    {
+      "id": "m12-l02-review",
+      "type": "choice",
+      "prompt": "Wann ist das Tor geschlossen?",
+      "options": [
+        {
+          "text": "Am Montag."
+        },
+        {
+          "text": "Am Dienstag."
+        },
+        {
+          "text": "Am Samstag."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m12-l02-review",
+      "skill": "read",
+      "passage": "Schild am Tor: Täglich außer montags geöffnet.",
+      "feedback": {
+        "de": "„Außer montags“ bedeutet, dass Montag der einzige Tag ist, an dem das Tor geschlossen ist.",
+        "zh": "außer montags 表示星期一例外，其他日子都开放。"
+      }
+    },
+    {
+      "id": "m12-l02-write",
+      "type": "self",
+      "prompt": "Sie haben ein Kinderfahrrad zu verkaufen. Schreiben Sie eine kurze Anzeige mit Preis und Abholzeit.",
+      "solution": "Ich verkaufe ein blaues Kinderfahrrad für 35 Euro. Sie können es am Samstag ab 15 Uhr abholen. Schreiben Sie mir bitte.",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m12-l02-write",
+      "skill": "write",
+      "criteria": [
+        "Fahrrad beschreiben",
+        "Preis nennen",
+        "Abholzeit nennen"
+      ],
+      "criteriaZh": [
+        "描述自行车",
+        "说明价格",
+        "说明取货时间"
+      ]
+    },
+    {
+      "id": "m12-l02-lh1",
+      "type": "listen",
+      "prompt": "Was möchte die Person auf dem Markt tun?",
+      "options": [
+        {
+          "text": "Ein Buch kaufen."
+        },
+        {
+          "text": "Eine CD kaufen."
+        },
+        {
+          "text": "Ein Buch verkaufen."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/93725aab2291612e3dfc4b54d0f6b97b3661af99343e11e6860c4c8d432067eb.wav",
+        "slow": "medien/lernen/0fcc709eef3c376cf2afe8a40d38c1b1a7a06dc9c3b3cb626f37e80ad319daef.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m12-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Ein Buch kaufen. 请对照听力原文。"
+      },
+      "transcript": [
+        "Hallo, gibt es hier gebrauchte Bücher? Ich suche ein Buch für meine Mutter. CDs brauche ich heute nicht."
+      ]
+    },
+    {
+      "id": "m12-l02-lh2",
+      "type": "listen",
+      "prompt": "Was möchte die Person auf dem Markt tun?",
+      "options": [
+        {
+          "text": "Einen Tisch kaufen."
+        },
+        {
+          "text": "Zwei Stühle verkaufen."
+        },
+        {
+          "text": "Zwei Stühle kaufen."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/05d840838c14472e18dc064f86b89383366f60aa4f787f9d7529c22f1d2cb0fc.wav",
+        "slow": "medien/lernen/299463c520a829a4cc0fbe24eff985943ac8f48af8a73979c9464a1e24c2c6ae.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m12-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Zwei Stühle verkaufen. 请对照听力原文。"
+      },
+      "transcript": [
+        "Guten Tag, ich habe zwei alte Stühle zu Hause. Kann ich sie hier am Samstag verkaufen?"
+      ]
+    },
+    {
+      "id": "m12-l02-lr2",
+      "type": "choice",
+      "prompt": "Sie möchten Samstag ein Fahrrad kaufen. Was passt?",
+      "options": [
+        {
+          "text": "Anzeige B."
+        },
+        {
+          "text": "Anzeige C."
+        },
+        {
+          "text": "Anzeige A."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m12-l02-lr2",
+      "skill": "read",
+      "passage": "Anzeige A: Fahrrad, 30 Euro, Abholung Samstag. Anzeige B: Fahrrad, 20 Euro, nur Montag. Anzeige C: Tisch, 15 Euro, Samstag.",
+      "feedback": {
+        "zh": "正确答案：Anzeige A. 请对照阅读材料。"
+      }
+    }
+  ]
+}

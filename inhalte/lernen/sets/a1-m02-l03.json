@@ -11,13 +11,16 @@
       "prompt": "Sie möchten am Nachmittag zur Anmeldung kommen. Wann geht das?",
       "options": [
         {
-          "text": "Mittwoch um 15 Uhr."
+          "text": "Mittwoch um 15 Uhr.",
+          "zh": "星期三 15点。"
         },
         {
-          "text": "Freitag um 14 Uhr."
+          "text": "Freitag um 14 Uhr.",
+          "zh": "星期五 14点。"
         },
         {
-          "text": "Dienstag um 16 Uhr."
+          "text": "Dienstag um 16 Uhr.",
+          "zh": "星期二 16点。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Welche Uhrzeit bietet die Praxis an?",
       "options": [
         {
-          "text": "Dienstag um 11 Uhr."
+          "text": "Dienstag um 11 Uhr.",
+          "zh": "星期二 11点。"
         },
         {
-          "text": "Dienstag um 9 Uhr."
+          "text": "Dienstag um 9 Uhr.",
+          "zh": "星期二 9点。"
         },
         {
-          "text": "Donnerstag um 11 Uhr."
+          "text": "Donnerstag um 11 Uhr.",
+          "zh": "星期四 11点。"
         }
       ],
       "correct": [
@@ -104,6 +110,11 @@
         "sich bedanken",
         "Dienstag und 11 Uhr bestätigen",
         "nach den nötigen Sachen fragen"
+      ],
+      "criteriaZh": [
+        "表示感谢",
+        "确认星期二十一点",
+        "询问需要带什么"
       ]
     },
     {
@@ -176,13 +187,16 @@
       "prompt": "Sie können nur am Nachmittag. Welcher Tag passt?",
       "options": [
         {
-          "text": "Montag."
+          "text": "Montag.",
+          "zh": "星期一。"
         },
         {
-          "text": "Donnerstag."
+          "text": "Donnerstag.",
+          "zh": "星期四。"
         },
         {
-          "text": "Mittwoch."
+          "text": "Mittwoch.",
+          "zh": "星期三。"
         }
       ],
       "correct": [

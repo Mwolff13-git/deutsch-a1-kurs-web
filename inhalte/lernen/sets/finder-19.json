@@ -11,13 +11,16 @@
       "prompt": "An welchem Tag öffnet die Werkstatt wieder?",
       "options": [
         {
-          "text": "Am Dienstag."
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
         },
         {
-          "text": "Am Mittwoch."
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
         },
         {
-          "text": "Am Donnerstag."
+          "text": "Am Donnerstag.",
+          "zh": "星期四。"
         }
       ],
       "correct": [
@@ -40,13 +43,16 @@
       "prompt": "Wie viel kostet die Reparatur?",
       "options": [
         {
-          "text": "15 Euro."
+          "text": "15 Euro.",
+          "zh": "15欧元。"
         },
         {
-          "text": "30 Euro."
+          "text": "30 Euro.",
+          "zh": "30欧元。"
         },
         {
-          "text": "50 Euro."
+          "text": "50 Euro.",
+          "zh": "50欧元。"
         }
       ],
       "correct": [

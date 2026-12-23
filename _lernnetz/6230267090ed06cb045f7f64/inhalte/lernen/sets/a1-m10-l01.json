@@ -1,0 +1,323 @@
+{
+  "id": "a1-m10-l01",
+  "title": "Am Postschalter",
+  "zh": "在邮局柜台",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m10-l01-read",
+      "type": "choice",
+      "prompt": "Ab wann können Sie das Paket bekommen?",
+      "options": [
+        {
+          "text": "Ab Montag."
+        },
+        {
+          "text": "Ab Dienstag."
+        },
+        {
+          "text": "Ab Mittwoch."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m10-l01-read",
+      "skill": "read",
+      "passage": "Abholkarte: Ihr Paket ist in der Post am Ring 6. Ab Mittwoch können Sie es dort abholen. Bitte bringen Sie diese Karte und Ihren Ausweis mit.",
+      "feedback": {
+        "de": "„Ab Mittwoch“ heißt, dass du das Paket am Mittwoch oder später abholen kannst.",
+        "zh": "Ab Mittwoch 表示从星期三起可以取件。"
+      }
+    },
+    {
+      "id": "m10-l01-listen",
+      "type": "listen",
+      "prompt": "Wohin geht das Paket?",
+      "options": [
+        {
+          "text": "Nach Bonn."
+        },
+        {
+          "text": "Nach Berlin."
+        },
+        {
+          "text": "Nach Bern."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/19ee1438696bcc2feab529a4c94308b09f005379ac01d7a6c16ae890af623f6a.wav",
+        "slow": "medien/lernen/1fb55d5f987b02628c33dbf0c663a753f7d4e26658b369ea4956a5f8cc8c05b8.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m10-l01-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Das Paket geht nach Bonn. Berlin ist die Adresse des Absenders.",
+        "zh": "寄件人说 nach Bonn，柏林是他自己的地址。"
+      },
+      "transcript": [
+        "Guten Tag, ich möchte dieses Paket schicken.",
+        "Gern. Nach Berlin?",
+        "Nein, nach Bonn. Berlin ist meine Adresse.",
+        "Gut. Das macht fünf Euro."
+      ]
+    },
+    {
+      "id": "m10-l01-review",
+      "type": "choice",
+      "prompt": "Wer ist die Empfängerin?",
+      "options": [
+        {
+          "text": "Die Frau am Schalter."
+        },
+        {
+          "text": "Die Schwester."
+        },
+        {
+          "text": "Die Frau, die schreibt."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m10-l01-review",
+      "skill": "read",
+      "passage": "Eine Frau schickt ihrer Schwester einen Brief.",
+      "feedback": {
+        "de": "Die Empfängerin ist die Person, die den Brief bekommt. Hier ist es die Schwester.",
+        "zh": "收信的是妹妹或姐姐，所以她是 die Empfängerin。"
+      }
+    },
+    {
+      "id": "m10-l01-write",
+      "type": "self",
+      "prompt": "Beschriften Sie ein Paket an Tom Kern in Bonn. Er wohnt im Waldweg 5, 53111 Bonn. Schreiben Sie Tom kurz, dass das Paket kommt.",
+      "solution": "Hallo Tom, ich schicke dir heute ein Paket. Es geht an deine Adresse in Bonn. Liebe Grüße!",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m10-l01-write",
+      "skill": "write",
+      "passage": "Das Paket geht an Tom Kern, Waldweg 5, 53111 Bonn.",
+      "fields": [
+        {
+          "label": "Empfänger",
+          "answers": [
+            "Tom Kern"
+          ],
+          "zh": "收件人"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Waldweg 5"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Postleitzahl",
+          "answers": [
+            "53111"
+          ],
+          "zh": "邮政编码"
+        },
+        {
+          "label": "Ort",
+          "answers": [
+            "Bonn"
+          ],
+          "zh": "城市或镇名"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
+        }
+      ],
+      "criteria": [
+        "Empfänger eintragen",
+        "Straße, Postleitzahl und Ort eintragen",
+        "Paket ankündigen"
+      ],
+      "criteriaZh": [
+        "填写收件人",
+        "填写街道、邮编和城市",
+        "告知包裹即将寄出"
+      ]
+    },
+    {
+      "id": "m10-l01-lh1",
+      "type": "listen",
+      "prompt": "Wohin geht das Paket?",
+      "options": [
+        {
+          "text": "Nach Weimar."
+        },
+        {
+          "text": "Nach Dresden."
+        },
+        {
+          "text": "Nach Berlin."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/e523638fc4aba78a7d05f58d792081a16d83ce9f62885770511714f3ba2f63d8.wav",
+        "slow": "medien/lernen/2783d3e81d7198bbc091c0b7810135f0b212d683eec2da0c0b0e5dfa9134f42b.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m10-l01-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Nach Weimar. 请对照听力原文。"
+      },
+      "transcript": [
+        "Guten Tag, ich möchte das Paket nach Weimar schicken. Der Brief ist für Dresden.",
+        "Also das Paket nach Weimar."
+      ]
+    },
+    {
+      "id": "m10-l01-lh2",
+      "type": "listen",
+      "prompt": "Wohin geht das Paket?",
+      "options": [
+        {
+          "text": "Nach Aachen."
+        },
+        {
+          "text": "Nach Köln."
+        },
+        {
+          "text": "Nach Bonn."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/424258de5fe159d11a8d81de56ade96722ce433e97db839f92a6c94cac12c3be.wav",
+        "slow": "medien/lernen/4e4a9aad916cd5c384ce65e61216a28bb05af6c113272d5ea6413f91c5731853.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m10-l01-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Nach Köln. 请对照听力原文。"
+      },
+      "transcript": [
+        "Das Paket geht an meine Tante in Köln. Ich wohne in Bonn. Bitte schicken Sie es heute nach Köln."
+      ]
+    },
+    {
+      "id": "m10-l01-lr2",
+      "type": "choice",
+      "prompt": "Ab wann können Sie das Paket abholen?",
+      "options": [
+        {
+          "text": "Donnerstag ab 18 Uhr."
+        },
+        {
+          "text": "Heute ab 10 Uhr."
+        },
+        {
+          "text": "Donnerstag ab 10 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m10-l01-lr2",
+      "skill": "read",
+      "passage": "Paketnotiz: Heute war niemand zu Hause. Ihr Paket ist ab Donnerstag 10 Uhr bei der Post. Die Post ist bis 18 Uhr offen.",
+      "feedback": {
+        "zh": "正确答案：Donnerstag ab 10 Uhr. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m10-l01-review-write-1",
+      "type": "self",
+      "prompt": "Das Paket geht an Kai Frank, Blumenweg 12, 34117 Kassel.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m10-l01-review-write-1",
+      "skill": "write",
+      "passage": "Das Paket geht an Kai Frank, Blumenweg 12, 34117 Kassel.",
+      "fields": [
+        {
+          "label": "Empfänger",
+          "answers": [
+            "Kai Frank"
+          ],
+          "zh": "收件人"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Blumenweg 12"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Postleitzahl",
+          "answers": [
+            "34117"
+          ],
+          "zh": "邮政编码"
+        },
+        {
+          "label": "Ort",
+          "answers": [
+            "Kassel"
+          ],
+          "zh": "城市或镇名"
+        }
+      ]
+    },
+    {
+      "id": "m10-l01-review-write-2",
+      "type": "self",
+      "prompt": "Senden Sie den Brief an Lia Berg, Ringstraße 8, 01067 Dresden.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m10-l01-review-write-2",
+      "skill": "write",
+      "passage": "Senden Sie den Brief an Lia Berg, Ringstraße 8, 01067 Dresden.",
+      "fields": [
+        {
+          "label": "Empfänger",
+          "answers": [
+            "Lia Berg"
+          ],
+          "zh": "收件人"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Ringstraße 8"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Postleitzahl",
+          "answers": [
+            "01067"
+          ],
+          "zh": "邮政编码"
+        },
+        {
+          "label": "Ort",
+          "answers": [
+            "Dresden"
+          ],
+          "zh": "城市或镇名"
+        }
+      ]
+    }
+  ]
+}

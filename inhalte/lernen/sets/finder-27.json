@@ -11,13 +11,16 @@
       "prompt": "Was kostet ein Kilo Birnen?",
       "options": [
         {
-          "text": "3 Euro."
+          "text": "3 Euro.",
+          "zh": "3欧元。"
         },
         {
-          "text": "4 Euro."
+          "text": "4 Euro.",
+          "zh": "4欧元。"
         },
         {
-          "text": "7 Euro."
+          "text": "7 Euro.",
+          "zh": "7欧元。"
         }
       ],
       "correct": [

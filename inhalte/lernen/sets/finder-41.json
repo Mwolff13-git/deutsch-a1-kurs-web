@@ -11,13 +11,16 @@
       "prompt": "Wie viel bezahlt die Person?",
       "options": [
         {
-          "text": "Zwei Euro."
+          "text": "Zwei Euro.",
+          "zh": "2欧元。"
         },
         {
-          "text": "Drei Euro."
+          "text": "Drei Euro.",
+          "zh": "3欧元。"
         },
         {
-          "text": "Fünf Euro."
+          "text": "Fünf Euro.",
+          "zh": "5欧元。"
         }
       ],
       "correct": [
@@ -79,10 +82,12 @@
       "prompt": "In Saal drei beginnt der Film heute später.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确。"
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误。"
         }
       ],
       "correct": [
@@ -108,10 +113,12 @@
       "prompt": "Das Kinderprogramm findet auf dem Marktplatz statt.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确。"
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误。"
         }
       ],
       "correct": [
@@ -169,13 +176,16 @@
       "prompt": "Um wie viel Uhr möchte Tina Herrn Berg sehen?",
       "options": [
         {
-          "text": "Um elf Uhr."
+          "text": "Um elf Uhr.",
+          "zh": "在11点。"
         },
         {
-          "text": "Um zwölf Uhr."
+          "text": "Um zwölf Uhr.",
+          "zh": "在12点。"
         },
         {
-          "text": "Um zehn Uhr."
+          "text": "Um zehn Uhr.",
+          "zh": "在10点。"
         }
       ],
       "correct": [
@@ -201,10 +211,12 @@
       "prompt": "Jakob soll einen großen Topf mitbringen.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确。"
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误。"
         }
       ],
       "correct": [
@@ -224,10 +236,12 @@
       "prompt": "Rita und Deniz wollen vor dem Theaterstück zusammen essen.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确。"
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误。"
         }
       ],
       "correct": [
@@ -293,10 +307,12 @@
       "prompt": "Nach dem Konzert sollen die Gäste ihre Jacken abholen.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确。"
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误。"
         }
       ],
       "correct": [
@@ -316,10 +332,12 @@
       "prompt": "Am Samstag braucht man hier keinen Parkschein.",
       "options": [
         {
-          "text": "Richtig"
+          "text": "Richtig",
+          "zh": "正确。"
         },
         {
-          "text": "Falsch"
+          "text": "Falsch",
+          "zh": "错误。"
         }
       ],
       "correct": [
@@ -464,6 +482,11 @@
           "de": "Fragen Sie nach dem Frühstück.",
           "zh": "询问是否提供早餐。"
         }
+      ],
+      "criteriaZh": [
+        "说明您到达的日期。",
+        "写出您想住几晚。",
+        "询问早餐的情况。"
       ]
     },
     {
@@ -492,6 +515,11 @@
           "de": "Schlagen Sie einen anderen Tag vor.",
           "zh": "建议另一天见面。"
         }
+      ],
+      "criteriaZh": [
+        "感谢对方的邀请。",
+        "解释您今天为什么没有时间。",
+        "提出另一天见面。"
       ]
     }
   ]

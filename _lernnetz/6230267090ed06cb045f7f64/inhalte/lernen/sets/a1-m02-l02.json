@@ -1,0 +1,206 @@
+{
+  "id": "a1-m02-l02",
+  "title": "Wie spät ist es?",
+  "zh": "几点了？",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m02-l02-read",
+      "type": "choice",
+      "prompt": "Was beginnt um Viertel nach acht?",
+      "options": [
+        {
+          "text": "Deutsch."
+        },
+        {
+          "text": "Die Pause."
+        },
+        {
+          "text": "Musik."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m02-l02-read",
+      "skill": "read",
+      "passage": "Kursplan für Donnerstag: 8:15 Uhr Deutsch, 9:45 Uhr Pause, 10:00 Uhr Musik. Alle Kurse sind in Raum 3.",
+      "feedback": {
+        "de": "„Viertel nach acht“ ist 8:15 Uhr. Um diese Zeit steht Deutsch im Plan.",
+        "zh": "Viertel nach acht 是 8:15，对应课表上的 Deutsch。"
+      }
+    },
+    {
+      "id": "m02-l02-listen",
+      "type": "listen",
+      "prompt": "Wann beginnt der Kurs?",
+      "options": [
+        {
+          "text": "Um 10:30 Uhr.",
+          "zh": "在10点30分。"
+        },
+        {
+          "text": "Um 11:00 Uhr.",
+          "zh": "在11点。"
+        },
+        {
+          "text": "Um 9:30 Uhr.",
+          "zh": "在9点30分。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/27df4e1abaac9b676a2aa46c59136bc1e9e39c40f3624c5c5f95b33c46b20bc6.wav",
+        "slow": "medien/lernen/1c35bc9aefe8d153fb3a3ea8d86577f220fcabadac299d98610628b85be4fa03.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m02-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Halb zehn“ ist eine halbe Stunde vor zehn Uhr, also 9:30 Uhr.",
+        "zh": "halb zehn 是离十点还差半小时，所以课程九点半开始。"
+      },
+      "transcript": [
+        "Guten Morgen! Der Kurs beginnt heute um halb zehn. Um elf Uhr machen wir eine Pause. Die Pause dauert zehn Minuten."
+      ]
+    },
+    {
+      "id": "m02-l02-review",
+      "type": "choice",
+      "prompt": "Wann beginnt der Film?",
+      "options": [
+        {
+          "text": "18:15 Uhr."
+        },
+        {
+          "text": "17:45 Uhr."
+        },
+        {
+          "text": "17:15 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m02-l02-review",
+      "skill": "read",
+      "passage": "Am Eingang hängt ein Zettel: „Heute beginnt der Film um Viertel vor sechs am Abend.“",
+      "feedback": {
+        "de": "„Viertel vor sechs“ ist 15 Minuten vor sechs. Am Abend ist das 17:45 Uhr.",
+        "zh": "Viertel vor sechs 是差一刻六点，傍晚即 17:45。"
+      }
+    },
+    {
+      "id": "m02-l02-write",
+      "type": "self",
+      "prompt": "Sie gehen mit Ben ins Kino. Der Film beginnt um 19:30 Uhr. Schreiben Sie Ben, wann der Film beginnt und wann Sie sich treffen möchten.",
+      "solution": "Hallo Ben, der Film beginnt um halb acht. Treffen wir uns um sieben vor dem Kino? Liebe Grüße, Ava",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m02-l02-write",
+      "skill": "write",
+      "criteria": [
+        "Beginn des Films",
+        "eine Zeit für das Treffen"
+      ],
+      "criteriaZh": [
+        "电影开始时间",
+        "见面时间"
+      ]
+    },
+    {
+      "id": "m02-l02-lh1",
+      "type": "listen",
+      "prompt": "Wann beginnt der Kurs?",
+      "options": [
+        {
+          "text": "9:45 Uhr."
+        },
+        {
+          "text": "10:00 Uhr."
+        },
+        {
+          "text": "9:15 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/56d5ab31fb88663b93c21f06d2f2829a1bff3a8a35f3b9d36451980308ffdc08.wav",
+        "slow": "medien/lernen/41d60d89c32b392c27e0618eb78c9d09b1ab583fd4ecb13982e4e21baf8e82de.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m02-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：9:15 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Der Computerkurs beginnt um Viertel nach neun. Um zehn ist die erste Pause."
+      ]
+    },
+    {
+      "id": "m02-l02-lh2",
+      "type": "listen",
+      "prompt": "Wann beginnt der Kurs?",
+      "options": [
+        {
+          "text": "14:30 Uhr."
+        },
+        {
+          "text": "15:00 Uhr."
+        },
+        {
+          "text": "15:30 Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/7df5c3675348a50d9932d64c1662335d649799130e84f47c493977edca93c37d.wav",
+        "slow": "medien/lernen/7c6f801ee165a0cff08a4ae60800b999fd286b8f9b6f9fda3cc0de880cf833fb.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m02-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：14:30 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Der Deutschkurs beginnt um halb drei. Um drei Uhr kommt der zweite Lehrer."
+      ]
+    },
+    {
+      "id": "m02-l02-lr2",
+      "type": "choice",
+      "prompt": "Was beginnt um Viertel nach acht?",
+      "options": [
+        {
+          "text": "Das Fußballspiel."
+        },
+        {
+          "text": "Der Schwimmkurs."
+        },
+        {
+          "text": "Das Frühstück."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m02-l02-lr2",
+      "skill": "read",
+      "passage": "Schwimmkurs 8:15 Uhr. Frühstück im Café ab 9:30 Uhr. Fußball ab 10:00 Uhr.",
+      "feedback": {
+        "zh": "正确答案：Der Schwimmkurs. 请对照阅读材料。"
+      }
+    }
+  ]
+}

@@ -110,7 +110,11 @@
       "options": [
         {
           "text": "Donnerstag um 11 Uhr.",
-          "zh": "星期四 11 点。"
+          "zh": "星期四 11 点。",
+          "feedback": {
+            "de": "„Am selben Dienstag“ bezieht sich auf den Wochentag des bisherigen Termins.",
+            "zh": "“am selben Dienstag”指原来预约的那个星期二。"
+          }
         },
         {
           "text": "Dienstag um 11 Uhr.",
@@ -118,7 +122,11 @@
         },
         {
           "text": "Dienstag um 9 Uhr.",
-          "zh": "星期二 9 点。"
+          "zh": "星期二 9 点。",
+          "feedback": {
+            "de": "Achte auf „fällt aus“: Ist diese Uhrzeit noch gültig?",
+            "zh": "注意“fällt aus（取消）”：这个时间仍然有效吗？"
+          }
         }
       ],
       "correct": [

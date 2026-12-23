@@ -11,13 +11,16 @@
       "prompt": "An welchem Tag sucht das Café Hilfe?",
       "options": [
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Am Sonntag."
+          "text": "Am Sonntag.",
+          "zh": "星期天。"
         }
       ],
       "correct": [
@@ -40,13 +43,16 @@
       "prompt": "Um wie viel Uhr beginnt das Gespräch?",
       "options": [
         {
-          "text": "Um 9:30 Uhr."
+          "text": "Um 9:30 Uhr.",
+          "zh": "在9点30分。"
         },
         {
-          "text": "Um 10:00 Uhr."
+          "text": "Um 10:00 Uhr.",
+          "zh": "在10点。"
         },
         {
-          "text": "Um 10:30 Uhr."
+          "text": "Um 10:30 Uhr.",
+          "zh": "在10点30分。"
         }
       ],
       "correct": [
@@ -104,13 +110,16 @@
       "prompt": "Wo findet das Gespräch heute statt?",
       "options": [
         {
-          "text": "In Raum 13."
+          "text": "In Raum 13.",
+          "zh": "在13号房间。"
         },
         {
-          "text": "In Raum 3."
+          "text": "In Raum 3.",
+          "zh": "在3号房间。"
         },
         {
-          "text": "In Raum 30."
+          "text": "In Raum 30.",
+          "zh": "在30号房间。"
         }
       ],
       "correct": [

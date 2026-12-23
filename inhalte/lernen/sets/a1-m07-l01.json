@@ -148,12 +148,22 @@
             "am Freitag"
           ],
           "zh": "希望看房的日期"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Übertragen Sie die Kontaktdaten und die Anzeigen-Nr. korrekt.",
         "Fragen Sie, wie hoch die Miete ist.",
         "Fragen Sie nach einer Besichtigung am Freitag."
+      ],
+      "criteriaZh": [
+        "正确填写联系方式及广告编号。",
+        "询问租金是多少。",
+        "询问星期五能否看房。"
       ]
     },
     {
@@ -162,13 +172,16 @@
       "prompt": "Wann ist die Besichtigung?",
       "options": [
         {
-          "text": "Mittwoch um 18 Uhr."
+          "text": "Mittwoch um 18 Uhr.",
+          "zh": "星期三 18点。"
         },
         {
-          "text": "Montag um 18 Uhr."
+          "text": "Montag um 18 Uhr.",
+          "zh": "星期一 18点。"
         },
         {
-          "text": "Mittwoch um 6 Uhr."
+          "text": "Mittwoch um 6 Uhr.",
+          "zh": "星期三 6点。"
         }
       ],
       "correct": [
@@ -272,7 +285,9 @@
         {
           "label": "Telefon",
           "answers": [
-            "0157009702"
+            "0157009702",
+            "0157 009 702",
+            "0157-009-702"
           ],
           "zh": "电话号码"
         },
@@ -318,7 +333,9 @@
         {
           "label": "Telefon",
           "answers": [
-            "0176010656"
+            "0176010656",
+            "0176 010 656",
+            "0176-010-656"
           ],
           "zh": "电话号码"
         },

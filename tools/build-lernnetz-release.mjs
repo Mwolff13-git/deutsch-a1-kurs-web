@@ -8,8 +8,8 @@ const check = process.argv.includes('--check');
 const namespace = '_lernnetz';
 const marker = /<!-- lernnetz-release:start -->[\s\S]*?<!-- lernnetz-release:end -->\n?/g;
 const releaseToken = '{{lernnetz-release}}';
-const entryPages = ['index.html', 'faehigkeiten-baum.html', 'verben/index.html'];
-const sourceDirectories = ['modules/study', 'inhalte/lernen', 'verben/modules', 'verben/data'];
+const entryPages = ['index.html', 'faehigkeiten-baum.html', 'verben/index.html','uhr/index.html'];
+const sourceDirectories = ['modules/study', 'inhalte/lernen', 'verben/modules', 'verben/data','uhr/modules','uhr/inhalte','uhr/medien'];
 const files = new Map();
 const pages = new Map();
 
@@ -49,7 +49,7 @@ for (const file of ['verben/audio-player.js', 'verben/audio-manifest.js', 'verbe
 }
 
 for (const page of entryPages) {
-  const prefix = page.startsWith('verben/') ? '../' : './';
+  const prefix = page.includes('/') ? '../' : './';
   const css = new Set();
   const scripts = new Set();
   const template = (await read(page)).toString().replace(marker, '')

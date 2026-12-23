@@ -11,13 +11,16 @@
       "prompt": "In welchen Raum sollen Sie heute gehen?",
       "options": [
         {
-          "text": "In Raum 12."
+          "text": "In Raum 12.",
+          "zh": "在12号房间。"
         },
         {
-          "text": "In Raum 18."
+          "text": "In Raum 18.",
+          "zh": "在18号房间。"
         },
         {
-          "text": "In Raum 24."
+          "text": "In Raum 24.",
+          "zh": "在24号房间。"
         }
       ],
       "correct": [

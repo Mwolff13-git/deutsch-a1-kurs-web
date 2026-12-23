@@ -67,7 +67,7 @@ test('whole-site file merges course and replaces embedded verbs without touching
   const plan=await destination.transfer.previewImport(backup);
   assert.deepEqual(destination.storage.dump(),before);
   assert.equal(plan.course,1);assert.equal(plan.verbs,1);
-  assert.deepEqual(await plan.apply(),{ok:true,course:1,verbs:1});
+  assert.deepEqual(await plan.apply(),{ok:true,course:1,verbs:1,clock:0});
   assert.equal(destination.course.snapshot().records.get('lernweg-tag-01/first').result,'learned');
   assert.ok(destination.course.snapshot().records.has('finder-01/existing'));
   assert.equal(destination.course.snapshot().activeSequence.skillId,'meine-folge');
@@ -141,7 +141,7 @@ test('combined export works both on a clean device and with partially readable o
   assert.deepEqual(JSON.parse(backup.json).verbs.payload.mastered,{sein:true});
   assert.deepEqual(storage.dump(),before);
   const plan=await clean.transfer.previewImport(backup.json);
-  assert.deepEqual(await plan.apply(),{ok:true,course:1,verbs:1});
+  assert.deepEqual(await plan.apply(),{ok:true,course:1,verbs:1,clock:0});
 });
 
 test('unreadable verb slots offer only a clearly named course backup, with no changes to verb storage',async()=>{
@@ -218,4 +218,25 @@ test('Settings explains which results travel and which course state stays local 
     if(original===undefined)delete globalThis.document;
     else globalThis.document=original;
   }
+});
+
+test('clock v2 backup validates, replaces only integrated clock and protects changed preview; v1 leaves it intact',async()=>{
+  const key='a1-kurs:uhr:deutsch-a1-web.clock.v1',standalone='deutsch-a1-web.clock.v1';
+  const source=sample(), data={version:1,lessons:{'halb-acht':{attempts:6,correct:4}}};
+  source.storage.setItem(key,JSON.stringify(data));
+  const file=JSON.parse(await packed(source));
+  assert.equal(file.version,2);assert.deepEqual(file.clock,data);
+  const destination=fixture(browserStorage({[key]:JSON.stringify({version:1,lessons:{}}),[standalone]:'untouched'}));
+  const plan=await destination.transfer.previewImport(JSON.stringify(file));
+  assert.equal(plan.clock,1);
+  destination.storage.setItem(key,JSON.stringify({version:1,lessons:{'halb-acht':{attempts:1,correct:0}}}));
+  assert.deepEqual(await plan.apply(),{ok:false,reason:'changed'});
+  assert.ok((await (await destination.transfer.previewImport(JSON.stringify(file))).apply()).ok);
+  assert.deepEqual(JSON.parse(destination.storage.getItem(key)),data);
+  assert.equal(destination.storage.getItem(standalone),'untouched');
+  const bad=structuredClone(file);bad.clock.lessons['unknown']={attempts:1,correct:1};
+  assert.deepEqual(await destination.transfer.previewImport(JSON.stringify(bad)),{ok:false,reason:'backup'});
+  delete file.clock;file.version=1;
+  assert.ok((await (await destination.transfer.previewImport(JSON.stringify(file))).apply()).ok);
+  assert.deepEqual(JSON.parse(destination.storage.getItem(key)),data);
 });

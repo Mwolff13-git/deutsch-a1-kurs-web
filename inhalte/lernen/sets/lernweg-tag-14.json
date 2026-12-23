@@ -580,7 +580,11 @@
       "options": [
         {
           "text": "09:30",
-          "zh": "9 点半"
+          "zh": "9 点半",
+          "feedback": {
+            "de": "Hör zuerst auf die Stundenzahl vor „Uhr“.",
+            "zh": "先听“Uhr”前面的小时数。"
+          }
         },
         {
           "text": "08:30",
@@ -588,7 +592,11 @@
         },
         {
           "text": "08:03",
-          "zh": "8 点 03 分"
+          "zh": "8 点 03 分",
+          "feedback": {
+            "de": "Unterscheide „drei“ von „dreißig“.",
+            "zh": "区分“drei（三）”与“dreißig（三十）”。"
+          }
         }
       ],
       "correct": [

@@ -38,6 +38,7 @@
 .course-site [data-module-accent]{--module-accent:var(--course-neon)}
 .course-site [data-module-accent="wortschatz"],.course-site [data-module-accent="lernnetz"]{--module-accent:var(--course-vocab)}
 .course-site [data-module-accent="grammatik"],.course-site [data-module-accent="pruefungen"]{--module-accent:var(--course-grammar)}
+.course-site [data-module-accent="zahlen"]{--module-accent:#ffb26b}
 .course-site [data-module-accent="uhrzeit"]{--module-accent:var(--course-clock)}
 .course-site [data-module-accent="hoeren"]{--module-accent:var(--course-listening)}
 .course-site [data-module-accent="satzbau"]{--module-accent:var(--course-syntax)}

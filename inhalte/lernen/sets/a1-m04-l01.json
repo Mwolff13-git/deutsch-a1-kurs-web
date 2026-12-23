@@ -11,13 +11,16 @@
       "prompt": "Was kosten heute zwei Kilo Äpfel?",
       "options": [
         {
-          "text": "3 Euro."
+          "text": "3 Euro.",
+          "zh": "3欧元。"
         },
         {
-          "text": "4 Euro."
+          "text": "4 Euro.",
+          "zh": "4欧元。"
         },
         {
-          "text": "2 Euro."
+          "text": "2 Euro.",
+          "zh": "2欧元。"
         }
       ],
       "correct": [
@@ -132,6 +135,11 @@
         "Name der Kundin",
         "gewünschte Ware",
         "Menge in Kilo"
+      ],
+      "criteriaZh": [
+        "女顾客的姓名",
+        "想要的商品",
+        "以千克为单位的数量"
       ]
     },
     {
@@ -208,13 +216,16 @@
       "prompt": "Was kosten zwei Kilo Äpfel?",
       "options": [
         {
-          "text": "Zwei Euro."
+          "text": "Zwei Euro.",
+          "zh": "2欧元。"
         },
         {
-          "text": "Fünf Euro."
+          "text": "Fünf Euro.",
+          "zh": "5欧元。"
         },
         {
-          "text": "Vier Euro."
+          "text": "Vier Euro.",
+          "zh": "4欧元。"
         }
       ],
       "correct": [

@@ -107,6 +107,11 @@
         "späte Rückkehr",
         "eine Bitte für heute",
         "eine eigene Aufgabe für morgen"
+      ],
+      "criteriaZh": [
+        "晚归的情况",
+        "今天的一项请求",
+        "明天自己的一项任务"
       ]
     },
     {

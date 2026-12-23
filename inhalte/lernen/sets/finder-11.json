@@ -40,13 +40,16 @@
       "prompt": "Was bestellt der Gast jetzt zu trinken?",
       "options": [
         {
-          "text": "Kaffee."
+          "text": "Kaffee.",
+          "zh": "咖啡。"
         },
         {
-          "text": "Wasser."
+          "text": "Wasser.",
+          "zh": "水。"
         },
         {
-          "text": "Tee."
+          "text": "Tee.",
+          "zh": "茶。"
         }
       ],
       "correct": [

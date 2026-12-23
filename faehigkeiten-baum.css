@@ -499,3 +499,58 @@ svg:active{cursor:grabbing}
 .course-map-name-panel p{margin:0 0 .45rem;color:inherit;font-weight:650;overflow-wrap:anywhere}
 .course-map-name-panel p span{display:block}
 .course-map-name-panel p [lang="zh-Hans"]{color:var(--muted);font-weight:500}
+#graph[data-network-v4]>svg{height:clamp(24rem,104vw,37rem);touch-action:none;user-select:none;display:block}
+#graph[data-network-v4] .v4-map-toolbar{display:flex;align-items:center;gap:.35rem .65rem;flex-wrap:wrap;padding:.4rem .5rem .2rem}
+#graph[data-network-v4] .v4-modes{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+#graph[data-network-v4] .v4-modes button{min-height:44px;padding:.25rem .55rem;font-size:.83rem}
+#graph[data-network-v4] .v4-map-toolbar>.zoom{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .55rem;min-width:0;padding:0}
+#graph[data-network-v4] .graph-zoom-level{width:auto;min-height:0;padding:.16rem 0;line-height:1.25}
+#graph[data-network-v4] .v4-map-toolbar .zh,#graph[data-network-v4] .v4-map-info .zh{display:inline}
+#graph[data-network-v4] .v4-map-counts{display:grid;gap:.15rem}
+#graph[data-network-v4] .v4-map-counts:empty{display:none}
+#graph[data-network-v4] .v4-map-info p{font-size:.83rem}
+#graph[data-network-v4] [data-v4-load]:not(:empty){flex:1 0 100%}
+#graph[data-network-v4] .v4-modes [aria-pressed=true]{border-color:#9bf45c;outline:1px solid #9bf45c}
+#graph[data-network-v4] .v4-stage{fill:#151b21;stroke:#25303a;pointer-events:none}
+#graph[data-network-v4] .v4-stage-label{fill:#aab6c0;font:600 11px system-ui;pointer-events:none}
+#graph[data-network-v4] [data-network-node]{cursor:pointer;outline:none}
+#graph[data-network-v4] .v4-dot{fill:#65c6ae;stroke:#0b1117;stroke-width:1.5}
+#graph[data-network-v4] [data-node-kind=theme] .v4-dot{fill:#97f55e}
+#graph[data-network-v4] [data-node-kind=tool] .v4-dot{fill:#f2bf65}
+#graph[data-network-v4] [data-node-kind=root] .v4-dot{fill:#def6ff}
+#graph[data-network-v4] [data-network-node]:is(:focus,[aria-pressed=true]) .v4-dot{stroke:#fff;stroke-width:3}
+#graph[data-network-v4] .v4-label{fill:#f0f6fc;font:600 13px system-ui;paint-order:stroke;stroke:#0b1117;stroke-width:3;stroke-linejoin:round}
+#graph[data-network-v4] .v4-zh{fill:#bacbd8;font:500 12px system-ui}
+#graph[data-network-v4] .v4-edge{stroke:#637786;stroke-width:1.3;opacity:.72;cursor:pointer}
+#graph[data-network-v4] .v4-edge:is([data-edge-kind=sequence],[data-edge-kind=graph-sequence],[data-edge-kind=prerequisite]){stroke:#98d6ff}
+#graph[data-network-v4] .v4-edge.is-cross{stroke:#d3a4fa;stroke-dasharray:4 4}
+#graph[data-network-v4] .v4-edge.v4-context-overview:not(.v4-hot-edge){opacity:.29;stroke-width:1;stroke-dasharray:2.5 4}
+#graph[data-network-v4] .v4-edge.v4-next-edge:not(.v4-hot-edge){opacity:.42;stroke-width:1}
+#graph[data-network-v4] [data-v4-zoom-label] .v4-dot{opacity:.88}
+#graph[data-network-v4] .v4-hot-edge{stroke-width:3}
+#graph[data-network-v4] .v4-ghost .v4-dot{opacity:.55}
+#graph[data-network-v4] [data-v4-load]:empty{display:none}
+#graph[data-network-v4] .v4-preview-scope{font-size:.8rem;color:#b5c2cb}
+@media(max-width:420px){#graph[data-network-v4] .v4-label{font-size:12px}#graph[data-network-v4] .v4-zh{font-size:11px}}
+#graph[data-network-v4]{background:radial-gradient(ellipse at center,#151b20,#080a0b 76%)}
+#graph[data-network-v4] [data-network-node] .v4-dot{fill:var(--v4-color,#b7c8d9)}
+#graph[data-network-v4] .v4-stage{stroke:var(--v4-stage-color,#313b44);stroke-opacity:.32}
+#graph[data-network-v4] .v4-stage-label{fill:var(--v4-stage-color,#aab6c0)}
+/* V5 navigation hints live below the canvas, never over the interactive map. */
+#graph[data-network-v4] .v5-branch-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;padding:.4rem .5rem;font-size:.78rem}
+#graph[data-network-v4] .v5-branch-tools[hidden],#graph[data-network-v4] .v5-branch-tools [hidden]{display:none}
+#graph[data-network-v4] .v5-branch-tools .zh{display:inline}
+#graph[data-network-v4] .v5-branch-tools button{min-width:44px;min-height:44px;padding:.3rem .55rem}
+#graph[data-network-v4] .v5-branch-tools [aria-pressed=true]{border-color:#9bf45c}
+#graph[data-network-v4] .v5-branch-hint{margin:0;color:#b5c2cb}
+#graph[data-network-v4] .v5-branch-pan{display:flex;gap:.2rem}
+#graph[data-network-v4] .v5-edge-muted:not(.v4-hot-edge){opacity:.2;stroke-width:.85}
+#graph[data-network-v4] .v5-edge-active{opacity:.85;stroke-width:1.6}
+#graph[data-network-v4] .v5-view-link{stroke:#e5bdff;stroke-dasharray:2 5;stroke-width:1;opacity:.42;pointer-events:none}
+#graph[data-network-v4] [data-v5-group-node] .v4-dot{stroke:#e5bdff;stroke-width:2;fill:#261438}
+
+/* Keyboard-equivalent graph relation picker: native select, bounded to panel. */
+[data-v4-edge-picker]{margin-block:.8rem}
+[data-v4-edge-picker]>summary{min-height:44px;padding:.55rem 0;cursor:pointer}
+[data-v4-edge-picker] label,[data-v4-edge-picker] select{display:block;max-width:100%;min-width:0}
+[data-v4-edge-picker] select{width:100%;margin-block:.35rem}

@@ -1,0 +1,207 @@
+{
+  "id": "a1-m09-l03",
+  "title": "Im Deutschkurs",
+  "zh": "德语班里",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m09-l03-read",
+      "type": "choice",
+      "prompt": "Was sollen die Teilnehmer mitbringen?",
+      "options": [
+        {
+          "text": "Das Kursbuch."
+        },
+        {
+          "text": "Eine Tafel."
+        },
+        {
+          "text": "Ein Heft."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m09-l03-read",
+      "skill": "read",
+      "passage": "Am Donnerstag treffen wir uns in Raum 2. Bringen Sie Ihr Heft mit. Die Bücher liegen schon im Raum. Ihre Kursleiterin Pia",
+      "feedback": {
+        "de": "„Bringen Sie Ihr Heft mit“ bedeutet, dass die Teilnehmenden ein Heft dabeihaben sollen.",
+        "zh": "Bringen Sie Ihr Heft mit. 意思是请带上练习本。"
+      }
+    },
+    {
+      "id": "m09-l03-listen",
+      "type": "listen",
+      "prompt": "Welche Seite brauchen alle jetzt?",
+      "options": [
+        {
+          "text": "Seite 60."
+        },
+        {
+          "text": "Seite 16."
+        },
+        {
+          "text": "Seite 6."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/f30bddca3a7befdca9b5f627cd42028fa8cde755f59cb92e8171944ca7dde062.wav",
+        "slow": "medien/lernen/f7e41ab26aaba6a893d4e3b89b1efb17544453e653d30b96f39ded076ba9cc6d.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m09-l03-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Jetzt öffnen alle Seite 16. Seite 60 ist für die Hausaufgaben.",
+        "zh": "现在翻到十六页。六十页是家庭作业。"
+      },
+      "transcript": [
+        "Bitte öffnen Sie das Buch auf Seite sechzehn.",
+        "Entschuldigung, können Sie das bitte wiederholen?",
+        "Ja, Seite sechzehn. Die Hausaufgabe ist auf Seite sechzig."
+      ]
+    },
+    {
+      "id": "m09-l03-review",
+      "type": "choice",
+      "prompt": "Was können Sie sagen?",
+      "options": [
+        {
+          "text": "Können Sie bitte langsamer sprechen?"
+        },
+        {
+          "text": "Welches Heft gehört Ihnen?"
+        },
+        {
+          "text": "Wann ist die Pause?"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m09-l03-review",
+      "skill": "read",
+      "passage": "Der Lehrer spricht zu schnell.",
+      "feedback": {
+        "de": "Mit dieser Frage bittest du jemanden höflich, langsamer zu sprechen.",
+        "zh": "langsamer sprechen 指说得慢一些，正好回应语速太快这个问题。"
+      }
+    },
+    {
+      "id": "m09-l03-write",
+      "type": "self",
+      "prompt": "Schreiben Sie Ihrer Lehrerin. Sie fehlen heute. Fragen Sie nach der Hausaufgabe und der Seite im Buch.",
+      "solution": "Liebe Frau Kurz, ich kann heute nicht zum Kurs kommen. Was ist die Hausaufgabe? Auf welcher Seite ist sie? Viele Grüße, Lin",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m09-l03-write",
+      "skill": "write",
+      "criteria": [
+        "Fehlen mitteilen",
+        "Nach der Hausaufgabe fragen",
+        "Nach der Seite fragen"
+      ],
+      "criteriaZh": [
+        "告知缺席情况",
+        "询问家庭作业",
+        "询问页码"
+      ]
+    },
+    {
+      "id": "m09-l03-lh1",
+      "type": "listen",
+      "prompt": "Welche Seite sollen alle öffnen?",
+      "options": [
+        {
+          "text": "Seite 3."
+        },
+        {
+          "text": "Seite 30."
+        },
+        {
+          "text": "Seite 13."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/7f7cd1a66092dc3a5abbde69ac62366c8cf6c79053fbbb5204754d41a66b4dbc.wav",
+        "slow": "medien/lernen/64bed850898f5d3d7e78ca4a56ec8a88a04a40e5da0ae52ab19d8ebd51ac9fa6.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l03-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Seite 30. 请对照听力原文。"
+      },
+      "transcript": [
+        "Haben Sie Ihr Kursbuch? Öffnen Sie jetzt Seite dreißig. Die Hausaufgabe auf Seite dreizehn sehen wir später an."
+      ]
+    },
+    {
+      "id": "m09-l03-lh2",
+      "type": "listen",
+      "prompt": "Welche Seite sollen alle öffnen?",
+      "options": [
+        {
+          "text": "Seite 40."
+        },
+        {
+          "text": "Seite 4."
+        },
+        {
+          "text": "Seite 14."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/ca400e1c209f6aa5048d749743a91960a8be7fb99557f4d232a6ebe7f25f0459.wav",
+        "slow": "medien/lernen/277b74657b7372d24e3d9e9350e860d08b33b7c26a0494c64eaf40cd0e292909.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l03-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Seite 14. 请对照听力原文。"
+      },
+      "transcript": [
+        "Bitte lesen Sie jetzt Seite vierzehn. Die Aufgabe auf Seite vierzig ist für morgen."
+      ]
+    },
+    {
+      "id": "m09-l03-lr2",
+      "type": "choice",
+      "prompt": "Was sollen die Teilnehmer mitbringen?",
+      "options": [
+        {
+          "text": "Einen Stift und ein Heft."
+        },
+        {
+          "text": "Das Kursbuch."
+        },
+        {
+          "text": "Nur Wasser."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m09-l03-lr2",
+      "skill": "read",
+      "passage": "Für den Deutschkurs am Mittwoch brauchen Sie einen Stift und Ihr Heft. Das Buch bekommen Sie im Kursraum.",
+      "feedback": {
+        "zh": "正确答案：Einen Stift und ein Heft. 请对照阅读材料。"
+      }
+    }
+  ]
+}

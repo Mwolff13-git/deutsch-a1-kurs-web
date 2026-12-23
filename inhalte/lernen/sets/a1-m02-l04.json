@@ -135,6 +135,11 @@
         "Name vollständig",
         "Tag und Monat",
         "Stunde und Minute"
+      ],
+      "criteriaZh": [
+        "完整姓名",
+        "日期和月份",
+        "小时和分钟"
       ]
     },
     {
@@ -207,13 +212,16 @@
       "prompt": "An welchem Wochentag trifft sich die Gruppe?",
       "options": [
         {
-          "text": "Samstag."
+          "text": "Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Freitag."
+          "text": "Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Sonntag."
+          "text": "Sonntag.",
+          "zh": "星期天。"
         }
       ],
       "correct": [
@@ -287,7 +295,10 @@
         {
           "label": "Uhrzeit (24 Stunden)",
           "answers": [
-            "09:30"
+            "09:30",
+            "9:30",
+            "09:30 Uhr",
+            "9:30 Uhr"
           ],
           "zh": "时间（24 小时制）"
         }

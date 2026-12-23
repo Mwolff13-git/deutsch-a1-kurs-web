@@ -104,6 +104,11 @@
         "Ziel vorschlagen",
         "Abfahrt nennen",
         "Einen Plan für Regen nennen"
+      ],
+      "criteriaZh": [
+        "提出目的地建议",
+        "说明出发时间",
+        "说明下雨时的计划"
       ]
     },
     {

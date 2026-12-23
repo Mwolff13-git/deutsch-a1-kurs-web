@@ -38,13 +38,16 @@
       "prompt": "Wann frühstücken die beiden?",
       "options": [
         {
-          "text": "Um 7:30 Uhr."
+          "text": "Um 7:30 Uhr.",
+          "zh": "在7点30分。"
         },
         {
-          "text": "Um 7:00 Uhr."
+          "text": "Um 7:00 Uhr.",
+          "zh": "在7点。"
         },
         {
-          "text": "Um 9:00 Uhr."
+          "text": "Um 9:00 Uhr.",
+          "zh": "在9点。"
         }
       ],
       "correct": [
@@ -107,6 +110,11 @@
         "Uhrzeit am Morgen",
         "eine Aktivität am Mittag",
         "Schlafenszeit"
+      ],
+      "criteriaZh": [
+        "早上的时间",
+        "中午的一项活动",
+        "睡觉时间"
       ]
     },
     {
@@ -115,13 +123,16 @@
       "prompt": "Wann frühstückt die Person?",
       "options": [
         {
-          "text": "Um 6:30 Uhr."
+          "text": "Um 6:30 Uhr.",
+          "zh": "在6点30分。"
         },
         {
-          "text": "Um 6 Uhr."
+          "text": "Um 6 Uhr.",
+          "zh": "在6点。"
         },
         {
-          "text": "Um 8 Uhr."
+          "text": "Um 8 Uhr.",
+          "zh": "在8点。"
         }
       ],
       "correct": [
@@ -148,13 +159,16 @@
       "prompt": "Wann frühstückt die Person?",
       "options": [
         {
-          "text": "Um 10 Uhr."
+          "text": "Um 10 Uhr.",
+          "zh": "在10点。"
         },
         {
-          "text": "Um 9 Uhr."
+          "text": "Um 9 Uhr.",
+          "zh": "在9点。"
         },
         {
-          "text": "Um 7 Uhr."
+          "text": "Um 7 Uhr.",
+          "zh": "在7点。"
         }
       ],
       "correct": [

@@ -1170,11 +1170,19 @@
         },
         {
           "text": "Um acht.",
-          "zh": "8 点。"
+          "zh": "8 点。",
+          "feedback": {
+            "de": "Hör besonders auf „nicht schon“.",
+            "zh": "特别注意“nicht schon（不要那么早）”。"
+          }
         },
         {
           "text": "Um zwölf.",
-          "zh": "12 点。"
+          "zh": "12 点。",
+          "feedback": {
+            "de": "Die Nachricht nennt Arbeitsbeginn und Pause. Welche Zeit ist gefragt?",
+            "zh": "留言提到上班时间和休息时间。题目问的是哪个？"
+          }
         }
       ],
       "correct": [

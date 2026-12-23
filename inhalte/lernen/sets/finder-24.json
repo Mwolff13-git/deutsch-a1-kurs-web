@@ -104,13 +104,16 @@
       "prompt": "Wann fährt der Zug heute ab?",
       "options": [
         {
-          "text": "Um 11:15 Uhr."
+          "text": "Um 11:15 Uhr.",
+          "zh": "在11点15分。"
         },
         {
-          "text": "Um 11:00 Uhr."
+          "text": "Um 11:00 Uhr.",
+          "zh": "在11点。"
         },
         {
-          "text": "Um 11:50 Uhr."
+          "text": "Um 11:50 Uhr.",
+          "zh": "在11点50分。"
         }
       ],
       "correct": [

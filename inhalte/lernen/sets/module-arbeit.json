@@ -100,13 +100,16 @@
       "zh": "星期几可以报名？",
       "options": [
         {
-          "text": "Montag."
+          "text": "Montag.",
+          "zh": "星期一。"
         },
         {
-          "text": "Dienstag."
+          "text": "Dienstag.",
+          "zh": "星期二。"
         },
         {
-          "text": "Mittwoch."
+          "text": "Mittwoch.",
+          "zh": "星期三。"
         }
       ],
       "correct": [

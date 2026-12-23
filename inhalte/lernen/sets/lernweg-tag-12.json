@@ -116,11 +116,19 @@
         },
         {
           "text": "Der Zug fällt aus.",
-          "zh": "这趟列车取消了。"
+          "zh": "这趟列车取消了。",
+          "feedback": {
+            "de": "Wird im Hörtext gesagt, dass die Fahrt nicht stattfindet?",
+            "zh": "听力中说了这趟车取消了吗？"
+          }
         },
         {
           "text": "Der Zug hat 20 Minuten Verspätung.",
-          "zh": "列车晚点 20 分钟。"
+          "zh": "列车晚点 20 分钟。",
+          "feedback": {
+            "de": "Hör auf „pünktlich“ und achte darauf, was geändert wurde.",
+            "zh": "注意“pünktlich（准时）”，听清楚改变的是什么。"
+          }
         }
       ],
       "correct": [

@@ -13,7 +13,7 @@ export function wordTips(mount){
     button.removeAttribute('aria-controls');
     tip.remove();onClose?.();
   };
-  const open=(button,spoken,meaning,{table=false,play,onClose}={})=>{
+  const open=(button,spoken,meaning,{table=false,exercise=false,pronunciation,play,onClose}={})=>{
     if(current?.button===button){close();return false;}
     close();
     const holder=button.closest('.gv-tip-shell');
@@ -25,11 +25,14 @@ export function wordTips(mount){
     zh.textContent=(table?meaning:contextualGloss(spoken,sentence)||meaning)||'暂无这个词在本句中的释义';
     const de=document.createElement('strong');de.lang='de';de.textContent=button.textContent||spoken;
     tip.append(de);
-    const ipa=contextualIPA(spoken,sentence);
+    const ipa=contextualIPA(spoken,sentence)||pronunciation;
     if(ipa){
       const pronunciation=document.createElement('span');
       pronunciation.lang='de-fonipa';
       pronunciation.textContent='/'+ipa+'/';tip.append(pronunciation);
+    }
+    if(exercise&&!ipa){
+      const unknown=document.createElement('span');unknown.textContent='Keine Lautschrift · 暂无音标';tip.append(unknown);
     }
     tip.append(zh);
     if(play){
@@ -39,7 +42,7 @@ export function wordTips(mount){
       audio.append(label,' · ',translated);
       audio.addEventListener('click',play);
       tip.append(audio);
-    }else if(table){
+    }else if(table||exercise){
       const missing=document.createElement('span');missing.className='gv-tip-no-audio';
       const deMissing=document.createElement('span');deMissing.lang='de';deMissing.textContent='Keine Aufnahme dieser Form.';
       const zhMissing=document.createElement('span');zhMissing.lang='zh-Hans';zhMissing.textContent='暂无此形式的录音。';
@@ -65,7 +68,7 @@ export function wordTips(mount){
     const {tip,holder}=current,viewport=window.visualViewport;
     const leftBound=viewport?.offsetLeft??0, width=viewport?.width??window.innerWidth;
     tip.style.setProperty('--gv-tip-shift','0px');
-    const parent=holder.closest('.gv-card')?.getBoundingClientRect();
+    const parent=holder.closest('.gv-card,.card')?.getBoundingClientRect();
     const left=Math.max(leftBound+8,(parent?.left??0)+12),right=Math.min(leftBound+width-8,(parent?.right??window.innerWidth)-12);
     if(right>left)tip.style.maxWidth=(right-left)+'px';
     const placed=tip.getBoundingClientRect();

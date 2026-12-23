@@ -104,6 +104,11 @@
         "eine Anrede",
         "die neue Nummer",
         "Ihr Name"
+      ],
+      "criteriaZh": [
+        "称呼",
+        "新电话号码",
+        "您的姓名"
       ]
     },
     {

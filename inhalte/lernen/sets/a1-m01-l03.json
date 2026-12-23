@@ -138,6 +138,11 @@
         "Vor- und Nachname richtig zuordnen",
         "Straße mit Hausnummer",
         "Wohnort"
+      ],
+      "criteriaZh": [
+        "正确区分名和姓",
+        "街道及门牌号",
+        "居住地"
       ]
     },
     {

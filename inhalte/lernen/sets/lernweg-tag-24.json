@@ -109,7 +109,11 @@
       "options": [
         {
           "text": "Die Tasche.",
-          "zh": "包。"
+          "zh": "包。",
+          "feedback": {
+            "de": "Achte auf „noch nicht“. Ist die Tasche schon beim Fundbüro?",
+            "zh": "注意“noch nicht（还没有）”。包已经在失物招领处了吗？"
+          }
         },
         {
           "text": "Die Brille.",
@@ -117,7 +121,11 @@
         },
         {
           "text": "Den Schlüssel.",
-          "zh": "钥匙。"
+          "zh": "钥匙。",
+          "feedback": {
+            "de": "Hör noch einmal: Wird ein Schlüssel überhaupt erwähnt?",
+            "zh": "再听一次：录音中有没有提到钥匙？"
+          }
         }
       ],
       "correct": [

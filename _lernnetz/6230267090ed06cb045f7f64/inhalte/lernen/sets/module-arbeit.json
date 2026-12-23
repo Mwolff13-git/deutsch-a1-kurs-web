@@ -1,0 +1,184 @@
+{
+  "id": "module-arbeit",
+  "title": "Arbeit und Deutschkurs",
+  "zh": "工作和德语课",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "arbeit-word-1",
+      "type": "card",
+      "prompt": "das Büro",
+      "zh": "办公室",
+      "words": [
+        {
+          "text": "das Büro",
+          "zh": "办公室",
+          "ipa": "byˈʁoː"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Ich arbeite im Büro."
+    },
+    {
+      "id": "arbeit-word-2",
+      "type": "card",
+      "prompt": "die Pause",
+      "zh": "休息时间",
+      "words": [
+        {
+          "text": "die Pause",
+          "zh": "休息时间",
+          "ipa": "ˈpaʊ̯zə"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Um zwölf Uhr mache ich Pause."
+    },
+    {
+      "id": "arbeit-word-3",
+      "type": "card",
+      "prompt": "der Deutschkurs",
+      "zh": "德语课",
+      "words": [
+        {
+          "text": "der Deutschkurs",
+          "zh": "德语课",
+          "ipa": "ˈdɔʏ̯tʃkʊʁs"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Der Deutschkurs beginnt um neun Uhr."
+    },
+    {
+      "id": "arbeit-word-4",
+      "type": "card",
+      "prompt": "das Kursbuch",
+      "zh": "课本",
+      "words": [
+        {
+          "text": "das Kursbuch",
+          "zh": "课本",
+          "ipa": "ˈkʊʁsbuːx"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Bringen Sie bitte das Kursbuch mit."
+    },
+    {
+      "id": "arbeit-frame",
+      "type": "choice",
+      "prompt": "Du möchtest wissen, wann der Kurs beginnt. Ergänze die Frage.",
+      "zh": "你想知道课程什么时候开始。补全问题。",
+      "options": [
+        {
+          "text": "Wer"
+        },
+        {
+          "text": "Wo"
+        },
+        {
+          "text": "Wann"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "arbeit-frame",
+      "skill": "write",
+      "passage": "___ beginnt der Deutschkurs?",
+      "feedback": {
+        "de": "„Wann“ fragt nach einem Zeitpunkt.",
+        "zh": "Wann 询问时间。"
+      }
+    },
+    {
+      "id": "arbeit-read",
+      "type": "choice",
+      "prompt": "An welchem Tag können Sie sich anmelden?",
+      "zh": "星期几可以报名？",
+      "options": [
+        {
+          "text": "Montag.",
+          "zh": "星期一。"
+        },
+        {
+          "text": "Dienstag.",
+          "zh": "星期二。"
+        },
+        {
+          "text": "Mittwoch.",
+          "zh": "星期三。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-read",
+      "sourceId": "arbeit-read",
+      "skill": "read",
+      "passage": "A1-Kurs: Montag und Mittwoch, 18–20 Uhr, Raum 2. Die Anmeldung ist am Dienstag im Büro.",
+      "feedback": {
+        "de": "Dienstag ist der Anmeldetag. Montag und Mittwoch sind Kurstage.",
+        "zh": "周二是报名日，周一和周三上课。"
+      }
+    },
+    {
+      "id": "arbeit-write",
+      "type": "self",
+      "prompt": "Schreib der Sprachschule. Sag, dass du einen A1-Kurs suchst. Frage nach dem Beginn und dem Preis.",
+      "zh": "给语言学校写消息：你想找 A1 课程，询问开课时间和价格。",
+      "solution": "Guten Tag, ich suche einen A1-Deutschkurs. Wann beginnt der Kurs? Was kostet er?",
+      "sourceType": "module-write",
+      "examples": [
+        "Guten Tag, ich suche einen A1-Deutschkurs. Wann beginnt der Kurs? Was kostet er?",
+        "Ich möchte einen A1-Kurs machen. Wann geht der Kurs los und wie viel kostet er?"
+      ],
+      "criteriaZh": [
+        "我说明想找 A1 课程。",
+        "我询问开课时间和价格。"
+      ],
+      "sourceId": "arbeit-write",
+      "skill": "write",
+      "criteria": [
+        "Ich nenne A1.",
+        "Ich frage nach Beginn und Preis."
+      ]
+    },
+    {
+      "id": "arbeit-hear",
+      "type": "listen",
+      "prompt": "Was sollen Sie morgen mitbringen?",
+      "zh": "明天您需要带什么？",
+      "options": [
+        {
+          "text": "Das Kursbuch und einen Bleistift."
+        },
+        {
+          "text": "Einen Bleistift und das Wörterbuch."
+        },
+        {
+          "text": "Nur das Wörterbuch."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/a08a081779afcd943b13345a8cf096129cc5fff51ebbcfe7219ab4a266253b08.wav",
+        "slow": "medien/lernen/d1c5b4cd599cfbae7b2fa63223202149ca6d4944d1057e7c955993b464ebd4b9.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-k02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Lehrkraft nennt Kursbuch und Bleistift. Das Wörterbuch brauchen Sie nicht.",
+        "zh": "老师说要带课本和铅笔，不需要词典。"
+      },
+      "transcript": [
+        "Bitte bringen Sie morgen das Kursbuch und einen Bleistift mit. Das Wörterbuch brauchen Sie morgen nicht."
+      ]
+    }
+  ]
+}

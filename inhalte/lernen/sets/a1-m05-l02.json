@@ -38,13 +38,16 @@
       "prompt": "Wann möchte Yan das Brot abholen?",
       "options": [
         {
-          "text": "Um zwei Uhr."
+          "text": "Um zwei Uhr.",
+          "zh": "在2点。"
         },
         {
-          "text": "Um zehn Uhr."
+          "text": "Um zehn Uhr.",
+          "zh": "在10点。"
         },
         {
-          "text": "Um vier Uhr."
+          "text": "Um vier Uhr.",
+          "zh": "在4点。"
         }
       ],
       "correct": [
@@ -149,12 +152,22 @@
             "ein"
           ],
           "zh": "全麦面包（个数）"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Tragen Sie Name, Tag, Uhrzeit und Mengen ein.",
         "Nennen Sie beide Produkte in Ihrer Nachricht.",
         "Schreiben Sie, wann Sie die Bestellung abholen."
+      ],
+      "criteriaZh": [
+        "填写姓名、日期、时间和数量。",
+        "在消息中写出两种商品。",
+        "写出您什么时候取货。"
       ]
     },
     {
@@ -276,7 +289,11 @@
         {
           "label": "Uhrzeit",
           "answers": [
-            "09:00 Uhr"
+            "09:00 Uhr",
+            "9 Uhr",
+            "09:00",
+            "9:00",
+            "9:00 Uhr"
           ],
           "zh": "时间"
         },
@@ -324,7 +341,11 @@
         {
           "label": "Uhrzeit",
           "answers": [
-            "08:00"
+            "08:00",
+            "8 Uhr",
+            "08:00 Uhr",
+            "8:00",
+            "8:00 Uhr"
           ],
           "zh": "时间"
         },

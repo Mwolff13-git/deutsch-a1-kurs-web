@@ -104,13 +104,16 @@
       "prompt": "Welche Treffzeit schlägt die Person vor?",
       "options": [
         {
-          "text": "Um 8:30 Uhr."
+          "text": "Um 8:30 Uhr.",
+          "zh": "在8点30分。"
         },
         {
-          "text": "Um 9:00 Uhr."
+          "text": "Um 9:00 Uhr.",
+          "zh": "在9点。"
         },
         {
-          "text": "Um 9:30 Uhr."
+          "text": "Um 9:30 Uhr.",
+          "zh": "在9点30分。"
         }
       ],
       "correct": [

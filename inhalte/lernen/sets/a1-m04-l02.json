@@ -107,6 +107,11 @@
         "etwas zu essen",
         "ein Getränk",
         "ein Wunsch mit „ohne“ oder „kein“"
+      ],
+      "criteriaZh": [
+        "一种食物",
+        "一种饮料",
+        "用“ohne”或“kein”表达一个要求"
       ]
     },
     {

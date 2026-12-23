@@ -105,6 +105,11 @@
         "Nennen Sie das Regenwetter als Grund.",
         "Schlagen Sie das Museum vor.",
         "Geben Sie Treffpunkt und Uhrzeit an."
+      ],
+      "criteriaZh": [
+        "说明下雨是原因。",
+        "建议去博物馆。",
+        "说明集合地点和时间。"
       ]
     },
     {

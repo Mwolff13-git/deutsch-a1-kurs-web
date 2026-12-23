@@ -117,7 +117,11 @@
       "options": [
         {
           "text": "Es schneit.",
-          "zh": "下雪。"
+          "zh": "下雪。",
+          "feedback": {
+            "de": "Hör auf das genannte Wetterereignis, nicht nur auf die Temperatur.",
+            "zh": "听清提到的天气现象，不要只注意温度。"
+          }
         },
         {
           "text": "Regnerisch und windig.",
@@ -125,7 +129,11 @@
         },
         {
           "text": "Sonnig.",
-          "zh": "晴天。"
+          "zh": "晴天。",
+          "feedback": {
+            "de": "Vormittag und Nachmittag haben hier unterschiedliche Wetterangaben.",
+            "zh": "这里上午和下午的天气不同。"
+          }
         }
       ],
       "correct": [

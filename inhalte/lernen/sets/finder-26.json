@@ -11,13 +11,16 @@
       "prompt": "An welchem Tag soll Mei nach der Katze sehen?",
       "options": [
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Am Sonntag."
+          "text": "Am Sonntag.",
+          "zh": "星期天。"
         }
       ],
       "correct": [
@@ -40,13 +43,16 @@
       "prompt": "Wann holt Alex den Hund ab?",
       "options": [
         {
-          "text": "Um 16:00 Uhr."
+          "text": "Um 16:00 Uhr.",
+          "zh": "在16点。"
         },
         {
-          "text": "Um 16:30 Uhr."
+          "text": "Um 16:30 Uhr.",
+          "zh": "在16点30分。"
         },
         {
-          "text": "Um 17:30 Uhr."
+          "text": "Um 17:30 Uhr.",
+          "zh": "在17点30分。"
         }
       ],
       "correct": [

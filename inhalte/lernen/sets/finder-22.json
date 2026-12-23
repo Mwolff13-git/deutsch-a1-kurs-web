@@ -40,13 +40,16 @@
       "prompt": "Wann soll die Gruppe am Eingang sein?",
       "options": [
         {
-          "text": "Um 17:15 Uhr."
+          "text": "Um 17:15 Uhr.",
+          "zh": "在17点15分。"
         },
         {
-          "text": "Um 17:50 Uhr."
+          "text": "Um 17:50 Uhr.",
+          "zh": "在17点50分。"
         },
         {
-          "text": "Um 18:00 Uhr."
+          "text": "Um 18:00 Uhr.",
+          "zh": "在18点。"
         }
       ],
       "correct": [
@@ -75,13 +78,16 @@
       "prompt": "Wann kann man am Samstag frühestens ins Bad?",
       "options": [
         {
-          "text": "Um 9 Uhr."
+          "text": "Um 9 Uhr.",
+          "zh": "在9点。"
         },
         {
-          "text": "Um 10 Uhr."
+          "text": "Um 10 Uhr.",
+          "zh": "在10点。"
         },
         {
-          "text": "Um 11 Uhr."
+          "text": "Um 11 Uhr.",
+          "zh": "在11点。"
         }
       ],
       "correct": [

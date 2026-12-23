@@ -104,7 +104,13 @@
         "ein Angebot von heute",
         "Ihre Bestellung",
         "ein Treffpunkt"
-      ]
+      ],
+      "criteriaZh": [
+        "今天供应的一道菜",
+        "您点的菜",
+        "一个见面地点"
+      ],
+      "passage": "Kantine · Heute: Kartoffelsuppe 3 €, Reis mit Fisch 6 €, Nudeln mit Gemüse 5 €. Zu jedem warmen Essen bekommen Sie ein Glas Wasser gratis."
     },
     {
       "id": "m04-l03-lh1",

@@ -104,6 +104,11 @@
         "Gerät nennen",
         "Problem beschreiben",
         "Zeit für den Besuch nennen"
+      ],
+      "criteriaZh": [
+        "说明设备",
+        "描述问题",
+        "说明上门时间"
       ]
     },
     {

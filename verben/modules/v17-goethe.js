@@ -2,7 +2,7 @@ import {norm} from './learning-model.js';
 
 const oldIrregular=new Set('sein haben heißen kommen sprechen gehen fahren essen trinken möchten können müssen lesen schreiben anrufen finden abfahren einsteigen aussteigen helfen geben nehmen verstehen aufstehen schließen'.split(' '));
 const tails={abfliegen:'ab',abgeben:'ab',abholen:'ab',anbieten:'an',anfangen:'an',anklicken:'an',ankommen:'an',ankreuzen:'an',anmachen:'an',anmelden:'an',anziehen:'an',aufhören:'auf',ausfüllen:'aus',ausmachen:'aus',aussehen:'aus',ausziehen:'aus',einladen:'ein',fernsehen:'fern',kennenlernen:'kennen',mitbringen:'mit',mitkommen:'mit',mitmachen:'mit',mitnehmen:'mit','rad-fahren':'Rad',umziehen:'um',vorstellen:'vor','weh-tun':'weh'};
-const reflexive=new Set(['anmelden','anziehen','ausziehen','duschen','freuen','kümmern','treffen','vorstellen','waschen']);
+const reflexive=new Set(['anmelden','anziehen','ausziehen','duschen','entschuldigen','freuen','kümmern','treffen','vorstellen','waschen']);
 const pron=['mich','dich','sich','uns','euch','sich'];
 const idFor=de=>norm(de.replace(/^(?:\(sich\)|sich) /u,'')).replace(/\s+/g,'-');
 const have=t=>typeof t==='string'&&t.trim()===t&&t.length>0;

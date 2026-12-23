@@ -38,13 +38,16 @@
       "prompt": "Wann treffen sie sich vor dem Kino?",
       "options": [
         {
-          "text": "Samstag um 16 Uhr."
+          "text": "Samstag um 16 Uhr.",
+          "zh": "星期六 16点。"
         },
         {
-          "text": "Sonntag um 15:30 Uhr."
+          "text": "Sonntag um 15:30 Uhr.",
+          "zh": "星期天 15点30分。"
         },
         {
-          "text": "Sonntag um 16 Uhr."
+          "text": "Sonntag um 16 Uhr.",
+          "zh": "星期天 16点。"
         }
       ],
       "correct": [
@@ -107,6 +110,11 @@
         "ein Vorschlag",
         "eine Uhrzeit",
         "ein Treffpunkt"
+      ],
+      "criteriaZh": [
+        "一个建议",
+        "一个具体时间",
+        "一个见面地点"
       ]
     },
     {

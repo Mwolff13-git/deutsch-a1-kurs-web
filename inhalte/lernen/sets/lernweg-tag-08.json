@@ -573,11 +573,19 @@
         },
         {
           "text": "Um 10:30 Uhr.",
-          "zh": "10 点半。"
+          "zh": "10 点半。",
+          "feedback": {
+            "de": "„Halb“ im Deutschen bezeichnet die halbe Stunde vor der genannten Stunde.",
+            "zh": "德语中的“halb”指所说整点之前的半小时。"
+          }
         },
         {
           "text": "Um 11:00 Uhr.",
-          "zh": "11 点。"
+          "zh": "11 点。",
+          "feedback": {
+            "de": "Die Uhrzeit für die Pause ist nicht die Uhrzeit für den Kursbeginn.",
+            "zh": "休息时间并不是课程开始时间。"
+          }
         }
       ],
       "correct": [

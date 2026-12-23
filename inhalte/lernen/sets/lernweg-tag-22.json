@@ -414,11 +414,19 @@
         },
         {
           "text": "Auf dem Zimmer.",
-          "zh": "在客房里。"
+          "zh": "在客房里。",
+          "feedback": {
+            "de": "Hör auf die Antwort direkt nach „Wann gibt es Frühstück?“.",
+            "zh": "注意听“什么时候有早餐？”之后的回答。"
+          }
         },
         {
           "text": "Im zweiten Stock.",
-          "zh": "在地面以上第二层（通常称三楼）。"
+          "zh": "在地面以上第二层（通常称三楼）。",
+          "feedback": {
+            "de": "Lage des Zimmers und Ort des Frühstücks sind verschieden.",
+            "zh": "客房的位置和早餐地点不相同。"
+          }
         }
       ],
       "correct": [

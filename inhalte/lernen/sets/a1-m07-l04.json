@@ -154,12 +154,22 @@
             "15"
           ],
           "zh": "明天几点起可以联系到您"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Tragen Sie Adresse, Wohnungsnummer und Angaben zum Problem ein.",
         "Nennen Sie den Raum und seit wann das Problem besteht.",
         "Bitten Sie um einen Termin und nennen Sie Ihre verfügbare Zeit."
+      ],
+      "criteriaZh": [
+        "填写地址、公寓单元号和故障信息。",
+        "说明房间和故障开始时间。",
+        "请求预约并说明何时有空。"
       ]
     },
     {
@@ -232,13 +242,16 @@
       "prompt": "Bis wann sollen Sie anrufen?",
       "options": [
         {
-          "text": "Donnerstag um 12 Uhr."
+          "text": "Donnerstag um 12 Uhr.",
+          "zh": "星期四 12点。"
         },
         {
-          "text": "Mittwoch um 22 Uhr."
+          "text": "Mittwoch um 22 Uhr.",
+          "zh": "星期三 22点。"
         },
         {
-          "text": "Mittwoch um 12 Uhr."
+          "text": "Mittwoch um 12 Uhr.",
+          "zh": "星期三 12点。"
         }
       ],
       "correct": [

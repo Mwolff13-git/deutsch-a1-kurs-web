@@ -73,13 +73,16 @@
       "prompt": "Wann kann Tim am Freitag kommen?",
       "options": [
         {
-          "text": "Um 16 Uhr."
+          "text": "Um 16 Uhr.",
+          "zh": "在16点。"
         },
         {
-          "text": "Um 17 Uhr."
+          "text": "Um 17 Uhr.",
+          "zh": "在17点。"
         },
         {
-          "text": "Um 18 Uhr."
+          "text": "Um 18 Uhr.",
+          "zh": "在18点。"
         }
       ],
       "correct": [

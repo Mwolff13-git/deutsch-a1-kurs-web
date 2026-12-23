@@ -30,7 +30,7 @@ test('four shared bilingual nav destinations, virtual pages separate from existi
   assert.equal(courseRoute('#pruefungen').id,undefined);
   assert.equal(courseRoute('#modul/hoeren').moduleId,'hoeren');
   assert.equal(courseRoute('#modul/hoeren/pruefungstraining-modell-a').id,undefined);
-  assert.deepEqual(moduleDefinitions.map(x=>x.id),['wortschatz','verben','grammatik','uhrzeit','hoeren','satzbau']);
+  assert.deepEqual(moduleDefinitions.map(x=>x.id),['wortschatz','verben','grammatik','uhrzeit','zahlen','hoeren','satzbau']);
   assert.deepEqual(resolveCourseEntry('?ansicht=grammatik',new Map(),new Map()),{type:'basics'});
   assert.deepEqual(resolveCourseEntry('?ansicht=grammatik&verb=fahren',new Map([['fahren',true]]),new Map()),{type:'verb',id:'fahren'});
   assert.equal(resolveCourseEntry('?ansicht=grammatik&ansicht=grammatik',new Map(),new Map()),null);

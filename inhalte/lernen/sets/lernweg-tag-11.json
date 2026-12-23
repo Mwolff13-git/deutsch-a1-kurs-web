@@ -118,7 +118,11 @@
       "options": [
         {
           "text": "Sie geht rechts.",
-          "zh": "向右走。"
+          "zh": "向右走。",
+          "feedback": {
+            "de": "Die Lage des Rathauses und die Abbiegerichtung an der Ampel sind verschieden.",
+            "zh": "市政厅所在的位置和在红绿灯处转弯的方向是两回事。"
+          }
         },
         {
           "text": "Sie geht links.",
@@ -126,7 +130,11 @@
         },
         {
           "text": "Sie geht geradeaus.",
-          "zh": "直走。"
+          "zh": "直走。",
+          "feedback": {
+            "de": "Achte auf „bis zur Ampel“ und was danach gesagt wird.",
+            "zh": "注意“bis zur Ampel（直到红绿灯处）”以及后面说了什么。"
+          }
         }
       ],
       "correct": [

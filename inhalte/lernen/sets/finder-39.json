@@ -11,13 +11,16 @@
       "prompt": "Es ist Dienstag, 7:20 Uhr. Wann fährt der nächste Bus zum Bahnhof?",
       "options": [
         {
-          "text": "Um 7:10 Uhr."
+          "text": "Um 7:10 Uhr.",
+          "zh": "在7点10分。"
         },
         {
-          "text": "Um 7:30 Uhr."
+          "text": "Um 7:30 Uhr.",
+          "zh": "在7点30分。"
         },
         {
-          "text": "Um 8:10 Uhr."
+          "text": "Um 8:10 Uhr.",
+          "zh": "在8点10分。"
         }
       ],
       "correct": [
@@ -75,13 +78,16 @@
       "prompt": "Welche Linie fährt zum Museum?",
       "options": [
         {
-          "text": "Linie 8."
+          "text": "Linie 8.",
+          "zh": "8路。"
         },
         {
-          "text": "Linie 4."
+          "text": "Linie 4.",
+          "zh": "4路。"
         },
         {
-          "text": "Linie 6."
+          "text": "Linie 6.",
+          "zh": "6路。"
         }
       ],
       "correct": [
@@ -104,13 +110,16 @@
       "prompt": "Welche Linie fährt vom Rathaus zum Stadtpark?",
       "options": [
         {
-          "text": "Linie 4."
+          "text": "Linie 4.",
+          "zh": "4路。"
         },
         {
-          "text": "Linie 6."
+          "text": "Linie 6.",
+          "zh": "6路。"
         },
         {
-          "text": "Linie 8."
+          "text": "Linie 8.",
+          "zh": "8路。"
         }
       ],
       "correct": [

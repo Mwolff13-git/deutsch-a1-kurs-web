@@ -104,13 +104,16 @@
       "prompt": "Wann beginnt das Frühstück am Sonntag?",
       "options": [
         {
-          "text": "Um sieben Uhr."
+          "text": "Um sieben Uhr.",
+          "zh": "在7点。"
         },
         {
-          "text": "Um acht Uhr."
+          "text": "Um acht Uhr.",
+          "zh": "在8点。"
         },
         {
-          "text": "Um zehn Uhr."
+          "text": "Um zehn Uhr.",
+          "zh": "在10点。"
         }
       ],
       "correct": [

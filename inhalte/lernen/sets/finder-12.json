@@ -11,13 +11,16 @@
       "prompt": "Wann ist der neue Termin?",
       "options": [
         {
-          "text": "Donnerstag um 11 Uhr."
+          "text": "Donnerstag um 11 Uhr.",
+          "zh": "星期四 11点。"
         },
         {
-          "text": "Freitag um 9 Uhr."
+          "text": "Freitag um 9 Uhr.",
+          "zh": "星期五 9点。"
         },
         {
-          "text": "Freitag um 11 Uhr."
+          "text": "Freitag um 11 Uhr.",
+          "zh": "星期五 11点。"
         }
       ],
       "correct": [

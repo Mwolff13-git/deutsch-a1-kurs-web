@@ -40,13 +40,16 @@
       "prompt": "Bis wann können Sie das Paket am Samstag abholen?",
       "options": [
         {
-          "text": "Bis neun Uhr."
+          "text": "Bis neun Uhr.",
+          "zh": "到9点。"
         },
         {
-          "text": "Bis zwölf Uhr."
+          "text": "Bis zwölf Uhr.",
+          "zh": "到12点。"
         },
         {
-          "text": "Bis achtzehn Uhr."
+          "text": "Bis achtzehn Uhr.",
+          "zh": "到18点。"
         }
       ],
       "correct": [

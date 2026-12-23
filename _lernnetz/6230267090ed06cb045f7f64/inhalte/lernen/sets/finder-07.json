@@ -1,0 +1,196 @@
+{
+  "id": "finder-07",
+  "title": "Deutschkurs und Lernen",
+  "zh": "德语课与学习",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-k01",
+      "type": "choice",
+      "prompt": "In welchen Raum sollen Sie heute gehen?",
+      "options": [
+        {
+          "text": "In Raum 12.",
+          "zh": "在12号房间。"
+        },
+        {
+          "text": "In Raum 18.",
+          "zh": "在18号房间。"
+        },
+        {
+          "text": "In Raum 24.",
+          "zh": "在24号房间。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Raumwechsel",
+      "titleZh": "教室变更",
+      "sourceId": "alltag-k01",
+      "skill": "read",
+      "passage": "Deutsch A1 am Dienstag: Der Kurs beginnt wie immer um 18 Uhr. Heute ist der Kurs nicht in Raum 12. Bitte gehen Sie in Raum 24 im ersten Stock.",
+      "feedback": {
+        "de": "Heute ist der Kurs in Raum 24. Die Uhrzeit bleibt gleich.",
+        "zh": "今天的课程在 24 号教室。上课时间不变。"
+      }
+    },
+    {
+      "id": "a1-alltag-k02",
+      "type": "listen",
+      "prompt": "Was sollen Sie morgen mitbringen?",
+      "options": [
+        {
+          "text": "Das Kursbuch und einen Bleistift."
+        },
+        {
+          "text": "Das Wörterbuch und einen Bleistift."
+        },
+        {
+          "text": "Nur das Wörterbuch."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/a08a081779afcd943b13345a8cf096129cc5fff51ebbcfe7219ab4a266253b08.wav",
+        "slow": "medien/lernen/d1c5b4cd599cfbae7b2fa63223202149ca6d4944d1057e7c955993b464ebd4b9.wav"
+      },
+      "sourceType": "finder",
+      "title": "Was brauche ich?",
+      "titleZh": "我需要带什么？",
+      "sourceId": "alltag-k02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Sie brauchen das Kursbuch und einen Bleistift. Das Wörterbuch brauchen Sie nicht.",
+        "zh": "要带课本和一支铅笔。不需要带词典。"
+      },
+      "transcript": [
+        "Bitte bringen Sie morgen das Kursbuch und einen Bleistift mit. Das Wörterbuch brauchen Sie morgen nicht."
+      ]
+    },
+    {
+      "id": "a1-alltag-k03",
+      "type": "choice",
+      "prompt": "Was soll in der E-Mail stehen?",
+      "options": [
+        {
+          "text": "Die Adresse und der Geburtstag."
+        },
+        {
+          "text": "Der Name und die Telefonnummer."
+        },
+        {
+          "text": "Nur der Name."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Anmeldung per E-Mail",
+      "titleZh": "通过电子邮件报名",
+      "sourceId": "alltag-k03",
+      "skill": "read",
+      "passage": "Möchten Sie unseren Deutschkurs besuchen? Schreiben Sie bitte eine E-Mail an das Kursbüro. In die E-Mail schreiben Sie Ihren Namen und Ihre Telefonnummer. Sie müssen noch nichts bezahlen.",
+      "feedback": {
+        "de": "Das Kursbüro braucht den Namen und die Telefonnummer. Eine Zahlung ist noch nicht nötig.",
+        "zh": "课程办公室需要你的姓名和电话号码。现在还不用付款。"
+      }
+    },
+    {
+      "id": "a1-alltag-k04",
+      "type": "listen",
+      "prompt": "Wie schreibt man den Nachnamen?",
+      "options": [
+        {
+          "text": "Meyer"
+        },
+        {
+          "text": "Maier"
+        },
+        {
+          "text": "Meier"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/5aa7fab273ab62b731c8aeca210cb2bac04e799f21042a1876ff7be7d46cb2dc.wav",
+        "slow": "medien/lernen/81181817d4cf0ecd7d2477ec94f7a876400b3671899039dd0de381e451ea4aa9.wav"
+      },
+      "sourceType": "finder",
+      "title": "Einen Nachnamen buchstabieren",
+      "titleZh": "拼写姓氏",
+      "sourceId": "alltag-k04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Du hörst M, E, I, E und R. Der Nachname ist Meier.",
+        "zh": "录音中字母依次是 M、E、I、E、R。姓氏写作 Meier。"
+      },
+      "transcript": [
+        "Mein Nachname ist Meier. Ich buchstabiere: M wie Montag. E wie Essen. I wie Insel. E wie Essen. R wie Radio."
+      ]
+    },
+    {
+      "id": "a1-alltag-k05",
+      "type": "text",
+      "prompt": "Ergänzen Sie das fehlende Wort: Können Sie das bitte ___?",
+      "answers": [
+        "wiederholen"
+      ],
+      "sourceType": "finder",
+      "title": "Höflich nachfragen",
+      "titleZh": "礼貌地请对方重复",
+      "sourceId": "alltag-k05",
+      "skill": "write",
+      "passage": "Die Lehrerin spricht schnell. Sie möchten den Satz noch einmal hören.",
+      "feedback": {
+        "de": "„Wiederholen“ bedeutet „noch einmal sagen“. Nach „können“ steht hier der Infinitiv am Ende.",
+        "zh": "wiederholen 的意思是「再说一遍」。与 können 连用时，这里的动词原形放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-k06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage mit „Wann“ am Anfang.",
+      "options": [
+        {
+          "text": "der Deutschkurs"
+        },
+        {
+          "text": "beginnt"
+        },
+        {
+          "text": "Wann"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Wann beginnt der Kurs?",
+      "titleZh": "课程几点开始？",
+      "sourceId": "alltag-k06",
+      "skill": "write",
+      "passage": "Sie fragen nach der Uhrzeit. Der Deutschkurs steht im Mittelpunkt der Frage.",
+      "feedback": {
+        "de": "In der W-Frage steht direkt nach „Wann“ das Verb: „Wann beginnt der Deutschkurs?“",
+        "zh": "特殊疑问句中，wann 后面紧跟变位动词：Wann beginnt der Deutschkurs?（德语课几点开始？）"
+      }
+    }
+  ]
+}

@@ -40,13 +40,16 @@
       "prompt": "Was kostet es, die Hose kürzen zu lassen?",
       "options": [
         {
-          "text": "Zwölf Euro."
+          "text": "Zwölf Euro.",
+          "zh": "12欧元。"
         },
         {
-          "text": "Zwanzig Euro."
+          "text": "Zwanzig Euro.",
+          "zh": "20欧元。"
         },
         {
-          "text": "Zwei Euro."
+          "text": "Zwei Euro.",
+          "zh": "2欧元。"
         }
       ],
       "correct": [

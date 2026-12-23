@@ -123,11 +123,19 @@
       "options": [
         {
           "text": "Ohne Milch, mit Zucker.",
-          "zh": "不加牛奶，加糖。"
+          "zh": "不加牛奶，加糖。",
+          "feedback": {
+            "de": "Hör auf die Antwort auf die Frage nach Milch.",
+            "zh": "注意听关于是否加牛奶的回答。"
+          }
         },
         {
           "text": "Mit Milch und Zucker.",
-          "zh": "加牛奶和糖。"
+          "zh": "加牛奶和糖。",
+          "feedback": {
+            "de": "„Aber ohne“ schränkt einen Wunsch ein. Hör darauf, welche Zutat genannt wird.",
+            "zh": "“aber ohne”表示不加某样东西。注意听后面提到哪种配料。"
+          }
         },
         {
           "text": "Mit Milch, ohne Zucker.",

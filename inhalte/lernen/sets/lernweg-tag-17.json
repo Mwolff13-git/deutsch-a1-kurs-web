@@ -110,7 +110,11 @@
       "options": [
         {
           "text": "Sie schwimmt.",
-          "zh": "去游泳。"
+          "zh": "去游泳。",
+          "feedback": {
+            "de": "Auf die Frage zum Schwimmen folgt eine Verneinung.",
+            "zh": "关于游泳的问题后面有一个否定回答。"
+          }
         },
         {
           "text": "Sie fährt Rad.",
@@ -118,7 +122,11 @@
         },
         {
           "text": "Sie liest zu Hause.",
-          "zh": "在家看书。"
+          "zh": "在家看书。",
+          "feedback": {
+            "de": "Unterscheide die Antworten für Samstag und Sonntag.",
+            "zh": "区分星期六和星期天的回答。"
+          }
         }
       ],
       "correct": [

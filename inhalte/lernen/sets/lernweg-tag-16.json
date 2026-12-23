@@ -103,11 +103,19 @@
         },
         {
           "text": "Er putzt das Bad.",
-          "zh": "他打扫浴室。"
+          "zh": "他打扫浴室。",
+          "feedback": {
+            "de": "„Schon gemacht“ bezeichnet eine bereits erledigte Aufgabe.",
+            "zh": "“schon gemacht”表示这项任务已经完成。"
+          }
         },
         {
           "text": "Er macht die Küche sauber.",
-          "zh": "他打扫厨房。"
+          "zh": "他打扫厨房。",
+          "feedback": {
+            "de": "Achte darauf, wer „ich“ sagt und wer mit „du“ angesprochen wird.",
+            "zh": "注意是谁说“ich”，又是谁被称为“du”。"
+          }
         }
       ],
       "correct": [

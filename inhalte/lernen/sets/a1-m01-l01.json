@@ -106,6 +106,10 @@
       "criteria": [
         "eine Begrüßung",
         "Ihr Name"
+      ],
+      "criteriaZh": [
+        "一句问候语",
+        "您的姓名"
       ]
     },
     {

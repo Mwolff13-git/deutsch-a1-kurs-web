@@ -101,11 +101,19 @@
         },
         {
           "text": "Am Montag um 17 Uhr.",
-          "zh": "星期一 17 点。"
+          "zh": "星期一 17 点。",
+          "feedback": {
+            "de": "Hör gezielt auf den Wochentag für die Besichtigung.",
+            "zh": "特别注意安排看房的是星期几。"
+          }
         },
         {
           "text": "Am ersten Juni um 17 Uhr.",
-          "zh": "6 月 1 日 17 点。"
+          "zh": "6 月 1 日 17 点。",
+          "feedback": {
+            "de": "Einzug und Besichtigung sind zwei unterschiedliche Termine.",
+            "zh": "入住和看房是两个不同的日期。"
+          }
         }
       ],
       "correct": [

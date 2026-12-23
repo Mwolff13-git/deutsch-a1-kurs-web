@@ -1,3 +1,7 @@
+import {INSIGHTS_KEY} from '../../verben/modules/verb-insights-store.js';
+import {pilot} from '../../verben/modules/v20-grammar-pilot.js';
+import {more} from '../../verben/modules/v20-grammar-more.js';
+import {CLOCK_PROGRESS_KEY, readClockProgress,validateClockProgress,clockSummary} from './course-clock-progress.js';
 import {createLearningProgress} from './learning-progress-v2.js';
 import {isExamSet} from './exam-attempts.js';
 import {examStorageCoordinator} from './exam-storage-coordination.js';
@@ -11,12 +15,13 @@ import {MIXED_KEY} from '../../verben/modules/v18-mixed.js';
 import {repeatPinKey} from '../../verben/modules/verb-repeat-pin.js';
 
 export const MAX_SITE_BACKUP_BYTES=4*1024*1024;
-const format='a1-kurs-website-lernstand', version=1;
+const format='a1-kurs-website-lernstand', version=2, partialFormat='a1-kurs-website-lernstand-teil';
+const domainNames=['course','verbs','clock'];
 const courseFormat='a1-kurs-lernstand', verbFormat='a1-verben-lernstand';
 const prefix='a1-kurs:verben:';
 const guidedKey='a1-verben-guided-v15', roundKey='a1-verben-round-v16';
 const ownVerbKeys=[guidedKey,roundKey,MIXED_KEY,'a1-verben-v2','a1-verben-errors-v3',
-  'a1-verben-success-v1','a1-grammar-history-v1','a1-verben-navigation-epoch-v16'];
+  'a1-verben-success-v1','a1-grammar-history-v1',INSIGHTS_KEY,'a1-verben-navigation-epoch-v16'];
 const verbValueKey=key=>prefix+key;
 function readStoredVerbRecord(storage,key){
   const source=storage.getItem(key);
@@ -39,7 +44,7 @@ export async function loadVerbBackupCorpus(read=readReleaseFile){
     practice.verbs[verb.id].round.map(row=>row.answer.toLocaleLowerCase('de-DE')),[]]);
   const original=corpus(base,expansion);
   const {verbs,groups,entries}=extendGoethe(original,meta,batches);
-  return {verbs,groups,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
+  return {verbs,groups,grammarTopics:[...pilot,...more],exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
 }
 
 function verbTransfer(store, corpusData) {
@@ -107,11 +112,21 @@ function decode(json){
   if(!plain(file))throw Error('format');
   if(file.format===courseFormat)return {course:JSON.stringify(file),verbs:null};
   if(file.format===verbFormat)return {course:null,verbs:JSON.stringify(file)};
-  if(file.format!==format||file.version!==version||
-      Object.keys(file).sort().join(',')!=='course,format,verbs,version'||
+  if(file.format===partialFormat){
+    if(file.version!==1||Object.keys(file).sort().join(',')!=='domains,format,version'||!plain(file.domains))throw Error('format');
+    const {domains}=file,names=Object.keys(domains);
+    if(names.length<1||names.length>=domainNames.length||names.some(name=>!domainNames.includes(name)))throw Error('format');
+    if(names.includes('course')&&(!plain(domains.course)||domains.course.format!==courseFormat))throw Error('format');
+    if(names.includes('verbs')&&(!plain(domains.verbs)||domains.verbs.format!==verbFormat))throw Error('format');
+    return {course:names.includes('course')?JSON.stringify(domains.course):null,
+      verbs:names.includes('verbs')?JSON.stringify(domains.verbs):null,
+      clock:names.includes('clock')?validateClockProgress(domains.clock):null};
+  }
+  if(file.format!==format||![1,version].includes(file.version)||
+      Object.keys(file).sort().join(',')!==(file.version===1?'course,format,verbs,version':'clock,course,format,verbs,version')||
       !plain(file.course)||file.course.format!==courseFormat||
       !plain(file.verbs)||file.verbs.format!==verbFormat)throw Error('format');
-  return {course:JSON.stringify(file.course),verbs:JSON.stringify(file.verbs)};
+  return {course:JSON.stringify(file.course),verbs:JSON.stringify(file.verbs),clock:file.version===2?validateClockProgress(file.clock):null};
 }
 
 export function createCourseSiteBackup({
@@ -130,28 +145,53 @@ export function createCourseSiteBackup({
   }
   async function exportBackup(){
     if(!mayStart())return fail('exam');
-    let course,verbs;
-    try {course=createLearningProgress({storage,now}).exportBackup({include:allowed});}
-    catch{return fail('course-storage');}
-    if(!course.ok)return fail(course.reason==='size'?'size':'course-storage');
-    const partialCourse=course.warnings.length>0;
-    const fallback=reason=>({
-      ok:true,scope:'course',partialCourse,reason,json:course.json,
-      filename:course.filename.replace('lernstand-', 'lernstand-ohne-verben-'),
-    });
     let corpusData;
-    try {corpusData=await catalogue();}catch{return mayStart()?fallback('catalogue'):fail('exam');}
+    try{corpusData=await catalogue();}catch{}
     if(!mayStart())return fail('exam');
-    try {
-      const transfer=verbTransfer(storage,corpusData);
-      verbs=makeVerbBackup(transfer.read(),transfer.validate,new Date(now()));
-    } catch {return fallback('verb-storage');}
-    try {
-      const json=JSON.stringify({format,version,course:JSON.parse(course.json),verbs:JSON.parse(verbs.json)});
-      if(new TextEncoder().encode(json).length>MAX_SITE_BACKUP_BYTES)return fail('size');
-      return {ok:true,scope:'whole',json,partialCourse,
-        filename:'a1-kurs-gesamter-lernstand-'+new Date(now()).toISOString().slice(0,10)+'.json'};
-    } catch {return fail('storage');}
+    try{
+      return await coordinate(()=>{
+        if(!mayStart())return fail('exam');
+        const domains=Object.create(null),missing=Object.create(null);
+        let course,partialCourse=false,clockStored=false;
+        try {
+          course=createLearningProgress({storage,now}).exportBackup({include:allowed});
+          if(course.ok){domains.course=JSON.parse(course.json);partialCourse=course.warnings.length>0;}
+          else missing.course=course.reason==='size'?'size':'course-storage';
+        }catch{missing.course='course-storage';}
+        try {
+          clockStored=storage.getItem(CLOCK_PROGRESS_KEY)!==null;
+          domains.clock=readClockProgress(storage);
+        }catch{missing.clock='clock-storage';}
+        if(!corpusData)missing.verbs='catalogue';
+        else try{
+          const transfer=verbTransfer(storage,corpusData);
+          domains.verbs=JSON.parse(makeVerbBackup(transfer.read(),transfer.validate,new Date(now())).json);
+        }catch{missing.verbs='verb-storage';}
+        const complete=domainNames.every(name=>Object.hasOwn(domains,name));
+        if(!complete&&!clockStored&&Object.hasOwn(domains,'clock')){
+          // A never-initialized clock slot is not progress worth replacing in
+          // a selective backup. Preserve the old course-only recovery format.
+          delete domains.clock;missing.clock='not-present';
+        }
+        const included=domainNames.filter(name=>Object.hasOwn(domains,name));
+        const omitted=domainNames.filter(name=>!Object.hasOwn(domains,name));
+        if(!included.length)return fail(missing.course??missing.verbs??missing.clock??'storage');
+        const date=new Date(now()).toISOString().slice(0,10);
+        if(complete){
+          const json=JSON.stringify({format,version,course:domains.course,verbs:domains.verbs,clock:domains.clock});
+          if(new TextEncoder().encode(json).length>MAX_SITE_BACKUP_BYTES)return fail('size');
+          return {ok:true,scope:'whole',json,partialCourse,filename:'a1-kurs-gesamter-lernstand-'+date+'.json'};
+        }
+        if(included.length===1&&included[0]==='course'){
+          return {ok:true,scope:'course',partialCourse,reason:missing.verbs??missing.clock,
+            included,omitted,json:course.json,filename:course.filename.replace('lernstand-', 'lernstand-nur-kurs-ohne-verben-')};
+        }
+        const json=JSON.stringify({format:partialFormat,version:1,domains});
+        if(new TextEncoder().encode(json).length>MAX_SITE_BACKUP_BYTES)return fail('size');
+        return {ok:true,scope:'partial',partialCourse,included,omitted,
+          filename:'a1-kurs-teilsicherung-'+date+'.json',json};
+      });
+    }catch{return fail('storage');}
   }
   async function previewImport(json){
     if(!mayStart())return fail('exam');
@@ -166,9 +206,11 @@ export function createCourseSiteBackup({
       const existing=doc.course&&createLearningProgress({storage,now}).previewImport(doc.course);
       if(existing&&!existing.ok)return existing;
       // Old imports also show the retained local choices in their preview.
+      const summary=doc.clock?clockSummary(doc.clock):null;
       const before=verbs?[...ownVerbKeys,...corpusData.verbs.map(v=>repeatPinKey(v.id))]
         .map(verbValueKey).map(key=>[key,storage.getItem(key)]):[];
-      return {ok:true,course:existing?.total??null,verbs:verbs?.summary.completed??null,
+      if(doc.clock)before.push([CLOCK_PROGRESS_KEY,storage.getItem(CLOCK_PROGRESS_KEY)]);
+      return {ok:true,course:existing?.total??null,verbs:verbs?.summary.completed??null,...(summary?{clock:summary.answered}:{}),
         async apply(stillHere=()=>true){
           try {
             return await coordinate(()=>{
@@ -178,8 +220,9 @@ export function createCourseSiteBackup({
               const course=doc.course&&createLearningProgress({storage:plan.shadow,now}).stageBackup(doc.course,allowed);
               if(course&&!course.ok)return course;
               if(verbs)verbTransfer(plan.shadow,corpusData).apply(verbs.state);
+              if(doc.clock)plan.shadow.setItem(CLOCK_PROGRESS_KEY,JSON.stringify(doc.clock));
               const result=plan.commit();
-              return result.ok?{ok:true,course:course?.changes??null,verbs:verbs?.summary.completed??null}:result;
+              return result.ok?{ok:true,course:course?.changes??null,verbs:verbs?.summary.completed??null,...(summary?{clock:summary.answered}:{})}:result;
             });
           }catch{return fail('storage');}
         }};

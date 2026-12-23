@@ -75,13 +75,16 @@
       "prompt": "Wie viel kostet eine Karte für ein Kind?",
       "options": [
         {
-          "text": "9 Euro."
+          "text": "9 Euro.",
+          "zh": "9欧元。"
         },
         {
-          "text": "5 Euro."
+          "text": "5 Euro.",
+          "zh": "5欧元。"
         },
         {
-          "text": "14 Euro."
+          "text": "14 Euro.",
+          "zh": "14欧元。"
         }
       ],
       "correct": [

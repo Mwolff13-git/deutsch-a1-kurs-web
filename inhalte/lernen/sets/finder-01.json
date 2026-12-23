@@ -75,13 +75,16 @@
       "prompt": "Wann kannst du heute einkaufen?",
       "options": [
         {
-          "text": "Um 7 Uhr."
+          "text": "Um 7 Uhr.",
+          "zh": "在7点。"
         },
         {
-          "text": "Um 13 Uhr."
+          "text": "Um 13 Uhr.",
+          "zh": "在13点。"
         },
         {
-          "text": "Um 15 Uhr."
+          "text": "Um 15 Uhr.",
+          "zh": "在15点。"
         }
       ],
       "correct": [

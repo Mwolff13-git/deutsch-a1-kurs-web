@@ -1,7 +1,10 @@
-import {blank,normalizeState,status} from './learning-model.js?v=22-repeat';
+import {createVerbInsights} from './verb-insights-store.js?v=29-application';
+import {blank,normalizeState,status} from './learning-model.js?v=24-eleven';
 import {readRepeatPins,repeatPinWrites,useRepeatPins,validRepeatPin} from './verb-repeat-pin.js';
-import {sanitizeRound,phase,prompt} from './v16-round-model.js?v=17';
-import {MIXED_KEY,validateMixed} from './v18-mixed.js?v=18';
+import {phase,prompt} from './v16-round-model.js?v=17';
+import {matchesPracticeSnapshot,sanitizePracticeRound} from './verb-eleven-round.js?v=28-insights';
+import {validVerbScore} from './verb-eleven-score.js';
+import {MIXED_KEY,validateMixed} from './v18-mixed.js?v=28-insights';
 const keys=Object.freeze({guided:'a1-verben-guided-v15',round:'a1-verben-round-v16',mixed:MIXED_KEY,
   mastered:'a1-verben-v2',mistakes:'a1-verben-errors-v3',successes:'a1-verben-success-v1',grammar:'a1-grammar-history-v1'});
 const epochKey='a1-verben-navigation-epoch-v16';
@@ -27,12 +30,16 @@ function table(src,allowed,check){
  return out;
 }
 const parse=(storage,k)=>{try{return JSON.parse(storage.getItem(k)||'null');}catch{return null;}};
-export function createProgressTransfer({storage,verbs,groups,exercises,live}){
+export function createProgressTransfer({storage,verbs,groups,exercises,live,grammarTopics=[]}){
  const byId=new Map(verbs.map(v=>[v.id,v])),ids=new Set(byId.keys()),names=new Set(verbs.flatMap(v=>[v.id,v.de]));
+ const insights=createVerbInsights({storage,verbs,groups,grammarTopics,exercises});
  const extra=new Set(groups.flatMap(g=>[...(g.contrast||[]).map((_,i)=>g.id+'-c'+i),...(g.dialogueTask?[g.id+'-dialogue']:[])]));
  function read(){
   const src=live();
-  return {guided:{...(src.guided??blank()),repeatPins:readRepeatPins(storage,ids,{strict:true})},
+  const log=insights.read({strict:true});
+  const guided={...(src.guided??blank()),repeatPins:readRepeatPins(storage,ids,{strict:true})};
+  if(log.cutoff!==null||log.rounds.length||Object.keys(log.schedule).length)guided.insightsV1=log;
+  return {guided,
     round:src.round??null,mixed:src.mixed??null,
     mastered:parse(storage,keys.mastered)||{},mistakes:parse(storage,keys.mistakes)||{},
     successes:parse(storage,keys.successes)||{},grammar:parse(storage,keys.grammar)||{attempts:0,best:0}};
@@ -51,20 +58,22 @@ export function createProgressTransfer({storage,verbs,groups,exercises,live}){
    for(const id of g.review)insist(ids.has(id));
    if(has(g,'reviewAfter'))insist(ids.has(g.reviewAfter));
    table(g.extras,extra,v=>v===true||v==='done'||v==='deferred');
-   if(has(g,'performance'))table(g.performance,ids,v=>count(v,6));
+   if(has(g,'performance'))table(g.performance,ids,validVerbScore);
    if(g.cursor!==null){
     const c=g.cursor;insist(record(c)&&ids.has(c.id)&&viewKinds.has(c.kind)&&(!c.next||ids.has(c.next))&&(!c.extra||extra.has(c.extra)));
    }
   }
   const guided=normalizeState(g,mastered,verbs);
   if(g&&has(g,'repeatPins'))guided.repeatPins=table(g.repeatPins,ids,validRepeatPin);
+  if(g&&has(g,'insightsV1')){
+   const log=insights.validate(g.insightsV1);insist(log!==null);guided.insightsV1=log;
+  }
   const rr=raw.round;
   let round=null;
   if(rr!==null){
    insist(record(rr)&&guided.cursor&&rr.id===guided.cursor.id&&roundKinds.has(guided.cursor.kind)&&Array.isArray(rr.main)&&Array.isArray(rr.retry));
-   round=sanitizeRound(rr,rr.id);
-   insist(round.main.length===rr.main.length&&round.retry.length===rr.retry.length&&round.main.every((v,i)=>v===rr.main[i])&&round.retry.every((v,i)=>v===rr.retry[i]));
-   insist(round.settled===(rr.settled===true));
+   round=sanitizePracticeRound(rr,rr.id);
+   insist(matchesPracticeSnapshot(rr,round));
    if(rr.feedback){
     insist(phase(round).kind!=='done'&&record(rr.feedback)&&prompt(round,byId.get(rr.id),exercises.get(rr.id)).options.includes(rr.feedback.choice));
     insist(round.feedback?.choice===rr.feedback.choice&&round.feedback.ok===(rr.feedback.choice.toLocaleLowerCase('de-DE')===prompt(round,byId.get(rr.id),exercises.get(rr.id)).answer.toLocaleLowerCase('de-DE')));
@@ -84,10 +93,11 @@ export function createProgressTransfer({storage,verbs,groups,exercises,live}){
     completed,attempts:Object.values(guided.status).filter(v=>v.attempted).length,cursors,snapshots}};
  }
  function apply(state){
-  const {repeatPins,...guided}=state.guided??{};
+  const {repeatPins,insightsV1,...guided}=state.guided??{};
   // Old backups have no manual choices. They must not erase newer marks.
   const next=Object.entries(keys).map(([k,n])=>[n,state[k]===null?null:JSON.stringify(k==='guided'?guided:state[k])]);
   if(repeatPins!==undefined)next.push(...repeatPinWrites(ids,repeatPins));
+  if(insightsV1!==undefined)next.push(insights.importedWrite(insightsV1));
   const epoch=parse(storage,epochKey);next.push([epochKey,String(count(epoch)?epoch+1:1)]);
   const changes=next.map(([k,val])=>[k,val,storage.getItem(k)]).filter(([,val,old])=>val!==old);
   function write(k,val){if(val===null)storage.removeItem(k);else storage.setItem(k,val);}

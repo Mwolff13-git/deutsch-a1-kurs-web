@@ -11,13 +11,16 @@
       "prompt": "Bis wann ist der Lesesaal am Dienstag offen?",
       "options": [
         {
-          "text": "Bis 10 Uhr."
+          "text": "Bis 10 Uhr.",
+          "zh": "到十点。"
         },
         {
-          "text": "Bis 17 Uhr."
+          "text": "Bis 17 Uhr.",
+          "zh": "到十七点。"
         },
         {
-          "text": "Bis 18 Uhr."
+          "text": "Bis 18 Uhr.",
+          "zh": "到十八点。"
         }
       ],
       "correct": [
@@ -40,13 +43,16 @@
       "prompt": "Wann öffnet die Bibliothek morgen?",
       "options": [
         {
-          "text": "Um neun Uhr."
+          "text": "Um neun Uhr.",
+          "zh": "在9点。"
         },
         {
-          "text": "Um elf Uhr."
+          "text": "Um elf Uhr.",
+          "zh": "在11点。"
         },
         {
-          "text": "Um zwölf Uhr."
+          "text": "Um zwölf Uhr.",
+          "zh": "在12点。"
         }
       ],
       "correct": [
@@ -104,13 +110,16 @@
       "prompt": "Bis zu welchem Datum muss das Buch zurück sein?",
       "options": [
         {
-          "text": "Bis zum 2. Mai."
+          "text": "Bis zum 2. Mai.",
+          "zh": "到5月2日。"
         },
         {
-          "text": "Bis zum 12. Mai."
+          "text": "Bis zum 12. Mai.",
+          "zh": "到5月12日。"
         },
         {
-          "text": "Bis zum 20. Mai."
+          "text": "Bis zum 20. Mai.",
+          "zh": "到5月20日。"
         }
       ],
       "correct": [

@@ -11,13 +11,16 @@
       "prompt": "Wann soll Lin Nora anrufen?",
       "options": [
         {
-          "text": "Um 14 Uhr."
+          "text": "Um 14 Uhr.",
+          "zh": "在14点。"
         },
         {
-          "text": "Um 16 Uhr."
+          "text": "Um 16 Uhr.",
+          "zh": "在16点。"
         },
         {
-          "text": "Um 18 Uhr."
+          "text": "Um 18 Uhr.",
+          "zh": "在18点。"
         }
       ],
       "correct": [

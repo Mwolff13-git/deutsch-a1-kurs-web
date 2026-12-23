@@ -1,0 +1,199 @@
+{
+  "id": "finder-25",
+  "title": "Museum und Ausstellung",
+  "zh": "博物馆与展览",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-x01",
+      "type": "choice",
+      "prompt": "Bis wann ist die Kasse geöffnet?",
+      "options": [
+        {
+          "text": "Bis 16 Uhr.",
+          "zh": "到16点。"
+        },
+        {
+          "text": "Bis 17 Uhr.",
+          "zh": "到17点。"
+        },
+        {
+          "text": "Bis 18 Uhr.",
+          "zh": "到18点。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Kasse und Öffnungszeiten",
+      "titleZh": "售票处与开放时间",
+      "sourceId": "alltag-x01",
+      "skill": "read",
+      "passage": "Das Museum ist heute von 10 bis 18 Uhr geöffnet. Die Kasse schließt um 17 Uhr. Danach können Sie keine Eintrittskarte mehr kaufen.",
+      "feedback": {
+        "de": "Die Kasse schließt um 17 Uhr. Das Museum selbst bleibt bis 18 Uhr offen.",
+        "zh": "售票处十七点关闭，博物馆本身开放到十八点。"
+      }
+    },
+    {
+      "id": "a1-alltag-x02",
+      "type": "listen",
+      "prompt": "Wann beginnt die Führung?",
+      "options": [
+        {
+          "text": "Um 14:20 Uhr.",
+          "zh": "在14点20分。"
+        },
+        {
+          "text": "Um 14:30 Uhr.",
+          "zh": "在14点30分。"
+        },
+        {
+          "text": "Um 15:00 Uhr.",
+          "zh": "在15点。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/ad705af598945508dc6ae0f944146da17d33810b330c0fcbabb9e2782faf4733.wav",
+        "slow": "medien/lernen/6bfe174c9ab5235bbbd56c9ce50248cf100770c72f6eaf091253f7cd9e67f91e.wav"
+      },
+      "sourceType": "finder",
+      "title": "Die Führung am Nachmittag",
+      "titleZh": "下午的导览",
+      "sourceId": "alltag-x02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Führung beginnt um 14:30 Uhr. Die Gruppe trifft sich schon um 14:20 Uhr.",
+        "zh": "导览十四点三十分开始，大家十四点二十分先集合。"
+      },
+      "transcript": [
+        "Die Führung beginnt um vierzehn Uhr dreißig. Bitte kommen Sie schon um vierzehn Uhr zwanzig zur Kasse. Dort wartet Ihre Gruppe."
+      ]
+    },
+    {
+      "id": "a1-alltag-x03",
+      "type": "choice",
+      "prompt": "Was dürfen Besucher in der Ausstellung tun?",
+      "options": [
+        {
+          "text": "Fotos mit Blitz machen."
+        },
+        {
+          "text": "Im Ausstellungsraum essen."
+        },
+        {
+          "text": "Fotos ohne Blitz machen."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Ein Schild in der Ausstellung",
+      "titleZh": "展厅里的提示牌",
+      "sourceId": "alltag-x03",
+      "skill": "read",
+      "passage": "Fotos sind erlaubt. Fotografieren mit Blitz ist nicht erlaubt. Essen und Trinken sind nur im Café erlaubt.",
+      "feedback": {
+        "de": "Besucher dürfen Fotos ohne Blitz machen. Essen und Trinken sind nur im Café erlaubt.",
+        "zh": "参观者可以拍照，但不能用闪光灯。只有咖啡馆里可以吃东西和喝饮料。"
+      }
+    },
+    {
+      "id": "a1-alltag-x04",
+      "type": "listen",
+      "prompt": "Wo trifft sich die Gruppe heute?",
+      "options": [
+        {
+          "text": "Am Café im Erdgeschoss."
+        },
+        {
+          "text": "Am Haupteingang."
+        },
+        {
+          "text": "Im ersten Stock."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/6515c877de82677500b623af812c1924c00f809354ca166c484261f9d73852e6.wav",
+        "slow": "medien/lernen/8f0ce37f240bb35dfcfb4df0a8a37c4bbe594a86d7dc6920225e6289d331e646.wav"
+      },
+      "sourceType": "finder",
+      "title": "Der neue Treffpunkt im Museum",
+      "titleZh": "博物馆里的新集合地点",
+      "sourceId": "alltag-x04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Gruppe trifft sich heute am Café im Erdgeschoss. Der Haupteingang ist nicht mehr der Treffpunkt.",
+        "zh": "今天大家在底层的咖啡馆集合，不再在正门集合。"
+      },
+      "transcript": [
+        "Eine Änderung für die Gruppe. Wir treffen uns heute nicht am Haupteingang. Kommen Sie bitte zum Café im Erdgeschoss. Dort beginnt unsere Führung."
+      ]
+    },
+    {
+      "id": "a1-alltag-x05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich nehme an der Führung ___.",
+      "answers": [
+        "teil"
+      ],
+      "sourceType": "finder",
+      "title": "Bei der Führung dabei sein",
+      "titleZh": "参加导览",
+      "sourceId": "alltag-x05",
+      "skill": "write",
+      "passage": "Sie möchten bei der Führung dabei sein. Das Verb heißt „teilnehmen“.",
+      "feedback": {
+        "de": "„Teilnehmen“ ist trennbar: „Ich nehme an der Führung teil.“",
+        "zh": "teilnehmen 是可分动词。在这句话里，teil 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-x06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wo“.",
+      "options": [
+        {
+          "text": "der Eingang"
+        },
+        {
+          "text": "ist"
+        },
+        {
+          "text": "Wo"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach dem Eingang fragen",
+      "titleZh": "询问入口在哪里",
+      "sourceId": "alltag-x06",
+      "skill": "write",
+      "passage": "Sie stehen vor dem Museum und finden den Eingang nicht.",
+      "feedback": {
+        "de": "„Wo ist der Eingang?“ Das Verb „ist“ steht gleich nach „Wo“.",
+        "zh": "Wo ist der Eingang?（入口在哪里？）动词 ist 紧跟在 Wo 后面。"
+      }
+    }
+  ]
+}

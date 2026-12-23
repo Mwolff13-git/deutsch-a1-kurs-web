@@ -104,6 +104,11 @@
         "Montag und Uhrzeit nennen",
         "Um einen Tausch bitten",
         "Freitag anbieten"
+      ],
+      "criteriaZh": [
+        "说明星期一及具体时间",
+        "请求互换",
+        "提出星期五的安排"
       ]
     },
     {
@@ -144,13 +149,16 @@
       "prompt": "Um wie viel Uhr kommt Rita am Freitag in die Firma?",
       "options": [
         {
-          "text": "Um 7 Uhr."
+          "text": "Um 7 Uhr.",
+          "zh": "在7点。"
         },
         {
-          "text": "Um 11 Uhr."
+          "text": "Um 11 Uhr.",
+          "zh": "在11点。"
         },
         {
-          "text": "Um 9 Uhr."
+          "text": "Um 9 Uhr.",
+          "zh": "在9点。"
         }
       ],
       "correct": [

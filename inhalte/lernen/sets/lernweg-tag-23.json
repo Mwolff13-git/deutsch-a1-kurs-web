@@ -127,11 +127,19 @@
         },
         {
           "text": "Um zwei Uhr.",
-          "zh": "2 点。"
+          "zh": "2 点。",
+          "feedback": {
+            "de": "Unterscheide die Anzahl der vorhandenen Brote von der Abholzeit.",
+            "zh": "区分剩余面包的数量与取货时间。"
+          }
         },
         {
           "text": "Um zehn Uhr.",
-          "zh": "10 点。"
+          "zh": "10 点。",
+          "feedback": {
+            "de": "Welche Zahl wird zusammen mit „Uhr“ gesagt?",
+            "zh": "哪个数字和“Uhr”一起出现？"
+          }
         }
       ],
       "correct": [

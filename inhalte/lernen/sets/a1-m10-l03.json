@@ -38,13 +38,16 @@
       "prompt": "Wann ist der neue Termin?",
       "options": [
         {
-          "text": "Donnerstag um 15 Uhr."
+          "text": "Donnerstag um 15 Uhr.",
+          "zh": "星期四 15点。"
         },
         {
-          "text": "Freitag um 11 Uhr."
+          "text": "Freitag um 11 Uhr.",
+          "zh": "星期五 11点。"
         },
         {
-          "text": "Freitag um 15 Uhr."
+          "text": "Freitag um 15 Uhr.",
+          "zh": "星期五 15点。"
         }
       ],
       "correct": [
@@ -107,6 +110,11 @@
         "Alten Termin nennen",
         "Absagen",
         "Um einen Termin am Nachmittag bitten"
+      ],
+      "criteriaZh": [
+        "说明原来的预约时间",
+        "取消预约",
+        "请求改约在下午"
       ]
     },
     {

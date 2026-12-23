@@ -1,0 +1,231 @@
+#!/usr/bin/env node
+// Verify exact, independently reviewed ordinary-content repairs without changing
+// the historical V4/V5 source pins. A draft is deliberately not an approval.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {dirname,resolve,join} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
+import {isExamSet} from '../modules/study/exam-network-policy.js';
+
+export const HISTORICAL_SOURCE='f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42';
+export const INTEGRATED_BASE='382aed67a33c3ebc46cb582754670cc60e8db6aa';
+export const PUBLIC_BASE='596bc96f4b058257f6472770ca1be81ba6ff3838';
+export const OVERLAY_SCHEMA='course-qa-reviewed-overlay/v1';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const cataloguePath='inhalte/lernen/katalog.json';
+const setDir='inhalte/lernen/sets';
+const historicalCatalogueSha='f3dc848558273d3f449d0b19b72a766bd3eece0a75b5f2b84c5e642500cf63c8';
+const graphPins=Object.freeze({
+ 'catalog.json':'1e2945803410bdbdd3d9a4292ccccea4bd2abc0555b4a812c0b89220e4f27176',
+ 'groups.json':'d3c6a100cd0b96b1052c3f083048e5c575147a22718b7147c951d26061df1c7c',
+ 'overview.json':'7d13a7439043640dff321283d91336fb1f6d7eb3a614fb1ecf29f251add8db23',
+ 'relations.json':'9b188ca384f6baef0dbb1167a02dd35a321e9ca367bcf1d1e6af3b24e21d4e63',
+});
+const sha=value=>createHash('sha256').update(value).digest('hex');
+const valueHash=value=>value===undefined?null:sha(JSON.stringify(value));
+const sorted=xs=>[...xs].sort();
+const same=isDeepStrictEqual;
+const isObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const exactKeys=(value,keys)=>isObject(value)&&same(sorted(Object.keys(value)),sorted(keys));
+const str=x=>typeof x==='string'&&x.trim().length>0;
+const escapePointer=x=>String(x).replace(/~/g,'~0').replace(/\//g,'~1');
+const unescapePointer=x=>x.replace(/~1/g,'/').replace(/~0/g,'~');
+const formalSet=isExamSet;
+const get=(entry,path)=>path.reduce((v,k)=>v?.[k],entry);
+const prefix=(old,next)=>Array.isArray(old)&&Array.isArray(next)&&next.length>=old.length&&old.every((v,i)=>same(v,next[i]));
+const recallIds=new Set([
+ 'orig-76efbfe418ce09496398-abruf','orig-5a9da191db07ef4a7e5f-abruf','orig-39997b9cd40a3d22e674-abruf',
+]);
+const mixedIds=new Set(['m10-l01','m05-l02','m10-l02','m08-l02','m11-l03','m09-l04','m06-l04','m08-l01','m07-l01','m12-l03','m07-l04'].map(id=>'a1-'+id+'/'+id+'-write'));
+const stimuliIds=new Set(['a1-m12-l01/m12-l01-write','a1-m04-l03/m04-l03-write']);
+const telIds=new Set(['a1-m07-l01/m07-l01-review-write-1','a1-m07-l01/m07-l01-review-write-2']);
+const timeIds=new Set(['a1-m05-l02/m05-l02-review-write-1','a1-m05-l02/m05-l02-review-write-2','a1-m02-l04/m02-l04-review-write-2','a1-m11-l03/m11-l03-review-write-2']);
+const F18='finder-18/a1-alltag-c01';
+
+function pointerDiff(before,after,path=[],out=[]){
+ if(same(before,after))return out;
+ if(before!==undefined&&after!==undefined&&((Array.isArray(before)&&Array.isArray(after))||(isObject(before)&&isObject(after)))){
+  for(const key of sorted(new Set([...Object.keys(before),...Object.keys(after)])))pointerDiff(before[key],after[key],[...path,key],out);
+ }else{
+  out.push({pointer:'/'+path.map(escapePointer).join('/'),change:before===undefined?'add':after===undefined?'remove':'replace',
+   oldValueSha256:valueHash(before),newValueSha256:valueHash(after)});
+ }
+ return out;
+}
+
+// Strict, round-specific allowlist. QA approval must also match every actual
+// pointer/hash. Changes to IDs, media paths, option keys/text, exam data,
+// relationship fields, and existing accepted answers are never allowed.
+function eligibleIssues(id,before,after,change){
+ const p=change.pointer.slice(1).split('/').map(unescapePointer);
+ const [k,i,field,j]=p;const add=change.change==='add',v=get(after,p);
+ if(k==='fields'&&p.length===2&&add&&mixedIds.has(id)&&Array.isArray(before.fields)&&Number(i)===before.fields.length&&after.fields.length===before.fields.length+1
+  &&exactKeys(v,['label','zh','multiline'])&&str(v.label)&&str(v.zh)&&v.multiline===true)return ['C01'];
+ if(p.length===1&&['passage','passageZh'].includes(k)&&stimuliIds.has(id)&&str(v))return ['C02'];
+ if(k==='fields'&&p.length===4&&field==='answers'&&add&&str(v)&&prefix(get(before,p.slice(0,3)),get(after,p.slice(0,3)))){
+  if(telIds.has(id))return ['C03'];if(timeIds.has(id))return ['C04'];
+ }
+ if(k==='answers'&&p.length===2&&add&&str(v)&&recallIds.has(before.id)&&prefix(before.answers,after.answers))return ['C05'];
+ if(k==='options'&&field==='feedback'&&p.length===3&&add&&Array.isArray(before.correct)&&!before.correct.includes(Number(i))&&['choice','listen'].includes(before.type)&&exactKeys(v,['de','zh'])&&str(v.de)&&str(v.zh))return ['C06'];
+ if(k==='criteriaZh'&&p.length===1&&add&&Array.isArray(v)&&v.every(str)&&v.length===before.criteria?.length)return ['C07'];
+ if(k==='options'&&field==='zh'&&p.length===3&&add&&str(v)&&(before.type==='choice'&&before.skill==='read'||before.type==='listen'&&before.skill==='hear'))return ['C08'];
+ if(p.length===1&&['title','titleZh'].includes(k)&&id===F18&&str(v))return ['Finder18'];
+ return [];
+}
+
+export function describeSetDelta(path,oldBytes,newBytes){
+ const old=JSON.parse(oldBytes),now=JSON.parse(newBytes);
+ assert.equal(path,setDir+'/'+old.id+'.json','noncanonical source path');
+ assert.deepEqual({...now,entries:null},{...old,entries:null},'set identity/title/metadata changed: '+path);
+ assert.ok(Array.isArray(old.entries)&&Array.isArray(now.entries),'missing entries: '+path);
+ assert.deepEqual(now.entries.map(e=>e.id),old.entries.map(e=>e.id),'canonical entry roster/order changed: '+path);
+ assert.equal(new Set(old.entries.map(e=>e.id)).size,old.entries.length,'duplicate original entry: '+path);
+ if(sha(oldBytes)===sha(newBytes))return null;
+ assert.ok(!formalSet(old)&&!formalSet(now),'protected exam bytes changed: '+path);
+ const entries=[];
+ for(const [i,before]of old.entries.entries()){
+  const after=now.entries[i],id=old.id+'/'+before.id;
+  const changes=pointerDiff(before,after);
+  if(!changes.length)continue;
+  for(const change of changes){
+   const eligible=eligibleIssues(id,before,after,change);
+   assert.ok(eligible.length,'unapproved class of content change: '+id+change.pointer);
+   change.eligibleQaIssueIds=eligible;
+   change.qaIssueIds=[]; // reviewer must approve, even for a known issue
+  }
+  entries.push({entryId:id,changes});
+ }
+ assert.ok(entries.length,'raw bytes changed without a reviewed entry change: '+path);
+ return {path,oldSha256:sha(oldBytes),newSha256:sha(newBytes),entries};
+}
+
+function git(source,args,options={}){
+ return execFileSync('git',['-C',source,...args],{maxBuffer:64*1024*1024,...options});
+}
+export function historicalCorpus(source){
+ assert.equal(git(source,['rev-parse',HISTORICAL_SOURCE],{encoding:'utf8'}).trim(),HISTORICAL_SOURCE,
+  'exact historical source required (use --source to name its Git checkout)');
+ const catalogue=git(source,['show',HISTORICAL_SOURCE+':'+cataloguePath]);
+ assert.equal(sha(catalogue),historicalCatalogueSha,'historical catalogue pin changed');
+ const paths=JSON.parse(catalogue).sets.map(row=>setDir+'/'+row.file);
+ const tree=git(source,['ls-tree','-r','--name-only',HISTORICAL_SOURCE,'--',setDir],{encoding:'utf8'}).trim().split('\n');
+ assert.deepEqual(sorted(tree),sorted(paths),'historical set roster differs from catalogue');
+ // Read exact old blobs in one batch (no checkout mutations).
+ const bytes=git(source,['cat-file','--batch'],{input:paths.map(path=>HISTORICAL_SOURCE+':'+path).join('\n')+'\n'});
+ let off=0;const sets=new Map();
+ for(const path of paths){
+  const end=bytes.indexOf(10,off);assert.ok(end>=off,'truncated historical batch');
+  const header=bytes.subarray(off,end).toString('ascii').match(/^[a-f0-9]{40} blob (\d+)$/);
+  assert.ok(header,'missing historical blob: '+path);
+  const len=Number(header[1]);const from=end+1;off=from+len+1;
+  assert.equal(bytes[off-1],10,'truncated historical blob: '+path);
+  sets.set(path,bytes.subarray(from,off-1));
+ }
+ assert.equal(off,bytes.length,'unexpected historical batch bytes');
+ return {catalogue,sets};
+}
+
+export function proposeCourseQaOverlay({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root}={}){
+ site=resolve(site);source=resolve(source);
+ const original=historicalCorpus(source);
+ const currentCatalogue=readFileSync(join(site,cataloguePath));
+ assert.equal(sha(currentCatalogue),historicalCatalogueSha,'canonical catalogue changed');
+ const paths=sorted(original.sets.keys());
+ assert.deepEqual(sorted(readdirSync(join(site,setDir)).map(f=>setDir+'/'+f)),paths,'unknown, missing or duplicate set path');
+ const graphFiles=sorted(readdirSync(join(site,'inhalte/lernen/network-v4')));
+ assert.deepEqual(graphFiles,sorted(Object.keys(graphPins)),'graph source roster changed');
+ for(const [file,digest] of Object.entries(graphPins)){
+  assert.equal(sha(readFileSync(join(site,'inhalte/lernen/network-v4',file))),digest,'historical graph/topology/group proof changed: '+file);
+ }
+ const totals={sets:0,entries:0,formalSets:0,formalEntries:0},sets=[];
+ for(const path of paths){
+  const before=original.sets.get(path),doc=JSON.parse(before);
+  totals.sets++;totals.entries+=doc.entries.length;
+  if(formalSet(doc)){totals.formalSets++;totals.formalEntries+=doc.entries.length;}
+  const delta=describeSetDelta(path,before,readFileSync(join(site,path)));
+  if(delta)sets.push(delta);
+ }
+ assert.deepEqual(totals,{sets:237,entries:1802,formalSets:7,formalEntries:93});
+ return {schema:OVERLAY_SCHEMA,status:'draft',historicalSource:HISTORICAL_SOURCE,integratedBase:INTEGRATED_BASE,
+  publicBase:PUBLIC_BASE,totals,review:null,sets};
+}
+
+// Fill only the draft's issue labels from the lane's exact evidence map.
+// This verifies mapping integrity, not linguistic correctness or approval.
+export function mapDraftQaIssues(draft,mapping,site=root){
+ assert.equal(draft.status,'draft','cannot remap an approved manifest');
+ assert.ok(Array.isArray(mapping)&&mapping.length===draft.sets.length,'lane map set count differs');
+ const rows=new Map(mapping.map(row=>[row.path,row]));assert.equal(rows.size,mapping.length,'duplicate lane map path');
+ for(const set of draft.sets){
+  const row=rows.get(set.path);
+  assert.ok(exactKeys(row,['path','before','after','changes'])&&row.before===set.oldSha256&&row.after===set.newSha256,'lane map digest mismatch: '+set.path);
+  const doc=JSON.parse(readFileSync(join(site,set.path),'utf8'));const byPointer=new Map();
+  assert.ok(Array.isArray(row.changes),'missing lane changes');
+  for(const r of row.changes){
+   assert.ok(exactKeys(r,['id','pointer','qa'])&&typeof r.pointer==='string','invalid lane map row');
+   const m=r.pointer.match(/^\/entries\/(0|[1-9]\d*)(\/.+)$/);assert.ok(m,'noncanonical lane pointer');
+   assert.equal(doc.entries[Number(m[1])]?.id,r.id,'lane pointer does not reference its declared entry');
+   const key=r.id+m[2];assert.ok(!byPointer.has(key),'duplicate lane map pointer');byPointer.set(key,r.qa);
+  }
+  for(const entry of set.entries)for(const change of entry.changes){
+   const key=entry.entryId.slice(entry.entryId.indexOf('/')+1)+change.pointer;
+   assert.ok(change.eligibleQaIssueIds.includes(byPointer.get(key)),'wrong or missing lane QA label: '+entry.entryId+change.pointer);
+   change.qaIssueIds=[byPointer.get(key)];byPointer.delete(key);
+  }
+  assert.equal(byPointer.size,0,'extra field in lane map: '+set.path);rows.delete(set.path);
+ }
+ assert.equal(rows.size,0,'extra set in lane map');
+ return draft;
+}
+
+// Separate verification of the approved candidate from proposal generation.
+// The caller must pin the approval artifact's raw bytes independently.
+export function verifyCourseQaOverlay({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root,manifestPath,manifestSha256}={}){
+ assert.ok(typeof manifestPath==='string'&&manifestPath.length,'explicit reviewed overlay manifest required');
+ assert.match(manifestSha256??'',/^[0-9a-f]{64}$/,'independent exact manifest SHA256 pin required');
+ const raw=readFileSync(resolve(manifestPath));assert.equal(sha(raw),manifestSha256,'reviewed manifest hash mismatch');
+ const approved=JSON.parse(raw),actual=proposeCourseQaOverlay({site,source});
+ assert.ok(exactKeys(approved,Object.keys(actual)),'invalid approved overlay schema');
+ for(const key of ['schema','historicalSource','integratedBase','publicBase','totals'])assert.deepEqual(approved[key],actual[key],'review header changed: '+key);
+ assert.equal(approved.status,'approved','draft cannot authorize changes');
+ assert.ok(exactKeys(approved.review,['reviewer','scope'])&&str(approved.review.reviewer)&&str(approved.review.scope),'independent review record required');
+ assert.ok(Array.isArray(approved.sets)&&approved.sets.length===actual.sets.length,'extra/missing approved set');
+ const digests=new Map();
+ for(const [si,want] of actual.sets.entries()){
+  const got=approved.sets[si];assert.ok(exactKeys(got,Object.keys(want)),'invalid approved set record');
+  for(const key of ['path','oldSha256','newSha256'])assert.equal(got[key],want[key],'set path/digest mismatch: '+want.path);
+  assert.ok(Array.isArray(got.entries)&&got.entries.length===want.entries.length,'extra/missing approved entry: '+want.path);
+  for(const [ei,row] of want.entries.entries()){
+   const g=got.entries[ei];assert.ok(exactKeys(g,Object.keys(row)),'invalid approved entry record');
+   assert.equal(g.entryId,row.entryId,'approved canonical ID mismatch');
+   assert.ok(Array.isArray(g.changes)&&g.changes.length===row.changes.length,'extra/missing approved pointer: '+row.entryId);
+   for(const [ci,c] of row.changes.entries()){
+    const v=g.changes[ci];assert.ok(exactKeys(v,Object.keys(c)),'invalid approved pointer');
+    for(const key of Object.keys(c).filter(k=>k!=='qaIssueIds'))assert.deepEqual(v[key],c[key],'approved field mismatch: '+row.entryId+c.pointer);
+    assert.ok(Array.isArray(v.qaIssueIds)&&v.qaIssueIds.length>0&&new Set(v.qaIssueIds).size===v.qaIssueIds.length&&v.qaIssueIds.every(q=>c.eligibleQaIssueIds.includes(q)),'missing/wrong QA approval ID: '+row.entryId+c.pointer);
+   }
+  }
+  digests.set(want.path,{oldSha256:want.oldSha256,newSha256:want.newSha256});
+ }
+ return Object.freeze({totals:Object.freeze({...actual.totals}),changedSets:digests.size,
+  allowsPinnedSet(path,oldSha256,newSha256){const item=digests.get(path);return !!item&&item.oldSha256===oldSha256&&item.newSha256===newSha256;}});
+}
+function cli(args){
+ const value=(key)=>{const i=args.indexOf(key);if(i<0)return undefined;assert.ok(args[i+1]&&!args[i+1].startsWith('--'),key+' requires value');return args[i+1];};
+ const site=value('--site')??root,source=value('--source')??process.env.COURSE_QA_HISTORICAL_SOURCE??root;
+ assert.notEqual(args.includes('--propose'),args.includes('--verify'),'choose --propose or --verify');
+ if(args.includes('--propose')){
+  const out=value('--output');assert.ok(out,'--propose requires --output');
+  const draft=proposeCourseQaOverlay({site,source});
+  const map=value('--map');if(map)mapDraftQaIssues(draft,JSON.parse(readFileSync(resolve(map),'utf8')),site);
+  writeFileSync(resolve(out),JSON.stringify(draft,null,2)+'\n',{flag:'wx'});
+  console.log(JSON.stringify({status:'draft; review still required',sets:draft.sets.length,output:out}));
+ }else{
+  const result=verifyCourseQaOverlay({site,source,manifestPath:value('--verify'),manifestSha256:value('--manifest-sha256')});
+  console.log(JSON.stringify({status:'reviewed exact overlay verified',totals:result.totals,changedSets:result.changedSets}));
+ }
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)cli(process.argv.slice(2));

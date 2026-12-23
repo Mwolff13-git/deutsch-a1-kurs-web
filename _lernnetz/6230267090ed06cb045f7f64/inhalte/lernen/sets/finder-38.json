@@ -1,0 +1,201 @@
+{
+  "id": "finder-38",
+  "title": "Mülltrennung und Recyclinghof",
+  "zh": "垃圾分类与回收站",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-al01",
+      "type": "choice",
+      "prompt": "Wann kann man laut Schild zum Recyclinghof kommen?",
+      "options": [
+        {
+          "text": "Am Montag um 10 Uhr.",
+          "zh": "星期一 10点。"
+        },
+        {
+          "text": "Am Samstag um 10 Uhr.",
+          "zh": "星期六 10点。"
+        },
+        {
+          "text": "Am Samstag um 14 Uhr.",
+          "zh": "星期六 14点。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Das Schild an der Einfahrt",
+      "titleZh": "入口处的告示",
+      "sourceId": "alltag-al01",
+      "skill": "read",
+      "passage": "Recyclinghof: Dienstag bis Freitag von 9 bis 17 Uhr. Samstag von 9 bis 12 Uhr. Montag geschlossen.",
+      "feedback": {
+        "de": "Am Samstag ist von 9 bis 12 Uhr geöffnet. Um 10 Uhr kann man also kommen.",
+        "zh": "标识上写着周六九点到十二点开放，所以十点可以去。"
+      }
+    },
+    {
+      "id": "a1-alltag-al02",
+      "type": "listen",
+      "prompt": "Welcher Container ist für Pappe?",
+      "options": [
+        {
+          "text": "Container 5."
+        },
+        {
+          "text": "Container 6."
+        },
+        {
+          "text": "Container 7."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/d1925d694f28efd6e100b945a16562cbca52e8abcd252cf0545758fe7235796d.wav",
+        "slow": "medien/lernen/d61443f2b115f904665ad1123c363a7c4779e63a65b9fbac048f992c68f1822f.wav"
+      },
+      "sourceType": "finder",
+      "title": "Der richtige Container",
+      "titleZh": "该用哪个回收箱？",
+      "sourceId": "alltag-al02",
+      "skill": "hear",
+      "feedback": {
+        "de": "In der Ansage ist Container 5 für Papier und Pappe. Container 6 ist für Holz.",
+        "zh": "广播说纸和纸板放进五号回收箱，木材放进六号回收箱。"
+      },
+      "transcript": [
+        "Für Papier und Pappe nehmen Sie bitte Container fünf. Container sechs ist für Holz. Bei Fragen kommen Sie zum Schalter."
+      ]
+    },
+    {
+      "id": "a1-alltag-al03",
+      "type": "choice",
+      "prompt": "Was darf laut Hinweis in diese Tonne?",
+      "options": [
+        {
+          "text": "Ein alter Teller."
+        },
+        {
+          "text": "Ein Trinkglas."
+        },
+        {
+          "text": "Eine leere Glasflasche."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Ein Hinweis an der Tonne",
+      "titleZh": "回收桶上的提示",
+      "sourceId": "alltag-al03",
+      "skill": "read",
+      "passage": "Hier bitte nur leere Glasflaschen. Teller und Trinkgläser gehören nicht in diese Tonne.",
+      "feedback": {
+        "de": "Auf dem Schild steht „nur leere Glasflaschen“. Teller und Trinkgläser sind hier nicht erlaubt.",
+        "zh": "提示写着只收空玻璃瓶。盘子和玻璃杯不能放进这个桶。"
+      }
+    },
+    {
+      "id": "a1-alltag-al04",
+      "type": "listen",
+      "prompt": "Wo soll man heute hinausfahren?",
+      "options": [
+        {
+          "text": "Geradeaus."
+        },
+        {
+          "text": "Rechts."
+        },
+        {
+          "text": "Links."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/31e16f456286c99995af279ed78f5aba55ac4237d331d5efb348ddd75e5be4e7.wav",
+        "slow": "medien/lernen/5b35f01e04044fe8a7f663b5b73a53ddf92e42758c24b67d7fab1e6c78e491ba.wav"
+      },
+      "sourceType": "finder",
+      "title": "Heute bitte anders fahren",
+      "titleZh": "今天请走另一条路线",
+      "sourceId": "alltag-al04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Heute ist die linke Ausfahrt geschlossen. Man soll rechts hinausfahren.",
+        "zh": "今天左边的出口关闭，请从右边出去。"
+      },
+      "transcript": [
+        "Achtung, die Ausfahrt links ist heute zu. Fahren Sie bitte rechts hinaus. Die Einfahrt bleibt vorne an der Straße."
+      ]
+    },
+    {
+      "id": "a1-alltag-al05",
+      "type": "text",
+      "prompt": "Ergänzen Sie das Gegenteil von „Einfahrt“: Dort ist die ___.",
+      "answers": [
+        "Ausfahrt"
+      ],
+      "sourceType": "finder",
+      "title": "Den Weg beschreiben",
+      "titleZh": "描述路线",
+      "sourceId": "alltag-al05",
+      "skill": "write",
+      "passage": "Ein Auto kommt in den Hof. Dafür gibt es die Einfahrt. Ein Auto fährt wieder hinaus.",
+      "feedback": {
+        "de": "Wer hineinfährt, benutzt die Einfahrt. Wer hinausfährt, benutzt die Ausfahrt.",
+        "zh": "Einfahrt 是车辆入口，Ausfahrt 是车辆出口。"
+      }
+    },
+    {
+      "id": "a1-alltag-al06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage mit „Wo“.",
+      "options": [
+        {
+          "text": "für Papier"
+        },
+        {
+          "text": "der Container"
+        },
+        {
+          "text": "Wo"
+        },
+        {
+          "text": "ist"
+        }
+      ],
+      "correct": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          3,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach dem Papiercontainer fragen",
+      "titleZh": "询问纸类回收箱在哪儿",
+      "sourceId": "alltag-al06",
+      "skill": "write",
+      "passage": "Sie sind auf dem Recyclinghof und möchten Papier abgeben.",
+      "feedback": {
+        "de": "„Wo ist der Container für Papier?“ Das Verb „ist“ steht direkt nach „Wo“.",
+        "zh": "Wo ist der Container für Papier?（纸类回收箱在哪里？）动词 ist 紧跟 Wo。"
+      }
+    }
+  ]
+}

@@ -11,13 +11,16 @@
       "prompt": "Wann sollen Sie am Samstag spätestens am Nordbahnhof sein?",
       "options": [
         {
-          "text": "Um 08:15 Uhr."
+          "text": "Um 08:15 Uhr.",
+          "zh": "在8点15分。"
         },
         {
-          "text": "Um 07:45 Uhr."
+          "text": "Um 07:45 Uhr.",
+          "zh": "在7点45分。"
         },
         {
-          "text": "Um 17:15 Uhr."
+          "text": "Um 17:15 Uhr.",
+          "zh": "在17点15分。"
         }
       ],
       "correct": [
@@ -153,12 +156,22 @@
             "14.5"
           ],
           "zh": "返程"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Tragen Sie Name, Ziel, Personenzahl und beide Daten ein.",
         "Bitten Sie um zwei Plätze.",
         "Fragen Sie, ob Sie einen Koffer mitnehmen können."
+      ],
+      "criteriaZh": [
+        "填写姓名、目的地、人数和往返日期。",
+        "请求预订两个座位。",
+        "询问是否可以携带一个行李箱。"
       ]
     },
     {
@@ -167,13 +180,16 @@
       "prompt": "An welchem Tag ist die Rückfahrt?",
       "options": [
         {
-          "text": "Samstag."
+          "text": "Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Sonntag."
+          "text": "Sonntag.",
+          "zh": "星期天。"
         },
         {
-          "text": "Donnerstag."
+          "text": "Donnerstag.",
+          "zh": "星期四。"
         }
       ],
       "correct": [
@@ -199,13 +215,16 @@
       "prompt": "An welchem Tag ist die Rückfahrt?",
       "options": [
         {
-          "text": "Mittwoch."
+          "text": "Mittwoch.",
+          "zh": "星期三。"
         },
         {
-          "text": "Freitag."
+          "text": "Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Samstag."
+          "text": "Samstag.",
+          "zh": "星期六。"
         }
       ],
       "correct": [

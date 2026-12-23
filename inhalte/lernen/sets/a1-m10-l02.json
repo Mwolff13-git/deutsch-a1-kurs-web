@@ -134,12 +134,22 @@
             "Bus 3"
           ],
           "zh": "公交线路"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Gegenstand und Farbe nennen",
         "Bus und Tag nennen",
         "Nach dem Rucksack fragen"
+      ],
+      "criteriaZh": [
+        "说明物品和颜色",
+        "说明公交线路和日期",
+        "询问背包"
       ]
     },
     {

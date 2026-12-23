@@ -107,6 +107,11 @@
         "Ihr Herkunftsland",
         "Ihr Wohnort",
         "eine Sprache"
+      ],
+      "criteriaZh": [
+        "您的原籍国",
+        "您的居住地",
+        "一种语言"
       ]
     },
     {

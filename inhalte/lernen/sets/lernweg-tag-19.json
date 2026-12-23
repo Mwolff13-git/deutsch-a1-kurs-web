@@ -721,11 +721,19 @@
       "options": [
         {
           "text": "In der Küche gibt es kein warmes Wasser.",
-          "zh": "厨房没有热水。"
+          "zh": "厨房没有热水。",
+          "feedback": {
+            "de": "Vergleiche die Aussage zum Bad mit der Aussage zur Küche.",
+            "zh": "比较关于浴室和厨房的两句话。"
+          }
         },
         {
           "text": "Das Fenster im Bad geht nicht auf.",
-          "zh": "浴室的窗户打不开。"
+          "zh": "浴室的窗户打不开。",
+          "feedback": {
+            "de": "Wird im Gespräch ein Fenster erwähnt oder geht es um etwas anderes?",
+            "zh": "对话提到了窗户吗？还是在说另一个问题？"
+          }
         },
         {
           "text": "Im Bad gibt es kein warmes Wasser.",

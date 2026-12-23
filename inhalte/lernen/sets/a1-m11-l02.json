@@ -11,13 +11,16 @@
       "prompt": "Was sollen die Gäste mitbringen?",
       "options": [
         {
-          "text": "Einen Salat."
+          "text": "Einen Salat.",
+          "zh": "一份沙拉。"
         },
         {
-          "text": "Ein Getränk."
+          "text": "Ein Getränk.",
+          "zh": "一份饮料。"
         },
         {
-          "text": "Eine Jacke."
+          "text": "Eine Jacke.",
+          "zh": "一件夹克。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "An welchem Tag ist die Feier?",
       "options": [
         {
-          "text": "Am Dienstag."
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
         },
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Am Sonntag."
+          "text": "Am Sonntag.",
+          "zh": "星期天。"
         }
       ],
       "correct": [
@@ -104,6 +110,11 @@
         "Anlass nennen",
         "Zeit und Ort nennen",
         "Nach einer Zusage fragen"
+      ],
+      "criteriaZh": [
+        "说明原因",
+        "说明时间和地点",
+        "询问对方能否答应"
       ]
     },
     {
@@ -112,13 +123,16 @@
       "prompt": "An welchem Tag ist die Feier?",
       "options": [
         {
-          "text": "Donnerstag."
+          "text": "Donnerstag.",
+          "zh": "星期四。"
         },
         {
-          "text": "Freitag."
+          "text": "Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Samstag."
+          "text": "Samstag.",
+          "zh": "星期六。"
         }
       ],
       "correct": [
@@ -144,13 +158,16 @@
       "prompt": "An welchem Tag ist die Feier?",
       "options": [
         {
-          "text": "Sonntag."
+          "text": "Sonntag.",
+          "zh": "星期天。"
         },
         {
-          "text": "Freitag."
+          "text": "Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Samstag."
+          "text": "Samstag.",
+          "zh": "星期六。"
         }
       ],
       "correct": [
@@ -176,13 +193,16 @@
       "prompt": "Was sollen die Gäste mitbringen?",
       "options": [
         {
-          "text": "Kuchen."
+          "text": "Kuchen.",
+          "zh": "蛋糕。"
         },
         {
-          "text": "Brot."
+          "text": "Brot.",
+          "zh": "面包。"
         },
         {
-          "text": "Getränke."
+          "text": "Getränke.",
+          "zh": "饮料。"
         }
       ],
       "correct": [

@@ -100,13 +100,16 @@
       "zh": "一盒草莓多少钱？",
       "options": [
         {
-          "text": "3 Euro."
+          "text": "3 Euro.",
+          "zh": "3欧元。"
         },
         {
-          "text": "2 Euro."
+          "text": "2 Euro.",
+          "zh": "2欧元。"
         },
         {
-          "text": "4 Euro."
+          "text": "4 Euro.",
+          "zh": "4欧元。"
         }
       ],
       "correct": [

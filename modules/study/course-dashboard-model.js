@@ -1,13 +1,15 @@
 import {idOK} from './model.js';
 import {searchAlias} from './skill-network-search.js';
 import {isExamSet} from './exam-network-policy.js';
+import {numberIds,resolveNumberGroups} from './course-number-groups.js';
 import {courseModuleTitle} from './course-module-titles.js';
 
 export const moduleDefinitions=[
   {id:'wortschatz',label:['Wortschatz','词汇'],href:'#modul/wortschatz'},
   {id:'verben',label:['Verben','动词'],href:'./verben/'},
   {id:'grammatik',label:['Grammatik','语法'],href:'./verben/?ansicht=grammatik'},
-  {id:'uhrzeit',label:['Uhrzeit','时间'],href:'https://mwolff13-git.github.io/deutsch-a1-web/'},
+  {id:'uhrzeit',label:['Uhrzeit','时间'],href:'./uhr/'},
+  {id:'zahlen',label:['Zahlen & Mengen','数字与数量'],href:'#modul/zahlen'},
   {id:'hoeren',label:['Hörverstehen','听力'],href:'#modul/hoeren'},
   {id:'satzbau',label:['Satzbau','句子结构'],href:'#modul/satzbau'},
 ];
@@ -22,10 +24,10 @@ export function courseFinishReady(priorResult,{repeating=false,sequenceContext=f
 }
 export function courseRoute(hash){
   const repeated=/^(#lernweg\/(?:faehigkeiten\/[a-z0-9._-]+(?:\/[a-z0-9._-]+)?|pilot-zug\/[a-z0-9._-]+))\?wiederholen=1$/.exec(hash);
-  const moduleHash=/^(#ueben\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=[a-z]+$/.exec(hash);
+  const moduleHash=/^(#(?:ueben|lernweg)\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=[a-z]+$/i.exec(hash);
   const [route,id,key,stepId]=(repeated?.[1]??moduleHash?.[1]??hash).replace(/^#/,'').split('/');
   const area=route==='ueben'||route==='nachbereitung'?'ueben':'lernweg';
-  if(route==='modul'&&indexedModules.includes(id))return {page:'modul',area:'ueben',moduleId:id};
+  if(route==='modul'&&(indexedModules.includes(id)||id==='zahlen'))return {page:'modul',area:'ueben',moduleId:id};
   if(route===''||route==='start'||route==='fortschritt'||route==='pruefungen'||route==='einstellungen'){
     return {page:route||'start',area};
   }
@@ -39,9 +41,18 @@ export function courseEntryPosition(hash,entries){
   if(parts.length!==3||!valid(parts[2]))return -1;
   return entries.findIndex(entry=>entry.id===parts[2]);
 }
-export const courseModuleEntryHref=(href,module)=>indexedModules.includes(module)?href+'?modul='+module:href;
+export const courseModuleEntryHref=(href,module)=>
+  (indexedModules.includes(module)||module==='zahlen')?href+'?modul='+module:href;
+export function numberModuleScope(hash,index){
+  const match=/^(#(?:ueben|lernweg)\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=zahlen$/i.exec(hash);
+  if(!match||!index)return null;
+  const groups=resolveNumberGroups(index);
+  const group=groups.find(g=>g.rows.some(r=>r.href===match[1]));
+  if(!group)return null;
+  return {hash:match[1],rows:group.rows,group,index:group.rows.findIndex(r=>r.href===match[1])};
+}
 export function courseModuleScope(hash,area,set,entries,{inSequence=false}={}){
-  const match=/^(#ueben\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=([a-z]+)$/.exec(hash);
+  const match=/^(#(?:ueben|lernweg)\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=([a-z]+)$/i.exec(hash);
   if(!match)return {hash,entries,module:null};
   const [,target,module]=match;
   const current=entries[courseEntryPosition(target,entries)];
@@ -78,6 +89,12 @@ export function courseEntryIndex(catalogue,entrySets){
     }),
   ]);
 }
+export function courseObjectiveKeys(catalogue,entrySets){
+  return catalogue.filter(set=>!isExamSet(set)).flatMap(set=>entrySets.get(set.id)
+    .filter(e=>['choice','text','listen','order','match'].includes(e.type)
+      || (['self','form'].includes(e.type)&&e.fields?.some(f=>f.answers?.length)))
+    .map(e=>set.id+'/'+e.id));
+}
 export function resolveCourseIndex(payload,catalogue){
   if(payload?.version!==1||!Array.isArray(payload.sets))throw Error('Invalid course menu index');
   const all=[], seen=new Set(), byModule=new Map(indexedModules.map(m=>[m,[]]));
@@ -97,7 +114,15 @@ export function resolveCourseIndex(payload,catalogue){
     }
   }
   if(seen.size!==[...catalogue.values()].filter(set=>!isExamSet(set)).length)throw Error('Incomplete course menu index');
-  return {all,byModule};
+  const keys=new Set(all.map(row=>row.key)), objectiveKeys=new Set();
+  if(payload.objectiveKeys!==undefined){
+    if(!Array.isArray(payload.objectiveKeys))throw Error('Invalid objective menu index');
+    for(const key of payload.objectiveKeys){
+      if(!keys.has(key)||objectiveKeys.has(key))throw Error('Invalid objective menu key');
+      objectiveKeys.add(key);
+    }
+  }
+  return {all,byModule,objectiveKeys};
 }
 export function courseModuleEntryLabel(row){
   return [row.word?.[0]||row.title,row.word?.[1]||row.titleZh];
@@ -122,7 +147,7 @@ export function courseModuleVariants(rows){
 }
 export function courseOverview(index,snapshot,now=Date.now()){
   const counts=new Map([['kurs',{done:0,total:0,repeat:0}],['lernweg',{done:0,total:0,repeat:0}],
-    ...indexedModules.map(m=>[m,{done:0,total:0,repeat:0}])]);
+    ...[...indexedModules,'zahlen'].map(m=>[m,{done:0,total:0,repeat:0}])]);
   let latest=null, revisit=null, due=null;
   function add(key,result){
     const count=counts.get(key);
@@ -137,6 +162,7 @@ export function courseOverview(index,snapshot,now=Date.now()){
     add('kurs',result);
     if(row.set.area==='lernweg')add('lernweg',result);
     add(row.module,result);
+    if(numberIds.has(row.key))add('zahlen',result);
     if(knownResults.has(result)&&Number.isSafeInteger(record.at)&&(!latest||record.at>latest.at)){
       latest={...row,at:record.at};
     }

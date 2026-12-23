@@ -91,7 +91,11 @@
       "options": [
         {
           "text": "Zwei Kilo Äpfel.",
-          "zh": "两公斤苹果。"
+          "zh": "两公斤苹果。",
+          "feedback": {
+            "de": "Unterscheide den Preis pro Kilo von der bestellten Menge.",
+            "zh": "区分每千克的价格与实际购买的数量。"
+          }
         },
         {
           "text": "Ein Kilo Äpfel.",
@@ -99,7 +103,11 @@
         },
         {
           "text": "Ein Kilo Tomaten.",
-          "zh": "一公斤西红柿。"
+          "zh": "一公斤西红柿。",
+          "feedback": {
+            "de": "Eine Preisfrage ist noch keine Bestellung. Hör besonders auf „nehme ich“.",
+            "zh": "询问价格不等于下单。特别注意“nehme ich（我要）”。"
+          }
         }
       ],
       "correct": [

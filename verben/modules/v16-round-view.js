@@ -1,3 +1,4 @@
+import {mediaKey,sentenceWithAnswer} from './verb-exercise-media.js';
 import {answerResultCopy} from '../../modules/study/course-learning-ui.js';
 import {persons,splitSlot} from './v16-round-model.js?v=19';
 import {wrongFormExplanation} from './v19-form-feedback.js?v=19';
@@ -15,18 +16,24 @@ export function roundMarkup(verb, item, route, ui, manual){
   }
   const [before,after]=splitSlot(item.de);
   const resolved=fb?before+item.answer+after:'';
-  const diagnosis=fb&&!fb.ok?wrongFormExplanation(verb,item,fb.choice):null;
+  const id=mediaKey('round',verb.id,item.kind,item.person);
+  const prompt=ui.exercise?.textMarkup(item.de,{id:mediaKey(id,'prompt'),verb:verb.id})??esc(item.de);
+  const completed=fb?sentenceWithAnswer(item.de,item.answer):'';
+  const shown=completed?ui.exercise?.textMarkup(completed,{id,verb:verb.id,highlight:item.answer,start:before.length}):null;
+  const person=item.actualPerson??item.person;
+  const diagnosis=fb&&!fb.ok?(verb.id==='regnen'?{de:'Bei Wetterangaben verwendet man hier es (dritte Person Singular). Richtig ist „'+item.answer+'“.',zh:'表示天气时，这里用形式主语 es（第三人称单数），正确形式是“'+item.answer+'”。'}:wrongFormExplanation(verb,{...item,person},fb.choice)):null;
   const followUp=diagnosis&&!review&&item.transferAvailable?'<p data-round-transfer>'+words('本轮结束后，用新句子练习同一个动词形式。','Am Ende der Runde übst du dieselbe Verbform in einem neuen Satz.')+'</p>':'';
   const feedback=fb?'<div class="feedback" role="status" tabindex="-1" data-round-feedback><strong>'+
     words(...answerResultCopy(fb.ok).reverse())+'</strong>'+
-    '<p>'+(diagnosis?words(diagnosis.zh,diagnosis.de):words('这里的主语对应「'+persons[item.person]+'」，用 '+item.answer+'。','Das Subjekt steht hier für „'+persons[item.person]+'“. Dazu passt „'+item.answer+'“.') )+'</p>'+followUp+
-    '<p lang="de">'+inlineSentence(resolved,ui,[before.length,before.length+item.answer.length])+'</p>'+sentenceClip(resolved,ui)+
+    '<p>'+(diagnosis?words(diagnosis.zh,diagnosis.de):words('这里的主语对应「'+persons[person]+'」，用 '+item.answer+'。','Das Subjekt steht hier für „'+persons[person]+'“. Dazu passt „'+item.answer+'“.') )+'</p>'+followUp+
+    '<p lang="de">'+(shown??inlineSentence(resolved,ui,[before.length,before.length+item.answer.length]))+'</p>'+
+    (completed?ui.exercise?.audioMarkup(id,completed)??sentenceClip(resolved,ui):'')+
     '<p lang="zh-Hans" class="gv-translation">'+esc(item.zh)+'</p></div>':'';
   return '<article class="card">'+title(review?'错题复习':'练习',review?(item.reused?'Antwort noch einmal üben':'Mit einem neuen Satz wiederholen'):'Üben')+
     '<p class="verb" lang="de">'+esc(verb.de)+'</p><p class="gv-round-progress" aria-live="polite">'+
     words('第 '+item.count+' 题，共 '+item.total+' 题',item.count+' von '+item.total)+'</p>'+
-    note('请选择合适的动词形式。','Wähle die passende Verbform.')+'<p class="gv-task" lang="de">'+esc(item.de)+'</p>'+
-    (!fb?'<details><summary>'+words('查看中文提示','Chinesische Hilfe anzeigen')+'</summary><p lang="zh-Hans">'+esc(item.zh)+'</p></details>':'')+
+    note('请选择合适的动词形式。','Wähle die passende Verbform.')+'<p class="gv-task" lang="de">'+prompt+'</p>'+
+    (!fb?'<details class="gv-translation"><summary>'+words('查看中文提示','Chinesische Hilfe anzeigen')+'</summary><p lang="zh-Hans">'+esc(item.zh)+'</p></details>':'')+
     item.options.map((a,i)=>'<button type="button" class="option'+(fb?.choice===a?' '+(fb.ok?'correct':'wrong'):'')+
       '" data-action="roundAnswer" data-choice="'+i+'"'+(fb?' disabled':'')+' lang="de">'+esc(a)+'</button>').join('')+
     feedback+'</article><div class="gv-actions">'+(fb?action('roundNext','下一题','Weiter','',true):'')+back+'</div>';

@@ -1,0 +1,206 @@
+{
+  "id": "a1-m05-l04",
+  "title": "Bezahlen und umtauschen",
+  "zh": "付款和换货",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m05-l04-read",
+      "type": "choice",
+      "prompt": "Wohin müssen Sie für den Umtausch gehen?",
+      "options": [
+        {
+          "text": "Zur Kasse im ersten Stock."
+        },
+        {
+          "text": "Zum Eingang im Untergeschoss."
+        },
+        {
+          "text": "Zum Service im Erdgeschoss."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m05-l04-read",
+      "skill": "read",
+      "passage": "Umtausch im Kaufhaus Damm\nMit Kassenbon bis 14 Tage nach dem Einkauf.\nBitte gehen Sie zum Service im Erdgeschoss.\nÖffnungszeiten: Montag bis Samstag, 10–18 Uhr.",
+      "feedback": {
+        "de": "Für einen Umtausch schickt der Hinweis die Kunden zum Service im Erdgeschoss.",
+        "zh": "告示要求顾客到 Service im Erdgeschoss，也就是地面层的服务台办理换货。"
+      }
+    },
+    {
+      "id": "m05-l04-listen",
+      "type": "listen",
+      "prompt": "An welcher Kasse kann man mit Karte bezahlen?",
+      "options": [
+        {
+          "text": "An Kasse zwei."
+        },
+        {
+          "text": "An Kasse eins."
+        },
+        {
+          "text": "An Kasse drei."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/096d95eaa7581dc87ea9c582785deea01151ff8dfbbff3d414ddf8d7b2d43407.wav",
+        "slow": "medien/lernen/ebedcd752e5d2706bfc563838f3a870d4bf79a883d73ff94ebbf88454380d4f0.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m05-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Mit Karte bezahlt man an Kasse eins. Kasse zwei nimmt heute Bargeld.",
+        "zh": "广播说要刷卡请去 Kasse eins。2 号收银台今天只收现金。"
+      },
+      "transcript": [
+        "Liebe Kundinnen und Kunden, an Kasse zwei ist heute nur Barzahlung möglich.",
+        "Wenn Sie mit Karte bezahlen möchten, gehen Sie bitte zu Kasse eins. Vielen Dank."
+      ]
+    },
+    {
+      "id": "m05-l04-review",
+      "type": "choice",
+      "prompt": "Ihr Einkauf kostet acht Euro. Wie können Sie bezahlen?",
+      "options": [
+        {
+          "text": "Bar."
+        },
+        {
+          "text": "Nur mit Karte."
+        },
+        {
+          "text": "Bar oder mit Karte."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m05-l04-review",
+      "skill": "read",
+      "passage": "Mit Karte ab 10 €. Unter 10 € bitte bar bezahlen.",
+      "feedback": {
+        "de": "Die Kartenzahlung beginnt bei zehn Euro. Acht Euro sind weniger, deshalb musst du bar bezahlen.",
+        "zh": "ab 10 € 指 10 欧元起。8 欧元低于这个金额，需要付现金。"
+      }
+    },
+    {
+      "id": "m05-l04-write",
+      "type": "self",
+      "prompt": "Sie haben am Montag Schuhe gekauft. Die Schuhe sind zu klein. Schreiben Sie dem Geschäft. Fragen Sie, ob Sie die Schuhe am Samstag umtauschen können.",
+      "solution": "Guten Tag, ich habe am Montag Schuhe bei Ihnen gekauft. Sie sind zu klein. Kann ich sie am Samstag umtauschen? Vielen Dank, Yan Chen",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m05-l04-write",
+      "skill": "write",
+      "criteria": [
+        "Schreiben Sie, was Sie am Montag gekauft haben.",
+        "Erklären Sie den Grund für den Umtausch.",
+        "Fragen Sie, ob der Umtausch am Samstag möglich ist."
+      ],
+      "criteriaZh": [
+        "写出您星期一买了什么。",
+        "解释换货原因。",
+        "问星期六是否可以换货。"
+      ]
+    },
+    {
+      "id": "m05-l04-lh1",
+      "type": "listen",
+      "prompt": "Wo kann man mit Karte bezahlen?",
+      "options": [
+        {
+          "text": "An Kasse 2."
+        },
+        {
+          "text": "An Kasse 3."
+        },
+        {
+          "text": "An Kasse 1."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/361eebc0b3c972e03805db3a9871a5b3da78e8cf609b514466b37907e0df1d7a.wav",
+        "slow": "medien/lernen/8d4c8e90f3354f1ebb9e6c6627eb1be0fb628f7386a46d25a49ce26c85f35a3a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m05-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：An Kasse 3. 请对照听力原文。"
+      },
+      "transcript": [
+        "An den Kassen eins und zwei zahlen Sie heute nur bar. An Kasse drei können Sie auch mit Karte zahlen."
+      ]
+    },
+    {
+      "id": "m05-l04-lh2",
+      "type": "listen",
+      "prompt": "Wo kann man mit Karte bezahlen?",
+      "options": [
+        {
+          "text": "An Kasse 5."
+        },
+        {
+          "text": "An Kasse 6."
+        },
+        {
+          "text": "An Kasse 4."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/4392c51c83bb8cddc24f28f87eacd2ed54bffea05e9fb321ec84f0e307022c5f.wav",
+        "slow": "medien/lernen/1d560066562d80101817ebb89e7b1e7a17ee8598c82147a2ebc50f9c4530502a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m05-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：An Kasse 4. 请对照听力原文。"
+      },
+      "transcript": [
+        "Kartenzahlung ist heute nur an Kasse vier möglich. Kasse fünf ist nur für Bargeld. Kasse sechs ist geschlossen."
+      ]
+    },
+    {
+      "id": "m05-l04-lr2",
+      "type": "choice",
+      "prompt": "Wohin gehen Sie für den Umtausch?",
+      "options": [
+        {
+          "text": "In den ersten Stock."
+        },
+        {
+          "text": "Ins Erdgeschoss."
+        },
+        {
+          "text": "Vor den Eingang."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m05-l04-lr2",
+      "skill": "read",
+      "passage": "Umtausch mit Kassenbon im ersten Stock. Im Erdgeschoss ist nur Verkauf. Die Information ist vor dem Eingang.",
+      "feedback": {
+        "zh": "正确答案：In den ersten Stock. 请对照阅读材料。"
+      }
+    }
+  ]
+}

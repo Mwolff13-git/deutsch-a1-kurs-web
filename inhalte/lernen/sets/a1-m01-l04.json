@@ -107,6 +107,11 @@
         "den Fehler nennen",
         "den richtigen Namen nennen",
         "den Namen buchstabieren"
+      ],
+      "criteriaZh": [
+        "指出错误",
+        "写出正确姓名",
+        "拼写姓名"
       ]
     },
     {

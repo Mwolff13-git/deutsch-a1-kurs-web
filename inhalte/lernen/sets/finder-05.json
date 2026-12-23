@@ -102,13 +102,16 @@
       "prompt": "Wann beginnt die Pause?",
       "options": [
         {
-          "text": "Um zwölf Uhr."
+          "text": "Um zwölf Uhr.",
+          "zh": "在12点。"
         },
         {
-          "text": "Um vier Uhr."
+          "text": "Um vier Uhr.",
+          "zh": "在4点。"
         },
         {
-          "text": "Um sieben Uhr."
+          "text": "Um sieben Uhr.",
+          "zh": "在7点。"
         }
       ],
       "correct": [

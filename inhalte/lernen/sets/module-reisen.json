@@ -100,13 +100,16 @@
       "zh": "离店当天最晚几点交钥匙？",
       "options": [
         {
-          "text": "Bis 10 Uhr."
+          "text": "Bis 10 Uhr.",
+          "zh": "到10点。"
         },
         {
-          "text": "Bis 11 Uhr."
+          "text": "Bis 11 Uhr.",
+          "zh": "到11点。"
         },
         {
-          "text": "Bis 15 Uhr."
+          "text": "Bis 15 Uhr.",
+          "zh": "到15点。"
         }
       ],
       "correct": [

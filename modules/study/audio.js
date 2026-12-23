@@ -1,6 +1,6 @@
 import {assetURL} from './assets.js?v=skills-site3';
 import {node,btn,dual} from './components.js?v=skills-site3';
-export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,completeWithSlowClip=false,explainNormalCompletion=false}={}){
+export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,completeWithSlowClip=false,explainNormalCompletion=false,allowed=()=>true}={}){
   const normal=assetURL(typeof audio==='string'?audio:audio?.normal);
   const slow=assetURL(audio?.slow);
   if(!normal)return null;
@@ -11,35 +11,52 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   let active=true, playback=0, eligible=false, running=false, completed=false;
   // The static test host can return a complete WAV to a Range request.
   // Prepare same-origin object URLs so play() stays inside the click handler.
-  const downloads = new AbortController();
-  const pending = new Map();
-  const objects = new Map();
-  function prepare(url, button){
-    button.disabled = true;
-    if(!pending.has(url)){
-      const request = fetch(url,{credentials:'same-origin',signal:downloads.signal})
-        .then(async response=>{
-          if(!response.ok)throw Error('Audio download failed');
-          const data = await response.arrayBuffer();
-          if(!active)return;
-          const type = url.endsWith('.wav')?'audio/wav':response.headers.get('Content-Type')||'';
-          objects.set(url,URL.createObjectURL(new Blob([data],{type})));
-        })
-        .finally(()=>pending.delete(url));
-      pending.set(url,request);
+  const pending = new Map(), objects = new Map();
+  const buttons = new Map();
+  const canUse=()=>active&&allowed();
+  function register(url,button){
+    if(!buttons.has(url))buttons.set(url,new Set());
+    buttons.get(url).add(button);
+  }
+  function setDisabled(url,value){for(const button of buttons.get(url)??[])button.disabled=value;}
+  function cancelPending(){
+    for(const [url,request] of pending){
+      clearTimeout(request.timer);request.controller.abort();setDisabled(url,false);
     }
-    pending.get(url).then(()=>{
-      if(active){
-        button.disabled = false;
-        if(status.dataset.loading){status.textContent='';delete status.dataset.loading;}
-      }
-    }).catch(()=>{
-      if(active){
-        button.disabled = false;
-        status.textContent='Audio konnte nicht geladen werden. · 无法加载音频。';
+    pending.clear();
+    delete status.dataset.loading;
+  }
+  function prepare(url){
+    if(!canUse()||pending.has(url)||objects.has(url))return;
+    setDisabled(url,true);
+    const controller=new AbortController(),request={controller,timer:null};
+    pending.set(url,request);
+    const current=()=>pending.get(url)===request;
+    function finish(failed){
+      if(!current())return;
+      clearTimeout(request.timer);pending.delete(url);setDisabled(url,false);
+      if(!canUse())return;
+      if(failed){
+        status.textContent='Audio konnte nicht geladen werden. Tippe erneut auf die Wiedergabe. · 无法加载音频。请再次点按播放。';
         delete status.dataset.loading;
+      }else if(!pending.size&&status.dataset.loading){
+        status.textContent='';delete status.dataset.loading;
       }
-    });
+    }
+    request.timer=setTimeout(()=>{
+      if(!current())return;
+      controller.abort();finish(true);
+    },8000);
+    // A hung response body is bounded by the same deadline as headers.
+    Promise.resolve().then(()=>canUse()&&current()?fetch(url,{credentials:'same-origin',signal:controller.signal}):null)
+      .then(async response=>{
+        if(!response)return;
+        if(!response.ok)throw Error('Audio download failed');
+        const data=await response.arrayBuffer();
+        if(!canUse()||!current()||controller.signal.aborted)return;
+        const type=url.endsWith('.wav')?'audio/wav':response.headers.get('Content-Type')||'';
+        objects.set(url,URL.createObjectURL(new Blob([data],{type})));
+      }).then(()=>finish(false),()=>finish(true));
   }
   function stop(feedback=false){
     const wasRunning=running;
@@ -48,12 +65,13 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     if(feedback&&wasRunning)status.textContent='Gestoppt. · 已停止。';
   }
   function play(speed, button){
+    if(!canUse())return;
     const url=speed==='slow'&&slow?slow:normal;
     const src=objects.get(url);
     if(!src){
       status.textContent='Audio wird geladen. · 正在加载音频。';
       status.dataset.loading='true';
-      prepare(url,button);
+      prepare(url);
       return;
     }
     delete status.dataset.loading;
@@ -64,23 +82,23 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     // Replaying the normal clip at a reduced playback rate never completes it.
     eligible=speed==='normal'||(completeWithSlowClip&&!normalOnly&&slow&&slow!==normal&&player.playbackRate===1);
     running=true;
-    Promise.resolve(player.play()).then(()=>{if(active&&running&&current===playback)status.textContent='Audio läuft. · 正在播放。';})
-      .catch(()=>{if(active&&current===playback){running=false;eligible=false;status.textContent='Audio konnte nicht abgespielt werden. · 无法播放音频。';}});
+    Promise.resolve(player.play()).then(()=>{if(canUse()&&running&&current===playback)status.textContent='Audio läuft. · 正在播放。';})
+      .catch(()=>{if(canUse()&&current===playback){running=false;eligible=false;status.textContent='Audio konnte nicht abgespielt werden. · 无法播放音频。';}});
   }
   const normalButton=btn('Anhören','播放',()=>play('normal',normalButton));
   const slowButton=btn('Langsam','慢速播放',()=>play('slow',slowButton));
   controls.append(normalButton);
   if(!normalOnly)controls.append(slowButton);
   controls.append(btn('Stopp','停止',()=>{
-    delete status.dataset.loading;
+    cancelPending();
     stop();status.textContent='Gestoppt. · 已停止。';
   }));
   status.textContent='Audio wird geladen. · 正在加载音频。';
   status.dataset.loading='true';
-  prepare(normal,normalButton);
-  if(!normalOnly)prepare(slow||normal,slowButton);
+  register(normal,normalButton);if(!normalOnly)register(slow||normal,slowButton);
+  prepare(normal);if(!normalOnly)prepare(slow||normal);
   player.addEventListener('ended',()=>{
-    if(!active||!running||!player.ended)return;
+    if(!canUse()||!running||!player.ended)return;
     running=false;
     const allowsCompletion=eligible;
     eligible=false;
@@ -99,7 +117,7 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   const announce=()=>{if(running)document.dispatchEvent(new CustomEvent('study-audio-start',{detail:player}));};
   player.addEventListener('play',announce);
   document.addEventListener('study-audio-start',peer);document.addEventListener('visibilitychange',hide);
-  dispose.push(()=>{active=false;downloads.abort();stop(true);player.removeAttribute('src');player.load();
+  dispose.push(()=>{active=false;cancelPending();stop(true);player.removeAttribute('src');player.load();
     for(const url of objects.values())URL.revokeObjectURL(url);document.removeEventListener('study-audio-start',peer);document.removeEventListener('visibilitychange',hide);});
   box.append(controls,status,player);return box;
 }

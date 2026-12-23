@@ -1,0 +1,359 @@
+{
+  "id": "a1-m07-l01",
+  "title": "Eine Wohnung suchen",
+  "zh": "找房",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m07-l01-read",
+      "type": "choice",
+      "prompt": "Welche Aussage stimmt?",
+      "options": [
+        {
+          "text": "Die Wohnung hat einen Balkon."
+        },
+        {
+          "text": "Sie können die Wohnung am Mittwochabend sehen."
+        },
+        {
+          "text": "Die Wohnung ist ab August frei."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m07-l01-read",
+      "skill": "read",
+      "passage": "Wohnung am Stadtpark\n2 Zimmer, 52 m², Küche und Bad\n1. Stock, kein Balkon\n680 € warm. Frei ab 1. September.\nBesichtigung mittwochs nach 17 Uhr.",
+      "feedback": {
+        "de": "„Mittwochs nach 17 Uhr“ passt zu Mittwochabend.",
+        "zh": "mittwochs nach 17 Uhr 指星期三 17 点以后可以看房。广告写明没有阳台，9 月起可入住。"
+      }
+    },
+    {
+      "id": "m07-l01-listen",
+      "type": "listen",
+      "prompt": "Wann ist die Besichtigung?",
+      "options": [
+        {
+          "text": "Am Freitag um 17 Uhr."
+        },
+        {
+          "text": "Am Montag um 17 Uhr."
+        },
+        {
+          "text": "Am ersten Juni um 17 Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/e2130ba2704117dc5a0fd9890d864aa107fa51b09a7f16b06b88b6e462ecd9da.wav",
+        "slow": "medien/lernen/c6f966966ebec4ade32628d0573dbe1a19fb887b133c792f2b6fbc036c180f36.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m07-l01-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Beide vereinbaren Freitag um 17 Uhr für die Besichtigung. Der erste Juni ist der früheste Einzugstermin.",
+        "zh": "房东提议星期五看房，来电者问 17 点行吗，房东回答 Ja, das passt。6 月 1 日是可入住日期。"
+      },
+      "transcript": [
+        "Guten Tag, ich rufe wegen Ihrer Zwei-Zimmer-Wohnung an. Ist sie noch frei?",
+        "Ja. Sie können ab dem ersten Juni einziehen.",
+        "Hat die Wohnung einen Balkon?",
+        "Ja, einen kleinen Balkon. Möchten Sie die Wohnung am Freitag sehen?",
+        "Gern. Geht es um 17 Uhr?",
+        "Ja, das passt. Wir treffen uns vor dem Haus."
+      ]
+    },
+    {
+      "id": "m07-l01-review",
+      "type": "choice",
+      "prompt": "Ab wann können Sie einziehen?",
+      "options": [
+        {
+          "text": "Ab dem ersten Mai."
+        },
+        {
+          "text": "Ab dem ersten Juni."
+        },
+        {
+          "text": "Ab dem ersten Juli."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m07-l01-review",
+      "skill": "read",
+      "passage": "Drei Zimmer, 70 m², mit Balkon. Frei ab 1. Juli.",
+      "feedback": {
+        "de": "„Frei ab 1. Juli“ bedeutet, dass man frühestens am ersten Juli einziehen kann.",
+        "zh": "Frei ab 1. Juli 表示最早从 7 月 1 日起可以入住。"
+      }
+    },
+    {
+      "id": "m07-l01-write",
+      "type": "self",
+      "prompt": "Sie interessieren sich für eine Wohnung. Füllen Sie die Kontaktanfrage aus und schreiben Sie eine kurze Nachricht. Fragen Sie nach der Miete und einem Besichtigungstermin.",
+      "solution": "Guten Tag, ich interessiere mich für Ihre Wohnung. Wie hoch ist die Miete? Kann ich die Wohnung am Freitag besichtigen? Vielen Dank, Ana Li",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m07-l01-write",
+      "skill": "write",
+      "passage": "Kontakt zur Anzeige 27\nSie heißen Ana Li, wohnen in der Talstraße 9 und sind unter 0157 000 019 erreichbar. Sie können die Wohnung am Freitag besichtigen.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Ana Li",
+            "Li, Ana"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Talstraße 9",
+            "Talstr. 9",
+            "Talstrasse 9"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Telefon",
+          "answers": [
+            "0157 000 019",
+            "0157000019",
+            "0157-000-019"
+          ],
+          "zh": "电话号码"
+        },
+        {
+          "label": "Anzeigen-Nr.",
+          "answers": [
+            "27",
+            "Nr. 27"
+          ],
+          "zh": "广告编号"
+        },
+        {
+          "label": "Wunschtag für die Besichtigung",
+          "answers": [
+            "Freitag",
+            "am Freitag"
+          ],
+          "zh": "希望看房的日期"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
+        }
+      ],
+      "criteria": [
+        "Übertragen Sie die Kontaktdaten und die Anzeigen-Nr. korrekt.",
+        "Fragen Sie, wie hoch die Miete ist.",
+        "Fragen Sie nach einer Besichtigung am Freitag."
+      ],
+      "criteriaZh": [
+        "正确填写联系方式及广告编号。",
+        "询问租金是多少。",
+        "询问星期五能否看房。"
+      ]
+    },
+    {
+      "id": "m07-l01-lh1",
+      "type": "listen",
+      "prompt": "Wann ist die Besichtigung?",
+      "options": [
+        {
+          "text": "Mittwoch um 18 Uhr.",
+          "zh": "星期三 18点。"
+        },
+        {
+          "text": "Montag um 18 Uhr.",
+          "zh": "星期一 18点。"
+        },
+        {
+          "text": "Mittwoch um 6 Uhr.",
+          "zh": "星期三 6点。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/917c516748ed321148595dc3a2b35e3c19285eec45e7d5aa990f151f69419eea.wav",
+        "slow": "medien/lernen/d2a94ae52663445163c10a6933683168b0d1d8bf9ed706d69a29c92cfc899487.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m07-l01-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Mittwoch um 18 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Die Wohnung ist am Montag noch nicht frei. Zur Besichtigung können Sie am Mittwoch um sechs Uhr abends kommen."
+      ]
+    },
+    {
+      "id": "m07-l01-lh2",
+      "type": "listen",
+      "prompt": "Wann ist die Besichtigung?",
+      "options": [
+        {
+          "text": "Samstag um drei."
+        },
+        {
+          "text": "Samstag um zwölf."
+        },
+        {
+          "text": "Freitag um drei."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/26685a1e95da952ffd428931ae2df26b789a1c2c47ef84e4aff3f25014254892.wav",
+        "slow": "medien/lernen/b8c51a9a3f2a5dca833f2cd9c01dfbad72459722069533b35ea3170c037b3788.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m07-l01-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Samstag um zwölf. 请对照听力原文。"
+      },
+      "transcript": [
+        "Ihre Besichtigung war für Freitag um drei geplant. Bitte kommen Sie jetzt Samstag um zwölf. Die Adresse bleibt gleich."
+      ]
+    },
+    {
+      "id": "m07-l01-lr2",
+      "type": "choice",
+      "prompt": "Welche Aussage stimmt?",
+      "options": [
+        {
+          "text": "Die Wohnung hat einen Balkon."
+        },
+        {
+          "text": "Die Besichtigung ist am Sonntag."
+        },
+        {
+          "text": "Die Wohnung hat zwei Zimmer."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m07-l01-lr2",
+      "skill": "read",
+      "passage": "Wohnung frei ab Juni: zwei Zimmer, kein Balkon, 620 Euro im Monat. Besichtigung Dienstag ab 18 Uhr.",
+      "feedback": {
+        "zh": "正确答案：Die Wohnung hat zwei Zimmer. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m07-l01-review-write-1",
+      "type": "self",
+      "prompt": "Anzeige 18. Ich heiße Pia Berg, wohne in der Marktstraße 6 und bin unter 0157 009 702 erreichbar. Zur Besichtigung kann ich am Montag kommen.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m07-l01-review-write-1",
+      "skill": "write",
+      "passage": "Anzeige 18. Ich heiße Pia Berg, wohne in der Marktstraße 6 und bin unter 0157 009 702 erreichbar. Zur Besichtigung kann ich am Montag kommen.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Pia Berg"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Marktstraße 6"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Telefon",
+          "answers": [
+            "0157009702",
+            "0157 009 702",
+            "0157-009-702"
+          ],
+          "zh": "电话号码"
+        },
+        {
+          "label": "Anzeigen-Nr.",
+          "answers": [
+            "18"
+          ],
+          "zh": "广告编号"
+        },
+        {
+          "label": "Wunschtag für die Besichtigung",
+          "answers": [
+            "Montag"
+          ],
+          "zh": "希望看房的日期"
+        }
+      ]
+    },
+    {
+      "id": "m07-l01-review-write-2",
+      "type": "self",
+      "prompt": "Anzeige 23. Ich heiße Yara Kern. Meine Adresse ist Feldweg 4. Meine Telefonnummer ist 0176 010 656. Besichtigung am Dienstag passt.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m07-l01-review-write-2",
+      "skill": "write",
+      "passage": "Anzeige 23. Ich heiße Yara Kern. Meine Adresse ist Feldweg 4. Meine Telefonnummer ist 0176 010 656. Besichtigung am Dienstag passt.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Yara Kern"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Feldweg 4"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Telefon",
+          "answers": [
+            "0176010656",
+            "0176 010 656",
+            "0176-010-656"
+          ],
+          "zh": "电话号码"
+        },
+        {
+          "label": "Anzeigen-Nr.",
+          "answers": [
+            "23"
+          ],
+          "zh": "广告编号"
+        },
+        {
+          "label": "Wunschtag für die Besichtigung",
+          "answers": [
+            "Dienstag"
+          ],
+          "zh": "希望看房的日期"
+        }
+      ]
+    }
+  ]
+}

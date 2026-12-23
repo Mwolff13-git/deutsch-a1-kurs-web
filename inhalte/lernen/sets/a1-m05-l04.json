@@ -105,6 +105,11 @@
         "Schreiben Sie, was Sie am Montag gekauft haben.",
         "Erklären Sie den Grund für den Umtausch.",
         "Fragen Sie, ob der Umtausch am Samstag möglich ist."
+      ],
+      "criteriaZh": [
+        "写出您星期一买了什么。",
+        "解释换货原因。",
+        "问星期六是否可以换货。"
       ]
     },
     {

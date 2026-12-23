@@ -38,13 +38,16 @@
       "prompt": "Bis wann können Sie im kleinen Becken schwimmen?",
       "options": [
         {
-          "text": "Bis 17 Uhr."
+          "text": "Bis 17 Uhr.",
+          "zh": "到17点。"
         },
         {
-          "text": "Bis 18:30 Uhr."
+          "text": "Bis 18:30 Uhr.",
+          "zh": "到18点30分。"
         },
         {
-          "text": "Bis 18 Uhr."
+          "text": "Bis 18 Uhr.",
+          "zh": "到18点。"
         }
       ],
       "correct": [
@@ -104,7 +107,13 @@
         "Schließzeit des großen Beckens nennen",
         "Kleines Becken vorschlagen",
         "Zeit für das Treffen nennen"
-      ]
+      ],
+      "criteriaZh": [
+        "说明大泳池的关闭时间",
+        "建议去小泳池",
+        "说明见面时间"
+      ],
+      "passage": "Stadtbad heute: Das große Becken schließt um 17 Uhr. Das kleine Becken bleibt bis 18 Uhr offen."
     },
     {
       "id": "m12-l01-lh1",

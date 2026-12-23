@@ -109,6 +109,11 @@
         "Nennen Sie die Jacke und ihre Farbe.",
         "Fragen Sie nach Größe M.",
         "Fragen Sie nach dem Preis."
+      ],
+      "criteriaZh": [
+        "说明夹克及其颜色。",
+        "询问 M 码。",
+        "询问价格。"
       ]
     },
     {

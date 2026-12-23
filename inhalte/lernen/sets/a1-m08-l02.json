@@ -11,13 +11,16 @@
       "prompt": "Bis wann müssen Sie am Abreisetag auschecken?",
       "options": [
         {
-          "text": "Bis 10 Uhr."
+          "text": "Bis 10 Uhr.",
+          "zh": "到10点。"
         },
         {
-          "text": "Bis 7 Uhr."
+          "text": "Bis 7 Uhr.",
+          "zh": "到7点。"
         },
         {
-          "text": "Bis 11 Uhr."
+          "text": "Bis 11 Uhr.",
+          "zh": "到11点。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Wo gibt es Frühstück?",
       "options": [
         {
-          "text": "Im zweiten Stock."
+          "text": "Im zweiten Stock.",
+          "zh": "在地面层上两层。"
         },
         {
-          "text": "Im Erdgeschoss."
+          "text": "Im Erdgeschoss.",
+          "zh": "在底层（地面层）。"
         },
         {
-          "text": "Auf dem Zimmer."
+          "text": "Auf dem Zimmer.",
+          "zh": "在客房里。"
         }
       ],
       "correct": [
@@ -153,12 +159,22 @@
             "10.8"
           ],
           "zh": "退房日期"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Füllen Sie die Anfrage mit Name, Gästezahl, Zimmer und Daten aus.",
         "Fragen Sie nach einem Doppelzimmer für zwei Nächte.",
         "Fragen Sie, ob das Frühstück im Preis ist."
+      ],
+      "criteriaZh": [
+        "填写姓名、客人人数、房型及入住和退房日期。",
+        "询问是否有可以住两晚的双人间。",
+        "询问房价是否包含早餐。"
       ]
     },
     {
@@ -231,13 +247,16 @@
       "prompt": "Bis wann müssen Sie das Zimmer verlassen?",
       "options": [
         {
-          "text": "Bis 18 Uhr."
+          "text": "Bis 18 Uhr.",
+          "zh": "到18点。"
         },
         {
-          "text": "Bis 11 Uhr."
+          "text": "Bis 11 Uhr.",
+          "zh": "到11点。"
         },
         {
-          "text": "Bis 10 Uhr."
+          "text": "Bis 10 Uhr.",
+          "zh": "到10点。"
         }
       ],
       "correct": [

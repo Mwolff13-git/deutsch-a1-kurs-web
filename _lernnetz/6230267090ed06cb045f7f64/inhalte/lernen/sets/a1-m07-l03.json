@@ -1,0 +1,210 @@
+{
+  "id": "a1-m07-l03",
+  "title": "Mit den Nachbarn sprechen",
+  "zh": "与邻居沟通",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m07-l03-read",
+      "type": "choice",
+      "prompt": "Was sollen Sie um 23 Uhr vermeiden?",
+      "options": [
+        {
+          "text": "Müll in die Tonne bringen."
+        },
+        {
+          "text": "Ein Fahrrad in den Hof stellen."
+        },
+        {
+          "text": "Laut Musik hören."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m07-l03-read",
+      "skill": "read",
+      "passage": "Hausordnung Rosenweg 6\nRuhezeit: 22–7 Uhr. Bitte keine laute Musik in dieser Zeit.\nFahrräder bitte in den Hof stellen.\nMülltonnen: hinter dem Haus.",
+      "feedback": {
+        "de": "23 Uhr liegt in der Ruhezeit von 22 bis 7 Uhr. In dieser Zeit ist laute Musik verboten.",
+        "zh": "23 点在 22 点至次日 7 点的安静时段内，守则明确要求这段时间不要大声放音乐。"
+      }
+    },
+    {
+      "id": "m07-l03-listen",
+      "type": "listen",
+      "prompt": "Wohin soll die Person das Fahrrad stellen?",
+      "options": [
+        {
+          "text": "Vor die Treppe."
+        },
+        {
+          "text": "In den Hof."
+        },
+        {
+          "text": "Neben den Aufzug."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/6b4f63640dcb5725500e8c88ef67ccdba9e47a87841c15526d59bcdc4a69b3bc.wav",
+        "slow": "medien/lernen/9c523d0fbf274bbd27338505f368231948a9928812b58f2b7a23e7cd4324cc1d.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m07-l03-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Frau Ott bittet die Person, das Fahrrad in den Hof zu stellen.",
+        "zh": "Frau Ott 说 Stellen Sie es bitte in den Hof，并指出自行车位在院子门旁左侧。"
+      },
+      "transcript": [
+        "Guten Abend, Frau Ott. Ist mein Fahrrad hier vor der Treppe in Ordnung?",
+        "Nein, hier muss der Weg frei bleiben. Stellen Sie es bitte in den Hof.",
+        "Gibt es dort einen Platz für Fahrräder?",
+        "Ja, gleich links neben der Tür.",
+        "Danke, ich stelle es gleich dorthin.",
+        "Vielen Dank!"
+      ]
+    },
+    {
+      "id": "m07-l03-review",
+      "type": "choice",
+      "prompt": "Wo dürfen Fahrräder stehen?",
+      "options": [
+        {
+          "text": "Im Hof."
+        },
+        {
+          "text": "Im Hausflur."
+        },
+        {
+          "text": "Vor der Wohnungstür."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m07-l03-review",
+      "skill": "read",
+      "passage": "Bitte keine Fahrräder im Hausflur. Fahrradplätze gibt es im Hof.",
+      "feedback": {
+        "de": "Laut Hinweis sind die Fahrradplätze im Hof.",
+        "zh": "Fahrradplätze gibt es im Hof 明确说明自行车停放处在院子里。"
+      }
+    },
+    {
+      "id": "m07-l03-write",
+      "type": "self",
+      "prompt": "Sie feiern am Samstag zu Hause. Schreiben Sie eine kurze Nachricht an Ihre Nachbarn. Sagen Sie, wann die Feier beginnt, und versprechen Sie, ab 22 Uhr leise zu sein.",
+      "solution": "Liebe Nachbarn, ich feiere am Samstag zu Hause. Die Feier beginnt um 18 Uhr. Ab 22 Uhr sind wir leise. Danke und viele Grüße, Mei aus dem ersten Stock",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m07-l03-write",
+      "skill": "write",
+      "criteria": [
+        "Schreiben Sie, dass Sie am Samstag feiern.",
+        "Nennen Sie den Beginn der Feier.",
+        "Schreiben Sie, dass es ab 22 Uhr leise ist."
+      ],
+      "criteriaZh": [
+        "说您星期六举办聚会。",
+        "说明聚会开始时间。",
+        "说明晚上十点起会保持安静。"
+      ]
+    },
+    {
+      "id": "m07-l03-lh1",
+      "type": "listen",
+      "prompt": "Wo soll das Fahrrad hin?",
+      "options": [
+        {
+          "text": "In den Flur."
+        },
+        {
+          "text": "In die Küche."
+        },
+        {
+          "text": "In den Hof."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/b07514c90e4d798fa1926426e00b4dc30a6440fcca12d77230f6875826cdc3f2.wav",
+        "slow": "medien/lernen/a2810feaae6b710b750b1f977d8c30261f04427d718e954b37a511ff25560e9d.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m07-l03-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：In den Hof. 请对照听力原文。"
+      },
+      "transcript": [
+        "Das Fahrrad steht im Flur. Bitte stellen Sie es in den Hof. Im Flur brauchen wir Platz."
+      ]
+    },
+    {
+      "id": "m07-l03-lh2",
+      "type": "listen",
+      "prompt": "Wo soll das Fahrrad hin?",
+      "options": [
+        {
+          "text": "In den Keller."
+        },
+        {
+          "text": "Vor die Haustür."
+        },
+        {
+          "text": "In die Wohnung."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/b0f1b8865a2b27d2646d8ff1e8692e1d79efd8f8f3b731f753088dc78a36a110.wav",
+        "slow": "medien/lernen/2cdbc301b1bc5317ce0c9efa0f9e9131248c66d4ed2da55e1489911b96321853.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m07-l03-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：In den Keller. 请对照听力原文。"
+      },
+      "transcript": [
+        "Stell dein Fahrrad bitte in den Keller. Vor der Haustür muss der Weg frei sein."
+      ]
+    },
+    {
+      "id": "m07-l03-lr2",
+      "type": "choice",
+      "prompt": "Was sollen Sie um 23 Uhr vermeiden?",
+      "options": [
+        {
+          "text": "Das Haus betreten."
+        },
+        {
+          "text": "Laut reden."
+        },
+        {
+          "text": "Leise reden."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m07-l03-lr2",
+      "skill": "read",
+      "passage": "Hausordnung: Musik und laute Gespräche im Hof sind bis 22 Uhr erlaubt. Danach bitte leise sein.",
+      "feedback": {
+        "zh": "正确答案：Laut reden. 请对照阅读材料。"
+      }
+    }
+  ]
+}

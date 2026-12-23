@@ -104,13 +104,16 @@
       "prompt": "Wann ist das Treffen jetzt?",
       "options": [
         {
-          "text": "Um 2:30 Uhr."
+          "text": "Um 2:30 Uhr.",
+          "zh": "在2点30分。"
         },
         {
-          "text": "Um 3:00 Uhr."
+          "text": "Um 3:00 Uhr.",
+          "zh": "在3点。"
         },
         {
-          "text": "Um 3:30 Uhr."
+          "text": "Um 3:30 Uhr.",
+          "zh": "在3点30分。"
         }
       ],
       "correct": [

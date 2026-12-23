@@ -132,12 +132,22 @@
             "Kassel"
           ],
           "zh": "居住地"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Eine Lesekarte wünschen",
         "Nach den Öffnungszeiten fragen",
         "Mögliche Besuchszeit nennen"
+      ],
+      "criteriaZh": [
+        "提出办理借书证的请求",
+        "询问开放时间",
+        "说明可以到访的时间"
       ]
     },
     {

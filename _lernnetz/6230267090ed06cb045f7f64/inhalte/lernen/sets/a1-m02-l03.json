@@ -1,0 +1,214 @@
+{
+  "id": "a1-m02-l03",
+  "title": "Ein neuer Termin",
+  "zh": "改约时间",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m02-l03-read",
+      "type": "choice",
+      "prompt": "Sie möchten am Nachmittag zur Anmeldung kommen. Wann geht das?",
+      "options": [
+        {
+          "text": "Mittwoch um 15 Uhr.",
+          "zh": "星期三 15点。"
+        },
+        {
+          "text": "Freitag um 14 Uhr.",
+          "zh": "星期五 14点。"
+        },
+        {
+          "text": "Dienstag um 16 Uhr.",
+          "zh": "星期二 16点。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m02-l03-read",
+      "skill": "read",
+      "passage": "Praxis am Markt · Öffnungszeiten: Montag und Dienstag 8–12 Uhr und 14–17 Uhr. Mittwoch 8–12 Uhr. Donnerstag und Freitag 8–13 Uhr.",
+      "feedback": {
+        "de": "Am Dienstag ist von 14 bis 17 Uhr geöffnet. Die beiden anderen Zeiten liegen außerhalb der Öffnungszeiten.",
+        "zh": "周二下午 14 点至 17 点开门，另外两个时段均已关门。"
+      }
+    },
+    {
+      "id": "m02-l03-listen",
+      "type": "listen",
+      "prompt": "Welche Uhrzeit bietet die Praxis an?",
+      "options": [
+        {
+          "text": "Dienstag um 11 Uhr.",
+          "zh": "星期二 11点。"
+        },
+        {
+          "text": "Dienstag um 9 Uhr.",
+          "zh": "星期二 9点。"
+        },
+        {
+          "text": "Donnerstag um 11 Uhr.",
+          "zh": "星期四 11点。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/eafc567a1d3876dc6680e02d48b014cc538dbbb6205e7e4a12c0db39fb7c9b37.wav",
+        "slow": "medien/lernen/c77cae91e11bf348814c86777326b124a35aaa9739288b1b903b99356e993c78.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m02-l03-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Termin um neun fällt aus. Die Praxis bietet am selben Dienstag elf Uhr an.",
+        "zh": "九点是取消的原预约。诊所提出的是同一个星期二上午十一点。"
+      },
+      "transcript": [
+        "Guten Tag, Frau Chen. Hier ist die Praxis am Markt. Ihr Termin am Dienstag um neun Uhr fällt aus. Wir haben am selben Dienstag um elf Uhr Zeit für Sie. Bitte rufen Sie uns zurück."
+      ]
+    },
+    {
+      "id": "m02-l03-review",
+      "type": "choice",
+      "prompt": "Wann kann Frau Chen das Buch holen?",
+      "options": [
+        {
+          "text": "Am Dienstag um elf."
+        },
+        {
+          "text": "Am Freitag ab zehn."
+        },
+        {
+          "text": "Am Freitag vor zehn."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m02-l03-review",
+      "skill": "read",
+      "passage": "Am nächsten Tag bekommt Frau Chen eine andere Nachricht: „Hier ist die Stadtbücherei. Ihr Buch ist da. Sie können es am Freitag ab zehn Uhr abholen.“",
+      "feedback": {
+        "de": "Die Bibliothek nennt Freitag. „Ab zehn“ heißt ab 10 Uhr.",
+        "zh": "这次留言来自图书馆。ab zehn 意为从十点开始。"
+      }
+    },
+    {
+      "id": "m02-l03-write",
+      "type": "self",
+      "prompt": "Die Praxis bietet Ihnen Dienstag um 11 Uhr an. Antworten Sie in einer kurzen Nachricht. 1. Bedanken Sie sich. 2. Bestätigen Sie Tag und Uhrzeit. 3. Fragen Sie, was Sie mitbringen sollen.",
+      "solution": "Guten Tag, vielen Dank für Ihre Nachricht. Dienstag um elf Uhr passt mir gut. Was soll ich mitbringen? Viele Grüße, Lin Chen",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m02-l03-write",
+      "skill": "write",
+      "criteria": [
+        "sich bedanken",
+        "Dienstag und 11 Uhr bestätigen",
+        "nach den nötigen Sachen fragen"
+      ],
+      "criteriaZh": [
+        "表示感谢",
+        "确认星期二十一点",
+        "询问需要带什么"
+      ]
+    },
+    {
+      "id": "m02-l03-lh1",
+      "type": "listen",
+      "prompt": "Wann ist der neue Termin?",
+      "options": [
+        {
+          "text": "Am Freitag um zehn."
+        },
+        {
+          "text": "Am Donnerstag um elf."
+        },
+        {
+          "text": "Am Freitag ab elf."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/c891268b6f495cdd0e7e84ccfa3011d77e3cbe6eece1e65ce22759e889a5bccb.wav",
+        "slow": "medien/lernen/20b5a5190cd2b4917f40565ead8515e1be76655f50d1ec11a8f64f4059ef095b.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m02-l03-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Am Freitag um zehn. 请对照听力原文。"
+      },
+      "transcript": [
+        "Guten Tag, hier ist die Zahnärztin. Ihr Termin am Donnerstag um elf fällt aus. Kommen Sie bitte am Freitag um zehn. Bis Freitag!"
+      ]
+    },
+    {
+      "id": "m02-l03-lh2",
+      "type": "listen",
+      "prompt": "Wann ist der neue Termin?",
+      "options": [
+        {
+          "text": "Am Montag um neun."
+        },
+        {
+          "text": "Am Dienstag um 15:30 Uhr."
+        },
+        {
+          "text": "Am Dienstag um 16:30 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/990dea0dbf20fcad6df18742cebc3eb9fe421daeb936088f6d2988756d441dfe.wav",
+        "slow": "medien/lernen/24aae0a8fe080849cdff0b20dcf63e310133d0997cd6919178cfedaf93bf8ac0.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m02-l03-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Am Dienstag um 15:30 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Hier ist die Werkstatt. Ihr Termin ist nicht mehr am Montag um neun. Neu ist Dienstag um halb vier. Bitte kommen Sie erst dann."
+      ]
+    },
+    {
+      "id": "m02-l03-lr2",
+      "type": "choice",
+      "prompt": "Sie können nur am Nachmittag. Welcher Tag passt?",
+      "options": [
+        {
+          "text": "Montag.",
+          "zh": "星期一。"
+        },
+        {
+          "text": "Donnerstag.",
+          "zh": "星期四。"
+        },
+        {
+          "text": "Mittwoch.",
+          "zh": "星期三。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m02-l03-lr2",
+      "skill": "read",
+      "passage": "Sprechzeiten im Rathaus: Montag und Donnerstag 8 bis 12 Uhr. Mittwoch 14 bis 18 Uhr. Dienstag geschlossen.",
+      "feedback": {
+        "zh": "正确答案：Mittwoch. 请对照阅读材料。"
+      }
+    }
+  ]
+}

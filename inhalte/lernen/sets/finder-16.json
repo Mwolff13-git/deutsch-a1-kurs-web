@@ -104,13 +104,16 @@
       "prompt": "Was soll die Person mitbringen?",
       "options": [
         {
-          "text": "Brot."
+          "text": "Brot.",
+          "zh": "面包。"
         },
         {
-          "text": "Wasser."
+          "text": "Wasser.",
+          "zh": "水。"
         },
         {
-          "text": "Milch."
+          "text": "Milch.",
+          "zh": "牛奶。"
         }
       ],
       "correct": [

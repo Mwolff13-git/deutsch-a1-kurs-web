@@ -1,0 +1,372 @@
+{
+  "id": "a1-m08-l01",
+  "title": "Eine Reise planen",
+  "zh": "计划旅行",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m08-l01-read",
+      "type": "choice",
+      "prompt": "Wann sollen Sie am Samstag spätestens am Nordbahnhof sein?",
+      "options": [
+        {
+          "text": "Um 08:15 Uhr.",
+          "zh": "在8点15分。"
+        },
+        {
+          "text": "Um 07:45 Uhr.",
+          "zh": "在7点45分。"
+        },
+        {
+          "text": "Um 17:15 Uhr.",
+          "zh": "在17点15分。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m08-l01-read",
+      "skill": "read",
+      "passage": "Busreise nach Goslar\nHinfahrt: Samstag, 08:00 Uhr ab Nordbahnhof\nRückfahrt: Sonntag, 17:30 Uhr ab Goslar\nPreis: 54 € pro Person für Hin- und Rückfahrt\nBitte 15 Minuten vor Abfahrt da sein.",
+      "feedback": {
+        "de": "Die Abfahrt ist um 8 Uhr. 15 Minuten davor ist 7:45 Uhr.",
+        "zh": "星期六 8:00 出发，vor Abfahrt 15 分钟表示最晚 7:45 到北站。"
+      }
+    },
+    {
+      "id": "m08-l01-listen",
+      "type": "listen",
+      "prompt": "An welchem Tag fahren die Reisenden zurück?",
+      "options": [
+        {
+          "text": "Am vierzehnten Mai."
+        },
+        {
+          "text": "Am zwölften Mai."
+        },
+        {
+          "text": "Am dreizehnten Mai."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/0d88259900bb4fc14e77c836c9683fbd69dd3ddc20f184460330cadbdb9d7303.wav",
+        "slow": "medien/lernen/47c33ed8a52a9777d5b3717e07fed2c06ef221e572b63360efd8059851359e47.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m08-l01-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Das Reisebüro nennt den vierzehnten Mai für die Rückfahrt.",
+        "zh": "旅行社说 am vierzehnten Mai zurück，把 5 月 14 日定为返程日。"
+      },
+      "transcript": [
+        "Reisebüro Stern, guten Tag.",
+        "Guten Tag, ich möchte zwei Plätze für die Fahrt nach Bonn buchen.",
+        "Gern. Wir fahren am zwölften Mai hin und am vierzehnten Mai zurück.",
+        "Gut. Was kostet die Fahrt pro Person?",
+        "Hin- und Rückfahrt kosten zusammen 38 Euro pro Person.",
+        "Dann nehme ich zwei Plätze, bitte."
+      ]
+    },
+    {
+      "id": "m08-l01-review",
+      "type": "choice",
+      "prompt": "Sie fahren zu zweit. Was kostet es insgesamt?",
+      "options": [
+        {
+          "text": "40 Euro."
+        },
+        {
+          "text": "60 Euro."
+        },
+        {
+          "text": "80 Euro."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m08-l01-review",
+      "skill": "read",
+      "passage": "Busfahrt: Hinfahrt am Freitag, Rückfahrt am Montag. Hin und zurück: 40 € pro Person.",
+      "feedback": {
+        "de": "Die Hin- und Rückfahrt kostet 40 Euro pro Person. Zwei Personen zahlen zusammen 80 Euro.",
+        "zh": "40 欧元是每人往返的价格，pro Person 表示按人计费，两人共 80 欧元。"
+      }
+    },
+    {
+      "id": "m08-l01-write",
+      "type": "self",
+      "prompt": "Buchen Sie eine Busfahrt für zwei Personen. Füllen Sie die Buchungsanfrage aus. Fragen Sie in einer kurzen Nachricht, ob Sie einen Koffer mitnehmen können.",
+      "solution": "Guten Tag, ich möchte zwei Plätze für die Busfahrt nach Lübeck buchen, vom 12. bis zum 14. Mai. Kann ich einen Koffer mitnehmen? Vielen Dank, Yue Shen",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m08-l01-write",
+      "skill": "write",
+      "passage": "Buchungsanfrage\nYue Shen möchte mit einer Freundin nach Lübeck fahren. Hinfahrt: 12. Mai. Rückfahrt: 14. Mai. Sie brauchen zusammen zwei Plätze.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Yue Shen",
+            "Shen, Yue"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Reiseziel",
+          "answers": [
+            "Lübeck",
+            "Luebeck"
+          ],
+          "zh": "目的地"
+        },
+        {
+          "label": "Personen",
+          "answers": [
+            "2",
+            "zwei",
+            "2 Personen"
+          ],
+          "zh": "人数"
+        },
+        {
+          "label": "Hinfahrt",
+          "answers": [
+            "12. Mai",
+            "12.05.",
+            "12.05",
+            "12.5.",
+            "12.5"
+          ],
+          "zh": "去程"
+        },
+        {
+          "label": "Rückfahrt",
+          "answers": [
+            "14. Mai",
+            "14.05.",
+            "14.05",
+            "14.5.",
+            "14.5"
+          ],
+          "zh": "返程"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
+        }
+      ],
+      "criteria": [
+        "Tragen Sie Name, Ziel, Personenzahl und beide Daten ein.",
+        "Bitten Sie um zwei Plätze.",
+        "Fragen Sie, ob Sie einen Koffer mitnehmen können."
+      ],
+      "criteriaZh": [
+        "填写姓名、目的地、人数和往返日期。",
+        "请求预订两个座位。",
+        "询问是否可以携带一个行李箱。"
+      ]
+    },
+    {
+      "id": "m08-l01-lh1",
+      "type": "listen",
+      "prompt": "An welchem Tag ist die Rückfahrt?",
+      "options": [
+        {
+          "text": "Samstag.",
+          "zh": "星期六。"
+        },
+        {
+          "text": "Sonntag.",
+          "zh": "星期天。"
+        },
+        {
+          "text": "Donnerstag.",
+          "zh": "星期四。"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/fee757fdd0dfd3f07a5234d70ad93dbb911b0c16e4f5fe25c62961b3f115e622.wav",
+        "slow": "medien/lernen/5e2abac45568ce4d1506fab8501ecb850ddae5aaea5d4aa7385fb9780a45038a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l01-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Sonntag. 请对照听力原文。"
+      },
+      "transcript": [
+        "Wir fahren am Donnerstag nach Rostock. Am Sonntag geht es zurück. Am Samstag besuchen wir noch das Museum."
+      ]
+    },
+    {
+      "id": "m08-l01-lh2",
+      "type": "listen",
+      "prompt": "An welchem Tag ist die Rückfahrt?",
+      "options": [
+        {
+          "text": "Mittwoch.",
+          "zh": "星期三。"
+        },
+        {
+          "text": "Freitag.",
+          "zh": "星期五。"
+        },
+        {
+          "text": "Samstag.",
+          "zh": "星期六。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/6db5eaf9409784b2fbd2d45899c83164be3b8e665d92c8d5b30b2aa4f7f3650d.wav",
+        "slow": "medien/lernen/cf8c8d02122aaa317972c9a4a1ade179deec2f008e3ae4dd5f84c3a216402e0a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l01-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Samstag. 请对照听力原文。"
+      },
+      "transcript": [
+        "Unser Zug fährt am Mittwoch nach Erfurt. Wir bleiben drei Nächte und kommen am Samstag zurück. Freitag sind wir noch dort."
+      ]
+    },
+    {
+      "id": "m08-l01-lr2",
+      "type": "choice",
+      "prompt": "Wann sollen Sie spätestens dort sein?",
+      "options": [
+        {
+          "text": "8:40 Uhr."
+        },
+        {
+          "text": "9:00 Uhr."
+        },
+        {
+          "text": "9:40 Uhr."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m08-l01-lr2",
+      "skill": "read",
+      "passage": "Der Bus nach Kassel fährt am Sonntag um 9 Uhr. Bitte seien Sie schon um 8:40 Uhr am Südbahnhof.",
+      "feedback": {
+        "zh": "正确答案：8:40 Uhr. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m08-l01-review-write-1",
+      "type": "self",
+      "prompt": "Dina Lang fährt allein nach Bremen. Die Hinfahrt ist am 3. Juli, die Rückfahrt am 6. Juli.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m08-l01-review-write-1",
+      "skill": "write",
+      "passage": "Dina Lang fährt allein nach Bremen. Die Hinfahrt ist am 3. Juli, die Rückfahrt am 6. Juli.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Dina Lang"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Reiseziel",
+          "answers": [
+            "Bremen"
+          ],
+          "zh": "目的地"
+        },
+        {
+          "label": "Personen",
+          "answers": [
+            "1",
+            "eine Person"
+          ],
+          "zh": "人数"
+        },
+        {
+          "label": "Hinfahrt",
+          "answers": [
+            "03.07.",
+            "3. Juli"
+          ],
+          "zh": "去程"
+        },
+        {
+          "label": "Rückfahrt",
+          "answers": [
+            "06.07.",
+            "6. Juli"
+          ],
+          "zh": "返程"
+        }
+      ]
+    },
+    {
+      "id": "m08-l01-review-write-2",
+      "type": "self",
+      "prompt": "Filip Wolf fährt mit zwei Freunden nach Erfurt. Hin geht es am 8. Juni, zurück am 11. Juni.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m08-l01-review-write-2",
+      "skill": "write",
+      "passage": "Filip Wolf fährt mit zwei Freunden nach Erfurt. Hin geht es am 8. Juni, zurück am 11. Juni.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Filip Wolf"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Reiseziel",
+          "answers": [
+            "Erfurt"
+          ],
+          "zh": "目的地"
+        },
+        {
+          "label": "Personen",
+          "answers": [
+            "3",
+            "drei"
+          ],
+          "zh": "人数"
+        },
+        {
+          "label": "Hinfahrt",
+          "answers": [
+            "08.06.",
+            "8. Juni"
+          ],
+          "zh": "去程"
+        },
+        {
+          "label": "Rückfahrt",
+          "answers": [
+            "11.06.",
+            "11. Juni"
+          ],
+          "zh": "返程"
+        }
+      ]
+    }
+  ]
+}

@@ -11,13 +11,16 @@
       "prompt": "Was kosten Waschen und Schneiden ohne Föhnen?",
       "options": [
         {
-          "text": "22 Euro."
+          "text": "22 Euro.",
+          "zh": "22欧元。"
         },
         {
-          "text": "29 Euro."
+          "text": "29 Euro.",
+          "zh": "29欧元。"
         },
         {
-          "text": "37 Euro."
+          "text": "37 Euro.",
+          "zh": "37欧元。"
         }
       ],
       "correct": [

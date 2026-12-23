@@ -11,21 +11,24 @@
       "prompt": "Wann ist der Bankschalter offen?",
       "options": [
         {
-          "text": "Um 8 Uhr."
+          "text": "Um 8 Uhr.",
+          "zh": "在8点。"
         },
         {
-          "text": "Um 13 Uhr."
+          "text": "Um 13 Uhr.",
+          "zh": "在13点。"
         },
         {
-          "text": "Um 15 Uhr."
+          "text": "Um 15 Uhr.",
+          "zh": "在15点。"
         }
       ],
       "correct": [
         2
       ],
       "sourceType": "finder",
-      "title": "Wann öffnet der Schalter?",
-      "titleZh": "柜台什么时候开放？",
+      "title": "Wann ist der Bankschalter offen?",
+      "titleZh": "银行柜台什么时候营业？",
       "sourceId": "alltag-c01",
       "skill": "read",
       "passage": "Heute: Der Bankschalter ist von 9 bis 12 Uhr und von 14 bis 16 Uhr offen. Der Geldautomat ist den ganzen Tag in Betrieb.",
@@ -40,13 +43,16 @@
       "prompt": "Wie viel Geld möchte die Person insgesamt?",
       "options": [
         {
-          "text": "14 Euro."
+          "text": "14 Euro.",
+          "zh": "14欧元。"
         },
         {
-          "text": "20 Euro."
+          "text": "20 Euro.",
+          "zh": "20欧元。"
         },
         {
-          "text": "40 Euro."
+          "text": "40 Euro.",
+          "zh": "40欧元。"
         }
       ],
       "correct": [
@@ -75,13 +81,16 @@
       "prompt": "Wie hoch ist die Gebühr in diesem Beispiel?",
       "options": [
         {
-          "text": "2 Euro."
+          "text": "2 Euro.",
+          "zh": "2欧元。"
         },
         {
-          "text": "30 Euro."
+          "text": "30 Euro.",
+          "zh": "30欧元。"
         },
         {
-          "text": "32 Euro."
+          "text": "32 Euro.",
+          "zh": "32欧元。"
         }
       ],
       "correct": [

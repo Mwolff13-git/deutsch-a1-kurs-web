@@ -104,6 +104,11 @@
         "sich bedanken",
         "zusagen",
         "etwas anbieten"
+      ],
+      "criteriaZh": [
+        "表示感谢",
+        "接受邀请",
+        "提出可提供的帮助或物品"
       ]
     },
     {
@@ -176,13 +181,16 @@
       "prompt": "Wann soll Nao kommen?",
       "options": [
         {
-          "text": "Um 18 Uhr."
+          "text": "Um 18 Uhr.",
+          "zh": "在18点。"
         },
         {
-          "text": "Um 20 Uhr."
+          "text": "Um 20 Uhr.",
+          "zh": "在20点。"
         },
         {
-          "text": "Um 19 Uhr."
+          "text": "Um 19 Uhr.",
+          "zh": "在19点。"
         }
       ],
       "correct": [

@@ -11,13 +11,16 @@
       "prompt": "Was kostet eine Dose weiße Wandfarbe?",
       "options": [
         {
-          "text": "9 Euro."
+          "text": "9 Euro.",
+          "zh": "9欧元。"
         },
         {
-          "text": "12 Euro."
+          "text": "12 Euro.",
+          "zh": "12欧元。"
         },
         {
-          "text": "2 Euro."
+          "text": "2 Euro.",
+          "zh": "2欧元。"
         }
       ],
       "correct": [

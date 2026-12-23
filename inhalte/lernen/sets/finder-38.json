@@ -11,13 +11,16 @@
       "prompt": "Wann kann man laut Schild zum Recyclinghof kommen?",
       "options": [
         {
-          "text": "Am Montag um 10 Uhr."
+          "text": "Am Montag um 10 Uhr.",
+          "zh": "星期一 10点。"
         },
         {
-          "text": "Am Samstag um 10 Uhr."
+          "text": "Am Samstag um 10 Uhr.",
+          "zh": "星期六 10点。"
         },
         {
-          "text": "Am Samstag um 14 Uhr."
+          "text": "Am Samstag um 14 Uhr.",
+          "zh": "星期六 14点。"
         }
       ],
       "correct": [

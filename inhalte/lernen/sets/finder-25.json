@@ -11,13 +11,16 @@
       "prompt": "Bis wann ist die Kasse geöffnet?",
       "options": [
         {
-          "text": "Bis 16 Uhr."
+          "text": "Bis 16 Uhr.",
+          "zh": "到16点。"
         },
         {
-          "text": "Bis 17 Uhr."
+          "text": "Bis 17 Uhr.",
+          "zh": "到17点。"
         },
         {
-          "text": "Bis 18 Uhr."
+          "text": "Bis 18 Uhr.",
+          "zh": "到18点。"
         }
       ],
       "correct": [
@@ -40,13 +43,16 @@
       "prompt": "Wann beginnt die Führung?",
       "options": [
         {
-          "text": "Um 14:20 Uhr."
+          "text": "Um 14:20 Uhr.",
+          "zh": "在14点20分。"
         },
         {
-          "text": "Um 14:30 Uhr."
+          "text": "Um 14:30 Uhr.",
+          "zh": "在14点30分。"
         },
         {
-          "text": "Um 15:00 Uhr."
+          "text": "Um 15:00 Uhr.",
+          "zh": "在15点。"
         }
       ],
       "correct": [

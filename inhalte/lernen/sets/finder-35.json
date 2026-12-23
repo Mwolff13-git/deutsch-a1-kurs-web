@@ -11,13 +11,16 @@
       "prompt": "Wann kann man ins Fundbüro gehen?",
       "options": [
         {
-          "text": "Am Samstag um 12 Uhr."
+          "text": "Am Samstag um 12 Uhr.",
+          "zh": "星期六 12点。"
         },
         {
-          "text": "Am Freitag um 12 Uhr."
+          "text": "Am Freitag um 12 Uhr.",
+          "zh": "星期五 12点。"
         },
         {
-          "text": "Am Montag um 17 Uhr."
+          "text": "Am Montag um 17 Uhr.",
+          "zh": "星期一 17点。"
         }
       ],
       "correct": [
@@ -40,13 +43,16 @@
       "prompt": "Welche Farbe hat der Regenschirm im Fundbüro?",
       "options": [
         {
-          "text": "Schwarz."
+          "text": "Schwarz.",
+          "zh": "黑色。"
         },
         {
-          "text": "Blau."
+          "text": "Blau.",
+          "zh": "蓝色。"
         },
         {
-          "text": "Grau."
+          "text": "Grau.",
+          "zh": "灰色。"
         }
       ],
       "correct": [
@@ -75,13 +81,16 @@
       "prompt": "Was soll die Person mitbringen?",
       "options": [
         {
-          "text": "Den Schlüssel."
+          "text": "Den Schlüssel.",
+          "zh": "钥匙。"
         },
         {
-          "text": "Eine Fahrkarte."
+          "text": "Eine Fahrkarte.",
+          "zh": "一张车票。"
         },
         {
-          "text": "Den Ausweis."
+          "text": "Den Ausweis.",
+          "zh": "身份证件。"
         }
       ],
       "correct": [

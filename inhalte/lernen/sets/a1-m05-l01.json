@@ -11,13 +11,16 @@
       "prompt": "Wann kosten die Birnen zwei Euro pro Kilo?",
       "options": [
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         },
         {
-          "text": "Am Samstag."
+          "text": "Am Samstag.",
+          "zh": "星期六。"
         },
         {
-          "text": "Am Sonntag."
+          "text": "Am Sonntag.",
+          "zh": "星期天。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Wie viel bezahlt die Kundin insgesamt?",
       "options": [
         {
-          "text": "Zwei Euro."
+          "text": "Zwei Euro.",
+          "zh": "2欧元。"
         },
         {
-          "text": "Fünf Euro."
+          "text": "Fünf Euro.",
+          "zh": "5欧元。"
         },
         {
-          "text": "Drei Euro."
+          "text": "Drei Euro.",
+          "zh": "3欧元。"
         }
       ],
       "correct": [
@@ -109,6 +115,11 @@
         "Schreiben Sie, wann Sie zum Markt gehen.",
         "Fragen Sie, ob Ihre Mitbewohnerin Äpfel braucht.",
         "Beginnen und beenden Sie die Nachricht passend."
+      ],
+      "criteriaZh": [
+        "写出您什么时候去市场。",
+        "问您的女室友是否需要苹果。",
+        "用合适的称呼和结束语。"
       ]
     },
     {
@@ -117,13 +128,16 @@
       "prompt": "Wie viel bezahlt die Person insgesamt?",
       "options": [
         {
-          "text": "6 Euro."
+          "text": "6 Euro.",
+          "zh": "6欧元。"
         },
         {
-          "text": "5 Euro."
+          "text": "5 Euro.",
+          "zh": "5欧元。"
         },
         {
-          "text": "4 Euro."
+          "text": "4 Euro.",
+          "zh": "4欧元。"
         }
       ],
       "correct": [
@@ -150,13 +164,16 @@
       "prompt": "Wie viel bezahlt die Person insgesamt?",
       "options": [
         {
-          "text": "5 Euro."
+          "text": "5 Euro.",
+          "zh": "5欧元。"
         },
         {
-          "text": "4 Euro."
+          "text": "4 Euro.",
+          "zh": "4欧元。"
         },
         {
-          "text": "6 Euro."
+          "text": "6 Euro.",
+          "zh": "6欧元。"
         }
       ],
       "correct": [
@@ -184,13 +201,16 @@
       "prompt": "Wann kosten Kartoffeln zwei Euro pro Kilo?",
       "options": [
         {
-          "text": "Dienstag."
+          "text": "Dienstag.",
+          "zh": "星期二。"
         },
         {
-          "text": "Montag."
+          "text": "Montag.",
+          "zh": "星期一。"
         },
         {
-          "text": "Mittwoch."
+          "text": "Mittwoch.",
+          "zh": "星期三。"
         }
       ],
       "correct": [

@@ -109,6 +109,11 @@
         "Schreiben Sie, dass Sie am Samstag feiern.",
         "Nennen Sie den Beginn der Feier.",
         "Schreiben Sie, dass es ab 22 Uhr leise ist."
+      ],
+      "criteriaZh": [
+        "说您星期六举办聚会。",
+        "说明聚会开始时间。",
+        "说明晚上十点起会保持安静。"
       ]
     },
     {

@@ -1,0 +1,73 @@
+{
+  "schema": "lernnetz-v5-context-group-review/v1",
+  "sourceCommit": "f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42",
+  "contexts": [
+    {
+      "setId": "lernweg-tag-01",
+      "setSha256": "d5eb5568b3c5334677c4fc6a810709b950675167e054f88a9962c85a7c73228c",
+      "subtopicId": "sub:person:personal-contact",
+      "groups": [
+        {
+          "key": "slice:personal-contact-names",
+          "title": ["Namen erfragen und nennen", "询问和介绍姓名"],
+          "entryIds": ["d01-c2", "d01-c3", "d01-c4", "d01-c5", "d01-c6", "d01-c13", "d01-q2", "d01-q2-transfer"],
+          "review": "Name erfragen, sich mit dem eigenen Namen vorstellen; Originalkarten und jeweils zugehörige Übung."
+        },
+        {
+          "key": "slice:personal-contact-residence",
+          "title": ["Nach dem Wohnort fragen und ihn nennen", "询问和说明居住地"],
+          "entryIds": ["d01-c11", "d01-c12", "d01-c14", "d01-q6", "d01-q6-transfer"],
+          "review": "Wohnort erfragen oder nennen; keine Umdeutung als vollständige Straßenadresse."
+        }
+      ],
+      "direct": ["d01-web-write"],
+      "review": "Die Schreibaufgabe verbindet Name, Herkunft und Wohnort und bleibt deshalb direkt erreichbar."
+    },
+    {
+      "setId": "lernweg-tag-02",
+      "setSha256": "ee42cf98a70248c767ff059cd6b1d001d3484388e7baf5a621723434c4ea2a3b",
+      "subtopicId": "sub:person:personal-contact",
+      "groups": [
+        {
+          "key": "slice:personal-contact-spelling",
+          "title": ["Namen buchstabieren", "姓名拼写"],
+          "entryIds": ["d02-redaktion-01-a", "d02-redaktion-01-quiz", "d02-redaktion-02-quiz", "d02-redaktion-03-quiz", "d02-redaktion-03-quiz-transfer", "d02-m01-l04-listen-quiz", "d02-m01-l04-read-quiz", "d02-m01-l04-review-quiz", "d02-web-write"],
+          "review": "Beleg in den explizit gesichteten Einträgen: Buchstabieren bzw. Schreiben von Vor- und Familiennamen."
+        },
+        {
+          "key": "slice:personal-contact-address",
+          "title": ["Adresse und Wohnort", "地址与居住地"],
+          "entryIds": ["d02-m01-l03-listen-quiz", "d02-m01-l03-read-wort1", "d02-m01-l03-read-wort2", "d02-m01-l03-read-quiz", "d02-m01-l03-review-wort1", "d02-m01-l03-review-quiz"],
+          "review": "Adressangaben, Hausnummer, E-Mail-Adresse und Wohnort in den inhaltlich geprüften Originalaufgaben."
+        }
+      ],
+      "direct": [],
+      "review": "Die 15 quellengeprüften Kontakt-Einträge werden aufgeteilt; die anderen 17 Einträge des Gesamtpakets bleiben unverändert zugänglich."
+    },
+    {
+      "setId": "lernweg-tag-11",
+      "setSha256": "95fd296cc5c9463f6b459caa83225306f6f32905efe6402c851e8a3551666992",
+      "subtopicId": "sub:reisen:directions-transport",
+      "groups": [
+        {
+          "key": "slice:directions-asking",
+          "title": ["Nach dem Weg fragen", "问路与指路"],
+          "sourceLesson": "a1-m06-l01",
+          "sourceLessonSha256": "8ab6126816dc7887dc8e641f0268a06e766b6c418a21b455cd7a958f1d8b8fb8",
+          "entryIds": ["d11-m06-l01-listen-quiz", "d11-m06-l01-read-quiz", "d11-m06-l01-read-wort1", "d11-m06-l01-read-wort2", "d11-m06-l01-review-quiz", "d11-m06-l01-review-wort1", "d11-web-write"],
+          "review": "Originallektion und geprüfte Tag-11-Aufgaben zum Fragen und Erklären eines Weges; Schreibaufgabe verlangt Richtungsangaben."
+        },
+        {
+          "key": "slice:directions-public-transit",
+          "title": ["Mit Bus und Bahn fahren", "乘坐公交车和轨道交通工具"],
+          "sourceLesson": "a1-m06-l02",
+          "sourceLessonSha256": "63cb5e68592243bc6b33504406c6b036743c6ba9c16ab4ac9c192132a0fa00bd",
+          "entryIds": ["d11-m06-l02-listen-quiz", "d11-m06-l02-listen-wort1", "d11-m06-l02-read-quiz", "d11-m06-l02-read-wort1", "d11-m06-l02-read-wort2", "d11-m06-l02-review-quiz", "d11-m06-l02-review-wort1"],
+          "review": "Geprüfte Zuordnung zur Originallektion über das Benutzen von Bus und Bahn."
+        }
+      ],
+      "direct": [],
+      "review": "Die zwei Lektionstitel sind aus dem bilingualen Original übernommen. Keine Ableitung der Mitgliedschaft durch ID- oder Titelregex."
+    }
+  ]
+}

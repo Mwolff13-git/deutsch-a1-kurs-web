@@ -14,6 +14,7 @@ const icons = {
   verben: 'M4 5h16M4 12h16M4 19h16M9 5v14m6-14v14',
   grammatik: 'M4 5h16M4 10h11M4 15h16M4 20h11',
   uhrzeit: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2',
+  zahlen: 'M8 3 5 21m7-18L9 21M3 9h18M2 15h18',
   hoeren: 'M3 13v-1a9 9 0 0 1 18 0v1m-18 0h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z',
   satzbau: 'M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v5H3zm11 0h7v5h-7z',
   pruefungen: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',

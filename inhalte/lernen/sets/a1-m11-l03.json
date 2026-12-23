@@ -38,13 +38,16 @@
       "prompt": "Wann treffen sich die beiden?",
       "options": [
         {
-          "text": "Um 19:30 Uhr."
+          "text": "Um 19:30 Uhr.",
+          "zh": "在19点30分。"
         },
         {
-          "text": "Um 20 Uhr."
+          "text": "Um 20 Uhr.",
+          "zh": "在20点。"
         },
         {
-          "text": "Um 19 Uhr."
+          "text": "Um 19 Uhr.",
+          "zh": "在19点。"
         }
       ],
       "correct": [
@@ -135,12 +138,22 @@
             "17"
           ],
           "zh": "时间"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Film nennen",
         "Anzahl und Uhrzeit nennen",
         "Um Reservierung bitten"
+      ],
+      "criteriaZh": [
+        "说明电影名称",
+        "说明票数和时间",
+        "请求预订"
       ]
     },
     {
@@ -310,7 +323,8 @@
           "label": "Uhrzeit",
           "answers": [
             "20:00",
-            "20 Uhr"
+            "20 Uhr",
+            "20:00 Uhr"
           ],
           "zh": "时间"
         }

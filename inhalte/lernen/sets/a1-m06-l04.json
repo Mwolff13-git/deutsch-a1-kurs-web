@@ -11,13 +11,16 @@
       "prompt": "An welchem Tag können Sie um 16 Uhr in die Bibliothek gehen?",
       "options": [
         {
-          "text": "Am Montag."
+          "text": "Am Montag.",
+          "zh": "星期一。"
         },
         {
-          "text": "Am Mittwoch."
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
         },
         {
-          "text": "Am Freitag."
+          "text": "Am Freitag.",
+          "zh": "星期五。"
         }
       ],
       "correct": [
@@ -38,13 +41,16 @@
       "prompt": "Wann ist der Termin?",
       "options": [
         {
-          "text": "Am Donnerstag um 14 Uhr."
+          "text": "Am Donnerstag um 14 Uhr.",
+          "zh": "星期四 14点。"
         },
         {
-          "text": "Am Dienstag um 14 Uhr."
+          "text": "Am Dienstag um 14 Uhr.",
+          "zh": "星期二 14点。"
         },
         {
-          "text": "Am Donnerstag um 10 Uhr."
+          "text": "Am Donnerstag um 10 Uhr.",
+          "zh": "星期四 10点。"
         }
       ],
       "correct": [
@@ -145,12 +151,22 @@
             "eine Meldebescheinigung"
           ],
           "zh": "原因"
+        },
+        {
+          "label": "Deine kurze Nachricht",
+          "zh": "您的简短消息",
+          "multiline": true
         }
       ],
       "criteria": [
         "Tragen Sie Name, Tag, Uhrzeit und Grund ein.",
         "Bitten Sie um einen Termin.",
         "Fragen Sie nach dem Ausweis."
+      ],
+      "criteriaZh": [
+        "填写姓名、日期、时间和原因。",
+        "请求预约。",
+        "询问身份证件的要求。"
       ]
     },
     {
@@ -192,13 +208,16 @@
       "prompt": "Wann ist der vereinbarte Termin?",
       "options": [
         {
-          "text": "Freitag um 11 Uhr."
+          "text": "Freitag um 11 Uhr.",
+          "zh": "星期五 11点。"
         },
         {
-          "text": "Dienstag um 9 Uhr."
+          "text": "Dienstag um 9 Uhr.",
+          "zh": "星期二 9点。"
         },
         {
-          "text": "Freitag um 9 Uhr."
+          "text": "Freitag um 9 Uhr.",
+          "zh": "星期五 9点。"
         }
       ],
       "correct": [
@@ -226,13 +245,16 @@
       "prompt": "Wann können Sie um 16 Uhr kommen?",
       "options": [
         {
-          "text": "Mittwoch."
+          "text": "Mittwoch.",
+          "zh": "星期三。"
         },
         {
-          "text": "Donnerstag."
+          "text": "Donnerstag.",
+          "zh": "星期四。"
         },
         {
-          "text": "Dienstag."
+          "text": "Dienstag.",
+          "zh": "星期二。"
         }
       ],
       "correct": [

@@ -1,0 +1,206 @@
+{
+  "id": "a1-m08-l03",
+  "title": "Wie wird das Wetter?",
+  "zh": "天气怎么样？",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m08-l03-read",
+      "type": "choice",
+      "prompt": "Sie möchten am Nachmittag bei Sonne spazieren gehen. Wann passt es?",
+      "options": [
+        {
+          "text": "Am Sonntagnachmittag."
+        },
+        {
+          "text": "Am Samstagnachmittag."
+        },
+        {
+          "text": "Am Sonntagvormittag."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m08-l03-read",
+      "skill": "read",
+      "passage": "Wetter für Uferstadt\nSamstag: vormittags trocken, nachmittags Regen. 16 °C.\nSonntag: vormittags Regen, nachmittags sonnig. 19 °C.",
+      "feedback": {
+        "de": "Nur für den Sonntagnachmittag sagt der Wetterbericht Sonne voraus.",
+        "zh": "天气表上只有星期天下午同时满足 nachmittags 和 sonnig。"
+      }
+    },
+    {
+      "id": "m08-l03-listen",
+      "type": "listen",
+      "prompt": "Wie ist das Wetter am Nachmittag?",
+      "options": [
+        {
+          "text": "Sonnig."
+        },
+        {
+          "text": "Es schneit."
+        },
+        {
+          "text": "Regnerisch und windig."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/66f44b117e4e1291c6a8044b0d9b8ffc5b966b39fbb826bd6453d4f4caa2c272.wav",
+        "slow": "medien/lernen/c749eb082ec446e6f661057fabcee93088c86566ffdc65d4692be65232ae02ce.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m08-l03-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Für den Nachmittag werden Regen und Wind angekündigt.",
+        "zh": "播报把下雨和起风都放在 Am Nachmittag，也就是下午。"
+      },
+      "transcript": [
+        "Hier ist das Wetter für morgen in Linden. Am Vormittag ist es sonnig bei zwölf Grad.",
+        "Am Nachmittag regnet es und es wird windig. Am Abend sind es nur noch acht Grad."
+      ]
+    },
+    {
+      "id": "m08-l03-review",
+      "type": "choice",
+      "prompt": "Wann brauchen Sie wahrscheinlich einen Regenschirm?",
+      "options": [
+        {
+          "text": "Um 9 Uhr."
+        },
+        {
+          "text": "Um 14 Uhr."
+        },
+        {
+          "text": "Um 11 Uhr."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m08-l03-review",
+      "skill": "read",
+      "passage": "Heute bleibt es bis 13 Uhr trocken. Ab 13 Uhr regnet es.",
+      "feedback": {
+        "de": "Regen ist ab 13 Uhr vorhergesagt. 14 Uhr liegt danach.",
+        "zh": "ab 13 Uhr 是 13 点起，三个选项中只有 14 点落在预报的下雨时段。"
+      }
+    },
+    {
+      "id": "m08-l03-write",
+      "type": "self",
+      "prompt": "Am Samstag regnet es. Sie möchten mit Ihrem Freund ins Museum gehen. Schreiben Sie, warum Sie Ihren Plan ändern, und nennen Sie einen Treffpunkt und eine Uhrzeit.",
+      "solution": "Hallo Jun, am Samstag regnet es. Gehen wir ins Museum statt in den Park? Wir können uns um 14 Uhr vor dem Museum treffen. Liebe Grüße, Lena",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m08-l03-write",
+      "skill": "write",
+      "criteria": [
+        "Nennen Sie das Regenwetter als Grund.",
+        "Schlagen Sie das Museum vor.",
+        "Geben Sie Treffpunkt und Uhrzeit an."
+      ],
+      "criteriaZh": [
+        "说明下雨是原因。",
+        "建议去博物馆。",
+        "说明集合地点和时间。"
+      ]
+    },
+    {
+      "id": "m08-l03-lh1",
+      "type": "listen",
+      "prompt": "Wie wird das Wetter am Nachmittag?",
+      "options": [
+        {
+          "text": "Sonnig."
+        },
+        {
+          "text": "Regen."
+        },
+        {
+          "text": "Schnee."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/aa7e2603e9cd2357794836451548c5ef87a46bb932df293514951177f42cec51.wav",
+        "slow": "medien/lernen/4c28b6260e37acaddd501a1f231d60dc62dbc105e2689b7e8a2cbe8418f54e25.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l03-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Sonnig. 请对照听力原文。"
+      },
+      "transcript": [
+        "Morgens regnet es im Süden. Am Nachmittag scheint die Sonne. Erst am Abend kommt neuer Regen."
+      ]
+    },
+    {
+      "id": "m08-l03-lh2",
+      "type": "listen",
+      "prompt": "Wie wird das Wetter am Nachmittag?",
+      "options": [
+        {
+          "text": "Schnee."
+        },
+        {
+          "text": "Regen."
+        },
+        {
+          "text": "Sonne."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/63ba62df7f91b03e58f4b8c76148927dab6ea69cfbc37a38e75ecc39c43619ca.wav",
+        "slow": "medien/lernen/795dcaf0ba92b8a809c920581d5ba74e5955b789fe9ba5cad37602e93e7b49da.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l03-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Regen. 请对照听力原文。"
+      },
+      "transcript": [
+        "Heute früh ist es sonnig. Ab vierzehn Uhr regnet es. Morgen bleibt es trocken."
+      ]
+    },
+    {
+      "id": "m08-l03-lr2",
+      "type": "choice",
+      "prompt": "Wann können Sie nachmittags bei Sonne spazieren gehen?",
+      "options": [
+        {
+          "text": "Samstag."
+        },
+        {
+          "text": "An beiden Tagen."
+        },
+        {
+          "text": "Sonntag."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m08-l03-lr2",
+      "skill": "read",
+      "passage": "Samstag: Sonne bis 12 Uhr, danach Regen. Sonntag: am Vormittag Regen, ab 14 Uhr Sonne.",
+      "feedback": {
+        "zh": "正确答案：Sonntag. 请对照阅读材料。"
+      }
+    }
+  ]
+}

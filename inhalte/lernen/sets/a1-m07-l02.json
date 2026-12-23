@@ -109,6 +109,11 @@
         "Nennen Sie den Platz für den Tisch.",
         "Nennen Sie den Platz für die Lampe.",
         "Fragen Sie nach Hilfe am Samstag."
+      ],
+      "criteriaZh": [
+        "说明桌子放在哪里。",
+        "说明灯放在哪里。",
+        "询问星期六是否可以帮忙。"
       ]
     },
     {

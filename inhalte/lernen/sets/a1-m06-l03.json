@@ -105,6 +105,11 @@
         "Erklären Sie die Verspätung.",
         "Nennen Sie die neue Ankunftszeit.",
         "Sagen Sie, wo die Person warten soll."
+      ],
+      "criteriaZh": [
+        "解释迟到的情况。",
+        "说明新的到达时间。",
+        "告诉对方在哪里等候。"
       ]
     },
     {

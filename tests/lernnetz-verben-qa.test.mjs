@@ -51,7 +51,7 @@ test('incorrect or missed extras stay in retry list without looping the guided r
   settleExtra(s,{kind:'dialogueFeedback',extra:'test-dialogue'},{ok:true});
   assert.equal(availableExtras(s,[group],true).length,1);
 });
-function element(){return {dataset:{},style:{},textContent:'',classList:new Set(),replaceChildren(){},appendChild(){},setAttribute(k,v){this[k]=v;}};}
+function element(){return {dataset:{},style:{},textContent:'',classList:new Set(),focus(){},replaceChildren(){},appendChild(){},setAttribute(k,v){this[k]=v;}};}
 function legacyFixture(source,exp,setup){
   const elements=new Map(),storage=new Map();let body='',choices=[],grammarChoices=[],scope='';
   const get=k=>{if(!elements.has(k))elements.set(k,element());return elements.get(k);};
@@ -183,7 +183,7 @@ test('legacy expansion gaps use the reviewed abfahren choices and retain the int
   assert.deepEqual(choices.map(c=>c.dataset.value).sort(),['abfährt','fahrt','fährt']);
   choices.find(x=>x.dataset.value==='fährt').onclick();
   assert.match(get('#feedback').innerHTML,/<span lang="de">✅ Richtig!<\/span> · <span lang="zh-Hans">回答正确！<\/span>/);
-  assert.match(get('#feedback').innerHTML,/<strong lang="de">Der Bus fährt um neun Uhr ab\.<\/strong>/);
+  assert.match(get('#feedback').innerHTML,/<p lang="de"><strong>Der Bus fährt um neun Uhr ab\.<\/strong><\/p>/);
 });
 test('bilingual legacy German prompts, actions and feedback are semantically tagged',()=>{
   const {legacy,get,status}=legacyFixture(legacySource,exp);
@@ -197,11 +197,12 @@ test('bilingual legacy German prompts, actions and feedback are semantically tag
   get('#check').onclick();
   assert.match(get('#feedback').innerHTML,/<span lang="de">Bitte alle Wörter auswählen\.<\/span>/);
   legacy.open('practice');
-  for(let i=0;i<3;i++)get('#nextGrammar').onclick();
+  for(let i=0;i<3;i++){status().grammarChoices[0].onclick();get('#nextGrammar').onclick();}
   assert.match(status().body,/<span lang="de">Wähle die richtige deutsche Wortstellung\.<\/span> · <span lang="zh-Hans">请选择正确的德语语序。<\/span>/);
   status().grammarChoices[0].onclick();
   assert.match(get('#feedback').innerHTML,/<p lang="de">Im normalen Aussagesatz/);
-  for(let i=3;i<12;i++)get('#nextGrammar').onclick();
+  get('#nextGrammar').onclick();
+  for(let i=4;i<12;i++){status().grammarChoices[0].onclick();get('#nextGrammar').onclick();}
   assert.match(status().body,/<span lang="de">Noch einmal üben ↻<\/span>/);
   legacy.open('test');
   for(let i=0;i<10;i++){status().choices[0].onclick();get('#advance').onclick();}

@@ -18,7 +18,15 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
     const note=answerFeedback(e,ok,index);
     if(note)result.append(dual('p',typeof note==='string'?note:note.de||'',note.zh,'study-option-feedback'));
     if(e.type==='listen'&&e.transcript){const t=Array.isArray(e.transcript)?e.transcript.join('\n'):e.transcript;result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',t,'study-answer')));}
-    if(!ok&&(answer||e.answers?.length||(e.correct?.length&&e.options)))result.append(reveal('Lösung ansehen','查看答案',node('p',answer||e.answers?.join(' / ')||e.correct.map(i=>e.options[i]?.text).join(' / '),'study-answer')));
+    if(!ok&&(answer||e.answers?.length||(e.correct?.length&&e.options))){
+      const solution=node('p',answer||e.answers?.join(' / ')||e.correct.map(i=>e.options[i]?.text).join(' / '),'study-answer');
+      // A keyed overall explanation may name the right answer. Keep it inside
+      // the deliberate post-answer disclosure rather than an automatic hint.
+      const explanation=answerFeedback(e,true);
+      const details=reveal('Lösung ansehen','查看答案',solution);
+      if(explanation)details.append(dual('p',typeof explanation==='string'?explanation:explanation.de||'',explanation.zh,'study-answer'));
+      result.append(details);
+    }
   }
   function requireTypedAnswer(inputs){
     const empty=inputs.find(input=>!input.value.trim());
@@ -48,7 +56,24 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
   } else if(e.type==='listen'&&e.fields?.length){
     const form=node('form');const inputs=e.fields.map(f=>{const x=field(f.label,f.zh);form.append(x.parent);x.control.disabled=lock;controls.push(x.control);return x.control;});
     const submit=btn('Prüfen','检查',()=>form.requestSubmit());submit.disabled=lock;controls.push(submit);form.append(submit);
-    form.addEventListener('submit',evt=>{evt.preventDefault();if(!lock&&requireTypedAnswer(inputs))feedback(checkAnswer(e,inputs.map(x=>x.value)));});
+    form.addEventListener('submit',evt=>{
+      evt.preventDefault();
+      if(lock||!requireTypedAnswer(inputs))return;
+      const {state,overall}=assessForm(e.fields,inputs.map(x=>x.value));
+      const ok=overall==='correct';
+      feedback(ok);
+      const details=node('ul',null,'study-field-note');
+      const corrections=node('ul');
+      e.fields.forEach((f,i)=>{
+        const correct=state[i]==='correct';
+        inputs[i].setAttribute('aria-invalid',String(!correct));
+        details.append(dual('li',f.label+': '+(correct?'Richtig.':'Überprüfe diese Angabe.'), (f.zh?f.zh+'：':'')+(correct?'答对了。':'请核对这一项。')));
+        if(!correct&&f.answers?.length)corrections.append(dual('li',f.label+': '+f.answers.join(' / '),f.zh));
+      });
+      result.append(details);
+      if(corrections.childNodes.length)result.append(reveal('Lösungen zu diesen Eingaben','查看这些项目的答案',corrections));
+    });
+    inputs.forEach(input=>input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');result.replaceChildren();}));
     choices.append(form);
   } else if(e.type==='order'||e.type==='match'){
     const group=node('div',null,'study-order');const order=e.type==='order';

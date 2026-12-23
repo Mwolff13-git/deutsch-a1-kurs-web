@@ -109,6 +109,11 @@
         "Schreiben Sie, wo Ihr Freund startet und wie er geht.",
         "Nennen Sie das Rathaus als Treffpunkt.",
         "Nennen Sie eine Uhrzeit."
+      ],
+      "criteriaZh": [
+        "写出您的朋友从哪里出发以及怎么走。",
+        "指定市政厅为集合地点。",
+        "说明一个具体时间。"
       ]
     },
     {
@@ -117,13 +122,16 @@
       "prompt": "Was macht man an der Ampel?",
       "options": [
         {
-          "text": "Rechts abbiegen."
+          "text": "Rechts abbiegen.",
+          "zh": "向右转。"
         },
         {
-          "text": "Geradeaus gehen."
+          "text": "Geradeaus gehen.",
+          "zh": "一直向前走。"
         },
         {
-          "text": "Links abbiegen."
+          "text": "Links abbiegen.",
+          "zh": "向左转。"
         }
       ],
       "correct": [
@@ -149,13 +157,16 @@
       "prompt": "Was macht man an der Ampel?",
       "options": [
         {
-          "text": "Geradeaus gehen."
+          "text": "Geradeaus gehen.",
+          "zh": "一直向前走。"
         },
         {
-          "text": "Links abbiegen."
+          "text": "Links abbiegen.",
+          "zh": "向左转。"
         },
         {
-          "text": "Rechts abbiegen."
+          "text": "Rechts abbiegen.",
+          "zh": "向右转。"
         }
       ],
       "correct": [

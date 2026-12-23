@@ -104,13 +104,16 @@
       "prompt": "Wann fährt der erste Bus?",
       "options": [
         {
-          "text": "Um 9:15 Uhr."
+          "text": "Um 9:15 Uhr.",
+          "zh": "在9点15分。"
         },
         {
-          "text": "Um 9:45 Uhr."
+          "text": "Um 9:45 Uhr.",
+          "zh": "在9点45分。"
         },
         {
-          "text": "Um 11 Uhr."
+          "text": "Um 11 Uhr.",
+          "zh": "在11点。"
         }
       ],
       "correct": [

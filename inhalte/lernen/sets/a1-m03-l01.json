@@ -132,6 +132,11 @@
         "Name des Kindes",
         "Alter des Kindes",
         "Name der Mutter"
+      ],
+      "criteriaZh": [
+        "孩子的姓名",
+        "孩子的年龄",
+        "母亲的姓名"
       ]
     },
     {

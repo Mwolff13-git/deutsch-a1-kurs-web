@@ -40,13 +40,16 @@
       "prompt": "Wo findet der Elternabend statt?",
       "options": [
         {
-          "text": "In Raum 18."
+          "text": "In Raum 18.",
+          "zh": "在18号房间。"
         },
         {
-          "text": "In Raum 40."
+          "text": "In Raum 40.",
+          "zh": "在40号房间。"
         },
         {
-          "text": "In Raum 14."
+          "text": "In Raum 14.",
+          "zh": "在14号房间。"
         }
       ],
       "correct": [
@@ -75,13 +78,16 @@
       "prompt": "An welchem Tag öffnet die Schulbücherei um 12:30 Uhr?",
       "options": [
         {
-          "text": "Am Montag."
+          "text": "Am Montag.",
+          "zh": "星期一。"
         },
         {
-          "text": "Am Dienstag."
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
         },
         {
-          "text": "Am Mittwoch."
+          "text": "Am Mittwoch.",
+          "zh": "星期三。"
         }
       ],
       "correct": [
@@ -104,13 +110,16 @@
       "prompt": "Welchen neuen Termin schlägt Frau Sommer vor?",
       "options": [
         {
-          "text": "Mittwoch um 17 Uhr."
+          "text": "Mittwoch um 17 Uhr.",
+          "zh": "星期三 17点。"
         },
         {
-          "text": "Montag um 16 Uhr."
+          "text": "Montag um 16 Uhr.",
+          "zh": "星期一 16点。"
         },
         {
-          "text": "Mittwoch um 16 Uhr."
+          "text": "Mittwoch um 16 Uhr.",
+          "zh": "星期三 16点。"
         }
       ],
       "correct": [
