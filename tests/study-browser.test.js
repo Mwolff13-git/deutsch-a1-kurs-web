@@ -103,7 +103,16 @@ try{
  await move(listening);const [__,hear]=listening;
  const locked=()=>ev('Array.from(document.querySelectorAll("button")).find(b=>b.textContent.startsWith('+JSON.stringify(hear.options[0].text)+')).disabled');
  assert.equal(await locked(),true);
- await clickLabel('Anhören');await eventually("!document.querySelector('audio').paused",'audio started');await clickLabel('Stopp');assert.equal(await locked(),true);
+ // Audio is prepared asynchronously; a disabled button ignores a click.
+ // Wait for the actual media control to be ready, then stop on the real
+ // playing event so runner scheduling cannot miss a short recording.
+ await eventually("Array.from(document.querySelectorAll('.study-audio button')).some(b=>b.textContent.startsWith('Anhören')&&!b.disabled)",'normal WAV ready');
+ await ev(`new Promise((resolve,reject)=>{const audio=document.querySelector('.study-audio audio');
+   const controls=[...document.querySelectorAll('.study-audio button')];
+   const timer=setTimeout(()=>reject(Error('actual WAV did not start')),8500);
+   audio.addEventListener('playing',()=>{clearTimeout(timer);controls.find(b=>b.textContent.startsWith('Stopp')).click();resolve(true);},{once:true});
+   controls.find(b=>b.textContent.startsWith('Anhören')).click();})`);
+ assert.equal(await locked(),true);
  await clickLabel('Anhören');await eventually("document.querySelector('audio').ended",'actual WAV ended',32000);
  assert.equal(await locked(),false);
  await clickLabel(hear.options[hear.correct[0]].text);
