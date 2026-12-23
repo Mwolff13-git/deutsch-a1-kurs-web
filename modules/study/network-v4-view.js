@@ -152,7 +152,7 @@ export async function mountNetworkV4(scope){
  svg.after(branchTools);
  const stepLegend=add(graph,'div',null,'step-lane-legend');stepLegend.hidden=true;
  branchTools.after(stepLegend);
- dual(stepLegend,'p',['Große Punkte sind Kompetenzgruppen. Der Weg von oben nach unten zeigt die Lernstufen. Pfeile zeigen vorhandene Lernfolgen, gestrichelte Linien Querverbindungen. Weit hineinzoomen und mit einem Finger die Stufe verschieben; kleine Punkte öffnen Lernschritte.','大节点表示能力分组。从上到下是学习阶段。箭头表示已有学习顺序，虚线表示关联练习。继续放大后单指移动本阶段；点击小节点打开学习步骤。']);
+ dual(stepLegend,'p',['Große Punkte sind Kompetenzgruppen. Kleine Lernketten verlaufen von oben nach unten; unabhängige Ketten stehen nebeneinander. Pfeile zeigen tatsächlich vorhandene Lernfolgen, gestrichelte Linien Querverbindungen. Weit hineinzoomen und mit einem Finger die Stufe verschieben; kleine Punkte öffnen Lernschritte.','大节点表示能力分组。小学习链从上到下排列，独立的学习链并排摆放。箭头表示实际已有的学习顺序，虚线表示关联练习。继续放大后单指移动本阶段；点击小节点打开学习步骤。']);
  dual(stepLegend,'p',['Weißer Ring: empfohlener nächster Schritt, sofern im Netz sichtbar.','白色圆环：如果该步骤在网络中，表示推荐的下一步。']);
  const laneList=add(stepLegend,'ul');
  for(const lane of STEP_COMPETENCIES)dual(add(laneList,'li'),'span',lane.title);
@@ -496,6 +496,8 @@ export async function mountNetworkV4(scope){
      const defs=sv(svg,'defs'),clip=sv(defs,'clipPath',{id:'v9-step-reading-clip'}),clipRect=sv(clip,'rect');
      const marker=sv(defs,'marker',{id:'v9-sequence-arrow',markerWidth:9,markerHeight:9,refX:8,refY:4.5,orient:'auto',markerUnits:'userSpaceOnUse'});
      sv(marker,'path',{d:'M0 1 L8 4.5 L0 8 Z',fill:'#98d6ff'});
+     const tiny=sv(defs,'marker',{id:'v10-chain-arrow-small',markerWidth:4,markerHeight:4,refX:3.5,refY:2,orient:'auto',markerUnits:'userSpaceOnUse'});
+     sv(tiny,'path',{d:'M0 .4 L3.5 2 L0 3.6 Z',fill:'#98d6ff'});
      svgLayers={stage:sv(svg,'g'),lines:sv(svg,'g'),dots:sv(svg,'g'),clipRect,edgeCache:new Map(),nodeCache:new Map()};
    }
    const {stage:svgStage,lines,dots,edgeCache,nodeCache}=svgLayers;
@@ -510,6 +512,8 @@ export async function mountNetworkV4(scope){
    if(reading){const {x,y,w,h}=reading.clip;replaceAttrs(svgLayers.clipRect,{x,y,width:w,height:h});lines.setAttribute('clip-path','url(#v9-step-reading-clip)');}
    else lines.removeAttribute('clip-path');
    const previewGroup=stepMap?stepHover:null;
+   const localChainEdges=stepMap?projection.stepGroups.localChainEdges:[];
+   const chainIds=new Set(localChainEdges.map(e=>e.id));
    const previewEdges=field?projection.stepGroups.exact.filter(e=>projection.byId.get(e.a)?.stage===field.stage&&projection.byId.get(e.b)?.stage===field.stage):[];
    const allDots=projection.nodes.flatMap(n=>{
 
@@ -548,7 +552,8 @@ export async function mountNetworkV4(scope){
    const edgeLayer=e=>e.kind===SHARED_CONTEXT?0:1;
    const edgeRows=[];
    let visibleSequence=false;
-   for(const edge of (reading?previewEdges:[...projection.edges.filter(e=>!field||!e.originals||projection.byId.get(e.a)?.stage!==field.stage||projection.byId.get(e.b)?.stage!==field.stage),...previewEdges]).sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
+   const overviewEdges=reading?previewEdges:stepMap?[...projection.edges.filter(e=>!e.originals||(!field||projection.byId.get(e.a)?.stage!==field.stage||projection.byId.get(e.b)?.stage!==field.stage)&&!e.originals.every(row=>chainIds.has(row.id))),...localChainEdges,...previewEdges]:projection.edges;
+   for(const edge of [...new Map(overviewEdges.map(e=>[e.id,e])).values()].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
      const a=where.get(edge.a),b=where.get(edge.b),isCross=isCrossEdge(edge);
      if(!a||!b||(cross.checked&&!isCross))continue;
      const emphasize=hotEdge?.id===edge.id||sequence.checked&&isSequence(edge);
@@ -565,11 +570,11 @@ export async function mountNetworkV4(scope){
      if(sequence.checked&&isSequence(edge)&&intersectsFrame(a,b,frame))visibleSequence=true;
      const shift=edge.originals?laneEdgeOffset(edge,a,b):{x:0,y:0};
      const arrow=stepMap&&!edge.originals&&edge.kind==='graph-sequence'&&edge.direction==='as-recorded-not-inferred';
-     const length=dist(a,b)||1,trim=arrow?Math.min(length*.40,b.r+2):0;
+     const chainEdge=stepMap&&chainIds.has(edge.id),length=dist(a,b)||1,trim=arrow?Math.min(length*.40,b.r+2):0;
      const end={x:b.x-(b.x-a.x)*trim/length,y:b.y-(b.y-a.y)*trim/length};
-     edgeRows.push({id:edge.id,attrs:{x1:a.x+shift.x,y1:a.y+shift.y,x2:end.x+shift.x,y2:end.y+shift.y,...(arrow?{'marker-end':'url(#v9-sequence-arrow)'}:{}),'data-edge-id':edge.id,'data-edge-kind':edge.kind,
+     edgeRows.push({id:edge.id,attrs:{x1:a.x+shift.x,y1:a.y+shift.y,x2:end.x+shift.x,y2:end.y+shift.y,...(arrow?{'marker-end':length<30?'url(#v10-chain-arrow-small)':'url(#v9-sequence-arrow)'}:{}),'data-edge-id':edge.id,'data-edge-kind':edge.kind,
        ...(edge.originals?{'data-step-bundle-count':edge.originals.length}:{}),
-       class:'v4-edge'+(arrow?' step-sequence-arrow':'')+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle'+(highlighted?' step-bundle-active':''):'')+
+       class:'v4-edge'+(arrow?' step-sequence-arrow':'')+(chainEdge?' step-chain-edge':'')+(stepMap&&!chainEdge&&!cross.checked?' step-context-edge':'')+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle'+(highlighted?' step-bundle-active':''):'')+
          (edge.kind===SHARED_CONTEXT&&!projection.local&&!cross.checked?' v4-context-overview':'')+
          (emphasize?' v4-hot-edge':adaptive?(activeEdge&&!next?' v5-edge-active':!activeEdge?' v5-edge-muted':''):'')}});
    }
@@ -621,7 +626,7 @@ export async function mountNetworkV4(scope){
        attrs:{'data-network-node':n.id,'data-node-kind':n.kind,role:'button',tabindex:!onscreen.has(n.id)||ghost&&!labels&&!stepMap?'-1':'0',
          ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[])].join(' · '),'aria-pressed':selected||Boolean(stepMap&&isStepGroup(n)&&n.stage===field?.stage),class:(ghost?'v4-ghost':'')+(stepMap&&n.id===recommendedStep?' step-recommended':'') ,
          ...(stepMap&&n.id===recommendedStep?{'data-step-recommended':'','aria-description':'Empfohlener nächster Schritt · 推荐下一步'}:{}),
-         style:'--v4-color:'+color(n),...(focusMotion?.returning&&focusMotion.trackId===n.id?{'data-v4-back-track':''}:{}),...(n.stage?{'data-v4-stage':n.stage}:{}),
+         style:'--v4-color:'+color(n),...(focusMotion?.returning&&focusMotion.trackId===n.id?{'data-v4-back-track':''}:{}),...(n.stage?{'data-v4-stage':n.stage}:{}),...(stepMap&&projection.stepGroups.chainByMember.has(n.id)?{'data-step-chain':projection.stepGroups.chainByMember.get(n.id)}:{}),
          ...(n.kind==='group'?{'data-v5-group-node':n.key}:{}),
          ...(isStepGroup(n)?{'data-step-group-node':n.id,'data-step-member-count':n.members.length,'data-step-lane':n.lane.id}:{}),
          ...(ownedCount==null?{}:{'data-v4-owned-count':ownedCount}),

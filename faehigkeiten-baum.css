@@ -586,7 +586,7 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] .step-lane-legend .zh{display:inline}
 /* The five study fields need room for every canonical preview dot and
    a stable bilingual heading. Only the selected field expands on pinch. */
-#graph[data-network-v4][data-step-field-overview]>svg{height:clamp(50rem,150vw,54rem)}
+#graph[data-network-v4][data-step-field-overview]>svg{height:clamp(56rem,150vw,58rem)}
 #graph[data-network-v4] .v4-field-active{stroke-opacity:.8;stroke-width:1.8}
 #graph[data-network-v4] .step-competence-label{font-size:10px;stroke-width:2;pointer-events:none}
 #graph[data-network-v4][data-step-field-overview] .step-group-count{font-size:11px}
@@ -604,3 +604,9 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4][data-step-reading] .step-competence-label{font-size:14px;stroke-width:2.5}
 #graph[data-network-v4] .step-recommend-ring{stroke:#f7fbff;stroke-width:1.6;fill:none;pointer-events:none}
 #graph[data-network-v4] .step-recommended .v4-dot{stroke:#fff;stroke-width:2}
+
+/* Recorded chains carry the visual order; other genuine relations remain
+   available, but are quieter until selected or explicitly filtered. */
+#graph[data-network-v4] .step-chain-edge:not(.v4-hot-edge){opacity:.82;stroke-width:1.5}
+#graph[data-network-v4] .step-context-edge:not(.v4-hot-edge):not(.step-bundle-active){opacity:.18;stroke-width:1}
+#graph[data-network-v4] .step-context-edge.is-cross:not(.v4-hot-edge):not(.step-bundle-active){opacity:.15}

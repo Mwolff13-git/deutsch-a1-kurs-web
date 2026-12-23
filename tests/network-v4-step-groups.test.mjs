@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createV4Index} from '../modules/study/network-v4-data.js';
-import {buildStepGroups,layoutStepGroups,STEP_COMPETENCIES,stepFieldAt,changeStepField,panStepReading,zoomStepReading,inStepReading,STEP_FIELD_MAX} from '../modules/study/network-step-groups.js';
+import {buildStepChains,buildStepGroups,layoutStepGroups,STEP_COMPETENCIES,stepFieldAt,changeStepField,panStepReading,zoomStepReading,inStepReading,STEP_FIELD_MAX} from '../modules/study/network-step-groups.js';
 import {stepGroupRegister} from '../modules/study/network-step-register.js';
 import {cleanNetworkFrame} from '../modules/study/network-v4-session.js';
 import {stepOverviewBands,chooseAboveLabelBox} from '../modules/study/network-v4-presentation.js';
@@ -152,4 +152,66 @@ test('reading pan is persisted only in the strong step-root zoom, finite and bou
  const frame={mode:'steps',focus:'a1-root',level:1,camera:{x:0,y:0,z:1},viewport:{width:320,height:800}};
  assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:15,panX:100,panY:-200}}).stepField,{stage:2,scale:15,panX:100,panY:-200});
  assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:5,panX:100}}).stepField,{stage:2,scale:5});
+});
+
+
+test('stage-wide independent chains retain exact recorded progression and no invented connections',()=>{
+ const paths=g.stageChains.flat();
+ assert.deepEqual(g.stageChains.map(chains=>chains.length),[5,16,23,7,3]);
+ assert.equal(paths.length,54);
+ assert.equal(paths.flatMap(p=>p.members).length,113);
+ assert.equal(new Set(paths.flatMap(p=>p.members)).size,113);
+ assert.equal(g.localChainEdges.length,59);
+ assert.equal(g.localChainEdges.filter(e=>g.memberGroup.get(e.a)===g.memberGroup.get(e.b)).length,45);
+ assert.deepEqual(paths.flatMap(p=>p.edgeIds).sort(),g.localChainEdges.map(e=>e.id).sort());
+ assert.ok(paths.every(p=>!p.cyclic&&p.layers.every(l=>l.length===1)));
+ assert.deepEqual(buildStepGroups({...raw,nodes:[...raw.nodes].reverse(),edges:[...raw.edges].reverse()}).stageChains,g.stageChains);
+ assert.deepEqual(buildStepGroups({...raw,edges:raw.edges.filter(e=>e.kind==='graph-sequence')}).stageChains,g.stageChains);
+ const part=id=>paths.find(c=>c.members.includes(id));
+ for(const e of g.localChainEdges){
+  assert.equal(e.kind,'graph-sequence');assert.equal(e.direction,'as-recorded-not-inferred');
+  assert.equal(part(e.a),part(e.b));
+  assert.ok(part(e.a).members.indexOf(e.a)<part(e.a).members.indexOf(e.b));
+ }
+});
+
+test('future branching and cyclic source sequences remain honest, deterministic and unique',()=>{
+ const rows=['a','b','c','d','e','f'].map(id=>({node:{id},family:'test'}));
+ const edge=(a,b,id,kind='graph-sequence')=>({a,b,id,kind,direction:'as-recorded-not-inferred'});
+ const internal=[edge('a','b','1'),edge('b','a','2'),edge('b','c','3'),edge('b','d','4'),edge('c','e','5'),edge('e','f','6','graph-cross')];
+ const chains=buildStepChains({id:'test',rows,internal});
+ assert.deepEqual(chains.map(x=>x.layers),[[['a','b'],['c','d'],['e']],[['f']]]);
+ assert.equal(chains[0].cyclic,true);
+ assert.deepEqual(chains.flatMap(c=>c.edgeIds).sort(),['1','2','3','4','5']);
+ assert.equal(new Set(chains.flatMap(c=>c.members)).size,6);
+});
+
+test('all 59 recorded same-stage arrows descend; 45 same-competency arrows stay vertical at every scale',()=>{
+ for(const width of [286,320,390,768,1280])for(const height of [800,896,928]){
+  const frame={width,height};
+  for(let stage=1;stage<=5;stage++)for(const scale of [1,1.6,2.4,3.5,5,5.001,6,7,12,24,36]){
+   const geo=layoutStepGroups(g,frame,{stage,scale});
+   for(const e of g.localChainEdges){
+    const a=geo.positions.get(e.a),b=geo.positions.get(e.b);
+    if(!a||!b)continue;
+    assert.ok(b.y>a.y,e.id+' '+width+' '+stage+' '+scale);
+    if(g.memberGroup.get(e.a)===g.memberGroup.get(e.b))assert.ok(Math.abs(a.x-b.x)<1e-6,e.id);
+   }
+  }
+ }
+});
+
+test('at maximal reading zoom every canonical and competency dot has a readable caption pocket after pan',()=>{
+ for(const width of [286,320,390,768,1280])for(let stage=1;stage<=5;stage++){
+  const frame={width,height:896},geo=layoutStepGroups(g,frame,{stage,scale:36});
+  const center={x:geo.reading.clip.x+geo.reading.clip.w/2,y:geo.reading.clip.y+geo.reading.clip.h/2};
+  for(const id of geo.reading.activeIds){
+   const p=geo.positions.get(id),field=panStepReading(g,frame,geo.field,{x:center.x-p.x,y:center.y-p.y}),m=layoutStepGroups(g,frame,field);
+   const dots=[...m.dotRadii].map(([id,r])=>({id,r,...m.positions.get(id)})).filter(d=>inStepReading(m.reading,d,d.r+2));
+   const point=dots.find(d=>d.id===id);
+   assert.ok(point,id);
+   const box=[130,86,42].map(w=>chooseAboveLabelBox(point,w,32,frame,[],dots,{radius:point.r})).find(b=>b&&inStepReading(m.reading,{x:b.x,y:b.y})&&inStepReading(m.reading,{x:b.x+b.w,y:b.y+b.h}));
+   assert.ok(box,id+' '+width);
+  }
+ }
 });
