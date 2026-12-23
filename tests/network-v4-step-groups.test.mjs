@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createV4Index} from '../modules/study/network-v4-data.js';
-import {buildStepGroups,layoutStepGroups,STEP_COMPETENCIES,stepFieldAt,changeStepField} from '../modules/study/network-step-groups.js';
+import {buildStepGroups,layoutStepGroups,STEP_COMPETENCIES,stepFieldAt,changeStepField,panStepReading,zoomStepReading,inStepReading,STEP_FIELD_MAX} from '../modules/study/network-step-groups.js';
 import {stepGroupRegister} from '../modules/study/network-step-register.js';
 import {cleanNetworkFrame} from '../modules/study/network-v4-session.js';
 import {stepOverviewBands,chooseAboveLabelBox} from '../modules/study/network-v4-presentation.js';
@@ -91,7 +91,7 @@ test('all five bands and all 113 individual canonical dots fit, local field spre
 test('step field is persistent only on the steps root, and legacy group views migrate without another level',()=>{
  const frame={mode:'steps',focus:'a1-root',level:1,camera:{x:0,y:0,z:1},viewport:{width:320,height:704}};
  assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:3}}).stepField,{stage:2,scale:3});
- assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:99}}).stepField,{stage:2,scale:5});
+ assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:99}}).stepField,{stage:2,scale:STEP_FIELD_MAX,panX:0,panY:0});
  const legacy=cleanNetworkFrame({...frame,level:2,stepGroupKey:'sgrp:3:reading'});
  assert.equal(legacy.level,1);
  assert.deepEqual(legacy.stepField,{stage:3,scale:2.5});
@@ -120,4 +120,36 @@ test('expanded field reserves readable space above the first row and singleton',
    }
   }
  }
+});
+
+test('reading zoom enlarges only one field, all true nodes can be panned into view and return',()=>{
+ for(const width of [286,320,390,768,1280])for(let stage=1;stage<=5;stage++){
+   const frame={width,height:800};
+   const base=layoutStepGroups(g,frame,{stage,scale:5});
+   for(const scale of [5.001,6,7,12,24,36]){
+     const geo=layoutStepGroups(g,frame,{stage,scale}),clip=geo.reading.clip;
+     assert.equal(geo.bands.length,5);assert.ok(geo.bands.every((b,i)=>!i||b.minY>geo.bands[i-1].maxY));
+     assert.equal(geo.reading.activeIds.size,g.groups.filter(x=>x.stage===stage).reduce((n,x)=>n+x.members.length+1,0));
+     assert.ok(geo.bands.every(b=>b.stage===stage||b.maxY-b.minY>=33));
+     const center={x:clip.x+clip.w/2,y:clip.y+clip.h/2};
+     for(const id of geo.reading.activeIds){
+       const p=geo.positions.get(id);
+       if(scale===5.001)assert.ok(Math.hypot(p.x-base.positions.get(id).x,p.y-base.positions.get(id).y)<2);
+       const shifted=panStepReading(g,frame,geo.field,{x:center.x-p.x,y:center.y-p.y});
+       const moved=layoutStepGroups(g,frame,shifted);
+       assert.ok(inStepReading(moved.reading,moved.positions.get(id),4),id);
+     }
+   }
+   const reduced=changeStepField({stage,scale:36,panX:900,panY:-900},stage,5/36);
+   assert.deepEqual(reduced,{stage,scale:5});
+   assert.deepEqual(layoutStepGroups(g,frame,reduced),base);
+   const first=g.groups.find(gr=>gr.stage===stage).members[0],origin=base.positions.get(first);
+   const expanded=zoomStepReading(g,frame,{stage,scale:5},stage,5,first,origin);
+   assert.ok(expanded.scale>5&&Number.isFinite(expanded.panX)&&Number.isFinite(expanded.panY));
+ }
+});
+test('reading pan is persisted only in the strong step-root zoom, finite and bounded',()=>{
+ const frame={mode:'steps',focus:'a1-root',level:1,camera:{x:0,y:0,z:1},viewport:{width:320,height:800}};
+ assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:15,panX:100,panY:-200}}).stepField,{stage:2,scale:15,panX:100,panY:-200});
+ assert.deepEqual(cleanNetworkFrame({...frame,stepField:{stage:2,scale:5,panX:100}}).stepField,{stage:2,scale:5});
 });

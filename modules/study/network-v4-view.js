@@ -1,6 +1,6 @@
 import {numberGroups} from './course-number-groups.js';
 import {createV4Index} from './network-v4-data.js';
-import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_COMPETENCIES,normalizeStepField,changeStepField,stepFieldAt} from './network-step-groups.js';
+import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_COMPETENCIES,normalizeStepField,changeStepField,stepFieldAt,inStepReading,panStepReading,zoomStepReading,STEP_FIELD_EXPAND_MAX} from './network-step-groups.js';
 import {layoutV5Graph} from './network-v5-layout.js';
 import {createV5GroupIndex} from './network-v5-groups.js';
 import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
@@ -110,7 +110,7 @@ export async function mountNetworkV4(scope){
  let overview=null,catalog=null,relations=null,groupIndex=null,pendingOverview=null,pendingDeep=null,listOpen=false;
  let groupsFile=null,groupsPending=null,groupsRetryAfter=0;
  let stack=[],frame={width:1,height:1},projection=null,hotEdge=null,raf=0,queryLimit=40,stepPickerGroup='';
- let drawn=new Map(), activePointers=new Map(), gesture=null, focusMotion=null, svgLayers=null, stepHover=null, stepField=null;
+ let drawn=new Map(), activePointers=new Map(), gesture=null, focusMotion=null, svgLayers=null, stepHover=null, stepField=null, recommendedStep=null;
  const button=(parent,copy,fn,attrs={})=>{
    const b=dual(parent,'button',copy);b.type='button';for(const [k,v] of Object.entries(attrs))b.setAttribute(k,v);
    b.addEventListener('click',()=>{if(allowed())void fn();});return b;
@@ -152,7 +152,8 @@ export async function mountNetworkV4(scope){
  svg.after(branchTools);
  const stepLegend=add(graph,'div',null,'step-lane-legend');stepLegend.hidden=true;
  branchTools.after(stepLegend);
- dual(stepLegend,'p',['Große Punkte sind Kompetenzgruppen. Mit zwei Fingern wächst nur die gewählte Lernstufe; kleine Punkte öffnen einzelne Lernschritte.','大节点表示能力分组。双指缩放只放大选中的学习阶段；点按小节点打开对应的学习步骤。']);
+ dual(stepLegend,'p',['Große Punkte sind Kompetenzgruppen. Der Weg von oben nach unten zeigt die Lernstufen. Pfeile zeigen vorhandene Lernfolgen, gestrichelte Linien Querverbindungen. Weit hineinzoomen und mit einem Finger die Stufe verschieben; kleine Punkte öffnen Lernschritte.','大节点表示能力分组。从上到下是学习阶段。箭头表示已有学习顺序，虚线表示关联练习。继续放大后单指移动本阶段；点击小节点打开学习步骤。']);
+ dual(stepLegend,'p',['Weißer Ring: empfohlener nächster Schritt, sofern im Netz sichtbar.','白色圆环：如果该步骤在网络中，表示推荐的下一步。']);
  const laneList=add(stepLegend,'ul');
  for(const lane of STEP_COMPETENCIES)dual(add(laneList,'li'),'span',lane.title);
 
@@ -342,7 +343,8 @@ export async function mountNetworkV4(scope){
    projection=getProjection();
    if(!projection){geometry=null;return;}
    if(projection.stepOverview){
-     geometry={key,...layoutStepGroups(projection.stepGroups,frame,stepField)};return;
+     geometry={key,...layoutStepGroups(projection.stepGroups,frame,stepField)};
+     if(geometry.reading)stepField=geometry.field;return;
    }
    const parentIdsByChild=new Map();
    const parent=({a,b})=>{if(!parentIdsByChild.has(b))parentIdsByChild.set(b,new Set());parentIdsByChild.get(b).add(a);};
@@ -368,7 +370,7 @@ export async function mountNetworkV4(scope){
  function labelWidth(s,zh=false){
    if(!cacheMetrics)return [...s].length*(zh?11:7);
    const compact=matchMedia('(max-width:420px)').matches;
-   const font=(zh?'500 ':'600 ')+(zh?(compact?11:12):(compact?12:13))+'px system-ui';
+   const font=(zh?'500 ':'600 ')+(geometry?.reading?(zh?13:14):zh?(compact?11:12):(compact?12:13))+'px system-ui';
    const key=font+':'+(document.fonts?.status??'')+':'+s;
    if(!textWidths.has(key)){
      if(textWidths.size>6000)textWidths.clear();
@@ -395,17 +397,22 @@ export async function mountNetworkV4(scope){
  }
  function labelVariants(n,{reading=false}={}){
    const [de,zh='']=title(n),selected=n.id===visualFocus();
-   const cap=Math.min(frame.width*(selected ? .37 : .28),144);
+   const readingField=stepsOverview()&&geometry?.reading;
+   const cap=readingField?Math.min(frame.width*.78,230):Math.min(frame.width*(selected ? .37 : .28),144);
    const variants=[];
    const add=(d,z)=>{
      if(!d||!z)return;
      const lines=[...d.map(text=>({text,zh:false})),...z.map(text=>({text,zh:true}))].filter(line=>line.text);
      if(!lines.length)return;
-     const w=Math.ceil(Math.max(...lines.map(line=>labelWidth(line.text,line.zh))))+4,h=lines.length*(stepsOverview()?12:15);
+     const w=Math.ceil(Math.max(...lines.map(line=>labelWidth(line.text,line.zh))))+4,h=lines.length*(readingField?16:stepsOverview()?12:15);
      if(!variants.some(previous=>JSON.stringify(previous.lines)===JSON.stringify(lines)))variants.push({w,h,lines});
    };
    // On a small branch or closer reading zoom, prefer the actual two-language
    // title. A shorter form remains optional for a crowded edge of the screen.
+   if(readingField){
+     // Full bilingual titles first; neighboring captions retain collision checks.
+     for(const width of [cap,Math.max(110,cap*.75),Math.max(75,cap*.50)])add(wrapTitle(de,width,false),wrapTitle(zh,width,true));
+   }
    if((mode==='themes'||projection.stepGroup)&&projection.local&&(reading||projection.nodes.length<=8)){
      for(const ratio of [selected ? .68 : .56,selected ? .53 : .42]){
        const width=Math.min(frame.width*ratio,280);
@@ -421,6 +428,7 @@ export async function mountNetworkV4(scope){
      if(!best)continue;
      const band=stepsOverview()&&n.stage?geometry.bands[n.stage-1]:null;
      if(band&&(best.y<band.headingEndY||best.y+best.h>band.maxY))continue;
+     const reading=geometry.reading;if(reading&&(!inStepReading(reading,{x:best.x,y:best.y})||!inStepReading(reading,{x:best.x+best.w,y:best.y+best.h})))continue;
      rects.push(best);return {...best,lines};
    }
    return null;
@@ -485,7 +493,10 @@ export async function mountNetworkV4(scope){
    if(svg.getAttribute('viewBox')!==box)svg.setAttribute('viewBox',box);
    if(!svgLayers?.stage.isConnected){
      svg.replaceChildren();
-     svgLayers={stage:sv(svg,'g',{'aria-hidden':'true'}),lines:sv(svg,'g'),dots:sv(svg,'g'),edgeCache:new Map(),nodeCache:new Map()};
+     const defs=sv(svg,'defs'),clip=sv(defs,'clipPath',{id:'v9-step-reading-clip'}),clipRect=sv(clip,'rect');
+     const marker=sv(defs,'marker',{id:'v9-sequence-arrow',markerWidth:9,markerHeight:9,refX:8,refY:4.5,orient:'auto',markerUnits:'userSpaceOnUse'});
+     sv(marker,'path',{d:'M0 1 L8 4.5 L0 8 Z',fill:'#98d6ff'});
+     svgLayers={stage:sv(svg,'g'),lines:sv(svg,'g'),dots:sv(svg,'g'),clipRect,edgeCache:new Map(),nodeCache:new Map()};
    }
    const {stage:svgStage,lines,dots,edgeCache,nodeCache}=svgLayers;
    if(svgStage.firstChild)svgStage.replaceChildren();
@@ -494,7 +505,10 @@ export async function mountNetworkV4(scope){
    const stepMap=stepsOverview(), zoomPreview=previewReady(), labelRects=[];
    if(stepMap){graph.dataset.stepFieldStage=String(stepField?.stage??0);graph.dataset.stepFieldScale=String(stepField?.scale??1);}else{delete graph.dataset.stepFieldStage;delete graph.dataset.stepFieldScale;}
    const middle={x:frame.width/2,y:frame.height/2};
-   const field=stepMap?geometry.field:null;
+   const field=stepMap?geometry.field:null, reading=stepMap?geometry.reading:null;
+   graph.toggleAttribute('data-step-reading',Boolean(reading));
+   if(reading){const {x,y,w,h}=reading.clip;replaceAttrs(svgLayers.clipRect,{x,y,width:w,height:h});lines.setAttribute('clip-path','url(#v9-step-reading-clip)');}
+   else lines.removeAttribute('clip-path');
    const previewGroup=stepMap?stepHover:null;
    const previewEdges=field?projection.stepGroups.exact.filter(e=>projection.byId.get(e.a)?.stage===field.stage&&projection.byId.get(e.b)?.stage===field.stage):[];
    const allDots=projection.nodes.flatMap(n=>{
@@ -508,12 +522,15 @@ export async function mountNetworkV4(scope){
      return Number.isFinite(p.x)&&Number.isFinite(p.y)?[{...p,n,r,ghost}]:[];
    });
    if(stepMap)for(const {stage,rect,header,polygon} of stepOverviewBands(geometry,camera,frame,lens)){
+     const collapsed=reading&&stage!==field.stage;
+     const surface=collapsed?sv(svgStage,'g',{role:'button',tabindex:0,'aria-label':stages[stage-1].join(' · '),'data-step-field-target':stage}):svgStage;
      const style='--v4-stage-color:'+stagePalette[stage-1];
      const bandAttrs={class:'v4-stage'+(field?.stage===stage?' v4-field-active':''),style,'data-v4-stage-band':stage,'data-band-y':rect.y,'data-band-height':rect.h};
-     if(polygon)sv(svgStage,'polygon',{...bandAttrs,points:polygon.map(p=>p.join(',')).join(' '),'stroke-linejoin':'round'});
-     else sv(svgStage,'rect',{...bandAttrs,x:rect.x,y:rect.y,width:rect.w,height:rect.h,rx:6});
+     if(polygon)sv(surface,'polygon',{...bandAttrs,points:polygon.map(p=>p.join(',')).join(' '),'stroke-linejoin':'round'});
+     else sv(surface,'rect',{...bandAttrs,x:rect.x,y:rect.y,width:rect.w,height:rect.h,rx:6,...(collapsed?{class:bandAttrs.class+' step-collapsed-strip'}:{})});
+     if(stage<5){const y=rect.y+rect.h-2;sv(svgStage,'path',{class:'step-orientation-arrow',d:'M19 '+(y-8)+' v14 m-4 -5 l4 5 l4 -5','aria-hidden':'true'});}
      if(!header)continue;
-     const [de,zh]=stages[stage-1],text=sv(svgStage,'text',{x:header.x,y:header.y+11,class:'v4-stage-label',style,'data-v4-stage-header':stage});
+     const [de,zh]=stages[stage-1],text=sv(surface,'text',{x:header.x,y:header.y+11,class:'v4-stage-label',style,'data-v4-stage-header':stage});
      text.textContent=stage+' '+de+' · ';
      sv(text,'tspan',{lang:'zh-Hans'}).textContent=zh;
      const copy=stage+' '+de+' · '+zh;
@@ -523,7 +540,7 @@ export async function mountNetworkV4(scope){
    }
    paintBranchTools(allDots);
    const where=new Map(allDots.map(p=>[p.n.id,p]));
-   const visible=allDots.filter(p=>inFrame(p,frame,20));
+   const visible=allDots.filter(p=>inFrame(p,frame,20)&&(!reading||!p.n.stage||inStepReading(reading,p,p.r+2)));
    const onscreen=new Set(visible.filter(p=>!adaptive||inFrame(p,frame)).map(p=>p.n.id));
    const nearby=adaptive&&!wholeBranch?visible.filter(p=>!p.ghost&&p.n.id!==visual&&p.n.id!==focusId)
      .sort((a,b)=>dist(a,middle)-dist(b,middle)||a.n.id.localeCompare(b.n.id))[0]?.n.id:null;
@@ -531,7 +548,7 @@ export async function mountNetworkV4(scope){
    const edgeLayer=e=>e.kind===SHARED_CONTEXT?0:1;
    const edgeRows=[];
    let visibleSequence=false;
-   for(const edge of [...projection.edges.filter(e=>!field||!e.originals||projection.byId.get(e.a)?.stage!==field.stage||projection.byId.get(e.b)?.stage!==field.stage),...previewEdges].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
+   for(const edge of (reading?previewEdges:[...projection.edges.filter(e=>!field||!e.originals||projection.byId.get(e.a)?.stage!==field.stage||projection.byId.get(e.b)?.stage!==field.stage),...previewEdges]).sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
      const a=where.get(edge.a),b=where.get(edge.b),isCross=isCrossEdge(edge);
      if(!a||!b||(cross.checked&&!isCross))continue;
      const emphasize=hotEdge?.id===edge.id||sequence.checked&&isSequence(edge);
@@ -547,9 +564,12 @@ export async function mountNetworkV4(scope){
      }
      if(sequence.checked&&isSequence(edge)&&intersectsFrame(a,b,frame))visibleSequence=true;
      const shift=edge.originals?laneEdgeOffset(edge,a,b):{x:0,y:0};
-     edgeRows.push({id:edge.id,attrs:{x1:a.x+shift.x,y1:a.y+shift.y,x2:b.x+shift.x,y2:b.y+shift.y,'data-edge-id':edge.id,'data-edge-kind':edge.kind,
+     const arrow=stepMap&&!edge.originals&&edge.kind==='graph-sequence'&&edge.direction==='as-recorded-not-inferred';
+     const length=dist(a,b)||1,trim=arrow?Math.min(length*.40,b.r+2):0;
+     const end={x:b.x-(b.x-a.x)*trim/length,y:b.y-(b.y-a.y)*trim/length};
+     edgeRows.push({id:edge.id,attrs:{x1:a.x+shift.x,y1:a.y+shift.y,x2:end.x+shift.x,y2:end.y+shift.y,...(arrow?{'marker-end':'url(#v9-sequence-arrow)'}:{}),'data-edge-id':edge.id,'data-edge-kind':edge.kind,
        ...(edge.originals?{'data-step-bundle-count':edge.originals.length}:{}),
-       class:'v4-edge'+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle'+(highlighted?' step-bundle-active':''):'')+
+       class:'v4-edge'+(arrow?' step-sequence-arrow':'')+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle'+(highlighted?' step-bundle-active':''):'')+
          (edge.kind===SHARED_CONTEXT&&!projection.local&&!cross.checked?' v4-context-overview':'')+
          (emphasize?' v4-hot-edge':adaptive?(activeEdge&&!next?' v5-edge-active':!activeEdge?' v5-edge-muted':''):'')}});
    }
@@ -578,14 +598,14 @@ export async function mountNetworkV4(scope){
    const rows=[];
    const home=themeOverview()?initialFit():null;
    const reserved=home&&Math.abs(camera.z-home.z)<1e-8&&Math.abs(camera.x-home.x)<1e-6&&Math.abs(camera.y-home.y)<1e-6?geometry.overviewPockets:null;
-   for(const p of adaptive?visible:[...visible,...allDots.filter(p=>projection.nextIds.has(p.n.id)&&!onscreen.has(p.n.id))]){
+   for(const p of adaptive||reading?visible:[...visible,...allDots.filter(p=>projection.nextIds.has(p.n.id)&&!onscreen.has(p.n.id))]){
      const {n,ghost,r}=p,lookAhead=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id),selected=n.id===visual;
-     const canPreview=onscreen.has(n.id)&&ghost&&zoomPreview&&(!stepMap||n.stage===field?.stage)&&(stepMap||lookAhead||n.kind==='subtopic')&&previewSubtopicLabel(p,visible,frame,{step:mode==='steps'});
+     const canPreview=onscreen.has(n.id)&&ghost&&zoomPreview&&(!stepMap||n.stage===field?.stage)&&(stepMap||lookAhead||n.kind==='subtopic')&&(reading||previewSubtopicLabel(p,visible,frame,{step:mode==='steps'}));
      const pocket=reserved?.get(n.id);
      if(pocket)labelRects.push(pocket);
      const compact=stepMap&&!ghost;
-     const groupLabel=compact&&isStepGroup(n)?stepGroupLabel(n,p):null;
-     if(groupLabel)labelRects.push(groupLabel);
+     const groupLabel=compact&&isStepGroup(n)?(reading?labelAt(n,p,labelRects,visible,{reading:true}):stepGroupLabel(n,p)):null;
+     if(groupLabel&&!reading)labelRects.push(groupLabel);
      const labels=groupLabel??(compact?null:pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview}):null));
      const ownedCount=mode==='themes'&&n.kind==='theme'?owned(n.id).length:null;
      const accessible=[...title(n).filter(Boolean),...(ownedCount==null?[]:[ownedCount+' Unterthemen',ownedCount+' 个子主题']),
@@ -596,10 +616,11 @@ export async function mountNetworkV4(scope){
      // Miniature/ghost targets must never expand into a different node.
      const separated=adaptive&&(!ghost||canPreview)&&visible.every(q=>q===p||dist(p,q)>=45);
      const nearest=stepMap?Math.min(...visible.filter(q=>q!==p).map(q=>dist(p,q))):Infinity;
-     const hit=stepMap?Math.max(r,Math.min(isStepGroup(n)?17:ghost?11:14,nearest/2-.6)):separated?22:ghost?8:14;
+     const hit=stepMap?Math.max(r,Math.min(reading?22:isStepGroup(n)?17:ghost?11:14,nearest/2-.6)):separated?22:ghost?8:14;
      rows.push({id:n.id,p,n,ghost,r,hit,labels,accessible,result,selected,
        attrs:{'data-network-node':n.id,'data-node-kind':n.kind,role:'button',tabindex:!onscreen.has(n.id)||ghost&&!labels&&!stepMap?'-1':'0',
-         ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[])].join(' · '),'aria-pressed':selected||Boolean(stepMap&&isStepGroup(n)&&n.stage===field?.stage),class:ghost?'v4-ghost':'',
+         ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[])].join(' · '),'aria-pressed':selected||Boolean(stepMap&&isStepGroup(n)&&n.stage===field?.stage),class:(ghost?'v4-ghost':'')+(stepMap&&n.id===recommendedStep?' step-recommended':'') ,
+         ...(stepMap&&n.id===recommendedStep?{'data-step-recommended':'','aria-description':'Empfohlener nächster Schritt · 推荐下一步'}:{}),
          style:'--v4-color:'+color(n),...(focusMotion?.returning&&focusMotion.trackId===n.id?{'data-v4-back-track':''}:{}),...(n.stage?{'data-v4-stage':n.stage}:{}),
          ...(n.kind==='group'?{'data-v5-group-node':n.key}:{}),
          ...(isStepGroup(n)?{'data-step-group-node':n.id,'data-step-member-count':n.members.length,'data-step-lane':n.lane.id}:{}),
@@ -617,6 +638,7 @@ export async function mountNetworkV4(scope){
      replaceAttrs(item.dot,{cx:p.x,cy:p.y,r,class:'v4-dot'});
      if(item.title.textContent!==accessible)item.title.textContent=accessible;
      const extras=[];
+     if(stepMap&&n.id===recommendedStep)extras.push(['circle',{cx:p.x,cy:p.y,r:r+3,class:'step-recommend-ring'},'']);
      if(stepMap&&isStepGroup(n))extras.push(['text',{x:p.x,y:p.y+4,class:'step-group-count','text-anchor':'middle'},String(n.members.length)]);
      if(stepMap&&n.kind==='root')extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'A1']);
      if(stepMap&&n.kind==='navigation'){
@@ -625,7 +647,7 @@ export async function mountNetworkV4(scope){
      }
      if(labels){
        extras.push(['rect',{x:labels.x,y:labels.y,width:labels.w,height:labels.h,fill:'transparent'},'']);
-       labels.lines.forEach(({text,zh},i)=>extras.push(['text',{x:labels.textX,y:labels.y+(stepMap?(isStepGroup(n)?10+11*i:10+12*i):12+15*i),class:'v4-label'+(zh?' v4-zh':'')+(stepMap?(isStepGroup(n)?' step-competence-label':' step-member-label'):''),
+       labels.lines.forEach(({text,zh},i)=>extras.push(['text',{x:labels.textX,y:labels.y+(reading?13+16*i:stepMap?(isStepGroup(n)?10+11*i:10+12*i):12+15*i),class:'v4-label'+(zh?' v4-zh':'')+(stepMap?(isStepGroup(n)?' step-competence-label':' step-member-label'):''),
          'text-anchor':'middle',...(zh?{lang:'zh-Hans'}:{})},text]));
      }
      if(result&&(selected||!ghost))extras.push(['text',{x:p.x+8,y:p.y-8,class:'v4-stage-label','data-state':progressState(snapshot,n.progressId)},result[0]]);
@@ -1160,8 +1182,8 @@ export async function mountNetworkV4(scope){
    if(!allowed()||!camera||!geometry)return;
    stopFocusMotion();
    if(stepsOverview()){
-     const stage=point?stepFieldAt(geometry,point):stepField?.stage??stepFieldAt(geometry,{x:frame.width/2,y:frame.height/2})??3;
-     if(stage)setStepField(changeStepField(stepField,stage,factor));return;
+     const stage=point?stepFieldAt(geometry,point):(stepField?.stage||Number(stepPickerGroup.split(':')[1])||stepFieldAt(geometry,{x:frame.width/2,y:frame.height/2})||3);
+     if(stage){const anchor=point&&nearestStepAnchor(stage,point);setStepField(zoomStepReading(projection.stepGroups,frame,stepField,stage,factor,anchor,point));}return;
    }
    point??={x:frame.width/2,y:frame.height/2};
    if(factor>1&&allowHit){
@@ -1171,6 +1193,9 @@ export async function mountNetworkV4(scope){
    wholeBranch=false;camera=zoomCamera(camera,factor,point,frame,geometry.bounds,activeGraphLens());paint();save();
  }
  const hitAt=p=>hitNetworkTarget(drawn,p);
+ function nearestStepAnchor(stage,point){
+   return [...drawn].filter(([id,d])=>sceneNode(id)?.stage===stage).sort((a,b)=>dist(a[1],point)-dist(b[1],point))[0]?.[0]??null;
+ }
  function pinchContext(point){
    const hit=hitAt(point),labelled=Boolean(drawn.get(hit)?.label),local=projection?.local;
    if(stepsOverview()&&hit&&isStepGroup(sceneNode(hit)))return {hit,mode,local,previewReady:previewReady(),labelled:false,lookAhead:true};
@@ -1184,17 +1209,25 @@ export async function mountNetworkV4(scope){
    // Keep the separate precision Ctrl+wheel shortcut on already named dots.
    return c.lookAhead&&c.labelled&&c.previewReady?c.hit:pinchFocusCandidate(c);
  }
- function pt(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+ function pt(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,clientX:e.clientX,clientY:e.clientY};}
+ function freshPoint(p){return pt(p);}
+ function openFieldStage(stage){if(!stepsOverview()||!Number.isInteger(stage)||stage<1||stage>5)return;
+   setStepField({stage,scale:Math.max(7,stepField?.scale??7)});
+ }
  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  svg.addEventListener('pointerdown',e=>{
    if(!allowed()||!camera||e.button!==0||activePointers.size>=2)return;
    stopFocusMotion();
    const p=pt(e);activePointers.set(e.pointerId,p);
-   if(activePointers.size===1)gesture={start:p,original:capture(),hit:hitAt(p),edge:e.target.closest('[data-edge-id]')?.dataset.edgeId,moved:false,pinch:false};
+   if(activePointers.size===1)gesture={start:p,original:capture(),hit:hitAt(p),edge:e.target.closest('[data-edge-id]')?.dataset.edgeId,
+     fieldTarget:Number(e.target.closest('[data-step-field-target]')?.dataset.stepFieldTarget)||null,
+     readingDrag:stepsOverview()&&inStepReading(geometry.reading,p),clientStart:{x:e.clientX,y:e.clientY},moved:false,pinch:false};
    else{
-     const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
-     Object.assign(gesture,{pinch:true,target:pinchContext(center),fieldStage:stepsOverview()?stepFieldAt(geometry,center):null,fieldInitial:stepsOverview()?stepField:null,
+     const [a,b]=[...activePointers.values()].map(freshPoint),center=mid(a,b),distance=Math.max(2,dist(a,b));
+     const fieldStage=stepsOverview()?stepFieldAt(geometry,center):null,anchor=fieldStage&&nearestStepAnchor(fieldStage,center),point=drawn.get(anchor);
+     Object.assign(gesture,{pinch:true,target:pinchContext(center),fieldStage,fieldInitial:stepsOverview()?stepField:null,
+       fieldAnchor:anchor,fieldOffset:point?{x:point.x-center.x,y:point.y-center.y}:null,
        branchFit:projection.local&&stack.length?initialFit().z:null,initial:distance,distance,center,ratio:1});
    }
    try{svg.setPointerCapture(e.pointerId);}catch{/* synthetic input or pointer ended */}
@@ -1204,18 +1237,30 @@ export async function mountNetworkV4(scope){
    const was=activePointers.get(e.pointerId),p=pt(e);activePointers.set(e.pointerId,p);
    if(activePointers.size===2){
      wholeBranch=false;
-     const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
+     const [a,b]=[...activePointers.values()].map(freshPoint),center=mid(a,b),distance=Math.max(2,dist(a,b));
      const lens=activeGraphLens(),factor=distance/gesture.distance;
      if(stepsOverview()){
-       if(gesture.fieldStage)setStepField(changeStepField(gesture.fieldInitial,gesture.fieldStage,distance/gesture.initial),{persist:false});
+       if(gesture.fieldStage){const ratio=distance/gesture.initial,offset=gesture.fieldOffset;
+         const anchorTarget=offset?{x:center.x+offset.x*ratio,y:center.y+offset.y*ratio}:null;
+         setStepField(zoomStepReading(projection.stepGroups,frame,gesture.fieldInitial,gesture.fieldStage,ratio,gesture.fieldAnchor,anchorTarget),{persist:false});}
        Object.assign(gesture,{center,distance,ratio:distance/gesture.initial,moved:true});return;
      }
      const minZoom=gesture.branchFit?gesture.branchFit*PINCH_BACK_FLOOR:Infinity;
      camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens,minZoom);
      Object.assign(gesture,{center,distance,ratio:distance/gesture.initial,moved:true});paint();
-   }else if(!gesture.pinch&&(gesture.moved||dist(p,gesture.start)>5)){
+   }else if(!gesture.pinch&&(gesture.moved||Math.hypot(e.clientX-gesture.clientStart.x,e.clientY-gesture.clientStart.y)>5)){
      const origin=gesture.moved?was:gesture.start;gesture.moved=true;wholeBranch=false;
-     if(stepsOverview())return;
+     if(stepsOverview()){
+       // Client coordinates are invariant under page scrolling. One finger
+       // pans the reading plane only when the drag began inside that plane.
+       const delta={x:e.clientX-origin.clientX,y:e.clientY-origin.clientY};
+       if(gesture.readingDrag&&geometry.reading){
+         const prior=geometry.field,next=panStepReading(projection.stepGroups,frame,prior,delta);
+         const excessY=delta.y-(next.panY-prior.panY);setStepField(next,{persist:false});
+         if(e.pointerType==='touch'&&Math.abs(excessY)>1)window.scrollBy(0,-excessY);
+       }else if(e.pointerType==='touch')window.scrollBy(0,-delta.y);
+       return;
+     }
      camera=panCamera(camera,{x:p.x-origin.x,y:p.y-origin.y},frame,cameraBounds(camera));paint();
    }
  });
@@ -1235,6 +1280,7 @@ export async function mountNetworkV4(scope){
        const handoff=world?{point:toScreen(lens?lens.forward(world,camera.z):world,camera,frame),radius:3.5}:null;
        void focusNode(target,{prior:action.original,fromGraph:true,handoff});
      }else if(stack.length&&completedPinchBack(action,camera.z))back({trackFocus:true});else save();
+   }else if(!action.moved&&action.fieldTarget&&stepsOverview()){openFieldStage(action.fieldTarget);
    }else if(!action.moved&&action.hit&&hitAt(pt(e))===action.hit){
      const n=sceneNode(action.hit);
      if(n&&(projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)))void focusNode(n.id,{prior:action.original,fromGraph:true});
@@ -1247,6 +1293,7 @@ export async function mountNetworkV4(scope){
  // Delegate keyed marks; repainting never reattaches listeners.
  svg.addEventListener('click',e=>{
    if(!allowed()||e.detail!==0)return;
+   const strip=e.target.closest('[data-step-field-target]');if(strip){openFieldStage(Number(strip.dataset.stepFieldTarget));return;}
    const id=e.target.closest('[data-network-node]')?.dataset.networkNode, n=id?sceneNode(id):null;
    if(n&&drawn.has(id)){
      if(projection.nextIds.has(id)||projection.groupedEntries.has(id))void focusNode(id,{keyboard:true,fromGraph:true});
@@ -1257,7 +1304,13 @@ export async function mountNetworkV4(scope){
    }
  });
  svg.addEventListener('keydown',e=>{
-   if(!allowed()||!['Enter',' '].includes(e.key))return;
+   if(!allowed())return;
+   const strip=e.target.closest('[data-step-field-target]');if(strip&&['Enter',' '].includes(e.key)){e.preventDefault();openFieldStage(Number(strip.dataset.stepFieldTarget));$('zoom-in').focus({preventScroll:true});return;}
+   if(stepsOverview()&&geometry?.reading&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+     const delta={x:e.key==='ArrowLeft'?100:e.key==='ArrowRight'?-100:0,y:e.key==='ArrowUp'?100:e.key==='ArrowDown'?-100:0};
+     e.preventDefault();setStepField(panStepReading(projection.stepGroups,frame,geometry.field,delta));return;
+   }
+   if(!['Enter',' '].includes(e.key))return;
    const id=e.target.closest('[data-network-node]')?.dataset.networkNode, n=id?sceneNode(id):null;
    if(!n||!drawn.has(id))return;
    e.preventDefault();
@@ -1298,7 +1351,8 @@ export async function mountNetworkV4(scope){
  $('zoom-reset').addEventListener('click',reset);
  listToggle.addEventListener('click',()=>{if(allowed()&&projection){listOpen=!listOpen;paintPanels();if(listOpen)list.querySelector('h3')?.focus();save();}});
  group.addEventListener('change',()=>{if(allowed()&&index){
-   if(group.value.startsWith('stage:')){stepPickerGroup=group.value;buildOptions();}
+   if(group.value.startsWith('stage:')){stepPickerGroup=group.value;const stage=Number(group.value.split(':')[1]);
+     if(stepsOverview()&&stepField&&stepField.stage!==stage)setStepField({stage,scale:stepField.scale});buildOptions();}
    else if(group.value)void focusNode(group.value);else reset();
  }});
  picker.addEventListener('change',()=>{if(allowed()&&picker.value)void focusNode(picker.value,{keyboard:true,fromGraph:true});});
@@ -1372,6 +1426,7 @@ export async function mountNetworkV4(scope){
  directory.addEventListener('toggle',()=>void populateVerbDirectory());
  const progress=createLearningProgress(),legacyNetwork=createNetwork();
  const refreshAdvice=mountGuidance({network:legacyNetwork,add,bilingual:dual,progress,selected:()=>focusId,
+   onAdvice:advice=>{recommendedStep=advice?.node?.id??null;if(allowed()&&geometry)paint();},
    loadCourseRows:()=>allowed()?readJSON('inhalte/lernen/lernnetz-suche.json',{recover:false}).then(rows=>allowed()?rows.filter(permit):null).catch(()=>null):Promise.resolve(null)});
  mountCourseCatalog({network:legacyNetwork,add,bilingual:dual});
  document.querySelector('.explore-link')?.addEventListener('click',e=>{if(allowed()){$('explore-title').focus();}else e.preventDefault();});

@@ -14,15 +14,17 @@ export const STEP_COMPETENCIES=Object.freeze([
 ].map(([id,de,zh],i)=>Object.freeze({id,number:i+1,title:Object.freeze([de,zh])})));
 const competenceByLane=new Map([['words',0],['grammar',0],['listening',1],['reading',1],['response',2]]
  .map(([lane,i])=>[lane,STEP_COMPETENCIES[i]]));
-export const STEP_FIELD_MAX=5;
+export const STEP_FIELD_EXPAND_MAX=5, STEP_FIELD_MAX=36;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const normalizeStepField=field=>Number.isInteger(field?.stage)&&field.stage>=1&&field.stage<=5&&
- Number.isFinite(field?.scale)&&field.scale>1?{stage:field.stage,scale:Math.min(STEP_FIELD_MAX,field.scale)}:null;
+ Number.isFinite(field?.scale)&&field.scale>1?{stage:field.stage,scale:Math.min(STEP_FIELD_MAX,field.scale),
+ ...(field.scale>STEP_FIELD_EXPAND_MAX?{panX:clamp(Number.isFinite(field.panX)?field.panX:0,-100000,100000),panY:clamp(Number.isFinite(field.panY)?field.panY:0,-100000,100000)}:{})}:null;
 export function changeStepField(current,stage,factor){
  const prior=normalizeStepField(current);
  if(!Number.isInteger(stage)||stage<1||stage>5||!Number.isFinite(factor)||factor<=0)return prior;
  if(factor<1&&prior?.stage!==stage)return prior;
  const scale=(prior?.stage===stage?prior.scale:1)*factor;
- return normalizeStepField({stage,scale:scale<1.015?1:scale});
+ return normalizeStepField({...(prior?.stage===stage?prior:{}),stage,scale:scale<1.015?1:scale});
 }
 export const stepFieldAt=(geometry,point)=>geometry?.bands.find(b=>point&&point.y>=b.minY&&point.y<=b.maxY)?.stage??null;
 const compare=(a,b)=>a<b?-1:a>b?1:0;
@@ -70,9 +72,9 @@ export function buildStepGroups(raw,{permit=()=>true,edgeAllowed=()=>true,regist
 /** Field-local overview. All canonical points are seated in deterministic
  * cells, and the five bands retain their order at every zoom. Expanding one
  * band redistributes available space, not the global graph camera. */
-export function layoutStepGroups(grouped,frame,field=null){
+function layoutCompactStepGroups(grouped,frame,field=null){
  const {width,height}=frame,positions=new Map(),bands=[],groupCells=new Map(),dotRadii=new Map();
- const active=normalizeStepField(field),strength=active?(1-1/active.scale)/(1-1/STEP_FIELD_MAX):0;
+ const active=normalizeStepField(field),strength=active?(1-1/active.scale)/(1-1/STEP_FIELD_EXPAND_MAX):0;
  const top=36,margin=6,gap=7,side=9,usable=Math.max(1,width-side*2);
  const rowsByStage=Array.from({length:5},(_,i)=>grouped.groups.filter(g=>g.stage===i+1));
  // In the compact view grid cells retain a reserved bilingual caption, a
@@ -117,4 +119,61 @@ export function layoutStepGroups(grouped,frame,field=null){
  if(portal)positions.set(portal.id,{x:width*.61,y:16});
  const bounds={minX:0,minY:0,maxX:width,maxY:height};
  return {positions,bands,bounds,groupCells,dotRadii,field:active,completeCamera:{x:width/2,y:height/2,z:1}};
+}
+
+/** Reading zoom remains an optical transform within the same field. Other
+ * fields keep their ordered strip headers and remain selectable. The active
+ * coordinate plane is intentionally larger than its viewport. */
+export function layoutStepGroups(grouped,frame,field=null){
+ const active=normalizeStepField(field);
+ if(!active||active.scale<=STEP_FIELD_EXPAND_MAX)return layoutCompactStepGroups(grouped,frame,active);
+ const base=layoutCompactStepGroups(grouped,frame,{stage:active.stage,scale:STEP_FIELD_EXPAND_MAX});
+ const growth=clamp((active.scale-STEP_FIELD_EXPAND_MAX)/2,0,1);
+ const band=base.bands[active.stage-1], gap=7;
+ const heights=base.bands.map(b=>b.stage===active.stage?0:(b.maxY-b.minY)*(1-growth)+34*growth);
+ heights[active.stage-1]=base.bands.at(-1).maxY-base.bands[0].minY-gap*4-heights.reduce((a,b)=>a+b,0);
+ let y=base.bands[0].minY;
+ const bands=base.bands.map((b,i)=>{
+   const h=heights[i],out={stage:b.stage,minY:y,maxY:y+h,headingEndY:y+19};y+=h+gap;return out;
+ });
+ const readingBand=bands[active.stage-1], clip={x:5,y:readingBand.headingEndY+2,w:frame.width-10,h:Math.max(1,readingBand.maxY-readingBand.headingEndY-6)};
+ const center={x:clip.x+clip.w/2,y:clip.y+clip.h/2}, origin={x:frame.width/2,y:(band.headingEndY+band.maxY)/2};
+ const magnification=active.scale/STEP_FIELD_EXPAND_MAX;
+ const activeGroups=grouped.groups.filter(g=>g.stage===active.stage);
+ const activeIds=new Set(activeGroups.flatMap(g=>[g.id,...g.members]));
+ const positions=new Map(),dotRadii=new Map(),groupCells=new Map();
+ const unmoved=new Map([...activeIds].map(id=>{
+   const p=base.positions.get(id);
+   return [id,{x:center.x+(p.x-origin.x)*magnification,y:center.y+(p.y-origin.y)*magnification}];
+ }));
+ const axis=(key,start,extent,requested)=>{
+   const values=[...unmoved.values()].map(p=>p[key]);
+   if(!values.length)return 0;
+   const pad=Math.min(130,extent*.42)*growth;
+   const lo=Math.min(...values)-pad,hi=Math.max(...values)+80*growth;
+   return hi-lo<=extent?clamp(requested,start-lo,start+extent-hi):clamp(requested,start+extent-hi,start-lo);
+ };
+ const panX=axis('x',clip.x,clip.w,active.panX),panY=axis('y',clip.y,clip.h,active.panY);
+ for(const [id,p] of unmoved){positions.set(id,{x:p.x+panX,y:p.y+panY});
+   dotRadii.set(id,Math.min(grouped.byGroup.has(id)?15:9,(base.dotRadii.get(id)??5)*Math.sqrt(magnification)));}
+ for(const g of activeGroups){
+   const c=base.groupCells.get(g.id);
+   groupCells.set(g.id,{x:center.x+(c.x-origin.x)*magnification+panX,w:c.w*magnification,y:clip.y,h:clip.h});
+ }
+ for(const n of grouped.interfaceNodes){const p=base.positions.get(n.id);if(p)positions.set(n.id,p);}
+ return {...base,positions,bands,groupCells,dotRadii,field:{...active,panX,panY},reading:{clip,activeIds,unmoved,panX,panY,magnification}};
+}
+export const inStepReading=(reading,p,pad=0)=>!!reading&&!!p&&p.x>=reading.clip.x+pad&&p.x<=reading.clip.x+reading.clip.w-pad&&p.y>=reading.clip.y+pad&&p.y<=reading.clip.y+reading.clip.h-pad;
+export function panStepReading(grouped,frame,field,delta){
+ const geometry=layoutStepGroups(grouped,frame,field);
+ if(!geometry.reading)return geometry.field;
+ const next={...geometry.field,panX:geometry.reading.panX+(delta.x??0),panY:geometry.reading.panY+(delta.y??0)};
+ return layoutStepGroups(grouped,frame,next).field;
+}
+export function zoomStepReading(grouped,frame,initial,stage,factor,anchorId=null,target=null){
+ const next=changeStepField(initial,stage,factor);
+ if(!next||next.scale<=STEP_FIELD_EXPAND_MAX||!anchorId||!target)return next;
+ const scene=layoutStepGroups(grouped,frame,next),point=scene.positions.get(anchorId);
+ if(!scene.reading||!point||!scene.reading.activeIds.has(anchorId))return scene.field;
+ return panStepReading(grouped,frame,scene.field,{x:target.x-point.x,y:target.y-point.y});
 }
