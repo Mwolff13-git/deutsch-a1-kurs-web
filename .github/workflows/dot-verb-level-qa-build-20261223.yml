@@ -1,0 +1,43 @@
+name: Verben QA – geprüften Quellstand reproduzieren
+on:
+  push:
+    branches: ['dot/verb-level-qa-build-20261223']
+permissions:
+  contents: write
+concurrency:
+  group: verb-level-qa-build-20261223
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exakte Korrektur rekonstruieren, prüfen und ausschließlich im Kandidatenzweig sichern
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '198804aee41ee4bf3d000e39d592fd2b6a759151'
+          git archive HEAD .qa-verb-level-payload | tar -x -C "$RUNNER_TEMP"
+          git checkout --detach 198804aee41ee4bf3d000e39d592fd2b6a759151
+          payload="$RUNNER_TEMP/.qa-verb-level-payload"
+          python3 "$payload/apply.py" verben/data/verb-levels-v1.json "$payload/bank-delta.b64"
+          cp "$payload/verben/modules/learning-ui.js" "verben/modules/learning-ui.js"
+          cp "$payload/verben/modules/verb-insights-store.js" "verben/modules/verb-insights-store.js"
+          cp "$payload/verben/modules/verb-level-model.js" "verben/modules/verb-level-model.js"
+          cp "$payload/verben/modules/verb-level-view.js" "verben/modules/verb-level-view.js"
+          cp "$payload/tests/lernnetz-verb-r1-level-qa.test.mjs" "tests/lernnetz-verb-r1-level-qa.test.mjs"
+          node --test tests/lernnetz-verb-r1-level-qa.test.mjs tests/lernnetz-verb-insights-model.test.mjs
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          git add -A
+          test "$(git write-tree)" = '15f3dc05563b66f058ee5f7c00b50f6c8aa09694'
+          test -z "$(git ls-remote --heads origin refs/heads/dot/verb-level-qa-20261223)"
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'QA: Verben-Level 1–3 in zwei Prüfrunden korrigiert'
+          git push origin HEAD:refs/heads/dot/verb-level-qa-20261223
+          git rev-parse HEAD HEAD^{tree}
