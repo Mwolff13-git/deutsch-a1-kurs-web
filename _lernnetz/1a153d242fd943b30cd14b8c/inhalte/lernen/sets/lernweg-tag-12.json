@@ -1,0 +1,920 @@
+{
+  "id": "lernweg-tag-12",
+  "title": "Tag 12 · Bahnhof und Reise",
+  "zh": "车站、出发、到达、站台",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d12-m06-l03-listen-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d12-m06-l03-listen-wort1",
+      "type": "card",
+      "prompt": "das Gleis",
+      "zh": "站台编号，股道",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Gleis",
+          "zh": "站台编号，股道",
+          "ipa": "ˈɡlaɪs",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/601a32cf906f720b4eab0646993fcba158c523549636b9cb9986e1770ee19139.wav",
+        "slow": "medien/lernen/fac1cc0694b9d42b54daae70260a0a17c3f413b1a1a07b4a68d9441b88e390e3.wav"
+      },
+      "ipa": "das ˈɡlaɪs",
+      "sourceType": "lernweg-karte",
+      "help": "Unser Zug fährt heute von Gleis fünf.",
+      "helpZh": "我们今天乘坐的火车从五号站台出发。"
+    },
+    {
+      "id": "d12-m06-l03-listen-quiz",
+      "type": "listen",
+      "prompt": "Was müssen Reisende nach Mainz beachten?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "müssen",
+          "zh": "必须；需要",
+          "ipa": "ˈmʏsn̩",
+          "audio": {
+            "normal": "medien/lernen/95126a7bce34d3fd2d9ea3af2e5527389001751206c1176c81aed0b81894c503.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "Reisende",
+          "zh": "旅客们",
+          "start": 11
+        },
+        {
+          "text": "nach",
+          "zh": "去往",
+          "ipa": "naːx",
+          "audio": {
+            "normal": "medien/lernen/98653a2ad31e461eb80b210cc0af1f6b11bc0746ae468765567a5456d05587cc.wav"
+          },
+          "start": 20
+        },
+        {
+          "text": "Mainz",
+          "zh": "美因茨（城市名）",
+          "start": 25
+        },
+        {
+          "text": "beachten",
+          "zh": "留意；注意",
+          "start": 31
+        }
+      ],
+      "options": [
+        {
+          "text": "Der Zug fährt heute von Gleis fünf.",
+          "zh": "列车今天从 5 号站台发车。"
+        },
+        {
+          "text": "Der Zug fällt aus.",
+          "zh": "这趟列车取消了。",
+          "feedback": {
+            "de": "Wird im Hörtext gesagt, dass die Fahrt nicht stattfindet?",
+            "zh": "听力中说了这趟车取消了吗？"
+          }
+        },
+        {
+          "text": "Der Zug hat 20 Minuten Verspätung.",
+          "zh": "列车晚点 20 分钟。",
+          "feedback": {
+            "de": "Hör auf „pünktlich“ und achte darauf, was geändert wurde.",
+            "zh": "注意“pünktlich（准时）”，听清楚改变的是什么。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/18390b06139af7b76fd6e5405175619ae0d0d041e5e9943b824b20f4871885dc.wav",
+        "slow": "medien/lernen/7346519ae045d6474b86749379e3c9e9acccda3584e007011e30e09e45cfa322.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Die Durchsage nennt Gleis fünf. Der Zug fährt von dort pünktlich ab.",
+        "zh": "广播说是五号站台。火车会从那里准时出发。"
+      },
+      "transcript": "Achtung am Bahnsteig. Der Zug nach Mainz um zwölf Uhr zwanzig fährt heute von Gleis fünf. Bitte gehen Sie zu Gleis fünf. Der Zug fährt pünktlich."
+    },
+    {
+      "id": "d12-m06-l03-read-wort1",
+      "type": "card",
+      "prompt": "der Zug",
+      "zh": "火车",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Zug",
+          "zh": "火车",
+          "ipa": "ˈtsuːk",
+          "audio": {
+            "normal": "medien/lernen/71d8ddf06627e91c33afa32f02968c177cfaf844f7c1cac9ca9b41fe8bf0f8fb.wav"
+          },
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/ec53b63a3c7db3489f8d986beb5b499f674c6747343ef4898fd31a16c7a058fb.wav",
+        "slow": "medien/lernen/c224cd871d4724b881ca1ad6c8534208a9d95a544022355af17f5513517427b7.wav"
+      },
+      "ipa": "dɛɾ ˈtsuːk",
+      "sourceType": "lernweg-karte",
+      "help": "Der Zug nach Bonn ist schon da.",
+      "helpZh": "开往波恩的火车已经到了。"
+    },
+    {
+      "id": "d12-m06-l03-read-wort2",
+      "type": "card",
+      "prompt": "die Abfahrt",
+      "zh": "出发",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Abfahrt",
+          "zh": "出发",
+          "ipa": "ˈapfˌɑːɾt",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c8a6a7833b5b151376d95b3347638ed10e12824a3478dec8cd99f01223fb922f.wav",
+        "slow": "medien/lernen/d8d952b6868729cb091f56ad64e601869f2e11e9714c8045e3fa2fdda745abe4.wav"
+      },
+      "ipa": "diː ˈapfˌɑːɾt",
+      "sourceType": "lernweg-karte",
+      "help": "Die Abfahrt ist um 14:20 Uhr.",
+      "helpZh": "出发时间是十四点二十分。"
+    },
+    {
+      "id": "d12-m06-l03-read-quiz",
+      "type": "choice",
+      "prompt": "Welcher Zug fährt heute nach Augsburg?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Welcher",
+          "zh": "哪一班（修饰 Zug）",
+          "start": 0
+        },
+        {
+          "text": "Zug",
+          "zh": "火车",
+          "ipa": "t͡suːk",
+          "audio": {
+            "normal": "medien/lernen/71d8ddf06627e91c33afa32f02968c177cfaf844f7c1cac9ca9b41fe8bf0f8fb.wav"
+          },
+          "start": 8
+        },
+        {
+          "text": "fährt",
+          "zh": "行驶；开往",
+          "ipa": "fɛːɐ̯t",
+          "audio": {
+            "normal": "medien/lernen/b5e796a87a79be2e4d70e41c311327db39c0839f336a1b07081dcdb3d9c74eb3.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "heute",
+          "zh": "今天",
+          "ipa": "ˈhɔʏ̯tə",
+          "audio": {
+            "normal": "medien/lernen/58459a76b6328a4c233b55194977aba342748dd2429fb8867c5350827007df26.wav",
+            "slow": "medien/lernen/5cfcaf3f6d188c4761605a613358908820d0331c3701635470b52d80f9adf8ea.wav"
+          },
+          "start": 18
+        },
+        {
+          "text": "nach",
+          "zh": "去往",
+          "ipa": "naːx",
+          "audio": {
+            "normal": "medien/lernen/98653a2ad31e461eb80b210cc0af1f6b11bc0746ae468765567a5456d05587cc.wav"
+          },
+          "start": 24
+        },
+        {
+          "text": "Augsburg",
+          "zh": "奥格斯堡（城市名）",
+          "start": 29
+        }
+      ],
+      "options": [
+        {
+          "text": "Der Zug um 09:12 Uhr von Gleis 2.",
+          "zh": "9 点 12 分从 2 号站台发车的列车。",
+          "feedback": {
+            "de": "Der Zug um 09:12 Uhr fährt nach Ulm, nicht nach Augsburg.",
+            "zh": "09:12的火车开往乌尔姆，而不是奥格斯堡。"
+          }
+        },
+        {
+          "text": "Der Zug um 09:25 Uhr von Gleis 5.",
+          "zh": "9 点 25 分从 5 号站台发车的列车。",
+          "feedback": {
+            "de": "Der Zug um 09:25 Uhr nach Augsburg fällt laut Hinweis aus.",
+            "zh": "根据提示，09:25开往奥格斯堡的列车已取消。"
+          }
+        },
+        {
+          "text": "Der Zug um 09:50 Uhr von Gleis 1.",
+          "zh": "9 点 50 分从 1 号站台发车的列车。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Abfahrt ab Westheim\n09:12 → Ulm, Gleis 2\n09:25 → Augsburg, Gleis 5\n09:40 → Ulm, Gleis 3\n09:50 → Augsburg, Gleis 1\nHinweis: Der Zug um 09:25 fällt aus.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Die Verbindung um 9:25 Uhr fällt aus. Es bleibt der Zug um 9:50 Uhr von Gleis eins.",
+        "zh": "九点二十五分的车取消了，剩下的是九点五十分从一号站台出发的火车。"
+      }
+    },
+    {
+      "id": "d12-m06-l03-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d12-m06-l03-review-wort1",
+      "type": "card",
+      "prompt": "die Verspätung",
+      "zh": "晚点",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Verspätung",
+          "zh": "晚点",
+          "ipa": "fɛɾʃpˈɛːtʊŋ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/bc1a6a0e9cbbbd46f11fd09792c41f2ca47e3e9a05cb46183d487687bf39e9ca.wav",
+        "slow": "medien/lernen/f71b1e2b26faf0537d3b0a3277110b522fc7dcc81758859eae77dd871be02978.wav"
+      },
+      "ipa": "diː fɛɾʃpˈɛːtʊŋ",
+      "sourceType": "lernweg-karte",
+      "help": "Der Zug hat zehn Minuten Verspätung.",
+      "helpZh": "火车晚点十分钟。"
+    },
+    {
+      "id": "d12-m06-l03-review-quiz",
+      "type": "choice",
+      "prompt": "Wann fährt der Zug jetzt ungefähr?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "fährt",
+          "zh": "行驶；这里指发车",
+          "ipa": "fɛːɐ̯t",
+          "audio": {
+            "normal": "medien/lernen/b5e796a87a79be2e4d70e41c311327db39c0839f336a1b07081dcdb3d9c74eb3.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Zug",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "Zug",
+          "zh": "火车",
+          "ipa": "t͡suːk",
+          "audio": {
+            "normal": "medien/lernen/71d8ddf06627e91c33afa32f02968c177cfaf844f7c1cac9ca9b41fe8bf0f8fb.wav"
+          },
+          "start": 15
+        },
+        {
+          "text": "jetzt",
+          "zh": "现在；这里指变更后",
+          "ipa": "jɛt͡st",
+          "audio": {
+            "normal": "medien/lernen/54bbee3c346b8ceb9bbe17a0a10ac3e3e42ad70d5e1dd83e3d556a3a966afb98.wav"
+          },
+          "start": 19
+        },
+        {
+          "text": "ungefähr",
+          "zh": "大约",
+          "start": 25
+        }
+      ],
+      "options": [
+        {
+          "text": "Um 14:40 Uhr.",
+          "zh": "14 点 40 分。",
+          "feedback": {
+            "de": "Mit 20 Minuten Verspätung fährt der Zug später, nicht um 20 Minuten früher.",
+            "zh": "延误20分钟意味着晚发车，而不是提前20分钟。"
+          }
+        },
+        {
+          "text": "Um 15:20 Uhr.",
+          "zh": "15 点 20 分。"
+        },
+        {
+          "text": "Um 15:00 Uhr.",
+          "zh": "15 点整。",
+          "feedback": {
+            "de": "15:00 Uhr ist die geplante Abfahrt; die Verspätung kommt noch hinzu.",
+            "zh": "15:00是原定发车时间，还要加上延误的时间。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Abfahrt: 15:00 Uhr. 20 Minuten Verspätung.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Der Zug sollte um 15 Uhr abfahren. Mit 20 Minuten Verspätung fährt er etwa um 15:20 Uhr.",
+        "zh": "火车原定十五点出发，晚点二十分钟后，大约十五点二十分出发。"
+      }
+    },
+    {
+      "id": "d12-m08-l01-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d12-m08-l01-listen-wort1",
+      "type": "card",
+      "prompt": "buchen",
+      "zh": "预订",
+      "words": [
+        {
+          "text": "buchen",
+          "zh": "预订",
+          "ipa": "ˈbuːxən",
+          "audio": {
+            "normal": "medien/lernen/d1f347ce7c1bbce0b1d5bc1dd000323a44fb20098cd1f852db288e404b97e6c0.wav",
+            "slow": "medien/lernen/5588458d76a378e31e4fc2606b1290910da16e6dcc0d3c70959e617b073644ef.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/d1f347ce7c1bbce0b1d5bc1dd000323a44fb20098cd1f852db288e404b97e6c0.wav",
+        "slow": "medien/lernen/5588458d76a378e31e4fc2606b1290910da16e6dcc0d3c70959e617b073644ef.wav"
+      },
+      "ipa": "ˈbuːxən",
+      "sourceType": "lernweg-karte",
+      "help": "Ich möchte zwei Plätze buchen.",
+      "helpZh": "我想预订两个座位。"
+    },
+    {
+      "id": "d12-m08-l01-listen-quiz",
+      "type": "listen",
+      "prompt": "An welchem Tag fahren die Reisenden zurück?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "An",
+          "zh": "在（用于日期或某一天）",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "welchem",
+          "zh": "哪一个（修饰 Tag，第三格）",
+          "ipa": "ˈvɛlçəm",
+          "audio": {
+            "normal": "medien/lernen/f7bef2db5dae733ec49c87c7a080c746025cf706d08f841a092f53ffce6e8137.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "Tag",
+          "zh": "日子；这里问哪一天",
+          "ipa": "taːk",
+          "start": 11
+        },
+        {
+          "text": "fahren",
+          "zh": "乘车（fahren … zurück 表示乘车返回）",
+          "ipa": "ˈfaːʁən",
+          "audio": {
+            "normal": "medien/lernen/0e94507c66b5a62eafe81b6432fb29d32e17b5c869853e204b2519d4e70a2611.wav"
+          },
+          "start": 15
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Reisenden",
+          "ipa": "diː",
+          "start": 22
+        },
+        {
+          "text": "Reisenden",
+          "zh": "旅客们",
+          "start": 26
+        },
+        {
+          "text": "zurück",
+          "zh": "返回；与 fahren 连用",
+          "start": 36
+        }
+      ],
+      "options": [
+        {
+          "text": "Am vierzehnten Mai.",
+          "zh": "5 月 14 日。"
+        },
+        {
+          "text": "Am zwölften Mai.",
+          "zh": "5 月 12 日。",
+          "feedback": {
+            "de": "Der zwölfte Mai ist für die Hinfahrt, nicht für die Rückfahrt.",
+            "zh": "5月12日是去程日期，不是返程日期。"
+          }
+        },
+        {
+          "text": "Am dreizehnten Mai.",
+          "zh": "5 月 13 日。",
+          "feedback": {
+            "de": "Der dreizehnte Mai wird im Gespräch nicht als Reisetag genannt.",
+            "zh": "对话中没有将5月13日说成出行日。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/0d88259900bb4fc14e77c836c9683fbd69dd3ddc20f184460330cadbdb9d7303.wav",
+        "slow": "medien/lernen/47c33ed8a52a9777d5b3717e07fed2c06ef221e572b63360efd8059851359e47.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Das Reisebüro nennt den vierzehnten Mai für die Rückfahrt.",
+        "zh": "旅行社说返程是五月十四日。"
+      },
+      "transcript": "Reisebüro Stern, guten Tag. Guten Tag, ich möchte zwei Plätze für die Fahrt nach Bonn buchen. Gern. Wir fahren am zwölften Mai hin und am vierzehnten Mai zurück. Gut. Was kostet die Fahrt pro Person? Hin- und Rückfahrt kosten zusammen 38 Euro pro Person. Dann nehme ich zwei Plätze, bitte."
+    },
+    {
+      "id": "d12-m08-l01-read-wort1",
+      "type": "card",
+      "prompt": "die Hinfahrt",
+      "zh": "去程",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Hinfahrt",
+          "zh": "去程",
+          "ipa": "ˈhɪnfɑːɾt",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/8f56243f7c818a37d11f6212488e0e7950e327836585530203e83c96f6b13c74.wav",
+        "slow": "medien/lernen/e938e4bb848f253f8dd3805444ce167205434aa2026d1879051339f0b3e4cabd.wav"
+      },
+      "ipa": "diː ˈhɪnfɑːɾt",
+      "sourceType": "lernweg-karte",
+      "help": "Die Hinfahrt ist am vierten Juni.",
+      "helpZh": "去程是六月四日。"
+    },
+    {
+      "id": "d12-m08-l01-read-wort2",
+      "type": "card",
+      "prompt": "die Rückfahrt",
+      "zh": "返程",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Rückfahrt",
+          "zh": "返程",
+          "ipa": "ˈrʏkfɑːɾt",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/5069aedcc49a6231a43149ebcc7689520c12793e6c293c07ed16bd9dbbea6376.wav",
+        "slow": "medien/lernen/4b330d8c4a4ef16349fbb202c298fb856190dad857c547cfb3383aab5d206c94.wav"
+      },
+      "ipa": "diː ˈrʏkfɑːɾt",
+      "sourceType": "lernweg-karte",
+      "help": "Die Rückfahrt ist am Sonntagabend.",
+      "helpZh": "返程是星期天晚上。"
+    },
+    {
+      "id": "d12-m08-l01-read-quiz",
+      "type": "choice",
+      "prompt": "Wann sollen Sie am Samstag spätestens am Nordbahnhof sein?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "sollen",
+          "zh": "应该；需要",
+          "start": 5
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "am",
+          "zh": "在（an dem 的缩合，用于星期）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 16
+        },
+        {
+          "text": "Samstag",
+          "zh": "星期六",
+          "ipa": "ˈzamstaːk",
+          "start": 19
+        },
+        {
+          "text": "spätestens",
+          "zh": "最晚",
+          "start": 27
+        },
+        {
+          "text": "am",
+          "zh": "在……（an dem 的缩合，用于地点）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 38
+        },
+        {
+          "text": "Nordbahnhof",
+          "zh": "北站（站名）",
+          "start": 41
+        },
+        {
+          "text": "sein",
+          "zh": "在；这里指到站时人要在那里",
+          "start": 53
+        }
+      ],
+      "options": [
+        {
+          "text": "Um 07:45 Uhr.",
+          "zh": "7 点 45 分。"
+        },
+        {
+          "text": "Um 17:15 Uhr.",
+          "zh": "17 点 15 分。",
+          "feedback": {
+            "de": "17:15 Uhr wäre 15 Minuten vor der Rückfahrt am Sonntag, nicht vor der Hinfahrt am Samstag.",
+            "zh": "17:15是周日返程出发前15分钟，不是周六去程的集合时间。"
+          }
+        },
+        {
+          "text": "Um 08:15 Uhr.",
+          "zh": "8 点 15 分。",
+          "feedback": {
+            "de": "08:15 Uhr liegt 15 Minuten nach der Abfahrt; verlangt ist 15 Minuten vorher.",
+            "zh": "08:15已经比发车时间晚15分钟，而要求是在发车前15分钟到达。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Busreise nach Goslar\nHinfahrt: Samstag, 08:00 Uhr ab Nordbahnhof\nRückfahrt: Sonntag, 17:30 Uhr ab Goslar\nPreis: 54 € pro Person für Hin- und Rückfahrt\nBitte 15 Minuten vor Abfahrt da sein.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Die Abfahrt ist um 8 Uhr. 15 Minuten davor ist 7:45 Uhr.",
+        "zh": "八点出发，提前十五分钟就是七点四十五分。"
+      }
+    },
+    {
+      "id": "d12-m08-l01-review-frage",
+      "type": "card",
+      "prompt": "Welche Antwort passt?",
+      "zh": "哪个回答合适？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个；哪些",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Antwort",
+          "zh": "答案；回答",
+          "ipa": "ˈantvɔɾt",
+          "start": 7
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 15
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/274717d64ad65221a62bfb867ea86ed8350d121a624b1640101414bd4b0ecb52.wav",
+        "slow": "medien/lernen/b6ad0bdc86f581c60c5aebbbf656ff40f49b071ff22992d8889ad6811d2c8e0b.wav"
+      },
+      "ipa": "ˈvɛlçə ˈantvɔɾt ˈpast",
+      "sourceType": "lernweg-karte",
+      "help": "Wähle die passende Aussage.",
+      "helpZh": "选出合适的说法。"
+    },
+    {
+      "id": "d12-m08-l01-review-wort1",
+      "type": "card",
+      "prompt": "die Reise",
+      "zh": "旅行",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Reise",
+          "zh": "旅行",
+          "ipa": "ˈraɪzə",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7443a27d8f9c63e7bf2dd3ba3260a0268977b02d195eb3059c9b7d41dcff1c04.wav",
+        "slow": "medien/lernen/b9470c84b1db7b85e6616ebe04b3698cfb0001c95aedb3e1dc7d186afb57a9b6.wav"
+      },
+      "ipa": "diː ˈraɪzə",
+      "sourceType": "lernweg-karte",
+      "help": "Unsere Reise beginnt am Freitag.",
+      "helpZh": "我们的旅行星期五开始。"
+    },
+    {
+      "id": "d12-m08-l01-review-quiz",
+      "type": "choice",
+      "prompt": "Sie fahren zu zweit. Was kostet es insgesamt?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "fahren",
+          "zh": "乘车；出行",
+          "ipa": "ˈfaːʁən",
+          "audio": {
+            "normal": "medien/lernen/0e94507c66b5a62eafe81b6432fb29d32e17b5c869853e204b2519d4e70a2611.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "zu",
+          "zh": "zu zweit 的一部分，意为两个人一起",
+          "ipa": "t͡suː",
+          "start": 11
+        },
+        {
+          "text": "zweit",
+          "zh": "两个人一起（zu zweit）",
+          "start": 14
+        },
+        {
+          "text": "Was",
+          "zh": "什么；在这里问多少钱",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 21
+        },
+        {
+          "text": "kostet",
+          "zh": "花费",
+          "ipa": "ˈkɔstət",
+          "audio": {
+            "normal": "medien/lernen/b955d51b1b56ae9b4bd521c92c439876b8749852c22397e378c2cac4a3acd5af.wav"
+          },
+          "start": 25
+        },
+        {
+          "text": "es",
+          "zh": "它；代指这次出行",
+          "ipa": "ɛs",
+          "audio": {
+            "normal": "medien/lernen/cf8d56ebb2408d1c5d741944d2eb79e37ebacb63b596fed0eeaf4f7ea3b3151d.wav"
+          },
+          "start": 32
+        },
+        {
+          "text": "insgesamt",
+          "zh": "总共",
+          "start": 35
+        }
+      ],
+      "options": [
+        {
+          "text": "60 Euro.",
+          "zh": "60 欧元。",
+          "feedback": {
+            "de": "Der Preis beträgt 40 Euro pro Person für beide Fahrten; 60 Euro reicht für zwei Personen nicht.",
+            "zh": "每人往返40欧元，两个人60欧元不够。"
+          }
+        },
+        {
+          "text": "80 Euro.",
+          "zh": "80 欧元。"
+        },
+        {
+          "text": "40 Euro.",
+          "zh": "40 欧元。",
+          "feedback": {
+            "de": "40 Euro ist der Preis für eine Person; gefragt ist die Summe für zwei.",
+            "zh": "40欧元是一个人的价格，题目问两人的总价。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Busfahrt: Hinfahrt am Freitag, Rückfahrt am Montag. Hin und zurück: 40 € pro Person.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Die Hin- und Rückfahrt kostet 40 Euro pro Person. Zwei Personen zahlen zusammen 80 Euro.",
+        "zh": "往返每人四十欧元，两人一共八十欧元。"
+      }
+    },
+    {
+      "id": "d12-web-write",
+      "type": "self",
+      "prompt": "Notiere Abfahrt, Ankunft und Gleis getrennt. Verwende erfundene Daten.",
+      "zh": "用虚构数据分开记录出发、到达和站台。",
+      "solution": "Abfahrt 09:30; Ankunft 10:05; Gleis 4.",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

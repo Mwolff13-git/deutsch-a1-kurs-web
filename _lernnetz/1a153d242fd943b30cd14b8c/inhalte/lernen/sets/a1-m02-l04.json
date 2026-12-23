@@ -1,0 +1,371 @@
+{
+  "id": "a1-m02-l04",
+  "title": "Welcher Tag passt?",
+  "zh": "哪天合适？",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m02-l04-read",
+      "type": "choice",
+      "prompt": "An welchem Tag trifft sich die Gruppe?",
+      "options": [
+        {
+          "text": "Jeden Mittwoch.",
+          "zh": "每周三。"
+        },
+        {
+          "text": "Jeden Dienstag.",
+          "zh": "每周二。",
+          "feedback": {
+            "de": "Dienstag wird in der regelmäßigen Verabredung nicht genannt.",
+            "zh": "定期聚会安排中没有提到星期二。"
+          }
+        },
+        {
+          "text": "Jeden Freitag.",
+          "zh": "每周五。",
+          "feedback": {
+            "de": "Die Gruppe trifft sich mittwochs, nicht freitags.",
+            "zh": "小组每周三见面，不是每周五。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m02-l04-read",
+      "skill": "read",
+      "passage": "Nachbarschaftshaus: Im Juni treffen wir uns jeden Mittwoch um 18 Uhr. Am ersten Mittwoch kochen wir zusammen. Bitte melden Sie sich vorher an.",
+      "feedback": {
+        "de": "„Jeden Mittwoch“ bedeutet, dass sich die Gruppe einmal pro Woche am Mittwoch trifft.",
+        "zh": "通知说 jeden Mittwoch，也就是每个星期三。"
+      }
+    },
+    {
+      "id": "m02-l04-listen",
+      "type": "listen",
+      "prompt": "An welchem Datum ist das Fest?",
+      "options": [
+        {
+          "text": "Am 12.05.",
+          "zh": "5月12日。",
+          "feedback": {
+            "de": "Der zwölfte Mai ist der zuerst erfragte, dann verneinte Termin.",
+            "zh": "5月12日是最先询问、随后被否定的日期。"
+          }
+        },
+        {
+          "text": "Am 20.06.",
+          "zh": "6月20日。",
+          "feedback": {
+            "de": "Der zwanzigste ist richtig, aber der Monat ist Mai, nicht Juni.",
+            "zh": "20日正确，但月份是五月，不是六月。"
+          }
+        },
+        {
+          "text": "Am 20.05.",
+          "zh": "5月20日。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/748c84a22d5f790543a5ce1ebe1dd8508a2355dabd8471b8331948486fb05b56.wav",
+        "slow": "medien/lernen/4c22178044e07a13744921cfe7c7cc659893120273ccd0e28f2ae7a9e0418a3e.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m02-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der korrigierte Termin ist der zwanzigste Mai.",
+        "zh": "对方纠正日期为 am zwanzigsten Mai，即 5 月 20 日。"
+      },
+      "transcript": [
+        "Ist das Fest am zwölften Mai?",
+        "Nein, am zwanzigsten Mai. Treffen wir uns dort?",
+        "Gern. Um drei Uhr am Eingang?",
+        "Ja, bis dann!"
+      ]
+    },
+    {
+      "id": "m02-l04-review",
+      "type": "choice",
+      "prompt": "Wann ist der Sprachtreff?",
+      "options": [
+        {
+          "text": "Am Mittwoch.",
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Mittwoch war vor Donnerstag; „morgen“ meint den nächsten Tag.",
+            "zh": "星期三在星期四之前；“morgen”指下一天。"
+          }
+        },
+        {
+          "text": "Am Freitag.",
+          "zh": "星期五。"
+        },
+        {
+          "text": "Am Samstag.",
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Auf Donnerstag folgt zuerst Freitag, nicht Samstag.",
+            "zh": "星期四之后先是星期五，不是星期六。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m02-l04-review",
+      "skill": "read",
+      "passage": "Heute ist Donnerstag. Auf der Nachricht steht: „Der nächste Sprachtreff ist morgen um sieben.“",
+      "feedback": {
+        "de": "Am Donnerstag bedeutet „morgen“ Freitag.",
+        "zh": "morgen 是明天，星期四的下一天是星期五。"
+      }
+    },
+    {
+      "id": "m02-l04-write",
+      "type": "self",
+      "prompt": "Melden Sie Jan zum Treffen an. Übertragen Sie seinen Namen, das Datum und die Uhrzeit in das Formular.",
+      "solution": "Name: Jan Mohr. Datum: 14.06. Uhrzeit: 18:30.",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m02-l04-write",
+      "skill": "write",
+      "passage": "Jan Mohr kommt am 14. Juni um halb sieben am Abend zum Treffen.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Jan Mohr"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Datum (TT.MM.)",
+          "answers": [
+            "14.06.",
+            "14.06",
+            "14. Juni"
+          ],
+          "zh": "日期（日.月.）"
+        },
+        {
+          "label": "Uhrzeit (24 Stunden)",
+          "answers": [
+            "18:30",
+            "18.30",
+            "18:30 Uhr"
+          ],
+          "zh": "时间（24 小时制）"
+        }
+      ],
+      "criteria": [
+        "Name vollständig",
+        "Tag und Monat",
+        "Stunde und Minute"
+      ],
+      "criteriaZh": [
+        "完整姓名",
+        "日期和月份",
+        "小时和分钟"
+      ]
+    },
+    {
+      "id": "m02-l04-lh1",
+      "type": "listen",
+      "prompt": "An welchem Datum ist das Fest?",
+      "options": [
+        {
+          "text": "Am Sonntag.",
+          "zh": "星期日。",
+          "feedback": {
+            "de": "Die Ansage sagt ausdrücklich, dass am Sonntag nicht gefeiert wird.",
+            "zh": "广播明确说星期日不庆祝。"
+          }
+        },
+        {
+          "text": "Am 9. Juli.",
+          "zh": "7月9日。"
+        },
+        {
+          "text": "Am 8. Juli.",
+          "zh": "7月8日。",
+          "feedback": {
+            "de": "Am achten Juli werden die Tische aufgebaut. Das Fest ist am neunten Juli.",
+            "zh": "7月8日是布置桌子的日子，庆祝活动在7月9日。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/b1f3c243ee8bc31ca46e4da109e495eafe33a7b524fd7be7da7a817daeba6e71.wav",
+        "slow": "medien/lernen/ad27e892ec46e55bc2cd02f4b2a8d50420d37bf84a586e601c690a08628803d2.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m02-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Am 9. Juli. 请对照听力原文。"
+      },
+      "transcript": [
+        "Das Sommerfest findet am neunten Juli statt. Am achten Juli bauen wir die Tische auf. Am Sonntag feiern wir nicht."
+      ]
+    },
+    {
+      "id": "m02-l04-lh2",
+      "type": "listen",
+      "prompt": "An welchem Datum ist das Fest?",
+      "options": [
+        {
+          "text": "Am 15. September.",
+          "zh": "9月15日。",
+          "feedback": {
+            "de": "Am fünfzehnten September ist normaler Unterricht, noch nicht das Fest.",
+            "zh": "9月15日正常上课，还不是庆祝活动的日期。"
+          }
+        },
+        {
+          "text": "Am 6. September.",
+          "zh": "9月6日。",
+          "feedback": {
+            "de": "In der Ansage steht „am sechzehnten September“, nicht „am sechsten“.",
+            "zh": "广播说的是 am sechzehnten September（9月16日），不是 am sechsten（9月6日）。"
+          }
+        },
+        {
+          "text": "Am 16. September.",
+          "zh": "9月16日。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/66afac68dbf835b5ad61234ada42fc5f238a863dd85ea9bfa41e0544a01db928.wav",
+        "slow": "medien/lernen/8e2b5be97875b8cfa386b6d529f6a59545f5a11146f54572a303ffc7a9000287.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m02-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Am 16. September. 请对照听力原文。"
+      },
+      "transcript": [
+        "Das Schulfest ist am sechzehnten September. Am fünfzehnten ist noch normaler Unterricht. Bringen Sie am sechzehnten gern etwas zu essen mit."
+      ]
+    },
+    {
+      "id": "m02-l04-lr2",
+      "type": "choice",
+      "prompt": "An welchem Wochentag trifft sich die Gruppe?",
+      "options": [
+        {
+          "text": "Samstag.",
+          "zh": "星期六。"
+        },
+        {
+          "text": "Freitag.",
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Die Nachricht sagt ausdrücklich, dass der 3. Oktober dieses Jahr ein Samstag ist.",
+            "zh": "消息明确说明今年10月3日是星期六。"
+          }
+        },
+        {
+          "text": "Sonntag.",
+          "zh": "星期天。",
+          "feedback": {
+            "de": "Sonntag ist nicht der in der Nachricht angegebene Wochentag.",
+            "zh": "星期日不是消息中给出的星期几。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m02-l04-lr2",
+      "skill": "read",
+      "passage": "Nachricht: Unser Treffen ist am 3. Oktober um 9 Uhr. Der 3. Oktober ist dieses Jahr ein Samstag.",
+      "feedback": {
+        "zh": "正确答案：Samstag. 请对照阅读材料。"
+      }
+    },
+    {
+      "id": "m02-l04-review-write-1",
+      "type": "self",
+      "prompt": "Lina Wolf kommt am 3. Juli um 15 Uhr zum Treffen.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m02-l04-review-write-1",
+      "skill": "write",
+      "passage": "Lina Wolf kommt am 3. Juli um 15 Uhr zum Treffen.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Lina Wolf"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Datum (TT.MM.)",
+          "answers": [
+            "03.07.",
+            "3. Juli"
+          ],
+          "zh": "日期（日.月.）"
+        },
+        {
+          "label": "Uhrzeit (24 Stunden)",
+          "answers": [
+            "15:00",
+            "15 Uhr"
+          ],
+          "zh": "时间（24 小时制）"
+        }
+      ]
+    },
+    {
+      "id": "m02-l04-review-write-2",
+      "type": "self",
+      "prompt": "Tom Beck kommt am 21. Mai um 9:30 Uhr zum Treffen.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m02-l04-review-write-2",
+      "skill": "write",
+      "passage": "Tom Beck kommt am 21. Mai um 9:30 Uhr zum Treffen.",
+      "fields": [
+        {
+          "label": "Name",
+          "answers": [
+            "Tom Beck"
+          ],
+          "zh": "姓名"
+        },
+        {
+          "label": "Datum (TT.MM.)",
+          "answers": [
+            "21.05."
+          ],
+          "zh": "日期（日.月.）"
+        },
+        {
+          "label": "Uhrzeit (24 Stunden)",
+          "answers": [
+            "09:30",
+            "9:30",
+            "09:30 Uhr",
+            "9:30 Uhr"
+          ],
+          "zh": "时间（24 小时制）"
+        }
+      ]
+    }
+  ]
+}

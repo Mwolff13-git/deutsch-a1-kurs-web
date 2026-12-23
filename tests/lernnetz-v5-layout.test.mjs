@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {createV4Index} from '../modules/study/network-v4-data.js';
 import {layoutGraph} from '../modules/study/network-v4-layout.js';
 import {layoutV5Graph,measureThemeDensity,ADAPTIVE_HIT_RADIUS,ADAPTIVE_READING_SCALE} from '../modules/study/network-v5-layout.js';
-import {chooseAboveLabelBox,nextThemeLayer,overlapArea} from '../modules/study/network-v4-presentation.js';
+import {chooseAboveLabelBox,initialNetworkFit,nextThemeLayer,overlapArea} from '../modules/study/network-v4-presentation.js';
 import {themeSpreadLens} from '../modules/study/network-v4-perspective.js';
 import {focusCamera,fromScreen,pinchCamera,toScreen,zoomCamera} from '../modules/study/network-v4-camera.js';
 
@@ -133,6 +133,57 @@ test('validate all 38 actual subtopic pages at five viewports: exact IDs, reacha
   }
  }
  assert.deepEqual([...modes].sort(),[false,true]);
+});
+
+test('the six observed narrow thematic scenes retain their selected bilingual caption in the initial reading camera',()=>{
+ for(const frame of widths)for(const id of [
+  'sub:arbeit:schedule-break','sub:einkauf:shops-goods','sub:lernen:language-course',
+  'sub:person:family','sub:person:origin-appearance','sub:wohnen:household'
+ ]){
+  const scene=sceneOf(id),g=construct(scene,frame),center=g.positions.get(id);
+  const camera=g.homeCamera??{...initialNetworkFit(g,frame,{local:true,center,level:3}),...center};
+  const lens=g.homeCamera?lensFor(g,scene,frame):themeSpreadLens({
+   mode:scene.mode,local:true,level:3,center,fitScale:camera.z,frame,
+   extent:[...g.positions.values()].reduce((out,p)=>({
+    x:Math.max(out.x,Math.abs(p.x-center.x)),y:Math.max(out.y,Math.abs(p.y-center.y))
+   }),{x:0,y:0})
+  });
+  const dots=scene.nodes.map(n=>{
+   const world=g.positions.get(n.id);
+   return {...toScreen(lens.forward(world,camera.z),camera,frame),n,r:n.id===id?8:scene.previewIds.has(n.id)?3.5:6};
+  });
+  const selected=dots.find(p=>p.n.id===id),{w,h}=sizeFor(selected.n,id,frame);
+  const caption=chooseAboveLabelBox(selected,w,h,frame,[],dots,{radius:selected.r});
+  assert.ok(caption,id+' @ '+frame.width+'px');
+  assert.equal(caption.textX,selected.x);
+  assert.equal(caption.y+caption.h,selected.y-selected.r-4);
+ }
+});
+
+test('the Rückruf step reserves the selected caption over its number prerequisite without changing rank or node IDs',()=>{
+ const id='menschen-transfer-rueckruf',prior='grundlagen-ziffern';
+ const scene={...index.projection('steps',{focusId:id}),rootId:'a1-root',local:true,focusId:id,level:2};
+ const original=layoutGraph(scene);
+ assert.ok(original.positions.get(prior).y<0);
+ for(const frame of widths){
+  const labelBoxes=measured(scene,frame),g=layoutV5Graph({...scene,frame,labelBoxes});
+  const center=g.positions.get(id),fit=initialNetworkFit(g,frame,{local:true,center,level:2});
+  const camera=focusCamera(center,fit,frame,g.bounds);
+  assert.deepEqual([...g.positions.keys()],[...original.positions.keys()]);
+  for(const [key,pos] of g.positions){
+   const before=original.positions.get(key);
+   assert.equal(pos.x,before.x,key);
+   assert.equal(Math.sign(pos.y),Math.sign(before.y),key);
+   if(before.y>=0)assert.equal(pos.y,before.y,key);
+  }
+  const dots=scene.nodes.map(n=>({...toScreen(g.positions.get(n.id),camera,frame),n,r:n.id===id?8:6}));
+  const selected=dots.find(p=>p.n.id===id),above=dots.find(p=>p.n.id===prior),{w,h}=labelBoxes.get(id);
+  const caption=chooseAboveLabelBox(selected,w,h,frame,[],dots,{radius:8});
+  assert.ok(caption,id+' @ '+frame.width+'px');
+  assert.equal(caption.textX,selected.x);
+  assert.equal(caption.y+caption.h,selected.y-12);
+  assert.ok(above.y+above.r<caption.y);
+ }
 });
 
 test('coordinates deterministic for an identical page and measured browser envelopes; explicit canonical multi-parent associations stay single',()=>{

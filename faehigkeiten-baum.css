@@ -51,6 +51,10 @@ svg:active{cursor:grabbing}
 .legend{display:flex;flex-wrap:wrap;gap:.3rem 1.15rem;list-style:none;padding:0;margin:.15rem 0 .85rem;font-size:.9rem;color:var(--muted)}
 .legend li{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
 .legend li>span:first-child{display:inline-block;width:1.65rem;flex:none}
+.v4-legend-sequence{border-top:2px solid #98d6ff}
+.v4-legend-cross{border-top:2px dashed #d3a4fa}
+.v4-legend-membership{border-top:2px solid #637786}
+.v4-legend-group{border-top:2px dotted #e5bdff}
 .key-sequence{font-weight:800;font-size:1.25rem;line-height:1;color:#a7dbff}
 .key-transfer{border-top:2px dashed #f3cb8f}
 .key-group{border-top:1px solid #8091a9}

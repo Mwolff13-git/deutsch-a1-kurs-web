@@ -1,4 +1,5 @@
 import {canUseNetwork,isExamCourseRoute,isExamSet} from './exam-network-policy.js';
+import {reviewedV4EntryTitle} from './network-v4-reviewed-titles.js';
 
 const ROOT='a1-root';
 const retention='ret:v4-catalog';
@@ -7,6 +8,12 @@ const sortNodes=(a,b)=>(a.order??0)-(b.order??0)||compare(a.id,b.id);
 const protectedId=value=>typeof value==='string'&&value.split(/[/:#]/u).some(isExamSet);
 const allowedRoute=value=>value==null||/^#(?:lernweg|ueben)\/[\w.-]+(?:\/[\w.-]+)*$/u.test(value)||/^\.\/verben\/\?(?:verb|grammatik)=[\w%.-]+$/u.test(value);
 const cleanSearch=value=>String(value??'').trim().toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/ß/gu,'ss');
+const searchUmlautAlias=value=>cleanSearch(String(value??'').toLowerCase().normalize('NFKC').replace(/ä/gu,'ae').replace(/ö/gu,'oe').replace(/ü/gu,'ue'));
+const searchForms=value=>[cleanSearch(value),searchUmlautAlias(value)];
+const compareForms=(a,b,match)=>match(a[0],b[0])||match(a[1],b[1]);
+const contains=(text,query)=>text.includes(query);
+const equals=(text,query)=>text===query;
+const starts=(text,query)=>text.startsWith(query);
 
 /** Read-only projection over allowlisted, separately loaded metadata. Never accepts a raw exercise set. */
 export function createV4Index({overview,catalog,relations,context}={}) {
@@ -23,7 +30,8 @@ export function createV4Index({overview,catalog,relations,context}={}) {
   if(!row||typeof row.id!=='string'||!row.id||typeof row.kind!=='string'||!Array.isArray(row.title)||row.title.length!==2||row.title.some(x=>typeof x!=='string'))throw Error('Invalid V4 node');
   if(protectedId(row.id)||isExamSet(row.setId)||isExamCourseRoute(row.href)||row.exam||row.review)continue;
   if(!allowedRoute(row.href)||nodes.has(row.id))throw Error('Invalid or duplicate V4 node: '+row.id);
-  const {id,kind,title,href,stage,subrank,order,status,progressId,setId,entryId,themeIds,layoutThemeIds,layoutAffinity}=row;
+  const {id,kind,href,stage,subrank,order,status,progressId,setId,entryId,themeIds,layoutThemeIds,layoutAffinity}=row;
+  const title=reviewedV4EntryTitle(row);
   const optional={stage,subrank,order,status,progressId,setId,entryId};
   if(layoutThemeIds!=null||layoutAffinity!=null){
    const items=Object.entries(layoutAffinity??{}),own=new Set(themeIds??[]);
@@ -60,7 +68,10 @@ export function createV4Index({overview,catalog,relations,context}={}) {
   return Array.from(unique,([peer,all])=>({node:nodes.get(peer),edge:all[0],edges:all})).sort((a,b)=>sortNodes(a.node,b.node));
  };
  const searchable=[...nodes.values()].filter(n=>n.kind!=='retention').sort(sortNodes);
- const searchText=new Map(searchable.map(n=>[n.id,cleanSearch([...n.title,n.id].join(' '))]));
+ const searchText=new Map(searchable.map(n=>{
+  const labels=[...n.title,n.id];
+  return [n.id,{fields:labels.map(searchForms),combined:searchForms(labels.join(' '))}];
+ }));
  function projection(mode,{pilot=false,focusId}={}){
   if(mode!=='themes'&&mode!=='steps')throw Error('Invalid V4 projection mode');
   if(!allowed())return {mode,rootId:ROOT,nodes:[],edges:[]};
@@ -94,9 +105,17 @@ export function createV4Index({overview,catalog,relations,context}={}) {
    return [...new Set((descendants.get(id)??[]).filter(e=>edgeVisible(e,pilot)).map(e=>e.b))].map(id=>nodes.get(id)).sort(sortNodes);
   },
   search(query,{limit=40}={}){
-   const terms=cleanSearch(query).split(/\s+/u).filter(Boolean);
-   if(!terms.length||!allowed())return [];
-   return searchable.filter(n=>terms.every(term=>searchText.get(n.id).includes(term))).slice(0,Math.max(0,limit));
+   const words=String(query??'').trim().split(/\s+/u).filter(Boolean).map(searchForms).filter(([word])=>word);
+   if(!words.length||!allowed())return [];
+   const full=searchForms(query), ranks=[[],[],[]];
+   for(const node of searchable){
+    const {combined,fields}=searchText.get(node.id);
+    if(!words.every(term=>compareForms(combined,term,contains)))continue;
+    const exact=fields.some(field=>compareForms(field,full,equals));
+    const prefix=!exact&&fields.some(field=>compareForms(field,full,starts));
+    ranks[exact?0:prefix?1:2].push(node);
+   }
+   return ranks.flat().slice(0,Math.max(0,limit));
   },
   projection,
   retentionId:retention,

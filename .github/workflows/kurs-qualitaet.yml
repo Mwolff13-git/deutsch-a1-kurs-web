@@ -1,16 +1,34 @@
 name: A1-Kurs Qualität und Korrekturen
 on:
   push:
-    branches: ['dot/kurs-qualitaet-*']
+    branches: [main, 'dot/kurs-qualitaet-*']
+    paths:
+      - '.github/workflows/kurs-qualitaet.yml'
+      - 'index.html'
+      - 'faehigkeiten-baum.html'
+      - '*.css'
+      - 'lernnetz-release.json'
+      - 'package.json'
+      - '_lernnetz/**'
+      - 'modules/**'
+      - 'inhalte/**'
+      - 'medien/**'
+      - 'verben/**'
+      - 'uhr/**'
+      - 'tools/**'
+      - 'tests/**'
   pull_request:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: kurs-qualitaet-${{ github.sha }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,6 +36,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Exakte historische Prüfstände laden
+        shell: bash
+        run: |
+          # The verified V3 proof refers to these exact commits, not necessarily
+          # ancestors of this shallow checkout. Do not rewrite the checked-out ref.
+          pinned=(
+            f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42
+            4221fee9754cd1fc9f1adc4f0867c22a5cf7f970
+            6804e2a6a30269c7b501427fda21d37be6d3c6fc
+          )
+          missing=()
+          for commit in "${pinned[@]}"; do
+            git cat-file -e "${commit}^{commit}" 2>/dev/null || missing+=("$commit")
+          done
+          if (( ${#missing[@]} )); then
+            git fetch --no-tags --no-recurse-submodules --depth=1 origin "${missing[@]}"
+          fi
+          for commit in "${pinned[@]}"; do
+            if [[ "$(git cat-file -t "$commit")" != commit ]]; then
+              echo "Historischer Prüfstand fehlt: $commit" >&2
+              exit 1
+            fi
+          done
       - name: Kurs stufenweise prüfen und sichere Korrekturen vorbereiten
         run: node tools/kurs-qualitaet.mjs --fix --browser
         env:
@@ -39,7 +80,7 @@ jobs:
           rm -- "_lernnetz/$snapshot/modules/study/course-theme.css"
           git add -- inhalte/lernen/kursmenue.json "_lernnetz/$snapshot/modules/study/course-theme.css"
           git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'Temporary generated-file test'
-          node tools/kurs-qualitaet.mjs --fix
+          node tools/kurs-qualitaet.mjs --fix --repair-selftest
           test -s "$KURS_QA_BERICHT_DIR/sichere-korrekturen.patch"
           # Restored files were untracked relative to the temporary deletion commit.
           git add -A -- .

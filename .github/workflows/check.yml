@@ -1,4 +1,5 @@
 name: Webkurs prüfen
+run-name: Webkurs Kurzprüfung
 on: [push, pull_request]
 permissions:
   contents: read

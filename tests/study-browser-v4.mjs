@@ -27,7 +27,7 @@ const packageEdge=e=>e.kind==='v4-context-package'||e.kind==='v4-membership'&&e.
 const contexts=(parents,id)=>relations.edges.filter(e=>parents.includes(e.a)&&(!id||e.b===id)&&nodes.get(e.b)?.kind==='package'&&packageEdge(e));
 const exactPackageIds=parents=>[...new Set(contexts(parents).map(e=>e.b))].sort();
 const requests = [];
-let optionalGroupsResponse='normal';
+let optionalGroupsResponse='normal', heldRequired=null, requiredClosed=0, slowDeep=false;
 let optionalGroupsClosed=0;
 const server = createServer(async (req,res)=>{
   try {
@@ -37,7 +37,12 @@ const server = createServer(async (req,res)=>{
     const file = path.resolve(dir,rel.endsWith('/')||!rel?rel+'index.html':rel);
     if (!file.startsWith(dir+path.sep)) { res.writeHead(404).end(); return; }
     requests.push(url.pathname);
+    if(heldRequired&&rel.endsWith('/network-v4/'+heldRequired+'.json')){
+      res.on('close',()=>requiredClosed++);return;
+    }
+    if(slowDeep&&/\/network-v4\/(?:catalog|relations)\.json$/.test(rel))await wait(1600);
     if(rel.endsWith('/network-v4/groups.json')){
+      if(optionalGroupsResponse==='malformed'){res.writeHead(200,{'Content-Type':'application/json'}).end('{}');return;}
       if(optionalGroupsResponse==='missing'){res.writeHead(404).end();return;}
       if(optionalGroupsResponse==='hang'){
         res.on('close',()=>{optionalGroupsClosed++;});return;
@@ -228,6 +233,104 @@ try {
   await cdp('Network.enable');
   await cdp('Network.setCacheDisabled',{cacheDisabled:true});
   await setWidth(320);
+  // Exercise the real default network and its error paths, not an old-map
+  // route or a static screenshot. The timeout is the production timeout.
+  async function repairChecks(){
+    const networkUrl='faehigkeiten-baum.html?netz-v4=all&view-repairs=';
+    const key='a1-kurs-lernnetz-v4:all';
+    const clearView=()=>ev(`sessionStorage.removeItem(${Q(key)})`);
+    const loadStatus='[data-v4-load]', retry='[data-v4-retry]';
+    heldRequired='overview';
+    await open(networkUrl+'overview');
+    await eventually(`${$(loadStatus)}?.textContent.includes('Netzdaten laden')`,'required overview never started');
+    await eventually('!!'+$(retry),'hung overview did not recover',20000);
+    assert.ok(requiredClosed>=1,'required overview was not aborted');
+    heldRequired=null;await click(retry);
+    await eventually(`${focus}==='a1-root'`,'overview retry did not mount');
+    assert.ok(await ev('!!'+$('.v4-legend .v4-legend-cross')));
+    assert.equal(await ev($('#graph-search button[type=submit] span')+".lang"),'zh-Hans');
+    await click('#zoom-courses');
+    assert.match(await ev($('#zoom-courses')+'.textContent'),/Astliste schließen/);
+    await click('#zoom-courses');
+    assert.match(await ev($('#zoom-courses')+'.textContent'),/Ast als Liste/);
+    await ev(`${$('#sequence-toggle')}.checked=true;${$('#sequence-toggle')}.dispatchEvent(new Event('change'))`);
+    await eventually(`${$('#sequence-status')}.textContent.includes('Keine sichtbare Lernreihenfolge')`,'sequence claim is not aligned with drawn edges');
+    assert.equal(await ev($('#sequence-status span[lang]')+'.lang'),'zh-Hans');
+    await ev(`${$('#sequence-toggle')}.checked=false;${$('#sequence-toggle')}.dispatchEvent(new Event('change'))`);
+
+    slowDeep=true;
+    await selectStartWithoutAwait('t:person');
+    await eventually(`${$(loadStatus)}.textContent.includes('Netzdaten laden')`,'delayed deep navigation never started');
+    await click('#zoom-reset');await wait(1800);slowDeep=false;
+    assert.equal(await ev(focus),'a1-root','stale deep request changed the view after reset');
+    assert.equal(await ev($(loadStatus)+'.textContent'),'','stale load message survived reset');
+    await clearView();await open(networkUrl+'deep');
+    await eventually(`${focus}==='a1-root'`,'fresh deep-check overview did not mount');
+    heldRequired='relations'; const before=requiredClosed;
+    await selectStartWithoutAwait('t:person');
+    await eventually('!!'+$(retry),'hung deep relations did not recover',20000);
+    assert.ok(requiredClosed>before,'required relations were not aborted');
+    heldRequired=null;await click(retry);
+    await eventually(`${focus}==='t:person'`,'deep retry lost intended target');
+
+    assert.equal(await ev($('#group-picker')+'.value'),'t:person');
+    await queryResult('Arbeit','t:arbeit');
+    assert.equal(await ev($('#group-picker')+'.value'),'t:arbeit','search left a stale area selection');
+    assert.ok(await ev(`(()=>{const r=${svg}.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;})()`),'search did not reveal its result on the map');
+    assert.equal(await ev('document.activeElement?.dataset?.networkNode'),'t:arbeit','search did not focus its map result');
+    await select('sub:arbeit:jobs-workplaces');
+    await ev(`${node('sub:arbeit:jobs-workplaces')}.focus({preventScroll:true});document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))`);
+    await eventually(`${focus}==='t:arbeit' && document.activeElement?.dataset?.networkNode==='t:arbeit'`,'Escape lost focus or did not return one graph frame');
+
+    await reset();
+    const edge='v4:theme:t:arbeit';
+    await ev(`${$('[data-v4-edge-picker]')}.open=true;${$('[data-v4-edge-select]')}.value=${Q(edge)};${$('[data-v4-edge-select]')}.dispatchEvent(new Event('change'))`);
+    await click('[data-v4-edge-open]');await eventually(active('#skill-related-notes'),'ordinary edge missing its explanation');
+    await click('#cross-only');await eventually('!'+active('#skill-related-notes'),'hidden edge retained its old explanation');
+    await click('#cross-only');
+
+    await search('a');
+    const more=`${$$('#search-results button')}.find(x=>x.textContent.startsWith('Weitere Treffer'))`;
+    await ev(`${more}.focus();${more}.click()`);
+    await eventually(`document.activeElement===${$$('[data-v4-search-id]')}[40]`,'expanded result page skipped first new keyboard target');
+    await ev(`${more}.focus();${more}.click()`);
+    await eventually(`document.activeElement===${$$('[data-v4-search-id]')}[80]`,'second expansion skipped first new keyboard target');
+
+    await queryResult('sub:person:personal-contact','sub:person:personal-contact');
+    await click('#zoom-courses');
+    const lastPackage='#zoom-course [data-v4-list-node="package:set:themenwortschatz-m10"]';
+    await eventually('!!'+$(lastPackage),'branch list omitted a package on the next map page');
+    await ev(`window.testSelectedListButton=${$(lastPackage)};window.testSelectedListButton.focus();window.dispatchEvent(new StorageEvent('storage',{key:null}))`);
+    assert.ok(await ev('document.activeElement===window.testSelectedListButton&&window.testSelectedListButton.isConnected'),'progress refresh replaced focused list control');
+    await click('#zoom-courses');
+
+    for(const [sub,id] of [
+      ['sub:person:personal-contact','package:set:finder-07'],
+      ['sub:reisen:directions-transport','t:reisen']
+    ]){
+      await queryResult(sub,sub);await fitBranch(true);await scrollGraph();
+      const p=await geometry(id);assert.ok(p,'dense branch centre missing '+id);
+      await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y,radiusX:1,radiusY:1,id:1}]});
+      await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await eventually(`${focus}===${Q(id)}`,'tap at dense exact circle centre did not select '+id);
+    }
+
+    await switchMode('steps');await queryResult('menschen-transfer-rueckruf','menschen-transfer-rueckruf');
+    await ev(`${$('#group-picker')}.value='stage:2';${$('#group-picker')}.dispatchEvent(new Event('change'))`);
+    assert.equal(await ev($('#group-picker')+'.value'),'stage:2','current focus overrode explicit stage picker change');
+    assert.ok(await ev(`${$('#node-picker')}.options.length>1`),'explicit stage picker failed to populate nodes');
+    await queryResult('grundlagen-ziffern','grundlagen-ziffern');
+    assert.equal(await ev($('#group-picker')+'.value'),'stage:1','external focus left old stage selected');
+    await clearView();await open('faehigkeiten-baum.html?netz-v4=legacy');
+    await eventually('!!'+$('.legend .key-verb-reference'),'legacy line legend changed');
+    report('320px: required load timeout and retry (overview/deep), reset while pending, synchronized filters, reveal/focus, Escape, list completeness and progress focus, two dense taps, search pagination and truthful bilingual legend/status');
+  }
+  async function selectStartWithoutAwait(id){
+    const expr=node(id);await eventually('!!'+expr,'target not rendered '+id);
+    await ev(expr+".dispatchEvent(new KeyboardEvent('keydown',{key:' ',bubbles:true,cancelable:true}))");
+  }
+  await repairChecks();
+  if(process.env.NETZ_VIEW_REPAIR_ONLY!=='1'){
   // The published course now opens the complete new graph; explicit legacy remains available.
   await open('#start');
   const courseLink='a[href*="faehigkeiten-baum.html"]';
@@ -705,7 +808,7 @@ try {
   report('320/390px: long small-branch titles wrap in both languages without shifting off the node');
 
   const testPackage='package:set:lernweg-tag-01';
-  for(const response of ['missing','hang']){
+  for(const response of ['missing','hang','malformed']){
     optionalGroupsResponse=response;
     const beforeRequests=requests.length, beforeClosed=optionalGroupsClosed;
     await ev(`sessionStorage.removeItem('a1-kurs-lernnetz-v4:all')`);
@@ -725,6 +828,8 @@ try {
     if(response==='hang'){
       for(let i=0;i<20&&optionalGroupsClosed<=beforeClosed;i++)await wait(100);
       assert.ok(optionalGroupsClosed>beforeClosed,'optional request did not time out and abort');
+    }
+    if(response!=='missing'){
       await click('#zoom-in');
       const savedView=()=>ev(`(()=>{const state=JSON.parse(sessionStorage.getItem('a1-kurs-lernnetz-v4:all')).views.themes;
         return {camera:state.frame.camera,page:state.frame.nodesPage,focus:state.frame.focus,
@@ -735,12 +840,12 @@ try {
       await queryResult(testPackage,testPackage);
       await eventually(`${$$('[data-v5-package-group]')}.length>0`,'next deliberate package visit did not retry optional data');
       assert.ok(requests.slice(retryFrom).some(url=>url.endsWith('/network-v4/groups.json')),'same package selection did not refetch the timed-out metadata');
-      assert.equal(await ev(`${graph}.dataset.packageSubtopic`),testScope,'optional metadata retry widened a contextual package');
+      if(response==='hang')assert.equal(await ev(`${graph}.dataset.packageSubtopic`),testScope,'optional metadata retry widened a contextual package');
       assert.deepEqual(await savedView(),unchanged,'optional metadata retry reset the camera or made a new history frame');
     }
   }
   optionalGroupsResponse='normal';
-  report('missing or hung optional metadata stays flat and retries on deliberate package return');
+  report('missing, hung or malformed optional metadata stays flat and retries on deliberate package return');
 
   await setWidth(390);
   await openV4('pilot');
@@ -834,7 +939,8 @@ try {
       const a=p[i],b=p[j],x=(a.x+b.x)/2,y=(a.y+b.y)/2;
       const d=Math.hypot(a.x-b.x,a.y-b.y);
       if(d>1&&d<2*Math.min(a.r,b.r)-1&&x>Math.max(0,s.left)+44&&x<Math.min(innerWidth,s.right)-44
-        &&y>Math.max(0,s.top)+5&&y<Math.min(innerHeight,s.bottom)-5)return {x,y};
+        &&y>Math.max(0,s.top)+5&&y<Math.min(innerHeight,s.bottom)-5&&
+        !p.some(c=>Math.hypot(c.x-x,c.y-y)<d/2-0.5))return {x,y};
     }
     return null;
   })()`;
@@ -1004,6 +1110,7 @@ try {
     }
   }
   report('ordinary Finder-41 remains open; active/paused exam blocks all projections without V4 data fetch');
+  }
   assert.deepEqual(errors,[],'uncaught browser exception(s)');
   console.log('Browser coverage: CDP emulated viewport & touch only; no physical device test.');
 } finally {
