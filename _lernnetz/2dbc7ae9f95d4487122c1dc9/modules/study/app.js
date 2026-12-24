@@ -22,7 +22,7 @@ import {chineseExerciseInstruction} from './exercise-instructions-zh.js';
 import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
-import {sequenceForTask} from './learning-sequence-navigation.js';
+import {isFullSequencePreview,sequenceForTask} from './learning-sequence-navigation.js';
 import {studySequenceControls} from './learning-sequence-study-ui.js';
 import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
 import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
@@ -81,7 +81,7 @@ function currentSequence(route,hash){
     else if(route.id===pilotId)taskId='zug-'+route.key;
     else taskId=catalogueTaskId(route.id,route.key);
   }
-  const valid=!!(requested&&taskId&&sequenceForTask(learningProgress.snapshot(),taskId,requested));
+  const valid=!!(requested&&taskId&&sequenceForTask(learningProgress.snapshot(),taskId,requested,{full:isFullSequencePreview(url.href)}));
   if(!valid){url.searchParams.delete('folge');history.replaceState(history.state,'',url);}
   return valid;
 }
@@ -162,7 +162,7 @@ function trackEntry(taskId,afterSave,topicId){
   box.setAttribute('role','status');
   box.append(label,notice);
   const snapshot=learningProgress.snapshot();
-  const sequence=studySequenceControls(taskId,{snapshot:learningProgress.snapshot,catalogue:catalogueById,screen,topicId});
+  const sequence=studySequenceControls(taskId,{snapshot:learningProgress.snapshot,catalogue:catalogueById,screen,topicId,loadEntry});
   const showStatus=result=>{
     const copy=taskProgressLabels[result];
     label.replaceChildren(...(copy?[dual('span',...copy)]:[]));
@@ -173,12 +173,13 @@ function trackEntry(taskId,afterSave,topicId){
   if(snapshot.warnings.includes('damaged'))notice.append(dual('p',
     'Ein Teil des gespeicherten Lernstands konnte nicht gelesen werden.','部分已保存的学习进度无法读取。'));
   const onResult=result=>{
+    if(!canOpenNetworkTarget(taskId))return;
     const saved=learningProgress.record(taskId,result);
     if(saved.ok){
       afterSave?.(result);
       showStatus(result);
       notice.replaceChildren();
-      sequence.refresh();
+      sequence.onSaved(result);
     }else{
       notice.replaceChildren(dual('p',
         'Der Lernstand konnte nicht gespeichert werden. Du kannst die Aufgabe weiter bearbeiten.',
@@ -248,18 +249,25 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   header.append(moduleLabel?link(...returnCopy,returnHref):link('Alle Themen','所有主题',returnHref));
   if(canOpenNetworkTarget(set))header.append(link('Kursinhalte im Lernnetz','学习网络课程目录','./faehigkeiten-baum.html#alle-kursinhalte'));
   if(numbers){setCurrentCourseNavigation(navigation,'start',false);header.append(dual('span',numbers.group.title[0],numbers.group.title[1],'hint'));}
-  header.append(dual('span',numbers?(numbers.index+1)+' / '+numbers.rows.length:(i+1)+' / '+entries.length,'进度','counter'));
+  const directoryPosition=dual('span',numbers?(numbers.index+1)+' / '+numbers.rows.length:(i+1)+' / '+entries.length,'进度','counter');
+  header.append(directoryPosition);
   view.append(header,h,panel);
   const {box,onResult,sequence}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
   panel.append(sequence.before);
   renderEntry(panel,e,screen,box,onResult,set);
+  sequence.watchFields(panel);
   panel.append(sequence.after);
   const controls=node('div',null,'controls');
   const position=numbers?numbers.index:i,total=numbers?numbers.rows.length:entries.length;
   const route=j=>courseModuleEntryHref(numbers?numbers.rows[j].href:'#'+area+'/'+set.id+'/'+entries[j].id,module);
   const prev=btn('Zurück','上一项',()=>{location.hash=route(position-1);});prev.disabled=position===0;
   const next=btn(...(position===total-1?returnCopy:['Weiter','下一项']),()=>{location.hash=position===total-1?returnHref:route(position+1);},'primary');
+  controls.dataset.studyOrdinaryActions='';
   controls.append(prev,next);view.append(controls);
+  sequence.watchSequenceContext((active, permitted)=>{
+    controls.hidden=active||!permitted;
+    directoryPosition.hidden=active||!permitted;
+  });
   appendExamReviewLinks(view,set,e);
   page.replaceChildren(view);if(move)focus(h);
 }
@@ -332,6 +340,13 @@ async function show(move=true){
     }
     return;
   }
+  // Ordinary routes may finish an await after an exam opened in another tab.
+  // Re-read the existing shield before drawing any asynchronously loaded task.
+  const ordinaryFrame=()=>{
+    if(n!==generation)return false;
+    if(examSignature(examAttempts.snapshot())!==seenExamState){void show(move);return false;}
+    return true;
+  };
   const sequenceContext=currentSequence(route,hash);
   if(route.page==='pruefungen'){
     renderCourseExams(page,{sets:catalogue.filter(isExamSet),examState,move});return;
@@ -368,9 +383,9 @@ async function show(move=true){
     if(key)page.replaceChildren(dual('p','Pilotschritt lädt …','正在加载试学步骤…'));
     try{
       const step=await loadPilotStep(key,loadEntry);
-      if(n===generation)renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
+      if(ordinaryFrame())renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
     }catch{
-      if(n===generation)page.replaceChildren(
+      if(ordinaryFrame())page.replaceChildren(
         dual('p','Der Pilotschritt konnte nicht geladen werden.','无法加载试学步骤。'),
         link('Zur Pilotübersicht','返回试学目录','#lernweg/'+pilotId),
         link('Zum Lernweg','返回学习路径','#lernweg'));
@@ -383,9 +398,9 @@ async function show(move=true){
     if(planned)page.replaceChildren(dual('p','Lernschritt lädt …','正在加载学习步骤…'));
     try{
       const step=await loadSkillStep(planned,loadEntry);
-      if(n===generation)renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
+      if(ordinaryFrame())renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
     }catch{
-      if(n===generation)page.replaceChildren(
+      if(ordinaryFrame())page.replaceChildren(
         dual('p','Der Lernschritt konnte nicht geladen werden.','无法加载学习步骤。'),
         link('Zum Fähigkeitenbaum','返回技能树',skillsRoute()),
         link('Gezielt üben','专项练习','#ueben'));
@@ -415,7 +430,7 @@ async function show(move=true){
     if(examSignature(examAttempts.snapshot())!==seenExamState){void show(move);return;}
     item(area,entry,entries,hash,move,numberIndex,sequenceContext);
     if(/\?modul=zahlen$/.test(hash)&&!numberIndex)page.append(dual('p','Zahlenauswahl nicht verfügbar.','数字练习暂不可用。','hint'),passiveRetry());
-  }catch{if(n===generation)page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),link('Alle Themen','所有主题','#'+area));}
+  }catch{if(ordinaryFrame())page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),link('Alle Themen','所有主题','#'+area));}
 }
 try {
   catalogue=validateCatalogue(await readJSON('inhalte/lernen/katalog.json'));

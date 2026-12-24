@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createV4Index} from '../modules/study/network-v4-data.js';
+import {prepareFullNetwork} from '../modules/study/network-v2-full-overlay.js';
+import {fullNetworkData as data} from '../modules/study/network-v2-full-data.js';
+import {packageInSubtopic} from '../modules/study/network-v4-presentation.js';
+import {grammarTopics} from '../verben/modules/v20-grammar-registry.js';
+import {markNetworkDeparture,networkReturnHref,carryNetworkOrigin} from '../modules/study/network-return-route.js';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const docs=Object.fromEntries(['overview','catalog','relations'].map(k=>[k,read('../inhalte/lernen/network-v4/'+k+'.json')]));
+const context={status:'none'};
+const originalNodes=[...docs.overview.nodes,...docs.catalog.nodes],originalEdges=[...docs.overview.edges,...docs.relations.edges];
+const edgesOf=(index,id)=>index.neighbors(id).flatMap(x=>x.edges);
+
+test('full opt-in metadata only augments permitted canonical original nodes and never changes progress or routes',()=>{
+ const old=createV4Index({...docs,context}),full=createV4Index({...docs,context,full:true,fullData:data});
+ let entries=0,packages=0,verbs=0;
+ for(const row of originalNodes){
+   const a=old.get(row.id),b=full.get(row.id);
+   if(!a){assert.equal(b,null,row.id);continue;}
+   assert.ok(b,row.id);assert.equal(b.id,a.id);assert.equal(b.href,a.href);assert.equal(b.kind,a.kind);assert.equal(b.progressId,a.progressId);
+   if(a.kind==='entry')entries++;if(a.kind==='package')packages++;if(a.id.startsWith('verb:'))verbs++;
+ }
+ assert.equal(entries,1709);assert.equal(packages,230);assert.equal(verbs,152);
+ assert.equal(data.grammarNodes.length,3);
+ for(const row of data.grammarNodes){assert.equal(old.get(row.id),null);assert.equal(full.get(row.id).href,'./verben/?grammatik='+row.id.slice(8));}
+ assert.equal(Object.keys(data.titleByAccess).length,518);assert.equal(Object.keys(data.themeByAccess).length,137);
+ for(const [id,t] of Object.entries(data.titleByAccess)){
+   assert.deepEqual(full.get(id).title,t,id);
+   assert.ok(full.search(id,{limit:5}).some(n=>n.id===id||n.searchEntrances?.some(x=>x.node.id===id)),id);
+ }
+ for(const [id,themes] of Object.entries(data.themeByAccess)){
+   const n=full.get(id);
+   for(const theme of themes)assert.ok(packageInSubtopic(full,'package:set:'+n.setId,theme)?.matchingIds.has(id),theme+' '+id);
+ }
+ assert.equal(old.get('grammar:ort-zeit').title[0],'Ort, Richtung und Zeit');
+ assert.equal(full.get('grammar:ort-zeit').title[0],'Präpositionen: Ort, Richtung, Zeit und Fälle');
+ assert.ok(full.search('Ort, Richtung und Zeit',{limit:5}).some(n=>n.id==='grammar:ort-zeit'));
+ assert.equal(full.search('ich mich mir',{limit:5})[0].id,'grammar:personalpronomen');
+ assert.equal(full.search('可分动词',{limit:5})[0].id,'grammar:trennbare-verben');
+ assert.ok(full.search('时态',{limit:5}).some(n=>n.id==='grammar:zeitformen'));
+ for(const n of originalNodes.filter(n=>n.id.startsWith('verb:')))for(const q of n.title)assert.ok(full.search(q,{limit:5}).some(m=>m.id===n.id),'verb exact search: '+n.id+' '+q);
+ for(const g of grammarTopics){const id='grammar:'+g.id;assert.ok(full.get(id),id);for(const q of full.get(id).title)assert.ok(full.search(q,{limit:5}).some(n=>n.id===id),'grammar exact search: '+id+' '+q);}
+});
+
+test('reviewed relations only expose exact optional endpoints, no hidden recommendation in full view, no new overview spaghettis',()=>{
+ const old=createV4Index({...docs,context}),full=createV4Index({...docs,context,full:true,fullData:data});
+ for(const row of data.edgeUpdates){
+   assert.ok(edgesOf(old,row.a).some(e=>e.id===row.id),row.id);
+   const e=edgesOf(full,row.a).find(e=>e.id===row.id);assert.ok(e,row.id);assert.equal(e.b,row.b);assert.deepEqual(e.reason,row.reason);
+   if(e.fullType==='also-at')assert.equal(full.get(e.a).progressId,full.get(e.b).progressId);
+ }
+ for(const row of data.edgeExclusions){assert.ok(edgesOf(old,row.a).some(e=>e.id===row.id),row.id);assert.ok(!edgesOf(full,row.a).some(e=>e.id===row.id),row.id);}
+ for(const row of data.newEdges){
+   assert.ok(!edgesOf(old,row.a).some(e=>e.id===row.id),row.id);
+   const e=edgesOf(full,row.a).find(e=>e.id===row.id);assert.ok(e,row.id);
+   assert.equal(e.localOnly,true);assert.ok(e.evidenceIds.length);assert.ok(e.evidenceIds.every(id=>full.get(id)));
+   assert.ok(!full.projection('themes').edges.some(x=>x.id===e.id));assert.ok(!full.projection('steps').edges.some(x=>x.id===e.id));
+ }
+ for(const r of data.optionalReturns){assert.ok(full.get(r.from)&&full.get(r.to));if(r.type==='stage5')assert.equal(full.get(r.to).status,'reviewed-stage5-nonformal-reference');}
+ assert.equal(data.optionalReturns.length,19);
+});
+
+test('blocked/partial/invalid source metadata does not revive hidden data or forge membership',()=>{
+ const blocked=createV4Index({...docs,full:true,fullData:data,context:{status:'active'}});assert.equal(blocked.get('grammar:personalpronomen'),null);assert.deepEqual(blocked.search('abfahren'),[]);
+ const partial=createV4Index({overview:docs.overview,context,full:true,fullData:data});assert.equal(partial.get('grammar:personalpronomen'),null);
+ const bad=prepareFullNetwork({...docs,data:{...data,sourceCommit:'bad'}});assert.equal(bad.active,false);assert.equal(bad.titles.size,0);
+ const fake=prepareFullNetwork({...docs,data:{...data,titleByAccess:{...data.titleByAccess,'not-an-entry':['Bad','坏']},themeByAccess:{'not-an-entry':['sub:lernen:language-course']},grammarNodes:[...data.grammarNodes,{id:'grammar:invented',title:['Bad','坏']}],newEdges:[...data.newEdges,{id:'v2full:fake',a:'not-real',b:'verb:abfahren',kind:'v4-full-crosslink',direction:'forward',reason:['Bad','坏'],evidenceIds:['verb:abfahren'],fullType:'optional'}]}});
+ assert.ok(!fake.titles.has('not-an-entry'));assert.ok(!fake.nodes.some(n=>n.id==='grammar:invented'));assert.ok(!fake.edges.some(e=>e.id==='v2full:fake'));
+ assert.ok(!JSON.stringify(data).includes('source_context'));
+});
+
+test('full opt-in marker and chosen A/B survive exact course route return, old pilot stays separate',()=>{
+ const from='https://example.test/kurs/faehigkeiten-baum.html?netz-v4=all&netz-gruppen=v2-voll&netz-gesten=b';
+ const target=markNetworkDeparture('./#ueben/a/b',from,'all');
+ const next=carryNetworkOrigin('./?folge=example#lernweg/test',target);
+ for(const href of [target,next,networkReturnHref('./faehigkeiten-baum.html',next)]){const u=new URL(href);assert.equal(u.searchParams.get('netz-gruppen'),'v2-voll');assert.equal(u.searchParams.get('netz-gesten'),'b');}
+ assert.equal(new URL(markNetworkDeparture('./#ueben/a/b',from.replace('v2-voll','v2'),'all')).searchParams.get('netz-gruppen'),'v2');
+});
+
+test('A12b only exact canonical source access pairs share one row; different same-title tasks remain distinct',()=>{
+ const old=createV4Index({...docs,context}),full=createV4Index({...docs,context,full:true,fullData:data});
+ for(const [q,a,b] of [['anprobieren','module-kleidung/kleidung-word-2','einkaufen-anprobe'],['das Brötchen','module-lebensmittel/lebensmittel-word-2','einkaufen-broetchen']]){
+   assert.ok(old.search(q,{limit:40}).some(n=>n.id===a));assert.ok(old.search(q,{limit:40}).some(n=>n.id===b));
+   const rows=full.search(q,{limit:40});const row=rows.find(n=>n.searchEntrances?.some(e=>e.node.id===a));
+   assert.ok(row);assert.equal(row.id,a);assert.deepEqual(new Set(row.searchEntrances.map(e=>e.node.id)),new Set([a,b]));
+   assert.equal(rows.filter(n=>n.progressId===a).length,1);assert.equal(full.search(q,{mode:'steps',limit:40}).find(n=>n.progressId===a).id,b);
+   assert.equal(full.search(b,{limit:10})[0].id,b);
+ }
+ assert.ok(full.search('anprobieren',{limit:40}).some(n=>n.progressId!=='module-kleidung/kleidung-word-2'&&n.title[0].includes('anprobieren')));
+});

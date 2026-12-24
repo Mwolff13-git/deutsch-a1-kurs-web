@@ -1,5 +1,4 @@
-import {canUseNetwork} from './exam-network-policy.js';
-const allowed=()=>canUseNetwork()&&!document.body.hasAttribute('data-exam-blocked');
+import {canDisplayNetwork as allowed} from './exam-network-policy.js';
 export const startup=(async()=>{
  if(!allowed())return;
  const preview=new URL(location.href).searchParams.get('netz-v4');

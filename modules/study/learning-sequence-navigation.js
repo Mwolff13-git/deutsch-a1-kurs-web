@@ -5,6 +5,7 @@ import {idOK} from './model.js';
 import {pilotRoute, pilotSteps} from './rail-pilot-data.js?v=skills-site3';
 import {skillsRoute, skillPaths} from './skill-tree-data.js?v=netz11';
 import {directEntryHref} from './skill-network-catalog-model.js?v=netz14';
+import {sequenceResultRules} from './learning-sequence-result-rules.js';
 
 const taskRoutes = new Map([
   ...skillPaths.flatMap(path => path.steps.map(step => [step.id, {
@@ -39,31 +40,88 @@ export function sequenceTaskHref(href, skillId) {
   return './?folge=' + skillId + href.slice(2);
 }
 
-export function sequenceForTask(snapshot, targetId, requestedSkillId) {
+const fullPreviewParam = 'netz-gruppen';
+const fullPreviewValue = 'v2-voll';
+
+export function isFullSequencePreview(current = globalThis.location?.href) {
+  try { return new URL(current).searchParams.get(fullPreviewParam) === fullPreviewValue; }
+  catch { return false; }
+}
+
+// Direct private task entries need not have a map-return marker. The scope
+// remains explicit on local task/ability links, never on outside URLs.
+export function carryFullSequencePreview(href, current = globalThis.location?.href) {
+  if (!isFullSequencePreview(current)) return href;
+  try {
+    const base = new URL('./', current);
+    const to = new URL(href, current);
+    if (!/^https?:$/.test(base.protocol) || to.origin !== base.origin) return href;
+    const task = [base.pathname, base.pathname + 'index.html'].includes(to.pathname) &&
+      /^#(?:lernweg|ueben)\//u.test(to.hash);
+    const map = to.pathname === base.pathname + 'faehigkeiten-baum.html' &&
+      to.hash.startsWith('#faehigkeiten');
+    if (!task && !map) return href;
+    to.searchParams.set(fullPreviewParam, fullPreviewValue);
+    if (map && !to.searchParams.has('netz-v4')) to.searchParams.set('netz-v4', 'all');
+    return to.href;
+  } catch { return href; }
+}
+
+export function matchesAbilitySequence(sequence) {
+  const ability = capabilityById.get(sequence?.skillId);
+  return !!ability && Array.isArray(sequence.taskIds) && sequence.taskIds.length === ability.steps.length &&
+    ability.steps.every((step, i) => canonicalTaskId(sequence.taskIds[i]) === canonicalTaskId(step.targetId));
+}
+
+function sequencesForTask(snapshot, targetId, requestedSkillId, full) {
   const task = canonicalTaskId(targetId);
-  if (!task || !canOpenNetworkTarget(targetId)) return null;
+  if (!task || !canOpenNetworkTarget(targetId)) return [];
   const sequences = snapshot.sequences ?? [snapshot.activeSequence].filter(Boolean);
-  return sequences.find(sequence => {
-    const ability = capabilityById.get(sequence.skillId);
-    if (!ability || (requestedSkillId && requestedSkillId !== sequence.skillId)) return false;
+  return sequences.filter(sequence => {
+    const ability = capabilityById.get(sequence?.skillId);
+    if (!ability || (requestedSkillId && requestedSkillId !== sequence.skillId) ||
+        (full && !matchesAbilitySequence(sequence))) return false;
     return sequence.taskIds.some(id => canonicalTaskId(id) === task) &&
       ability.steps.some(step => canonicalTaskId(step.targetId) === task);
-  }) ?? null;
+  });
 }
 
-export function sequenceStepDone(snapshot, sequence, targetId) {
+export function sequenceForTask(snapshot, targetId, requestedSkillId, {full = false} = {}) {
+  if (full && !requestedSkillId) return null;
+  return sequencesForTask(snapshot, targetId, requestedSkillId, full)[0] ?? null;
+}
+
+export function sequenceChoicesForTask(snapshot, taskId, catalogue) {
+  const choices = sequencesForTask(snapshot, taskId, null, true);
+  if (choices.length < 2) return [];
+  const href = capabilityTarget(taskId, null, catalogue);
+  if (!href) return [];
+  return choices.map(({skillId}) => ({
+    id: skillId, title: capabilityById.get(skillId).title, href: sequenceTaskHref(href, skillId),
+  }));
+}
+
+export function requiredSequenceResult(targetId) {
+  const canonical = canonicalTaskId(targetId);
+  return canonical && Object.hasOwn(sequenceResultRules, canonical) ? sequenceResultRules[canonical] : null;
+}
+
+export function sequenceStepDone(snapshot, sequence, targetId, {full = false} = {}) {
   const record = snapshot.records.get(canonicalTaskId(targetId));
+  const required = full && requiredSequenceResult(targetId);
   return record?.at != null && record.at >= sequence.startedAt &&
-    ['correct', 'reviewed', 'learned'].includes(record.result);
+    (full ? resultMatches(required, record.result) : ['correct', 'reviewed', 'learned'].includes(record.result));
 }
 
-export function sequenceNextStep(snapshot, sequence) {
+const resultMatches = (required, result) => required !== null && required === result;
+
+export function sequenceNextStep(snapshot, sequence, options) {
   const ability = capabilityById.get(sequence.skillId);
-  return ability?.steps.find(step => !sequenceStepDone(snapshot, sequence, step.targetId));
+  return ability?.steps.find(step => !sequenceStepDone(snapshot, sequence, step.targetId, options));
 }
 
-export function studySequenceNavigation(snapshot, taskId, requestedSkillId, catalogue) {
-  const sequence = sequenceForTask(snapshot, taskId, requestedSkillId);
+export function studySequenceNavigation(snapshot, taskId, requestedSkillId, catalogue, options) {
+  const sequence = sequenceForTask(snapshot, taskId, requestedSkillId, options);
   if (!sequence) return null;
   const ability = capabilityById.get(sequence.skillId);
   const canonical = canonicalTaskId(taskId);
@@ -71,8 +129,8 @@ export function studySequenceNavigation(snapshot, taskId, requestedSkillId, cata
   const overview = './faehigkeiten-baum.html' + capabilityHref(ability.id, 'folge');
   const step = ability.steps[index];
   let continuation = null;
-  if (requestedSkillId && sequenceStepDone(snapshot, sequence, taskId)) {
-    const next = sequenceNextStep(snapshot, sequence);
+  if (requestedSkillId && sequenceStepDone(snapshot, sequence, taskId, options)) {
+    const next = sequenceNextStep(snapshot, sequence, options);
     const href = next && capabilityTarget(next.targetId, null, catalogue);
     continuation = next ? {
       href: href ? sequenceTaskHref(href, ability.id) : overview,

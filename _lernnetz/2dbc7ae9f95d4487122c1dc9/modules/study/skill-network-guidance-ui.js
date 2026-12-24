@@ -1,5 +1,6 @@
 import {readJSON} from './assets.js';
-import {canUseNetwork} from './exam-network-policy.js';
+import {canDisplayNetwork,canDisplayNetworkTarget} from './exam-network-policy.js';
+import {watchExamState} from './exam-attempts.js';
 import {validateCatalogue} from './model.js';
 import {recommendNext,guidanceCandidates,guidanceTitle,entryQuestions,evaluateEntry} from './skill-network-guidance.js';
 
@@ -7,11 +8,15 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
  const next=document.querySelector('#next-skill-content');
  let catalogue,courseRows,loadingCatalogue,loadingRows,index;
  const routeLink=(parent,node,href)=>{
+   if(!canDisplayNetworkTarget({...node,href}))return null;
    const a=bilingual(parent,'a',guidanceTitle(node));
-   a.href=href;a.className='open-step';return a;
+   a.href=href;a.className='open-step';
+   const check=event=>{if(!canDisplayNetworkTarget({...node,href:a.href}))event.preventDefault();};
+   for(const event of ['click','auxclick','contextmenu'])a.addEventListener(event,check);
+   return a;
  };
  function refresh(){
-   if(!canUseNetwork()){
+   if(!canDisplayNetwork()){
      next.replaceChildren();
      return;
    }
@@ -21,6 +26,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
      (record.dueAt!==null||record.result==='attempted')&&record.taskId.includes('/')&&!index.canonical.has(record.taskId));
    if(!loadingCatalogue&&(unknown||snapshot.sequences.length||snapshot.preferredSkill||snapshot.lastPracticed)){
      loadingCatalogue=readJSON('inhalte/lernen/katalog.json').then(validateCatalogue).then(items=>{
+       if(!canDisplayNetwork())return;
        catalogue=new Map(items.map(item=>[item.id,item]));
        index=null;
        refresh();
@@ -28,7 +34,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
    }
    if(catalogue&&unknown&&!loadingRows){
      loadingRows=loadCourseRows().then(items=>{
-       if(!items){loadingRows=null;return;}
+       if(!items||!canDisplayNetwork()){loadingRows=null;return;}
        courseRows=items;
        index=null;
        refresh();
@@ -62,6 +68,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
  form.addEventListener('change',()=>result.replaceChildren());
  form.addEventListener('submit',event=>{
    event.preventDefault();
+   if(!canDisplayNetwork())return;
    const formData=new FormData(form), answers={};
    for(const q of entryQuestions){const value=formData.get(q.id);if(value!==null)answers[q.id]=Number(value);}
    const advice=evaluateEntry(answers,network.nodes);
@@ -75,6 +82,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
    refresh();
    result.focus();
  });
+ watchExamState(()=>{if(!canDisplayNetwork()){entry.open=false;result.replaceChildren();next.replaceChildren();}});
  refresh();
  return refresh;
 }

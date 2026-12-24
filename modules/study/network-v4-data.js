@@ -1,5 +1,6 @@
 import {canUseNetwork,isExamCourseRoute,isExamSet} from './exam-network-policy.js';
 import {reviewedV4EntryTitle} from './network-v4-reviewed-titles.js';
+import {prepareFullNetwork} from './network-v2-full-overlay.js';
 
 const ROOT='a1-root';
 const retention='ret:v4-catalog';
@@ -30,22 +31,24 @@ const hasVerifiedBonnSource=n=>n?.progressId===BONN_ENTRY&&
  n?.setId==='extra-m06-l03-train-timetable'&&n?.entryId==='extra-m06-l03-train-timetable-3';
 
 /** Read-only projection over allowlisted, separately loaded metadata. Never accepts a raw exercise set. */
-export function createV4Index({overview,catalog,relations,context}={}) {
+export function createV4Index({overview,catalog,relations,context,full=false,fullData=null}={}) {
  const sourceCommit=overview?.sourceCommit;
  if(overview?.schema!=='lernnetz-v4-overview/v1'||!sourceCommit||!Array.isArray(overview.nodes))throw Error('Invalid V4 overview');
  for(const [doc,name,field] of [[catalog,'catalog','nodes'],[relations,'relations','edges']]){
   if(doc!=null&&(doc.schema!=='lernnetz-v4-'+name+'/v1'||doc.sourceCommit!==sourceCommit||!Array.isArray(doc[field])))throw Error('Mismatched V4 '+name);
  }
- const nodes=new Map(), edges=new Map(), adjacency=new Map(), descendants=new Map();
+ const expanded=full?prepareFullNetwork({overview,catalog,relations,data:fullData}):null;
+ const nodes=new Map(), edges=new Map(), adjacency=new Map(), descendants=new Map(),originalTitles=new Map();
  const pilotThemes=new Set(overview.pilotThemeIds??[]);
  const knownThemes=new Set(overview.nodes.filter(n=>n?.kind==='theme').map(n=>n.id));
  const add=(map,key,value)=>{let list=map.get(key);if(!list)map.set(key,list=[]);list.push(value);};
- for(const row of [...overview.nodes,...(catalog?.nodes??[])]){
+ for(const row of expanded?.nodes??[...overview.nodes,...(catalog?.nodes??[])]){
   if(!row||typeof row.id!=='string'||!row.id||typeof row.kind!=='string'||!Array.isArray(row.title)||row.title.length!==2||row.title.some(x=>typeof x!=='string'))throw Error('Invalid V4 node');
   if(protectedId(row.id)||isExamSet(row.setId)||isExamCourseRoute(row.href)||row.exam||row.review)continue;
   if(!allowedRoute(row.href)||nodes.has(row.id))throw Error('Invalid or duplicate V4 node: '+row.id);
   const {id,kind,href,stage,subrank,order,status,progressId,setId,entryId,themeIds,layoutThemeIds,layoutAffinity}=row;
-  const title=reviewedV4EntryTitle(row);
+  const original=reviewedV4EntryTitle(row),title=expanded?.titles.get(row.id)??original;
+  if(title!==original)originalTitles.set(row.id,original);
   const optional={stage,subrank,order,status,progressId,setId,entryId};
   if(layoutThemeIds!=null||layoutAffinity!=null){
    const items=Object.entries(layoutAffinity??{}),own=new Set(themeIds??[]);
@@ -55,18 +58,18 @@ export function createV4Index({overview,catalog,relations,context}={}) {
   nodes.set(id,Object.freeze({id,kind,title:Object.freeze([...title]),href:href??null,themeIds:Object.freeze([...new Set(themeIds??[])]),...Object.fromEntries(Object.entries(optional).filter(([,v])=>v!==undefined))}));
  }
  if(!nodes.has(ROOT))throw Error('Missing V4 root');
- for(const row of [...(overview.edges??[]),...(relations?.edges??[])]){
+ for(const row of expanded?.edges??[...(overview.edges??[]),...(relations?.edges??[])]){
   if(!row||typeof row.id!=='string'||typeof row.kind!=='string')throw Error('Invalid V4 edge');
   if(row.exam||row.review||!nodes.has(row.a)||!nodes.has(row.b))continue;
   if(edges.has(row.id))throw Error('Duplicate V4 edge: '+row.id);
-  const {id,a,b,kind,direction,reason,source,status,pilotOnly,primary,layer,supportCount,weight}=row;
+  const {id,a,b,kind,direction,reason,source,status,pilotOnly,primary,layer,supportCount,weight,fullType,evidenceIds,targetId,localOnly}=row;
   if(kind==='v4-shared-context'&&(!Number.isInteger(supportCount)||supportCount<1||!Number.isFinite(weight)||weight<=0||!Array.isArray(source)||source.length!==supportCount||nodes.get(a).kind!=='subtopic'||nodes.get(b).kind!=='subtopic'))throw Error('Invalid V4 shared context: '+id);
-  const edge=Object.freeze({id,a,b,kind,direction,status,...(layer?{layer}:{}),...(kind==='v4-shared-context'?{supportCount,weight}:{}),...(reason?{reason:Object.freeze([...reason])}:{}),...(source?{source}:{}),...(pilotOnly?{pilotOnly:true}:{}),...(primary?{primary}: {})});
+  const edge=Object.freeze({id,a,b,kind,direction,status,...(layer?{layer}:{}),...(kind==='v4-shared-context'?{supportCount,weight}:{}),...(reason?{reason:Object.freeze([...reason])}:{}),...(source?{source}:{}),...(pilotOnly?{pilotOnly:true}:{}),...(primary?{primary}: {}),...(fullType?{fullType}:{}),...(Array.isArray(evidenceIds)?{evidenceIds:Object.freeze([...evidenceIds])}:{}),...(targetId?{targetId}:{}),...(localOnly?{localOnly:true}:{})});
   edges.set(id,edge);add(adjacency,a,edge);if(b!==a)add(adjacency,b,edge);
   if(kind==='v4-membership'||kind==='v4-containment'||kind==='v4-retention'||kind==='v4-theme'||kind==='v4-context-package')add(descendants,a,edge);
  }
  const allowed=()=>canUseNetwork(typeof context==='function'?context():context);
- const edgeVisible=(edge,pilot)=>!edge.pilotOnly||pilot===true;
+ const edgeVisible=(edge,pilot)=>(!edge.pilotOnly||pilot===true)&&!expanded?.hidden.has(edge.id);
  const ownedSubtopics=(themeId,{pilot=false}={})=>{
   if(!allowed()||nodes.get(themeId)?.kind!=='theme'||(pilot&&!pilotThemes.has(themeId)))return [];
   return [...new Set((descendants.get(themeId)??[]).filter(e=>e.kind==='v4-membership'&&edgeVisible(e,pilot)).map(e=>e.b))]
@@ -86,9 +89,36 @@ export function createV4Index({overview,catalog,relations,context}={}) {
    bonnStep.kind==='skill'&&bonnStep.href==='#lernweg/pilot-zug/abfahrt-lesen'&&
    bonnEntry.kind==='entry'&&bonnEntry.href==='#ueben/'+BONN_ENTRY;
  const isBonn=n=>verifiedBonn&&(n.id===BONN_STEP||n.id===BONN_ENTRY);
+ // Full search combines only proven alternative access routes to the exact
+ // canonical source entry, never equal display titles from different tasks.
+ const shared=new Map(),sharedById=new Map();
+ if(expanded?.active){
+   for(const n of nodes.values()){
+     const source=n.setId&&n.entryId?n.setId+'/'+n.entryId:null;
+     const canonical=source&&nodes.get(source);
+     const validRoute=n.kind==='entry'?n.id===source&&n.href==='#ueben/'+source||n.id===source&&n.href==='#lernweg/'+source:
+       n.kind==='skill'&&n.href?.startsWith('#lernweg/');
+     if(!validRoute||!canonical||canonical.kind!=='entry'||canonical.setId!==n.setId||canonical.entryId!==n.entryId||
+       n.progressId!==source||canonical.progressId!==source)continue;
+     add(shared,source,n);
+   }
+   for(const [key,rows] of shared){
+     if(rows.length<2)continue;
+     rows.sort(sortNodes);
+     for(const n of rows)sharedById.set(n.id,key);
+   }
+ }
+ const entranceOf=n=>{
+   if(n.kind==='entry'){
+     const pkg=nodes.get('package:set:'+n.setId),t=pkg?.title??n.title;
+     return {mode:'themes',node:n,label:['Themen · '+t[0],'主题 · '+t[1]]};
+   }
+   const parts=n.href?.split('/')??[], family=parts[1]==='faehigkeiten'?parts[2]:parts[1],label=nodes.get(family)?.title??(family==='pilot-zug'?['Zugpilot','火车试学']:n.title);
+   return {mode:'steps',node:n,label:['Lernschritte'+(n.stage?' · Stufe '+n.stage:'')+' · '+label[0],'学习步骤'+(n.stage?' · 第 '+n.stage+' 级':'')+' · '+label[1]]};
+ };
  const searchable=[...nodes.values()].filter(n=>n.kind!=='retention').sort(sortNodes);
  const searchText=new Map(searchable.map(n=>{
-  const labels=[...n.title,n.id,...(isBonn(n)?bonnAliases:n.id==='verb:abfahren'&&n.href==='./verben/?verb=abfahren'?['出发']:[])];
+  const labels=[...n.title,...(originalTitles.get(n.id)??[]),...(expanded?.aliases.get(n.id)??[]),n.id,...(isBonn(n)?bonnAliases:n.id==='verb:abfahren'&&n.href==='./verben/?verb=abfahren'?['出发']:[])];
   return [n.id,{fields:labels.map(searchForms),combined:searchForms(labels.join(' '))}];
  }));
  function projection(mode,{pilot=false,focusId}={}){
@@ -112,7 +142,7 @@ export function createV4Index({overview,catalog,relations,context}={}) {
     }else if(node.kind==='skill'||node.kind==='navigation'||node.kind==='entry'&&node.stage===5)ids.add(node.id);
    }
   }
-  return {mode,rootId:focusId??ROOT,nodes:[...ids].map(id=>nodes.get(id)).sort(sortNodes),edges:[...edges.values()].filter(e=>edgeVisible(e,pilot)&&ids.has(e.a)&&ids.has(e.b))};
+  return {mode,rootId:focusId??ROOT,nodes:[...ids].map(id=>nodes.get(id)).sort(sortNodes),edges:[...edges.values()].filter(e=>edgeVisible(e,pilot)&&(!e.localOnly||focusId!=null)&&ids.has(e.a)&&ids.has(e.b))};
  }
  return Object.freeze({
   get(id){return allowed()?nodes.get(id)??null:null;},
@@ -141,9 +171,24 @@ export function createV4Index({overview,catalog,relations,context}={}) {
     const prefix=!exact&&fields.some(field=>compareForms(field,full,starts));
     ranks[exact?0:prefix?1:2].push(node);
    }
-   const results=[];let seenBonn=false;
+   const results=[],seenShared=new Set();let seenBonn=false;
    for(const node of ranks.flat()){
-    if(!isBonn(node)){results.push(node);continue;}
+    if(!isBonn(node)){
+      const key=sharedById.get(node.id);
+      if(!key){results.push(node);continue;}
+      if(seenShared.has(key))continue;
+      seenShared.add(key);
+      const alternatives=shared.get(key);
+      const exact=alternatives.find(n=>compareForms(searchForms(n.id),full,equals));
+      const primary=exact??alternatives.find(n=>mode==='steps'?n.kind==='skill':n.kind==='entry')??node;
+      const list=alternatives.map(entranceOf),counts=[new Map(),new Map()],seen=[new Map(),new Map()];
+      for(const choice of list)choice.label.forEach((v,i)=>counts[i].set(v,(counts[i].get(v)||0)+1));
+      const entrances=list.map(choice=>Object.freeze({...choice,label:Object.freeze(choice.label.map((v,i)=>{
+        if(counts[i].get(v)===1)return v;const ordinal=(seen[i].get(v)||0)+1;seen[i].set(v,ordinal);return v+' ('+ordinal+')';
+      }))}));
+      results.push(Object.freeze({...primary,searchTitle:primary.title,searchEntrances:Object.freeze(entrances)}));
+      continue;
+    }
     if(seenBonn)continue;
     seenBonn=true;
     // Direct ID searches keep the requested ID; natural-language searches
