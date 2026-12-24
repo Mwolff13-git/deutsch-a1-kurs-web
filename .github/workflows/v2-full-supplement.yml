@@ -1,20 +1,29 @@
-name: Lernnetze V2 Eingabe und Suche
+name: Lernnetze V2 finale gezielte Verbindungskontrolle
 on:
   push:
     branches: ['dot/lernnetze-v2-voll-supplement-20261225']
 permissions:
   contents: read
 jobs:
-  search-ime:
+  filter-and-cold:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - name: Actual browser search and composition
+      - name: Actual cold relation and empty filter
         run: |
-          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
-          node tools/build-lernnetz-release.mjs --pages-root
           export EDGE_PATH=$(command -v google-chrome)
-          node tests/study-browser-v2-search-acceptance.mjs .
+          node tests/study-browser-v2-full-relations.mjs .
+  stage5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual voluntary stage 5 routes
+        run: |
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-relations-all.mjs . --family=stage5

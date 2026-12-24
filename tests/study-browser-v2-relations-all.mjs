@@ -156,15 +156,44 @@ try{
   throw Error('Exact source edge absent: '+row.id+' '+JSON.stringify(attempted));
  }
  async function openPicker(row){
-   if(!await ev(`${$(picker)}?.open`))await click(picker+' summary');
-   await eventually(`${isVisible(select)}&&(${hasEdge(row.id)})`,'Source edge not in visible picker '+row.id);
-   await ev(`${$(select)}.value=${Q(row.id)};${$(select)}.dispatchEvent(new Event('change',{bubbles:true}));${$(explain)}.focus()`);
-   assert.equal(await ev(`${$(select)}.value`),row.id,'Wrong picker source selection');
-   assert.equal(await ev('document.activeElement==='+$(explain)),true);
-   await ev(`window.__relationNativeClick=null;${$(explain)}.addEventListener('click',e=>{window.__relationNativeClick={trusted:e.isTrusted,detail:e.detail};},{once:true});`);
+   const state=`(()=>{const s=${$(select)},b=${$(explain)};return {
+     active:document.activeElement?.outerHTML?.slice(0,250),selected:s?.value,disabled:b?.disabled,
+     pickerOpen:${$(picker)}?.open,transition:${g}?.hasAttribute('data-v4-focus-transition')};})()`;
+   // The initial deep catalog hydration, camera transition and font frame
+   // may replace the picker. Select/focus only once the *same connected*
+   // controls and their actual selection survive two animation frames and
+   // a short idle interval. No explanation is triggered during retries.
+   const until=Date.now()+6000;let stable=false;
+   while(Date.now()<until&&!stable){
+     if(!await ev(`${$(picker)}?.open`))await click(picker+' summary');
+     await eventually(`${isVisible(select)}&&(${hasEdge(row.id)})&&!${g}.hasAttribute('data-v4-focus-transition')`,'Source edge not in stable visible picker '+row.id);
+     stable=await ev(`new Promise(resolve=>{
+       const s=${$(select)},b=${$(explain)};
+       s.value=${Q(row.id)};s.dispatchEvent(new Event('change',{bubbles:true}));b.focus();
+       const unchanged=()=>s.isConnected&&b.isConnected&&s===${$(select)}&&b===${$(explain)}&&
+         s.value===${Q(row.id)}&&!b.disabled&&document.activeElement===b&&!${g}.hasAttribute('data-v4-focus-transition');
+       requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>resolve(unchanged()),150)));
+     })`);
+   }
+   assert.ok(stable,'Picker failed to settle '+JSON.stringify(await ev(state)));
+   // Record at the document capture phase, before the application's handler
+   // can remove its old button while rendering the explanation. Require the
+   // real current control, source ID, a trusted event and keyboard detail=0.
+   await ev(`(()=>{
+     window.__relationNativeAbort?.abort();window.__relationNativeClick=null;
+     window.__relationNativeAbort=new AbortController();
+     document.addEventListener('click',event=>{
+       const b=event.target.closest?.('[data-v4-edge-open]');
+       if(b&&b===${$(explain)})window.__relationNativeClick={trusted:event.isTrusted,detail:event.detail,id:${$(select)}?.value};
+     },{capture:true,signal:window.__relationNativeAbort.signal});
+   })()`);
    await key('Enter',13);
-   assert.deepEqual(await ev('window.__relationNativeClick'),{trusted:true,detail:0},'Native Enter did not activate focused explanation control');
+   let observed;
+   try{observed=await eventually('window.__relationNativeClick','Awaited native trusted Enter click',2000);}
+   catch(error){throw Error(error.message+' '+JSON.stringify(await ev(state)));}
+   assert.deepEqual(observed,{trusted:true,detail:0,id:row.id},'Native Enter did not activate the exact focused explanation control');
    await eventually(`!${note}.hidden&&document.activeElement===${note}.querySelector('h3')`,'Keyboard open did not focus exact explanation '+row.id);
+   await ev('window.__relationNativeAbort.abort()');
  }
  function expectedUrl(node){return new URL(node.href,home);}
  function assertURL(actual,node,scoped=true){
