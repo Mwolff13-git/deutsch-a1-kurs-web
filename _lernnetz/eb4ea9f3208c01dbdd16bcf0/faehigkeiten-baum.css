@@ -72,6 +72,10 @@ svg:active{cursor:grabbing}
 #search-results{list-style:none;padding:0;display:grid;gap:.35rem}
 #search-results button{display:block;width:100%;text-align:start}
 #search-results small{display:block;color:var(--muted)}
+#search-results .v4-search-question{margin:.2rem 0}
+#search-results .v4-search-entrances{display:flex;flex-wrap:wrap;gap:.15rem .5rem}
+#search-results .v4-search-entrances a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .55rem}
+
 #cross-filter{display:flex;gap:.55rem;align-items:center;min-height:44px;margin-bottom:.45rem;width:fit-content}
 #cross-filter input{width:1.2rem;height:1.2rem;accent-color:var(--accent)}
 .progress-legend{display:flex;gap:.2rem .9rem;flex-wrap:wrap;font-size:.875rem;margin:0 0 .6rem}
@@ -504,11 +508,11 @@ svg:active{cursor:grabbing}
 .course-map-name-panel p span{display:block}
 .course-map-name-panel p [lang="zh-Hans"]{color:var(--muted);font-weight:500}
 #graph[data-network-v4]>svg{height:clamp(24rem,104vw,37rem);touch-action:none;user-select:none;display:block}
-#graph[data-network-v4] .v4-map-toolbar{display:flex;align-items:center;gap:.35rem .65rem;flex-wrap:wrap;padding:.4rem .5rem .2rem}
+#graph[data-network-v4] .v4-map-toolbar{display:flex;align-items:center;gap:.2rem .65rem;flex-wrap:wrap;padding:.2rem .5rem .15rem}
 #graph[data-network-v4] .v4-modes{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
 #graph[data-network-v4] .v4-modes button{min-height:44px;padding:.25rem .55rem;font-size:.83rem}
-#graph[data-network-v4] .v4-map-toolbar>.zoom{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .55rem;min-width:0;padding:0}
-#graph[data-network-v4] .graph-zoom-level{width:auto;min-height:0;padding:.16rem 0;line-height:1.25}
+#graph[data-network-v4] .v4-map-toolbar>.zoom{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .55rem;min-width:0;padding:0}
+#graph[data-network-v4] .graph-zoom-level{width:auto;min-height:0;padding:.1rem 0;line-height:1.25}
 #graph[data-network-v4] .v4-map-toolbar .zh,#graph[data-network-v4] .v4-map-info .zh{display:inline}
 #graph[data-network-v4] .v4-map-counts{display:grid;gap:.15rem}
 #graph[data-network-v4] .v4-map-counts:empty{display:none}
@@ -584,3 +588,61 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] .step-lane-legend p{margin:0 0 .25rem}
 #graph[data-network-v4] .step-lane-legend ul{display:flex;flex-wrap:wrap;gap:.15rem .8rem;margin:0;padding:0;list-style:none}
 #graph[data-network-v4] .step-lane-legend .zh{display:inline}
+
+/* Back and search stay on the same compact row as the view switches. */
+#graph[data-network-v4] .v4-modes :is([data-v2-map-back],[data-v2-map-search]){min-width:44px;padding:.1rem;font-size:1.3rem;line-height:1}
+#graph[data-network-v4] .v4-modes [data-v2-map-search]{font-size:0;position:relative}
+#graph[data-network-v4] .v4-modes [data-v2-map-search]::before{content:"";position:absolute;top:12px;left:12px;width:13px;height:13px;border:2px solid currentColor;border-radius:50%}
+#graph[data-network-v4] .v4-modes [data-v2-map-search]::after{content:"";position:absolute;top:27px;left:27px;width:9px;height:2px;background:currentColor;transform:rotate(45deg);transform-origin:left}
+@media(max-width:430px){
+ #graph[data-network-v4] .v4-modes{display:grid;grid-template-columns:minmax(0,auto) minmax(0,auto) 44px 44px;gap:.25rem;width:100%}
+ #graph[data-network-v4] .v4-modes button{padding:.2rem .35rem;min-width:0}
+}
+
+/* Opt-in comparison only. At small visual-viewport heights the active
+   action and the whole bilingual list remain accessible by page scrolling. */
+#graph[data-v2-interaction]>svg{height:clamp(9rem,var(--v2-pilot-canvas,24rem),37rem)}
+#graph[data-v2-interaction] .v2-pilot-label{font-size:.9375rem}
+#graph[data-v2-interaction] .v2-pilot-label.v4-zh{font-size:.8125rem}
+#graph[data-v2-interaction] :is(.v2-pilot-cross,.v2-pilot-space):not([hidden]){
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:.35rem .65rem;padding:.35rem .6rem;background:var(--course-card);border-top:1px solid var(--border)
+}
+#graph[data-v2-interaction] :is(.v2-pilot-cross,.v2-pilot-space) button{min-height:44px}
+#graph[data-v2-interaction] .v2-pilot-list li{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.25rem 0}
+#graph[data-v2-interaction] .v2-pilot-list li[data-selected=true]{outline:2px solid var(--accent);outline-offset:2px;border-radius:.35rem}
+#graph[data-v2-interaction] .v2-pilot-list :is(strong,small){width:100%;overflow-wrap:anywhere}
+#graph[data-v2-interaction] .v2-pilot-list :is(a,button){display:inline-flex;align-items:center;min-inline-size:44px;min-height:44px;padding:.25rem .45rem;gap:.2rem}
+#graph[data-v2-interaction] .v2-pilot-list :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Permanent zoom gesture picker: 44px touch target, compact A/B display. */
+ #graph[data-network-v4] .v4-modes [data-v2-gesture-toggle]{
+ display:inline-flex;gap:.15rem;align-items:center;justify-content:center;
+ min-inline-size:44px;min-block-size:44px;padding:.2rem .22rem;
+ font-size:.78rem;font-weight:600;flex:none
+}
+#graph[data-network-v4] [data-v2-gesture-toggle] [data-active=true]{
+ color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:.2rem
+}
+#graph[data-network-v4] [data-v2-gesture-toggle] [data-active=false]{color:var(--muted)}
+
+@media(max-width:430px){
+ #graph[data-network-v4] .v4-modes{
+   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) repeat(3,44px);
+   gap:.2rem
+ }
+ #graph[data-network-v4] .v4-modes [data-v4-mode]{
+   font-size:.76rem;padding:.12rem .13rem;line-height:1.13;overflow-wrap:anywhere
+ }
+ #graph[data-network-v4] .v4-modes [data-v2-gesture-toggle]{padding:.1rem}
+}
+@media(min-width:431px){
+ /* Bilingual labels share one button but use two compact lines, leaving
+    room for the A/B control on the same desktop toolbar row. */
+ #graph[data-network-v4] .v4-modes [data-v4-mode]{
+   padding:.18rem .38rem;line-height:1.1
+ }
+ #graph[data-network-v4] .v4-modes [data-v4-mode] .zh{
+   display:block;color:var(--muted);font-size:.76rem;line-height:1.1
+ }
+}
