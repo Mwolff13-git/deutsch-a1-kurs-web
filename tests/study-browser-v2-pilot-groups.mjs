@@ -164,11 +164,15 @@ try{
    else await click('#zoom-courses');
    await eventually(`${$('#zoom-courses')}.getAttribute("aria-expanded")==="true"`,'List did not open');
  };
- const layoutReady=()=>ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+ const layoutReady=()=>ev(`(async()=>{
+   if(document.fonts)await document.fonts.ready;
+   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   return true;
+ })()`);
  const renderTitle=({kartentitel,titel})=>kartentitel??titel;
  const normalize=s=>s.replace(/\s+/g,' ').trim();
  const sameLanguage=(actual,expected,lang)=>lang==='zh'?actual.replace(/\s+/g,'')===expected.replace(/\s+/g,''):normalize(actual)===normalize(expected);
- const pageTargets=async(pageRows,fallback)=>{
+ const pageTargets=async(pageRows)=>{
    const rendered=await ev(`(()=>{
      const root=document.querySelector('#graph svg'),r=root.getBoundingClientRect(),normalize=s=>s.replace(/\\s+/g,' ').trim();
      const bounds=node=>{const b=node.getBoundingClientRect();return {x:b.x-r.x,y:b.y-r.y,w:b.width,h:b.height};};
@@ -184,13 +188,20 @@ try{
          zh:texts.filter(t=>t.getAttribute('lang')==='zh-Hans').map(t=>t.textContent).join(''),
          text:texts.map(t=>({bounds:bounds(t),size:parseFloat(getComputedStyle(t).fontSize),zh:t.getAttribute('lang')==='zh-Hans'}))};
      });
-     return {rows,map,canvas:[r.width,r.height],viewport:[innerWidth,innerHeight],font:parseFloat(getComputedStyle(document.documentElement).fontSize)};
+     const hint=document.querySelector('.v2-pilot-space'),button=hint.querySelector('button');
+     return {rows,map,canvas:[r.width,r.height],viewport:[innerWidth,innerHeight],font:parseFloat(getComputedStyle(document.documentElement).fontSize),
+       interaction:document.querySelector('#graph').dataset.v2Interaction,fallback:!hint.hidden,
+       fallbackLabel:button.textContent,fallbackZh:!!button.querySelector('[lang=zh-Hans]'),
+       allMapRows:[...root.querySelectorAll('[data-pilot-id]')].map(n=>n.dataset.pilotId)};
    })()`);
    const ids=pageRows.map(row=>row.id),rootFont=largeFont?20:16;
    assert.equal(rendered.viewport[0],touchWidth,'Viewport was not the requested CSS width');
    assert.equal(rendered.font,rootFont,'Root font was not the requested setting');
    assert.deepEqual(rendered.rows.map(n=>n.id),ids,'T12a list membership differs');
-   if(!fallback)assert.deepEqual(rendered.map.map(n=>n.id),ids,'Full map omitted a 44px touch target');
+   assert.ok(['a','b'].includes(rendered.interaction),'Pilot interaction was not activated');
+   const fallback=rendered.fallback;
+   if(!fallback)assert.deepEqual(rendered.map.map(n=>n.id),ids,'Full map omitted a 44px touch target '+JSON.stringify({canvas:rendered.canvas,viewport:rendered.viewport,allMapRows:rendered.allMapRows,interaction:rendered.interaction}));
+   else assert.ok(rendered.fallbackLabel.includes('Liste')&&rendered.fallbackZh,'Missing explicit bilingual list fallback');
    for(const lang of ['de','zh'])assert.equal(new Set(pageRows.map(row=>renderTitle(row)[lang])).size,ids.length,'Indistinct '+lang+' targets');
    const inside=({x,y,w,h})=>x>=-.1&&y>=-.1&&x+w<=rendered.canvas[0]+.1&&y+h<=rendered.canvas[1]+.1;
    const overlaps=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>.1&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>.1;
@@ -214,6 +225,7 @@ try{
        }
      }
    }
+   return fallback;
  };
  const launch=async(branch,group,page,row,which)=>{
    const key=branch==='lesen'?row.knoten:row.kurs_id,n=index.get(key);
@@ -260,13 +272,16 @@ try{
      const pages=Math.ceil(group.eintraege.length/6);
      for(let page=0;page<pages;page++){
        await loaded(key,group.id,page);await layoutReady();
-       const fallback=touchWidth!==null&&await ev("!document.querySelector('.v2-pilot-space').hidden");
-       await ensureList(fallback);
+       const beforeOpen=touchWidth!==null&&await ev("!document.querySelector('.v2-pilot-space').hidden");
+       await ensureList(beforeOpen);
+       await layoutReady();
        const pageRows=group.eintraege.slice(page*6,(page+1)*6);
        const ids=pageRows.map(r=>r.id);
        assert.deepEqual(await entries('#zoom-course [data-pilot-id]'),ids,`List order: ${key}/${group.id}/${page}`);
-       if(touchWidth)await pageTargets(pageRows,fallback);
-       else assert.deepEqual([...(await entries('#graph svg [data-pilot-id]'))].sort(),[...ids].sort(),`Map membership: ${key}/${group.id}/${page}`);
+       // The list toggle changes the toolbar caption and can change canvas
+       // height. Do not compare pre-toggle fallback state to post-toggle hits.
+       const fallback=touchWidth?await pageTargets(pageRows):false;
+       if(!touchWidth)assert.deepEqual([...(await entries('#graph svg [data-pilot-id]'))].sort(),[...ids].sort(),`Map membership: ${key}/${group.id}/${page}`);
        for(const row of smoke?(page===0?[pageRows[0]]:[]):pageRows){
          if(!fallback){await launch(key,group.id,page,row,'map');passages++;if(touchWidth)mapTaps++;}
          else fallbackRows++;
@@ -289,7 +304,9 @@ try{
  }
  assert.equal(tested,132);
  if(touchWidth){
-   if(!smoke){assert.equal(listTaps,132);assert.equal(mapTaps+fallbackRows,132);}
+   if(!smoke){assert.equal(listTaps,132);assert.equal(mapTaps+fallbackRows,132);
+     if(touchWidth===390&&!largeFont)assert.ok(mapTaps>0,'No actual map touch targets exercised in the primary Android viewport');
+   }
    assert.equal(passages,mapTaps+listTaps);
    console.log('T12A_TOUCH '+JSON.stringify({width:touchWidth,height:touchWidth===320?568:844,font:largeFont?20:16,smoke,
      physicalDevice:false,tested,mapTaps,listTaps,fallbackRows,release:payload.version}));
