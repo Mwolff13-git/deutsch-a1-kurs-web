@@ -11,7 +11,7 @@ import {watchExamState} from './exam-attempts.js';
 import {readReleaseFile} from './release-files.js';
 import {readNetworkState,writeNetworkState,resolveNetworkSwitch,resolveNetworkRestore,cleanNetworkViewUI} from './network-v4-session.js';
 import {markNetworkDeparture} from './network-return-route.js';
-import {readPilotInteraction,opticalZoomState,pilotCanvasHeight,orderedBranchRows,orderNetworkMarks,pilotTargetGrid,squaredPilotHit} from './network-v2-interaction.js';
+import {readPilotInteraction,readZoomGesturePreference,writeZoomGesturePreference,opticalZoomState,pilotCanvasHeight,orderedBranchRows,orderNetworkMarks,pilotTargetGrid,squaredPilotHit} from './network-v2-interaction.js';
 import {readingPilot,meetingPilot} from './network-v2-pilot-keys.js';
 import {progressSnapshot,progressState,statusLabel} from './skill-network-progress.js';
 import {createLearningProgress,isLearningProgressKey} from './learning-progress-v2.js';
@@ -119,7 +119,7 @@ export async function mountNetworkV4(scope){
  let searchSelection=null,listSelection=null,mapSelection=null,focusOrigin=null,uiTicket=0;
  let pilotGroupKey=null,pilotPage=0;
  const returning=markup.get('netz-zurueck')==='1';
- const interaction=readPilotInteraction(markup,scope);
+ const interaction=readPilotInteraction(markup,scope,readZoomGesturePreference());
  if(interaction.compare)graph.dataset.v2Interaction=interaction.variant;
  const zoomInButton=$('zoom-in'),zoomOutButton=$('zoom-out');
  let listInvoker=null,relatedCatalogInvoker=null;
@@ -241,13 +241,44 @@ export async function mountNetworkV4(scope){
  const allLines=button(filterNote,['Alle Linien anzeigen','显示所有连线'],()=>{
    cross.checked=false;refreshCrossFilter();focusPaintedNode();
  });
- if(interaction.compare){
-   const current=interaction.variant==='a'?['A · Spreizen und vertiefen','A · 张开双指并深入'] : ['B · Nur optisch zoomen','B · 双指仅缩放'];
-   dual(mapInfo,'p',current).dataset.v2GestureMode=interaction.variant;
-   const comparison=new URL(location.href);comparison.searchParams.set('netz-gesten',interaction.variant==='a'?'b':'a');
-   const changeVariant=dual(add(mapInfo,'p'),'a',interaction.variant==='a'?['Variante B ausprobieren','试用 B 方案']:['Variante A ausprobieren','试用 A 方案']);
-   changeVariant.href=comparison.href;
+ // Permanent, compact toggle next to the current zoom level. No reload,
+ // no new session scope, and no changes to selected node or camera.
+ const gestureSwitch=button(status.parentElement,['A / B'],()=>{
+   if(gesture)gesture.cancelled=true;
+   interaction.variant=interaction.variant==='a'?'b':'a';
+   writeZoomGesturePreference(interaction.variant);
+   // Keep explicitly shared URLs and existing guarded exercise links aligned
+   // with the selected gesture. All links remain on the original course routes.
+   try{
+     const url=new URL(location.href);
+     if(scope==='pilot'&&!interaction.compare){paintGestureChoice();save();return;}
+     url.searchParams.set('netz-gesten',interaction.variant);
+     history.replaceState(history.state,'',url.href);
+     for(const link of document.querySelectorAll('a[href]')){
+       const target=new URL(link.href,location.href);
+       if(target.origin===url.origin&&target.searchParams.get('netz-ursprung')===scope){
+         target.searchParams.set('netz-gesten',interaction.variant);link.href=target.href;
+       }
+     }
+   }catch{/* blocked history/storage must never prevent the current toggle */}
+   paintGestureChoice();save();
+ },{'data-v2-gesture-toggle':'','aria-label':'Zoomart B: nur optisch zoomen; A: mit Spreizen vertiefen · 缩放模式 B：仅缩放；A：张开双指并深入','aria-pressed':'false'});
+ gestureSwitch.replaceChildren();
+ const gestureA=add(gestureSwitch,'span','A');gestureA.setAttribute('aria-hidden','true');
+ const slash=add(gestureSwitch,'span','/');slash.setAttribute('aria-hidden','true');
+ const gestureB=add(gestureSwitch,'span','B');gestureB.setAttribute('aria-hidden','true');
+ const gestureMode=dual(mapInfo,'p',['','']);gestureMode.dataset.v2GestureMode='';
+ function paintGestureChoice(){
+   const b=interaction.variant==='b';
+   graph.dataset.zoomGesture=interaction.variant;
+   if(interaction.compare)graph.dataset.v2Interaction=interaction.variant;
+   gestureSwitch.setAttribute('aria-pressed',String(b));
+   gestureSwitch.title=b?'B aktiv: nur optischer Zoom · B 已启用：仅缩放':'A aktiv: Spreizen und vertiefen · A 已启用：张开双指并深入';
+   gestureA.dataset.active=String(!b);gestureB.dataset.active=String(b);
+   gestureMode.dataset.v2GestureMode=interaction.variant;
+   dualText(gestureMode,b?['B · Nur optisch zoomen','B · 双指仅缩放']:['A · Spreizen und vertiefen','A · 张开双指并深入']);
  }
+ paintGestureChoice();
  const branchHint=add(branchTools,'p',null,'v5-branch-hint');branchHint.dataset.v5BranchHint='';
  const branchPans=add(branchTools,'div',null,'v5-branch-pan');
  branchPans.setAttribute('role','group');branchPans.setAttribute('aria-label','Weitere Knoten in Richtung · 更多节点方向');
@@ -1613,7 +1644,7 @@ export async function mountNetworkV4(scope){
      wholeBranch=false;
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
      const lens=activeGraphLens(),delta=distance/gesture.distance;
-     const optical=interaction.compare&&interaction.variant==='b';
+     const optical=interaction.variant==='b';
      const factor=optical?Math.max(delta,Math.min(gesture.original.camera.z,initialFit().z)/camera.z):delta;
      if(stepsOverview()){stepPreviewAnchor=center;stepPreviewKey=null;}
      const minZoom=gesture.branchFit?gesture.branchFit*PINCH_BACK_FLOOR:Infinity;
@@ -1634,7 +1665,7 @@ export async function mountNetworkV4(scope){
    if(!allowed()||!action)return;
    if(action.cancelled){save();return;}
    if(action.pinch){
-     if(interaction.compare&&interaction.variant==='b'){save();return;}
+     if(interaction.variant==='b'){save();return;}
      const target=completedPinchTarget(action);
      if(target&&target!==visualFocus()){
        const world=action.target.thematicGhost||stepsOverview()?geometry.positions.get(target):null,lens=activeGraphLens();

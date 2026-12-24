@@ -193,6 +193,30 @@ try{
    await click('[data-v2-map-back]');await waitFocus('t:person');
    console.log('PASS weak/strong/cancel/tap, explicit Back, same canonical target',name,exactId,390,844);
  }
+ // Same visible toggle on the current branch: real touch, no reload,
+ // no semantic or optical position change, stored preference, exact A/B behavior.
+ await variant('a',390,844);await jump('t:person');
+ const toggle='[data-v2-gesture-toggle]';
+ assert.ok(await ev(`(()=>{const b=${$(toggle)},r=b.getBoundingClientRect();return r.width>=44&&r.height>=44&&b.getAttribute('aria-pressed')==='false';})()`),'A/B toggle target missing or under 44px');
+ const beforeToggle=await camera(),beforeDoc=await ev('performance.timeOrigin');
+ await tapControl(toggle);await eventually(graph+'.dataset.zoomGesture==="b"','A/B touch did not activate B');
+ assert.equal(await ev(focus),'t:person');assert.deepEqual(await camera(),beforeToggle);
+ assert.equal(await ev('performance.timeOrigin'),beforeDoc);
+ assert.equal(await ev(`new URL(location.href).searchParams.get('netz-gesten')`),'b');
+ assert.equal(await ev(`${$(toggle)}.getAttribute('aria-pressed')`),'true');
+ assert.equal(await ev(`localStorage.getItem('a1-kurs-lernnetz-zoomart-v1')`),'b');
+ await scroll();let switchTarget=await hitSpot('[data-v4-next-layer=package]');assert.ok(switchTarget);
+ await pinch(switchTarget,10,36);assert.equal(await ev(focus),'t:person','B toggle did not keep zoom optical');
+ await click('[data-v5-branch-fit]');await tapControl(toggle);
+ await eventually(graph+'.dataset.zoomGesture==="a"','A/B touch did not activate A');
+ await scroll();switchTarget=await hitSpot('[data-v4-next-layer=package]');assert.ok(switchTarget);
+ await pinch(switchTarget,10,36);await waitFocus(switchTarget.id);
+ await click('[data-v2-map-back]');await waitFocus('t:person');
+ await tapControl(toggle);await eventually(graph+'.dataset.zoomGesture==="b"','B re-selection failed');
+ await open('faehigkeiten-baum.html?netz-v4=all');await eventually(graph+'.dataset.zoomGesture==="b"','Preference did not survive navigation');
+ assert.equal(await ev(graph+'.hasAttribute("data-v2-interaction")'),false,'Gesture preference activated semantic pilot');
+ assert.equal(await ev(`${$(toggle)}.getAttribute('aria-pressed')`),'true');
+ console.log('PASS permanent A/B touch toggle, exact camera and view preserved, A/B semantics, persistence, regular view isolation');
  await variant('b',320,568);
  await jump('t:person');await scroll();
  const landmark=await hitSpot('[data-v4-next-layer=package]',22);

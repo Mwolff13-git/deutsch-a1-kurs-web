@@ -149,3 +149,12 @@ test('Navigation persists a validated pilot page, not progress or exercise state
  }
  assert.equal(new URL(networkReturnHref('./faehigkeiten-baum.html',next)).searchParams.get('netz-zurueck'),'1');
 });
+
+test('Permanent A/B variant is preserved on regular all-network return routes without activating pilot groups',()=>{
+ const map='https://example.test/kurs/faehigkeiten-baum.html?netz-v4=all&netz-gesten=b';
+ const task=markNetworkDeparture('./#ueben/a/b',map,'all');
+ const back=networkReturnHref('./faehigkeiten-baum.html',task);
+ for(const href of [task,back]){const u=new URL(href);assert.equal(u.searchParams.get('netz-gesten'),'b');assert.equal(u.searchParams.has('netz-gruppen'),false);}
+ const invalid=markNetworkDeparture('./#ueben/a/b',map.replace('=b','=invalid'),'all');
+ assert.equal(new URL(invalid).searchParams.has('netz-gesten'),false);
+});

@@ -5,7 +5,7 @@ const groupParam='netz-gruppen',gestureParam='netz-gesten';
 function copyComparison(from,to,scope){
  if(from.searchParams.get(groupParam)==='v2')to.searchParams.set(groupParam,'v2');
  const gesture=from.searchParams.get(gestureParam);
- if((scope==='pilot'||from.searchParams.get(groupParam)==='v2')&&['a','b'].includes(gesture))to.searchParams.set(gestureParam,gesture);
+ if(['a','b'].includes(gesture))to.searchParams.set(gestureParam,gesture);
 }
 export function markNetworkDeparture(target,current,scope){
  if(scope!=='all'&&scope!=='pilot')return target;

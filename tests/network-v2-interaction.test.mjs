@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {opticalZoomState,orderedBranchRows,orderNetworkMarks,pilotCanvasHeight,pilotTargetGrid,readPilotInteraction,squaredPilotHit} from '../modules/study/network-v2-interaction.js';
+import {opticalZoomState,orderedBranchRows,orderNetworkMarks,pilotCanvasHeight,pilotTargetGrid,readPilotInteraction,readZoomGesturePreference,writeZoomGesturePreference,squaredPilotHit} from '../modules/study/network-v2-interaction.js';
 const query=s=>new URLSearchParams(s);
 const root={id:'existing:section',kind:'subtopic'};
 const rows=Array.from({length:6},(_,i)=>({
@@ -9,13 +9,26 @@ const rows=Array.from({length:6},(_,i)=>({
 }));
 const labels=(row,width)=>({w:Math.min(width,Math.max(row.title[0].length*7,row.title[1].length*13)),
  h:Math.ceil(row.title[0].length*7/width)*18+Math.ceil(row.title[1].length*13/width)*16});
-test('A08 pilot comparison is reversible and no comparison query defaults to old A',()=>{
+test('A08 permanent gesture selector does not expand the semantic pilot and defaults to A',()=>{
  assert.deepEqual(readPilotInteraction(query(''),'all'),{compare:false,variant:'a',panThreshold:5});
- assert.deepEqual(readPilotInteraction(query('netz-gesten=b'),'all'),{compare:false,variant:'a',panThreshold:5});
+ assert.deepEqual(readPilotInteraction(query('netz-gesten=b'),'all'),{compare:false,variant:'b',panThreshold:5});
  assert.deepEqual(readPilotInteraction(query('netz-gesten=a'),'pilot'),{compare:true,variant:'a',panThreshold:8});
  assert.deepEqual(readPilotInteraction(query('netz-gesten=b'),'pilot'),{compare:true,variant:'b',panThreshold:8});
  assert.deepEqual(readPilotInteraction(query('netz-gruppen=v2'),'all'),{compare:true,variant:'a',panThreshold:8});
  assert.deepEqual(readPilotInteraction(query('netz-gruppen=v2&netz-gesten=b'),'all'),{compare:true,variant:'b',panThreshold:8});
+});
+test('A07 last gesture selection is stored independently of learning progress and explicit links override it',()=>{
+ const values=new Map();const storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+ assert.equal(readZoomGesturePreference(storage),null);
+ assert.equal(writeZoomGesturePreference('b',storage),true);
+ assert.equal(readZoomGesturePreference(storage),'b');
+ assert.equal(readPilotInteraction(query(''),'all',readZoomGesturePreference(storage)).variant,'b');
+ assert.equal(readPilotInteraction(query('netz-gesten=a'),'all',readZoomGesturePreference(storage)).variant,'a');
+ assert.equal(readPilotInteraction(query('netz-gesten=invalid'),'all',readZoomGesturePreference(storage)).variant,'b');
+ assert.equal(writeZoomGesturePreference('not-a-mode',storage),false);
+ assert.equal(values.size,1);assert.equal([...values.values()][0],'b');
+ const blocked={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}};
+ assert.equal(readZoomGesturePreference(blocked),null);assert.equal(writeZoomGesturePreference('a',blocked),false);
 });
 test('A06 ordered list preserves canonical identity and route, deduplicates without reviving inaccessible rows',()=>{
  const rejected={...rows[0],hidden:true};
