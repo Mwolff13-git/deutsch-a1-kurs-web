@@ -84,8 +84,17 @@ try{
  };
  const routeFor=id=>new URL(capabilityTarget(id,null,catalogue),home).hash;
  const routeOf='location.hash';
- const studyCount=()=>ev(all('#inhalt .pilot-primary,#inhalt '+nextSel+',#inhalt [data-study-ordinary-actions] .primary')+
-   '.filter(x=>x.getClientRects().length).length');
+ const primaryLinks=()=>ev(all('#inhalt .pilot-primary,#inhalt '+nextSel+',#inhalt [data-study-ordinary-actions] .primary')+
+   '.map(x=>({text:x.textContent,href:x.getAttribute("href"),classes:x.className,visible:Boolean(x.getClientRects().length),ordinaryHidden:x.closest("nav,[data-study-ordinary-actions]")?.hidden??null}))');
+ const assertPrimary=async (expected,msg)=>{
+   const links=await primaryLinks(), actual=links.filter(x=>x.visible);
+   const expectedSeq=await ev('new URL(location.href).searchParams.has("folge")');
+   const wrong=expectedSeq&&actual.some(x=>!x.classes.includes('study-sequence-primary'));
+   if(actual.length!==expected||wrong){
+     const info=JSON.stringify({url:await ev('location.href'),links,progress:await readProgress()});
+     assert.fail(msg+': expected '+expected+' primary actions, got '+actual.length+(wrong?' (competing ordinary navigation)':'')+' '+info);
+   }
+ };
  const readProgress=()=>ev(`(async()=>{
    const {createLearningProgress}=await import(${q(home+'modules/study/learning-progress-v2.js')});
    const s=createLearningProgress().snapshot();
@@ -114,13 +123,17 @@ try{
  };
  const start=async ability=>{
    await open(graph+'#faehigkeiten/'+ability.id);
+   await eventually('Boolean('+$('.capability-detail [data-target-id="'+ability.steps[0].targetId+'"]')+')&&'+
+      $('.capability-detail h3')+'?.firstChild?.textContent==='+q(ability.title[0]),'correct ability mounted '+ability.id);
    await clickText('.capability-detail button','Übungsfolge starten');
-   await eventually('location.hash==='+q('#faehigkeiten/'+ability.id+'/folge'),'started '+ability.id);
+   await eventually('location.hash==='+q('#faehigkeiten/'+ability.id+'/folge')+'&&Boolean('+
+     $('[data-target-id="'+ability.steps[0].targetId+'"] a[href*="folge="]')+')','started '+ability.id);
  };
  const stepReady=async (ability,index)=>{
    const expected=routeFor(ability.steps[index].targetId);
    await eventually(routeOf+'==='+q(expected)+'&&Boolean('+$('.study-sequence-position')+
-     '?.textContent.startsWith('+q('Schritt '+(index+1)+' von 3')+'))','actual task/position: '+expected,17000);
+     '?.textContent.startsWith('+q('Schritt '+(index+1)+' von 3')+'))&&'+$('.study-sequence-position')+
+     '?.parentElement.querySelector("h3")?.firstChild?.textContent==='+q(ability.title[0]),'actual task/position: '+expected,17000);
    assert.equal(await ev('new URL(location.href).searchParams.get("folge")'),ability.id);
    assert.equal(await ev('new URL(location.href).searchParams.get("netz-gruppen")'),'v2-voll');
  };
@@ -156,16 +169,38 @@ try{
  const choiceSel='.study-sequence-choices [data-study-sequence-choice]';
  await eventually(all(choiceSel)+'.length===2','both explicit continuation choices');
  assert.equal(await ev('new URL(location.href).searchParams.get("folge")'),null);
- assert.equal(await studyCount(),1,'free path keeps native continuation');
- for(const ability of cases){
+ await assertPrimary(1,'free path keeps native continuation');
+ for(const [caseIndex, ability] of cases.entries()){
    await open('?netz-gruppen=v2-voll'+routeFor(shared));
    await click(choiceSel+'[data-study-sequence-choice="'+ability.id+'"]');
    await stepReady(ability,2);
-   assert.equal(await studyCount(),0);
+   // A correct result for W04 is one canonical result. Both open runs began
+   // before it, so W32 may use that same exact result but must navigate within
+   // its selected context, never to W04 or to an ordinary competing action.
+   const before=await readProgress(), existing=before.records.find(([id])=>id===shared)?.[1];
+   const seq=before.sequences.find(row=>row.skillId===ability.id);
+   assert.ok(seq);
+   assert.equal(Boolean(existing),caseIndex===1,'only the second selected sequence may reuse the earlier shared result');
+   if(existing){
+     assert.equal(existing.result,'correct');
+     assert.ok(existing.at>=seq.startedAt,'shared success must follow this run start');
+     assert.equal(before.records.filter(([id])=>id===shared).length,1);
+     await assertPrimary(1,'W32 uses one shared earned result');
+     const destination=new URL(await ev($(nextSel)+'.href'));
+     assert.equal(destination.searchParams.get('folge'),ability.id);
+     assert.equal(destination.hash,routeFor(ability.steps[0].targetId));
+   }else await assertPrimary(0,'W04 not yet earned');
    const entry=getSource(shared);
+   const wrong=entry.options.findIndex((_option,i)=>!entry.correct.includes(i));
+   assert.ok(wrong>=0);
+   await selectChoice(entry,wrong);
+   await assertPrimary(0,'shared wrong attempt revokes action for selected '+ability.id);
    await selectChoice(entry,entry.correct[0]);
    await eventually(visible(nextSel),'out of order gets named earlier action');
+   await assertPrimary(1,'one exact context-specific return for '+ability.id);
    assert.equal(new URL(await ev($(nextSel)+'.href')).hash,routeFor(ability.steps[0].targetId));
+   assert.equal(new URL(await ev($(nextSel)+'.href')).searchParams.get('folge'),ability.id);
+   assert.equal((await readProgress()).records.filter(([id])=>id===shared).length,1);
    // Actual click must open this sequence's earlier pending task, not the other one.
    await click(nextSel);
    await stepReady(ability,0);
@@ -186,7 +221,7 @@ try{
    for(let index=0;index<3;index++){
      const target=ability.steps[index].targetId;
      const entry=getSource(target);
-     assert.equal(await studyCount(),0,'only newly earned results progress: '+target);
+     await assertPrimary(0,'only newly earned results progress: '+target);
      const isTraffic=target==='zug-abfahrt-lesen';
      if(isTraffic){
        // The independent full-flag direct course alias is the same original
@@ -216,11 +251,11 @@ try{
          [typeof entry.solution==='string'?entry.solution:'Heute komme ich später.'];
        await typeValues(input,values);
        await click('#inhalt .study-writing button');
-       assert.equal(await studyCount(),0,'comparing alone is not a reviewed result '+target);
+       await assertPrimary(0,'comparing alone is not a reviewed result '+target);
        await clickText('#inhalt article.panel button','Vergleich bestätigen');
        await eventually(visible(nextSel),'confirmed self check '+target);
        await typeValues(input,values.map(value=>value+' '));
-       assert.equal(await studyCount(),0,'fresh draft invalidates the local continuation '+target);
+       await assertPrimary(0,'fresh draft invalidates the local continuation '+target);
        await click('#inhalt .study-writing button');
        await clickText('#inhalt article.panel button','Vergleich bestätigen');
        selfChecks++;
@@ -228,7 +263,7 @@ try{
        if(isTraffic){
          const wrong=entry.options.findIndex((_option,i)=>!entry.correct.includes(i));
          await selectChoice(entry,wrong);
-         assert.equal(await studyCount(),0,'an actual wrong answer does not open W19');
+         await assertPrimary(0,'an actual wrong answer does not open W19');
        }
        await selectChoice(entry,entry.correct[0]);
      } else {
@@ -237,7 +272,7 @@ try{
        await click('#inhalt article.panel > .controls form button');
      }
      await eventually(visible(nextSel),'highlighted completed task '+target);
-     assert.equal(await studyCount(),1,'single visible primary for '+target);
+     await assertPrimary(1,'single visible primary for '+target);
      if(isTraffic){
        const helpOpen='.study-traffic-help > button', helpPanel='#study-traffic-vocabulary', helpBack=helpPanel+' > button';
        const before=await readProgress(), current=await ev('location.href');
