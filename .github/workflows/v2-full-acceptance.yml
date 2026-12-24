@@ -1,0 +1,54 @@
+name: Lernnetze V2 Endabnahme privat
+on:
+  push:
+    branches: ['dot/lernnetze-v2-voll-abnahme-20261225']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual 434 opening and detail viewport observations
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-full-baseline-matrix.mjs . --evidence=/tmp/v2-full-matrix.jsonl
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [themes, steps]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual bilingual verb and grammar search and open/return
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-final-acceptance.mjs . --mode=${{ matrix.mode }}
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Exact predecessor and candidate rollback provenance
+        run: |
+          OLD="$RUNNER_TEMP/v2-predecessor"
+          mkdir -p "$OLD"
+          git fetch --no-tags --depth=1 origin 12d7e30dac9020b08942b11fc39ae8bc34945ea1
+          git archive 12d7e30dac9020b08942b11fc39ae8bc34945ea1 | tar -x -C "$OLD"
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-final-acceptance.mjs . "$OLD" --only-rollback
