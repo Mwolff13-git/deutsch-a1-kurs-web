@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // A09/A10 Pilot: exercise routes from map and list using the actual built course.
 // EDGE_PATH=/path/to/chrome node tests/study-browser-v2-pilot-groups.mjs /path/to/built-course [--smoke]
+// T12a actual CDP touch (not hardware): append --touch=320 or --touch=390
+// and optionally --large-font. Run all four combinations. Unlike the keyboard
+// test, use the explicitly offered list when a full 44px map grid does not fit.
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import * as fs from 'node:fs/promises';
@@ -13,6 +16,11 @@ const chrome=process.env.EDGE_PATH??'chromium';
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.ogg':'audio/ogg','.mp3':'audio/mpeg'};
 const smoke=process.argv.includes('--smoke');
+const touchArg=process.argv.find(value=>value.startsWith('--touch='));
+const touchWidth=touchArg?Number(touchArg.split('=')[1]):null;
+assert.ok(touchWidth===null||[320,390].includes(touchWidth),'Use --touch=320 or --touch=390');
+const largeFont=process.argv.includes('--large-font');
+assert.ok(!largeFont||touchWidth!==null,'--large-font is only supported with --touch');
 const payload=JSON.parse(await fs.readFile(path.join(dir,'lernnetz-release.json'),'utf8'));
 const {pilotDisplayMetadata:data}=await import(new URL('../modules/study/network-v2-pilot-metadata.js',import.meta.url));
 const {createV4Index}=await import(new URL('../modules/study/network-v4-data.js',import.meta.url));
@@ -124,7 +132,89 @@ try{
      await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
    }catch(error){console.error('PILOT_FOCUS_DIAGNOSTIC '+JSON.stringify(await diagnostic(selector)));throw error;}
  };
- const ensureList=async()=>{if(!await ev("document.querySelector('#zoom-courses').getAttribute('aria-expanded')==='true'"))await click('#zoom-courses');};
+ // Dispatch trusted touch down/up at a coordinate whose actual hit is the
+ // intended control. Scroll into view only; no synthetic click/focus here.
+ const tapTouch=async selector=>{
+   try{
+     const point=await eventually(`(()=>{
+       const el=${$(selector)};if(!el?.getClientRects().length)return null;
+       const target=el.namespaceURI==='http://www.w3.org/2000/svg'?el.firstElementChild:el;
+       for(const block of ['center','start','end']){
+         target.scrollIntoView({block,inline:'nearest',behavior:'instant'});
+         const r=target.getBoundingClientRect();
+         for(const [xf,yf] of [[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75]]){
+           const x=r.left+r.width*xf,y=r.top+r.height*yf;
+           if(el.contains(document.elementFromPoint(x,y)))return {x,y};
+         }
+       }
+       return null;
+     })()`,'No reachable touch point '+selector);
+     await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,id:1,radiusX:1,radiusY:1}]});
+     await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   }catch(error){console.error('PILOT_TOUCH_DIAGNOSTIC '+JSON.stringify(await diagnostic(selector)));throw error;}
+ };
+ const listOpen=()=>ev("document.querySelector('#zoom-courses').getAttribute('aria-expanded')==='true'");
+ const ensureList=async(fallback=false)=>{
+   if(await listOpen()){
+     if(!touchWidth||!fallback)return;
+     await tapTouch('#zoom-courses');
+     await eventually(`${$('#zoom-courses')}.getAttribute("aria-expanded")==="false"`,'List toggle did not close by touch');
+   }
+   if(touchWidth)await tapTouch(fallback?'.v2-pilot-space button':'#zoom-courses');
+   else await click('#zoom-courses');
+   await eventually(`${$('#zoom-courses')}.getAttribute("aria-expanded")==="true"`,'List did not open');
+ };
+ const layoutReady=()=>ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+ const renderTitle=({kartentitel,titel})=>kartentitel??titel;
+ const normalize=s=>s.replace(/\s+/g,' ').trim();
+ const sameLanguage=(actual,expected,lang)=>lang==='zh'?actual.replace(/\s+/g,'')===expected.replace(/\s+/g,''):normalize(actual)===normalize(expected);
+ const pageTargets=async(pageRows,fallback)=>{
+   const rendered=await ev(`(()=>{
+     const root=document.querySelector('#graph svg'),r=root.getBoundingClientRect(),normalize=s=>s.replace(/\\s+/g,' ').trim();
+     const bounds=node=>{const b=node.getBoundingClientRect();return {x:b.x-r.x,y:b.y-r.y,w:b.width,h:b.height};};
+     const rows=[...document.querySelectorAll('#zoom-course [data-pilot-id]')].map(n=>{
+       const label=n.querySelector('strong');return {id:n.dataset.pilotId,de:normalize(label?.firstChild?.textContent??''),
+         zh:normalize(label?.querySelector('[lang=zh-Hans]')?.textContent??''),
+         controls:[...n.querySelectorAll('button,a')].map(c=>({bounds:bounds(c),name:c.getAttribute('aria-label')}))};
+     });
+     const map=[...root.querySelectorAll('[data-pilot-id][data-v2-pilot-hit]')].map(n=>{
+       const texts=[...n.querySelectorAll('text.v2-pilot-label')];
+       return {id:n.dataset.pilotId,hit:bounds(n.firstElementChild),name:n.getAttribute('aria-label'),
+         de:texts.filter(t=>!t.hasAttribute('lang')).map(t=>t.textContent).join(' '),
+         zh:texts.filter(t=>t.getAttribute('lang')==='zh-Hans').map(t=>t.textContent).join(''),
+         text:texts.map(t=>({bounds:bounds(t),size:parseFloat(getComputedStyle(t).fontSize),zh:t.getAttribute('lang')==='zh-Hans'}))};
+     });
+     return {rows,map,canvas:[r.width,r.height],viewport:[innerWidth,innerHeight],font:parseFloat(getComputedStyle(document.documentElement).fontSize)};
+   })()`);
+   const ids=pageRows.map(row=>row.id),rootFont=largeFont?20:16;
+   assert.equal(rendered.viewport[0],touchWidth,'Viewport was not the requested CSS width');
+   assert.equal(rendered.font,rootFont,'Root font was not the requested setting');
+   assert.deepEqual(rendered.rows.map(n=>n.id),ids,'T12a list membership differs');
+   if(!fallback)assert.deepEqual(rendered.map.map(n=>n.id),ids,'Full map omitted a 44px touch target');
+   for(const lang of ['de','zh'])assert.equal(new Set(pageRows.map(row=>renderTitle(row)[lang])).size,ids.length,'Indistinct '+lang+' targets');
+   const inside=({x,y,w,h})=>x>=-.1&&y>=-.1&&x+w<=rendered.canvas[0]+.1&&y+h<=rendered.canvas[1]+.1;
+   const overlaps=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>.1&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>.1;
+   for(const [i,row] of pageRows.entries()){
+     const label=renderTitle(row),v=rendered.rows[i];
+     for(const lang of ['de','zh'])assert.ok(sameLanguage(v[lang],label[lang],lang),'Incorrect displayed list title '+row.id+'/'+lang);
+     assert.equal(v.controls.length,2);
+     for(const c of v.controls){
+       assert.ok(c.bounds.w>=43.95&&c.bounds.h>=43.95,'List action under 44px '+row.id);
+       assert.ok(c.name?.includes(label.de)&&c.name?.includes(label.zh),'List action name not contextual '+row.id);
+     }
+     if(!fallback){
+       const p=rendered.map[i];
+       assert.ok(p.hit.w>=43.95&&p.hit.h>=43.95&&inside(p.hit),'Clipped or undersized grid target '+row.id);
+       for(const lang of ['de','zh'])assert.ok(sameLanguage(p[lang],label[lang],lang),'Truncated or missing map title '+row.id+'/'+lang);
+       assert.ok(p.name?.includes(label.de)&&p.name?.includes(label.zh),'Map name not contextual '+row.id);
+       assert.ok(p.text.every(t=>inside(t.bounds)&&t.size>=(t.zh?13:15)*rootFont/16),'Map title clipped or below minimum font '+row.id);
+       for(const q of rendered.map.slice(i+1)){
+         assert.equal(overlaps(p.hit,q.hit),false,'Map targets overlap '+row.id+'/'+q.id);
+         assert.ok(p.text.every(t=>q.text.every(u=>!overlaps(t.bounds,u.bounds))),'Map labels overlap '+row.id+'/'+q.id);
+       }
+     }
+   }
+ };
  const launch=async(branch,group,page,row,which)=>{
    const key=branch==='lesen'?row.knoten:row.kurs_id,n=index.get(key);
    assert.ok(n?.href, 'Missing canonical original '+row.id);
@@ -132,11 +222,11 @@ try{
    const expected=branch==='lesen'?(url.hash.startsWith('#lernweg/pilot-zug/')?'[data-pilot-step="'+id+'"]':'[data-skill-view="'+id+'"]'):
      '[data-course-set="'+n.setId+'"][data-course-entry="'+n.entryId+'"]';
    const selector=which==='list'?'#zoom-course [data-pilot-id="'+row.id+'"] a':'#graph svg [data-pilot-id="'+row.id+'"]';
-   await tapKey(selector);
+   await (touchWidth?tapTouch:tapKey)(selector);
    await eventually(`location.hash===${Q(url.hash)}&&!!${$(expected)}&&!!document.querySelector('#inhalt article .study-answer')`,'Original not opened '+row.id+' '+which);
    assert.equal(await ev("new URL(location.href).searchParams.get('netz-gruppen')"),'v2');
    const back='[data-course-nav] [data-course-link="lernnetz"]';
-   await tapKey(back);await loaded(branch,group,page);
+   await (touchWidth?tapTouch:tapKey)(back);await loaded(branch,group,page);
    await eventually(`document.activeElement?.dataset.networkNode===${Q(key)}||document.activeElement?.dataset.v4ListNode===${Q(key)}`,
       'Return focus did not match '+row.id+' '+which);
  };
@@ -146,11 +236,17 @@ try{
    await eventually(`!!${$(sel)}`,'Bilingual pilot result unavailable: '+title);
    return sel;
  };
- await cdp('Page.enable');await cdp('Runtime.enable');await metrics(390,844);
+ await cdp('Page.enable');await cdp('Runtime.enable');await metrics(touchWidth??390,touchWidth===320?568:844);
+ if(touchWidth){
+   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+   if(largeFont)await cdp('Page.addScriptToEvaluateOnNewDocument',{
+     source:"document.addEventListener('DOMContentLoaded',()=>{document.documentElement.style.fontSize='20px';},{once:true});"
+   });
+ }
  await open(map);await ready();
  // Navigate from the normal public entry with the explicit draft switch.
  await click('[data-pilot-entry="treffen"]');await loaded('treffen');
- let tested=0,passages=0;
+ let tested=0,passages=0,mapTaps=0,listTaps=0,fallbackRows=0;
  for(const key of ['treffen','lesen']){
    if(key==='lesen'){
      // A mode can resume its own previous focus or carry the current
@@ -163,15 +259,18 @@ try{
      await click('[data-pilot-pick-group="'+group.id+'"]');
      const pages=Math.ceil(group.eintraege.length/6);
      for(let page=0;page<pages;page++){
-       await loaded(key,group.id,page);await ensureList();
+       await loaded(key,group.id,page);await layoutReady();
+       const fallback=touchWidth!==null&&await ev("!document.querySelector('.v2-pilot-space').hidden");
+       await ensureList(fallback);
        const pageRows=group.eintraege.slice(page*6,(page+1)*6);
        const ids=pageRows.map(r=>r.id);
        assert.deepEqual(await entries('#zoom-course [data-pilot-id]'),ids,`List order: ${key}/${group.id}/${page}`);
-       assert.deepEqual([...(await entries('#graph svg [data-pilot-id]'))].sort(),[...ids].sort(),`Map membership: ${key}/${group.id}/${page}`);
+       if(touchWidth)await pageTargets(pageRows,fallback);
+       else assert.deepEqual([...(await entries('#graph svg [data-pilot-id]'))].sort(),[...ids].sort(),`Map membership: ${key}/${group.id}/${page}`);
        for(const row of smoke?(page===0?[pageRows[0]]:[]):pageRows){
-         await launch(key,group.id,page,row,'map');
-         await launch(key,group.id,page,row,'list');
-         passages+=2;
+         if(!fallback){await launch(key,group.id,page,row,'map');passages++;if(touchWidth)mapTaps++;}
+         else fallbackRows++;
+         await launch(key,group.id,page,row,'list');passages++;if(touchWidth)listTaps++;
        }
        tested+=ids.length;
        if(page+1<pages){
@@ -179,7 +278,9 @@ try{
          // Sample in the SAME browser evaluation as the page change, before
          // an animation frame can hide stale interactive SVG membership.
          const actual=await ev(`document.querySelector('[data-pilot-page-next]').click();({page:Number(${graph}.dataset.pilotPage), map:[...document.querySelectorAll('#graph svg [data-pilot-id]')].map(n=>n.dataset.pilotId).sort(), list:[...document.querySelectorAll('#zoom-course [data-pilot-id]')].map(n=>n.dataset.pilotId)})`);
-         assert.deepEqual(actual,{page:page+1,map:[...next].sort(),list:next},`Atomic pilot page: ${key}/${group.id}/${page+1}`);
+         assert.deepEqual({page:actual.page,list:actual.list},{page:page+1,list:next},`Atomic pilot page: ${key}/${group.id}/${page+1}`);
+         assert.ok(touchWidth?actual.map.every(id=>next.includes(id)):JSON.stringify(actual.map)===JSON.stringify([...next].sort()),
+           `Atomic pilot map membership: ${key}/${group.id}/${page+1}`);
        }
      }
      await click('[data-pilot-group-parent]');await loaded(key);
@@ -187,7 +288,12 @@ try{
    console.log('PASS distinct='+tested+' exact map/list routes and returns executed='+passages);
  }
  assert.equal(tested,132);
- if(!smoke)assert.equal(passages,264);
+ if(touchWidth){
+   if(!smoke){assert.equal(listTaps,132);assert.equal(mapTaps+fallbackRows,132);}
+   assert.equal(passages,mapTaps+listTaps);
+   console.log('T12A_TOUCH '+JSON.stringify({width:touchWidth,height:touchWidth===320?568:844,font:largeFont?20:16,smoke,
+     physicalDevice:false,tested,mapTaps,listTaps,fallbackRows,release:payload.version}));
+ }else if(!smoke)assert.equal(passages,264);
  // Search results use the same reviewed display metadata, open its context,
  // and stay independent of the course exercise's original terms and data.
  for(const [q,id,group] of [
@@ -197,6 +303,17 @@ try{
    ['Verabredung verstehen','zug-zeit-umrechnen','zahlen-uhrzeit'],['读懂见面时间','zug-zeit-umrechnen','zahlen-uhrzeit']
  ]){await click(await find(q,id));await loaded('lesen',group);}
  await selectMode('themes');
+ for(const group of data.treffen.gruppen){
+   for(const [i,row] of group.eintraege.entries()){
+     if(!row.kartentitel)continue;
+     for(const query of Object.values(row.kartentitel)){
+       const result=await find(query,row.kurs_id);
+       const title=await ev(`${$(result)}.textContent`);
+       assert.ok(title.includes(row.kartentitel.de)&&title.includes(row.kartentitel.zh),'Search result did not show contextual title '+row.id);
+       await click(result);await loaded('treffen',group.id,Math.floor(i/6));
+     }
+   }
+ }
  for(const [pkg,witness] of [['P04','M010'],['P29','M090'],['P36','M102'],['P37','M104']]){
    const all=data.treffen.gruppen.flatMap(g=>g.eintraege.map(r=>({g:g.id,r})));
    const {g,r}=all.find(x=>x.r.id===witness);
@@ -213,7 +330,7 @@ try{
  await open('faehigkeiten-baum.html?netz-v4=all');await ready();
  assert.equal(await ev(`Boolean(${graph}.dataset.pilotBranch||document.querySelector('[data-pilot-entry]'))`),false,'Opt-in pilot escaped its flag');
  assert.deepEqual(exceptions.map(x=>x.text),[],'Uncaught browser exceptions');
- console.log('PASS T13/T14 pilot source and menu parity; exact original package contexts; release '+payload.version+'; '+(smoke?'representative routes only':'all 264 UI routes/returns'));
+ console.log('PASS T13/T14 pilot source and menu parity; exact original package contexts; release '+payload.version+'; '+(smoke?'representative routes only':passages+' UI routes/returns'));
 }catch(error){console.error(error);process.exitCode=1;}
 finally{
  try{ws?.close();}catch{}

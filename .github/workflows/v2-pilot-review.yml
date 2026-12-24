@@ -1,0 +1,56 @@
+name: Lernnetze V2 Prüfungen T11 T12a
+on:
+  push:
+    branches: ['dot/lernnetze-v2-review-20261225']
+permissions:
+  contents: read
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 320, font: ''}
+          - {width: 390, font: ''}
+          - {width: 320, font: '--large-font'}
+          - {width: 390, font: '--large-font'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Build exact pilot keeping R11 rollback
+        run: |
+          printf '%s\n' '{"version":"7cc1d4a852ff06912b345da8"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          cat lernnetz-release.json
+      - name: Actual CDP touch routes
+        run: |
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-pilot-groups.mjs . --touch=${{ matrix.width }} ${{ matrix.font }}
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Build exact pilot keeping R11 rollback
+        run: |
+          printf '%s\n' '{"version":"7cc1d4a852ff06912b345da8"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          cat lernnetz-release.json
+      - name: Node tests and inventory
+        run: |
+          for sha in f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42 4221fee9754cd1fc9f1adc4f0867c22a5cf7f970 6804e2a6a30269c7b501427fda21d37be6d3c6fc; do git cat-file -e "$sha^{commit}" || git fetch --no-tags --depth=1 origin "$sha"; done
+          npm run test:lernnetz
+          node --test tests/network-v2-interaction.test.mjs
+      - name: Actual Chrome T11 and regressions
+        run: |
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-interaction.mjs .
+          node tests/study-browser-v4.mjs .
+          node tests/study-browser-v2-keyboard-list.mjs .

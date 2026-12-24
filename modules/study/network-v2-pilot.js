@@ -33,9 +33,10 @@ export function createSemanticPilot({index,readingGroup,permit=noop,edgeAllowed=
        const t=pair(row?.titel),value=member(row);
        if(!t||!value||rows.has(row.id)||access.has(value.node.id)||!targetIds.has(value.node.id))return;
        const context=row.kontext?pair(row.kontext):value.source?.title??null;
-       if(row.kontext&&!context)return;
+       const mapTitle=row.kartentitel?pair(row.kartentitel):null;
+       if((row.kontext&&!context)||(row.kartentitel&&!mapTitle))return;
        access.add(value.node.id);rows.add(row.id);
-       members.push(Object.freeze({...value.node,title:t,pilotId:row.id,pilotTitleDetails:context,pilotSource:value.source??null,
+       members.push(Object.freeze({...value.node,title:t,pilotId:row.id,pilotMapTitle:mapTitle,pilotTitleDetails:context,pilotSource:value.source??null,
          pilotKey:key,pilotGroupKey:groupId}));
      }
      const g=Object.freeze({id:groupPrefix+key+':'+groupId,key:groupId,pilotKey:key,parentId:parent.id,kind:'group',title,
