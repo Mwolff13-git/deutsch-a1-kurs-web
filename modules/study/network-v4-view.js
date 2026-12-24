@@ -12,7 +12,7 @@ import {readReleaseFile} from './release-files.js';
 import {readNetworkState,writeNetworkState,resolveNetworkSwitch,resolveNetworkRestore,cleanNetworkViewUI} from './network-v4-session.js';
 import {markNetworkDeparture} from './network-return-route.js';
 import {readPilotInteraction,readZoomGesturePreference,writeZoomGesturePreference,opticalZoomState,pilotCanvasHeight,orderedBranchRows,orderNetworkMarks,pilotTargetGrid,squaredPilotHit} from './network-v2-interaction.js';
-import {fullStepPairBundles,isReviewedCrossType,fullLessonActionId} from './network-v2-full-bundles.js';
+import {fullStepPairBundles,isReviewedCrossType,fullLessonActionId,refreshFullEdge} from './network-v2-full-bundles.js';
 import {readingPilot,meetingPilot} from './network-v2-pilot-keys.js';
 import {progressSnapshot,progressState,statusLabel} from './skill-network-progress.js';
 import {createLearningProgress,isLearningProgressKey} from './learning-progress-v2.js';
@@ -1043,7 +1043,20 @@ export async function mountNetworkV4(scope){
    target?.focus();
  }
  function showEdge(edge,{keyboard=false}={}){
-   if(!allowed()||cross.checked&&!isCrossEdge(edge))return;
+   if(!allowed())return;
+   if(fullPreview){
+     // A cold overview knows endpoints but not all approved example routes.
+     // withData owns the frame token: navigating away or entering an exam
+     // while the catalogue is loading invalidates this explanation request.
+     if(!catalog||!relations){
+       clearEdge();
+       void withData(true,()=>showEdge(edge,{keyboard}));
+       return;
+     }
+     edge=refreshFullEdge(edge,index,{...opts,local:projection?.local===true});
+     if(!edge){clearEdge();if(keyboard)focusEdgePicker();return;}
+   }
+   if(cross.checked&&!isCrossEdge(edge))return;
    const a=index?.get(edge.a),b=index?.get(edge.b);
    if(edge.originals){
      const evidence=edge.originals.filter(e=>(!fullPreview||!cross.checked||isCrossEdge(e))&&displayed(e,index.get(e.a),index.get(e.b)));
