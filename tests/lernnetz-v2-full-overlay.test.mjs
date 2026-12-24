@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createV4Index} from '../modules/study/network-v4-data.js';
+import {refreshFullEdge,fullLessonActionId} from '../modules/study/network-v2-full-bundles.js';
 import {prepareFullNetwork} from '../modules/study/network-v2-full-overlay.js';
 import {fullNetworkData as data} from '../modules/study/network-v2-full-data.js';
 import {packageInSubtopic} from '../modules/study/network-v4-presentation.js';
@@ -91,4 +92,31 @@ test('A12b only exact canonical source access pairs share one row; different sam
    assert.equal(full.search(b,{limit:10})[0].id,b);
  }
  assert.ok(full.search('anprobieren',{limit:40}).some(n=>n.progressId!=='module-kleidung/kleidung-word-2'&&n.title[0].includes('anprobieren')));
+});
+
+test('all 25 shallow Q relations resolve fresh exact evidence, never stale/blocked handles',()=>{
+ const shallow=createV4Index({overview:docs.overview,full:true,fullData:data,context});
+ const full=createV4Index({...docs,full:true,fullData:data,context});
+ const gated=createV4Index({...docs,full:true,fullData:data,context:{status:'active'}});
+ const rows=data.edgeUpdates.filter(r=>r.kind==='v4-shared-context');
+ assert.equal(rows.length,25);
+ for(const row of rows){
+   const stale=edgesOf(shallow,row.a).find(e=>e.id===row.id);
+   assert.ok(stale);assert.equal(stale.targetId,undefined);assert.equal(stale.evidenceIds,undefined);
+   const fresh=refreshFullEdge(stale,full);
+   assert.equal(fullLessonActionId(fresh),row.targetId);
+   assert.deepEqual(fresh.evidenceIds,row.evidenceIds);
+   assert.ok(full.get(fresh.targetId)?.href);
+   assert.equal(refreshFullEdge(stale,gated),null);
+   assert.equal(refreshFullEdge({...stale,id:'invalid'},full),null);
+   assert.equal(refreshFullEdge({...stale,a:stale.b,b:stale.a},full),null);
+ }
+ const stale=rows.slice(0,2).map(r=>edgesOf(shallow,r.a).find(e=>e.id===r.id));
+ const bundle={id:'test-bundle',originals:[...stale,{...stale[0],id:'bogus'}]};
+ assert.deepEqual(refreshFullEdge(bundle,full).originals.map(e=>e.targetId),rows.slice(0,2).map(e=>e.targetId));
+ const local=data.newEdges.find(r=>r.id.startsWith('v2full:stage5-'));
+ const localEdge=edgesOf(full,local.a).find(e=>e.id===local.id);
+ assert.ok(localEdge.localOnly);
+ assert.equal(refreshFullEdge(localEdge,full),null);
+ assert.equal(refreshFullEdge(localEdge,full,{local:true}),localEdge);
 });

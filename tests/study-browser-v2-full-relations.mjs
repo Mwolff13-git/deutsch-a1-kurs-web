@@ -106,6 +106,11 @@ try{
  const targetHash='#lernweg/faehigkeiten/einkaufen/einkaufen-schreiben-backwaren';
  await open(map);
  await eventually(`${g}?.dataset.networkV4==='all'&&${g}.dataset.focusId==='a1-root'`,'Full map overview not mounted',20000);
+ // Cold overview: require the approved Q target to become an actual link
+ // when opened before any search or deeper navigation.
+ const coldQ='v4:shared-context:sub:freizeit:meet-invitations|sub:umwelt:weather-seasons';
+ await viaPicker(coldQ);
+ await eventually(`[...${note}.querySelectorAll('a')].some(a=>a.innerText.includes('Lernziel öffnen')&&new URL(a.href).hash==='#ueben/a1-m03-l04/m03-l04-read')`,'Cold Q evidence did not hydrate the exact canonical target');
  await click('[data-v4-mode=steps]');
  await eventually(`${g}.dataset.viewMode==='steps'&&!!${$(line)}`,'No reviewed optional/sequence SVG pair bundle');
  assert.equal(await ev(`document.querySelectorAll(${Q(line)}).length`),1,'Pairs visually duplicated');
@@ -133,16 +138,23 @@ try{
  await click(cross);
  assert.equal(await ev(`${note}.hidden`),true,'Cross-only filter retained non-cross hot edge');
  await click(cross);
- const group='#graph [data-step-group-node="sgrp:2:grammar"]';
- await eventually(isVisible(group),'No steps grammar group');
+ // The former grammar fixture now has six cross-links by reviewed data.
+ // Use stage4 response/people, the actual one-sequence-only branch, and
+ // verify eligibility before testing the empty filter.
+ const group='#graph [data-step-group-node="sgrp:4:response"]';
+ await eventually(isVisible(group),'No transfer response group');
  await ev(`${$(group)}.focus()`);await key('Enter',13);
- await eventually(`${g}.dataset.stepGroup==='sgrp:2:grammar'&&${g}.dataset.level==='2'&&!!${$(picker)}&&! ${$(picker)}.hidden`,'No accessible grammar branch');
+ await eventually(`${g}.dataset.stepGroup==='sgrp:4:response'&&${g}.dataset.level==='2'`,'No accessible transfer branch');
+ await click('[data-pilot-pick-group="f:menschen"]');
+ await eventually(`${g}.dataset.pilotGroup==='f:menschen'&&!!${$(picker)}&&! ${$(picker)}.hidden`,'No accessible transfer/people relation picker');
  if(!await ev(`${$(picker)}.open`))await click(picker+' summary');
+ assert.deepEqual(await ev(`[...${$(select)}.options].map(o=>o.value).filter(Boolean)`),['inventory:f3ae01bfc894e249b3'],'Expected the exact sole sequence before applying the cross-only filter');
  await click(cross);
  const empty=picker+' [data-v4-edge-empty]';
  await eventually(`${isVisible(empty)}&&${$(empty)}.innerText.includes('keine Querverbindungen')&&${$(empty)}.innerText.includes('此视图没有跨主题关联。')`,'No bilingual empty state in branch with only sequence relation');
  await click(empty+' button');
  await eventually(`! ${$(cross)}.checked&&${isVisible(select)}&&document.activeElement===${$(select)}`,'Empty state action did not clear filter and restore focus');
+ assert.deepEqual(await ev(`[...${$(select)}.options].map(o=>o.value).filter(Boolean)`),['inventory:f3ae01bfc894e249b3'],'Recovered relation is not the original sequence');
  await click('#zoom-reset');
  await eventually(`${g}.dataset.level==='1'&&!!${$(line)}`,'Could not return to bundled overview');
  await viaPicker(optional);
