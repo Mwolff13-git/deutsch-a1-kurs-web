@@ -636,3 +636,13 @@ svg:active{cursor:grabbing}
  }
  #graph[data-network-v4] .v4-modes [data-v2-gesture-toggle]{padding:.1rem}
 }
+@media(min-width:431px){
+ /* Bilingual labels share one button but use two compact lines, leaving
+    room for the A/B control on the same desktop toolbar row. */
+ #graph[data-network-v4] .v4-modes [data-v4-mode]{
+   padding:.18rem .38rem;line-height:1.1
+ }
+ #graph[data-network-v4] .v4-modes [data-v4-mode] .zh{
+   display:block;color:var(--muted);font-size:.76rem;line-height:1.1
+ }
+}
