@@ -1,0 +1,48 @@
+name: Verben QA Runde 5 – geprüften Stand sichern
+on:
+  push:
+    branches: ['dot/verb-level-qa-r5-build-20261224']
+permissions:
+  contents: write
+concurrency:
+  group: verb-level-qa-r5-build-20261224
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exakten Kandidaten rekonstruieren, testen und sichern
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '7075fe46cc789ac32816da8e55de79b1655f5f61'
+          git archive HEAD .qa-verb-r5-payload | tar -x -C "$RUNNER_TEMP"
+          git checkout --detach 7075fe46cc789ac32816da8e55de79b1655f5f61
+          payload="$RUNNER_TEMP/.qa-verb-r5-payload"
+          python3 "$payload/apply.py" verben/data/verb-levels-v1.json "$payload/bank-delta.b64"
+          cp "$payload/tests/lernnetz-verb-r1-level-qa.test.mjs" "tests/lernnetz-verb-r1-level-qa.test.mjs"
+          base64 -d "$payload/tests/lernnetz-verb-r3-content.test.mjs.gz.b64" | gzip -d > "tests/lernnetz-verb-r3-content.test.mjs"
+          cp "$payload/tests/lernnetz-verb-r4-logic.test.mjs" "tests/lernnetz-verb-r4-logic.test.mjs"
+          cp "$payload/verben/data/v17-source/batch-1.txt" "verben/data/v17-source/batch-1.txt"
+          cp "$payload/verben/data/v17-source/batch-2.txt" "verben/data/v17-source/batch-2.txt"
+          cp "$payload/verben/data/v17-source/batch-3.txt" "verben/data/v17-source/batch-3.txt"
+          cp "$payload/verben/data/v17-source/batch-4.txt" "verben/data/v17-source/batch-4.txt"
+          base64 -d "$payload/verben/data/verb-vertiefung-v1.json.gz.b64" | gzip -d > "verben/data/verb-vertiefung-v1.json"
+          base64 -d "$payload/verben/modules/learning-ui.js.gz.b64" | gzip -d > "verben/modules/learning-ui.js"
+          cp "$payload/verben/modules/verb-level-model.js" "verben/modules/verb-level-model.js"
+          node --test tests/lernnetz-verb-r1-level-qa.test.mjs tests/lernnetz-verb-r3-content.test.mjs tests/lernnetz-verb-r3-logic.test.mjs tests/lernnetz-verb-r4-logic.test.mjs tests/lernnetz-verb-insights-model.test.mjs tests/lernnetz-verb-eleven-round.test.mjs tests/lernnetz-verb-module.test.mjs 
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          git add -A
+          test "$(git write-tree)" = '8bd8ebbdd9db87d8704c672025c20e467270df18'
+          test -z "$(git ls-remote --heads origin refs/heads/dot/verb-level-qa-r5-20261224)"
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'QA: fünfte Prüfrunde der Verben-Level'
+          git push origin HEAD:refs/heads/dot/verb-level-qa-r5-20261224
+          git rev-parse HEAD HEAD^{tree}
