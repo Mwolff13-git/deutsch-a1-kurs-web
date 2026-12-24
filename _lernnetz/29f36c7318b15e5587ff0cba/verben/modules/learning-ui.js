@@ -2,7 +2,7 @@ import {accuracyCopy,answerResultCopy} from '../../modules/study/course-learning
 import {resolveCourseEntry,restorableCourseRoute} from './course-entry.js';
 import {readReleaseFile} from '../../modules/study/release-files.js';
 import {exactTableAudio} from './v21-conjugation.js';
-import {createLevelBank,assessedL1History,canStartLevel,gradeLevelAnswer,isBankRound,levelAudioPath,pickLevelRows,planVerbDay} from './verb-level-model.js';
+import {createLevelBank,assessedL1History,canStartLevel,gradeLevelAnswer,isBankRound,levelAudioPath,pickLevelRows,planVerbDay,matchesDailyCompletion} from './verb-level-model.js';
 import {createLevelStore,LEVELS_KEY} from './verb-level-store.js';
 import {levelBadge,levelFilters,levelName,levelOptionMatch,levelResultMarkup,levelsPracticeMarkup,levelsProgressMarkup,levelTaskMarkup,verbLevelMenu} from './verb-level-view.js';
 import {scoreParts,verbScore} from './verb-eleven-score.js';
@@ -111,13 +111,34 @@ export async function boot(legacy){
   const levelViews=new Set(['levelMenu','levelSession','levelResult','levelDay']);
   const levelBankUrl=new URL('../data/verb-levels-v1.json',import.meta.url);
   let levelBank=new Map(), levelLoad='idle', levelVerb='', levelToken=null, levelError=null, levelResult=null,
-    levelQueue=[], dailyIndex=-1, levelUnsaved=false, levelAudio=null, levelAudioGeneration=0, levelRendered=null;
+    levelQueue=[], dailyIndex=-1, dailyCompletedIndex=-1, dailyAttempt=null, levelUnsaved=false, levelAudio=null, levelAudioGeneration=0, levelRendered=null;
+  function resetDay(){levelQueue=[];dailyIndex=dailyCompletedIndex=-1;dailyAttempt=null;if(levelResult)levelResult={...levelResult,daily:false};}
+  function completeDay(round){
+    if(!matchesDailyCompletion(levelQueue,dailyIndex,dailyCompletedIndex,dailyAttempt,round))return false;
+    dailyCompletedIndex=dailyIndex;dailyAttempt=null;return true;
+  }
+  let levelSubmitted=null;
   let levelStore;
   const levelState=()=>levelStore.read();
   const liveLevelFilter=value=>value==='2'||value==='3';
   const dayUsesLevelBank=()=>Object.keys(levelState().verbs).length>0;
   const routeUsesLevelBank=()=>view==='levelMenu'||view==='levelSession'||(view==='levelDay'&&dayUsesLevelBank());
-  const levelGuard=()=>!document.body.hasAttribute?.('data-exam-blocked')&&(Number(read(epochKey))||0)===epoch;
+  function clearLevelSubmitted(){
+    levelSubmitted=null;mount.querySelector('[data-level-own-answer]')?.remove();
+  }
+  const levelGuard=()=>{
+    const allowed=!document.body.hasAttribute?.('data-exam-blocked')&&(Number(read(epochKey))||0)===epoch;
+    if(!allowed)clearLevelSubmitted();
+    return allowed;
+  };
+  function currentLevelSubmitted(round,task){
+    const saved=levelSubmitted;
+    if(!levelGuard()||!round?.feedback||!task||!saved||saved.token!==round.token||
+       saved.i!==round.i||saved.id!==task.id||saved.objective!==round.objective){
+      clearLevelSubmitted();return null;
+    }
+    return saved.raw;
+  }
   const localDay=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86_400_000);};
   async function fetchLevels(){
     if(!levelGuard()||levelLoad==='loading'||levelLoad==='ready')return;
@@ -148,43 +169,43 @@ export async function boot(legacy){
   }
   function menuLevel(id,{history='push',inDaily=false}={}){
     if(!byId.has(id)||!levelState().verbs[id]?.l1||!levelGuard())return;
-    if(!inDaily)dailyIndex=-1;
+    if(!inDaily)resetDay();
     levelVerb=id;levelToken=null;levelError=null;levelUnsaved=false;
     void fetchLevels();
     go('levelMenu',true,history);
   }
-  function launchLevel1(id,origin='levelMenu',{card=false,dailyReview=false}={}){
-    if(!byId.has(id)||!levelGuard())return;
+  function launchLevel1(id,origin='levelMenu',{card=false,dailyReview=false,dailyToken=null}={}){
+    if(!byId.has(id)||!levelGuard())return false;
     const previous=manualRounds.get(id);
-    manual=!card&&!dailyReview&&!previous?.dailyReview&&activeRound(previous?.cursor,previous?.round,id)?{...previous,origin,navDepth:1}:
-      {cursor:{kind:'card',id},feedback:null,origin,navDepth:1,dailyReview};
+    manual=!card&&!dailyReview&&!previous?.dailyReview&&activeRound(previous?.cursor,previous?.round,id)?{...previous,origin,navDepth:1,dailyToken}:
+      {cursor:{kind:'card',id},feedback:null,origin,navDepth:1,dailyReview,dailyToken};
     mixedRoute=false;
     if(!go('flow',true)){manual.navDepth=0;rh.replace(snapshot());}
+    return true;
   }
-  function startVerbLevel(n,errorMode=false,history='push'){
-    if(!levelGuard()||!levelVerb)return;
+  function startVerbLevel(n,errorMode=false,history='push',{dailyReview=false}={}){
+    if(!levelGuard()||!levelVerb)return false;
     const state=levelState();
-    if(n===1&&!errorMode){launchLevel1(levelVerb);return;}
-    if(!canStartLevel(levelBank,state,levelVerb,n))return;
+    if(n===1&&!errorMode)return launchLevel1(levelVerb);
+    if(!canStartLevel(levelBank,state,levelVerb,n))return false;
     const entry=levelBank.get(levelVerb)[n], row=state.verbs[levelVerb]?.[n];
     const token=newInsightRoundId();
     levelUnsaved=false;
     if(errorMode){
       const picked=(row?.errors??[]).filter(id=>entry.byId.has(id));
-      if(!picked.length)return;
-      levelError={id:levelVerb,level:n,token,picked,results:[],i:0,feedback:false,objective:false,errors:true};
-      levelToken=token;go('levelSession',true,history);return;
+      if(!picked.length)return false;
+      levelError={id:levelVerb,level:n,token,picked,results:[],i:0,feedback:false,objective:false,errors:true,dailyReview};
+      levelToken=token;go('levelSession',true,history);return true;
     }
-    levelError=null;
     if(state.active?.id===levelVerb&&state.active.level===n&&isBankRound(levelBank,state.active)){
-      levelToken=state.active.token;go('levelSession',true,history);return;
+      levelError=null;levelToken=state.active.token;go('levelSession',true,history);return true;
     }
-    if(state.active&&!window.confirm('Eine andere Levelrunde ist noch offen. Soll sie durch diese Runde ersetzt werden? · 已有一轮练习尚未完成。要开始新的一轮并替换它吗？'))return;
+    if(state.active&&!window.confirm('Eine andere Levelrunde ist noch offen. Soll sie durch diese Runde ersetzt werden? · 已有一轮练习尚未完成。要开始新的一轮并替换它吗？'))return false;
     const picked=pickLevelRows(entry,row?.picked);
-    if(!picked){levelUnsaved=true;render(false);return;}
+    if(!picked){levelUnsaved=true;render(false);return false;}
     const next={id:levelVerb,level:n,token,picked,results:[],i:0,feedback:false,objective:false,day:localDay()};
-    if(!levelStore.start(next,state.active?.token??null)){levelUnsaved=true;render(false);return;}
-    levelToken=token;go('levelSession',true,history);
+    if(!levelStore.start(next,state.active?.token??null)){levelUnsaved=true;render(false);return false;}
+    levelError=null;levelToken=token;go('levelSession',true,history);return true;
   }
   const activeLevelRound=()=>{
     const r=levelError?.token===levelToken?levelError:levelState().active;
@@ -230,11 +251,26 @@ export async function boot(legacy){
     if(!r||!task||r.feedback)return;
     let outcome=skip?'skip':gradeLevelAnswer(task,raw,r.objective,r.level);
     if(outcome===null)return;
+    if(outcome==='format'){
+      const form=mount.querySelector('[data-level-form]'),input=form?.querySelector('#gv-level-answer');
+      if(!form||!input)return;
+      let hint=form.querySelector('[data-level-format-error]');
+      if(!hint){
+        hint=document.createElement('p');hint.id='gv-level-format-error';hint.dataset.levelFormatError='';
+        hint.className='hint';hint.setAttribute('role','alert');form.append(hint);
+      }
+      hint.innerHTML=words('请按题目顺序填写所有信息，用 | 分隔各项，并保留要求的姓名冒号。','Fülle alle Angaben in der geforderten Reihenfolge aus; trenne die Felder mit | und verwende die geforderten Namens-Doppelpunkte.');
+      input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',hint.id);
+      input.focus({preventScroll:true});return;
+    }
     // Unknown free-form answers can still earn evidence through a different,
     // constrained task. Do not reveal either model before the alternative.
     const objective=outcome==='unclear'&&!r.objective&&!!task.objective;
     const next=objective?{...r,objective:true}:{...r,feedback:true,results:[...r.results,outcome==='right'?1:outcome==='wrong'?0:null]};
     if(levelTransition(r,next)){
+      clearLevelSubmitted();
+      if(next.feedback&&!skip&&typeof raw==='string')
+        levelSubmitted={token:next.token,i:next.i,id:task.id,objective:next.objective,raw};
       render(objective);rh.replace(snapshot());
       mount.querySelector(objective?'#gv-level-answer':'[data-level-feedback]')?.focus({preventScroll:true});
     }
@@ -244,9 +280,25 @@ export async function boot(legacy){
     const r=displayedLevelRound();
     if(!r?.feedback)return;
     const next={...r,i:r.i+1,feedback:false,objective:false};
+    let dailyReviewOutcome;
+    if(next.i===r.picked.length&&r.errors&&r.dailyReview){
+      if(next.results.some(v=>v!==0&&v!==1))dailyReviewOutcome='ungraded';
+      else if(insights.recordDailyLevelReview(next,levelBank.get(r.id)?.[r.level]))dailyReviewOutcome='saved';
+      else{
+        levelUnsaved=true;
+        if(!mount.querySelector('[data-level-save-error]')){
+          const message=document.createElement('p');message.dataset.levelSaveError='';message.setAttribute('role','alert');
+          message.innerHTML=words('无法保存复习日期。请再次点击查看结果。','Wiederholungstermin nicht gespeichert. Bitte versuche das Auswerten erneut.');
+          mount.querySelector('.gv-level-task')?.append(message);
+        }
+        return;
+      }
+    }
     if(!levelTransition(r,next))return;
+    clearLevelSubmitted();
     if(next.i===r.picked.length){
-      levelResult={id:r.id,level:r.level,results:next.results,errorMode:!!r.errors};
+      const daily=completeDay({id:r.id,level:r.level,token:r.token,lane:r.errors?(r.dailyReview?'due':null):'open'});
+      levelResult={id:r.id,level:r.level,results:next.results,errorMode:!!r.errors,dailyReviewOutcome,daily};
       levelError=null;go('levelResult',true,'replace');return;
     }
     render(true);rh.replace(snapshot());
@@ -285,22 +337,34 @@ export async function boot(legacy){
       fresh:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id),day:localDay()
     });
   }
-  function beginDay(index){
+  function beginDay(index,expected){
     if(!levelGuard())return;
-    if(index===0||!levelQueue.length)levelQueue=dayPlan();
-    const item=levelQueue[index];if(!item)return;
-    dailyIndex=index;levelVerb=item.id;levelUnsaved=false;
-    if(item.level===1)launchLevel1(item.id,'levelDay',{dailyReview:item.lane==='due'});
-    else startVerbLevel(item.level,item.lane==='due');
+    const previousQueue=levelQueue, queue=levelQueue.length?levelQueue:dayPlan();
+    const item=queue[index];
+    if(index!==dailyCompletedIndex+1||!item||!expected||item.id!==expected.id||item.level!==expected.level||item.lane!==expected.lane){
+      render(false);return;
+    }
+    const before={dailyIndex,dailyAttempt,levelVerb,levelUnsaved,levelToken,levelError,levelResult,manual,mixedRoute};
+    levelQueue=queue;dailyIndex=index;levelVerb=item.id;levelUnsaved=false;
+    const dailyToken=newInsightRoundId();
+    const started=item.level===1?
+      launchLevel1(item.id,'levelDay',{dailyReview:item.lane==='due',dailyToken}):
+      startVerbLevel(item.level,item.lane==='due','push',{dailyReview:item.lane==='due'});
+    if(started){dailyAttempt={...item,index,token:item.level===1?dailyToken:levelToken};return;}
+    const failed=levelUnsaved;
+    ({dailyIndex,dailyAttempt,levelVerb,levelUnsaved,levelToken,levelError,levelResult,manual,mixedRoute}=before);
+    levelQueue=previousQueue;
+    render(false);
+    if(failed)mount.querySelector('article')?.insertAdjacentHTML('afterbegin',note('未能开始练习。请重试。','Die Runde konnte nicht gestartet werden. Bitte versuche es erneut.'));
   }
   function dayMarkup(){
-    const available=dayPlan(), queue=dailyIndex>=0?levelQueue:available;
+    const queue=dailyIndex>=0?levelQueue:dayPlan();
     const names={due:['到期复习','Fällig zur Wiederholung'],new:['新动词','Neues Verb'],open:['继续下一等级','Offenes Level']};
     return '<article class="card">'+title('今日练习','Tagesrunde')+
       note('混合练习新动词、待复习的动词和已解锁的较高级别。','Eine Runde mit neuen Verben, fälligen Wiederholungen und freigeschalteten höheren Leveln.')+
       (queue.length?'<ol class="gv-level-day-rows">'+queue.map((item,i)=>'<li>'+
         '<strong>'+words(byId.get(item.id).zh,byId.get(item.id).de)+'</strong><br>'+words(...names[item.lane])+' · '+levelName(item.level,ui)+
-        (i===dailyIndex+1?' '+ui.action('levelDayRun','开始','Starten','data-level-index="'+i+'"',true):'')+'</li>').join('')+'</ol>':
+        (i===dailyCompletedIndex+1?' '+ui.action('levelDayRun',i===dailyIndex?'继续或重新开始':'开始',i===dailyIndex?'Fortsetzen oder neu starten':'Starten','data-level-index="'+i+'" data-day-id="'+esc(item.id)+'" data-day-level="'+item.level+'" data-day-lane="'+item.lane+'"',true):'')+'</li>').join('')+'</ol>':
         note('目前没有建议的练习。','Heute sind keine Übungen für diese Runde vorgemerkt.'))+
       (dailyIndex>=0?ui.action('levelDayReset','重新安排今日练习','Tagesrunde neu zusammenstellen'):'')+'</article>';
   }
@@ -437,10 +501,11 @@ export async function boot(legacy){
       query,listScroll,focusVerb:lastVerb,exerciseView,grammarFocus,grammarQuery};
   }
   function restore(data){
+    clearLevelSubmitted();
     clearTimeout(pendingBack);pendingBack=0;
     if(!['home','overview','practice','progress','legacy','flow','insight','application','applicationSession',...levelViews].includes(data?.view))return;
     legacy.stop();
-    if(data.epoch!==epoch){view='home';mixedRoute=false;manual=null;exerciseView=null;render(true);return;}
+    if(data.epoch!==epoch){resetDay();view='home';mixedRoute=false;manual=null;exerciseView=null;render(true);return;}
     view=data.view;coaching=null;
     if(levelViews.has(view)){
       levelVerb=byId.has(data.levelVerb)?data.levelVerb:'';
@@ -510,7 +575,8 @@ export async function boot(legacy){
     const next=blank();
     if(!storage.save('reset',[...entries,[key,JSON.stringify(next)],[roundKey,null],[MIXED_KEY,null],...repeatPinWrites(mixedIds),insightResetWrite(),[LEVELS_KEY,null],[epochKey,JSON.stringify(epoch+1)]]))return false;
     transformRounds.clear();manualRounds.clear();finishedManualRounds.clear();activeRoundBonus=null;grammarSessions.clear();basicGrammarSessions.clear();grammarFocus=null;grammarQuery='';coaching=null;applicationSessions.clear();applicationSession=applicationLast=null;applicationSelected.clear();applicationFilters={query:'',group:'',progress:'',selectedOnly:false};epoch++;
-    levelStore=createLevelStore({storage,ids:mixedIds,epoch});levelVerb='';levelToken=null;levelError=null;levelResult=null;levelQueue=[];dailyIndex=-1;
+    clearLevelSubmitted();
+    levelStore=createLevelStore({storage,ids:mixedIds,epoch});levelVerb='';levelToken=null;levelError=null;levelResult=null;resetDay();
     s=next;useRepeatPins(s,{});lastTargetedReview='';guided=null;guidedResumable=false;mixed=blankMixed();mixedRoute=false;manual=null;listScroll=0;lastVerb='';
     query={query:'',group:'',progress:'',grammar:'',level:''};
     go('home',true,'replace');return true;
@@ -583,6 +649,7 @@ export async function boot(legacy){
     return s;
   }
   function go(next,focus=false,mode='push'){
+    clearLevelSubmitted();
     if(pendingBack){clearTimeout(pendingBack);pendingBack=0;}
     legacy.stop();closeSettings();view=next;if(view!=='flow')mixedRoute=false;if(view!=='legacy')exerciseView=null;if(view!=='insight')coaching=null;if(view!=='applicationSession')applicationSession=null;render(focus);
     return mode==='replace'?rh.replace(snapshot()):rh.push(snapshot());
@@ -632,7 +699,7 @@ export async function boot(legacy){
         return;
       }
       if(kind==='levelDay'&&['home','practice'].includes(view)){
-        dailyIndex=-1;levelQueue=[];if(dayUsesLevelBank())void fetchLevels();go('levelDay',true);return;
+        resetDay();if(dayUsesLevelBank())void fetchLevels();go('levelDay',true);return;
       }
       if(kind==='levelBack'&&view==='levelMenu'){manual=null;go('overview',true,'replace');restoreList();return;}
       if(kind==='levelRetry'&&view==='levelMenu'){void fetchLevels();render(false);return;}
@@ -648,8 +715,8 @@ export async function boot(legacy){
       if(kind==='levelMenuPause'&&['levelSession','levelResult'].includes(view)){
         levelError=null;levelResult=null;menuLevel(levelVerb,{history:'replace',inDaily:dailyIndex>=0});return;
       }
-      if(kind==='levelDayReset'&&view==='levelDay'){dailyIndex=-1;levelQueue=[];render(true);return;}
-      if(kind==='levelDayRun'&&view==='levelDay'&&Number(el.dataset.levelIndex)===dailyIndex+1){beginDay(dailyIndex+1);return;}
+      if(kind==='levelDayReset'&&view==='levelDay'){resetDay();render(true);return;}
+      if(kind==='levelDayRun'&&view==='levelDay'&&Number(el.dataset.levelIndex)===dailyCompletedIndex+1){beginDay(dailyCompletedIndex+1,{id:el.dataset.dayId,level:Number(el.dataset.dayLevel),lane:el.dataset.dayLane});return;}
       if(kind==='levelDayNext'&&view==='levelResult'){go('levelDay',true,'replace');return;}
       if(view==='levelSession'){
         if(kind==='levelAudio')playLevelAudio(Number(el.dataset.levelAudio));
@@ -879,7 +946,7 @@ export async function boot(legacy){
         if(owner===s&&c.kind==='task')scoreMixedMain(mixed,c.id,r.main,'normal');
       }
       if(practicePhase(r).kind==='done'){
-        if(manual?.dailyReview)insights.recordDailyVerbReview(r);else insights.completeVerb(r);
+        if(manual?.dailyReview)manual.dailyReviewSaved=insights.recordDailyVerbReview(r);else insights.completeVerb(r);
       }
     }else if(kind==='roundPause'&&roundModes.has(c.kind)){
       save();if(manual?.origin==='levelDay'){manual=null;go('levelDay',true,'replace');return;}manual=null;go('home',true);return;
@@ -889,9 +956,25 @@ export async function boot(legacy){
       activeRoundBonus=null;
       if(!r.settled){r.settled=true;record(s,v.id,end.still===0);}
       if(manual){
+        const isDaily=manual.origin==='levelDay';
+        if(isDaily){
+          if(manual.dailyReview&&!manual.dailyReviewSaved){
+            manual.dailyReviewSaved=insights.recordDailyVerbReview(r);
+            if(!manual.dailyReviewSaved){
+              if(!mount.querySelector('[data-day-review-save-error]')){
+                const message=document.createElement('p');message.dataset.dayReviewSaveError='';message.setAttribute('role','alert');
+                message.innerHTML=words('无法保存复习日期。请再次点击返回列表。','Wiederholungstermin nicht gespeichert. Bitte versuche erneut, zur Liste zurückzukehren.');
+                mount.querySelector('article')?.append(message);
+              }
+              return;
+            }
+          }
+          if(!save())return;
+          completeDay({id:v.id,level:1,token:manual.dailyToken,lane:manual.dailyReview?'due':'new'});
+        }
         finishedManualRounds.add(manualRoundKey(r));
         if(manualRounds.get(v.id)?.round.seed===r.seed)manualRounds.delete(v.id);
-        save();rh.replace(snapshot());finish();return;
+        if(!isDaily)save();rh.replace(snapshot());finish();return;
       }
       if(owner===mixed)newMixedCard();
       else {
@@ -1069,11 +1152,12 @@ export async function boot(legacy){
   }
   window.addEventListener('storage',e=>{
     if(e.key===verbStoragePrefix+LEVELS_KEY){
+      clearLevelSubmitted();
       if(view==='overview')overviewRows();
       else if(view==='levelMenu'||view==='progress')render(false);
       return;
     }
-    if(e.key===null){syncAllPins();if(['application','applicationSession'].includes(view))updatePinView();else refreshPassiveInsights();return;}
+    if(e.key===null){clearLevelSubmitted();syncAllPins();if(['application','applicationSession'].includes(view))updatePinView();else refreshPassiveInsights();return;}
     if(e.key===verbStoragePrefix+INSIGHTS_KEY){if(view==='application')refreshApplicationDifficult();else refreshPassiveInsights();return;}
     if((e.key===verbStoragePrefix+key||e.key===verbStoragePrefix+'a1-verben-v2')&&['application','applicationSession'].includes(view)){updatePinView();return;}
     if(!e.key?.startsWith(verbStoragePrefix))return;
@@ -1188,6 +1272,7 @@ export async function boot(legacy){
     return extra(c,feedback);
   }
   function render(focus){
+    if(view!=='levelSession'||!levelGuard())clearLevelSubmitted();
     levelRendered=null;clearExerciseMedia();nav();
     document.body.setAttribute('data-verben-view',view);
     document.body.classList.toggle('course-verb-grammar',view==='legacy'&&(/^(grammar|practice|depth)/).test(exerciseView??''));
@@ -1232,15 +1317,16 @@ export async function boot(legacy){
       else if(view==='levelMenu'&&verb&&levelState().verbs[id]?.l1){
         mount.innerHTML=verbLevelMenu({verb,progress:levelState(),bank:levelBank,l1Mistakes:!!levelL1Mistake(id),performance:verbPerformance(s,id,mixed.scores),loading:levelLoad==='loading',failed:levelLoad==='failed'},ui);
         if(levelUnsaved)mount.insertAdjacentHTML('beforeend',note('未能保存新的学习轮次。','Die neue Runde konnte nicht gespeichert werden.'));
-      }else if(view==='levelResult'&&verb&&levelResult?.id===id)mount.innerHTML=levelResultMarkup({verb,...levelResult,daily:dailyIndex>=0},ui);
+      }else if(view==='levelResult'&&verb&&levelResult?.id===id)mount.innerHTML=levelResultMarkup({verb,...levelResult},ui);
       else {
         const round=activeLevelRound(), task=levelTask(round);
         if(view==='levelSession'&&verb&&round&&task){
           levelRendered=round;
-          mount.innerHTML=levelTaskMarkup({verb,round,task,unsaved:levelUnsaved},ui);
+          const submitted=currentLevelSubmitted(round,task);
+          mount.innerHTML=levelTaskMarkup({verb,round,task,unsaved:levelUnsaved,submitted},ui);
         }
-        else mount.innerHTML='<article class="card">'+title('练习暂不可用','Runde gerade nicht verfügbar')+
-          (levelLoad==='loading'?note('正在加载练习。','Aufgaben werden geladen.'):action('levelMenuPause','返回动词菜单','Zum Verbmenü'))+'</article>';
+        else {clearLevelSubmitted();mount.innerHTML='<article class="card">'+title('练习暂不可用','Runde gerade nicht verfügbar')+
+          (levelLoad==='loading'?note('正在加载练习。','Aufgaben werden geladen.'):action('levelMenuPause','返回动词菜单','Zum Verbmenü'))+'</article>';}
       }
       translations(mount,legacy.zh());
       if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
@@ -1297,7 +1383,10 @@ export async function boot(legacy){
     exerciseView='grammar';view='legacy';render(true);
   }else render(false);
   rh.init(snapshot());
-  window.addEventListener('pagehide',stopCourseLevelAudio);
+  window.addEventListener('pagehide',()=>{clearLevelSubmitted();stopCourseLevelAudio();});
+  if(typeof MutationObserver==='function')new MutationObserver(()=>{
+    if(document.body.hasAttribute('data-exam-blocked'))clearLevelSubmitted();
+  }).observe(document.body,{attributes:true,attributeFilter:['data-exam-blocked']});
   document.querySelector('#jsWarning')?.setAttribute('hidden','');
 }
 export const startup=window.A1Legacy&&!document.body.hasAttribute?.('data-exam-blocked')?boot(window.A1Legacy):Promise.resolve();

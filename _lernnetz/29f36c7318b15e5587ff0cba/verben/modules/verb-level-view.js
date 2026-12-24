@@ -77,16 +77,48 @@ export function levelsPracticeMarkup(ui){
   return '<section class="gv-level-practice"><h3>'+ui.words('按级别练习','Nach Lernlevel üben')+'</h3>'+
     '<div class="gv-design-grid">'+[1,2,3].map(n=>ui.action('levelFilter','第 '+n+' 级','Level '+n,'data-level="'+n+'"')).join('')+'</div></section>';
 }
-const bipair=(pair,ui,task,verb,field='context')=>!pair?'':(pair.de?'<p lang="de">'+ui.exercise.textMarkup(pair.de,{id:'level:'+verb.id+':'+task.id+':'+field,verb:verb.id})+'</p>':'')+
-  '<p '+(pair.de?'class="gv-translation" ':'')+'lang="zh-Hans">'+ui.esc(pair.zh)+'</p>';
+const bipair=(pair,ui,task,verb,field='context',requiredSource=false)=>!pair?'':(pair.de?'<p lang="de">'+ui.exercise.textMarkup(pair.de,{id:'level:'+verb.id+':'+task.id+':'+field,verb:verb.id})+'</p>':'')+
+  '<p '+(requiredSource?'class="gv-required-source" ':pair.de?'class="gv-translation" ':'')+'lang="zh-Hans">'+ui.esc(pair.zh)+'</p>';
+// These contexts are source material for the answer, not optional translations.
+function requiredChineseSource(task,context){
+  return !!context&&(task.kind==='translate'||/chinesisch/i.test(context.de??'')||
+    context.de==='Beispiel aus dem Kurs; ändere nur die Person und den Satztyp.');
+}
+// Explicit task/model pairs with exact existing sentence recordings; never guess an
+// audio match from a similar text. The media resolver rechecks both ID and text.
+const objectiveAudioSources=[
+  ['wohnen',['l2-s09-a','l2-s09-b'],'Ich wohne jetzt in Bonn.',null],
+  ['aussteigen',['l2-s09-a','l2-s09-b'],'Ich steige am Bahnhof aus.',null],
+  ['kosten',['l3-s09-b'],'Was kostet das Zimmer pro Nacht?',['plus','kosten',2,'model']],
+  ['warten',['l2-s10-a','l2-s10-b'],'Der Zug kommt in zehn Minuten. Wir warten ab jetzt noch zehn Minuten.',['plus','warten',5,'model']],
+  ['helfen',['l2-s10-a','l2-s10-b'],'Mein älterer Bruder hilft im Laden beim Tragen.',['round','helfen','retry',2]],
+  ['öffnen',['l2-s10-a','l2-s10-b'],'Es ist zu warm im Zimmer. Öffne bitte das Fenster, dann kommt Luft herein.',['plus','öffnen',5,'model']],
+  ['besuchen',['l3-s09-b'],'Wen besuchst du am Wochenende?',['plus','besuchen',2,'model']],
+  ['duschen',['l3-s09-b'],'Wann duschst du heute?',['plus','duschen',2,'model']]
+];
+function objectiveAudioButtons(verb,task,ui){
+  const text=task.objective?.model?.de;
+  const source=objectiveAudioSources.find(([v,ids,t])=>v===verb.id&&ids.includes(task.id)&&t===text);
+  if(!source)return '';
+  const id=source[3]?JSON.stringify(source[3]):'level:'+verb.id+':'+task.id+':objective-model';
+  return ui.exercise.audioMarkup?.(id,text)??'';
+}
 function audioButtons(task,role,ui){
   return (task.audio??[]).map((a,i)=>a.role===role?ui.action('levelAudio',
     role==='prompt'?'听录音 '+(i+1):'听示范答案',
     role==='prompt'?'Aufnahme '+(i+1)+' hören':'Musterantwort anhören','data-level-audio="'+i+'"'):'').join('');
 }
-export function levelTaskMarkup({verb,round,task,navAway,unsaved=false},ui){
+export function levelTaskMarkup({verb,round,task,navAway,unsaved=false,submitted=null},ui){
   const item=round.objective?task.objective:task, result=round.results[round.i];
   const prompt=task.kind==='listen';
+  const reportNote=!!(round.objective&&prompt&&task.id.endsWith('-report')&&item.prompt.de.includes('Name: Angabe'));
+  const explain=(why,rubric)=>(why?'<p>'+ui.words(why.zh,why.de)+'</p>':'')+
+    (rubric?.length?'<ul>'+rubric.map(r=>'<li>'+ui.words(r.zh,r.de)+'</li>').join('')+'</ul>':'');
+  const reportWhy={de:'Vergleiche die beiden gehörten Ergänzungen und ihre Zuordnung zu den Namen. Die Notiz braucht keine angepasste Verbform.',zh:'核对两段录音中的补充信息及其对应的人名。听力笔记不需要调整动词形式。'};
+  const reportRubric=[
+    {de:'Nenne beide gehörten Zusatzangaben bei den richtigen Namen.',zh:'把两段录音中的补充信息分别写在对应人名后。'},
+    {de:'Nutze das verlangte Format Name: Angabe | Name: Angabe.',zh:'使用要求的格式：人名: 补充信息 | 人名: 补充信息。'}
+  ];
   const heading=round.errors?ui.words('错题练习','Fehlertraining')+' · ':'';
   return '<article class="card gv-level-task" data-level-task="'+ui.esc(task.id)+'">'+ui.title(verb.zh,verb.de)+
     '<p class="hint">'+heading+levelName(round.level,ui)+' · '+ui.words((round.i+1)+'／'+round.picked.length+' 题',(round.i+1)+' / '+round.picked.length+' Aufgaben')+'</p>'+
@@ -94,17 +126,17 @@ export function levelTaskMarkup({verb,round,task,navAway,unsaved=false},ui){
     '<h3>'+ui.words(...skills[task.kind])+'</h3>'+
     (round.objective?ui.note('原答案可能还有其他正确写法。请做一道新的同类题来验证。','Deine erste Formulierung kann gültig sein. Zeige dieselbe Fertigkeit in einer neuen, eindeutig prüfbaren Aufgabe.'):
       '')+
-    '<p>'+ui.words(item.prompt.zh,item.prompt.de)+'</p>'+bipair(item.context,ui,task,verb,round.objective?'objective':'context')+
+    '<p>'+ui.words(item.prompt.zh,item.prompt.de)+'</p>'+bipair(item.context,ui,task,verb,round.objective?'objective':'context',requiredChineseSource(task,item.context))+
     (prompt?'<div class="gv-actions">'+audioButtons(task,'prompt',ui)+'</div>':'')+
     (round.feedback?'<div class="feedback" tabindex="-1" data-level-feedback role="status"><strong>'+(
       result===1?ui.words('正确','Richtig'):result===0?ui.words('请看正确写法','Schau dir die richtige Form an'):
       ui.words('未评分：可能还有其他写法','Nicht bewertet: Weitere Formulierungen können richtig sein.'))+'</strong>'+
+      (typeof submitted==='string'?'<div data-level-own-answer><strong>'+ui.words('你的答案','Deine Antwort')+'</strong><p lang="de" style="white-space:pre-wrap;overflow-wrap:anywhere">'+ui.esc(submitted)+'</p></div>':'')+
       bipair(item.model,ui,task,verb,round.objective?'objective-model':'model')+
       (!round.objective?audioButtons(task,'model',ui):
-        '<details><summary>'+ui.words('查看原题示范答案','Musterantwort zur ursprünglichen Aufgabe')+'</summary>'+
-        bipair(task.model,ui,task,verb,'model')+audioButtons(task,'model',ui)+'</details>')+
-      (task.why?'<p>'+ui.words(task.why.zh,task.why.de)+'</p>':'')+
-      (task.rubric?.length?'<ul>'+task.rubric.map(r=>'<li>'+ui.words(r.zh,r.de)+'</li>').join('')+'</ul>':'')+
+        objectiveAudioButtons(verb,task,ui)+'<details><summary>'+ui.words('查看原题示范答案','Musterantwort zur ursprünglichen Aufgabe')+'</summary>'+
+        bipair(task.model,ui,task,verb,'model')+audioButtons(task,'model',ui)+(reportNote?explain(task.why,task.rubric):'')+'</details>')+
+      (reportNote?explain(reportWhy,reportRubric):explain(task.why,task.rubric))+
       '</div>'+ui.action('levelNext',round.i+1===round.picked.length?'查看结果':'下一题',round.i+1===round.picked.length?'Auswerten':'Weiter','',true):
       '<form data-level-form class="gv-level-form"><label for="gv-level-answer">'+ui.words('用德语作答','Antwort auf Deutsch')+'</label>'+
       '<textarea id="gv-level-answer" name="answer" rows="3" required maxlength="450" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>'+
@@ -113,7 +145,7 @@ export function levelTaskMarkup({verb,round,task,navAway,unsaved=false},ui){
     (unsaved?'<p role="alert" class="hint">'+ui.words('未能保存。请重试；如果在另一页面继续了练习，请先返回。','Nicht gespeichert. Versuche es erneut. Falls du in einem anderen Tab weitergeübt hast, gehe zuerst zurück.')+'</p>':'')+
     '<div class="gv-actions">'+ui.action('levelMenuPause','返回动词菜单','Zum Verbmenü')+(navAway??'')+'</div></article>';
 }
-export function levelResultMarkup({verb,level,results,daily,errorMode},ui){
+export function levelResultMarkup({verb,level,results,daily,errorMode,dailyReviewOutcome},ui){
   const known=results.filter(r=>r===0||r===1).length, right=results.filter(r=>r===1).length;
   const complete=known===LEVEL_SIZE, stars=levelStars(right);
   return '<article class="card gv-level-result" data-level-result="'+level+'">'+ui.title('本轮结果','Rundenergebnis')+
@@ -123,6 +155,8 @@ export function levelResultMarkup({verb,level,results,daily,errorMode},ui){
       complete?'<p>'+starMarkup(stars,ui)+'</p>'+
         (right>=LEVEL_MIN_FIVE&&level===2?ui.note('第 3 级已永久解锁。','Level 3 ist dauerhaft freigeschaltet.'):''):
         ui.note('含有未评分的答案。本轮不计星，已获得的星级和解锁不会丢失。','Diese Runde enthält unbewertete Antworten und gibt keine Sterne. Bisher erspielte Sterne und Freischaltungen bleiben erhalten.'))+
+    (dailyReviewOutcome==='saved'?ui.note('复习日期已更新，星级不变。','Wiederholungstermin aktualisiert; Sterne bleiben unverändert.'):
+      dailyReviewOutcome==='ungraded'?ui.note('还有未评分的答案，复习日期不变。','Unbewertete Antworten: Der Wiederholungstermin bleibt unverändert.'):'')+
     '<div class="gv-actions">'+
       (daily?ui.action('levelDayNext','继续今日练习','Tagesrunde fortsetzen','',true):'')+
       ui.action('levelMenuPause','返回动词菜单','Zum Verbmenü','',!daily)+'</div></article>';
