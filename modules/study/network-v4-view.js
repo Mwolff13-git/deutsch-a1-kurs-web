@@ -243,7 +243,7 @@ export async function mountNetworkV4(scope){
  });
  // Permanent, compact toggle next to the current zoom level. No reload,
  // no new session scope, and no changes to selected node or camera.
- const gestureSwitch=button(status.parentElement,['A / B'],()=>{
+ const gestureSwitch=button(controls,['A / B'],()=>{
    if(gesture)gesture.cancelled=true;
    interaction.variant=interaction.variant==='a'?'b':'a';
    writeZoomGesturePreference(interaction.variant);
