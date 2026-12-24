@@ -26,6 +26,7 @@ jobs:
           node tests/study-browser-v2-keyboard-list.mjs .
           node tests/study-browser-v4.mjs .
   touch:
+    if: ${{ !contains(github.event.head_commit.message, '[desktop-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
