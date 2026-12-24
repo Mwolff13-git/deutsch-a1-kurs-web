@@ -73,7 +73,7 @@ try {
   child.once('error',error=>{launchError=error;});
   child.stderr.on('data',chunk=>{stderr=(stderr+String(chunk)).slice(-1200);});
   let target;
-  for(let i=0;i<100&&!target;i++) {
+  for(let i=0;i<300&&!target;i++) {
     if (launchError) throw new Error('Chromium/Edge executable unavailable: '+executable,{cause:launchError});
     if (child.exitCode!==null) throw Error('Browser exited before CDP '+child.exitCode+': '+stderr);
     try {
@@ -457,6 +457,11 @@ try {
     const groups=await ev(`${$$('[data-step-group-node]')}.map(n=>[n.dataset.stepGroupNode,+n.dataset.stepMemberCount]).sort()`);
     assert.deepEqual(groups,stepOverview.groups.map(g=>[g.id,g.members.length]).sort());
     assert.equal(groups.reduce((n,[,count])=>n+count,0),113);
+    assert.equal(await ev(`${$('#graph [data-step-target-total]')}.dataset.stepTargetTotal`),'108');
+    for(const [key,targets] of [['sgrp:1:words','8'],['sgrp:2:words','19']]){
+      assert.equal(await ev(`${node(key)}.dataset.stepTargetCount`),targets);
+    }
+
     assert.equal(await ev(`${$$(nodesSelector+'[data-node-kind=skill]')}.length`),0);
     assert.ok(await ev(`${$$('[data-step-lane-head]')}.length===5&&
        ${$$('[data-step-lane-head]')}.every(e=>e.querySelector('[lang=zh-Hans]'))`));
@@ -468,6 +473,39 @@ try {
     assert.ok(requests.slice(coldRequests).every(url=>!url.endsWith('/network-v4/catalog.json')&&!url.endsWith('/network-v4/relations.json')),
       'cold steps should not have to fetch catalog or relations');
     await checkWidth(width);
+    if(width===320){
+      await click('[data-v2-map-search]');
+      assert.equal(await ev('document.activeElement?.id'),'search-input');
+      assert.ok(await ev(active('[data-v2-map-back]')),'map back control is not visible');
+      for(const group of stepOverview.groups){
+        await selectStartWithoutAwait(group.id);
+        await eventually(`${graph}.dataset.stepGroup===${Q(group.id)}`,'A04 group did not open '+group.id);
+        assert.equal(await ev(`${$('#graph-zoom-level [data-learning-stage]')}.dataset.learningStage`),String(group.stage));
+        assert.equal(await ev(level),2,'learning stage changed the semantic zoom depth');
+        const titleOf=async expression=>ev(`(()=>{const e=${expression};return {de:e?.firstChild?.textContent??'',zh:e?.querySelector('[lang=zh-Hans]')?.textContent.trim()??''};})()`);
+        const groupHeading=await titleOf($('#selection h2'));
+        assert.deepEqual(groupHeading,{de:group.title[0],zh:group.title[1]},'wrong bilingual heading for '+group.id);
+        if(group.members.length===1)assert.match(await ev($('#selection')+'.textContent'),/1 Lernschritt(?!e)/);
+        await click('#zoom-courses');
+        await eventually(active('#zoom-course'),'A04 group list not visible '+group.id);
+        assert.deepEqual((await ev(`${$$('#zoom-course [data-v4-list-node]')}.map(e=>e.dataset.v4ListNode)`)).sort(),[...group.members].sort(),'A04 list differs from the group '+group.id);
+        const member=group.rows[0].node, memberButton=`${$$('#zoom-course [data-v4-list-node]')}.find(e=>e.dataset.v4ListNode===${Q(member.id)})`;
+        assert.deepEqual(await titleOf(memberButton),{de:member.title[0],zh:member.title[1]},'A04 wrong bilingual list entry '+member.id);
+        await ev(memberButton+'.click()');
+        await eventually(`${focus}===${Q(member.id)}&&${node(member.id)}?.getAttribute('aria-pressed')==='true'`,'A04 list did not choose its map task '+member.id);
+        assert.deepEqual(await titleOf($('#selection h2')),{de:member.title[0],zh:member.title[1]},'A04 map title differs from list '+member.id);
+        const label=await ev(`${node(member.id)}.getAttribute('aria-label')`);
+        assert.ok(member.title.every(t=>label.includes(t)),'A04 selected map node missing bilingual name '+member.id);
+        assert.equal(await ev(`${$('#graph-zoom-level [data-learning-stage]')}.dataset.learningStage`),String(group.stage));
+        const memberLevel=await ev(level);
+        await click('#zoom-in');
+        assert.equal(await ev(level),memberLevel,'A04 optical zoom changed depth '+member.id);
+        assert.equal(await ev(`${$('#graph-zoom-level [data-learning-stage]')}.dataset.learningStage`),String(group.stage));
+        await click('[data-v2-map-back]');await eventually(`${graph}.dataset.stepGroup===${Q(group.id)}`,'A04 back did not restore group '+group.id);
+        await click('#zoom-courses');
+        await click('[data-v2-map-back]');await eventually(`${level}===1`,'A04 back did not leave '+group.id);
+      }
+    }
     await switchMode('themes');
     assert.deepEqual(await themeIds(),allThemes,'mode switch discarded theme overview');
     const subtopicIds=()=>ev(`${$$(nodesSelector+'[data-node-kind=subtopic]')}.map(n=>n.dataset.networkNode).sort()`);
@@ -884,8 +922,17 @@ try {
     assert.equal(await ev(`${$$('#selection [data-v4-open]')}.length`),0,'group invented a learning href');
     assert.equal(await ev(`${$$('#graph .v5-view-link[data-edge-id]')}.length`),0,'view navigation masquerades as source edge');
     const groupedFrame=await capture();
+    const rememberedSteps=await ev(`JSON.parse(sessionStorage.getItem('a1-kurs-lernnetz-v4:all')).views.steps.frame`);
+    assert.ok(rememberedSteps,'fixture requires a previously visited learning-step view');
     await switchMode('steps');
-    await eventually(`${focus}===${Q(pkg)}&&!${graph}.dataset.v5Group`,'steps received a virtual grouping as course content');
+    await eventually(`${focus}===${Q(rememberedSteps.focus)}&&!${graph}.dataset.v5Group&&
+      (${graph}.dataset.stepGroup??null)===${Q(rememberedSteps.stepGroupKey??null)}`,
+      'steps forgot its valid previously visited frame or received a virtual theme grouping');
+    // The other view retains its own history, but the same canonical package
+    // must remain explicitly accessible here. A view-only group is not data.
+    await queryResult(pkg,pkg);await settle();
+    await eventually(`${focus}===${Q(pkg)}&&!${graph}.dataset.v5Group`,
+      'same canonical package is not explicitly accessible in steps');
     await switchMode('themes');
     await eventually(`${graph}.dataset.v5Group===${Q(gid)}`,'mode switch forgot exact group context');
     assert.equal(await capture(),groupedFrame,'mode switch changed group camera');
@@ -1088,13 +1135,16 @@ try {
   await queryResult(nodes.get('verb:abfahren').title[0],'verb:abfahren');
   await center('verb:abfahren');
   const expectedVerbHref=new URL(nodes.get('verb:abfahren').href,home).href;
-  const verbOpen=`${$$('#selection a')}.find(a=>a.href===${Q(expectedVerbHref)})`;
+  const verbOpen=`${$$('#selection a')}.find(a=>{const actual=new URL(a.href),expected=new URL(${Q(expectedVerbHref)});if(actual.searchParams.get('netz-ursprung')!=='all')return false;actual.searchParams.delete('netz-ursprung');return actual.href===expected.href;})`;
   await eventually('!!'+verbOpen,'canonical verb link missing in details');
   const depth=await ev(level);
   assert.ok(depth>=3,'deep Verb focus did not reveal correct level');
   const chosenVerbCamera=await capture();
   await switchMode('steps');
-  await eventually(`${focus}==='verb:abfahren'`,'themes → steps lost exact canonical focus');
+  // A05 keeps the destination view's independent history. The same exact
+  // canonical verb is still reachable explicitly without changing identity.
+  if(await ev(focus)!=='verb:abfahren')await queryResult(nodes.get('verb:abfahren').title[0],'verb:abfahren');
+  await eventually(`${focus}==='verb:abfahren'`,'steps cannot open the same exact canonical verb');
   await center('verb:abfahren');
   await switchMode('themes');
   await eventually(`${focus}==='verb:abfahren'`,'steps → themes lost exact canonical focus');
@@ -1210,7 +1260,7 @@ try {
   await eventually('!!'+$('[data-exam-entry]'),'formal exam did not start');
   for (const status of ['active','paused']) {
     const from=requests.length;
-    for (const selector of ['pilot','all','legacy']) {
+    for (const selector of ['pilot','all','legacy','all&netz-gruppen=v2&netz-gesten=a','all&netz-gruppen=v2&netz-gesten=b']) {
       await open('faehigkeiten-baum.html?netz-v4='+selector);
       await eventually("document.body.hasAttribute('data-exam-blocked')&&!!document.querySelector('[data-exam-shield]:not([hidden]) a')",'exam shield '+status+' '+selector);
       assert.ok(!await ev(active('[data-exam-content]')),'blocked page is visibly rendering graph');
@@ -1224,6 +1274,33 @@ try {
     }
   }
   report('ordinary Finder-41 remains open; active/paused exam blocks all projections without V4 data fetch');
+
+  // Begin a second (synthetic) attempt while a normal search is waiting for
+  // its catalogue. Use the real attempt store, with a same-page StorageEvent
+  // standing in for receipt of the other tab's change.
+  const examModule=Q(home+'_lernnetz/'+manifest.version+'/modules/study/exam-attempts.js');
+  assert.ok(await ev(`(async()=>{const m=await import(${examModule}),store=m.createExamAttempts();
+    return (await store.abort(store.snapshot().current)).ok;})()`),'could not clear paused exam fixture');
+  await ev(`sessionStorage.removeItem(${Q(allKey)});sessionStorage.removeItem(${Q(v1Key)})`);
+  await openV4('all'); await reset();
+  heldRequired='catalog';const closesBefore=requiredClosed, requestsBefore=requests.length;
+  await ev(`${$('#search-input')}.value='abfahren';${$('#search-input')}.dispatchEvent(new Event('input',{bubbles:true}));`);
+  await eventually(`${$('#search-status')}.textContent.includes('Suche läuft')`,'pending search was not observed');
+  const requested=()=>requests.slice(requestsBefore).some(p=>p.endsWith('/network-v4/catalog.json'));
+  for(let i=0;i<20&&!requested();i++)await wait(50);
+  assert.ok(requested(),'search did not start a fresh catalogue request');
+  assert.ok(await ev(`(async()=>{const m=await import(${examModule}),store=m.createExamAttempts();
+    const result=await store.start('pruefungstraining-modell-a',['synthetic-entry'],'f'.repeat(64));
+    window.dispatchEvent(new StorageEvent('storage',{key:m.examStateKey}));return result.ok;})()`),'delayed-search exam fixture could not start');
+  await eventually("document.body.hasAttribute('data-exam-blocked')&&!!document.querySelector('[data-exam-shield]:not([hidden]) a')",'delayed-search shield did not mount');
+  assert.equal(await ev(`${$('#search-status')}.textContent`),'');
+  assert.equal(await ev(`${$$('#search-results li')}.length`),0);
+  assert.equal(await ev(`${$$(nodesSelector)}.length`),0);
+  for(let i=0;i<20&&requiredClosed===closesBefore;i++)await wait(50);
+  assert.ok(requiredClosed>closesBefore,'exam shield failed to abort the pending search request');
+  heldRequired=null;
+  report('exam starts during a pending search: the request is aborted, no stale result or panel remains');
+
   }
   assert.deepEqual(errors,[],'uncaught browser exception(s)');
   console.log('Browser coverage: CDP emulated viewport & touch only; no physical device test.');

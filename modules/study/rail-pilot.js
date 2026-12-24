@@ -1,3 +1,4 @@
+import {networkReturnHref} from './network-return-route.js';
 import {courseFinishReady,courseRepeatHref} from './course-dashboard-model.js';
 import {saveSkillResult} from './skill-network-progress.js';
 import {node, dual, focus} from './components.js?v=skills-site3';
@@ -29,7 +30,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
   const heading = dual('h2', ...(step?.title ?? pilotTitle));
   const toolbar = node('div', null, 'study-toolbar');
   toolbar.append(link('Lernweg', '学习路径', '#lernweg'));
-  toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', './faehigkeiten-baum.html'));
+  toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', networkReturnHref()));
   if (step || key === 'abschluss') toolbar.append(link('Pilotübersicht', '试学目录', pilotRoute()));
   view.append(toolbar, heading, panel);
 
@@ -50,13 +51,20 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
     );
   } else {
     const index = pilotSteps.findIndex(candidate => candidate.id === key);
-    toolbar.append(dual('span', (index + 1) + ' / ' + pilotSteps.length, '进度', 'counter'));
+    const position=[`Zugpilot · ${index+1} von ${pilotSteps.length}`,`火车试学 · 第 ${index+1} 步，共 ${pilotSteps.length} 步`];
+    if(sequenceContext){
+      const pilotPosition=node('details',null,'pilot-position');
+      pilotPosition.append(dual('summary','Zugpilot-Position','火车试学位置'),dual('p',...position));toolbar.append(pilotPosition);
+    }else toolbar.append(dual('span',...position,'counter'));
     const previous = link('Zurück', '上一步', stepHref(pilotSteps[index - 1]?.id));
     const navigation = node('nav', null, 'pilot-actions');
     navigation.setAttribute('aria-label', 'Schritte im Pilot · 试学步骤');
     navigation.append(previous);
     const progress = trackEntry('zug-'+step.id, result => {
       if(step.audioSource && result==='reviewed')saveSkillResult('unterwegs-zugpilot','learned');
+    });
+    progress.sequence.watchTrafficContext((traffic, permitted)=>{
+      navigation.hidden=traffic||!permitted;
     });
     panel.append(progress.sequence.before);
     if (step.audioSource) {

@@ -3,10 +3,11 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createV4Index} from '../modules/study/network-v4-data.js';
-import {buildStepGroups,layoutStepGroups,STEP_LANES} from '../modules/study/network-step-groups.js';
+import {buildStepGroups,layoutStepGroups,STEP_LANES,stepCountLabel} from '../modules/study/network-step-groups.js';
 import {stepGroupRegister} from '../modules/study/network-step-register.js';
 import {cleanNetworkFrame} from '../modules/study/network-v4-session.js';
 import {stepOverviewBands} from '../modules/study/network-v4-presentation.js';
+import {canonicalTaskId,createLearningProgress,learningResult} from '../modules/study/learning-progress-v2.js';
 
 const read=name=>JSON.parse(readFileSync(new URL('../inhalte/lernen/network-v4/'+name+'.json',import.meta.url)));
 const overview=read('overview'),index=createV4Index({overview});
@@ -75,4 +76,41 @@ test('virtual groups are isolated to the steps root and overview preview is dist
  }
  assert.equal(cleanNetworkFrame({...frame,stepPreview:'sgrp:3:reading'}).stepPreview,undefined);
  assert.equal(cleanNetworkFrame({...frame,level:1,stepPreview:'sgrp:3:reading'}).stepPreview,'sgrp:3:reading');
+});
+
+
+test('A02 keeps five double accesses while counting and backing up each learning goal once',()=>{
+ assert.equal(g.targets.length,108);
+ assert.equal(g.groups.reduce((n,group)=>n+group.targets.length,0),109,'one pair is shared across stages');
+ for(const [id,accesses,targets] of [['sgrp:1:words',10,8],['sgrp:2:words',21,19]]){
+   const group=g.byGroup.get(id);assert.equal(group.members.length,accesses);assert.equal(group.targets.length,targets);
+ }
+ assert.deepEqual(stepCountLabel(1),['1 Lernschritt','1 个学习步骤']);
+ assert.deepEqual(stepCountLabel(10,8),['10 Zugänge · 8 Lernziele','10 个入口 · 8 个学习目标']);
+ const memberships=new Map();
+ const members=g.groups.flatMap(group=>group.members);
+ for(const id of members){const key=canonicalTaskId(id);memberships.set(key,[...(memberships.get(key)??[]),id]);}
+ const pairs=[...memberships.values()].filter(ids=>ids.length>1);
+ assert.deepEqual(pairs.map(pair=>pair.sort().join('/')).sort(),[
+   'grundlagen-nachmittags/zug-nachmittags','grundlagen-volle-stunde/zug-volle-stunde','grundlagen-ziffern/zug-ziffern',
+   'organisation-viertelstunde-vor/zug-viertel-vor','organisation-viertelstunde/zug-viertel-nach',
+ ].sort());
+ const memory=()=>{const data=new Map();return {
+   get length(){return data.size;}, key:index=>[...data.keys()][index]??null,
+   getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value),removeItem:key=>data.delete(key)
+ };};
+ const now=()=>Date.UTC(2026,11,24), store=createLearningProgress({storage:memory(),now});
+ assert.equal(store.snapshot().records.size,0);
+ for(const [i,[first,second]] of pairs.entries()){
+   assert.equal(learningResult(store.snapshot(),second),'neu');
+   assert.ok(store.record(first,'correct').ok);
+   assert.equal(learningResult(store.snapshot(),second),'correct');
+   assert.equal(store.snapshot().records.size,i+1);
+ }
+ const unrelated=members.find(id=>!pairs.flat().includes(id));
+ assert.equal(learningResult(store.snapshot(),unrelated),'neu');
+ const other=createLearningProgress({storage:memory(),now}),backup=store.exportBackup();
+ assert.ok(backup.ok);assert.ok(other.importBackup(backup.json).ok);assert.ok(other.importBackup(backup.json).ok);
+ assert.deepEqual(other.snapshot().records,store.snapshot().records);
+ assert.equal(learningResult(other.snapshot(),unrelated),'neu');
 });

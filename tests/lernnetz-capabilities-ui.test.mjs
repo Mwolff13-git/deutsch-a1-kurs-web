@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const study = name => import(new URL('modules/study/' + name + '.js', root));
 const json = async name => JSON.parse(await readFile(new URL('inhalte/lernen/' + name + '.json', root), 'utf8'));
 
-const {capabilityBacklinks, capabilityConclusionVariants, capabilityTarget, findCapabilities, parseCapabilityHash} = await study('skill-network-capabilities-ui');
+const {capabilityBacklinks, capabilityConclusionVariants, capabilityTarget, findCapabilities, parseCapabilityHash, relatedTopicLoader} = await study('skill-network-capabilities-ui');
 const {capabilityVariants, learningCapabilities} = await study('learning-capabilities-v1');
 const {canonicalTaskId} = await study('learning-progress-v2');
 const {createNetwork} = await study('skill-network-model');
@@ -77,4 +77,39 @@ test('the end of a sequence offers only a distinct additional practice situation
   for (const ability of learningCapabilities.filter(ability => !ability.variantIds?.length)) {
     assert.deepEqual(capabilityConclusionVariants(ability), []);
   }
+});
+
+
+test('A03 related topic loading resumes after collapse but never paints into a blocked or detached disclosure', async () => {
+  let resolve, open=true, allowed=true, connected=true, paints=0, starts=0, placeholder='';
+  const cataloguePromise=new Promise(done=>{resolve=done;});
+  const load=relatedTopicLoader({
+    available:()=>open&&allowed&&connected,
+    loadCatalogue:()=>{starts++;return cataloguePromise;},
+    loading:()=>{placeholder='loading';},
+    show:()=>{paints++;placeholder='ready';},
+    failed:()=>{placeholder='failed';},
+  });
+  const pending=load();
+  assert.equal(placeholder,'loading');
+  open=false;await load();assert.equal(starts,1);
+  resolve(catalogue);await pending;assert.equal(paints,0);
+  open=true;await load();assert.equal(placeholder,'ready');assert.equal(paints,1);
+  await load();assert.equal(starts,2);assert.equal(paints,1);
+
+  for(const field of ['exam','detached']){
+    let finish, shows=0, failures=0, visible=true;
+    const result=new Promise(done=>{finish=done;});
+    const guarded=relatedTopicLoader({available:()=>visible,loadCatalogue:()=>result,
+      loading:()=>{},show:()=>{shows++;},failed:()=>{failures++;}});
+    const waiting=guarded();visible=false;finish(catalogue);await waiting;await guarded();
+    assert.equal(shows,0,field);assert.equal(failures,0,field);
+  }
+
+  let attempts=0, failures=0, shown=0;
+  const retry=relatedTopicLoader({available:()=>true,loading:()=>{},
+    loadCatalogue:async()=>{if(++attempts===1)throw Error('load failed');return catalogue;},
+    show:()=>{shown++;},failed:()=>{failures++;}});
+  await retry();await retry();await retry();
+  assert.deepEqual([attempts,failures,shown],[2,1,1]);
 });

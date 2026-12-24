@@ -1,12 +1,88 @@
-import {canOpenNetworkTarget} from './exam-network-policy.js';
-import {dual, node} from './components.js?v=skills-site3';
+import {carryNetworkOrigin,networkReturnHref} from './network-return-route.js';
+import {canDisplayNetworkTarget} from './exam-network-policy.js';
+import {btn, dual, focus, node} from './components.js?v=skills-site3';
 import {capabilityBacklinks, studySequenceNavigation} from './learning-sequence-navigation.js';
 import {topicHref, topicNavigation} from './learning-topic-navigation.js';
+import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
+import {pilotRoute, pilotSteps} from './rail-pilot-data.js?v=skills-site3';
+
+const trafficSequenceId = 'verkehrshinweise-weitergeben';
+const departureId = 'zug-abfahrt-lesen';
+const trafficHelpSource = pilotSteps.find(step => step.id === 'gleis').source;
+const trafficConclusion = './faehigkeiten-baum.html#faehigkeiten/' + trafficSequenceId + '/abschluss';
+
+function trafficContinuationCopy(continuation) {
+  if (continuation.href === trafficConclusion) return ['Übungsfolge abschließen', '完成练习序列'];
+  if (continuation.href.endsWith(pilotRoute('gleiswechsel-hoeren'))) return ['Weiter zur Durchsage', '继续听广播'];
+  if (continuation.href.endsWith('#ueben/goethe-a1-schreiben-alltag/r1-reparatur-verspaetung')) return ['Nachricht schreiben', '写消息'];
+  if (continuation.href.endsWith(pilotRoute('abfahrt-lesen'))) return ['Zur offenen Fahrplanaufgabe', '返回未完成的时刻表练习'];
+  return continuation.copy;
+}
+
+function trafficVocabularyHelp({taskId, loadEntry, allowed, screen}) {
+  const root = node('aside', null, 'study-traffic-help');
+  const panel = node('div', null, 'study-learning-context');
+  panel.id = 'study-traffic-vocabulary';
+  const heading = dual('h3', 'Wortschatzhilfe · das Gleis', '词汇帮助：站台轨道');
+  const content = node('div');
+  let token = 0, card;
+  const canShow = () => allowed() && canDisplayNetworkTarget(taskId) && canDisplayNetworkTarget(trafficHelpSource);
+  const close = (restoreFocus = false) => {
+    ++token;
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && canShow()) trigger.focus();
+  };
+  const render = entry => {
+    const word = entry.words?.find(word => word.text === entry.prompt);
+    content.replaceChildren(dual('p', entry.prompt, entry.zh, 'study-answer'));
+    if (word?.ipa) content.append(node('p', word.ipa, 'study-ipa'));
+    if (entry.passage) content.append(dual('p', entry.passage, entry.passageZh, 'study-answer'));
+  };
+  const open = async () => {
+    if (!canShow()) return;
+    if (!panel.hidden) { close(true); return; }
+    const current = ++token;
+    panel.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    focus(heading);
+    if (card) { render(card); return; }
+    content.replaceChildren(dual('p', 'Wortschatzhilfe lädt …', '正在加载词汇帮助…'));
+    try {
+      const entry = await loadEntry(...trafficHelpSource);
+      if (current !== token || !canShow()) return;
+      if (entry?.id !== trafficHelpSource[1] || entry.type !== 'card') throw Error('Invalid vocabulary source');
+      card = entry;
+      render(card);
+    } catch {
+      if (current === token && canShow()) {
+        content.replaceChildren(dual('p', 'Die Wortschatzhilfe konnte nicht geladen werden.', '无法加载词汇帮助。'));
+      }
+    }
+  };
+  const trigger = btn('Wortschatzhilfe · das Gleis', '词汇帮助：站台轨道', open);
+  trigger.setAttribute('aria-controls', panel.id);
+  const back = btn('Zurück zur Aufgabe', '返回练习', () => close(true));
+  panel.append(heading, content, back);
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); close(true); }
+  });
+  root.append(trigger, panel);
+  root.hidden = true;
+  close();
+  screen.push(() => { close(); root.hidden = true; });
+  return {root, update(show) {
+    root.hidden = !show;
+    if (!show) close();
+  }};
+}
 
 const network = './faehigkeiten-baum.html';
 const anchor = (copy, href) => {
   const link = dual('a', ...copy, 'learning-related-link');
-  link.href = href;
+  link.href = carryNetworkOrigin(networkReturnHref(href,location.href,{restore:false}));
+  const check = event => { if (!canDisplayNetworkTarget(link.href)) event.preventDefault(); };
+  for (const event of ['click','auxclick','contextmenu']) link.addEventListener(event, check);
   return link;
 };
 
@@ -18,33 +94,61 @@ export function studyRelatedLinks(taskId,topicId){
   return {topic,links:[...links.values()]};
 }
 
-export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId}) {
+export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId, loadEntry}) {
   const requestedSkill = new URLSearchParams(location.search).get('folge');
   const before = node('aside', null, 'study-learning-context');
+  const description = node('div');
+  before.append(description);
   const after = node('div', null, 'study-learning-context');
+  let trafficActive = false, permitted = false;
+  const trafficListeners = [];
+  const help = requestedSkill === trafficSequenceId && loadEntry &&
+    canonicalTaskId(taskId) === canonicalTaskId(departureId)
+    ? trafficVocabularyHelp({taskId, loadEntry, screen, allowed: () => trafficActive})
+    : null;
+  if (help) before.append(help.root);
   const refresh = () => {
-    before.replaceChildren();
+    description.replaceChildren();
     after.replaceChildren();
-    before.hidden = true;
     after.hidden = true;
-    if (!canOpenNetworkTarget(taskId)) return;
+    permitted = canDisplayNetworkTarget(taskId);
+    const sequence = permitted ? studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue) : null;
+    trafficActive = requestedSkill === trafficSequenceId && sequence?.ability.id === trafficSequenceId;
+    help?.update(trafficActive);
+    for (const notify of trafficListeners) notify(trafficActive, permitted);
+    if (!permitted) { before.hidden = true; return; }
     const {links,topic}=studyRelatedLinks(taskId,topicId);
-    const sequence = studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue);
-    if (!links.length && !topic && !sequence) return;
+    if (!links.length && !topic && !sequence) { before.hidden = true; return; }
     if (sequence) {
       const {overview, ability, step, index, continuation} = sequence;
       if (requestedSkill) {
-        const count = (index + 1) + ' / ' + ability.steps.length;
-        before.append(dual('h3', ...ability.title), dual('p', 'Schritt ' + count, '第 ' + count + ' 步'), dual('p', ...step.reason));
+        const position=dual('p',`Schritt ${index+1} von ${ability.steps.length}`,`第 ${index+1} 步，共 ${ability.steps.length} 步`,'study-sequence-position');
+        position.setAttribute('aria-current','step');
+        description.append(position,dual('h3', ...ability.title),dual('p', ...step.reason));
+        if (trafficActive && index === 2) description.append(dual('p',
+          'Jetzt fährst du mit dem Bus. Du kommst zu spät. Informiere die Werkstatt.',
+          '现在你乘坐的是公交车。你会迟到，请通知维修店。','study-traffic-transfer'));
         if (index === ability.steps.length - 1) {
-          before.append(dual('p', ...ability.goal));
-          if (ability.transferHint) before.append(dual('p', ...ability.transferHint));
-          if (ability.languageHelp) before.append(dual('p', ...ability.languageHelp));
+          description.append(dual('p', ...ability.goal));
+          if (ability.transferHint) description.append(dual('p', ...ability.transferHint));
+          if (ability.languageHelp) description.append(dual('p', ...ability.languageHelp));
         }
       }
-      before.append(anchor(['Zurück zur Übungsfolge', '返回练习序列'], overview));
-      if (continuation) {
-        after.append(anchor(continuation.copy, continuation.href));
+      description.append(anchor(['Zurück zur Übungsfolge', '返回练习序列'], overview));
+      if (continuation&&canDisplayNetworkTarget(continuation.href)) {
+        const next = anchor(trafficActive ? trafficContinuationCopy(continuation) : continuation.copy, continuation.href);
+        if (trafficActive) {
+          next.classList.add('study-sequence-primary');
+          next.dataset.trafficSequenceNext = '';
+          const stillNext = event => {
+            if (!canDisplayNetworkTarget(taskId) ||
+                studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue)?.continuation?.href !== continuation.href) {
+              event.preventDefault();
+            }
+          };
+          for (const event of ['click','auxclick','contextmenu']) next.addEventListener(event, stillNext);
+        }
+        after.append(next);
         after.hidden = false;
       }
     }
@@ -53,7 +157,7 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
       related.append(dual('summary', 'Passende Fähigkeiten', '相关学习技能'));
       if(topic)related.append(anchor(["Themenmodul im Lernnetz", "学习网络中的主题模块"],network+topicHref(topicId)));
       for (const link of links) related.append(anchor(link.title, network + link.href));
-      before.append(related);
+      description.append(related);
     }
     before.hidden = false;
   };
@@ -61,12 +165,15 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
   window.addEventListener('storage', refresh);
   screen.push(() => window.removeEventListener('storage', refresh));
   refresh();
-  return {before, after, refresh};
+  return {before, after, refresh, watchTrafficContext(notify) {
+    trafficListeners.push(notify);
+    notify(trafficActive, permitted);
+  }};
 }
 
 export function studyTopicControls(id, {linkToModule = true} = {}) {
   const topic = topicNavigation(id);
-  if (!topic || !canOpenNetworkTarget(id)) return null;
+  if (!topic || !canDisplayNetworkTarget(id)) return null;
   const related = node('details', null, 'study-learning-context');
   related.append(dual('summary', 'Passende Fähigkeiten', '相关学习技能'));
   if (linkToModule) related.append(anchor(['Themenmodul im Lernnetz', '学习网络中的主题模块'], network + topicHref(id)));

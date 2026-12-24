@@ -1,3 +1,5 @@
+import {networkReturnHref} from './network-return-route.js';
+
 export const navDestinations = [
   ['start', 'Start', '首页', '#start'],
   ['lernweg', 'Lernweg', '学习路径', '#lernweg'],
@@ -42,7 +44,8 @@ export function mountCourseNavigation(nav,{base=nav.dataset.courseBase}={}){
   if(!nav.children.length) for(const [id,de,zh,path] of navDestinations){
     const a=document.createElement('a');
     a.dataset.courseLink=id;
-    a.href=base==='.'&&path.startsWith('#') ? path : (base==='.'?'./':base)+path;
+    const href=base==='.'&&path.startsWith('#') ? path : (base==='.'?'./':base)+path;
+    a.href=id==='lernnetz'?networkReturnHref(href):href;
     a.append(courseIcon(id),caption(de,'de'),caption(zh,'zh-Hans'));
     nav.append(a);
   }

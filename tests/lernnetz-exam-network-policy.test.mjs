@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {isExamSet,isExamCourseRoute,canUseNetwork,canOpenNetworkTarget,canShowNetworkConnection} from '../modules/study/exam-network-policy.js';
+import {isExamSet,isExamCourseRoute,canUseNetwork,canOpenNetworkTarget,canShowNetworkConnection,canDisplayNetwork,canDisplayNetworkTarget} from '../modules/study/exam-network-policy.js';
 import {searchCourse} from '../modules/study/skill-network-workflow.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateKey} from '../modules/study/exam-attempts.js';
 import {completedExam} from '../modules/study/exam-network-policy.js';
@@ -138,4 +138,31 @@ test('content edits with unchanged stable IDs invalidate the saved fingerprint',
   const original=[{id:'same',options:[{text:'A'},{text:'B'}],correct:[1]}];
   const reordered=[{...original[0],options:[...original[0].options].reverse(),correct:[0]}];
   assert.notEqual(await examSetFingerprint(original),await examSetFingerprint(reordered));
+});
+
+
+test('A03 display and action checks follow the live attempt and honor the hidden-page shield',async()=>{
+  const storage=testStorage(), context={storage,href:'#lernweg'}, store=createExamAttempts({storage,coordinate});
+  const oldDocument=globalThis.document;
+  let shield=false;
+  globalThis.document={body:{hasAttribute:key=>key==='data-exam-blocked'&&shield}};
+  try{
+    assert.ok(canDisplayNetwork(context));
+    assert.ok(canDisplayNetworkTarget(practice,context));
+    shield=true;
+    assert.equal(canDisplayNetwork(context),false);
+    assert.equal(canDisplayNetworkTarget(practice,context),false);
+    shield=false;
+    const plan=[practice,{id:'forbidden',href:'#ueben/'+examSets[0].id+'/example'}];
+    const loaded=Promise.resolve(plan);
+    assert.ok((await store.start(examSets[0].id,['one'],fingerprint)).ok);
+    for(const status of ['active','paused']){
+      assert.equal(store.snapshot().current.status,status);
+      assert.deepEqual((await loaded).filter(row=>canDisplayNetworkTarget(row,context)),[]);
+      assert.ok(!canDisplayNetworkTarget(practice,context));
+      if(status==='active')assert.ok((await store.pause(store.snapshot().current)).ok);
+    }
+    assert.ok((await store.abort(store.snapshot().current)).ok);
+    assert.deepEqual((await loaded).filter(row=>canDisplayNetworkTarget(row,context)),[practice]);
+  }finally{if(oldDocument===undefined)delete globalThis.document;else globalThis.document=oldDocument;}
 });

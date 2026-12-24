@@ -18,6 +18,16 @@ export function canUseNetwork({status, href = globalThis.location?.href, storage
   return status !== 'active' && status !== 'paused' && !examStateIsBlocked(readExamState(storage)) && !isExamCourseRoute(href);
 }
 
+// The page shield also covers page-hide/recovery, when there may not be a
+// readable exam record yet. Do not let a delayed view repaint behind it.
+export function canDisplayNetwork(context) {
+  return !globalThis.document?.body?.hasAttribute('data-exam-blocked') && canUseNetwork(context);
+}
+
+export function canDisplayNetworkTarget(target, context) {
+  return !globalThis.document?.body?.hasAttribute('data-exam-blocked') && canOpenNetworkTarget(target, context);
+}
+
 export function completedExam(setId, storage) {
   const {ok, current, completed} = readExamState(storage);
   return ok && !current && isExamSet(setId) && Object.hasOwn(completed, setId) ? completed[setId] : null;

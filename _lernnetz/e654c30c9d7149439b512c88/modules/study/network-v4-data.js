@@ -15,6 +15,20 @@ const contains=(text,query)=>text.includes(query);
 const equals=(text,query)=>text===query;
 const starts=(text,query)=>text.startsWith(query);
 
+// A12a pilot exception. The same Bonn timetable exercise appears via two
+// existing routes. Match the exact approved IDs, source and routes; do not
+// collapse similar titles or generalise this to unreviewed tasks.
+export const BONN_STEP='zug-abfahrt-lesen';
+export const BONN_ENTRY='extra-m06-l03-train-timetable/extra-m06-l03-train-timetable-3';
+const bonnTitle=Object.freeze(['Abfahrt finden','找出发车时间']);
+const bonnAliases=Object.freeze(['abfahren','出发',...bonnTitle,'Wann fährt der Zug in Bonn ab','火车几点从波恩发车']);
+export const bonnContextLabel=Object.freeze({
+ themes:Object.freeze(['Fahrplan und Zugpilot','时刻表与火车试学']),
+ steps:Object.freeze(['Stufe 3 › Lesen › Zugfahrt','第3级 › 阅读 › 火车出行'])
+});
+const hasVerifiedBonnSource=n=>n?.progressId===BONN_ENTRY&&
+ n?.setId==='extra-m06-l03-train-timetable'&&n?.entryId==='extra-m06-l03-train-timetable-3';
+
 /** Read-only projection over allowlisted, separately loaded metadata. Never accepts a raw exercise set. */
 export function createV4Index({overview,catalog,relations,context}={}) {
  const sourceCommit=overview?.sourceCommit;
@@ -67,9 +81,14 @@ export function createV4Index({overview,catalog,relations,context}={}) {
   }
   return Array.from(unique,([peer,all])=>({node:nodes.get(peer),edge:all[0],edges:all})).sort((a,b)=>sortNodes(a.node,b.node));
  };
+ const bonnStep=nodes.get(BONN_STEP),bonnEntry=nodes.get(BONN_ENTRY);
+ const verifiedBonn=hasVerifiedBonnSource(bonnStep)&&hasVerifiedBonnSource(bonnEntry)&&
+   bonnStep.kind==='skill'&&bonnStep.href==='#lernweg/pilot-zug/abfahrt-lesen'&&
+   bonnEntry.kind==='entry'&&bonnEntry.href==='#ueben/'+BONN_ENTRY;
+ const isBonn=n=>verifiedBonn&&(n.id===BONN_STEP||n.id===BONN_ENTRY);
  const searchable=[...nodes.values()].filter(n=>n.kind!=='retention').sort(sortNodes);
  const searchText=new Map(searchable.map(n=>{
-  const labels=[...n.title,n.id];
+  const labels=[...n.title,n.id,...(isBonn(n)?bonnAliases:n.id==='verb:abfahren'&&n.href==='./verben/?verb=abfahren'?['出发']:[])];
   return [n.id,{fields:labels.map(searchForms),combined:searchForms(labels.join(' '))}];
  }));
  function projection(mode,{pilot=false,focusId}={}){
@@ -104,18 +123,35 @@ export function createV4Index({overview,catalog,relations,context}={}) {
    if(nodes.get(id)?.kind==='theme')return ownedSubtopics(id,{pilot});
    return [...new Set((descendants.get(id)??[]).filter(e=>edgeVisible(e,pilot)).map(e=>e.b))].map(id=>nodes.get(id)).sort(sortNodes);
   },
-  search(query,{limit=40}={}){
+  search(query,{limit=40,mode='themes',pilotLabels=null}={}){
    const words=String(query??'').trim().split(/\s+/u).filter(Boolean).map(searchForms).filter(([word])=>word);
    if(!words.length||!allowed())return [];
    const full=searchForms(query), ranks=[[],[],[]];
    for(const node of searchable){
-    const {combined,fields}=searchText.get(node.id);
+    let {combined,fields}=searchText.get(node.id);
+    const pilotTitle=pilotLabels?.get(node.id)?.title;
+    if(pilotTitle){fields=[...fields,...pilotTitle.map(searchForms)];combined=combined.map((v,i)=>v+' '+searchForms(pilotTitle.join(' '))[i]);}
     if(!words.every(term=>compareForms(combined,term,contains)))continue;
     const exact=fields.some(field=>compareForms(field,full,equals));
     const prefix=!exact&&fields.some(field=>compareForms(field,full,starts));
     ranks[exact?0:prefix?1:2].push(node);
    }
-   return ranks.flat().slice(0,Math.max(0,limit));
+   const results=[];let seenBonn=false;
+   for(const node of ranks.flat()){
+    if(!isBonn(node)){results.push(node);continue;}
+    if(seenBonn)continue;
+    seenBonn=true;
+    // Direct ID searches keep the requested ID; natural-language searches
+    // use the matching view. Both explicit entries always stay available.
+    const exactId=[BONN_STEP,BONN_ENTRY].includes(full[0]);
+    const primary=exactId?node:mode==='steps'?bonnStep:bonnEntry;
+    const entrances=Object.freeze([
+      Object.freeze({mode:'themes',node:bonnEntry,label:bonnContextLabel.themes}),
+      Object.freeze({mode:'steps',node:bonnStep,label:bonnContextLabel.steps})
+    ]);
+    results.push(Object.freeze({...primary,searchTitle:bonnTitle,searchEntrances:entrances}));
+   }
+   return results.slice(0,Math.max(0,limit));
   },
   projection,
   retentionId:retention,

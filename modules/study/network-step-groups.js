@@ -1,4 +1,5 @@
 import {stepGroupRegister} from './network-step-register.js';
+import {canonicalTaskId} from './learning-progress-v2.js';
 
 export const STEP_LANES=Object.freeze([
  ['words','Wörter & Zahlen','词汇与数字'],
@@ -34,6 +35,8 @@ export function buildStepGroups(raw,{permit=()=>true,edgeAllowed=()=>true,regist
    g.rows.sort((a,b)=>compare(a.family,b.family)||(a.node.subrank??0)-(b.node.subrank??0)||
      (a.node.order??0)-(b.node.order??0)||compare(a.node.id,b.node.id));
    g.members=g.rows.map(r=>r.node.id);
+   // A displayed access keeps its own context, but aliases share one learning result.
+   g.targets=[...new Set(g.rows.map(({node})=>canonicalTaskId(node.progressId??node.id)).filter(Boolean))];
  }
  const byGroup=new Map(groups.map(g=>[g.id,g])), bundles=new Map(), navigational=[], exact=[], seen=new Set();
  for(const e of [...raw.edges].sort((a,b)=>compare(a.id,b.id))){
@@ -47,7 +50,17 @@ export function buildStepGroups(raw,{permit=()=>true,edgeAllowed=()=>true,regist
    const bucket=bundles.get(id)??{id,a:from,b:to,kind:e.kind,direction:e.direction,originals:[]};
    bucket.originals.push(e);bundles.set(id,bucket);
  }
- return {groups,byGroup,memberGroup,interfaceNodes,unassigned,exact,navigational,bundles:[...bundles.values()]};
+ const targets=[...new Set(groups.flatMap(group=>group.targets))];
+ return {groups,byGroup,memberGroup,targets,interfaceNodes,unassigned,exact,navigational,bundles:[...bundles.values()]};
+}
+
+// Two numbers only where accesses would otherwise overstate learning goals.
+export function stepCountLabel(accesses,targets=accesses){
+ if(accesses!==targets)return [
+   `${accesses} ${accesses===1?'Zugang':'Zugänge'} · ${targets} ${targets===1?'Lernziel':'Lernziele'}`,
+   `${accesses} 个入口 · ${targets} 个学习目标`
+ ];
+ return [`${accesses} ${accesses===1?'Lernschritt':'Lernschritte'}`,`${accesses} 个学习步骤`];
 }
 
 /** Compact layout in CSS-pixel world units. The opening camera is 1:1. */

@@ -97,3 +97,15 @@
 .study-instruction{max-width:100%;border:1px solid var(--border);border-radius:.55rem;padding:0 .65rem;overflow-wrap:anywhere}
 .study-instruction>summary{color:var(--accent)}
 .study-instruction>.study-instruction-zh{margin:0 0 .65rem;line-height:1.55}
+
+/* First show the actual sequence position; the rail-pilot position is secondary. */
+.study-sequence-position{font-weight:700;margin:.1rem 0 .35rem}
+.pilot-position{color:var(--muted);font-size:.9rem}
+.pilot-position p{margin:.35rem 0 0}
+
+/* Keep the approved traffic sequence separate from ordinary list/pilot browsing. */
+.controls[data-study-ordinary-actions][hidden],.pilot-actions[hidden],.study-traffic-help[hidden]{display:none}
+.study-learning-context .study-sequence-primary{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .7rem;border-radius:.6rem;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none}
+.study-traffic-help{margin:.65rem 0 0}
+.study-traffic-help>.study-learning-context{margin-top:.4rem}
+.study-traffic-transfer{border-inline-start:3px solid var(--accent);padding-inline-start:.55rem}

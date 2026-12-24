@@ -3,7 +3,8 @@ import {readJSON} from './assets.js';
 import {catalogGroups,collectCourseGroups,entryKey,directEntryHref} from './skill-network-catalog-model.js';
 import {entryChineseTitle} from './skill-network-course-zoom-model.js';
 import {searchAlias} from './skill-network-search.js';
-import {canOpenNetworkTarget} from './exam-network-policy.js';
+import {canDisplayNetwork,canDisplayNetworkTarget} from './exam-network-policy.js';
+import {watchExamState} from './exam-attempts.js';
 import {buildTopicFilter,topicsHash,topicForHash,topicNavigation,topicLinksInto} from './learning-topic-navigation.js';
 const groupsStateKey='a1-kurs-lernnetz-katalog-v1';
 const filtersAllowed=new Set(['all','read','listen','choice','order','match','write','words']);
@@ -27,7 +28,7 @@ const getState=()=>{
 export function courseCatalogMatch(set,query){
  const terms=searchAlias(query).split(' ').filter(Boolean);
  const title=searchAlias([set.title,set.zh,set.id].join(' '));
- return canOpenNetworkTarget(set)&&terms.every(term=>title.includes(term));
+ return canDisplayNetworkTarget(set)&&terms.every(term=>title.includes(term));
 }
 export function mountCourseCatalog({network,add,bilingual}){
  const shell=document.querySelector('#alle-kursinhalte'), root=shell.querySelector('.course-catalog-body');
@@ -66,13 +67,15 @@ export function mountCourseCatalog({network,add,bilingual}){
    const body=add(disclosure,'div');
    let ready=false,pending=false;
    const complete=async()=>{
-     if(ready||pending||!canOpenNetworkTarget(set))return;
+     if(ready||pending||!disclosure.isConnected||!canDisplayNetworkTarget(set))return;
      pending=true;body.replaceChildren();status(body,'Einträge laden …','正在加载条目…');
      try{
-       const items=await fetchSet(set);body.replaceChildren();
-       if(!canOpenNetworkTarget(set))return;
+       const items=await fetchSet(set);
+       if(!disclosure.isConnected||!canDisplayNetworkTarget(set))return;
+       body.replaceChildren();
        const entries=document.createElement('ol');entries.className='course-entry-list';
        const render=visible=>{
+         if(!canDisplayNetworkTarget(set))return;
          entries.replaceChildren();
          for(const {entry,index} of visible){
            const row=add(entries,'li');row.value=index+1;
@@ -90,13 +93,14 @@ export function mountCourseCatalog({network,add,bilingual}){
        body.append(entries);
        ready=true;
      }catch{
+       if(!disclosure.isConnected||!canDisplayNetworkTarget(set))return;
        body.replaceChildren();
        status(body,'Diese Einträge konnten nicht geladen werden.','无法加载此主题的条目。');
        const retry=bilingual(body,'button',['Erneut laden','重新加载']);retry.type='button';retry.addEventListener('click',complete);
      }finally{pending=false;}
    };
    disclosure.addEventListener('toggle',()=>{
-     if(!disclosure.open)return;
+     if(!disclosure.open||!canDisplayNetworkTarget(set))return;
      updateState({group,set:set.id});void complete();
    });
    if(sectionState.group===group&&sectionState.set===set.id){disclosure.open=true;void complete();}
@@ -107,6 +111,7 @@ export function mountCourseCatalog({network,add,bilingual}){
    const result=status(body,'','');
    const listed=add(body,'ul',null,'course-collection-list');
    function draw(){
+     if(!canDisplayNetwork())return;
      const matches=set=>courseCatalogMatch(set,input.value);
      listed.replaceChildren();
      let shown=0;
@@ -132,7 +137,8 @@ export function mountCourseCatalog({network,add,bilingual}){
    };
  }
  function build(catalogue){
-   const sets=catalogue.filter(set=>canOpenNetworkTarget(set));
+   if(!canDisplayNetwork())return;
+   const sets=catalogue.filter(set=>canDisplayNetworkTarget(set));
    expanded=true;
    const {buckets,references}=collectCourseGroups(sets,network);
    root.replaceChildren();
@@ -155,7 +161,7 @@ export function mountCourseCatalog({network,add,bilingual}){
      };
      initializeGroup.set(group,initialize);
      details.addEventListener('toggle',()=>{
-       if(!details.open)return;
+       if(!details.open||!canDisplayNetwork())return;
        if(sectionState.group!==group)updateState({group,set:null});
        initialize();
      });
@@ -163,10 +169,11 @@ export function mountCourseCatalog({network,add,bilingual}){
    }
  }
  function load(){
-   if(expanded)return Promise.resolve();
+   if(expanded||!canDisplayNetwork())return Promise.resolve();
    if(loading)return loading;
    catalogueStatus.textContent='Kursinhalte laden … · 正在加载课程内容…';
    loading=readJSON('inhalte/lernen/katalog.json').then(validateCatalogue).then(build).catch(()=>{
+     if(!canDisplayNetwork())return;
      catalogueStatus.textContent='Kursinhalte konnten nicht geladen werden. · 无法加载课程内容。';
      root.replaceChildren();
      const retry=bilingual(root,'button',['Erneut laden','重新加载']);retry.type='button';
@@ -175,8 +182,10 @@ export function mountCourseCatalog({network,add,bilingual}){
    return loading;
  }
  async function open(group){
+   if(!canDisplayNetwork())return;
    shell.open=true;
    await load();
+   if(!canDisplayNetwork())return;
    const target=detailByGroup.get(group);
    if(target){target.open=true;target.querySelector('summary').focus();}
    else shell.querySelector('summary').focus();
@@ -184,10 +193,10 @@ export function mountCourseCatalog({network,add,bilingual}){
  shell.addEventListener('toggle',()=>{if(shell.open)void load();});
  async function restoreFromHash(){
    const route=location.hash, id=topicForHash(route);
-   if(route!==topicsHash&&!id)return;
+   if(!canDisplayNetwork()||(route!==topicsHash&&!id))return;
    shell.open=true;
    await load();
-   if(!id||location.hash!==route||!canOpenNetworkTarget(id))return;
+   if(!id||location.hash!==route||!canDisplayNetworkTarget(id))return;
    const [group]=topicNavigation(id).groups, details=detailByGroup.get(group);
    const target=initializeGroup.get(group)?.()(id);
    if(!target)return;
@@ -196,6 +205,17 @@ export function mountCourseCatalog({network,add,bilingual}){
    target.scrollIntoView({block:'nearest'});
  }
  window.addEventListener('hashchange',restoreFromHash);
+ const guard=event=>{
+   const link=event.target.closest('a');
+   if(link&&!canDisplayNetworkTarget(link.href))event.preventDefault();
+ };
+ for(const event of ['click','auxclick','contextmenu'])shell.addEventListener(event,guard,true);
+ watchExamState(()=>{
+   if(canDisplayNetwork())return;
+   shell.open=false;expanded=false;
+   root.replaceChildren();catalogueStatus.replaceChildren();
+   detailByGroup.clear();branchBodies.clear();initializeGroup.clear();fetched.clear();
+ });
  if(sectionState.group){shell.open=true;void load();}
  void restoreFromHash();
  return {open};

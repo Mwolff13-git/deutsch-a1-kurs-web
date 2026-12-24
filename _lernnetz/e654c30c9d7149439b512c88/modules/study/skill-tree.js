@@ -1,3 +1,4 @@
+import {networkReturnHref} from './network-return-route.js';
 import {courseFinishReady,courseRepeatHref} from './course-dashboard-model.js';
 import {node, dual, focus} from './components.js';
 import {pilotRoute} from './rail-pilot-data.js';
@@ -41,7 +42,7 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
   const toolbar = node('nav', null, 'study-toolbar');
   toolbar.setAttribute('aria-label', 'Lernbereiche · 学习区域');
   toolbar.append(link('Lernweg', '学习路径', '#lernweg'), link('Gezielt üben', '专项练习', '#ueben'));
-  if (path) toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', './faehigkeiten-baum.html'));
+  if (path) toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', networkReturnHref()));
   if (path) toolbar.append(link(...skillsTitle, skillsRoute()));
   if (step) toolbar.append(link('Abschnitt', '学习目录', stepHref(path.id)));
   const heading = dual('h2', ...(path?.title ?? skillsTitle));
