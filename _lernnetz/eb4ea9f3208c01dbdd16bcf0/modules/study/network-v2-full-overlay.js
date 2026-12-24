@@ -18,24 +18,25 @@ export function prepareFullNetwork({overview,catalog,relations,data}={}){
  const baseNodes=[...(overview?.nodes??[]),...(catalog?.nodes??[])];
  const baseEdges=[...(overview?.edges??[]),...(relations?.edges??[])];
  const fallback={nodes:baseNodes,edges:baseEdges,titles:new Map(),aliases:new Map(),hidden:new Set(),active:false};
- if(!catalog||!relations||overview?.sourceCommit!==expectedSource||data?.schema!=='lernnetz-v2-full/v1'||data.sourceCommit!==expectedSource)return fallback;
+ if(overview?.sourceCommit!==expectedSource||data?.schema!=='lernnetz-v2-full/v1'||data.sourceCommit!==expectedSource)return fallback;
+ const deep=Boolean(catalog&&relations);
  const byId=new Map(baseNodes.map(n=>[n.id,n])), edges=new Map(baseEdges.map(e=>[e.id,e]));
  const titles=new Map(),aliases=new Map(),hidden=new Set();
  const isEntry=id=>safeId(id)&&byId.get(id)?.kind==='entry'&&byId.get(id).id===byId.get(id).setId+'/'+byId.get(id).entryId;
  const isSub=id=>safeId(id)&&byId.get(id)?.kind==='subtopic';
  const typesafe=(id,kind)=>safeId(id)&&byId.get(id)?.kind===kind;
  // Missing rules are loaded exclusively by exact stable registry ID.
- for(const n of data.grammarNodes??[]){
+ for(const n of deep?data.grammarNodes??[]:[]){
    if(!validGrammar(n?.id)||byId.has(n.id)||!pair(n.title))continue;
    byId.set(n.id,{id:n.id,kind:'tool',title:n.title,href:'./verben/?grammatik='+n.id.slice(8),themeIds:[]});
  }
- for(const [id,title] of Object.entries(data.titleByAccess??{})){
+ for(const [id,title] of Object.entries(deep?data.titleByAccess??{}:{})){
    if(isEntry(id)&&pair(title))titles.set(id,Object.freeze([...title]));
  }
- for(const [id,title] of Object.entries(data.titleByTool??{})){
+ for(const [id,title] of Object.entries(deep?data.titleByTool??{}:{})){
    if(/^grammar:[a-z0-9-]+$/u.test(id)&&typesafe(id,'tool')&&pair(title))titles.set(id,Object.freeze([...title]));
  }
- for(const [id,terms] of Object.entries(data.aliasByNode??{})){
+ for(const [id,terms] of Object.entries(deep?data.aliasByNode??{}:{})){
    if(byId.has(id)&&Array.isArray(terms)&&terms.length<=40&&terms.every(s=>safeText(s,120)))aliases.set(id,[...new Set(terms)]);
  }
  // A reviewed entry always retains its exact package. Additional thematic
@@ -45,7 +46,7 @@ export function prepareFullNetwork({overview,catalog,relations,data}={}){
  const memberships=new Map(baseEdges.filter(e=>e.kind==='v4-membership'&&e.status==='source-reviewed-membership').map(e=>[contextualKey(e.a,e.b),e.id]));
  const secondary=new Map((data.secondary??[]).filter(r=>isSub(r?.sub)&&isEntry(r?.access)&&pair(r.reason)).map(r=>[contextualKey(r.sub,r.access),r.reason]));
  const contextEdges=new Map(baseEdges.filter(e=>e.kind==='v4-context-package').map(e=>[contextualKey(e.a,e.b),e.id]));
- for(const [id,themes] of Object.entries(data.themeByAccess??{})){
+ for(const [id,themes] of Object.entries(deep?data.themeByAccess??{}:{})){
    if(!isEntry(id)||!Array.isArray(themes)||themes.length>36||!themes.every(isSub))continue;
    const entry=byId.get(id),packageId='package:set:'+entry.setId;
    if(!typesafe(packageId,'package')||!containment.has(contextualKey(packageId,id)))continue;
@@ -84,7 +85,7 @@ export function prepareFullNetwork({overview,catalog,relations,data}={}){
    const e=edges.get(row?.id);
    if(e&&e.a===row.a&&e.b===row.b&&e.kind===row.kind&&optionalKind(e.kind))hidden.add(e.id);
  }
- for(const row of data.newEdges??[]){
+ for(const row of deep?data.newEdges??[]:[]){
    if(!safeId(row?.id)||!row.id.startsWith('v2full:')||edges.has(row.id)||!byId.has(row.a)||!byId.has(row.b)||row.a===row.b||
       !newKind(row.kind)||!directed.includes(row.direction)||!pair(row.reason)||!types.has(row.fullType))continue;
    const ids=evidence(row.evidenceIds);
@@ -98,5 +99,5 @@ export function prepareFullNetwork({overview,catalog,relations,data}={}){
      reason:row.reason,fullType:row.fullType,evidenceIds:ids,localOnly:true,status:'v2-full-source-reviewed',
      ...(safeId(row.targetId)&&byId.has(row.targetId)?{targetId:row.targetId}:{})});
  }
- return {nodes:[...byId.values()],edges:[...edges.values()],titles,aliases,hidden,active:true};
+ return {nodes:[...byId.values()],edges:[...edges.values()],titles,aliases,hidden,active:deep};
 }

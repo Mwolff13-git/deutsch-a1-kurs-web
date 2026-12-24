@@ -65,6 +65,8 @@ test('reviewed relations only expose exact optional endpoints, no hidden recomme
 test('blocked/partial/invalid source metadata does not revive hidden data or forge membership',()=>{
  const blocked=createV4Index({...docs,full:true,fullData:data,context:{status:'active'}});assert.equal(blocked.get('grammar:personalpronomen'),null);assert.deepEqual(blocked.search('abfahren'),[]);
  const partial=createV4Index({overview:docs.overview,context,full:true,fullData:data});assert.equal(partial.get('grammar:personalpronomen'),null);
+ const r01=edgesOf(partial,'einkaufen-situation-umtausch').find(e=>e.id==='inventory:01ca47040cada73ff4');
+ assert.equal(r01?.fullType,'optional','verified overview reason does not wait for deep catalogue');assert.equal(r01.direction,'forward');
  const bad=prepareFullNetwork({...docs,data:{...data,sourceCommit:'bad'}});assert.equal(bad.active,false);assert.equal(bad.titles.size,0);
  const fake=prepareFullNetwork({...docs,data:{...data,titleByAccess:{...data.titleByAccess,'not-an-entry':['Bad','坏']},themeByAccess:{'not-an-entry':['sub:lernen:language-course']},grammarNodes:[...data.grammarNodes,{id:'grammar:invented',title:['Bad','坏']}],newEdges:[...data.newEdges,{id:'v2full:fake',a:'not-real',b:'verb:abfahren',kind:'v4-full-crosslink',direction:'forward',reason:['Bad','坏'],evidenceIds:['verb:abfahren'],fullType:'optional'}]}});
  assert.ok(!fake.titles.has('not-an-entry'));assert.ok(!fake.nodes.some(n=>n.id==='grammar:invented'));assert.ok(!fake.edges.some(e=>e.id==='v2full:fake'));
