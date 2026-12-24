@@ -1,0 +1,24 @@
+name: Lernnetze V2 vollständige Pilotgeometrie (kein Deploy)
+on:
+  push:
+    branches: ['dot/lernnetze-v2-pilot-geometry-20261224']
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a720e46ad2fdcca382c6d46e4e39245e9d234318
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          printf '#!/bin/bash\nexec /usr/bin/google-chrome --no-sandbox --disable-dev-shm-usage "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          EDGE_PATH="$RUNNER_TEMP/chrome" node tests/study-browser-v2-pilot-geometry-all.mjs .
