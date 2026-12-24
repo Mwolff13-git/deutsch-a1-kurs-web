@@ -41,8 +41,10 @@ try{
  assert.ok(target,'Edge target');
  ws=new WebSocket(target.webSocketDebuggerUrl);
  await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true});});
- let next=0;const pending=new Map(),errors=[];
- ws.addEventListener('message',ev=>{const m=JSON.parse(ev.data);if(m.id&&pending.has(m.id)){const [resolve,reject]=pending.get(m.id);pending.delete(m.id);m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);});
+ let next=0;const pending=new Map(),errors=[],failedResources=[];
+ ws.addEventListener('message',ev=>{const m=JSON.parse(ev.data);if(m.id&&pending.has(m.id)){const [resolve,reject]=pending.get(m.id);pending.delete(m.id);m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result);}if(m.method==='Runtime.exceptionThrown')errors.push({text:m.params.exceptionDetails.text,description:m.params.exceptionDetails.exception?.description});
+ if(m.method==='Network.responseReceived'&&m.params.response.status>=400)failedResources.push({url:m.params.response.url,status:m.params.response.status});
+ });
  const call=(method,params={})=>new Promise((r,j)=>{
    const id=++next;
    const timer=setTimeout(()=>{pending.delete(id);j(Error('CDP timeout: '+method));},15000);
@@ -50,8 +52,17 @@ try{
    ws.send(JSON.stringify({id,method,params}));
  });
  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
- async function eventually(exp,msg,ms=8500){const until=Date.now()+ms;while(Date.now()<until){try{const r=await ev(exp);if(r)return r;}catch{}await wait(110);}throw Error(msg);}
- await call('Runtime.enable');await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:2,mobile:true});
+ async function eventually(exp,msg,ms=8500){
+   const until=Date.now()+ms;let detail='';
+   while(Date.now()<until){try{const r=await ev(exp);if(r)return r;}catch(error){detail=String(error).slice(0,400);}await wait(110);}
+   let state={};
+   try{state=await ev(`(()=>{const id=x=>document.getElementById(x);return {url:location.href,ready:document.readyState,
+     graph:id('graph')?.dataset,searchValue:id('search-input')?.value,searchStatus:id('search-status')?.textContent,
+     searchResults:id('search-results')?.innerText?.slice(0,1200),ability:id('faehigkeiten')?.innerText?.slice(0,1200),
+     course:id('inhalt')?.innerText?.slice(0,1200)}})()`);}catch{}
+   throw Error(msg+' '+JSON.stringify({state,detail,errors,failedResources:failedResources.slice(-10)}));
+ }
+ await call('Runtime.enable');await call('Page.enable');await call('Network.enable');await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:2,mobile:true});
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`window.mediaRequests=0;try{if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.mediaRequests++;return Promise.reject(Error('microphone forbidden'));};}catch{};`});
 
 
@@ -121,7 +132,9 @@ try{
  // Real browser search: the resolver must surface native links, not just an
  // in-memory helper's matches. No installed/real learner progress is used.
  await open(graph+'#faehigkeiten');
- await eventually(visible('#search-input'),'search visible');
+ // The static input exists before the versioned script has installed its
+ // listeners. Wait for initial V4 rendering before dispatching search input.
+ await eventually(visible('#search-input')+'&&Boolean('+$('#graph')+'?.dataset.focusId)','search mounted',22000);
  for (const ability of learningCapabilities) {
    for (const query of ability.title) {
      await ev(`(()=>{const x=${$('#search-input')};x.value=${q(query)};x.dispatchEvent(new InputEvent('input',{bubbles:true}));})()`);

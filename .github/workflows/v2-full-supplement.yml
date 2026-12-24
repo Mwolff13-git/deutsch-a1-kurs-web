@@ -1,0 +1,33 @@
+name: Lernnetze V2 Folgen und Beziehungen prüfen
+on:
+  push:
+    branches: ['dot/lernnetze-v2-voll-supplement-20261225']
+permissions:
+  contents: read
+jobs:
+  abilities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual Chrome all ability routes
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-full-abilities.mjs .
+  relations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual Chrome relation selection and filter
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-full-relations.mjs .
