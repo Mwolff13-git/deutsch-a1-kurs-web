@@ -1,0 +1,44 @@
+name: Verben QA Runde 7 – geprüften Stand sichern
+on:
+  push:
+    branches: ['dot/verb-level-qa-r7-build-20261224']
+permissions:
+  contents: write
+concurrency:
+  group: verb-level-qa-r7-build-20261224
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exakten Kandidaten rekonstruieren, testen und sichern
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '76e810800862bad0fc42f24e477e08335cb5c977'
+          git archive HEAD .qa-verb-r7-payload | tar -x -C "$RUNNER_TEMP"
+          git checkout --detach 76e810800862bad0fc42f24e477e08335cb5c977
+          payload="$RUNNER_TEMP/.qa-verb-r7-payload"
+          python3 "$payload/apply.py" verben/data/verb-levels-v1.json "$payload/bank-delta.b64"
+          mkdir -p "tests"
+          mkdir -p "verben/data/v17-source"
+          mkdir -p "verben/data/v17-source"
+          base64 -d "$payload/tests/lernnetz-verb-r3-content.test.mjs.gz.b64" | gzip -d > "tests/lernnetz-verb-r3-content.test.mjs"
+          cp "$payload/verben/data/v17-source/batch-1.txt" "verben/data/v17-source/batch-1.txt"
+          cp "$payload/verben/data/v17-source/batch-2.txt" "verben/data/v17-source/batch-2.txt"
+          node --test tests/lernnetz-verb-r1-level-qa.test.mjs tests/lernnetz-verb-r3-content.test.mjs tests/lernnetz-verb-r3-logic.test.mjs tests/lernnetz-verb-r4-logic.test.mjs tests/lernnetz-verb-insights-model.test.mjs tests/lernnetz-verb-eleven-round.test.mjs tests/lernnetz-verb-module.test.mjs 
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          git add -A
+          test "$(git write-tree)" = 'c23b522b18eec6e3c497240b3a84ba99398c561a'
+          test -z "$(git ls-remote --heads origin refs/heads/dot/verb-level-qa-r7-20261224)"
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'QA: siebte Prüfrunde der Verben-Level'
+          git push origin HEAD:refs/heads/dot/verb-level-qa-r7-20261224
+          git rev-parse HEAD HEAD^{tree}
