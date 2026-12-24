@@ -1,7 +1,8 @@
 import {carryNetworkOrigin,networkReturnHref} from './network-return-route.js';
 import {canDisplayNetworkTarget} from './exam-network-policy.js';
 import {btn, dual, focus, node} from './components.js?v=skills-site3';
-import {capabilityBacklinks, studySequenceNavigation} from './learning-sequence-navigation.js';
+import {capabilityBacklinks, capabilityTarget, carryFullSequencePreview, isFullSequencePreview,
+  requiredSequenceResult, sequenceChoicesForTask, studySequenceNavigation} from './learning-sequence-navigation.js';
 import {topicHref, topicNavigation} from './learning-topic-navigation.js';
 import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
 import {pilotRoute, pilotSteps} from './rail-pilot-data.js?v=skills-site3';
@@ -80,7 +81,7 @@ function trafficVocabularyHelp({taskId, loadEntry, allowed, screen}) {
 const network = './faehigkeiten-baum.html';
 const anchor = (copy, href) => {
   const link = dual('a', ...copy, 'learning-related-link');
-  link.href = carryNetworkOrigin(networkReturnHref(href,location.href,{restore:false}));
+  link.href = carryFullSequencePreview(carryNetworkOrigin(networkReturnHref(href,location.href,{restore:false})));
   const check = event => { if (!canDisplayNetworkTarget(link.href)) event.preventDefault(); };
   for (const event of ['click','auxclick','contextmenu']) link.addEventListener(event, check);
   return link;
@@ -96,29 +97,101 @@ export function studyRelatedLinks(taskId,topicId){
 
 export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId, loadEntry}) {
   const requestedSkill = new URLSearchParams(location.search).get('folge');
+  const full = isFullSequencePreview();
   const before = node('aside', null, 'study-learning-context');
   const description = node('div');
   before.append(description);
   const after = node('div', null, 'study-learning-context');
-  let trafficActive = false, permitted = false;
-  const trafficListeners = [];
-  const help = requestedSkill === trafficSequenceId && loadEntry &&
-    canonicalTaskId(taskId) === canonicalTaskId(departureId)
-    ? trafficVocabularyHelp({taskId, loadEntry, screen, allowed: () => trafficActive})
+  const optional = node('div', null, 'study-learning-context');
+  optional.hidden = true;
+  let trafficActive = false, permitted = false, explicitActive = false;
+  let pageActive = true, comparisonEdited = false;
+  const contextListeners = [], trafficListeners = [];
+  const help = (requestedSkill === trafficSequenceId || full) && loadEntry &&
+    (full ? [departureId,canonicalTaskId(departureId)].includes(taskId) : canonicalTaskId(taskId) === canonicalTaskId(departureId))
+    ? trafficVocabularyHelp({taskId, loadEntry, screen, allowed: () => trafficActive || (full && permitted)})
     : null;
-  if (help) before.append(help.root);
+  if (help) {
+    if (full) help.root.dataset.studyOptionalReturn = 'R11';
+    before.append(help.root);
+  }
+  if (full) before.append(optional);
+  // The reviewed optional index is lazy; the existing network/course does
+  // not load it. Secondary links keep this exercise and any unsaved input
+  // intact in the original tab, without adding answers to navigation state.
+  let optionalRows = [];
+  const refreshOptional = () => {
+    if (!full || !permitted || !pageActive) {
+      optional.replaceChildren();
+      optional.hidden = true;
+      return;
+    }
+    if (optional.childElementCount) return;
+    const rows = optionalRows.filter(row => row.from === taskId &&
+      ['optional', 'stage5'].includes(row.type) && canDisplayNetworkTarget(row.to));
+    if (!rows.length) return;
+    const details = node('details');
+    details.append(dual('summary', 'Freiwillig weiterüben', '自选拓展练习'));
+    const list = node('ul');
+    for (const row of rows) {
+      const href = capabilityTarget(row.to, null, catalogue);
+      if (!href || !canDisplayNetworkTarget(href)) continue;
+      const item = node('li');
+      item.dataset.studyOptionalReturn = row.id;
+      const link = anchor([row.reason[0] + ' (neuer Tab)', row.reason[1] + '（新标签页）'], href);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      for (const event of ['click','auxclick','contextmenu']) link.addEventListener(event, event => {
+        if (!pageActive || !isFullSequencePreview() || !canDisplayNetworkTarget(taskId) ||
+            !canDisplayNetworkTarget(row.to)) event.preventDefault();
+      });
+      item.append(link);
+      list.append(item);
+    }
+    if (!list.childElementCount) return;
+    details.append(list);
+    optional.append(details);
+    optional.hidden = false;
+    before.hidden = false;
+  };
+  if (full) void import('./network-v2-full-data.js').then(({fullNetworkData})=>{
+    if (!pageActive) return;
+    optionalRows = fullNetworkData.optionalReturns ?? [];
+    permitted = canDisplayNetworkTarget(taskId);
+    refreshOptional();
+  }).catch(()=>{});
+  const getSequence = () => studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue, {full});
   const refresh = () => {
     description.replaceChildren();
     after.replaceChildren();
     after.hidden = true;
     permitted = canDisplayNetworkTarget(taskId);
-    const sequence = permitted ? studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue) : null;
+    const sequence = permitted ? getSequence() : null;
     trafficActive = requestedSkill === trafficSequenceId && sequence?.ability.id === trafficSequenceId;
-    help?.update(trafficActive);
+    explicitActive = !!(full && requestedSkill && sequence);
+    help?.update(trafficActive || (full && permitted));
     for (const notify of trafficListeners) notify(trafficActive, permitted);
+    for (const notify of contextListeners) notify(trafficActive || explicitActive, permitted, explicitActive);
+    refreshOptional();
     if (!permitted) { before.hidden = true; return; }
     const {links,topic}=studyRelatedLinks(taskId,topicId);
-    if (!links.length && !topic && !sequence) { before.hidden = true; return; }
+    const choices = full && !sequence ? sequenceChoicesForTask(snapshot(), taskId, catalogue) : [];
+    if (!links.length && !topic && !sequence && !choices.length && !help && optional.hidden) { before.hidden = true; return; }
+    if (choices.length) {
+      const choice = node('div', null, 'study-sequence-choices');
+      choice.append(dual('h3', 'Zwei offene Übungsfolgen', '有两个尚未完成的练习序列'),
+        dual('p', 'Übe frei weiter oder wähle eine Übungsfolge.', '你可以自由练习，也可以选择一个练习序列。'));
+      for (const row of choices) {
+        const link = anchor(row.title, row.href);
+        link.dataset.studySequenceChoice = row.id;
+        for (const event of ['click','auxclick','contextmenu']) link.addEventListener(event, event => {
+          if (!pageActive || !canDisplayNetworkTarget(taskId) ||
+              !sequenceChoicesForTask(snapshot(), taskId, catalogue).some(item => item.id === row.id)) event.preventDefault();
+        });
+        choice.append(link);
+      }
+      description.append(choice);
+    }
     if (sequence) {
       const {overview, ability, step, index, continuation} = sequence;
       if (requestedSkill) {
@@ -135,16 +208,15 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
         }
       }
       description.append(anchor(['Zurück zur Übungsfolge', '返回练习序列'], overview));
-      if (continuation&&canDisplayNetworkTarget(continuation.href)) {
+      if (continuation && !comparisonEdited && canDisplayNetworkTarget(continuation.href)) {
         const next = anchor(trafficActive ? trafficContinuationCopy(continuation) : continuation.copy, continuation.href);
-        if (trafficActive) {
+        if (trafficActive || explicitActive) {
           next.classList.add('study-sequence-primary');
-          next.dataset.trafficSequenceNext = '';
+          if (trafficActive) next.dataset.trafficSequenceNext = '';
+          if (explicitActive) next.dataset.studySequenceNext = '';
           const stillNext = event => {
-            if (!canDisplayNetworkTarget(taskId) ||
-                studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue)?.continuation?.href !== continuation.href) {
-              event.preventDefault();
-            }
+            if (!pageActive || comparisonEdited || !canDisplayNetworkTarget(taskId) ||
+                getSequence()?.continuation?.href !== continuation.href) event.preventDefault();
           };
           for (const event of ['click','auxclick','contextmenu']) next.addEventListener(event, stillNext);
         }
@@ -163,12 +235,26 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
   };
   // Keep live results and choices from another tab in sync when a task is open.
   window.addEventListener('storage', refresh);
-  screen.push(() => window.removeEventListener('storage', refresh));
+  screen.push(() => { pageActive = false; window.removeEventListener('storage', refresh); });
   refresh();
   return {before, after, refresh, watchTrafficContext(notify) {
     trafficListeners.push(notify);
     notify(trafficActive, permitted);
+  }, watchSequenceContext(notify) {
+    contextListeners.push(notify);
+    notify(trafficActive || explicitActive, permitted, explicitActive);
+  }, watchFields(panel) {
+    if (!full || requiredSequenceResult(taskId) !== 'reviewed') return;
+    panel.addEventListener('input', event => {
+      if (!explicitActive || comparisonEdited || !event.target.closest?.('.study-writing')) return;
+      comparisonEdited = true;
+      refresh();
+    });
+  }, onSaved(result) {
+    if (result === 'reviewed') comparisonEdited = false;
+    refresh();
   }};
+
 }
 
 export function studyTopicControls(id, {linkToModule = true} = {}) {

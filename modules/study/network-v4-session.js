@@ -1,19 +1,23 @@
 import {stepGroupsKey} from './network-step-groups.js';
-import {isPilotGroupKey,readingPilot,meetingPilot} from './network-v2-pilot-keys.js';
+import {isPilotGroupKey,isFullBranchGroupKey,readingPilot,meetingPilot} from './network-v2-pilot-keys.js';
 const maxFrames=24, modes=['themes','steps'];
-export const networkStateKey=scope=>'a1-kurs-lernnetz-v4:'+(['all','pilot','all-v2','pilot-v2'].includes(scope)?scope:'pilot');
+export const networkStateKey=scope=>'a1-kurs-lernnetz-v4:'+(['all','pilot','all-v2','pilot-v2','all-v2-full','pilot-v2-full'].includes(scope)?scope:'pilot');
 const number=Number.isFinite;
 const groupToken=(f)=>f.mode==='themes'&&f.level===4&&/^package:set:[A-Za-z0-9][A-Za-z0-9._-]{0,149}$/.test(f.focus)&&
  typeof f.groupKey==='string'&&/^(?:sub:[a-z0-9:-]{1,150}|slice:[a-z0-9-]{1,70})$/.test(f.groupKey);
 export function cleanNetworkFrame(f){
  if(!f||!modes.includes(f.mode)||typeof f.focus!=='string'||!f.focus||f.focus.length>320||!Number.isInteger(f.level)||f.level<1||f.level>4)return null;
  const pilotAnchor=f.mode==='themes'&&f.focus===meetingPilot||f.mode==='steps'&&f.focus==='a1-root'&&f.stepGroupKey===readingPilot;
+ const fullAnchor=f.mode==='themes'&&f.level===3&&/^sub:[a-z0-9:-]{1,150}$/u.test(f.focus)||
+   f.mode==='steps'&&f.focus==='a1-root'&&f.level===2&&typeof f.stepGroupKey==='string'&&stepGroupsKey.test(f.stepGroupKey);
+ const validPilotKey=(pilotAnchor&&isPilotGroupKey(f.pilotGroupKey))||(fullAnchor&&isFullBranchGroupKey(f.pilotGroupKey));
+ const validPilotPage=(pilotAnchor||fullAnchor)&&(!f.pilotGroupKey||validPilotKey)&&Number.isInteger(f.pilotPage)&&f.pilotPage>=0&&f.pilotPage<=(isPilotGroupKey(f.pilotGroupKey)?20:400);
  const {camera:c,viewport:v}=f;
  if(!c||![c.x,c.y,c.z].every(number)||c.z<=0||!v||![v.width,v.height].every(n=>number(n)&&n>0))return null;
  return {mode:f.mode,focus:f.focus,level:f.level,camera:{x:c.x,y:c.y,z:c.z},viewport:{width:v.width,height:v.height},...(Number.isInteger(f.nodesPage)&&f.nodesPage>=0&&f.nodesPage<=1000?{nodesPage:f.nodesPage}:{}),...(typeof f.layoutVersion==='string'&&/^[a-z0-9-]{1,48}$/.test(f.layoutVersion)?{layoutVersion:f.layoutVersion}:{}),...(f.mode==='themes'&&f.level===4&&typeof f.packageSubtopicId==='string'&&/^sub:[a-z0-9:-]{1,150}$/.test(f.packageSubtopicId)?{packageSubtopicId:f.packageSubtopicId}:{}),...(f.mode==='themes'&&f.level===4&&typeof f.packageThemeId==='string'&&/^t:[a-z0-9-]{1,100}$/.test(f.packageThemeId)?{packageThemeId:f.packageThemeId}:{}),...(groupToken(f)?{groupKey:f.groupKey}:{}),
   ...(f.mode==='steps'&&f.focus==='a1-root'&&f.level===2&&typeof f.stepGroupKey==='string'&&stepGroupsKey.test(f.stepGroupKey)?{stepGroupKey:f.stepGroupKey}:{}),
   ...(f.mode==='steps'&&f.focus==='a1-root'&&f.level===1&&typeof f.stepPreview==='string'&&stepGroupsKey.test(f.stepPreview)?{stepPreview:f.stepPreview}:{}),
-  ...(pilotAnchor&&isPilotGroupKey(f.pilotGroupKey)?{pilotGroupKey:f.pilotGroupKey,...(Number.isInteger(f.pilotPage)&&f.pilotPage>=0&&f.pilotPage<=20?{pilotPage:f.pilotPage}:{})}:{}),
+  ...(validPilotKey?{pilotGroupKey:f.pilotGroupKey}:{}),...(validPilotPage?{pilotPage:f.pilotPage}:{}),
   ...(f.level>1&&f.wholeBranch===true?{wholeBranch:true}:{})};
 }
 // A map session stores navigation only. Never persist exercise answers,

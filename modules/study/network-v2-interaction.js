@@ -11,7 +11,7 @@ export function writeZoomGesturePreference(value,storage){
 }
 export function readPilotInteraction(params,scope,preference=null){
  const pick=params?.get('netz-gesten');
- const explicitGroups=params?.get('netz-gruppen')==='v2';
+ const explicitGroups=['v2','v2-voll'].includes(params?.get('netz-gruppen'));
  const compare=explicitGroups||scope==='pilot'&&validGesture(pick);
  return {compare,variant:validGesture(pick)?pick:validGesture(preference)?preference:'a',panThreshold:compare?8:5};
 }

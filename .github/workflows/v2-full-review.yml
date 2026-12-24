@@ -1,0 +1,75 @@
+name: Lernnetze V2 Privater Gesamtausbau prüfen
+on:
+  push:
+    branches: ['dot/lernnetze-v2-voll-test-20261225']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Build exact expanded candidate retaining private pilot
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          cat lernnetz-release.json
+      - name: Core and full network regression tests
+        run: |
+          for sha in f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42 4221fee9754cd1fc9f1adc4f0867c22a5cf7f970 6804e2a6a30269c7b501427fda21d37be6d3c6fc; do git cat-file -e "$sha^{commit}" || git fetch --no-tags --depth=1 origin "$sha"; done
+          npm run test:lernnetz
+          node --test tests/network-v2-interaction.test.mjs
+          npm test
+  branches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 320, font: ''}
+          - {width: 390, font: ''}
+          - {width: 320, font: '--large-font'}
+          - {width: 390, font: '--large-font'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual Chrome full branches and pages
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-full-branches.mjs . --width=${{ matrix.width }} ${{ matrix.font }} --all-pages --routes=50
+  abilities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual Chrome abilities and exercises
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-full-abilities.mjs .
+  legacy-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Confirm early pilot and default browser regressions
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-interaction.mjs .
+          node tests/study-browser-v2-keyboard-list.mjs .
+          node tests/study-browser-v4.mjs .
