@@ -1,0 +1,43 @@
+name: Lernnetze V2 Pilotphase 2 – technisch prüfen (kein Deploy)
+on:
+  push:
+    branches: ['dot/lernnetze-v2-round2-keyboard5-20261224']
+permissions:
+  contents: write
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pilot exakt rekonstruieren und prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e81f8cf7a716b802b7e84a1124dad917f50b7f27
+          cat .qa-netz-v2-round2.patch.b64.* | base64 -d | gzip -d > "$RUNNER_TEMP/candidate.patch"
+          git checkout --detach e81f8cf7a716b802b7e84a1124dad917f50b7f27
+          git apply --check "$RUNNER_TEMP/candidate.patch"
+          git apply "$RUNNER_TEMP/candidate.patch"
+          git add -A
+          test "$(git write-tree)" = 7e1ddfdefa8a13bf6492354cedadbf1e09fb38f0
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          git add -A
+          test "$(git write-tree)" = e75b4205d1c0c3fa7e93470035a2ff2caaf8c4b8
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'Temporary private pilot test source'
+          printf '#!/bin/bash\nexec /usr/bin/google-chrome --no-sandbox --disable-dev-shm-usage "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          export EDGE_PATH="$RUNNER_TEMP/chrome"
+          node --test tests/network-v2-interaction.test.mjs tests/network-v4-step-groups.test.mjs
+          node tests/study-browser-v2-keyboard-list.mjs .
+          node tests/study-browser-v4.mjs .
+          test "$(git rev-parse HEAD^{tree})" = e75b4205d1c0c3fa7e93470035a2ff2caaf8c4b8
+          test -z "$(git ls-remote --heads origin refs/heads/dot/lernnetze-v2-pilot-20261224)"
+          git push origin HEAD:refs/heads/dot/lernnetze-v2-pilot-20261224
+          git rev-parse HEAD HEAD^{tree}
