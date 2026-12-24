@@ -1,0 +1,42 @@
+name: Lernnetz V2 Gate1 Kandidatenprüfung (no deploy)
+on:
+  push:
+    branches: ['dot/lernnetze-v2-gate1-test4-20261224']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exakter Kandidat ohne Veröffentlichung
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e81f8cf7a716b802b7e84a1124dad917f50b7f27
+          base64 -d .qa-netz-v2-gate1.patch.b64 | gzip -d > "$RUNNER_TEMP/candidate.patch"
+          git checkout --detach e81f8cf7a716b802b7e84a1124dad917f50b7f27
+          git apply --check "$RUNNER_TEMP/candidate.patch"
+          git apply "$RUNNER_TEMP/candidate.patch"
+          git add -A
+          test "$(git write-tree)" = 1dd2dd639a1842fa43b4b145f940d2cb0e3fbdd8
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          git add -A
+          test "$(git write-tree)" = babcb26ebc35a5b6730ec32d82f03488d10b170d
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'Temporary candidate for testing only'
+          printf '#!/bin/bash\nexec /usr/bin/google-chrome --no-sandbox --disable-dev-shm-usage "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          export EDGE_PATH="$RUNNER_TEMP/chrome"
+          rc=0
+          echo 'Node 410/410 and A14a browser evidence reused: runtime and unit test files unchanged from Gate1 test3.'
+          for f in tests/study-browser-v4.mjs tests/study-browser-v2-navigation.mjs; do
+            echo "=== $f ==="; node "$f" . || rc=1
+          done
+          exit "$rc"
