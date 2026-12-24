@@ -1,0 +1,25 @@
+name: Lernnetz V2 A01 Baseline (no deploy)
+on:
+  push:
+    branches: ['dot/lernnetze-v2-a01-retry-20261224']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Browser-Matrix exact R11 baseline
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e81f8cf7a716b802b7e84a1124dad917f50b7f27
+          google-chrome --version
+          printf '#!/bin/bash\nexec /usr/bin/google-chrome --no-sandbox --disable-dev-shm-usage "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          EDGE_PATH="$RUNNER_TEMP/chrome" node qa-a01-browser-matrix.mjs .
