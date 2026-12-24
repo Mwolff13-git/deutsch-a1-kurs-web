@@ -1,0 +1,47 @@
+name: Verben QA Runde 3 – geprüften Stand sichern
+on:
+  push:
+    branches: ['dot/verb-level-qa-r3-build-20261224']
+permissions:
+  contents: write
+concurrency:
+  group: verb-level-qa-r3-build-20261224
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exakten Kandidaten rekonstruieren, testen und sichern
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '670e4cc6ffd55a42171b32a58e8ad408eee680e1'
+          git archive HEAD .qa-verb-r3-payload | tar -x -C "$RUNNER_TEMP"
+          git checkout --detach 670e4cc6ffd55a42171b32a58e8ad408eee680e1
+          payload="$RUNNER_TEMP/.qa-verb-r3-payload"
+          python3 "$payload/apply.py" verben/data/verb-levels-v1.json "$payload/bank-delta.b64"
+          cp "$payload/verben/data/v17-source/batch-2.txt" "verben/data/v17-source/batch-2.txt"
+          cp "$payload/verben/data/v17-source/batch-3.txt" "verben/data/v17-source/batch-3.txt"
+          cp "$payload/verben/modules/learning-ui.js" "verben/modules/learning-ui.js"
+          cp "$payload/verben/modules/verb-level-model.js" "verben/modules/verb-level-model.js"
+          cp "$payload/verben/modules/verb-level-view.js" "verben/modules/verb-level-view.js"
+          cp "$payload/verben/modules/verb-insights-store.js" "verben/modules/verb-insights-store.js"
+          cp "$payload/tests/lernnetz-verb-r1-level-qa.test.mjs" "tests/lernnetz-verb-r1-level-qa.test.mjs"
+          cp "$payload/tests/lernnetz-verb-r3-content.test.mjs" "tests/lernnetz-verb-r3-content.test.mjs"
+          cp "$payload/tests/lernnetz-verb-r3-logic.test.mjs" "tests/lernnetz-verb-r3-logic.test.mjs"
+          node --test tests/lernnetz-verb-r1-level-qa.test.mjs tests/lernnetz-verb-r3-content.test.mjs tests/lernnetz-verb-r3-logic.test.mjs tests/lernnetz-verb-insights-model.test.mjs tests/lernnetz-verb-eleven-round.test.mjs tests/lernnetz-verb-module.test.mjs
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          git add -A
+          test "$(git write-tree)" = '88e5905a6b3883040a82089e901bb64e31049872'
+          test -z "$(git ls-remote --heads origin refs/heads/dot/verb-level-qa-r3-20261224)"
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'QA: dritte Prüfrunde der Verben-Level'
+          git push origin HEAD:refs/heads/dot/verb-level-qa-r3-20261224
+          git rev-parse HEAD HEAD^{tree}
