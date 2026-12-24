@@ -1,0 +1,45 @@
+name: Lernnetz V2 Gate1 Kandidatenprüfung (no deploy)
+on:
+  push:
+    branches: ['dot/lernnetze-v2-gate1-test2-20261224']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exakter Kandidat ohne Veröffentlichung
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e81f8cf7a716b802b7e84a1124dad917f50b7f27
+          base64 -d .qa-netz-v2-gate1.patch.b64 | gzip -d > "$RUNNER_TEMP/candidate.patch"
+          git checkout --detach e81f8cf7a716b802b7e84a1124dad917f50b7f27
+          git apply --check "$RUNNER_TEMP/candidate.patch"
+          git apply "$RUNNER_TEMP/candidate.patch"
+          git add -A
+          test "$(git write-tree)" = 71af0b707ca9ea058826fcd4011632fd7fa747ba
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          git add -A
+          test "$(git write-tree)" = 9f29fd302040dbfe675208790b2cce1accda15b3
+          git -c user.name='A1 QA' -c user.email='a1-qa@users.noreply.github.com' commit -m 'Temporary candidate for testing only'
+          git fetch --no-tags --no-recurse-submodules --depth=1 origin f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42 4221fee9754cd1fc9f1adc4f0867c22a5cf7f970 6804e2a6a30269c7b501427fda21d37be6d3c6fc
+          printf '#!/bin/bash\nexec /usr/bin/google-chrome --no-sandbox --disable-dev-shm-usage "$@"\n' > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          export EDGE_PATH="$RUNNER_TEMP/chrome"
+          rc=0
+          npm run test:lernnetz > "$RUNNER_TEMP/units.log" 2>&1 || rc=1
+          echo "=== NODE ==="; tail -25 "$RUNNER_TEMP/units.log"
+          grep -E '^not ok' "$RUNNER_TEMP/units.log" || true
+          for f in tests/study-browser-v4.mjs tests/study-browser-v2-navigation.mjs tests/study-browser-a14a-traffic-sequence.mjs; do
+            echo "=== $f ==="; node "$f" . || rc=1
+          done
+          exit "$rc"
