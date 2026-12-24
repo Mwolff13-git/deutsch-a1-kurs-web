@@ -1,10 +1,50 @@
-name: Lernnetze V2 Folgen und Beziehungen prüfen
+name: Lernnetze V2 private Schlussprüfung
 on:
   push:
     branches: ['dot/lernnetze-v2-voll-supplement-20261225']
 permissions:
   contents: read
 jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Build exact expanded candidate retaining private pilot
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          cat lernnetz-release.json
+      - name: Core and full network regression tests
+        run: |
+          for sha in f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42 4221fee9754cd1fc9f1adc4f0867c22a5cf7f970 6804e2a6a30269c7b501427fda21d37be6d3c6fc; do git cat-file -e "$sha^{commit}" || git fetch --no-tags --depth=1 origin "$sha"; done
+          npm run test:lernnetz
+          node --test tests/network-v2-interaction.test.mjs
+          npm test
+  branches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 320, font: ''}
+          - {width: 390, font: ''}
+          - {width: 320, font: '--large-font'}
+          - {width: 390, font: '--large-font'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual Chrome full branches and pages
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-full-branches.mjs . --width=${{ matrix.width }} ${{ matrix.font }} --all-pages --routes=50
   abilities:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -12,12 +52,76 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - name: Actual Chrome all ability routes
+      - name: Actual Chrome abilities and exercises
         run: |
           printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
           node tools/build-lernnetz-release.mjs --pages-root
           export EDGE_PATH=$(command -v google-chrome)
           node tests/study-browser-full-abilities.mjs .
+  legacy-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Confirm early pilot and default browser regressions
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-interaction.mjs .
+          node tests/study-browser-v2-keyboard-list.mjs .
+          node tests/study-browser-v4.mjs .
+
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual 434 opening and detail viewport observations
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-full-baseline-matrix.mjs . --evidence=/tmp/v2-full-matrix.jsonl
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [themes, steps]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual bilingual verb and grammar search and open/return
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-final-acceptance.mjs . --mode=${{ matrix.mode }}
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Exact predecessor and candidate rollback provenance
+        run: |
+          OLD="$RUNNER_TEMP/v2-predecessor"
+          mkdir -p "$OLD"
+          git fetch --no-tags --depth=1 origin 12d7e30dac9020b08942b11fc39ae8bc34945ea1
+          git archive 12d7e30dac9020b08942b11fc39ae8bc34945ea1 | tar -x -C "$OLD"
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-final-acceptance.mjs . "$OLD" --only-rollback
+
   relations:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -31,3 +135,27 @@ jobs:
           node tools/build-lernnetz-release.mjs --pages-root
           export EDGE_PATH=$(command -v google-chrome)
           node tests/study-browser-v2-full-relations.mjs .
+
+  relations-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {family: q, from: 1, to: 25}
+          - {family: b, from: 1, to: 19}
+          - {family: b, from: 20, to: 38}
+          - {family: b, from: 39, to: 57}
+          - {family: b, from: 58, to: 76}
+          - {family: stage5, from: 1, to: 3}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Actual all relation routes
+        run: |
+          printf '%s\n' '{"version":"688de654b4f04c86d97004eb"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-relations-all.mjs . --family=${{ matrix.family }} --from=${{ matrix.from }} --to=${{ matrix.to }}

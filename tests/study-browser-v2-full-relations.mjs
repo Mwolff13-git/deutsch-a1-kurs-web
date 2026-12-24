@@ -82,15 +82,21 @@ try{
  const cross='#cross-only';
  const isVisible=s=>`!!${$(s)}?.getClientRects().length`;
  const key=async(k,vk)=>{
-   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:k,code:k,windowsVirtualKeyCode:vk});
-   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:k,code:k,windowsVirtualKeyCode:vk});
+   const physical={key:k,code:k,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk};
+   // Native HTML button activation requires the Enter character, not only
+   // an SVG-compatible keydown. Keep the trusted Chromium default action.
+   const character=k==='Enter'?'\r':null;
+   await cdp('Input.dispatchKeyEvent',{type:'keyDown',...physical,...(character?{text:character,unmodifiedText:character}:{})});
+   await cdp('Input.dispatchKeyEvent',{type:'keyUp',...physical});
  };
  async function viaPicker(id){
    if(!await ev(`${$(picker)}?.open`))await click(picker+' summary');
    await eventually(`${isVisible(select)}&&Array.from(${$(select)}.options).some(o=>o.value===${Q(id)})`,'Relation missing from accessible picker '+id);
    await ev(`${$(select)}.value=${Q(id)};${$(select)}.dispatchEvent(new Event('change',{bubbles:true}));${$(explain)}.focus()`);
    assert.equal(await ev('document.activeElement==='+$(explain)),true,'Explain button not focusable');
+   await ev(`window.__relationNativeClick=null;${$(explain)}.addEventListener('click',e=>{window.__relationNativeClick={trusted:e.isTrusted,detail:e.detail};},{once:true});`);
    await key('Enter',13);
+   assert.deepEqual(await ev('window.__relationNativeClick'),{trusted:true,detail:0},'Native Enter did not activate focused explanation control');
    await eventually(`! ${note}.hidden&&document.activeElement===${note}.querySelector('h3')`,'Keyboard open did not move focus to explanation');
  }
  const shown=()=>ev(`${note}.innerText`);
