@@ -103,7 +103,7 @@ try{
      'Overview not reached: '+mode);
  };
  const diagnostic=selector=>ev(`(()=>{
-   const target=${$(selector)},svg=document.querySelector('#graph svg'),g=${graph};
+   const target=${$(selector)},svg=document.querySelector('#graph > svg'),g=${graph};
    const box=n=>n?Object.fromEntries(['x','y','width','height'].map(k=>[k,n.getBoundingClientRect()[k]])):null;
    const item=n=>n?{id:n.dataset.networkNode??n.dataset.v4ListNode??n.id,tab:n.getAttribute('tabindex'),hidden:n.getAttribute('aria-hidden'),rect:box(n)}:null;
    const state=JSON.parse(sessionStorage.getItem('a1-kurs-lernnetz-v4:all-v2')??'null');
@@ -115,7 +115,7 @@ try{
  })()`);
  const tapKey=async selector=>{
    try{
-     const mapTarget=selector.startsWith('#graph svg ');
+     const mapTarget=selector.startsWith('#graph > svg ');
      const visible=`!!${$(selector)}?.getClientRects().length${mapTarget?`&&${$(selector)}.getAttribute('tabindex')==='0'&&${$(selector)}.getAttribute('aria-hidden')!=='true'`:''}`;
      if(mapTarget&&!await ev(visible)){
        // A deliberately panned or restored camera may need the learner's
@@ -174,7 +174,7 @@ try{
  const sameLanguage=(actual,expected,lang)=>lang==='zh'?actual.replace(/\s+/g,'')===expected.replace(/\s+/g,''):normalize(actual)===normalize(expected);
  const pageTargets=async(pageRows)=>{
    const rendered=await ev(`(()=>{
-     const root=document.querySelector('#graph svg'),r=root.getBoundingClientRect(),normalize=s=>s.replace(/\\s+/g,' ').trim();
+     const root=document.querySelector('#graph > svg'),r=root.getBoundingClientRect(),normalize=s=>s.replace(/\\s+/g,' ').trim();
      const bounds=node=>{const b=node.getBoundingClientRect();return {x:b.x-r.x,y:b.y-r.y,w:b.width,h:b.height};};
      const rows=[...document.querySelectorAll('#zoom-course [data-pilot-id]')].map(n=>{
        const label=n.querySelector('strong');return {id:n.dataset.pilotId,de:normalize(label?.firstChild?.textContent??''),
@@ -195,6 +195,7 @@ try{
        allMapRows:[...root.querySelectorAll('[data-pilot-id]')].map(n=>n.dataset.pilotId)};
    })()`);
    const ids=pageRows.map(row=>row.id),rootFont=largeFont?20:16;
+   assert.ok(rendered.canvas[0]>100&&rendered.canvas[1]>100,'Measured SVG is not the actual network canvas: '+JSON.stringify(rendered.canvas));
    assert.equal(rendered.viewport[0],touchWidth,'Viewport was not the requested CSS width');
    assert.equal(rendered.font,rootFont,'Root font was not the requested setting');
    assert.deepEqual(rendered.rows.map(n=>n.id),ids,'T12a list membership differs');
@@ -233,7 +234,7 @@ try{
    const url=new URL(n.href,home),id=url.hash.split('/').at(-1);
    const expected=branch==='lesen'?(url.hash.startsWith('#lernweg/pilot-zug/')?'[data-pilot-step="'+id+'"]':'[data-skill-view="'+id+'"]'):
      '[data-course-set="'+n.setId+'"][data-course-entry="'+n.entryId+'"]';
-   const selector=which==='list'?'#zoom-course [data-pilot-id="'+row.id+'"] a':'#graph svg [data-pilot-id="'+row.id+'"]';
+   const selector=which==='list'?'#zoom-course [data-pilot-id="'+row.id+'"] a':'#graph > svg [data-pilot-id="'+row.id+'"]';
    await (touchWidth?tapTouch:tapKey)(selector);
    await eventually(`location.hash===${Q(url.hash)}&&!!${$(expected)}&&!!document.querySelector('#inhalt article .study-answer')`,'Original not opened '+row.id+' '+which);
    assert.equal(await ev("new URL(location.href).searchParams.get('netz-gruppen')"),'v2');
@@ -281,7 +282,7 @@ try{
        // The list toggle changes the toolbar caption and can change canvas
        // height. Do not compare pre-toggle fallback state to post-toggle hits.
        const fallback=touchWidth?await pageTargets(pageRows):false;
-       if(!touchWidth)assert.deepEqual([...(await entries('#graph svg [data-pilot-id]'))].sort(),[...ids].sort(),`Map membership: ${key}/${group.id}/${page}`);
+       if(!touchWidth)assert.deepEqual([...(await entries('#graph > svg [data-pilot-id]'))].sort(),[...ids].sort(),`Map membership: ${key}/${group.id}/${page}`);
        for(const row of smoke?(page===0?[pageRows[0]]:[]):pageRows){
          if(!fallback){await launch(key,group.id,page,row,'map');passages++;if(touchWidth)mapTaps++;}
          else fallbackRows++;
@@ -292,7 +293,7 @@ try{
          const next=group.eintraege.slice((page+1)*6,(page+2)*6).map(r=>r.id);
          // Sample in the SAME browser evaluation as the page change, before
          // an animation frame can hide stale interactive SVG membership.
-         const actual=await ev(`document.querySelector('[data-pilot-page-next]').click();({page:Number(${graph}.dataset.pilotPage), map:[...document.querySelectorAll('#graph svg [data-pilot-id]')].map(n=>n.dataset.pilotId).sort(), list:[...document.querySelectorAll('#zoom-course [data-pilot-id]')].map(n=>n.dataset.pilotId)})`);
+         const actual=await ev(`document.querySelector('[data-pilot-page-next]').click();({page:Number(${graph}.dataset.pilotPage), map:[...document.querySelectorAll('#graph > svg [data-pilot-id]')].map(n=>n.dataset.pilotId).sort(), list:[...document.querySelectorAll('#zoom-course [data-pilot-id]')].map(n=>n.dataset.pilotId)})`);
          assert.deepEqual({page:actual.page,list:actual.list},{page:page+1,list:next},`Atomic pilot page: ${key}/${group.id}/${page+1}`);
          assert.ok(touchWidth?actual.map.every(id=>next.includes(id)):JSON.stringify(actual.map)===JSON.stringify([...next].sort()),
            `Atomic pilot map membership: ${key}/${group.id}/${page+1}`);
