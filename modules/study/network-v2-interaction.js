@@ -1,10 +1,19 @@
-// Opt-in working comparison. The live/default views continue to use the
-// existing controls and the existing strong-pinch behaviour.
-export function readPilotInteraction(params,scope){
+// The gesture preference is independent of the opt-in semantic pilot:
+// A retains the existing strong-pinch navigation, B is optical-only.
+const gestureKey='a1-kurs-lernnetz-zoomart-v1';
+const validGesture=value=>value==='a'||value==='b';
+export function readZoomGesturePreference(storage){
+ try{const value=(storage??globalThis.localStorage)?.getItem(gestureKey);return validGesture(value)?value:null;}catch{return null;}
+}
+export function writeZoomGesturePreference(value,storage){
+ if(!validGesture(value))return false;
+ try{const target=storage??globalThis.localStorage;if(!target)return false;target.setItem(gestureKey,value);return true;}catch{return false;}
+}
+export function readPilotInteraction(params,scope,preference=null){
  const pick=params?.get('netz-gesten');
  const explicitGroups=params?.get('netz-gruppen')==='v2';
- const compare=explicitGroups||scope==='pilot'&&(pick==='a'||pick==='b');
- return {compare,variant:compare&&pick==='b'?'b':'a',panThreshold:compare?8:5};
+ const compare=explicitGroups||scope==='pilot'&&validGesture(pick);
+ return {compare,variant:validGesture(pick)?pick:validGesture(preference)?preference:'a',panThreshold:compare?8:5};
 }
 
 export function opticalZoomState(camera,fit){

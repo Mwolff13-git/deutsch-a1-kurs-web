@@ -1,0 +1,48 @@
+name: Lernnetz A/B Umschalter prüfen
+on:
+  push:
+    branches: ['dot/lernnetze-v2-ab-test-20261225']
+permissions:
+  contents: read
+jobs:
+  interaction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Build exact candidate with R11 rollback
+        run: |
+          printf '%s\n' '{"version":"7cc1d4a852ff06912b345da8"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          cat lernnetz-release.json
+      - name: Focused node and real Chrome verification
+        run: |
+          node --test tests/network-v2-interaction.test.mjs tests/lernnetz-v2-pilot-groups.test.mjs tests/lernnetz-v2-navigation.test.mjs
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-interaction.mjs .
+          node tests/study-browser-v2-keyboard-list.mjs .
+          node tests/study-browser-v4.mjs .
+  touch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 320, font: ''}
+          - {width: 390, font: ''}
+          - {width: 320, font: '--large-font'}
+          - {width: 390, font: '--large-font'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Build and all pilot routes by actual touch
+        run: |
+          printf '%s\n' '{"version":"7cc1d4a852ff06912b345da8"}' > lernnetz-release.json
+          node tools/build-lernnetz-release.mjs --pages-root
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-v2-pilot-groups.mjs . --touch=${{ matrix.width }} ${{ matrix.font }}
