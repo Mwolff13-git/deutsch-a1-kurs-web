@@ -129,8 +129,13 @@ export function createV4Index({overview,catalog,relations,context}={}) {
    const full=searchForms(query), ranks=[[],[],[]];
    for(const node of searchable){
     let {combined,fields}=searchText.get(node.id);
-    const pilotTitle=pilotLabels?.get(node.id)?.title;
-    if(pilotTitle){fields=[...fields,...pilotTitle.map(searchForms)];combined=combined.map((v,i)=>v+' '+searchForms(pilotTitle.join(' '))[i]);}
+    const annotation=pilotLabels?.get(node.id);
+    if(annotation){
+     const aliases=[...(annotation.title??[]),...(annotation.pilotMapTitle??[])];
+     fields=[...fields,...aliases.map(searchForms)];
+     const extra=searchForms(aliases.join(' '));
+     combined=combined.map((v,i)=>v+' '+extra[i]);
+    }
     if(!words.every(term=>compareForms(combined,term,contains)))continue;
     const exact=fields.some(field=>compareForms(field,full,equals));
     const prefix=!exact&&fields.some(field=>compareForms(field,full,starts));

@@ -70,6 +70,31 @@ test('A09/A10 visible ordered pages are identical model slots for map and list, 
  }
 });
 
+test('T12a each page has unambiguous German and Chinese labels without replacing source identity',()=>{
+ const {index,readingGroup}=scope(),pilot=createSemanticPilot({index,readingGroup});
+ const shorter=['M001','M002','M015','M017','M037','M062','M066','M073'];
+ const found=[];
+ for(const branch of pilot.branches.values()){
+   for(const {group,rows:all} of branch.byKey.values()){
+     for(let start=0;start<all.length;start+=pilotPageSize){
+       const page=all.slice(start,start+pilotPageSize);
+       for(const lang of [0,1])assert.equal(new Set(page.map(n=>(n.pilotMapTitle??n.title)[lang])).size,page.length,
+         branch.key+'/'+group.key+'/'+start+'/'+lang);
+       for(const n of page.filter(n=>n.pilotMapTitle)){
+         found.push(n.pilotId);
+         assert.equal(n.href,index.get(n.id).href);
+         assert.ok(n.pilotTitleDetails?.every(Boolean));
+         assert.ok(n.pilotMapTitle.every((s,i)=>s!==n.title[i]));
+       }
+     }
+   }
+ }
+ assert.deepEqual(found.sort(),shorter);
+ const wrong=structuredClone(pilotDisplayMetadata);
+ wrong.treffen.gruppen[0].eintraege[0].kartentitel.zh='<img>';
+ assert.deepEqual([...createSemanticPilot({index,readingGroup,data:wrong}).branches.keys()],['lesen']);
+});
+
 test('Optional labels feed existing bilingual search, Bonn/verb identities unchanged',()=>{
  const input=scope(),{index}=input,{labels}=createSemanticPilot(input);
  for(const [query,id] of [['Ankunft finden','zug-ankunft-lesen'],['找出到达时间','zug-ankunft-lesen'],['Telefonnummer finden','zug-telefonnummer'],['辨认电话号码','zug-telefonnummer'],['找出诊所的关门时间','grundlagen-zeit-lesen'],['Vorgeschlagene Treffzeit hören','finder-29/a1-alltag-ac04']]){
@@ -81,6 +106,17 @@ test('Optional labels feed existing bilingual search, Bonn/verb identities uncha
    const results=index.search(q,{mode,pilotLabels:labels});
    assert.equal(results.filter(n=>[BONN_STEP,BONN_ENTRY].includes(n.id)).length,1);
    if(q==='abfahren'||q==='出发')assert.ok(results.some(n=>n.id==='verb:abfahren'));
+ }
+});
+
+test('All 16 disambiguated labels and their prior titles find the exact original target',()=>{
+ const input=scope(),{index}=input,{labels}=createSemanticPilot(input);
+ const renamed=[...labels.values()].filter(n=>n.pilotMapTitle);
+ assert.equal(renamed.length,8);
+ for(const n of renamed)for(const [i,q] of n.pilotMapTitle.entries()){
+   const search=query=>index.search(query,{pilotLabels:labels,mode:'themes'});
+   assert.equal(search(q)[0]?.id,n.id,q);
+   assert.ok(search(n.title[i]).some(result=>result.id===n.id),'Prior label lost: '+n.title[i]);
  }
 });
 

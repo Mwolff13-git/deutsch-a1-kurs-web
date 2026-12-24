@@ -124,6 +124,22 @@ try{
    }return null;
  })()`);
  const tap=async({x,y})=>{await touch('touchStart',[{x,y}]);await touch('touchEnd');};
+ const tapControl=async selector=>{
+   const point=await ev(`(()=>{
+     const el=${$(selector)};if(!el?.getClientRects().length)return null;
+     for(const block of ['center','start','end']){
+       el.scrollIntoView({block,inline:'nearest',behavior:'instant'});
+       const r=el.getBoundingClientRect();
+       for(const yf of [.5,.25,.75]){
+         const x=r.left+r.width/2,y=r.top+r.height*yf;
+         if(el.contains(document.elementFromPoint(x,y)))return {x,y};
+       }
+     }
+     return null;
+   })()`);
+   assert.ok(point,'No visible touch point for '+selector);
+   await tap(point);
+ };
  async function variant(name,width,height){
    // Leave the preceding view before resizing or clearing storage. Its
    // ResizeObserver/pageshow can otherwise save the old frame back into the
@@ -191,6 +207,48 @@ try{
  await eventually($( '#zoom-courses')+'.getAttribute("aria-expanded")==="false"','Escape did not close list');
  console.log('PASS panning and Escape to list trigger in 320×568');
  await click('[data-v2-map-back]');await waitFocus('a1-root');
+ // T11 names the original Fahrplan und Zugpilot branch. Never substitute an
+ // empty pilot group or set the input programmatically for this UI journey.
+ const timetable='sub:reisen:train-timetable',opts=$('.graph-options'),filter=$('.v2-pilot-cross');
+ await jump(timetable);
+ assert.match(await ev("document.querySelector('#selection h2').textContent"),/Fahrplan und Zugpilot/);
+ const visibleEdges=()=>ev(`[...document.querySelectorAll('#graph svg [data-edge-id]')].map(n=>n.dataset.edgeId).sort()`);
+ const checkFilter=async(expectedFocus,mode)=>{
+   const allBefore=await visibleEdges();
+   assert.ok(allBefore.length,'Branch has no unfiltered lines: '+expectedFocus);
+   await tapControl('.graph-options > summary');
+   await eventually(opts+'.open','Options did not open by touch');
+   await tapControl('#cross-only');
+   await eventually(filter+'?.dataset.v2LineFilter!=="all"&&!'+filter+'.hidden','No visible cross-filter state after real checkbox tap');
+   await tapControl('.graph-options > summary');
+   await eventually('!'+opts+'.open','Options did not close');
+   const filterState=await ev(`(()=>{
+     const n=${filter},status=n.querySelector('[role=status]');
+     return {focus:${focus},checked:${$('#cross-only')}.checked,mode:n.dataset.v2LineFilter,
+       visible:!!n.getClientRects().length,copy:status.textContent,zh:status.querySelector('[lang=zh-Hans]')?.textContent,
+       invalid:document.querySelectorAll('#graph svg [data-edge-id]:not(.is-cross),#graph svg .v5-view-link').length};
+   })()`);
+   assert.equal(filterState.focus,expectedFocus);assert.equal(filterState.checked,true);
+   assert.equal(filterState.visible,true);assert.equal(filterState.invalid,0);
+   assert.match(filterState.copy,/Filter: Nur Querlinien/);assert.match(filterState.zh??'',/只显示跨分支连线/);
+   assert.equal(filterState.mode,mode);
+   if(mode==='empty')assert.match(filterState.copy,/Keine Querlinie/);
+   else assert.doesNotMatch(filterState.copy,/Keine Querlinie/);
+   await tapControl('.v2-pilot-cross button');
+   await eventually('!'+$('#cross-only')+'.checked&&'+filter+'.hidden','All-lines reset did not switch the filter off');
+   assert.equal(await ev(focus),expectedFocus);
+   assert.deepEqual(await visibleEdges(),allBefore,'Reset did not restore the same lines at the same node');
+   assert.equal(await ev(opts+'.open'),false,'Reset reopened the options');
+ };
+ await checkFilter(timetable,'empty');
+ console.log('PASS T11 exact timetable branch, options closed, bilingual empty hint and all lines restored at same node');
+ await click('#zoom-reset');await waitFocus('a1-root');
+ await click('[data-v4-mode="steps"]');
+ await eventually(graph+'.dataset.viewMode==="steps"&&'+focus+'==="a1-root"','No learning-step overview for nonempty filter regression');
+ await checkFilter('a1-root','cross');
+ console.log('PASS persistent bilingual filter and reset with visible cross lines, options closed');
+ await click('[data-v4-mode="themes"]');
+ await eventually(graph+'.dataset.viewMode==="themes"&&'+focus+'==="a1-root"','No themes overview after filter regression');
  // Measure actual SVG text, hit areas and ordered accessible controls. Short
  // landscape frames/large fonts may fall back; none may silently discard IDs.
  await click('[data-pilot-entry="treffen"]');
@@ -304,7 +362,7 @@ try{
    await selectGroup(group);
    await ev(`${$('#cross-only')}.checked=true;${$('#cross-only')}.dispatchEvent(new Event('change',{bubbles:true}));`);
    await wait(100);
-   if(await ev("!document.querySelector('.v2-pilot-cross').hidden")){
+   if(await ev("document.querySelector('.v2-pilot-cross').dataset.v2LineFilter==='empty'")){
      await click('.v2-pilot-cross button');
      assert.equal(await ev($('#cross-only')+'.checked'),false);
      assert.equal(await ev(graph+'.dataset.pilotGroup'),group);

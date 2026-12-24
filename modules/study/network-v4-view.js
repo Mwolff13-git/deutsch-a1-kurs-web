@@ -73,6 +73,8 @@ const hrefFor=n=>{
 const isLeaf=n=>['entry','tool','verb','grammar'].includes(n?.kind);
 const rank=n=>n?.kind==='root'?1:n?.kind==='theme'?2:n?.kind==='subtopic'?3:['package','set','entry','tool','retention','verb','grammar'].includes(n?.kind)?4:2;
 const title=n=>n?.kind==='root'?['A1','']:Array.isArray(n?.title)?n.title:[n?.id??'',''];
+const visibleTitle=n=>n?.pilotMapTitle??title(n);
+const pilotName=n=>[...visibleTitle(n),...(n?.pilotMapTitle?[]:n?.pilotTitleDetails??[])].filter(Boolean);
 const getFile=(name,signal)=>{
  if(!allowed()||signal.aborted)throw Error('Graph unavailable');
  return readReleaseFile(new URL('../../inhalte/lernen/network-v4/'+name+'.json',import.meta.url),'json',{recover:false,signal});
@@ -234,8 +236,8 @@ export async function mountNetworkV4(scope){
  const branchFit=button(branchTools,interaction.compare?['Ast einpassen','适配整个分支']:['Ast komplett','整个分支'],toggleBranchFit,{'data-v5-branch-fit':''});
  const pilotHint=add(graph,'div',null,'v2-pilot-space');pilotHint.hidden=true;svg.after(pilotHint);
  const wideList=button(pilotHint,['Ziele dieses Abschnitts als Liste anzeigen','以列表查看本段目标'],()=>openBranchList(wideList));
- const filterNote=add(graph,'div',null,'v2-pilot-cross');filterNote.hidden=true;filterNote.setAttribute('role','status');svg.after(filterNote);
- dual(filterNote,'span',['Keine Querlinie in diesem Bereich','此区域没有交叉连线']);
+ const filterNote=add(graph,'div',null,'v2-pilot-cross');filterNote.hidden=true;svg.after(filterNote);
+ const filterStatus=add(filterNote,'span');filterStatus.setAttribute('role','status');
  const allLines=button(filterNote,['Alle Linien anzeigen','显示所有连线'],()=>{
    cross.checked=false;refreshCrossFilter();focusPaintedNode();
  });
@@ -569,7 +571,7 @@ export async function mountNetworkV4(scope){
    return lines.length<=3?lines:null;
  }
  function pilotLabel(n,width){
-   const [de,zh]=title(n),d=wrapTitle(de,width-6,false),z=wrapTitle(zh,width-6,true);
+   const [de,zh]=visibleTitle(n),d=wrapTitle(de,width-6,false),z=wrapTitle(zh,width-6,true);
    if(!d?.length||!z?.length)return null;
    const lines=[...d.map(text=>({text,zh:false})),...z.map(text=>({text,zh:true}))];
    const root=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
@@ -577,7 +579,7 @@ export async function mountNetworkV4(scope){
    return {lines,w:Math.ceil(Math.max(...lines.map(line=>labelWidth(line.text,line.zh))))+6,h:lines.length*lineHeight,lineHeight};
  }
  function labelVariants(n,{reading=false}={}){
-   const [de,zh='']=title(n),selected=n.id===visualFocus();
+   const [de,zh='']=visibleTitle(n),selected=n.id===visualFocus();
    const cap=Math.min(frame.width*(selected ? .37 : .28),144);
    const variants=[];
    const add=(d,z)=>{
@@ -753,8 +755,17 @@ export async function mountNetworkV4(scope){
      ['Lernreihenfolge hervorgehoben ·','已突出学习顺序']:
      ['Keine sichtbare Lernreihenfolge in dieser Ansicht ·','当前视图中没有可见的学习顺序']);
    else if(sequenceStatus.firstChild)sequenceStatus.replaceChildren();
-   filterNote.hidden=!interaction.compare||!cross.checked||visibleCross;
-   if(!filterNote.hidden)filterNote.dataset.v2NoCross=focusId;else delete filterNote.dataset.v2NoCross;
+   const filterActive=interaction.compare&&cross.checked;
+   const filterMode=filterActive?(visibleCross?'cross':'empty'):'all';
+   filterNote.hidden=!filterActive;
+   if(filterNote.dataset.v2LineFilter!==filterMode){
+     filterNote.dataset.v2LineFilter=filterMode;
+     if(filterActive)dualText(filterStatus,visibleCross?
+       ['Filter: Nur Querlinien','筛选：只显示跨分支连线']:
+       ['Filter: Nur Querlinien. Keine Querlinie in diesem Bereich.','筛选：只显示跨分支连线。此区域没有交叉连线。']);
+     else filterStatus.replaceChildren();
+   }
+   if(filterActive&&!visibleCross)filterNote.dataset.v2NoCross=focusId;else delete filterNote.dataset.v2NoCross;
    if(interaction.compare){
      const buttons=opticalZoomState(camera,initialFit());
      zoomOutButton.disabled=!buttons.canOut;zoomInButton.disabled=!buttons.canIn;
@@ -786,7 +797,7 @@ export async function mountNetworkV4(scope){
      const labels=gridMetrics?gridBox?{...gridBox,lines:gridMetrics.lines,lineHeight:gridMetrics.lineHeight}:null:
        compact?null:pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview}):null);
      const ownedCount=mode==='themes'&&n.kind==='theme'?owned(n.id).length:null;
-     const accessible=[...title(n).filter(Boolean),...(n.pilotTitleDetails??[]),...(ownedCount==null?[]:[ownedCount+' Unterthemen',ownedCount+' 个子主题']),
+     const accessible=[...pilotName(n),...(ownedCount==null?[]:[ownedCount+' Unterthemen',ownedCount+' 个子主题']),
        ...(n.kind==='group'?[n.members.length+' Kursinhalte',n.members.length+' 项课程内容']:[]),
        ...(isStepGroup(n)?[stages[n.stage-1].join(' · '),...stepCountLabel(n.members.length,n.targets.length)]:[])].join(' · ');
      const result=n.progressId?statusLabel[progressState(snapshot,n.progressId)]:null;
@@ -1089,8 +1100,8 @@ export async function mountNetworkV4(scope){
      if(v)li.dataset.pilotListRow=id;else delete li.dataset.pilotListRow;
      if(a.pilotId)li.dataset.pilotId=a.pilotId;else delete li.dataset.pilotId;
      li.dataset.selected=String(id===visualFocus()||id===listSelection);
-     const copy=title(a),from=a.setId&&index.get('package:set:'+a.setId);
-     const context=a.pilotTitleDetails??(from&&permit(from)?title(from):null);
+     const copy=visibleTitle(a),from=a.setId&&index.get('package:set:'+a.setId);
+     const context=a.pilotMapTitle?null:a.pilotTitleDetails??(from&&permit(from)?title(from):null);
      const signature=JSON.stringify([copy,context,hrefFor(a),a.pilotId]);
      if(signature===item.signature)return;
      item.signature=signature;li.replaceChildren();
@@ -1102,8 +1113,9 @@ export async function mountNetworkV4(scope){
        if(a.pilotId){revealPilotMember(id);return;}
        const moved=await focusNode(id,{keyboard:false,fromGraph:true});
        if(moved&&allowed()&&listOpen){focusBranchList(id);save();}
-     },{'data-v4-list-node':id,'aria-label':[...showLabel,...(hrefFor(a)?copy:[])].filter(Boolean).join(' · ')});
-     makeLink(li,a,targetAction(a));
+     },{'data-v4-list-node':id,'aria-label':[...showLabel,...(hrefFor(a)?pilotName(a):[])].filter(Boolean).join(' · ')});
+     const action=targetAction(a),link=makeLink(li,a,action);
+     if(a.pilotId&&link)link.setAttribute('aria-label',[...action,...pilotName(a)].filter(Boolean).join(' · '));
    });
    if(activeId&&document.activeElement!==active){
      const row=listCache.get(activeId)?.el;
@@ -1733,13 +1745,13 @@ export async function mountNetworkV4(scope){
      for(const n of rows.slice(0,queryLimit)){
        const li=add(results,'li');li.dataset.v4SearchRow=n.id;
        const annotation=pilotLabels?.get(n.id);
-       const show=button(li,n.searchTitle??title(annotation??n),async()=>{
+       const show=button(li,n.searchTitle??visibleTitle(annotation??n),async()=>{
          searchSelection=n.id;focusOrigin='search';
          if(await showPilotResult(annotation))return;
          return focusNode(n.id,{keyboard:true,refreshPackage:true,reveal:true});
        },{'data-v4-search-id':n.id});
        show.title='Im Netz zeigen · 在网络图中显示';
-       if(annotation?.pilotTitleDetails)dual(li,'small',annotation.pilotTitleDetails,'pilot-source-context');
+       if(annotation?.pilotTitleDetails&&!annotation.pilotMapTitle)dual(li,'small',annotation.pilotTitleDetails,'pilot-source-context');
        if(n.searchEntrances||n.id==='verb:abfahren')dual(show,'small',['Im Netz zeigen','在网络图中显示']);
        if(n.searchEntrances){
          dual(li,'small',title(n),'v4-search-question');
@@ -1748,7 +1760,10 @@ export async function mountNetworkV4(scope){
            const entry=makeLink(paths,entrance.node,entrance.label);
            if(entry)entry.dataset.v4SearchEntrance=entrance.mode;
          }
-       }else makeLink(li,n,['Öffnen','打开']);
+       }else{
+         const action=['Öffnen','打开'],link=makeLink(li,n,action);
+         if(annotation?.pilotId&&link)link.setAttribute('aria-label',[...action,...pilotName(annotation)].join(' · '));
+       }
      }
      let more=null;
      if(rows.length>queryLimit&&queryLimit<4000)more=button(add(results,'li'),['Weitere Treffer','更多结果'],()=>{const from=queryLimit;queryLimit+=40;return search({pageFrom:from});});
