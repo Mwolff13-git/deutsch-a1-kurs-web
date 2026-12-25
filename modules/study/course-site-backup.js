@@ -204,7 +204,7 @@ export function createCourseSiteBackup({
     try{doc=decode(json);}catch{return fail('backup');}
     if(doc.verbs){
       try{corpusData=await catalogue();}catch{return fail('catalogue');}
-      try{verbs=parseVerbBackup(doc.verbs,verbTransfer(storage,corpusData).validate);}catch{return fail('backup');}
+      try{verbs=parseVerbBackup(doc.verbs,verbTransfer(storage,corpusData).validate,{now:now()});}catch{return fail('backup');}
     }
     if(!mayStart())return fail('exam');
     try {

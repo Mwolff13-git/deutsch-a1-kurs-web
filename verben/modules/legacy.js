@@ -86,7 +86,7 @@ const wordInSentence={
 function attachWords(){content.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>{const w=b.dataset.word;if(!w)return;speak(w);const h=content.querySelector('#wordHelp');if(h){h.hidden=false;const k=w.toLocaleLowerCase('de-DE');const translation=wordInSentence[b.dataset.sentence]?.[k]||wordZh[k];h.replaceChildren();const strong=document.createElement('strong');strong.textContent='🔊 '+w;strong.lang='de';h.appendChild(strong);const desc=document.createElement('div');desc.textContent=translation?'中文：'+translation:'中文：请参考完整句子的翻译';h.appendChild(desc);}})}
 function writeHeader(n,total,mode){
  const label=$('#counterKind'),p=$('#taskProgress');
- $('#counter').textContent=n+' / '+total;
+ $('#counter').textContent=n===null?'— / '+total:n+' / '+total;
  if(label){
   label.hidden=mode!=='learned';
   if(mode==='learned')label.innerHTML=bi('Gelernte Verben','已学动词');
@@ -95,8 +95,8 @@ function writeHeader(n,total,mode){
  if(p){
   p.setAttribute('aria-label',mode==='learned'?'Gelernte Verben · 已学动词':'Aktueller Lern- oder Übungsstand · 当前学习或练习进度');
   p.setAttribute('aria-valuemax',total);
-  p.setAttribute('aria-valuenow',n);
-  p.setAttribute('aria-valuetext',mode==='learned'?n+' von '+total+' Verben · 已学 '+n+' / '+total+' 个动词':n+' / '+total);
+  if(n===null)p.removeAttribute('aria-valuenow');else p.setAttribute('aria-valuenow',n);
+  p.setAttribute('aria-valuetext',n===null?'Lernstand nicht verfügbar · 学习进度不可用':mode==='learned'?n+' von '+total+' Verben · 已学 '+n+' / '+total+' 个动词':n+' / '+total);
  }
 }
 function updateHeader(){

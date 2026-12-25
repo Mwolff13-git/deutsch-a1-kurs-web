@@ -26,6 +26,7 @@ import {isFullSequencePreview,sequenceForTask} from './learning-sequence-navigat
 import {studySequenceControls} from './learning-sequence-study-ui.js';
 import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseProgressReadable,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
 import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
+import {numberIds} from './course-number-groups.js';
 import {networkReturnHref} from './network-return-route.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
 const page=document.querySelector('#inhalt'),navigation=document.querySelector('[data-course-nav]');
@@ -270,9 +271,9 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,task
   unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult,writingDraft,allowed});
 }
 function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
-  const numbers=!inSequence?numberModuleScope(hash,numberIndex):null;
+  const numbersRequested=!inSequence&&/\?modul=zahlen$/i.test(hash);
   const scope=courseModuleScope(hash,area,set,allEntries,{inSequence});
-  const entries=scope.entries,module=numbers?'zahlen':scope.module;
+  const entries=scope.entries;
   const i=courseEntryPosition(scope.hash,entries);
   if(i<0){
     const h=dual('h2','Eintrag nicht gefunden','未找到此条目');
@@ -282,6 +283,20 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
     return;
   }
   const e=entries[i];
+  // The static number roster proves that this is a reviewed number exercise;
+  // the optional menu supplies only the complete, ordered group. Do not fall
+  // back to an unrelated catalogue order while that index is unavailable.
+  const reviewedNumber=numbersRequested&&scope.hash==='#'+area+'/'+set.id+'/'+e.id&&numberIds.has(set.id+'/'+e.id);
+  let numbers=null;
+  if(reviewedNumber&&numberIndex){
+    try{numbers=numberModuleScope(hash,numberIndex);}catch{}
+    // An incomplete group is not a successful index for this route. Allow a
+    // later scoped retry to fetch a new index instead of reusing bad data.
+    if(!numbers)menuIndex=undefined;
+  }
+  const numbersUnavailable=reviewedNumber&&!numbers;
+  const unverifiedNumbers=numbersUnavailable;
+  const module=reviewedNumber?'zahlen':scope.module;
   const view=node('section',null,'study-area');const panel=node('article',null,'panel');const h=dual('h2',set.title,set.zh,'study-set-title');
   view.dataset.courseSet=set.id;view.dataset.courseEntry=e.id;
   if(e.type==='listen'||e.listeningSelfCheck===true)view.dataset.moduleAccent='hoeren';
@@ -293,26 +308,38 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   const returnCopy=moduleLabel?['Zur Auswahl: '+moduleLabel[0],'返回'+moduleLabel[1]+'列表']:['Zur Themenliste','返回主题列表'];
   header.append(moduleLabel?link(...returnCopy,returnHref):link('Alle Themen','所有主题',returnHref));
   if(canOpenNetworkTarget(set))header.append(link('Kursinhalte im Lernnetz','学习网络课程目录',networkReturnHref('./faehigkeiten-baum.html#alle-kursinhalte',location.href,{restore:false})));
-  if(numbers){setCurrentCourseNavigation(navigation,'start',false);header.append(dual('span',numbers.group.title[0],numbers.group.title[1],'hint'));}
-  const directoryPosition=dual('span',numbers?(numbers.index+1)+' / '+numbers.rows.length:(i+1)+' / '+entries.length,'进度','counter');
-  header.append(directoryPosition);
+  if(reviewedNumber)setCurrentCourseNavigation(navigation,'start',false);
+  if(numbers)header.append(dual('span',numbers.group.title[0],numbers.group.title[1],'hint'));
+  const directoryPosition=unverifiedNumbers?null:
+    dual('span',numbers?(numbers.index+1)+' / '+numbers.rows.length:(i+1)+' / '+entries.length,'进度','counter');
+  if(directoryPosition)header.append(directoryPosition);
+  if(unverifiedNumbers){
+    const notice=node('div',null,'hint');
+    const unavailable=dual('p','Zahlenauswahl nicht verfügbar. Die Aufgabe bleibt offen; die Reihenfolge kann noch nicht geprüft werden.',
+      '数字练习暂不可用。当前题目仍可作答，但暂时无法确认练习顺序。');
+    unavailable.setAttribute('role','status');
+    notice.append(unavailable,passiveRetry());
+    header.append(notice);
+  }
   view.append(header,h,panel);
   const {box,onResult,sequence,writingDraft,allowed}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
   panel.append(sequence.before);
   renderEntry(panel,e,screen,box,onResult,set,writingDraft,allowed);
   sequence.watchFields(panel);
   panel.append(sequence.after);
-  const controls=node('div',null,'controls');
-  const position=numbers?numbers.index:i,total=numbers?numbers.rows.length:entries.length;
-  const route=j=>courseModuleEntryHref(numbers?numbers.rows[j].href:'#'+area+'/'+set.id+'/'+entries[j].id,module);
-  const prev=btn('Zurück','上一项',()=>{location.hash=route(position-1);});prev.disabled=position===0;
-  const next=btn(...(position===total-1?returnCopy:['Weiter','下一项']),()=>{location.hash=position===total-1?returnHref:route(position+1);},'primary');
-  controls.dataset.studyOrdinaryActions='';
-  controls.append(prev,next);view.append(controls);
-  sequence.watchSequenceContext((active, permitted)=>{
-    controls.hidden=active||!permitted;
-    directoryPosition.hidden=active||!permitted;
-  });
+  if(!unverifiedNumbers){
+    const controls=node('div',null,'controls');
+    const position=numbers?numbers.index:i,total=numbers?numbers.rows.length:entries.length;
+    const route=j=>courseModuleEntryHref(numbers?numbers.rows[j].href:'#'+area+'/'+set.id+'/'+entries[j].id,module);
+    const prev=btn('Zurück','上一项',()=>{location.hash=route(position-1);});prev.disabled=position===0;
+    const next=btn(...(position===total-1?returnCopy:['Weiter','下一项']),()=>{location.hash=position===total-1?returnHref:route(position+1);},'primary');
+    controls.dataset.studyOrdinaryActions='';
+    controls.append(prev,next);view.append(controls);
+    sequence.watchSequenceContext((active, permitted)=>{
+      controls.hidden=active||!permitted;
+      directoryPosition.hidden=active||!permitted;
+    });
+  }
   appendExamReviewLinks(view,set,e);
   page.replaceChildren(view);if(move)focus(h);
 }
@@ -374,7 +401,9 @@ async function show(move=true){
       if(review){
         const reviewed=completedExam(id,storage);
         renderExamReview(page,{set:examSet,entries,fingerprint,attempt:reviewed,key,mediaFig,move,dispose:screen,
-          allowed:()=>n===generation&&!!reviewed&&completedExam(id,storage)?.id===reviewed.id});
+          allowed:()=>n===generation&&(reviewed
+            ? completedExam(id,storage)?.id===reviewed.id
+            : !examStateIsBlocked(examAttempts.snapshot()))});
       }
       else renderExamAttempt(page,{set:examSet,entries,fingerprint,state:examState,store:examAttempts,draft:examDraft,dispose:screen,mediaFig,move,redraw:()=>show()});
     }catch{
@@ -475,15 +504,14 @@ async function show(move=true){
     }
     directory(area,move);return;
   }
-  if(!cache.has(entry.id)||(/\?modul=zahlen$/.test(hash)&&!menuIndex))page.replaceChildren(dual('p','Thema lädt …','正在加载主题…'));
+  if(!cache.has(entry.id)||(/\?modul=zahlen$/i.test(hash)&&!menuIndex))page.replaceChildren(dual('p','Thema lädt …','正在加载主题…'));
   try{
     const entries=await loadSet(entry);
     let numberIndex;
-    if(/\?modul=zahlen$/.test(hash))numberIndex=await getMenuIndex();
+    if(/\?modul=zahlen$/i.test(hash))numberIndex=await getMenuIndex();
     if(n!==generation)return;
     if(examSignature(examAttempts.snapshot())!==seenExamState){void show(move);return;}
     item(area,entry,entries,hash,move,numberIndex,sequenceContext);
-    if(/\?modul=zahlen$/.test(hash)&&!numberIndex)page.append(dual('p','Zahlenauswahl nicht verfügbar.','数字练习暂不可用。','hint'),passiveRetry());
   }catch{if(ordinaryFrame())page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),btn('Erneut laden','重新加载',()=>show()),link('Alle Themen','所有主题','#'+area));}
 }
 try {

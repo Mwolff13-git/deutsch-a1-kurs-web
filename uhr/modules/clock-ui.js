@@ -167,7 +167,10 @@ function render(move=true){
   current.dispose=()=>{pendingAnswer(false);stop();};
   current.interrupt=()=>{
     if(!audio||answered)return;
-    stop();writeDual(status,'Wiedergabe unterbrochen. Bitte erneut starten.','播放已中断，请重新播放。');
+    const interrupted=!audio.ended;
+    stop();
+    if(interrupted)writeDual(status,'Wiedergabe unterbrochen. Bitte erneut starten.','播放已中断，请重新播放。');
+    else if(mode==='quiz')writeDual(status,'Bitte hör die Aufnahme noch einmal vollständig.','请重新完整地听一遍。');
   };
   const stopButton=button('Stopp','停止',()=>stop(true));
   stopButton.disabled=true;

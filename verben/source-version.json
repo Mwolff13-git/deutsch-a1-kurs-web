@@ -10,7 +10,7 @@
   "inventoryCounts": {
     "files": 873,
     "audio": 792,
-    "overlays": 38
+    "overlays": 41
   },
   "files": [
     {
@@ -4120,7 +4120,7 @@
     },
     {
       "path": "modules/learning-ui.js",
-      "sha256": "13069d22bd864c7732871a8396f2e3beaf94b86773b1d06df9a08ff39c6f2711",
+      "sha256": "f840480c6325d94d237df60002016eeb21e49295b2167447b5cbaee394efa70d",
       "source": "overlay"
     },
     {
@@ -4135,7 +4135,7 @@
     },
     {
       "path": "modules/legacy.js",
-      "sha256": "61405d06f9ca80a161345c1c772d2917e6656fdd481a5fabdc7e7ee06a2cb191",
+      "sha256": "cd6ef16ea84b2842472c0952000ad5bd1cdfa0c7b2dd6821d46d208e447559b9",
       "source": "overlay"
     },
     {
@@ -4165,7 +4165,7 @@
     },
     {
       "path": "modules/v16-wordtip.js",
-      "sha256": "0a5c3501a705fa552358a425053f8526ae1d675703845b58e9f2f4c2c25151c8",
+      "sha256": "5890e9e52c11ea91095df81a8d12a5ef637051396c3bf34135661755d63b8024",
       "source": "overlay"
     },
     {
@@ -4175,8 +4175,8 @@
     },
     {
       "path": "modules/v18-backup.js",
-      "sha256": "537f2218783f5921d9e48a84983a95f03346da803f9698232def1f597904e025",
-      "source": "upstream"
+      "sha256": "41f44b5943db42239f5b0b951a272e6651d10baf5fa0a93542aba209015b7448",
+      "source": "overlay"
     },
     {
       "path": "modules/v18-mixed.js",
@@ -4185,7 +4185,7 @@
     },
     {
       "path": "modules/v18-progress-store.js",
-      "sha256": "63d5c7ba4be5466f7a27deff8e98f2f3f5f6ea390dd96889e8d5ead1d7122886",
+      "sha256": "e3fe740b9e5841ae5e5e7e2d7984b9a23770d68bde0bdc3af403e3fc14c78d87",
       "source": "overlay"
     },
     {
@@ -4255,7 +4255,7 @@
     },
     {
       "path": "modules/v20-grammar-view.js",
-      "sha256": "ac744eeffff849751bf38dc869125f0e12196a2d6119f52f18ed1d94a44f00ee",
+      "sha256": "51280dd1aaceca663c04e6d824a3070f6abc636db60c2e80c85fa59150d7b085",
       "source": "overlay"
     },
     {
@@ -4285,8 +4285,8 @@
     },
     {
       "path": "modules/verb-application-view.js",
-      "sha256": "399805df8b4026b4f787223cb94eed6a5377e4359e5d3c1b32307831ecc58204",
-      "source": "upstream"
+      "sha256": "8fe31cf4a6adceb27cb73d50a96d6ef4d741b5587083d2dd43b82eb15eb47e42",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-data.js",
@@ -4295,7 +4295,7 @@
     },
     {
       "path": "modules/verb-design-shell.js",
-      "sha256": "7c811ee82ce4a6ca7a8b860e8433477d8150896eef078de732aa7e5fa562025f",
+      "sha256": "14980ec1787875eb5230ca219c167a2274061725e64b17da030ff3c989a80f1a",
       "source": "overlay"
     },
     {
@@ -4320,7 +4320,7 @@
     },
     {
       "path": "modules/verb-exercise-media.js",
-      "sha256": "e52a100f65197a6ce26ed39c195c6fcf9aa49c402d7aa386e179a58962e39ecc",
+      "sha256": "e0c0694f8fe15d769087d7a628c7336d6a6b0e8ba53cbd0a6a2c929afa1d1500",
       "source": "overlay"
     },
     {
@@ -4340,12 +4340,12 @@
     },
     {
       "path": "modules/verb-insights-model.js",
-      "sha256": "bb50d4716e345b896b03029adb8918aeaff8acfcd1c7e9f7d7b58c93738402da",
-      "source": "upstream"
+      "sha256": "bb36392bb273e9798fff8e5c9bda2fcae556f8ef769bec4d50211c0f5e8fce31",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-insights-store.js",
-      "sha256": "39873516533e6154cbe81284ee1b00b5c1b649fcdecfada0f0d888e9470b8e3e",
+      "sha256": "9f77e2f10d7523bdfa5817084f15fff2bd06cdc978a26dbd7acadd624988691b",
       "source": "overlay"
     },
     {
@@ -4365,7 +4365,7 @@
     },
     {
       "path": "modules/verb-level-view.js",
-      "sha256": "aafa2b4cee0e9b9f62d2115db03d1e6f0d2f3c3fd6050546a86be05756da850e",
+      "sha256": "7f14cf14f2714996f74540958dbb9bb2a04b8615ac548933185d93794653c135",
       "source": "overlay"
     },
     {

@@ -506,7 +506,7 @@
         {
           "text": "Rezeption",
           "zh": "酒店前台",
-          "ipa": "ˌreːtsɛptsɪˈoːn",
+          "ipa": "ʁet͡sɛpˈt͡si̯oːn",
           "start": 4
         }
       ],
@@ -514,7 +514,7 @@
         "normal": "medien/lernen/95762b64ad8a2cfe6326b1edb31fdeb68e032776fa8f470e60abc86e90848112.wav",
         "slow": "medien/lernen/a31bf1aa88d80c6964d6eaeef92cae50efbdf5a2c6690f1b74a5c678b5880f69.wav"
       },
-      "ipa": "diː ˌreːtsɛptsɪˈoːn",
+      "ipa": "diː ʁet͡sɛpˈt͡si̯oːn",
       "sourceType": "lernweg-karte",
       "help": "Die Rezeption ist neben dem Eingang.",
       "helpZh": "前台在入口旁边。"

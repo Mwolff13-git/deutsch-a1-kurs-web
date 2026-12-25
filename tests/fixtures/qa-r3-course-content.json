@@ -1,0 +1,890 @@
+[
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-h1-01",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "顾客买的是两欧元的小本子。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Die Person kauft das kleine Heft für zwei Euro.",
+    "oldValueSha256": null,
+    "newValueSha256": "02f5c6cea13777911f748cdc1fcbf8794e8df098d7f2b656ef512b6063a38b09",
+    "unchangedMedia": {
+      "medien/lernen/e459c5635da8b6e2eb53bdb7f71661b678bd5dac281bd42e0ed9756b52cb3cae.wav": {
+        "bytes": 376364,
+        "sha256": "e459c5635da8b6e2eb53bdb7f71661b678bd5dac281bd42e0ed9756b52cb3cae"
+      },
+      "medien/lernen/f611d974023535ef8d6c4988a11ba4e54adf904d6657c8dacf1a31ca38024fc9.wav": {
+        "bytes": 625484,
+        "sha256": "f611d974023535ef8d6c4988a11ba4e54adf904d6657c8dacf1a31ca38024fc9"
+      }
+    },
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-h1-02",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "目的地是运动场旁的加油站。火车站旁的加油站今天关闭。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Die Tankstelle am Sportplatz ist das Ziel. Die am Bahnhof ist geschlossen.",
+    "oldValueSha256": null,
+    "newValueSha256": "f07b5192ea851fa5849bd4657585ae500b2e90feb452a0e0c2b89a705f6d0053",
+    "unchangedMedia": {
+      "medien/lernen/f12cf3d83b58ae349cf4d17f349fb0a85b681f06513c6fa06b1e383421bfbfae.wav": {
+        "bytes": 413324,
+        "sha256": "f12cf3d83b58ae349cf4d17f349fb0a85b681f06513c6fa06b1e383421bfbfae"
+      },
+      "medien/lernen/193ba6d64917334f9b3d951b6af627798ca2b1798ddbf4cd29e2538ebd055658.wav": {
+        "bytes": 690764,
+        "sha256": "193ba6d64917334f9b3d951b6af627798ca2b1798ddbf4cd29e2538ebd055658"
+      }
+    },
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-h2-01",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "广播说3号厅的电影将晚10分钟开始。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Die Ansage nennt zehn Minuten Verspätung für Saal drei.",
+    "oldValueSha256": null,
+    "newValueSha256": "5d4e0c312bdf6fe70be2132df14cbe458068922fca8369832a9b872c8f7eab96",
+    "unchangedMedia": {
+      "medien/lernen/8cdbb1cfcf10f1938a5ded59bf4baea715c66d8129be700fa61850195465b818.wav": {
+        "bytes": 463244,
+        "sha256": "8cdbb1cfcf10f1938a5ded59bf4baea715c66d8129be700fa61850195465b818"
+      },
+      "medien/lernen/ebb3b3c6d69ba5df6f461e7a355c0cc4917a044d9b45848e947e64aaa80bda1a.wav": {
+        "bytes": 691724,
+        "sha256": "ebb3b3c6d69ba5df6f461e7a355c0cc4917a044d9b45848e947e64aaa80bda1a"
+      }
+    },
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-h2-02",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "儿童节目在城市公园举行。晚上的音乐活动在市场广场举行。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Das Kinderprogramm ist im Stadtpark. Die Musik am Abend ist auf dem Marktplatz.",
+    "oldValueSha256": null,
+    "newValueSha256": "5f767439257949f8a741bab8af4cf163c99f4f20573e1d0e24f8127e3b8f3211",
+    "unchangedMedia": {
+      "medien/lernen/3b8db5af11acc7d3332262d2a3f37b3be9eece8d9a71bf1c356003fc6d2ad0ef.wav": {
+        "bytes": 354764,
+        "sha256": "3b8db5af11acc7d3332262d2a3f37b3be9eece8d9a71bf1c356003fc6d2ad0ef"
+      },
+      "medien/lernen/456c1714b1ef6f6100d2f0a6d44dcac438c57e1099cc45dc24b9d2b87d008aab.wav": {
+        "bytes": 608684,
+        "sha256": "456c1714b1ef6f6100d2f0a6d44dcac438c57e1099cc45dc24b9d2b87d008aab"
+      }
+    },
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-h3-01",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "Jule 想在语言课上把红色围巾带给 Alex。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Jule will Alex den roten Schal zum Sprachkurs mitbringen.",
+    "oldValueSha256": null,
+    "newValueSha256": "0980df88f749359c933c8efc1c63981e238dd3249ddff8b227be39cc2bc367c8",
+    "unchangedMedia": {
+      "medien/lernen/259b8b880d2fd26578a61ac42bc5bb2fc0f99330673a673d2316a575d7a78609.wav": {
+        "bytes": 466124,
+        "sha256": "259b8b880d2fd26578a61ac42bc5bb2fc0f99330673a673d2316a575d7a78609"
+      },
+      "medien/lernen/ce5d0f34b4b496a7555f3ae262a2c7995130875de1655e9d309f38c50fa245b4.wav": {
+        "bytes": 613004,
+        "sha256": "ce5d0f34b4b496a7555f3ae262a2c7995130875de1655e9d309f38c50fa245b4"
+      }
+    },
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-h3-02",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "Tina 问 Berg 先生能否提前到十点来。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Tina fragt, ob Herr Berg schon um zehn Uhr kommen kann.",
+    "oldValueSha256": null,
+    "newValueSha256": "1a4c97af20132734299836691162ed39d1bd249ec952d91c0397fc1354988dea",
+    "unchangedMedia": {
+      "medien/lernen/61b6738bb29209318de692e17ffcc07c8f9befc82fce87801f86f6a7ee48ba66.wav": {
+        "bytes": 567884,
+        "sha256": "61b6738bb29209318de692e17ffcc07c8f9befc82fce87801f86f6a7ee48ba66"
+      },
+      "medien/lernen/a01b02cda66b2e560f1591e4008563f89b7c43822127234acb3f3fca6c5c0c79.wav": {
+        "bytes": 677804,
+        "sha256": "a01b02cda66b2e560f1591e4008563f89b7c43822127234acb3f3fca6c5c0c79"
+      }
+    },
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-l1-01",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "Kira 自己的锅太小。她请 Jakob 带他的那口大锅。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Kiras eigener Topf ist zu klein. Sie bittet Jakob um seinen großen Topf.",
+    "oldValueSha256": null,
+    "newValueSha256": "b4815d5d689a80480679a05bb3eb351b3600e9bf17603ba4956aec8711ff2684",
+    "unchangedMedia": {},
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-l1-02",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "Deniz 写道，他们要等演出结束后才一起吃饭。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Deniz schreibt, dass sie erst nach dem Stück essen.",
+    "oldValueSha256": null,
+    "newValueSha256": "0ef40e80382e50689bcb81761319565dbe9b641c8ff7a5a3e792d00e5bf96965",
+    "unchangedMedia": {},
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-l2-01",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "“Schuhe wie neu” 提供靴子维修服务。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Schuhe wie neu repariert Stiefel.",
+    "oldValueSha256": null,
+    "newValueSha256": "0b69ba14fa9c5ea4d32a29596c0518701410068a8bf56e8f198f54177972ac11",
+    "unchangedMedia": {},
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-l2-02",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "广告 B 中有人愿意在度假期间帮忙喂猫。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "In Anzeige B bietet jemand an, Katzen während des Urlaubs zu füttern.",
+    "oldValueSha256": null,
+    "newValueSha256": "b0ce85358377defa06a2fa7d6898cc09cb327ab7ed0b292a1d1cd35d971b93f2",
+    "unchangedMedia": {},
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-l3-01",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "告示请客人在音乐会结束后取走自己的夹克。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Das Schild bittet die Gäste, ihre Jacken nach dem Konzert mitzunehmen.",
+    "oldValueSha256": null,
+    "newValueSha256": "0cc57505d16d48b7d86a18db80df63e25d300ac8fb2b51dc5e163c59849375b2",
+    "unchangedMedia": {},
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "finder-41",
+    "entryId": "a1-d-l3-02",
+    "pointer": "/feedback/zh",
+    "change": "add",
+    "before": null,
+    "after": "星期一至星期六必须购买停车票；只有星期日停车免费。",
+    "reason": "C01 translate existing correct-answer explanation only",
+    "germanSource": "Von Montag bis Samstag muss man einen Parkschein kaufen. Nur sonntags ist das Parken kostenlos.",
+    "oldValueSha256": null,
+    "newValueSha256": "40646aad70cdbf0de4604309e93b3eb3e96a2d25285f4c73387a3b60ed7a75d6",
+    "unchangedMedia": {},
+    "oldFileSha256": "7bcafec39adb66bd8c86b8637ba725220bcb586cae42febc0d4f4df1bb22eabc",
+    "newFileSha256": "2057317a7ecc78686eae2a48b462beffae0b553d73439e155128c09a60f278e3"
+  },
+  {
+    "setId": "lernweg-tag-13",
+    "entryId": "d13-m04-l01-read-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "das ˈkiːloː",
+    "after": "das ˈkiːlo",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-lebensmittel.json",
+        "entryId": "lebensmittel-word-4",
+        "pointer": "/words/0/ipa",
+        "term": "das Kilo",
+        "ipa": "ˈkiːlo"
+      }
+    ],
+    "oldValueSha256": "7a5a66cb80263e545389048be0ad37e60804eb83842b4457d49c03b66c72f138",
+    "newValueSha256": "2775053bb56255bad561f54cc22027236c615e7415f979f0f7d42bdc3e9b2a02",
+    "unchangedMedia": {
+      "medien/lernen/19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704.wav": {
+        "bytes": 27692,
+        "sha256": "19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704"
+      },
+      "medien/lernen/9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936.wav": {
+        "bytes": 56204,
+        "sha256": "9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "957a1bf05483e4ca4a39ec3c2e6d06af4718e3277edadc83650ddf6b8a398664",
+    "newFileSha256": "7f031056ed3f19b4285d7e4936d6c7118b0aa7146a3139142ba514cc4065dc05"
+  },
+  {
+    "setId": "lernweg-tag-13",
+    "entryId": "d13-m05-l01-read-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "das ˈkiːloː",
+    "after": "das ˈkiːlo",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-lebensmittel.json",
+        "entryId": "lebensmittel-word-4",
+        "pointer": "/words/0/ipa",
+        "term": "das Kilo",
+        "ipa": "ˈkiːlo"
+      }
+    ],
+    "oldValueSha256": "7a5a66cb80263e545389048be0ad37e60804eb83842b4457d49c03b66c72f138",
+    "newValueSha256": "2775053bb56255bad561f54cc22027236c615e7415f979f0f7d42bdc3e9b2a02",
+    "unchangedMedia": {
+      "medien/lernen/19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704.wav": {
+        "bytes": 27692,
+        "sha256": "19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704"
+      },
+      "medien/lernen/9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936.wav": {
+        "bytes": 56204,
+        "sha256": "9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "957a1bf05483e4ca4a39ec3c2e6d06af4718e3277edadc83650ddf6b8a398664",
+    "newFileSha256": "7f031056ed3f19b4285d7e4936d6c7118b0aa7146a3139142ba514cc4065dc05"
+  },
+  {
+    "setId": "lernweg-tag-13",
+    "entryId": "d13-m04-l01-read-wort1",
+    "pointer": "/words/1/ipa",
+    "change": "replace",
+    "before": "ˈkiːloː",
+    "after": "ˈkiːlo",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-lebensmittel.json",
+        "entryId": "lebensmittel-word-4",
+        "pointer": "/words/0/ipa",
+        "term": "das Kilo",
+        "ipa": "ˈkiːlo"
+      }
+    ],
+    "oldValueSha256": "c971a6d3abad49ea88439958405a737c533740c0be8e7c816c3c484cf454572c",
+    "newValueSha256": "a4582418203057e9713d45996e5c668118b7d3387dff3672b67b93f73340df3e",
+    "unchangedMedia": {
+      "medien/lernen/19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704.wav": {
+        "bytes": 27692,
+        "sha256": "19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704"
+      },
+      "medien/lernen/9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936.wav": {
+        "bytes": 56204,
+        "sha256": "9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "957a1bf05483e4ca4a39ec3c2e6d06af4718e3277edadc83650ddf6b8a398664",
+    "newFileSha256": "7f031056ed3f19b4285d7e4936d6c7118b0aa7146a3139142ba514cc4065dc05"
+  },
+  {
+    "setId": "lernweg-tag-13",
+    "entryId": "d13-m05-l01-read-wort1",
+    "pointer": "/words/1/ipa",
+    "change": "replace",
+    "before": "ˈkiːloː",
+    "after": "ˈkiːlo",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-lebensmittel.json",
+        "entryId": "lebensmittel-word-4",
+        "pointer": "/words/0/ipa",
+        "term": "das Kilo",
+        "ipa": "ˈkiːlo"
+      }
+    ],
+    "oldValueSha256": "c971a6d3abad49ea88439958405a737c533740c0be8e7c816c3c484cf454572c",
+    "newValueSha256": "a4582418203057e9713d45996e5c668118b7d3387dff3672b67b93f73340df3e",
+    "unchangedMedia": {
+      "medien/lernen/19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704.wav": {
+        "bytes": 27692,
+        "sha256": "19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704"
+      },
+      "medien/lernen/9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936.wav": {
+        "bytes": 56204,
+        "sha256": "9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "957a1bf05483e4ca4a39ec3c2e6d06af4718e3277edadc83650ddf6b8a398664",
+    "newFileSha256": "7f031056ed3f19b4285d7e4936d6c7118b0aa7146a3139142ba514cc4065dc05"
+  },
+  {
+    "setId": "lernweg-tag-17",
+    "entryId": "d17-m11-l03-read-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "das ˈkiːnoː",
+    "after": "das ˈkiːno",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-freizeit.json",
+        "entryId": "freizeit-word-1",
+        "pointer": "/words/0/ipa",
+        "term": "das Kino",
+        "ipa": "ˈkiːno"
+      },
+      {
+        "sourcePath": "inhalte/lernen/sets/lernweg-tag-28.json",
+        "entryId": "d28-m03-l04-listen-quiz",
+        "pointer": "/words/6/ipa",
+        "term": "Kino",
+        "ipa": "ˈkiːno"
+      }
+    ],
+    "oldValueSha256": "a337bbdced202db5a9d210dd8238e59d581f67c020eb81c35bc3bcdd4ee379ae",
+    "newValueSha256": "be86c2a78e52b1aeaebac9fb1c5b696b843b6d942ca2f948c3943de6a9dfd3fd",
+    "unchangedMedia": {
+      "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav": {
+        "bytes": 38412,
+        "sha256": "762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2"
+      },
+      "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav": {
+        "bytes": 55244,
+        "sha256": "6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "09e8b15b787fcc43d032edd17f2f3d36455d306e6a56ddee70456dc1888fc831",
+    "newFileSha256": "fa68d7425557f98e11e5840c4d84cb37a0bab75daad2018929daec3f9ccc3913"
+  },
+  {
+    "setId": "lernweg-tag-17",
+    "entryId": "d17-m11-l03-read-wort1",
+    "pointer": "/words/1/ipa",
+    "change": "replace",
+    "before": "ˈkiːnoː",
+    "after": "ˈkiːno",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-freizeit.json",
+        "entryId": "freizeit-word-1",
+        "pointer": "/words/0/ipa",
+        "term": "das Kino",
+        "ipa": "ˈkiːno"
+      },
+      {
+        "sourcePath": "inhalte/lernen/sets/lernweg-tag-28.json",
+        "entryId": "d28-m03-l04-listen-quiz",
+        "pointer": "/words/6/ipa",
+        "term": "Kino",
+        "ipa": "ˈkiːno"
+      }
+    ],
+    "oldValueSha256": "d42dafda3876c9c6243ac126177d573f75d9b4d07b009f0907e4c5ba228e6fcb",
+    "newValueSha256": "f3c94bdece874fbd59a9d5e8ea8b2d7debd14684cc23caeb2de701c1be8ac21a",
+    "unchangedMedia": {
+      "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav": {
+        "bytes": 38412,
+        "sha256": "762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2"
+      },
+      "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav": {
+        "bytes": 55244,
+        "sha256": "6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "09e8b15b787fcc43d032edd17f2f3d36455d306e6a56ddee70456dc1888fc831",
+    "newFileSha256": "fa68d7425557f98e11e5840c4d84cb37a0bab75daad2018929daec3f9ccc3913"
+  },
+  {
+    "setId": "lernweg-tag-28",
+    "entryId": "d28-m03-l04-review-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "das ˈkiːnoː",
+    "after": "das ˈkiːno",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-freizeit.json",
+        "entryId": "freizeit-word-1",
+        "pointer": "/words/0/ipa",
+        "term": "das Kino",
+        "ipa": "ˈkiːno"
+      },
+      {
+        "sourcePath": "inhalte/lernen/sets/lernweg-tag-28.json",
+        "entryId": "d28-m03-l04-listen-quiz",
+        "pointer": "/words/6/ipa",
+        "term": "Kino",
+        "ipa": "ˈkiːno"
+      }
+    ],
+    "oldValueSha256": "a337bbdced202db5a9d210dd8238e59d581f67c020eb81c35bc3bcdd4ee379ae",
+    "newValueSha256": "be86c2a78e52b1aeaebac9fb1c5b696b843b6d942ca2f948c3943de6a9dfd3fd",
+    "unchangedMedia": {
+      "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav": {
+        "bytes": 38412,
+        "sha256": "762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2"
+      },
+      "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav": {
+        "bytes": 55244,
+        "sha256": "6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "ef2c67e562e97dfd3e4e400592264d0c1315dc9ee1f7f6f2180ee87d6a500adc",
+    "newFileSha256": "0735adf43618aadd22554b5c88bae71bde598ded4056ae1d8f34649d150452d9"
+  },
+  {
+    "setId": "lernweg-tag-28",
+    "entryId": "d28-m03-l04-review-wort1",
+    "pointer": "/words/1/ipa",
+    "change": "replace",
+    "before": "ˈkiːnoː",
+    "after": "ˈkiːno",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-freizeit.json",
+        "entryId": "freizeit-word-1",
+        "pointer": "/words/0/ipa",
+        "term": "das Kino",
+        "ipa": "ˈkiːno"
+      },
+      {
+        "sourcePath": "inhalte/lernen/sets/lernweg-tag-28.json",
+        "entryId": "d28-m03-l04-listen-quiz",
+        "pointer": "/words/6/ipa",
+        "term": "Kino",
+        "ipa": "ˈkiːno"
+      }
+    ],
+    "oldValueSha256": "d42dafda3876c9c6243ac126177d573f75d9b4d07b009f0907e4c5ba228e6fcb",
+    "newValueSha256": "f3c94bdece874fbd59a9d5e8ea8b2d7debd14684cc23caeb2de701c1be8ac21a",
+    "unchangedMedia": {
+      "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav": {
+        "bytes": 38412,
+        "sha256": "762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2"
+      },
+      "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav": {
+        "bytes": 55244,
+        "sha256": "6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "ef2c67e562e97dfd3e4e400592264d0c1315dc9ee1f7f6f2180ee87d6a500adc",
+    "newFileSha256": "0735adf43618aadd22554b5c88bae71bde598ded4056ae1d8f34649d150452d9"
+  },
+  {
+    "setId": "lernweg-tag-23",
+    "entryId": "d23-m05-l03-read-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "ˈanpɾoːbˌiːrən",
+    "after": "ˈanpʁoˌbiːʁən",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-kleidung.json",
+        "entryId": "kleidung-word-2",
+        "pointer": "/words/0/ipa",
+        "term": "anprobieren",
+        "ipa": "ˈanpʁoˌbiːʁən"
+      }
+    ],
+    "oldValueSha256": "a52a01d7dffa409addcb4c8176f37902704c98e59a41d30e88d8687f01239b74",
+    "newValueSha256": "c6290b2ef5061f7edd6b98bac651db8f4e26d6f325473dc06a5c4304a83ab4f3",
+    "unchangedMedia": {
+      "medien/lernen/7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2.wav": {
+        "bytes": 33068,
+        "sha256": "7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2"
+      },
+      "medien/lernen/c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9.wav": {
+        "bytes": 55724,
+        "sha256": "c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9"
+      }
+    },
+    "oldFileSha256": "21eb4b42cc9ca3d50bcd004c07610fa8eb3321b97aaaca9a0039faef2dc8dcba",
+    "newFileSha256": "ad1689a3a58606f01db9bd7969b0fbbcdddb4eacfaa48d89e443dc7011151149"
+  },
+  {
+    "setId": "lernweg-tag-23",
+    "entryId": "d23-m05-l03-read-wort1",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "ˈanpɾoːbˌiːrən",
+    "after": "ˈanpʁoˌbiːʁən",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-kleidung.json",
+        "entryId": "kleidung-word-2",
+        "pointer": "/words/0/ipa",
+        "term": "anprobieren",
+        "ipa": "ˈanpʁoˌbiːʁən"
+      }
+    ],
+    "oldValueSha256": "a52a01d7dffa409addcb4c8176f37902704c98e59a41d30e88d8687f01239b74",
+    "newValueSha256": "c6290b2ef5061f7edd6b98bac651db8f4e26d6f325473dc06a5c4304a83ab4f3",
+    "unchangedMedia": {
+      "medien/lernen/7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2.wav": {
+        "bytes": 33068,
+        "sha256": "7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2"
+      },
+      "medien/lernen/c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9.wav": {
+        "bytes": 55724,
+        "sha256": "c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9"
+      }
+    },
+    "oldFileSha256": "21eb4b42cc9ca3d50bcd004c07610fa8eb3321b97aaaca9a0039faef2dc8dcba",
+    "newFileSha256": "ad1689a3a58606f01db9bd7969b0fbbcdddb4eacfaa48d89e443dc7011151149"
+  },
+  {
+    "setId": "lernweg-tag-24",
+    "entryId": "d24-m12-l03-listen-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "das ˌfɔɾmuːlˈɑːɾ",
+    "after": "das fɔʁmuˈlaːɐ̯",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-dienste.json",
+        "entryId": "dienste-word-4",
+        "pointer": "/words/0/ipa",
+        "term": "das Formular",
+        "ipa": "fɔʁmuˈlaːɐ̯"
+      },
+      {
+        "sourcePath": "inhalte/lernen/sets/lernweg-tag-24.json",
+        "entryId": "d24-m12-l03-listen-quiz",
+        "pointer": "/words/4/ipa",
+        "term": "Formular",
+        "ipa": "fɔʁmuˈlaːɐ̯"
+      }
+    ],
+    "oldValueSha256": "345bf4b48a0b99a454c307dfa1ff809c8c831ee65f91a8509110ddd3a607d116",
+    "newValueSha256": "85843c39f760d6bf5ebfaead19f55b716716284bbb1cd07b44d743d948f1c61a",
+    "unchangedMedia": {
+      "medien/lernen/f729c866d825ac8999737576614edbdb30076840b644c1eaaf0e262dd7ea70f7.wav": {
+        "bytes": 34092,
+        "sha256": "f729c866d825ac8999737576614edbdb30076840b644c1eaaf0e262dd7ea70f7"
+      },
+      "medien/lernen/e7219fda3d3091d13c7537278d0c4688ce707e5e727c723052bd86f013b1c3e8.wav": {
+        "bytes": 62444,
+        "sha256": "e7219fda3d3091d13c7537278d0c4688ce707e5e727c723052bd86f013b1c3e8"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "f8d7549653db99d987b3d6344a5830cfa50f1d7908835dfa98a7d10fae86408c",
+    "newFileSha256": "1f05943391c198aaac01bdfd948bb81c43c54ef4d79116df2a1c406694843874"
+  },
+  {
+    "setId": "lernweg-tag-24",
+    "entryId": "d24-m12-l03-listen-wort1",
+    "pointer": "/words/1/ipa",
+    "change": "replace",
+    "before": "ˌfɔɾmuːlˈɑːɾ",
+    "after": "fɔʁmuˈlaːɐ̯",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-dienste.json",
+        "entryId": "dienste-word-4",
+        "pointer": "/words/0/ipa",
+        "term": "das Formular",
+        "ipa": "fɔʁmuˈlaːɐ̯"
+      },
+      {
+        "sourcePath": "inhalte/lernen/sets/lernweg-tag-24.json",
+        "entryId": "d24-m12-l03-listen-quiz",
+        "pointer": "/words/4/ipa",
+        "term": "Formular",
+        "ipa": "fɔʁmuˈlaːɐ̯"
+      }
+    ],
+    "oldValueSha256": "b97a38efa9d868c57c96a92c895d5e6c449b1f7542c967fe87d20523adf4dbe1",
+    "newValueSha256": "677f0dbb2b73befe6dba9139391f2165f40edec0c455b28046874cf738817635",
+    "unchangedMedia": {
+      "medien/lernen/f729c866d825ac8999737576614edbdb30076840b644c1eaaf0e262dd7ea70f7.wav": {
+        "bytes": 34092,
+        "sha256": "f729c866d825ac8999737576614edbdb30076840b644c1eaaf0e262dd7ea70f7"
+      },
+      "medien/lernen/e7219fda3d3091d13c7537278d0c4688ce707e5e727c723052bd86f013b1c3e8.wav": {
+        "bytes": 62444,
+        "sha256": "e7219fda3d3091d13c7537278d0c4688ce707e5e727c723052bd86f013b1c3e8"
+      },
+      "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav": {
+        "bytes": 44720,
+        "sha256": "f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea"
+      }
+    },
+    "oldFileSha256": "f8d7549653db99d987b3d6344a5830cfa50f1d7908835dfa98a7d10fae86408c",
+    "newFileSha256": "1f05943391c198aaac01bdfd948bb81c43c54ef4d79116df2a1c406694843874"
+  },
+  {
+    "setId": "lernweg-tag-22",
+    "entryId": "d22-m08-l02-read-wort2",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "diː ˌreːtsɛptsɪˈoːn",
+    "after": "diː ʁet͡sɛpˈt͡si̯oːn",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-reisen.json",
+        "entryId": "reisen-word-3",
+        "pointer": "/words/0/ipa",
+        "term": "die Rezeption",
+        "ipa": "ʁet͡sɛpˈt͡si̯oːn"
+      }
+    ],
+    "oldValueSha256": "30d7138452921e3a49e4166949c6353524ebd19b83b93ef5f1b8e1e3bf4ecb82",
+    "newValueSha256": "4c8c1ea89e8f5de2b519e5508fde3fadc2afefd890c2e51d53f27ef50ddf1418",
+    "unchangedMedia": {
+      "medien/lernen/95762b64ad8a2cfe6326b1edb31fdeb68e032776fa8f470e60abc86e90848112.wav": {
+        "bytes": 48524,
+        "sha256": "95762b64ad8a2cfe6326b1edb31fdeb68e032776fa8f470e60abc86e90848112"
+      },
+      "medien/lernen/a31bf1aa88d80c6964d6eaeef92cae50efbdf5a2c6690f1b74a5c678b5880f69.wav": {
+        "bytes": 73964,
+        "sha256": "a31bf1aa88d80c6964d6eaeef92cae50efbdf5a2c6690f1b74a5c678b5880f69"
+      }
+    },
+    "oldFileSha256": "b84fb1d449529aa741575dcb3987d97354c89c4a0f06611859b70b1c11013407",
+    "newFileSha256": "08a647a90404c3a6ca4326bf1a300ee3af36d5144d8f4e182a78218dba0504e9"
+  },
+  {
+    "setId": "lernweg-tag-22",
+    "entryId": "d22-m08-l02-read-wort2",
+    "pointer": "/words/1/ipa",
+    "change": "replace",
+    "before": "ˌreːtsɛptsɪˈoːn",
+    "after": "ʁet͡sɛpˈt͡si̯oːn",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "inhalte/lernen/sets/module-reisen.json",
+        "entryId": "reisen-word-3",
+        "pointer": "/words/0/ipa",
+        "term": "die Rezeption",
+        "ipa": "ʁet͡sɛpˈt͡si̯oːn"
+      }
+    ],
+    "oldValueSha256": "8447fd52a97e09855839c3d4a2e46b501f37df662344b97d719b463abf5e672f",
+    "newValueSha256": "c6e33b8656355be7530871dc92936e56281e87db8a0f3bc8ed0d719baa5d3610",
+    "unchangedMedia": {
+      "medien/lernen/95762b64ad8a2cfe6326b1edb31fdeb68e032776fa8f470e60abc86e90848112.wav": {
+        "bytes": 48524,
+        "sha256": "95762b64ad8a2cfe6326b1edb31fdeb68e032776fa8f470e60abc86e90848112"
+      },
+      "medien/lernen/a31bf1aa88d80c6964d6eaeef92cae50efbdf5a2c6690f1b74a5c678b5880f69.wav": {
+        "bytes": 73964,
+        "sha256": "a31bf1aa88d80c6964d6eaeef92cae50efbdf5a2c6690f1b74a5c678b5880f69"
+      }
+    },
+    "oldFileSha256": "b84fb1d449529aa741575dcb3987d97354c89c4a0f06611859b70b1c11013407",
+    "newFileSha256": "08a647a90404c3a6ca4326bf1a300ee3af36d5144d8f4e182a78218dba0504e9"
+  },
+  {
+    "setId": "themenwortschatz-m04",
+    "entryId": "orig-4db19cf78f8b2bc2b98e",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "dɛɾ ˈduːɾst",
+    "after": "dɛɾ ˈdʊʁst",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "verben/modules/verb-exercise-editorial-details.js",
+        "pointer": "/byWord/Durst/ipa",
+        "term": "Durst",
+        "ipa": "dʊʁst"
+      }
+    ],
+    "oldValueSha256": "f28ed3b9a28810cc78c1ea27e36ecf40550732dae1496e22033652abc2a1e9b1",
+    "newValueSha256": "c18a4caa2c70e8a0459fd296b6de3370bcda864dce6f0c057d91d2216b7d8e05",
+    "unchangedMedia": {
+      "medien/lernen/961976af292b0904c9fbe931ef268ca465747ae7dcd6d3fc261ff62354e2208a.wav": {
+        "bytes": 28812,
+        "sha256": "961976af292b0904c9fbe931ef268ca465747ae7dcd6d3fc261ff62354e2208a"
+      },
+      "medien/lernen/9b12accfb797e02a332808e3db977ac9a0450fe257c3fbdbfb39547bf2a92b98.wav": {
+        "bytes": 75884,
+        "sha256": "9b12accfb797e02a332808e3db977ac9a0450fe257c3fbdbfb39547bf2a92b98"
+      }
+    },
+    "oldFileSha256": "206fc9562e31fd27b6a0ea0dd5fa5025e440436662883b718c98fe2922a5ab62",
+    "newFileSha256": "820f20fc3026a7844b567333de9a5bb6a44af7b73ccb60912dacd5e93908de46"
+  },
+  {
+    "setId": "themenwortschatz-m04",
+    "entryId": "orig-025f5f9d4e73a3797188",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "diː tsɪtɾˈonə",
+    "after": "diː t͡siˈtʁoːnə",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "verben/modules/verb-exercise-editorial-details.js",
+        "pointer": "/byWord/Zitrone/ipa",
+        "term": "Zitrone",
+        "ipa": "tsiˈtʁoːnə"
+      }
+    ],
+    "oldValueSha256": "a6e6eb2a679164174bd0390da5927c075d6b699700576945d8b9dc030e07cab1",
+    "newValueSha256": "3d271eaf58fc6ae96e0a83ac3e059897a3e718d9433b9b462fff5da8c1aeb765",
+    "unchangedMedia": {
+      "medien/lernen/42d45f7e40a4c321e04d928fa909ffb226bd0ba5fb6acaea3a6e14a85e29e0a9.wav": {
+        "bytes": 34604,
+        "sha256": "42d45f7e40a4c321e04d928fa909ffb226bd0ba5fb6acaea3a6e14a85e29e0a9"
+      },
+      "medien/lernen/1458b62dacf414f36553f035a5b653cc0787e195a57272916040526fba2d45c1.wav": {
+        "bytes": 65804,
+        "sha256": "1458b62dacf414f36553f035a5b653cc0787e195a57272916040526fba2d45c1"
+      }
+    },
+    "oldFileSha256": "206fc9562e31fd27b6a0ea0dd5fa5025e440436662883b718c98fe2922a5ab62",
+    "newFileSha256": "820f20fc3026a7844b567333de9a5bb6a44af7b73ccb60912dacd5e93908de46"
+  },
+  {
+    "setId": "themenwortschatz-m06",
+    "entryId": "orig-f883ca9e473fe1f2f661",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "das ˈtaksiː",
+    "after": "das ˈtaksi",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "verben/modules/verb-exercise-editorial-details.js",
+        "pointer": "/byWord/Taxi/ipa",
+        "term": "Taxi",
+        "ipa": "ˈtaksi"
+      }
+    ],
+    "oldValueSha256": "fa75b80e544cf7c278e2bef5aab2c977444151e45d305a5b58f30ff655d4d42c",
+    "newValueSha256": "a49e05b0eb245b4209aa7f315b66cedac892aa4986e6f6616013337d2c44a0e0",
+    "unchangedMedia": {
+      "medien/lernen/db3ef053c114505d3be91ca91f633cdd3f3735d9902f79dc7a5fa725fe6e1ac9.wav": {
+        "bytes": 27372,
+        "sha256": "db3ef053c114505d3be91ca91f633cdd3f3735d9902f79dc7a5fa725fe6e1ac9"
+      },
+      "medien/lernen/3891d163ef6b255a4bd6cf9b76d9ab4d9f5f704ff43754b0dc7ae399c20161ea.wav": {
+        "bytes": 65324,
+        "sha256": "3891d163ef6b255a4bd6cf9b76d9ab4d9f5f704ff43754b0dc7ae399c20161ea"
+      }
+    },
+    "oldFileSha256": "d81dfa4fb1eb92e1cefa0f46a21e7cf1561004ae797ae669ada367fa02607228",
+    "newFileSha256": "6da03f2588a6dc9d3bfb22cfc048fe08ab36b3d5eae00914c7dd6645feeef476"
+  },
+  {
+    "setId": "themenwortschatz-m11",
+    "entryId": "orig-598c672d20e16fffdc33",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "das kɔntsɜt",
+    "after": "das kɔnˈt͡sɛʁt",
+    "reason": "Prior IPA family residual: correct vowel length/stress using supplied same-term source",
+    "witnesses": [
+      {
+        "sourcePath": "verben/modules/verb-exercise-editorial-details.js",
+        "pointer": "/byWord/Konzert/ipa",
+        "term": "Konzert",
+        "ipa": "kɔnˈtsɛʁt"
+      }
+    ],
+    "oldValueSha256": "bffb1edb26b6d0434a208d67358db57a7c3263dff59a0c16c9be2dd5e95dd9ad",
+    "newValueSha256": "0c788cb5672c1e257ea814d236681e17c97a2ed73dc02285920a1c988ad89eb5",
+    "unchangedMedia": {
+      "medien/lernen/34784f0a5660610e1addeef3084ba7a55c92bb99c0a67a5297b80c940509b7ce.wav": {
+        "bytes": 38444,
+        "sha256": "34784f0a5660610e1addeef3084ba7a55c92bb99c0a67a5297b80c940509b7ce"
+      },
+      "medien/lernen/568be2c35c485eb6662d5387be6e92702d2e5d94383b432cfe14fec26363eaad.wav": {
+        "bytes": 64364,
+        "sha256": "568be2c35c485eb6662d5387be6e92702d2e5d94383b432cfe14fec26363eaad"
+      }
+    },
+    "oldFileSha256": "f111e9155c38815b98d52121dbb106e9eecd4b357c005933720cc15e55decc49",
+    "newFileSha256": "c4760683fc6c0d53d156be145bf763f3e517d1c9254a8d7732fa5860aadfacef"
+  }
+]

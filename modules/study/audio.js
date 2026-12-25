@@ -16,7 +16,11 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   const controls=node('div',null,'controls');
   const status=node('p');status.setAttribute('role','status');
   const player=node('audio');player.preload='none';
+  const speedNotice=node('p',null,'hint');speedNotice.hidden=true;
   let active=true, playback=0, eligible=false, running=false, completed=false;
+  // Only the initial load or latest explicit preparation owns the main
+  // status while idle. Independent downloads never own playback feedback.
+  let noticeOwner='initial';
   // The static test host can return a complete WAV to a Range request.
   // Prepare same-origin object URLs so play() stays inside the click handler.
   const pending = new Map(), objects = new Map(), retryFresh = new Set();
@@ -27,33 +31,43 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     buttons.get(url).add(button);
   }
   function setDisabled(url,value){for(const button of buttons.get(url)??[])button.disabled=value;}
+  function paintRetry(){
+    const labels=[[normal,'Anhören','播放'],...(!normalOnly?[[slow||normal,'Langsam','慢速播放']]:[])];
+    const hints=labels.filter(([url])=>retryFresh.has(url)).map(([url,de,zh])=>pending.has(url)
+      ?'„'+de+'“ wird erneut geladen. · 「'+zh+'」正在重新加载。'
+      :'„'+de+'“: Tippe erneut zum Laden. · 请再次点按「'+zh+'」以加载音频。');
+    speedNotice.textContent=hints.join(' ');speedNotice.hidden=!hints.length;
+  }
   function cancelPending(){
     for(const [url,request] of pending){
       clearTimeout(request.timer);request.controller.abort();setDisabled(url,false);
     }
     pending.clear();
-    delete status.dataset.loading;
+    noticeOwner=null;delete status.dataset.loading;paintRetry();
   }
   function prepare(url,requested=false){
     if(!canUse()||pending.has(url)||objects.has(url))return;
     setDisabled(url,true);
     const controller=new AbortController(),request={controller,timer:null};
-    pending.set(url,request);
+    pending.set(url,request);paintRetry();
     const current=()=>pending.get(url)===request;
     function finish(failed){
       if(!current())return;
       clearTimeout(request.timer);pending.delete(url);setDisabled(url,false);
       if(!canUse())return;
+      if(failed)retryFresh.add(url);else retryFresh.delete(url);
+      paintRetry();
+      // Prefetch failure/retry state belongs to its own speed. A late
+      // result cannot overwrite a running or already finished playback.
+      if(running||(noticeOwner!=='initial'&&noticeOwner!==url))return;
       if(failed){
-        retryFresh.add(url);
         status.textContent='Audio konnte nicht geladen werden. Tippe erneut auf die Wiedergabe. · 无法加载音频。请再次点按播放。';
-        delete status.dataset.loading;
-      }else if(requested){
-        retryFresh.delete(url);
+        noticeOwner=null;delete status.dataset.loading;
+      }else if(requested&&noticeOwner===url){
         status.textContent='Audio bereit. Tippe erneut auf die gewünschte Wiedergabe. · 音频已就绪。请再次点按所需的播放按钮。';
-        delete status.dataset.loading;
-      }else if(!pending.size&&status.dataset.loading){
-        status.textContent='';delete status.dataset.loading;
+        noticeOwner=null;delete status.dataset.loading;
+      }else if(noticeOwner==='initial'&&!pending.size&&status.dataset.loading){
+        status.textContent='';noticeOwner=null;delete status.dataset.loading;
       }
     }
     request.timer=setTimeout(()=>{
@@ -73,7 +87,7 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   }
   function stop(feedback=false){
     const wasRunning=running;
-    playback++;eligible=false;running=false;player.pause();
+    playback++;eligible=false;running=false;noticeOwner=null;delete status.dataset.loading;player.pause();
     try{if(player.currentTime!==0)player.currentTime=0;}catch{}
     if(feedback&&wasRunning)status.textContent='Gestoppt. · 已停止。';
   }
@@ -82,8 +96,11 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     const url=speed==='slow'&&slow?slow:normal;
     const src=objects.get(url);
     if(!src){
-      status.textContent='Audio wird geladen. · 正在加载音频。';
-      status.dataset.loading='true';
+      if(!running){
+        noticeOwner=url;
+        status.textContent='Audio wird geladen. · 正在加载音频。';
+        status.dataset.loading='true';
+      }
       prepare(url,true);
       return;
     }
@@ -135,7 +152,7 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     for(const [url,object] of objects){
       if(object!==failed)continue;
       objects.delete(url);
-      retryFresh.add(url);
+      retryFresh.add(url);paintRetry();
       player.removeAttribute('src');
       player.load();
       URL.revokeObjectURL(object);
@@ -154,5 +171,5 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   document.addEventListener('study-audio-start',peer);document.addEventListener('visibilitychange',hide);
   dispose.push(()=>{active=false;cancelPending();stop(true);player.removeAttribute('src');player.load();
     for(const url of objects.values())URL.revokeObjectURL(url);document.removeEventListener('study-audio-start',peer);document.removeEventListener('visibilitychange',hide);});
-  box.append(controls,status,player);return box;
+  box.append(controls,status,player,speedNotice);return box;
 }

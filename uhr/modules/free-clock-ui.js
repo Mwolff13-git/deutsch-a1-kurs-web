@@ -126,5 +126,5 @@ export function renderFreeClock(state,{allowed=()=>true,signal}={}){
   }finally{pending=false;}
  }
  void requestAudio();
- return {panel,heading,dispose:()=>{disposed=true;cancelLoad();signal?.removeEventListener('abort',cancelLoad);stop();},interrupt:()=>stop()};
+ return {panel,heading,dispose:()=>{disposed=true;cancelLoad();signal?.removeEventListener('abort',cancelLoad);stop();},interrupt:()=>{if(player&&!player.ended){stop();say(status,'Wiedergabe unterbrochen. Bitte erneut starten.','播放已中断，请重新播放。');}}};
 }

@@ -374,7 +374,7 @@
         {
           "text": "Kino",
           "zh": "电影院",
-          "ipa": "ˈkiːnoː",
+          "ipa": "ˈkiːno",
           "start": 4
         }
       ],
@@ -382,7 +382,7 @@
         "normal": "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav",
         "slow": "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav"
       },
-      "ipa": "das ˈkiːnoː",
+      "ipa": "das ˈkiːno",
       "sourceType": "lernweg-karte",
       "help": "Das Kino ist am Markt.",
       "helpZh": "电影院在市场附近。"

@@ -208,6 +208,14 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft,allowed=()=
           result.append(dual('h3','Darauf kommt es an','检查要点'),ul);
         }
         if(e.listeningSelfCheck===true)result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',e.transcript,'study-answer')));
+        // An authored self-check explanation is part of the comparison, not
+        // a grade or a pre-answer hint. Only a complete review can expose it.
+        const note=e.feedback;
+        const noteDe=typeof note==='string'?note:typeof note?.de==='string'?note.de:'';
+        const noteZh=typeof note?.zh==='string'?note.zh:'';
+        if(overall==='reviewed'&&(noteDe.trim()||noteZh.trim())){
+          result.append(dual('p',noteDe,noteZh,'study-self-feedback'));
+        }
       }
       if(overall==='reviewed'){
         const comparison=values;

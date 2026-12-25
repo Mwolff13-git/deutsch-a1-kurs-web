@@ -177,6 +177,18 @@ export function comparisonGestureHref(href,current,variant,{scope,comparison=fal
  }catch{return href;}
 }
 
+// A projection can be usable without all optional layers. Report its actual
+// scope independently of the requested route and ordinary loading messages.
+export function networkScopeLimitations({semanticPreview=false,semanticAvailable=false,
+    fullPreview=false,fullAvailable=false,requestedExpansion=false,deepVerified=false,
+    stepExpansionRevision=null}={}){
+ const reasons=[];
+ if(semanticPreview&&!semanticAvailable)reasons.push('semantic');
+ if(fullPreview&&!fullAvailable)reasons.push('metadata');
+ if(requestedExpansion&&deepVerified&&stepExpansionRevision!==4)reasons.push('expansion');
+ return reasons;
+}
+
 export async function mountNetworkV4(scope){
  if(!allowed())return;
  const graph=$('graph'),svg=graph.querySelector(':scope > svg'),detail=$('selection'),quick=$('map-quick-step'),
@@ -188,11 +200,12 @@ export async function mountNetworkV4(scope){
  const fullPreview=markup.get('netz-gruppen')==='v2-voll';
  const requestedExpansion=scope==='all'&&fullPreview&&markup.getAll('netz-schritte').length===1&&markup.get('netz-schritte')==='v3';
  const semanticPreview=fullPreview||markup.get('netz-gruppen')==='v2';
- const semanticModule=semanticPreview?await import('./network-v2-pilot.js').catch(()=>null):null;
+ const semanticModule=semanticPreview?await import('./network-v2-pilot.js').then(m=>
+   ['createSemanticPilot','expandSemanticBranches','semanticBranchKey','semanticPilotPage'].every(key=>typeof m[key]==='function')?m:null).catch(()=>null):null;
  if(!allowed())return;
  const fullData=fullPreview?await import('./network-v2-full-data.js').then(m=>m.fullNetworkData?.schema==='lernnetz-v2-full/v1'&&m.fullNetworkData.sourceCommit==='f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42'?m.fullNetworkData:null).catch(()=>null):null;
  if(!allowed())return;
- const pilot=scope==='pilot', opts={pilot}, sessionScope=requestedExpansion?'all-v2-full-v3':semanticModule?scope+(fullPreview?'-v2-full':'-v2'):scope;
+ const pilot=scope==='pilot', opts={pilot}, sessionScope=requestedExpansion?'all-v2-full-v3':semanticPreview?scope+(fullPreview?'-v2-full':'-v2'):scope;
  const state=readNetworkState(sessionScope), saved=state.views;
  const modes=['themes','steps'];let mode=requestedExpansion&&!saved.themes&&!saved.steps?'steps':state.mode,focusId=null,level=1,camera=null,geometry=null,index=null,packageSubtopicId=null,packageThemeId=null,groupKey=null,stepGroupKey=null,wholeBranch=false;
  let frameToken=0,searchToken=0,indexEpoch=0,loadAbort=new AbortController();
@@ -303,16 +316,44 @@ export async function mountNetworkV4(scope){
    const old=new URL(location.href);old.searchParams.delete('netz-schritte');old.searchParams.delete('netz-zurueck');
    const oldLink=dual(add(mapInfo,'p'),'a',['Bisherige Lernschritte (V2)','原学习步骤（V2）']);oldLink.href=old.href;oldLink.dataset.stepExpansionPrevious='';oldLink.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
  }
- dual(mapInfo,'p',pilot&&!fullPreview?['Pilotansicht','试用视图']:['Gesamtes Lernnetz','完整学习网络'],'v4-preview-scope');
- if(fullPreview&&!fullData)dual(mapInfo,'p',['Erweiterte Metadaten nicht verfügbar; Originalinhalte bleiben erreichbar.','扩展资料暂不可用，仍可访问原有学习内容。']);
+ const previewScope=dual(mapInfo,'p',['',''],'v4-preview-scope');
  const loadStatus=add(toolbar,'div');loadStatus.dataset.v4Load='';loadStatus.setAttribute('role','status');
- if(fullPreview&&!fullData){
-   const unavailable=add(toolbar,'div');unavailable.dataset.fullMetadataUnavailable='';unavailable.setAttribute('role','alert');
-   dual(unavailable,'p',['Vollansicht unvollständig: Erweiterte Informationen konnten nicht geladen werden. Originalinhalte bleiben erreichbar.','完整预览暂不完整：扩展资料未能加载，仍可访问原有内容。']);
-   button(unavailable,['Erneut laden','重新加载'],()=>location.reload());
-   const prior=new URL(location.href);prior.searchParams.set('netz-gruppen','v2');prior.searchParams.delete('netz-schritte');
-   const link=dual(unavailable,'a',['Bisherige Pilotansicht','原试用视图']);link.href=prior.href;link.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
+ // Separate, persistent optional-layer status: navigating or loading another
+ // branch clears loadStatus, not this notice. A rejected dynamic import is
+ // cached for this document; retry must create a new document.
+ const partialStatus=add(toolbar,'div');partialStatus.dataset.v4PartialScope='';
+ partialStatus.hidden=true;partialStatus.setAttribute('role','alert');
+ let partialReasons=[],partialSignature=null;
+ function updatePreviewScope(current=null,deepVerified=false){
+   if(!allowed())return;
+   partialReasons=networkScopeLimitations({semanticPreview,semanticAvailable:Boolean(semanticModule),
+     fullPreview,fullAvailable:Boolean(fullData),requestedExpansion,deepVerified,
+     stepExpansionRevision:current?.stepExpansionRevision??null});
+   const pending=requestedExpansion&&!deepVerified;
+   graph.dataset.v4Scope=partialReasons.length?'reduced':pending?'pending':'complete';
+   dualText(previewScope,partialReasons.length?['Lernnetz in reduzierter Ansicht','学习网络：精简视图']:
+     pending?['Lernnetz wird geprüft …','正在核验学习网络…']:
+     pilot&&!fullPreview?['Pilotansicht','试用视图']:['Gesamtes Lernnetz','完整学习网络']);
+   const signature=partialReasons.join(' ');
+   if(signature===partialSignature)return;
+   partialSignature=signature;
+   partialStatus.replaceChildren();partialStatus.hidden=!partialReasons.length;
+   if(partialReasons.includes('metadata'))partialStatus.dataset.fullMetadataUnavailable='';
+   else delete partialStatus.dataset.fullMetadataUnavailable;
+   if(!partialReasons.length){delete partialStatus.dataset.v4PartialReasons;return;}
+   partialStatus.dataset.v4PartialReasons=signature;
+   dual(partialStatus,'p',['Lernnetz unvollständig – reduzierte Ansicht. Verfügbare Inhalte bleiben erreichbar.','学习网络未完整加载：当前为精简视图，仍可访问已加载的内容。']);
+   if(partialReasons.includes('semantic'))dual(partialStatus,'p',['Die zusätzlichen Themengruppen konnten nicht geladen werden.','附加主题分组暂未能加载。']);
+   if(partialReasons.includes('metadata'))dual(partialStatus,'p',['Erweiterte Informationen konnten nicht geladen werden.','扩展资料未能加载。']);
+   if(partialReasons.includes('expansion'))dual(partialStatus,'p',['Nicht alle erweiterten Lernschritte sind verfügbar.','部分扩展学习步骤暂不可用。']);
+   button(partialStatus,['Erneut laden','重新加载'],()=>location.reload(),{'data-v4-retry-reload':''});
+   if(partialReasons.includes('metadata')){
+     const prior=new URL(location.href);prior.searchParams.set('netz-gruppen','v2');prior.searchParams.delete('netz-schritte');
+     const link=dual(partialStatus,'a',['Bisherige Pilotansicht','原试用视图']);link.href=prior.href;
+     link.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
+   }
  }
+ updatePreviewScope();
  const trail=document.createElement('nav');trail.className='v4-trail';toolbar.after(trail);
  trail.dataset.v4Trail='';trail.setAttribute('aria-label','Orientierungspfad · 导航路径');
  const restoreNotice=document.createElement('p');restoreNotice.dataset.v2ReturnNotice='';
@@ -386,7 +427,7 @@ export async function mountNetworkV4(scope){
      for(const link of document.querySelectorAll('a[href]')){
        const target=new URL(link.href,location.href);
        const fullSelf=fullPreview&&link.dataset.courseLink==='lernnetz'&&target.pathname===url.pathname&&target.searchParams.get('netz-gruppen')==='v2-voll';
-       const comparison=mapInfo.contains(link)||loadStatus.contains(link);
+       const comparison=mapInfo.contains(link)||loadStatus.contains(link)||partialStatus.contains(link);
        link.href=comparisonGestureHref(link.href,url.href,interaction.variant,{scope,fullSelf,comparison});
      }
    }catch{/* blocked history/storage must never prevent the current toggle */}
@@ -440,6 +481,7 @@ export async function mountNetworkV4(scope){
  }
  const rebuild=(data,c,r)=>{
    const next=createV4Index({overview:data,catalog:c,relations:r,full:fullPreview,fullData,stepExpansion:requestedExpansion,stepExpansionRevision:4,context:()=>({href:location.href})});
+   updatePreviewScope(next,Boolean(c&&r));
    if(requestedExpansion&&c&&r&&!next.stepExpansionActive)throw Error('Step expansion validation failed');
    if(next.stepExpansionActive){graph.dataset.stepExpansion='v3';graph.dataset.stepExpansionRevision=String(next.stepExpansionRevision);}
    overview=data;catalog=c;relations=r;index=next;indexEpoch++;hydrateGroupIndex();
@@ -1248,7 +1290,9 @@ export async function mountNetworkV4(scope){
      searchId:searchSelection,listId:listSelection,mapId:mapSelection,focus:focusOrigin,
      documentScroll:window.scrollY,listScroll:list.scrollTop,resultScroll:results.scrollTop});
    saved[mode]={frame:capture(),history:stack.slice(-24),list:listOpen,...(ui?{ui}:{})};
-   writeNetworkState(sessionScope,{mode,views:saved});
+   // A temporary reduction must not overwrite a previously complete map's
+   // navigation frame. Keep changes in this document until a fresh load.
+   if(!partialReasons.length&&(!requestedExpansion||index?.stepExpansionRevision===4))writeNetworkState(sessionScope,{mode,views:saved});
  }
  function capture(){
    const stepPreview=stepsOverview()&&previewReady()?
@@ -2128,7 +2172,9 @@ export async function mountNetworkV4(scope){
      paint();save();return;
    }
    if(stepsOverview()){stepPreviewAnchor=point;stepPreviewKey=null;}
-   if(factor>1&&allowHit){
+   // Ctrl+wheel (including trackpad pinch) respects B just like a two-finger
+   // gesture. Only semantic A may enter a different branch by zooming.
+   if(factor>1&&allowHit&&interaction.variant!=='b'){
      const hit=pinchHit(point);
      if(hit&&hit!==visualFocus()){void focusNode(hit,{fromGraph:true});return;}
    }
@@ -2500,7 +2546,8 @@ export async function mountNetworkV4(scope){
    stopFocusMotion();cancelAnimationFrame(raf);raf=0;
    ++frameToken;++searchToken;++uiTicket;loadAbort.abort();activePointers.clear();gesture=null;stepField=null;
    delete graph.dataset.stepField;delete graph.dataset.stepFieldZoom;delete graph.dataset.stepFieldFamily;delete graph.dataset.stepFieldFamilyZoom;
-   delete graph.dataset.stepTrackFocus;delete graph.dataset.stepExpansion;delete graph.dataset.stepExpansionRevision;graph.removeAttribute('data-step-track-overview');
+   delete graph.dataset.stepTrackFocus;delete graph.dataset.stepExpansion;delete graph.dataset.stepExpansionRevision;delete graph.dataset.v4Scope;graph.removeAttribute('data-step-track-overview');
+   partialStatus.hidden=true;partialStatus.replaceChildren();delete partialStatus.dataset.v4PartialReasons;delete partialStatus.dataset.fullMetadataUnavailable;
    if(trackControls)trackControls.hidden=true;
    delete graph.dataset.pilotBranch;delete graph.dataset.pilotGroup;delete graph.dataset.pilotPage;
    branchTools.hidden=true;trail.hidden=true;svg.replaceChildren();svgLayers=null;stepLegend.hidden=true;

@@ -1,0 +1,149 @@
+{
+  "id": "themenwortschatz-m06",
+  "title": "Stadt und Verkehr",
+  "zh": "城市与交通",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-dd939e1474898c12ddc9",
+      "type": "card",
+      "prompt": "der Ausgang",
+      "zh": "出口",
+      "words": [
+        {
+          "text": "der Ausgang",
+          "zh": "出口",
+          "ipa": "dɛɾ ˈaʊsɡˌaŋ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a1b897c374f2df15136c7cfa0c4761dce1e8f877d28ce7a1713d1eb173fbf306.wav",
+        "slow": "medien/lernen/fbedd08c6734025b7886ac0f92748a47d979d2524f6badc34f5d2be0160719db.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-dd939e1474898c12ddc9",
+      "passage": "Der Ausgang ist hinter der Treppe."
+    },
+    {
+      "id": "orig-b022d530356c65718464",
+      "type": "card",
+      "prompt": "der Flughafen",
+      "zh": "机场",
+      "words": [
+        {
+          "text": "der Flughafen",
+          "zh": "机场",
+          "ipa": "dɛɾ ˈfluːɡhɑːfən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/d86e0043dd5cbd503871ee8d2bc85ada21017d96ce263b815936b9764327a84a.wav",
+        "slow": "medien/lernen/ada06ecd46b51e845b7b59dd1b5d86efa148cff4ab121d04c072a9890d14ec79.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-b022d530356c65718464",
+      "passage": "Dieser Bus fährt zum Flughafen."
+    },
+    {
+      "id": "orig-211105eb4eda02c779f5",
+      "type": "card",
+      "prompt": "das Krankenhaus",
+      "zh": "医院",
+      "words": [
+        {
+          "text": "das Krankenhaus",
+          "zh": "医院",
+          "ipa": "das ˈkɾankənhˌaʊs"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/49ec13dfa67a5f1109bfe9e202bed55588ab2e24edef78ece9d124da01fdd3fa.wav",
+        "slow": "medien/lernen/b252794095317d555c420723feb7c218df678195e7f477a3c8c7fccec7ab02d9.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-211105eb4eda02c779f5",
+      "passage": "Meine Schwester arbeitet im Krankenhaus."
+    },
+    {
+      "id": "orig-4918d652dc444b1f1ff4",
+      "type": "card",
+      "prompt": "die Polizei",
+      "zh": "警察；警方",
+      "words": [
+        {
+          "text": "die Polizei",
+          "zh": "警察；警方",
+          "ipa": "diː ˌpoːliːtsˈaɪ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/bd7024e233f95a5d6ae614a05197aab47f53b616066d15fcb1a467b1471b87a6.wav",
+        "slow": "medien/lernen/551c1930ff20bc13b1152b71c862bbc9bcd3e9cb6fecd2e81963c04f4bf55012.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-4918d652dc444b1f1ff4",
+      "passage": "Die Polizei ist am Bahnhof."
+    },
+    {
+      "id": "orig-f3021922a207dc4a3454",
+      "type": "card",
+      "prompt": "die Brücke",
+      "zh": "桥",
+      "words": [
+        {
+          "text": "die Brücke",
+          "zh": "桥",
+          "ipa": "diː ˈbɾʏkə"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/09a613f93a170c5c72c292c9943c576289a4318e7c217243c88163fc3c574ff1.wav",
+        "slow": "medien/lernen/a86501e68d31fd2d281e557049e61a47415993db629d1b4c315f3622395b68c9.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-f3021922a207dc4a3454",
+      "passage": "Gehen Sie über die Brücke und dann nach links."
+    },
+    {
+      "id": "orig-f883ca9e473fe1f2f661",
+      "type": "card",
+      "prompt": "das Taxi",
+      "zh": "出租车",
+      "words": [
+        {
+          "text": "das Taxi",
+          "zh": "出租车",
+          "ipa": "das ˈtaksi"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/db3ef053c114505d3be91ca91f633cdd3f3735d9902f79dc7a5fa725fe6e1ac9.wav",
+        "slow": "medien/lernen/3891d163ef6b255a4bd6cf9b76d9ab4d9f5f704ff43754b0dc7ae399c20161ea.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-f883ca9e473fe1f2f661",
+      "passage": "Vor dem Hotel wartet ein Taxi."
+    },
+    {
+      "id": "orig-73ce71b39e53b7d4a1db",
+      "type": "card",
+      "prompt": "die Schule",
+      "zh": "学校",
+      "words": [
+        {
+          "text": "die Schule",
+          "zh": "学校",
+          "ipa": "diː ˈʃuːlə"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/d63442375798ad088e82a0e74971087a2023f853d08163abd06d3602eea457c7.wav",
+        "slow": "medien/lernen/a177bd69e9c45e4cc313928c9d3a40dcbd37639e7d23b1de4278be6caaa803fd.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-73ce71b39e53b7d4a1db",
+      "passage": "Die Schule liegt neben dem Park."
+    }
+  ]
+}

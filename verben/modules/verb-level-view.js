@@ -46,6 +46,7 @@ export function levelsProgressMarkup(verbs,progress,ui){
 }
 const rowRecord=(n,row,perf,ui)=>{
   if(n===1){
+    if(perf===null)return ui.note('学习进度不可用。','Lernstand nicht verfügbar.');
     if(perf.correct===null)return ui.note('尚未评分。','Noch nicht bewertet.');
     return '<p>'+starMarkup(perf.stars,ui)+'</p>';
   }

@@ -14,7 +14,7 @@ if(!supplied)throw Error('Pass a clean checkout of Mwolff13-git/a1-verben-web at
 const upstream=resolve(supplied);
 const dest=await access(resolve(here,'dist/verben/source-version.json')).then(()=>resolve(here,'dist/verben'),()=>resolve(here,'verben'));
 const manifestBytes=await readFile(resolve(dest,'source-version.json'));
-const inventorySha256='49ec3c8537d3868640cd8b96b8b5db54298a1d365b6d679e6e1b6584ee87910c';
+const inventorySha256='11ac5755742e038fec8dac0a79b6f6805e1717c4d94ac2c4f2bbac129c69f843';
 if(createHash('sha256').update(manifestBytes).digest('hex')!==inventorySha256)throw Error('Integrated runtime inventory digest mismatch.');
 const manifest=JSON.parse(manifestBytes.toString('utf8'));
 for(const root of [dest,upstream]){const stat=await lstat(root);if(!stat.isDirectory()||stat.isSymbolicLink())throw Error('Restore requires real directories.');}
