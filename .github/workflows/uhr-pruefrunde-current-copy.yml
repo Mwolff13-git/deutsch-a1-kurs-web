@@ -1,0 +1,25 @@
+name: Uhr-Lernquiz mit aktuellen zweisprachigen Hinweisen
+on:
+  push:
+    branches: ['dot/uhr-pruefrunde-lernquiz-20261225']
+permissions:
+  contents: read
+jobs:
+  standalone-lesson-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: course}
+      - uses: actions/checkout@v4
+        with:
+          repository: Mwolff13-git/deutsch-a1-web
+          ref: 68b1ea94b10efa9f79dd9395e8a56c3f0a35d63b
+          path: clock
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          cd clock
+          cp ../course/tests/qa-clock-lesson-current-copy.mjs tests/qa-clock-lesson-current-copy.mjs
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+          CHROMIUM=$(command -v google-chrome) node --test tests/qa-clock-lesson-current-copy.mjs
