@@ -5,8 +5,25 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {createRequire} from 'node:module';
+import {isDeepStrictEqual} from 'node:util';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const course=resolve(process.argv[2]||'.'),standalone=process.argv[3]?resolve(process.argv[3]):null;
+// Follow the actual standalone entry and dependency specifiers rather than
+// forcing an obsolete cache token. The tested writer must use the same
+// coordinator and progress model URLs as the production clock entry.
+let clockEntry='./modules/clock-ui.js',clockImports=null;
+if(standalone){
+ const html=await readFile(resolve(standalone,'index.html'),'utf8');
+ const entry=/<script\s+type=["']module["']\s+src=["'](\.\/modules\/clock-ui\.js(?:\?[^"']+)?)["']/.exec(html);
+ assert.ok(entry,'standalone clock module entry present');clockEntry=entry[1];
+ const source=await readFile(resolve(standalone,clockEntry.split('?')[0]),'utf8');
+ const imported=name=>{
+  const matches=[...source.matchAll(/from\s*["'](\.\/[a-z0-9-]+\.js(?:\?[^"']+)?)["']/g)].filter(m=>m[1].split('?')[0]==='./'+name+'.js');
+  assert.equal(matches.length,1,'one production import for '+name);
+  return './modules/'+matches[0][1].slice(2);
+ };
+ clockImports={model:imported('clock-model'),coordination:imported('clock-storage-coordination')};
+}
 const counts={course:0,clock:0};
 const mime={'.js':'text/javascript','.json':'application/json','.wav':'audio/wav','.mp3':'audio/mpeg','.html':'text/html','.css':'text/css'};
 const server=createServer(async(req,res)=>{
@@ -16,7 +33,7 @@ const server=createServer(async(req,res)=>{
   if(!root)return res.writeHead(404).end();
   const rel=parts.join('/'),prefix=area==='course'?'uhr/':'';
   if(rel===prefix+'qa-r1-clock.html'){
-   return res.writeHead(200,{'Content-Type':'text/html'}).end(`<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="./styles.css"><body><nav><button data-mode="learn">Lernen</button><button data-mode="free">Uhr frei einstellen</button><button data-mode="practice">Üben</button></nav><main id="inhalt"></main><script type="module" src="./modules/clock-ui.js"></script></body></html>`);
+   return res.writeHead(200,{'Content-Type':'text/html'}).end(`<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="./styles.css"><body><nav><button data-mode="learn">Lernen</button><button data-mode="free">Uhr frei einstellen</button><button data-mode="practice">Üben</button></nav><main id="inhalt"></main><script type="module" src="${area==='clock'?clockEntry:'./modules/clock-ui.js'}"></script></body></html>`);
   }
   const full=resolve(root,rel);if(!full.startsWith(root+sep))return res.writeHead(404).end();
   let data=await readFile(full);
@@ -118,17 +135,49 @@ try{
     // Native IndexedDB arbiter across two actual same-origin browser tabs.
     const other=await context.newPage();await other.goto(home);
     await page.evaluate(k=>localStorage.removeItem(k),key);
-    const run=(p,id,correct)=>p.evaluate(async({id,correct})=>{
-     const {recordAnswer}=await import('./modules/clock-model.js?v=qa-clock-r1-20261226');
-     const {clockStorageCoordinator}=await import('./modules/clock-storage-coordination.js?v=qa-clock-r1-20261226');
+    // Wait for both tab replicas to observe the deliberate clear and each
+    // completed pair. Do not count an intermediate local read as durable.
+    const awaitProgress=(p,expected)=>p.waitForFunction(({key,expected})=>{
+     try{
+      const value=JSON.parse(localStorage.getItem(key));
+      if(expected===null)return value===null;
+      return value?.version===expected.version&&Object.keys(value).length===2&&value.lessons&&
+       Object.keys(value.lessons).length===Object.keys(expected.lessons).length&&
+       Object.entries(expected.lessons).every(([id,v])=>value.lessons[id]?.attempts===v.attempts&&value.lessons[id]?.correct===v.correct&&Object.keys(value.lessons[id]).length===2);
+     }catch{return false;}
+    },{key,expected},{timeout:5000,polling:50});
+    const assertConverged=async expected=>{
+     const readBoth=()=>Promise.all([page,other].map(p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)));
+     try{await Promise.all([awaitProgress(page,expected),awaitProgress(other,expected)]);}
+     catch(error){throw Error('clock replicas failed to converge: '+JSON.stringify(await readBoth()),{cause:error});}
+     const snapshots=await readBoth();
+     for(const snapshot of snapshots)assert.deepEqual(snapshot,expected);
+    };
+    await assertConverged(null);
+    const run=(p,id,correct)=>p.evaluate(async({id,correct,imports})=>{
+     const {recordAnswer}=await import(imports.model);
+     const {clockStorageCoordinator}=await import(imports.coordination);
      return clockStorageCoordinator()(()=>recordAnswer(localStorage,id,correct));
-    },{id,correct});
+    },{id,correct,imports:clockImports});
+    const snapshot=lessons=>({version:1,lessons});
+    const half=(attempts,correct)=>({attempts,correct});
+    const differentFinal=snapshot({'halb-acht':half(1,1),'uhr-unterwegs':half(1,0)});
+    const sameFinal=snapshot({'halb-acht':half(3,2),'uhr-unterwegs':half(1,0)});
+    // Check callback snapshots BEFORE waiting for propagation. Exactly one
+    // operation must observe the intermediate result and the other the full
+    // merged result. A genuine stale read inside the arbiter or lost write
+    // cannot pass merely because a renderer eventually receives an update.
+    function assertPair(results,sequenceA,sequenceB){
+     assert.ok(results.every(r=>r.saved===true),JSON.stringify(results));
+     const writes=results.map(r=>JSON.parse(JSON.stringify(r.progress)));
+     assert.ok(isDeepStrictEqual(writes,sequenceA)||isDeepStrictEqual(writes,sequenceB),'non-serial callback snapshots: '+JSON.stringify(writes));
+    }
     const result=await Promise.all([run(page,'halb-acht',true),run(other,'uhr-unterwegs',false)]);
-    assert.ok(result.every(r=>r.saved));
-    const same=await Promise.all([run(page,'halb-acht',true),run(other,'halb-acht',false)]);assert.ok(same.every(r=>r.saved));
-    const snap=JSON.parse(await page.evaluate(k=>localStorage.getItem(k),key));
-    assert.deepEqual(snap.lessons['halb-acht'],{attempts:3,correct:2});
-    assert.deepEqual(snap.lessons['uhr-unterwegs'],{attempts:1,correct:0});
+    assertPair(result,[snapshot({'halb-acht':half(1,1)}),differentFinal],[differentFinal,snapshot({'uhr-unterwegs':half(1,0)})]);
+    await assertConverged(differentFinal);
+    const same=await Promise.all([run(page,'halb-acht',true),run(other,'halb-acht',false)]);
+    assertPair(same,[snapshot({'halb-acht':half(2,2),'uhr-unterwegs':half(1,0)}),sameFinal],[sameFinal,snapshot({'halb-acht':half(2,1),'uhr-unterwegs':half(1,0)})]);
+    await assertConverged(sameFinal);
     await other.close();
     console.log('PASS standalone native two-tab IndexedDB coordinator (distinct and same-ID writes).');
    }
