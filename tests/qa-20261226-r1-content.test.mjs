@@ -46,7 +46,7 @@ test('C-R1-03/TM07 exact 9 tips plus phrase IPA reconciled with no stale contrad
   if(text==='Wohin')assert.equal(after,'voˈhɪn');
   if(text==='Datum')assert.equal(after,'ˈdaːtʊm');
  }
- assert.equal(entry('lernweg-tag-08','d08-m02-l02-review-wort1').ipa,'ˈfiːɾtəl foːɐ̯');
+ assert.equal(entry('lernweg-tag-08','d08-m02-l02-review-wort1').ipa,'ˈfɪʁtəl foːɐ̯');
  for(const [,entries] of sets)for(const e of entries)for(const w of e.words??[]) assert.ok(!['ˈdɑtuːm','voːhˈiːn','ˈfɔɾ'].includes(w.ipa),e.id);
 });
 

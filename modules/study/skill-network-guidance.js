@@ -119,7 +119,7 @@ export function recommendNext(network,progress,{selected,selectedTargets=[],cata
  const successor=network.edges.filter(edge=>edge.kind==='sequence'&&mapped.has(edge.a)&&mapped.has(edge.b)&&
    advanced.has(state(edge.a))&&state(edge.b)==='neu');
  const branchNext=[
-   ...selectedTargets,
+   ...(selectedTargets??[]),
    ...successor.filter(edge=>mapped.get(edge.b).group===group).map(edge=>edge.b),
    ...candidates.filter(task=>group&&task.group===group).map(task=>task.id),
    ...successor.map(edge=>edge.b),
@@ -134,9 +134,27 @@ export function recommendNext(network,progress,{selected,selectedTargets=[],cata
    const record=snapshot?.records.get(canonicalTaskId(id));
    return record?.at!=null&&record.at>=sequence.startedAt&&record.result!=='attempted';
  };
- const advice=recommendLearningNext({progress:recommendationProgress,candidates,branchNext,foundations,now,sequenceDone:(_snapshot,sequence,id)=>sequenceDone(progress,sequence,id)});
+ const options={progress:recommendationProgress,candidates,branchNext,foundations,now,sequenceDone:(_snapshot,sequence,id)=>sequenceDone(progress,sequence,id)};
+ let advice=recommendLearningNext(options);
+ const themeScope=projected?.size&&Array.isArray(selectedTargets)&&/^(?:t:|sub:|package:set:)/.test(selected??'')
+   ?new Set(selectedTargets.map(canonicalTaskId).filter(id=>projected.has(id))):null;
+ // A chosen theme controls ordinary new work. Active sequences, due
+ // repetitions and retries keep their established global priority.
+ // If the theme has no pending goals, use the normal global recommendation
+ // but label it explicitly as beyond the focused theme.
+ if(themeScope&&!['sequence','due','unsure'].includes(advice?.kind)){
+   const local=recommendLearningNext({...options,
+     candidates:candidates.filter(task=>themeScope.has(canonicalTaskId(task.id))),
+     branchNext:[...themeScope],foundations:[]});
+   if(local)advice=local;
+ }
  if(!advice)return null;
- const {task,kind,reason,sequenceSkillId}=advice;
+ const {task,kind,sequenceSkillId}=advice;
+ let reason=advice.reason;
+ if(themeScope&&!themeScope.has(canonicalTaskId(task.id)))reason=[
+   reason[0]+' Empfehlung aus dem gesamten Lernnetz (außerhalb des gewählten Themenbereichs).',
+   reason[1]+' 这是整个学习网络中的推荐（不在当前主题范围内）。'
+ ];
  const sequence=(progress?.sequences??[progress?.activeSequence]).find(row=>row?.skillId===sequenceSkillId);
  const href=sequenceSkillId?sequenceTaskHref(task.href,sequenceSkillId,
    {full:full||tracksSequenceActions(progress,sequence)}):task.href;

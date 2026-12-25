@@ -1,0 +1,272 @@
+{
+  "schema": "course-qa-reviewed-overlay/v7",
+  "status": "approved",
+  "base": "3cf7d33db51518b15ae7fa10e5a7e2b76d34f498",
+  "baseTree": "c3a9b7dcb5e3879514ac995f2ab50a7dded52075",
+  "priorOverlaySha256": "3001571a1902adfe67fe26e4718cbc3a0986c5cff6bc8d56b96bc5d8c3938fdb",
+  "review": {
+    "reviewer": "Independent Astra-role reviewer (R2 content)",
+    "scope": "Exact remote R1 tree to Sol R2 content: all 8 ordinary course sets, 12 entries and 23 JSON pointers independently checked; 7 formal sets/93 entries, full canonical roster, original V4 pins and existing media unchanged. Three aligned bilingual grammar cards, 10 lexical IPA repairs, one identical-word recording pair reference."
+  },
+  "counts": {
+    "files": 8,
+    "entries": 12,
+    "pointers": 23
+  },
+  "files": [
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-08.json",
+      "beforeSha256": "2ce8e0fe8197a0d957a061570eec1b0597755b7c4c2c1bd4fab591b35ad8a442",
+      "afterSha256": "0be5f00abeb14b0e43be6ae923fadacd6b2aa6d6af805e84801d77cca36b259f",
+      "entries": [
+        {
+          "id": "d08-m02-l02-read-wort1",
+          "pointers": [
+            {
+              "pointer": "/ipa",
+              "change": "replace",
+              "oldValueSha256": "21236e695746615c94408851c1451089b3b323073c138c16fc6332a8c25c6294",
+              "newValueSha256": "fcaecdfd00d45a78691d1bb5d1606e7f83bf2b3db364ea775d2b2b5f3e3d6cea"
+            },
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "75a1000731c3b4addaa95871a86f351901fd8ac89fd7ce562625819140f6680f",
+              "newValueSha256": "cb5c72d8d81ea87adf6f3416c45b9c8b47586d10aa9b19ad27a12608bf811f43"
+            }
+          ]
+        },
+        {
+          "id": "d08-m02-l02-review-wort1",
+          "pointers": [
+            {
+              "pointer": "/ipa",
+              "change": "replace",
+              "oldValueSha256": "b573f108ec10b112681758561ef5283335d3d527b02ccc56494ff2d14509d811",
+              "newValueSha256": "ee455c44602137a12816a7f8216340f9b5a43862c5cf8c186a9495ecb10f5f03"
+            },
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "75a1000731c3b4addaa95871a86f351901fd8ac89fd7ce562625819140f6680f",
+              "newValueSha256": "cb5c72d8d81ea87adf6f3416c45b9c8b47586d10aa9b19ad27a12608bf811f43"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-09.json",
+      "beforeSha256": "78f06a82f07b69d5064ab8d952cb26ddec8e72c66242f3a83c00f0c216540dee",
+      "afterSha256": "d2a75b5079432ae16ca98c2bfbc90c7f9f2997ac31ce940d05606e958d2ce2b5",
+      "entries": [
+        {
+          "id": "d09-redaktion-02-a",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "75a1000731c3b4addaa95871a86f351901fd8ac89fd7ce562625819140f6680f",
+              "newValueSha256": "cb5c72d8d81ea87adf6f3416c45b9c8b47586d10aa9b19ad27a12608bf811f43"
+            }
+          ]
+        },
+        {
+          "id": "d09-redaktion-02-b",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "75a1000731c3b4addaa95871a86f351901fd8ac89fd7ce562625819140f6680f",
+              "newValueSha256": "cb5c72d8d81ea87adf6f3416c45b9c8b47586d10aa9b19ad27a12608bf811f43"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/module-kennenlernen.json",
+      "beforeSha256": "68353e8669569b959d1f255f7cb4ba406700d1e8322a29046f1dba03465744f4",
+      "afterSha256": "1ce33c8b4d030cfff4ae5cec13e35fa8a54f73f9ce01c97a9c6293bf9c4734e1",
+      "entries": [
+        {
+          "id": "kennenlernen-word-1",
+          "pointers": [
+            {
+              "pointer": "/audio",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "4b4e366cdba7a094df5f6fa8c1f097672b3860a3a9ec457bfd7056c8462efb26"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/special-m03-l02-word-order-illustration.json",
+      "beforeSha256": "85685151ff22ef2faad390ec245c590117a6edf75d25a25b276777927043b40e",
+      "afterSha256": "8b775bbc82319457475f94aaa906018d6b0f7c3fb5bd1046aaee7c9e54c036ba",
+      "entries": [
+        {
+          "id": "special-m03-l02-word-order-illustration-1",
+          "pointers": [
+            {
+              "pointer": "/help",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "0dc26b3dc68f73606a3601e12c357b5a59fe9fceda7175c2b669a3f6dbde11cb"
+            },
+            {
+              "pointer": "/helpZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "51ec9bbed5e8921393cc748096856a0ef0178f5c880ad88db442d7b6deaf0321"
+            },
+            {
+              "pointer": "/passageZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "a14fb70447187a01f6d7cea2fed54acc5c95a00a1218090dacaa23d2f578014b"
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "9c70074cad3988d90c1f50f45d25e986e9b40869fb180bf018a5312025f3dcfc",
+              "newValueSha256": "20f4e9f2db765c67f12dfce2d6f4ab1730568626e39629816f774a95bb2f19fe"
+            }
+          ]
+        },
+        {
+          "id": "special-m03-l02-word-order-illustration-2",
+          "pointers": [
+            {
+              "pointer": "/help",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "52128830da3867ae39a4bff2fc687a5154dda983e585d934854999e8e9429bd0"
+            },
+            {
+              "pointer": "/helpZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "f9c9f65709bcb72720e2b012acfffe45b0b663d1d413fe9f3e63cdcf45f916c0"
+            },
+            {
+              "pointer": "/passageZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "dea55c3b53409f9b1f46315dd1c906fdf8423f57b0fd76826ce4a5363ec98435"
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "9c70074cad3988d90c1f50f45d25e986e9b40869fb180bf018a5312025f3dcfc",
+              "newValueSha256": "925382248b95d313709a8bf6d64d121a5b4a03dbf003232115fc76ce772b4b45"
+            }
+          ]
+        },
+        {
+          "id": "special-m03-l02-word-order-illustration-3",
+          "pointers": [
+            {
+              "pointer": "/help",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "57e1b4e9fdb8f3d192afabe35992878dc0fa356f1947461fa4688de3041a09ed"
+            },
+            {
+              "pointer": "/helpZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "655b4e80b574c17ba66fc4c1a62f001c28112500edfed3f302039dbeb451b88f"
+            },
+            {
+              "pointer": "/passageZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "3a168d5d7fc5b38c7414c9769c6bf2e4a872ac1265c0b13b4c73d809e8ea03e1"
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "9c70074cad3988d90c1f50f45d25e986e9b40869fb180bf018a5312025f3dcfc",
+              "newValueSha256": "3060efee59f959996933f1e1a3461d4d16e2348b75b63eb3a0de931ddc48de74"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-m02.json",
+      "beforeSha256": "6456b7d47c1b8e6d31ae30e3c6262f9111fbf2148bcc39e16b3770aa2712079b",
+      "afterSha256": "f782a48d36d88dd205dba23674875c7d76ad210cf784de78bee30b58cdcf53c4",
+      "entries": [
+        {
+          "id": "orig-41a59dfed2f282bab64b",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "f9ab430087d1540c915b72afd63941e75f1389367a7a10daed229ca02030dd01",
+              "newValueSha256": "d3a27914a9573475c82027de2aeb8503c8ad9f23830cdbe08d30a3b367e201c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-m05.json",
+      "beforeSha256": "5cdbec057a47b3474869a1914792e8aa3709a026479dd7cf7520a39a8faef058",
+      "afterSha256": "2c2d9cc13b63c1c4686ef133465a4762f2bf5285867fc55bc5a7102ff5e532cf",
+      "entries": [
+        {
+          "id": "orig-f9c6473feeb1fd494f11",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "9a255e27555562599c177add034bb3a0cf2406b897df8bd0186802518fd5234f",
+              "newValueSha256": "6b8b3a6bda505e6a5ee3710ebebcd5ff31aa07e5bc62bfe1ec6d09556823c2a1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-m07.json",
+      "beforeSha256": "ae2356638ae1c0c728cc62b08c74ec39bac1d9c14ca5b6710ae6568d9dd2af66",
+      "afterSha256": "9e0f39ac4f1d3a59dc6eaf3992dec863a5e22769da794c26ad1505d8801123d8",
+      "entries": [
+        {
+          "id": "orig-4866692c9476d3a95f38",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "5cfbfe65abff3bc9028cbd253ed5c2e2ab8eaad3503498799d05e1aa93c3fdc7",
+              "newValueSha256": "f3c4fe452fa19c27cf54d9f5261be78d6591eb242379163bae9e8e10ec1bd84c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-m11.json",
+      "beforeSha256": "9ea945a0bc70efd0ee3fde39ace1d5aa2f7c646c1107c676aac21b56daf79fb1",
+      "afterSha256": "f111e9155c38815b98d52121dbb106e9eecd4b357c005933720cc15e55decc49",
+      "entries": [
+        {
+          "id": "orig-eb41c245c5585fe66d1e",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "ea8809abbb6a22042f7d3f6ddd856509f4adb9ce093114a694957b038a02d0e8",
+              "newValueSha256": "08f49b6484dff755fb0418be531fabe4c4f87c417d272da378ce4502c9a65c27"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -124,6 +124,47 @@ export function stepPickerCandidates(projection,whole,explicitStage,stage){
    projection.pilotRows??(projection.stepGroup?projection.stepGroup.rows.map(({node})=>node):
    stage?byStage():projection.stepOverview?projection.available:projection.nodes.filter(n=>!projection.nextIds.has(n.id)));
 }
+// A theme is a reviewed hierarchy, not the collection of all incident
+// crosslinks. A contextual package is only an entrance to its verified
+// subtopic subset, never evidence that all of its exercises belong here.
+export function themeRecommendationTargets(index,focusId,projected,{pilot=false,permit=canDisplayNetworkTarget,
+    edgeAllowed=()=>true,memberIds=null}={}){
+ const focus=index?.get(focusId);
+ if(!focus||!permit(focus)||!['theme','subtopic','package','entry','skill'].includes(focus.kind))return null;
+ const membership=new Set(),seen=new Set(),members=memberIds===null?null:new Set(memberIds);
+ const opts={pilot,permit,edgeAllowed};
+ function collect(node){
+   if(!node||seen.has(node.id)||!permit(node))return;
+   seen.add(node.id);
+   if(node.kind==='theme'){
+     for(const child of index.ownedSubtopics(node.id,{pilot})){
+       const valid=index.neighbors(node.id,{pilot}).find(r=>r.node.id===child.id)?.edges.some(
+         e=>e.a===node.id&&e.b===child.id&&e.kind==='v4-membership'&&edgeAllowed(e,node,child));
+       if(valid)collect(child);
+     }
+   }else if(node.kind==='subtopic'){
+     for(const {node:child,edges} of index.neighbors(node.id,{pilot})){
+       if(!permit(child))continue;
+       if(child.kind==='package'){
+         for(const entry of packageInSubtopic(index,child.id,node.id,opts)?.matching??[])collect(entry);
+       }else if(edges.some(e=>e.a===node.id&&e.b===child.id&&e.kind==='v4-membership'&&edgeAllowed(e,node,child)))collect(child);
+     }
+   }else if(node.kind==='package'){
+     for(const {node:child,edges} of index.neighbors(node.id,{pilot})){
+       if(edges.some(e=>e.a===node.id&&e.b===child.id&&e.kind==='v4-containment'&&edgeAllowed(e,node,child)))collect(child);
+     }
+   }else if(['entry','skill'].includes(node.kind)&&(!members||members.has(node.id))){
+     const id=canonicalTaskId(node.progressId??node.id);
+     if(id)membership.add(id);
+   }
+ }
+ collect(focus);
+ // The projected learning goals (not the whole thematic catalogue) are
+ // the source of recommendation identities and difficulty ordering.
+ const rows=(projected?.nodes??[]).filter(n=>['entry','skill'].includes(n.kind)&&n.stage&&permit(n));
+ rows.sort((a,b)=>a.stage-b.stage);
+ return [...new Set(rows.map(n=>canonicalTaskId(n.progressId??n.id)).filter(id=>membership.has(id)))];
+}
 export const branchFitCopy=(compare,scrollable)=>scrollable?['Astanfang','分支起点']:
  compare?['Ast einpassen','适配整个分支']:['Ast komplett','整个分支'];
 export function comparisonGestureHref(href,current,variant,{scope,comparison=false,fullSelf=false}={}){
@@ -2416,7 +2457,14 @@ export async function mountNetworkV4(scope){
  const refreshAdvice=mountGuidance({network:legacyNetwork,add,bilingual:dual,progress,selected:()=>focusId,
    scopedHref,requiresProjection:requestedExpansion,projection:()=>index?.stepExpansionActive?index.projection('steps',opts):null,
    selectedTargets:()=>{
-     if(!requestedExpansion||mode!=='steps'||!stepGroupKey)return [];
+     if(!requestedExpansion||!index?.stepExpansionActive)return null;
+     if(mode==='themes'){
+       const members=projection?.pilotView?.group?.members??projection?.activeGroup?.members??
+         projection?.packageView?.matchingIds??
+         (projection?.packageOptions?.length?projection.packageOptions.flatMap(ctx=>[...ctx.matchingIds]):null);
+       return themeRecommendationTargets(index,focusId,index.projection('steps',opts),{...opts,permit,edgeAllowed:displayed,memberIds:members});
+     }
+     if(!stepGroupKey)return null;
      const members=projection?.pilotView?.group?.members??stepGroups()?.byGroup.get(stepGroupKey)?.members??[];
      return [...new Set(members.map(id=>canonicalTaskId(viewNode(id)?.progressId??id)).filter(Boolean))];
    },
@@ -2430,7 +2478,7 @@ export async function mountNetworkV4(scope){
    }:undefined,
    loadCourseRows:()=>allowed()?readJSON('inhalte/lernen/lernnetz-suche.json',{recover:false}).then(rows=>allowed()?rows.filter(permit):null).catch(()=>null):Promise.resolve(null)});
  function refreshAdviceForView(){
-   const key=JSON.stringify([indexEpoch,mode,focusId,stepGroupKey,pilotGroupKey]);
+   const key=JSON.stringify([indexEpoch,mode,focusId,packageSubtopicId,packageThemeId,groupKey,stepGroupKey,pilotGroupKey]);
    if(adviceViewKey!==key){adviceViewKey=key;refreshAdvice();}
  }
  const courseCatalog=mountCourseCatalog({network:legacyNetwork,add,bilingual:dual});
@@ -2444,7 +2492,9 @@ export async function mountNetworkV4(scope){
  globalThis.addEventListener('storage',e=>{
    if(allowed()&&isLearningProgressKey(e.key)){progress.observeLegacyChange(e);refreshAdvice();refreshSelectedProgress();paint();}
  });
- globalThis.addEventListener('pageshow',()=>{if(allowed()){refreshAdvice();refreshSelectedProgress();paint();}});
+ const refreshGraphProgress=()=>{if(allowed()){refreshAdvice();refreshSelectedProgress();paint();}};
+ globalThis.addEventListener('pageshow',refreshGraphProgress);
+ globalThis.addEventListener('focus',refreshGraphProgress);
  function discardBlockedPanels(){
    if(allowed())return false;
    stopFocusMotion();cancelAnimationFrame(raf);raf=0;

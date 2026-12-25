@@ -21,8 +21,12 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft,allowed=()=
     const note=answerFeedback(e,ok,index);
     if(note)result.append(dual('p',typeof note==='string'?note:note.de||'',note.zh,'study-option-feedback'));
     if(e.type==='listen'&&e.transcript){const t=Array.isArray(e.transcript)?e.transcript.join('\n'):e.transcript;result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',t,'study-answer')));}
-    if(!ok&&(answer||e.answers?.length||(e.correct?.length&&e.options))){
-      const solution=node('p',answer||e.answers?.join(' / ')||e.correct.map((i,pos)=>e.type==='order'?orderOptionText(e,i,pos):e.options[i]?.text).join(' / '),'study-answer');
+    // Correct choices sometimes contain only a word or a gap completion.
+    // Make the authored full bilingual solution reachable after either outcome,
+    // but keep it in the deliberate post-answer disclosure.
+    const translatedSolution=typeof e.solutionZh==='string'&&e.solutionZh.trim()&&answer;
+    if((!ok||translatedSolution)&&(answer||e.answers?.length||(e.correct?.length&&e.options))){
+      const solution=dual('p',answer||e.answers?.join(' / ')||e.correct.map((i,pos)=>e.type==='order'?orderOptionText(e,i,pos):e.options[i]?.text).join(' / '),translatedSolution?e.solutionZh:undefined,'study-answer');
       // A keyed overall explanation may name the right answer. Keep it inside
       // the deliberate post-answer disclosure rather than an automatic hint.
       const explanation=answerFeedback(e,true);
@@ -168,11 +172,32 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft,allowed=()=
         result.replaceChildren(dual('p','Vergleiche deine Antwort mit den Hinweisen unten. Es wird keine Note vergeben.','请对照下方的示例或要点核对你的答案。不评分。','feedback'));
       }
       if(state.includes('open')){
-        const sample=answer||e.model||(Array.isArray(e.examples)?e.examples.filter(x=>typeof x==='string').join('\n'):'');
+        const sample=answer||(typeof e.model==='string'?e.model:'');
+        const examples=Array.isArray(e.examples)?[...new Set(e.examples.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))]:[];
         const reference=fields.filter(f=>f.sample).map(f=>f.label+': '+f.sample);
         if(reference.length)result.append(node('p',reference.join('\n'),'study-answer'));
-        if(sample)result.append(dual('h3','Beispiel','示例'),node('p',sample,'study-answer'));
-        if(e.solutionZh)result.append(dual('p','',e.solutionZh,'study-answer'));
+        // These two authored weather tasks offer a choice of different
+        // plans, with one aligned translation per line. Unlike them, a
+        // room-description's two lines are both needed for the same answer.
+        const weatherAlternatives=e.sourceType==='a1-written-self-check'&&e.sourceId==='m08-l03'
+          &&examples.length>1&&examples.join('\n')===sample
+          &&typeof e.solutionZh==='string'&&e.solutionZh.split('\n').length===examples.length;
+        const sampleLines=new Set(sample.split('\n').map(x=>x.trim()));
+        const alternatives=weatherAlternatives?examples:examples.filter(x=>x!==sample.trim()&&!sampleLines.has(x));
+        let displayed=0;
+        const showExample=(de,zh)=>{
+          result.append(dual('h3',displayed?'Alternatives Beispiel':'Beispiel',displayed?'另一种示例':'示例'),node('p',de,'study-answer'));
+          if(zh)result.append(dual('p','',zh,'study-answer'));
+          displayed++;
+        };
+        if(weatherAlternatives){
+          const translations=e.solutionZh.split('\n');
+          alternatives.forEach((example,i)=>showExample(example,translations[i]));
+        }else{
+          if(sample)showExample(sample,e.solutionZh);
+          else if(e.solutionZh)result.append(dual('p','',e.solutionZh,'study-answer'));
+          alternatives.forEach(example=>showExample(example));
+        }
         if(e.criteria?.length){
           const ul=node('ul');
           const translated=Array.isArray(e.criteriaZh)&&e.criteriaZh.length===e.criteria.length?e.criteriaZh:[];
@@ -199,7 +224,14 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft,allowed=()=
       }
     });
   } else if(e.type==='card'){
-    append(btn('Gelernt','已学习',()=>{if(!permit())return;onResult('learned');if(!permit())return;result.replaceChildren(dual('p','Als gelernt markiert.','已标记为学过。'));}));
+    append(btn('Gelernt','已学习',()=>{
+      if(!permit())return;
+      const saved=onResult('learned');
+      if(!permit())return;
+      result.replaceChildren(saved===true
+        ?dual('p','Als gelernt markiert.','已标记为学过。')
+        :dual('p','Lernstand nicht gespeichert. Bitte versuche es erneut.','学习进度未保存，请重试。','feedback'));
+    }));
   }
   if(choices.childNodes.length)root.append(choices);
   root.append(result);

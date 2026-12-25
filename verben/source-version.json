@@ -4120,7 +4120,7 @@
     },
     {
       "path": "modules/learning-ui.js",
-      "sha256": "fc48e4d839e3910ca3d037a7ff72357a36736ebcb7f1828b6da1ee31e442ed34",
+      "sha256": "13069d22bd864c7732871a8396f2e3beaf94b86773b1d06df9a08ff39c6f2711",
       "source": "overlay"
     },
     {
@@ -4135,7 +4135,7 @@
     },
     {
       "path": "modules/legacy.js",
-      "sha256": "a32d0bd70d1be50ad6d05aec39961e6616e64f60c49991a5083947616300e8cf",
+      "sha256": "61405d06f9ca80a161345c1c772d2917e6656fdd481a5fabdc7e7ee06a2cb191",
       "source": "overlay"
     },
     {
@@ -4185,7 +4185,7 @@
     },
     {
       "path": "modules/v18-progress-store.js",
-      "sha256": "0cbe20d6797bd07533127137021d5d55105741aa5b49c5db5910d8fd1ad0552d",
+      "sha256": "63d5c7ba4be5466f7a27deff8e98f2f3f5f6ea390dd96889e8d5ead1d7122886",
       "source": "overlay"
     },
     {
@@ -4365,7 +4365,7 @@
     },
     {
       "path": "modules/verb-level-view.js",
-      "sha256": "f25d8c87952163bc2054d7b38ff310d6e18e88adf47a598bfd0aedf90ad61f5c",
+      "sha256": "aafa2b4cee0e9b9f62d2115db03d1e6f0d2f3c3fd6050546a86be05756da850e",
       "source": "overlay"
     },
     {

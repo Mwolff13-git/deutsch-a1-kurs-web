@@ -34,7 +34,7 @@ let catalogue=[], catalogueById=new Map(), storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
 const learningProgress=createLearningProgress({storage});
 const examAttempts=createExamAttempts({storage});
-const examDraft=createExamAnswerDraft();
+const examDraft=createExamAnswerDraft({warningTarget:window});
 const withExamGuard=(stillHere,operation)=>examStorageCoordinator()(()=>{
   const state=examAttempts.snapshot();
   return stillHere()&&state.ok&&!state.current?operation():{ok:false,reason:'exam'};

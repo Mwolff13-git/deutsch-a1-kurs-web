@@ -108,6 +108,7 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
       renderEntry(panel, step.entry, dispose, progress.box, result => {
         const saved=progress.onResult(result);
         if (requiresSelfCheck) next.hidden = result !== 'reviewed'||saved===false;
+        return saved;
       },step.source?sourceSet(step.source[0]):undefined,progress.writingDraft,progress.allowed);
       progress.sequence.watchFields(panel);
       progress.sequence.watchSequenceContext((_active, permitted, fullSequence) => {

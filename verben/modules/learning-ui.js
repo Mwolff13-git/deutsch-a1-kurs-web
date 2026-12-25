@@ -1,3 +1,4 @@
+import {ordinaryProgressReadable} from './v18-progress-store.js';
 import {readExamState} from '../../modules/study/exam-attempts.js';
 import {examStorageCoordinator} from '../../modules/study/exam-storage-coordination.js';
 import {createLevelListeningGate} from './verb-level-listening.js';
@@ -107,11 +108,20 @@ export async function boot(legacy){
   const manualRoundKey=round=>round.id+':'+round.seed;
   const mixedIds=[...byId.keys()];
   let mixed=validateMixed(initialRead(MIXED_KEY),mixedIds)??blankMixed(), mixedRoute=false;
+  // A corrupt or future persisted ordinary record must never be silently
+  // replaced by the blank/normalized display state. Recheck all three exact
+  // slots inside the shared coordinator before every normal mutation.
+  function ordinaryReadable(){
+    if(!ordinaryLocked&&!ordinaryProgressReadable(storage,verbs,groups,exercises))ordinaryLocked=true;
+    return !ordinaryLocked;
+  }
   function newMixedCard(){
     return nextMixed(mixed,mixedIds,{review:reviewVerbIds(s),latestScores:s.performance,scheduledDue:insightSummary().due.map(row=>row.id),freshPriority:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id)});
   }
   const storage=window.A1CourseVerbsStorage;
   const freshAllowed=()=>{const current=readExamState();return storage.allowed?.()!==false&&current.ok&&current.current===null;};
+  // Validate the exact bytes used during boot, not a later recovered read.
+  let ordinaryLocked=!ordinaryProgressReadable({getItem:k=>{if(!initialRaw.has(k))throw Error('Unreadable progress');return initialRaw.get(k);}},verbs,groups,exercises);
   const insights=createVerbInsights({storage,verbs,groups,exercises,grammarTopics:newGrammar});
   const insightSummary=()=>insights.summary(id=>status(s,id));
   let coaching=null;
@@ -149,12 +159,14 @@ export async function boot(legacy){
     return saved.raw;
   }
   const localDay=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86_400_000);};
-  async function fetchLevels(){
-    if(!levelGuard()||levelLoad==='loading'||levelLoad==='ready')return;
+  let levelLoadingPromise=null;
+  function fetchLevels(){
+    if(levelLoadingPromise)return levelLoadingPromise;
+    if(!levelGuard()||levelLoad==='ready')return Promise.resolve();
     levelLoad='loading';
+    levelLoadingPromise=(async()=>{
     try{
       const data=await readReleaseFile(levelBankUrl,'json',{recover:false});
-      if(!levelGuard()){levelLoad='idle';return;}
       if(!levelGuard()){levelLoad='idle';return;}
       if(data?.version!==1)throw Error('level catalogue version');
       const candidate=createLevelBank(data,mixedIds);
@@ -166,6 +178,8 @@ export async function boot(legacy){
     if(view==='overview')overviewRows();
     if(view==='levelSession'&&!activeLevelRound()&&levelState().verbs[levelVerb]?.l1){view='levelMenu';rh.replace(snapshot());}
     if(view==='levelMenu'||view==='levelDay'||view==='levelSession')render(false);
+    })().finally(()=>{levelLoadingPromise=null;});
+    return levelLoadingPromise;
   }
   function rememberedL1(){
     const scored=mixedIds.filter(id=>[s.performance?.[id],mixed.scores?.[id]].some(raw=>{
@@ -537,6 +551,7 @@ export async function boot(legacy){
     const write=(k,v)=>v===null?storage.removeItem(k):storage.setItem(k,v);
     const parse=t=>t===null?null:JSON.parse(t);
     try{
+      if(!ordinaryReadable()){corruptWarning.hidden=false;throw Error('Invalid persisted progress');}
       if((Number(read(epochKey))||0)!==epoch)throw Error('Stale reset');
       const next=slots.map(([k,v])=>{
         const previous=storage.getItem(k), base=lastLocal.get(k), durable=lastPersisted.get(k);
@@ -546,6 +561,12 @@ export async function boot(legacy){
         const merged=mergeChange(parse(base),parse(v),parse(previous));
         return [k,merged===null?null:JSON.stringify(merged),previous];
       });
+      // A merged set must itself be a valid cross-slot snapshot. Checking
+      // only its inputs would still permit separately-valid peer/local
+      // cursors and rounds to combine into an inconsistent saved record.
+      const candidate=new Map(next.map(([k,v])=>[k,v]));
+      if(!ordinaryProgressReadable({getItem:k=>candidate.has(k)?candidate.get(k):storage.getItem(k)},verbs,groups,exercises))
+        throw Error('Invalid combined progress');
       if(!storage.save('guided',next.map(([k,v])=>[k,v])))throw Error('save');
       lastLocal=new Map(slots);lastPersisted=new Map(next.map(([k,v])=>[k,v]));
       return true;
@@ -573,7 +594,7 @@ export async function boot(legacy){
   const grammarText=(text,id,opts={})=>ui.exercise.textMarkup(text,{id,...opts});
   const exactGrammarClip=clip=>clip.replace(/^audio\//,'shared-audio/');
   const playGrammar=(recording,report)=>legacy.play(recording.text,exactGrammarClip(recording.clip),report);
-  const grammarAllowed=()=>view==='legacy'&&freshAllowed();
+  const grammarAllowed=()=>view==='legacy'&&freshAllowed()&&ordinaryReadable();
   const exercisePlaybacks=new Map();
   const grammarListenRecordings=new Map(newGrammarTopics.flatMap(t=>t.drills.filter(d=>d.listen).map(d=>[d.listen.text,d.listen.clip])));
   const grammarExampleAudio=text=>{
@@ -673,7 +694,7 @@ export async function boot(legacy){
     levelStore=createLevelStore({storage,ids:mixedIds,epoch});levelVerb='';levelToken=null;levelError=null;levelResult=null;resetDay();
     s=next;useRepeatPins(s,{});lastTargetedReview='';guided=null;guidedResumable=false;mixed=blankMixed();mixedRoute=false;manual=null;listScroll=0;lastVerb='';peerSlots.clear();lastLocal=new Map(localSlots());lastPersisted=new Map([...lastLocal.keys()].map(k=>[k,(()=>{try{return storage.getItem(k);}catch{return undefined;}})()]));
     query={query:'',group:'',progress:'',grammar:'',level:''};
-    go('home',true,'replace');return true;
+    ordinaryLocked=false;corruptWarning.hidden=ordinaryReadable();go('home',true,'replace');return true;
   };
   const resumeLabels={manual:['继续单独练习','Einzelrunde fortsetzen'],guided:['继续学习路径','Lernpfad fortsetzen'],mixed:['继续随机练习','Gemischte Runde fortsetzen']};
   const activeRound=(cursor,round,id)=>!!cursor&&cursor.id===id&&roundModes.has(cursor.kind)&&round?.id===id&&practicePhase(round).kind!=='done';
@@ -1044,7 +1065,7 @@ export async function boot(legacy){
         if(owner===s&&c.kind==='task')scoreMixedMain(mixed,c.id,r.main,'normal');
       }
       if(practicePhase(r).kind==='done'){
-        if(manual?.dailyReview)manual.dailyReviewSaved=insights.recordDailyVerbReview(r);else insights.completeVerb(r);
+        if(manual?.dailyReview)manual.dailyReviewSaved=insights.recordDailyVerbReview(r);else {insights.completeVerb(r);if(insights.storageFailed())insightWarning.hidden=false;}
       }
     }else if(kind==='roundPause'&&roundModes.has(c.kind)){
       save();if(manual?.origin==='levelDay'){manual=null;go('levelDay',true,'replace');return;}manual=null;go('home',true);return;
@@ -1106,18 +1127,31 @@ export async function boot(legacy){
   coordinationWarning.hidden=true;coordinationWarning.className='hint';coordinationWarning.setAttribute('role','status');
   coordinationWarning.innerHTML=words('无法保存学习进度，请重新加载后再试。','Lernstand konnte nicht gespeichert werden. Lade die Seite neu und versuche es erneut.');
   mount.before(coordinationWarning);
+  const corruptWarning=document.createElement('p');
+  corruptWarning.className='hint gv-storage-warning';corruptWarning.setAttribute('role','alert');corruptWarning.setAttribute('data-invalid-verb-progress','');
+  corruptWarning.innerHTML=words('保存的学习进度损坏或来自不支持的版本。为避免丢失，学习记录已设为只读。请重新加载，或在设置中导入有效备份。','Der gespeicherte Lernstand ist beschädigt oder stammt aus einer nicht unterstützten Version. Um Datenverlust zu vermeiden, ist der Lernstand schreibgeschützt. Lade neu oder importiere in den Einstellungen eine gültige Sicherung.');
+  mount.before(corruptWarning);
+  corruptWarning.hidden=ordinaryReadable();
+
   const insightWarning=document.createElement('p');
   insightWarning.hidden=true;insightWarning.className='hint';insightWarning.setAttribute('role','status');
   insightWarning.innerHTML=words('答案已记录，但未能保存学习统计。','Antwort erfasst, Lernstatistik konnte nicht gespeichert werden.');
   mount.before(insightWarning);
-  const runCoordinated=operation=>coordinate(()=>{if(!freshAllowed()||(Number(read(epochKey))||0)!==epoch)return {ok:false};coordinatedDepth++;try{operation();return {ok:true};}finally{coordinatedDepth--;}}).then(result=>{if(!result?.ok)coordinationWarning.hidden=false;return result?.ok===true;});
+  const runCoordinated=(operation,{readOnly=false,resetRequested=false}={})=>coordinate(()=>{
+    if(!freshAllowed()||(Number(read(epochKey))||0)!==epoch)return {ok:false};
+    const readable=ordinaryReadable();
+    corruptWarning.hidden=readable;
+    if(!readable&&!readOnly&&!resetRequested)return {ok:false,reason:'invalid-progress'};
+    coordinatedDepth++;try{operation();return {ok:true};}finally{coordinatedDepth--;}
+  }).then(result=>{if(!result?.ok&&result?.reason!=='invalid-progress')coordinationWarning.hidden=false;return result?.ok===true;});
   void runCoordinated(()=>rememberedL1());
   const dispatch=(root,event)=>{
     const button=event.target.closest('button[data-action]');if(!button||!root.contains(button))return;
     if(/audio|word/i.test(button.dataset.action)){clicked(root,event);return;}
     event.preventDefault();
     const revision=routeRevision;
-    void runCoordinated(()=>{if(revision===routeRevision&&root.contains(button)&&!button.disabled)clicked(root,event);});
+    const readOnly=['home','overview','practice','progress','overviewAll','overviewReview','overviewStatus','overviewTopic','settings','resetFilters','launch','backList','levelBack'].includes(button.dataset.action);
+    void runCoordinated(()=>{if(revision===routeRevision&&root.contains(button)&&!button.disabled)clicked(root,event);},{readOnly});
   };
   anchors.addEventListener('click',e=>dispatch(anchors,e));mount.addEventListener('click',e=>dispatch(mount,e));
   mount.addEventListener('submit',e=>{
@@ -1202,15 +1236,22 @@ export async function boot(legacy){
     if(!['flow','levelMenu'].includes(view)||!byId.has(id)||box!==mount.querySelector('[data-repeat-pin]'))return;
     if(document.body.hasAttribute?.('data-exam-blocked')){updateRepeatControl();return;}
     if((Number(read(epochKey))||0)!==epoch){window.location.reload();return;}
-    const enabled=box.checked;
-    try {
-      const prior=readRepeatPin(storage,id);
-      if(!enabled&&prior!=='review'){refreshPinFromStorage(id);updateRepeatControl();return;}
-      const value=enabled?'review':'learned';
-      storage.setItem(repeatPinKey(id),value);
-      Object.defineProperty(s.repeatPins,id,{value,enumerable:true,writable:true,configurable:true});
-    }catch{updateRepeatControl(true);return;}
-    updateRepeatControl();
+    const enabled=box.checked, revision=routeRevision;
+    // Same-tab events are queued in order. Use the current stored pin inside
+    // the exclusive transaction, not a stale DOM-derived value.
+    box.disabled=true;
+    void runCoordinated(()=>{
+      if(revision!==routeRevision||box!==mount.querySelector('[data-repeat-pin]'))return;
+      try {
+        const prior=readRepeatPin(storage,id);
+        if(prior!==null&&!validRepeatPin(prior))throw Error('Invalid pin');
+        if(!enabled&&prior!=='review'){refreshPinFromStorage(id);updateRepeatControl();return;}
+        const value=enabled?'review':'learned';
+        storage.setItem(repeatPinKey(id),value);
+        Object.defineProperty(s.repeatPins,id,{value,enumerable:true,writable:true,configurable:true});
+        updateRepeatControl();
+      }catch{updateRepeatControl(true);}
+    }).then(ok=>{if(box===mount.querySelector('[data-repeat-pin]')){box.disabled=false;if(!ok){refreshPinFromStorage(id);updateRepeatControl(true);}}});
   });
   function refreshApplicationMenu(){
     const focused=mount.contains(document.activeElement)?document.activeElement:null;

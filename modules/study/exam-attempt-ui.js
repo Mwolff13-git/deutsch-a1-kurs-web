@@ -212,7 +212,6 @@ export function renderExamAttempt(page, {set, entries, fingerprint, state, store
       const previousDraft = unsaved?.read();
       if (previousDraft) restore(previousDraft.value);
       let dirty = false;
-      const leave = event => { event.preventDefault(); event.returnValue = true; };
       const syncDraft = () => {
         const editedAnswer = draftValue();
         dirty = JSON.stringify(editedAnswer) !== baseline;
@@ -221,13 +220,10 @@ export function renderExamAttempt(page, {set, entries, fingerprint, state, store
         saved.hidden = dirty || answer === undefined;
         edited.hidden = !dirty;
         discard.hidden = !dirty;
-        if (dirty) globalThis.addEventListener('beforeunload', leave);
-        else globalThis.removeEventListener('beforeunload', leave);
       };
       const discard = btn('Änderungen verwerfen', '放弃更改', () => { form.reset(); syncDraft(); submit.focus(); });
       form.addEventListener('input', syncDraft);
       form.addEventListener('change', syncDraft);
-      dispose.push(() => globalThis.removeEventListener('beforeunload', leave));
       syncDraft();
       const afterSave = action => () => {
         if (dirty) {
@@ -284,7 +280,7 @@ function reviewAnswer(panel, entry, result) {
   } else {
     const fields = writingFields(entry);
     for (const field of fields) {
-      if (field.answers?.length) panel.append(node('p', field.label + ': ' + field.answers.join(' / '), 'study-answer'));
+      if (field.answers?.length) panel.append(dual('p', field.label + ': ' + field.answers.join(' / '), field.zh, 'study-answer'));
     }
     if (entry.solution || entry.model) panel.append(dual('h3', 'Beispiel zum Selbstcheck', '自查示例'),
       dual('p', entry.solution ?? entry.model, entry.solutionZh, 'study-answer'));

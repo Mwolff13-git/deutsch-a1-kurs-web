@@ -4,7 +4,7 @@ import {CLOCK_PROGRESS_KEY} from '../../modules/study/course-clock-progress.js';
 import {readClockJSON} from './clock-fetch.js';
 import {renderFreeClock} from './free-clock-ui.js?v=app-clock-v1';
 import {renderClockPractice,renderClockPracticeMenu} from './clock-practice-ui.js';
-import {renderClockPackages,getLessonOrder} from './clock-packages.js';
+import {renderClockPackages,getLessonOrder,refreshClockPackages,PRIMARY_CLOCK_LESSON_COUNT} from './clock-packages.js';
 import {resolveCourseDialogueAudio} from './course-clock-practice-audio.js';
 
 import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js?v=rebuffer1';
@@ -43,11 +43,11 @@ function writeDual(e,de,zh) {
   e.replaceChildren(de+' · ',element('span',{text:zh,lang:'zh-Hans'}));
 }
 function focused(h) {h.tabIndex=-1; h.focus();}
-async function json(path,signal=controller.signal) {
+async function json(path,signal=controller.signal,cache) {
   const url = new URL(path,base);
   if (url.origin!==base.origin || !url.pathname.startsWith(base.pathname)) throw Error('unexpected path');
   if(!permitted())throw Error('blocked');
-  return readClockJSON(url,{signal});
+  return readClockJSON(url,{signal,cache});
 }
 function safeAudio(asset) {
   if (typeof asset?.path!=='string' || !mediaOK.test(asset.path)) throw Error('invalid audio path');
@@ -78,6 +78,7 @@ function analog(time) {
   return svg;
 }
 function setMode(next) {
+  if(screen?.pendingAnswer)return;
   if (!permitted() || !['learn','free','practice','quiz','listen-set','time-expression','dialogue'].includes(next) || (next!=='free'&&!catalogue.length) || next===mode) return;
   mode=next; render();
 }
@@ -87,6 +88,7 @@ function permute(options) {
   return a;
 }
 function render(move=true){
+  if(screen?.pendingAnswer)return;
   if(!permitted())return;
   screen?.dispose();
   const current={dispose(){}}; screen=current;
@@ -122,7 +124,8 @@ function render(move=true){
   feedback.setAttribute('role','status');
   const progress=element('p',{className:'counter'});
   progress.setAttribute('role','status');
-  function showProgress(snapshot,saved=true){
+  let answerSaveFailed=false;
+  function showProgress(snapshot,saved=!answerSaveFailed){
     if(!snapshot){
       writeDual(progress,'Lernstand gerade nicht verfügbar.'+(saved?'':' Antwort nicht gespeichert.'),'暂时无法读取学习进度。'+(saved?'':'答案未保存。'));
       return;
@@ -132,8 +135,25 @@ function render(move=true){
       result.attempts+' 次练习，答对 '+result.correct+' 次'+(saved?'':'（答案未保存）'));
   }
   showProgress(storedProgress);
+  current.refreshProgress=()=>showProgress(readProgress(storage));
   let audio=null, gate=null, answered=false, available=false, ticket=0;
-  const optionButtons=[];
+  const optionButtons=[],quizNavigation=[];
+  let pendingNav=null;
+  function warnPendingExit(event){
+    if(current.pendingAnswer&&screen===current){event.preventDefault();event.returnValue='';}
+  }
+  function pendingAnswer(pending,restore=true){
+    current.pendingAnswer=pending;
+    if(pending){
+      pendingNav=[...modeButtons,...quizNavigation].map(b=>[b,b.disabled]);
+      for(const [b] of pendingNav)b.disabled=true;
+      window.addEventListener('beforeunload',warnPendingExit);
+    }else{
+      window.removeEventListener('beforeunload',warnPendingExit);
+      if(restore)for(const [b,wasDisabled] of pendingNav??[])b.disabled=wasDisabled;
+      pendingNav=null;
+    }
+  }
   function sync() {for(const x of optionButtons) x.disabled=answered||!available;}
   function stop(report=false) {
     ticket++;
@@ -144,7 +164,7 @@ function render(move=true){
     stopButton.disabled=true;
     if(report)writeDual(status,'Wiedergabe gestoppt.','已停止播放。');
   }
-  current.dispose=()=>stop();
+  current.dispose=()=>{pendingAnswer(false);stop();};
   current.interrupt=()=>{
     if(!audio||answered)return;
     stop();writeDual(status,'Wiedergabe unterbrochen. Bitte erneut starten.','播放已中断，请重新播放。');
@@ -218,11 +238,16 @@ function render(move=true){
       choose.type='button';
       choose.addEventListener('click',async()=>{
         if(!permitted()||answered||!available||!gate?.isUnlocked())return;
-        answered=true; stop(); sync();
+        answered=true; pendingAnswer(true); stop(); sync();
+        writeDual(status,'Antwort wird gespeichert … Bitte kurz warten.','正在保存答案，请稍候……');
         for(const c of controls.querySelectorAll('button')) c.disabled=true;
         const correct=generic?index===generic.correct:option===lesson.time;
-        const updated=await examStorageCoordinator()(()=>permitted()&&screen===current?recordAnswer(storage,lesson.id,correct):{saved:false,progress:null});
-        if(!permitted()||screen!==current)return;
+        let updated;
+        try{updated=await examStorageCoordinator()(()=>permitted()&&screen===current?recordAnswer(storage,lesson.id,correct):{saved:false,progress:null});}
+        catch{updated={saved:false,progress:null};}
+        if(!permitted()||screen!==current){pendingAnswer(false,false);return;}
+        pendingAnswer(false);
+        answerSaveFailed=updated?.saved!==true;
         feedback.hidden=false; feedback.dataset.correct=String(correct);
         const solutionDe=generic?options[generic.correct].de:lesson.de+' = '+lesson.time;
         const solutionZh=generic?options[generic.correct].zh:lesson.zh+'（'+lesson.time+'）';
@@ -231,8 +256,12 @@ function render(move=true){
         if(!correct&&typeof lesson.rule?.de==='string'&&lesson.rule.de.trim()&&typeof lesson.rule?.zh==='string'&&lesson.rule.zh.trim()){
           feedback.append(document.createElement('br'),dual('span',lesson.rule.de,lesson.rule.zh,'lesson-rule'));
         }
-        showProgress(updated.progress??null,updated.saved===true);
-        writeDual(status,'Frage abgeschlossen.','本题已完成。');
+        // Refresh once from the current scope instead of painting a stale
+        // snapshot received before another peer write. Retain a save failure
+        // on this question even when the peer's progress becomes readable.
+        showProgress(readProgress(storage),!answerSaveFailed);
+        if(answerSaveFailed)writeDual(status,'Frage beantwortet. Antwort nicht gespeichert. Bitte wiederholen.','本题已作答，但答案未保存。请再试一次。');
+        else writeDual(status,'Frage abgeschlossen.','本题已完成。');
         const retry=button('Frage wiederholen','再听一遍',()=>render());
         feedback.after(retry);
         focused(feedback);
@@ -247,29 +276,35 @@ function render(move=true){
     const nav=group('controls');
     const back=button('Zurück','上一课',()=>step(-1)),forward=button('Weiter','下一课',()=>step(1));
     back.disabled=position<=0;forward.disabled=position>=order.length-1;nav.append(back,forward);
-    panel.append(nav,renderClockPackages({catalogue,lessonIndex,progress:storedProgress,onChoose:index=>{if(!permitted()||!Number.isInteger(index)||!catalogue[index]||lessonIndex===index)return;lessonIndex=index;render();}}));
+    const packages=renderClockPackages({catalogue,lessonIndex,progress:storedProgress,onChoose:index=>{if(!permitted()||!Number.isInteger(index)||!catalogue[index]||lessonIndex===index)return;lessonIndex=index;render();}});
+    panel.append(nav,packages);
+    current.refreshProgress=()=>refreshClockPackages(packages,readProgress(storage));
     page.replaceChildren(panel);if(move)focused(heading);return;
   }
-  panel.append(button('Zu den Übungsarten','返回练习类型',()=>setMode('practice')));
+  const practiceBack=button('Zu den Übungsarten','返回练习类型',()=>setMode('practice'));
+  quizNavigation.push(practiceBack);panel.append(practiceBack);
   const lessonBar=group('lesson-bar');
   lessonBar.setAttribute('role','group');
   lessonBar.setAttribute('aria-label','Lektion wechseln · 更换课程');
   order.forEach((index,position)=>{
-    const btn=button('Lektion '+(position+1),'第 '+(position+1)+' 课',()=>{if(!permitted()||index===lessonIndex)return;lessonIndex=index;render();});
+    const btn=button('Lektion '+(position+1),'第 '+(position+1)+' 课',()=>{if(!permitted()||current.pendingAnswer||index===lessonIndex)return;lessonIndex=index;render();});
     if(index===lessonIndex)btn.setAttribute('aria-current','true');
-    lessonBar.append(btn);
+    quizNavigation.push(btn);lessonBar.append(btn);
   });
   panel.append(lessonBar);page.replaceChildren(panel);
   if(move) focused(heading);
 }
 
 for(const item of modeButtons) {item.disabled=item.dataset.mode!=='free';item.addEventListener('click',()=>setMode(item.dataset.mode));}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)screen?.interrupt?.();});
+function refreshCurrentProgress(){if(permitted())screen?.refreshProgress?.();}
+window.addEventListener('storage',event=>{if(event.key===CLOCK_PROGRESS_KEY||event.key===null)refreshCurrentProgress();});
+window.addEventListener('focus',refreshCurrentProgress);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)screen?.interrupt?.();else refreshCurrentProgress();});
 window.addEventListener('pagehide',()=>screen?.interrupt?.());
 function protect(){if(!allowed()){controller.abort();screen?.dispose();screen=null;}}
 watchExamState(protect);
 window.addEventListener('pagehide',()=>{controller.abort();screen?.dispose();screen=null;});
-window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();else refreshCurrentProgress();});
 // Catalogue status is separate from the free-clock audio index. The existing
 // free panel, selected time and playback remain intact during a lesson retry.
 const catalogueStatus=element('section',{className:'panel clock-catalogue-status'});
@@ -294,22 +329,24 @@ async function start(){
     for(const item of modeButtons)item.disabled=true;return;
   }
   if(cataloguePending||catalogueState==='ready')return;
+  const cache=catalogueState==='failed'?'no-store':undefined;
   cataloguePending=true;catalogueState='loading';syncCatalogueStatus();
   const batch=new AbortController(),cancelBatch=()=>batch.abort();
   if(controller.signal.aborted)cancelBatch();else controller.signal.addEventListener('abort',cancelBatch,{once:true});
   try{
-    const [registration,library]=await Promise.all([json('inhalte/module.json',batch.signal),json('medien/manifest.json',batch.signal)]);
+    const [registration,library]=await Promise.all([json('inhalte/module.json',batch.signal,cache),json('medien/manifest.json',batch.signal,cache)]);
     if(registration?.version!==1||!Array.isArray(registration.modules))throw Error('invalid module directory');
     const clocks=registration.modules.filter(x=>x?.id==='uhr');
-    if(clocks.length!==1||!Array.isArray(clocks[0].lessons)||!clocks[0].lessons.length||clocks[0].lessons.length>100||
+    if(clocks.length!==1||!Array.isArray(clocks[0].lessons)||clocks[0].lessons.length!==PRIMARY_CLOCK_LESSON_COUNT||
       new Set(clocks[0].lessons).size!==clocks[0].lessons.length||
       !clocks[0].lessons.every(p=>typeof p==='string'&&pathOK.test(p)&&p.startsWith('uhr/')))throw Error('invalid clock lessons');
-    const lessons=await Promise.all(clocks[0].lessons.map(p=>json('inhalte/'+p,batch.signal)));
+    const lessons=await Promise.all(clocks[0].lessons.map(p=>json('inhalte/'+p,batch.signal,cache)));
     const errors=validateContent({version:1,lessons},library);
     if(!Array.isArray(errors)||errors.length)throw Error('invalid clock content');
+    const order=getLessonOrder(lessons);
     for(const x of lessons){safeAudio(library.assets[x.audio.normal]);if(x.audio.slow)safeAudio(library.assets[x.audio.slow]);}
     if(!permitted())return;
-    catalogue=lessons; media=library;catalogueState='ready';
+    catalogue=lessons;lessonIndex=order[0];media=library;catalogueState='ready';
     for(const item of modeButtons)item.disabled=false;
     if(mode!=='free')render(false);else syncCatalogueStatus();
   }catch{

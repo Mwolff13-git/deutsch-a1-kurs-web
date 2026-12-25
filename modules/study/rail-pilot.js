@@ -91,6 +91,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
         onResult: result => {
           const saved=progress.onResult(result);
           finish.hidden = result !== 'reviewed'||saved===false;
+          return saved;
         },
       });
       const message = panel.querySelector('textarea');

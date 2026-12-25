@@ -46,7 +46,7 @@ export async function loadVerbBackupCorpus(read=readReleaseFile){
     practice.verbs[verb.id].round.map(row=>row.answer.toLocaleLowerCase('de-DE')),[]]);
   const original=corpus(base,expansion);
   const {verbs,groups,entries}=extendGoethe(original,meta,batches);
-  let bank=null;try{const bankRaw=await read(new URL('../../verben/data/verb-levels-v1.json',import.meta.url),'json',{recover:false});bank=createLevelBank(bankRaw,verbs.map(v=>v.id));if(bank.size!==verbs.length||verbs.some(v=>!bank.get(v.id)?.[3]))bank=null;}catch{}
+  let bank=null;try{const bankRaw=await read(new URL('../../verben/data/verb-levels-v1.json',import.meta.url),'json',{recover:false});bank=createLevelBank(bankRaw,verbs.map(v=>v.id));if(bankRaw?.version!==1||bank.size!==verbs.length||verbs.some(v=>!bank.get(v.id)?.[2]||!bank.get(v.id)?.[3]))bank=null;}catch{}
   return {verbs,groups,grammarTopics,getLevelBank:()=>bank,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
 }
 
@@ -137,7 +137,15 @@ export function createCourseSiteBackup({
   const mayStart=()=>{const state=examState();return state.ok&&!state.current;};
   let loading;
   async function catalogue(){
-    if(!loading)loading=Promise.resolve().then(loadVerbs).catch(error=>{loading=null;throw error;});
+    // Share the in-flight request, but a resolved base catalogue with a
+    // missing level bank is not a permanent cache hit. Subsequent backups
+    // retry while options not requiring the bank can still be exported.
+    if(!loading){
+      const pending=Promise.resolve().then(loadVerbs);
+      loading=pending;
+      pending.then(value=>{if(loading===pending&&!value?.getLevelBank?.())loading=null;},
+        ()=>{if(loading===pending)loading=null;});
+    }
     return await loading;
   }
   async function exportBackup(){
