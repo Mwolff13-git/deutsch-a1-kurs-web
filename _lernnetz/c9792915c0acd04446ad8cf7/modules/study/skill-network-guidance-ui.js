@@ -4,7 +4,7 @@ import {watchExamState} from './exam-attempts.js';
 import {validateCatalogue} from './model.js';
 import {recommendNext,guidanceCandidates,guidanceTitle,entryQuestions,evaluateEntry} from './skill-network-guidance.js';
 
-export function mountGuidance({network,add,bilingual,progress,selected,loadCourseRows}){
+export function mountGuidance({network,add,bilingual,progress,selected,loadCourseRows,onAdvice}){
  const next=document.querySelector('#next-skill-content');
  let catalogue,courseRows,loadingCatalogue,loadingRows,index;
  const routeLink=(parent,node,href)=>{
@@ -17,6 +17,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
  };
  function refresh(){
    if(!canDisplayNetwork()){
+     onAdvice?.(null,null);
      next.replaceChildren();
      return;
    }
@@ -41,6 +42,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
      }).catch(()=>{loadingRows=null;});
    }
    const advice=recommendNext(network,snapshot,{selected:selected(),index});
+   onAdvice?.(advice,snapshot);
    next.replaceChildren();
    if(!advice){
      bilingual(next,'p',['Alle Schritte wurden bereits bearbeitet. Suche einen Schritt, den du wiederholen möchtest.','所有步骤都已练习。可以通过搜索选择想复习的内容。']);

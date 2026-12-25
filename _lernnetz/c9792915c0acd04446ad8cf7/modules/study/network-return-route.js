@@ -19,10 +19,17 @@ export function markNetworkDeparture(target,current,scope){
 }
 export function networkReturnHref(path='./faehigkeiten-baum.html',current=globalThis.location?.href,{restore=true}={}){
  try{
-   const from=new URL(current),scope=from.searchParams.get(originParam);
-   if(scope!=='all'&&scope!=='pilot')return path;
-   const to=new URL(path,from);
+   const from=new URL(current),to=new URL(path,from);
    if(!/^https?:$/.test(from.protocol)||to.origin!==from.origin||!to.pathname.endsWith('/faehigkeiten-baum.html'))return path;
+   // The already selected full-map tab must not silently return to the
+   // older default map. Keep only validated comparison options, never private state.
+   const self=from.pathname===to.pathname&&from.searchParams.get('netz-gruppen')==='v2-voll'&&from.searchParams.get('netz-v4')!=='legacy'&&from.searchParams.get('netz-v4')!=='pilot';
+   if(self&&!to.hash){
+     to.searchParams.set('netz-v4','all');copyComparison(from,to,'all');
+     return to.href;
+   }
+   const scope=from.searchParams.get(originParam);
+   if(scope!=='all'&&scope!=='pilot')return path;
    to.searchParams.set('netz-v4',scope);copyComparison(from,to,scope);
    if(restore)to.searchParams.set('netz-zurueck','1');
    else to.searchParams.set(originParam,scope);

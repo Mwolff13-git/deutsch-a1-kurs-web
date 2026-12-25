@@ -64,14 +64,14 @@ export function stepCountLabel(accesses,targets=accesses){
 }
 
 /** Compact layout in CSS-pixel world units. The opening camera is 1:1. */
-export function layoutStepGroups(grouped,frame){
+export function layoutStepGroups(grouped,frame,{tracks=false}={}){
  const {width,height}=frame, positions=new Map();
  const bands=[];
- const margin=6,top=66,gap=7,bandHeight=Math.max(1,(height-top-margin-4*gap)/5);
+ const margin=6,top=tracks?33:66,gap=7,bandHeight=Math.max(1,(height-top-margin-4*gap)/5);
  const gridMargin=Math.max(18,width*.07),spacing=(width-2*gridMargin)/5;
  for(let i=0;i<5;i++){const minY=top+i*(bandHeight+gap);bands.push({stage:i+1,minY,maxY:minY+bandHeight,headingEndY:minY+23});}
  for(const g of grouped.groups){
-   const p={x:gridMargin+(g.lane.number-.5)*spacing,y:bands[g.stage-1].minY+bandHeight*.68};
+   const p={x:gridMargin+(g.lane.number-.5)*spacing,y:bands[g.stage-1].minY+bandHeight*(tracks ? .75 : .68)};
    positions.set(g.id,p);
    // Per-group partial preview is seated deterministically by curricular
    // family. Old positions don't change when another lens is revealed.
@@ -83,7 +83,7 @@ export function layoutStepGroups(grouped,frame){
  }
  const portal=grouped.interfaceNodes.find(n=>n.kind==='navigation');
  const root=grouped.interfaceNodes.find(n=>n.kind==='root');
- if(root)positions.set(root.id,{x:width*.27,y:19});
+ if(root)positions.set(root.id,{x:tracks?width/2:width*.27,y:tracks?16:19});
  if(portal)positions.set(portal.id,{x:width*.64,y:19});
  const bounds={minX:0,minY:0,maxX:width,maxY:height};
  return {positions,bands,bounds,columns:STEP_LANES.map(l=>gridMargin+(l.number-.5)*spacing),columnY:45,completeCamera:{x:width/2,y:height/2,z:1}};

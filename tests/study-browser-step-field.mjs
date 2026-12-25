@@ -283,7 +283,71 @@ try{
      await eventually(`!${selectedStage}`,'field contraction did not restore overview');
      assert.deepEqual(await groups(),originalGroups,'collapse lost grouped learning goals');
      assert.equal(await ev(level),'1');
-     console.log('STEP_FIELD PASS '+JSON.stringify({width,height,variant,groups:originalGroups.length,field:stage}));
+     // Enter a family directly from a stage field. In A the explicit
+     // semantic jump restores that field; in B only its pocket is expanded.
+     await pinch(await blank(2),18,34);
+     await position();
+     const target=await ev(`(()=>{const view=${svg};
+       for(const marker of view.querySelectorAll('[data-step-family][data-step-family-parent]')){
+         const r=marker.querySelector('.v4-dot').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+         if(!marker.contains(document.elementFromPoint(x,y))||![-34,34].every(dx=>view.contains(document.elementFromPoint(x+dx,y))))continue;
+         return {x,y,id:marker.dataset.networkNode,key:marker.dataset.stepFamily,parent:marker.dataset.stepFamilyParent};
+       }
+       return null;
+     })()`);
+     assert.ok(target,'expected a touchable labelled family in the expanded blue field');
+     const directBefore=(await saved()).frame.stepField;
+     await pinch(target,11,34);
+     if(variant==='a'){
+       await eventually(`${step}===${Q(target.parent)}&&${graph}.dataset.pilotGroup===${Q(target.key)}`,'direct family pinch lost exact target');
+       await click('[data-v2-map-back]');
+       await eventually(`${level}==='1'&&${selectedStage}==='2'`,'direct family Back lost expanded field');
+       assert.deepEqual((await saved()).frame.stepField,directBefore);
+     }else{
+       await eventually(`${level}==='1'&&${selectedStage}==='2'&&${graph}.dataset.stepFieldFamily===${Q(target.id)}`,'B did not optically expand the selected family');
+       assert.equal((await saved()).frame.stepField.z,directBefore.z,'B changed the whole field scale');
+     }
+     await click('[data-v2-map-back]');
+     await eventually(`!${selectedStage}`,'Back cannot close the stage after direct family navigation');
+     // Semantic families are not a new source taxonomy. All six named
+     // reading groups are exposed, with an exact exercise action and Back.
+     const reading=await hitGroup('sgrp:3:reading');
+     await tap(reading);
+     await eventually(`${step}==='sgrp:3:reading'&&${graph}.dataset.pilotBranch==='lesen'`,'reading competency did not open');
+     const expected=['einkauf-essen','zahlen-uhrzeit','wohnen-alltag','termine-formulare','zugfahrt','wege-unterkunft'];
+     assert.deepEqual(await ev(`[...document.querySelectorAll('[data-pilot-pick-group]')].map(n=>n.dataset.pilotPickGroup)`),expected);
+     await click('[data-pilot-pick-group="einkauf-essen"]');
+     await eventually(`${graph}.dataset.pilotGroup==='einkauf-essen'`,'food family did not open');
+     assert.deepEqual(await ev(`[...document.querySelectorAll('[data-step-family-orientation]')].map(n=>n.dataset.stepFamilyOrientation)`),expected);
+     assert.equal(await ev(`${$('[data-step-family-orientation="einkauf-essen"]')}.getAttribute('aria-pressed')`),'true');
+     await click('#zoom-courses');
+     assert.deepEqual(await list(),['einkaufen-kleidungsschild','einkaufen-speisekarte']);
+     const soup='#zoom-course [data-v4-list-row="einkaufen-speisekarte"] a';
+     await click(soup);
+     await eventually("location.hash.includes('module-bestellen/bestellen-read')&&!!document.querySelector('#inhalt:not([hidden])')",'exact soup task not reached');
+     await click('[data-course-nav] [data-course-link="lernnetz"]');
+     await eventually(`${graph}.dataset.pilotGroup==='einkauf-essen'`,'return lost selected family');
+     assert.equal(await ev("new URL(location.href).searchParams.get('netz-gruppen')"),'v2-voll');
+     assert.equal(await ev("new URL(location.href).searchParams.get('netz-gesten')"),variant);
+     const opposite=variant==='a'?'b':'a';
+     await click('[data-v2-gesture-toggle]');
+     await eventually(`new URL(document.querySelector('[data-course-nav] [data-course-link="lernnetz"]').href).searchParams.get('netz-gesten')===${Q(opposite)}`,'map self-link did not reflect changed gesture');
+     await click('[data-v2-gesture-toggle]');
+     await eventually(`new URL(document.querySelector('[data-course-nav] [data-course-link="lernnetz"]').href).searchParams.get('netz-gesten')===${Q(variant)}`,'map self-link did not restore changed gesture');
+     const pageBefore=await ev('performance.timeOrigin');
+     await click('[data-course-nav] [data-course-link="lernnetz"]');
+     await eventually(`performance.timeOrigin!==${pageBefore}&&${graph}.dataset.pilotGroup==='einkauf-essen'`,'current map link lost family');
+     assert.equal(await ev("new URL(location.href).searchParams.get('netz-gruppen')"),'v2-voll');
+     assert.equal(await ev("new URL(location.href).searchParams.get('netz-gesten')"),variant);
+     await click('[data-step-family-orientation="zahlen-uhrzeit"]');
+     await eventually(`${graph}.dataset.pilotGroup==='zahlen-uhrzeit'`,'sibling orientation is not actionable');
+     await click('[data-v2-map-back]');
+     await eventually(`${graph}.dataset.pilotGroup==='einkauf-essen'`,'Back lost exact sibling origin');
+     await click('[data-v2-map-back]');
+     await eventually(`${graph}.dataset.pilotBranch==='lesen'&&!${graph}.dataset.pilotGroup`,'Back lost competency');
+     await click('[data-v2-map-back]');
+     await eventually(`${level}==='1'`,'Back did not restore overview');
+     console.log('STEP_FIELD PASS '+JSON.stringify({width,height,variant,groups:originalGroups.length,field:stage,families:expected.length,exactSoupRoute:true}));
    }catch(e){
      console.error('STEP_FIELD_FAILURE',width,height,variant,await bandInfo().catch(()=>null),await saved().catch(()=>null));
      throw e;

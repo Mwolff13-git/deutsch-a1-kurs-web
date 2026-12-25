@@ -1,8 +1,9 @@
 import {numberGroups} from './course-number-groups.js';
 import {createV4Index,BONN_ENTRY,BONN_STEP} from './network-v4-data.js';
 import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_LANES,stepCountLabel} from './network-step-groups.js';
-import {cleanStepField,stepFieldAvailable,hitStepBand,layoutStepField,evolveStepField,panStepField,inStepClip,stepBoxInClip,stepGroupCaptionDock,canGrowStepField} from './network-step-field.js';
+import {cleanStepField,stepFieldAvailable,hitStepBand,layoutStepField,evolveStepField,panStepField,inStepClip,stepBoxInClip,stepGroupCaptionDock,canGrowStepField,evolveStepFamily} from './network-step-field.js';
 import {stepTrackIcons,trackCaptionChoice,trackStateCopy,trackTaskState,trackGroupSummary,trackRelationState,trackDirection} from './network-step-tracks.js';
+import {familyTargetGrid} from './network-step-family-layout.js';
 import {layoutV5Graph} from './network-v5-layout.js';
 import {createV5GroupIndex} from './network-v5-groups.js';
 import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
@@ -276,6 +277,7 @@ export async function mountNetworkV4(scope){
  }else for(const lane of STEP_LANES)dual(add(laneList,'li'),'span',lane.title);
 
  const branchFit=button(branchTools,interaction.compare?['Ast einpassen','适配整个分支']:['Ast komplett','整个分支'],toggleBranchFit,{'data-v5-branch-fit':''});
+ const familyOrientation=add(graph,'nav',null,'step-family-orientation');familyOrientation.hidden=true;svg.before(familyOrientation);
  const pilotHint=add(graph,'div',null,'v2-pilot-space');pilotHint.hidden=true;svg.after(pilotHint);
  const wideList=button(pilotHint,['Ziele dieses Abschnitts als Liste anzeigen','以列表查看本段目标'],()=>openBranchList(wideList));
  const filterNote=add(graph,'div',null,'v2-pilot-cross');filterNote.hidden=true;svg.after(filterNote);
@@ -298,7 +300,8 @@ export async function mountNetworkV4(scope){
      history.replaceState(history.state,'',url.href);
      for(const link of document.querySelectorAll('a[href]')){
        const target=new URL(link.href,location.href);
-       if(target.origin===url.origin&&target.searchParams.get('netz-ursprung')===scope){
+       const fullSelf=fullPreview&&link.dataset.courseLink==='lernnetz'&&target.pathname===url.pathname&&target.searchParams.get('netz-gruppen')==='v2-voll';
+       if(target.origin===url.origin&&(target.searchParams.get('netz-ursprung')===scope||fullSelf)){
          target.searchParams.set('netz-gesten',interaction.variant);link.href=target.href;
        }
      }
@@ -411,7 +414,7 @@ export async function mountNetworkV4(scope){
  function measurePilotViewport(){
    if(!interaction.compare||!allowed())return;
    const visible=window.visualViewport?.height??window.innerHeight;
-   const controlsHeight=toolbar.getBoundingClientRect().height+(trail.hidden?0:trail.getBoundingClientRect().height);
+   const controlsHeight=toolbar.getBoundingClientRect().height+(trail.hidden?0:trail.getBoundingClientRect().height)+(familyOrientation.hidden?0:familyOrientation.getBoundingClientRect().height);
    const bar=document.querySelector('[data-course-nav]:not([hidden])');
    const nav=bar&&['fixed','sticky'].includes(getComputedStyle(bar).position)?bar.getBoundingClientRect().height:0;
    const height=pilotCanvasHeight(visible,controlsHeight,nav),value=height===null?'':height+'px';
@@ -456,6 +459,26 @@ export async function mountNetworkV4(scope){
    return key?branches.get(key)??null:null;
  }
  function activePilotBranch(){return pilotBranchFor(mode,focusId,stepGroupKey);}
+ let familyEpoch=-1,familyMap=new Map(),familyById=new Map();
+ function stepFamilies(){
+   if(!fullPreview||mode!=='steps')return null;
+   if(familyEpoch!==indexEpoch){
+     familyMap=new Map();familyById=new Map();
+     for(const parent of stepGroups()?.groups??[]){
+       const branch=pilotBranchFor('steps',rootFor('steps'),parent.id);
+       if(!branch?.groups.length)continue;
+       familyMap.set(parent.id,branch);
+       for(const node of branch.groups)familyById.set(node.id,{node,parent,branch});
+     }
+     familyEpoch=indexEpoch;
+   }
+   return familyMap;
+ }
+ function stepFamily(n){
+   if(!n||!stepFamilies())return null;
+   return familyById.get(n.id)??null;
+ }
+
  function semanticProjection(raw){
    const branch=activePilotBranch();
    if(!branch)return null;
@@ -535,7 +558,7 @@ export async function mountNetworkV4(scope){
      byId:new Map(nodes.map(n=>[n.id,n])),nextIds,nextEdgeIds:new Set(),nextTotal:0,packageOptions:[]};
  }
 
- const sceneNode=id=>projection?.byId.get(id)??index?.get(id);
+ const sceneNode=id=>projection?.byId.get(id)??(stepFamilies()?familyById.get(id)?.node:null)??index?.get(id);
  function getProjection(){
    const root=rootFor(),local=focusId!==root;
    const raw=index?.projection(mode,local?{...opts,focusId}:opts);
@@ -612,8 +635,10 @@ export async function mountNetworkV4(scope){
    // Synthetic links affect layout only. The source projection remains exact.
    const viewParents=projection.navLinks.map(({a,b})=>({a,b,kind:'v5-view-navigation',confirmed:true}));
    const labelBoxes=new Map(projection.nodes.map(n=>[n.id,labelVariants(n)[0]??{w:0,h:0}]));
+   const familyRows=fullPreview&&mode==='steps'&&projection.pilotView?.group;
    const grid=interaction.compare&&projection.pilotRows?.length?
-     pilotTargetGrid(projection.pilotRows,projection.byId.get(visualFocus()),frame,pilotLabel):null;
+     (familyRows?familyTargetGrid(projection.pilotRows,projection.byId.get(visualFocus()),frame,pilotLabel,projection.edges):
+       pilotTargetGrid(projection.pilotRows,projection.byId.get(visualFocus()),frame,pilotLabel)):null;
    if(grid){geometry={key,groupsReady,pilotGrid:grid,positions:grid.positions,bounds:grid.bounds,completeCamera:grid.camera};return;}
    geometry={key,groupsReady,...layoutV5Graph({...projection,edges:[...layoutEdges,...viewParents],parentIdsByChild,
      frame,labelBoxes,completeFit:projection.local,level,focusId:visualFocus(),local:projection.local,nextEdgeIds:projection.nextEdgeIds,
@@ -760,6 +785,7 @@ export async function mountNetworkV4(scope){
  const trackTask=n=>n&&['skill','entry'].includes(n.kind)?canonicalTaskId(n.progressId??n.id):null;
  function tracksLane(n){
    if(isStepGroup(n))return n.lane.id;
+   const family=stepFamily(n);if(family)return family.parent.lane.id;
    const grouped=projection?.stepGroups??stepGroups();
    return grouped?.byGroup.get(grouped.memberGroup.get(n.id))?.lane.id??null;
  }
@@ -768,11 +794,11 @@ export async function mountNetworkV4(scope){
    return trackTasks.get(id);
  }
  function groupStatus(n){
-   if(!trackSummaries.has(n))trackSummaries.set(n,trackGroupSummary(trackRecords,n.targets,trackRecordTime));
+   if(!trackSummaries.has(n))trackSummaries.set(n,trackGroupSummary(trackRecords,n.targets??n.members,trackRecordTime));
    return trackSummaries.get(n);
  }
- const trackNodeState=n=>isStepGroup(n)?groupStatus(n).state:taskStatus(trackTask(n));
- const isRecommended=n=>Boolean(recommendedTarget&&(isStepGroup(n)?n.targets.includes(recommendedTarget):trackTask(n)===recommendedTarget));
+ const trackNodeState=n=>isStepGroup(n)||stepFamily(n)?groupStatus(n).state:taskStatus(trackTask(n));
+ const isRecommended=n=>Boolean(recommendedTarget&&((isStepGroup(n)||stepFamily(n))?(n.targets??n.members.map(canonicalTaskId)).includes(recommendedTarget):trackTask(n)===recommendedTarget));
  function paintSpurs(layer,{stepMap,field,lens,bands}){
    layer.replaceChildren();
    if(!fullPreview||!stepMap||!bands.length||field)return;
@@ -834,24 +860,26 @@ export async function mountNetworkV4(scope){
    const stepMap=stepsOverview(), field=stepFieldScene(), zoomPreview=previewReady(), labelRects=[];
    const tracks=fullPreview&&mode==='steps',bands=stepMap?(field?.bands??stepOverviewBands(geometry,camera,frame,lens)):[];
    if(tracks&&selectedTrack)graph.dataset.stepTrackFocus=selectedTrack;else delete graph.dataset.stepTrackFocus;
-   if(field){graph.dataset.stepField=String(stepField.stage);graph.dataset.stepFieldZoom=String(stepField.z);}
-   else{delete graph.dataset.stepField;delete graph.dataset.stepFieldZoom;}
+   if(field){graph.dataset.stepField=String(stepField.stage);graph.dataset.stepFieldZoom=String(stepField.z);
+     if(stepField.familyId){graph.dataset.stepFieldFamily=stepField.familyId;graph.dataset.stepFieldFamilyZoom=String(stepField.familyZ);}else{delete graph.dataset.stepFieldFamily;delete graph.dataset.stepFieldFamilyZoom;}}
+   else{delete graph.dataset.stepField;delete graph.dataset.stepFieldZoom;delete graph.dataset.stepFieldFamily;delete graph.dataset.stepFieldFamilyZoom;}
    if(fullPreview)mapBack.disabled=!field&&!projection.local&&!stack.length;
    const middle={x:frame.width/2,y:frame.height/2};
    const trackedGroup=stepMap&&focusMotion?.returning?projection.stepGroups.memberGroup.get(focusMotion.trackId):null;
    const previewGroup=trackedGroup??(stepMap&&zoomPreview?(stepPreviewKey??nearStepGroup(stepPreviewAnchor??middle)):null);
    const previewEdges=field?field.groupIds.flatMap(id=>projection.stepGroups.byGroup.get(id)?.internal??[]):
      previewGroup?projection.stepGroups.byGroup.get(previewGroup)?.internal??[]:[];
-   const allDots=projection.nodes.flatMap(n=>{
+   const fieldFamilies=field?.familyIds.map(id=>familyById.get(id)?.node).filter(Boolean)??[];
+   const allDots=[...projection.nodes,...fieldFamilies].flatMap(n=>{
      if(!field&&stepMap&&projection.nextIds.has(n.id)&&projection.stepGroups.memberGroup.get(n.id)!==previewGroup)return [];
-     const world=geometry.positions.get(n.id);if(!world)return [];
+     const world=geometry.positions.get(n.id)??(field?field.positions.get(n.id):null);if(!world)return [];
      const fieldNode=Boolean(field&&n.kind!=='root'&&n.kind!=='navigation');
      const p=field?(fieldNode?field.positions.get(n.id):world):
        toScreen(lens?lens.forward(world,camera.z):world,camera,frame);
-     if(!p||fieldNode&&!inStepClip(p,field.clip,isStepGroup(n)?16:9))return [];
+     if(!p||fieldNode&&!inStepClip(p,field.clip,isStepGroup(n)?16:stepFamily(n)?12:9))return [];
      const tilt=lens?.marker&&n.stage?lens.marker(world.y,camera.z):1;
      const ghost=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)||!projection.local&&!stepMap&&n.kind!=='root'&&n.kind!=='theme';
-     const base=stepMap&&isStepGroup(n)?15:stepMap&&n.kind==='navigation'?9:n.id===visual?8:ghost?3.5:6;
+     const base=stepMap&&isStepGroup(n)?15:field&&stepFamily(n)?9:stepMap&&n.kind==='navigation'?9:n.id===visual?8:ghost?3.5:6;
      const r=(n.id===focusMotion?.trackId?focusMotion.radius+(base-focusMotion.radius)*focusMotion.progress:base)*tilt;
      return Number.isFinite(p.x)&&Number.isFinite(p.y)?[{...p,n,r,ghost}]:[];
    });
@@ -875,6 +903,13 @@ export async function mountNetworkV4(scope){
      if(cacheMetrics)cacheMetrics.font='600 11px system-ui';
      const w=Math.ceil(cacheMetrics?.measureText(copy).width??copy.length*7)+5;
      labelRects.push({...header,x:header.x-1,w:Math.min(header.w,w)});
+   }
+   if(field)for(const [id,rect] of field.boxes){
+     // Clip pocket frames to their own band, even during local pan.
+     const x=Math.max(rect.x,field.clip.x),y=Math.max(rect.y,field.clip.y),
+       w=Math.min(rect.x+rect.w,field.clip.x+field.clip.w)-x,
+       h=Math.min(rect.y+rect.h,field.clip.y+field.clip.h)-y;
+     if(w>0&&h>0)sv(svgStage,'rect',{x,y,width:w,height:h,rx:6,class:'step-family-pocket','data-step-family-pocket':id,'data-family-expanded':String(stepField.familyId===id)});
    }
    paintSpurs(spurs,{stepMap,field,lens,bands});
    paintBranchTools(allDots);
@@ -906,7 +941,7 @@ export async function mountNetworkV4(scope){
        if(isCross)visibleCross=true;
      }
      const shift=edge.originals?laneEdgeOffset(edge,a,b):{x:0,y:0};
-     const trackEdge=tracks&&(isStepGroup(a.n)||trackTask(a.n))&&(isStepGroup(b.n)||trackTask(b.n));
+     const trackEdge=tracks&&(isStepGroup(a.n)||trackTask(a.n)||stepFamily(a.n))&&(isStepGroup(b.n)||trackTask(b.n)||stepFamily(b.n));
      const faded=trackEdge&&selectedTrack&&![tracksLane(a.n),tracksLane(b.n)].includes(selectedTrack);
      const dash=trackEdge&&edge.originals?edge.originals.every(isCrossEdge):isCross;
      const arrow=trackEdge?trackDirection(edge):null;
@@ -951,17 +986,18 @@ export async function mountNetworkV4(scope){
      const buttons=opticalZoomState(camera,initialFit());
      zoomOutButton.disabled=!field&&!buttons.canOut;zoomInButton.disabled=field?!canGrowStepField(stepField):!buttons.canIn;
    }
-   pilotHint.hidden=!interaction.compare||!projection.pilotRows?.length||Boolean(geometry.pilotGrid);
+   pilotHint.hidden=!interaction.compare||!projection.pilotRows?.length||Boolean(geometry.pilotGrid&&!geometry.pilotGrid.scrollable);
    const snapshot=tracks&&trackLegacySnapshot?trackLegacySnapshot:progressSnapshot();
    const themeOrder=new Map(overview.nodes.filter(n=>n.kind==='theme').sort((a,b)=>(a.order??0)-(b.order??0)||a.id.localeCompare(b.id)).map((n,i)=>[n.id,themePalette[i%themePalette.length]]));
    const color=n=>{
      if(n.kind==='root')return '#e1f5ff';
+     if(stepFamily(n))return stagePalette[stepFamily(n).parent.stage-1];
      if(n.kind==='group')return '#e5bdff';
      if(mode==='steps'&&stagePalette[n.stage-1])return stagePalette[n.stage-1];
      const ids=n.kind==='theme'?[n.id]:n.themeIds??[];
      return ids.length===1?themeOrder.get(ids[0])??'#b7c8d9':'#b7c8d9';
    };
-   const priority=n=>n.id===visual?5:n.id===active?4:field&&isStepGroup(n)?3:n.id===nearby?3:n.kind==='theme'?2:projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)?0:1;
+   const priority=n=>n.id===visual?5:n.id===active?4:field&&isStepGroup(n)?3:field&&stepFamily(n)?2:n.id===nearby?3:n.kind==='theme'?2:projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)?0:1;
    visible.sort((a,b)=>priority(b.n)-priority(a.n)||(zoomPreview||adaptive?dist(a,middle)-dist(b,middle):0));
    const rows=[];
    const home=themeOverview()?initialFit():null;
@@ -972,13 +1008,14 @@ export async function mountNetworkV4(scope){
      const pocket=reserved?.get(n.id);
      if(pocket)labelRects.push(pocket);
      const compact=stepMap&&!ghost;
-     const fieldGroup=field&&isStepGroup(n);
+     const family=tracks?stepFamily(n):null;
+     const fieldGroup=field&&(isStepGroup(n)||family);
      const dock=fieldGroup&&stepGroupCaptionDock(p,field.clip,field.cellWidth);
      const groupLabel=dock&&labelAt(n,{...p,x:dock.x},labelRects,visible,{clip:field.clip,width:dock.width});
      const gridMetrics=geometry.pilotGrid?.labels.get(n.id);
      const gridBox=gridMetrics&&onscreen.has(n.id)?chooseAboveLabelBox(p,gridMetrics.w,gridMetrics.h,frame,labelRects,visible,{radius:p.r}):null;
      if(gridBox)labelRects.push(gridBox);
-     const trackGroup=tracks&&isStepGroup(n);
+     const trackGroup=tracks&&(isStepGroup(n)||family);
       const overviewLabel=trackGroup&&stepMap&&!field&&onscreen.has(n.id)?trackOverviewLabel(n,p,bands,labelRects,visible):null;
       const labels=gridMetrics?gridBox?{...gridBox,lines:gridMetrics.lines,lineHeight:gridMetrics.lineHeight}:null:
         fieldGroup?groupLabel:compact?overviewLabel:pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview,clip:field?.clip}):null);
@@ -992,7 +1029,7 @@ export async function mountNetworkV4(scope){
       const recommendationCopy=recommended?['Empfohlener nächster Schritt'+(trackGroup?' in dieser Gruppe':''),'建议的下一步'+(trackGroup?'在此分组':'')]:[];
      const ownedCount=mode==='themes'&&n.kind==='theme'?owned(n.id).length:null;
      const accessible=[...pilotName(n),...(ownedCount==null?[]:[ownedCount+' Unterthemen',ownedCount+' 个子主题']),
-       ...(n.kind==='group'?[n.members.length+' Kursinhalte',n.members.length+' 项课程内容']:[]),
+       ...(family?stepCountLabel(n.members.length,summary?.total??n.members.length):n.kind==='group'?[n.members.length+' Kursinhalte',n.members.length+' 项课程内容']:[]),
        ...(isStepGroup(n)?[stages[n.stage-1].join(' · '),...stepCountLabel(n.members.length,n.targets.length)]:[])].join(' · ');
      const result=n.progressId?statusLabel[progressState(snapshot,n.progressId)]:null;
      // Aim for a 44px active target when the scene is actually separated.
@@ -1013,6 +1050,7 @@ export async function mountNetworkV4(scope){
          ...(n.kind==='group'?{'data-v5-group-node':n.key}:{}),...(n.pilotId?{'data-pilot-id':n.pilotId}:{}),
          ...(isStepGroup(n)?{'data-step-group-node':n.id,'data-step-member-count':n.members.length,'data-step-target-count':n.targets.length,'data-step-lane':n.lane.id}:{}),
          ...(ownedCount==null?{}:{'data-v4-owned-count':ownedCount}),
+         ...(family?{'data-step-family':n.key,'data-step-family-parent':family.parent.id,'data-step-family-count':n.members.length}:{}),
          ...(square?{'data-v2-pilot-hit':'44'}:{}),...(canPreview&&labels?{'data-v4-zoom-label':''}:{}),...(lookAhead?{'data-v4-next-layer':n.kind}:{}),
          ...(labels?.side?{'data-v4-label-side':labels.side}:{}),
          ...(projection.packageView?.matchingIds.has(n.id)?{'data-v4-in-subtopic':''}:{})}});
@@ -1041,12 +1079,23 @@ export async function mountNetworkV4(scope){
           'stroke-dasharray':summary.learned/summary.total*100+' 100',transform:'rotate(-90 '+p.x+' '+p.y+')',class:'step-track-ring','aria-hidden':'true'},'']);
       }
       if(recommended)extras.push(['circle',{cx:p.x,cy:p.y,r:r+5,class:'step-track-next','aria-hidden':'true'},'']);
+      if(field&&stepFamily(n)){
+        extras.push(['text',{x:p.x,y:p.y+3.3,class:'step-group-count step-family-count','text-anchor':'middle'},String(n.members.length)]);
+      }
       if(stepMap&&isStepGroup(n)){
         extras.push(['text',{x:p.x,y:p.y+(summary?9:4),class:summary?'step-group-count step-track-count':'step-group-count','text-anchor':'middle'},
           summary?summary.learned+'/'+summary.total:String(n.targets.length)]);
         if(summary)extras.push(['path',{d:stepTrackIcons[n.lane.id],class:'step-track-icon','aria-hidden':'true',
           transform:'translate('+(p.x-4.8)+' '+(p.y-11)+') scale(.5)'},'']);
       }
+     if(fullPreview&&mode==='steps'&&projection.pilotView?.grouped&&stepFamily(n)){
+       const total=n.members.length,cols=Math.min(total,8),rowGap=5;
+       n.members.forEach((_,i)=>{
+         const row=Math.floor(i/cols),len=Math.min(cols,total-row*cols);
+         extras.push(['circle',{cx:p.x+((i%cols)-(len-1)/2)*5,cy:p.y+12+row*rowGap,r:1.8,
+           class:'step-family-mini','aria-hidden':'true'},'']);
+       });
+     }
      if(stepMap&&n.kind==='root')extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'A1']);
      if(stepMap&&n.kind==='navigation'){
        extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'Zugpilot']);
@@ -1098,7 +1147,7 @@ export async function mountNetworkV4(scope){
 
  function canStepField(){return fullPreview&&stepsOverview()&&projection?.stepOverview&&stepFieldAvailable(frame);}
  function stepFieldScene(){
-   return canStepField()&&stepField?layoutStepField(geometry,projection.stepGroups,stepField,frame):null;
+   return canStepField()&&stepField?layoutStepField(geometry,projection.stepGroups,stepField,frame,stepFamilies()):null;
  }
  function stepFieldHit(p){
    if(!canStepField()||!geometry||!camera)return null;
@@ -1454,6 +1503,15 @@ export async function mountNetworkV4(scope){
    if(projection.stepGroup)graph.dataset.stepGroup=projection.stepGroup.id;else delete graph.dataset.stepGroup;
    if(projection.packageView)graph.dataset.packageSubtopic=projection.packageView.from.id;
    else delete graph.dataset.packageSubtopic;
+   familyOrientation.replaceChildren();familyOrientation.hidden=true;
+   if(fullPreview&&mode==='steps'&&projection.pilotView?.group){
+     familyOrientation.hidden=false;
+     familyOrientation.setAttribute('aria-label','Fachgruppen · 学习分组');
+     for(const g of projection.pilotView.groups){
+       button(familyOrientation,title(g),()=>focusNode(g.id,{keyboard:true}),{'data-step-family-orientation':g.key,
+         'aria-pressed':String(g.key===pilotGroupKey)});
+     }
+   }
    if(projection.pilotView){graph.dataset.pilotBranch=projection.pilotView.key;graph.dataset.pilotGroup=projection.pilotView.group?.key??'';graph.dataset.pilotPage=String(projection.pilotView.page);}
    else{delete graph.dataset.pilotBranch;delete graph.dataset.pilotGroup;delete graph.dataset.pilotPage;}
    if(projection.activeGroup)graph.dataset.v5Group=projection.activeGroup.id;
@@ -1804,6 +1862,15 @@ export async function mountNetworkV4(scope){
    const currentRoot=rootFor();
    if(id===currentRoot){reset();if(reveal)focusPaintedNode({reveal});return;}
    const last=prior??(camera&&focusId?capture():null);
+   const fieldFamily=stepFieldScene()&&stepFamily(sceneNode(id));
+   if(fieldFamily&&permit(fieldFamily.node)){
+     nextFrame();
+     if(last?.mode===mode)stack=[...stack,last].slice(-24);
+     stepGroupKey=fieldFamily.parent.id;pilotGroupKey=fieldFamily.node.key;pilotPage=0;level=2;
+     wholeBranch=false;clearEdge();camera=null;update({reset:true});save();
+     if(keyboard||reveal)focusPaintedNode({reveal});
+     return true;
+   }
    const scoped=projection?.pilotView?.groups.find(n=>n.id===id);
    if(scoped&&permit(scoped)){
      if(scoped.key===pilotGroupKey)return true;
@@ -1918,7 +1985,9 @@ export async function mountNetworkV4(scope){
    stopFocusMotion();
    const field=stepFieldScene(), stage=field?stepField.stage:allowHit?stepFieldHit(point):null;
    if(stage&&(field||factor>1)){
-     stepField=evolveStepField(geometry,projection.stepGroups,stage,stepField,factor,point,point,frame);
+     const family=field&&allowHit&&interaction.variant==='b'&&stepFamily(sceneNode(hitAt(point)));
+     stepField=family?evolveStepFamily(geometry,projection.stepGroups,stepField,family.node.id,factor,point,point,frame,stepFamilies()):
+       evolveStepField(geometry,projection.stepGroups,stage,stepField,factor,point,point,frame,stepFamilies());
      paint();save();return;
    }
    if(stepsOverview()){stepPreviewAnchor=point;stepPreviewKey=null;}
@@ -1931,7 +2000,7 @@ export async function mountNetworkV4(scope){
  const hitAt=p=>hitNetworkTarget(drawn,p);
  function pinchContext(point){
    const hit=hitAt(point),labelled=Boolean(drawn.get(hit)?.label),local=projection?.local;
-   if(stepsOverview()&&hit&&isStepGroup(sceneNode(hit)))return {hit,mode,local,previewReady:previewReady(),labelled:false,lookAhead:true};
+   if(stepsOverview()&&hit&&(isStepGroup(sceneNode(hit))||stepFamily(sceneNode(hit))))return {hit,mode,local,previewReady:previewReady(),labelled:false,lookAhead:true};
    const thematicGhost=Boolean(mode==='themes'&&hit&&(projection?.nextIds.has(hit)||projection?.groupedEntries.has(hit)||
      !local&&index.get(hit)?.kind==='subtopic'));
    const lookAhead=thematicGhost||projection?.nextIds.has(hit)||Boolean(mode==='themes'&&local&&hit&&hit!==visualFocus()&&!labelled);
@@ -1958,7 +2027,10 @@ export async function mountNetworkV4(scope){
      if(interaction.compare&&gesture.pinch){gesture.cancelled=true;return;}
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
      const stage=stepFieldHit(center),fieldStart=stepFieldScene()?{...stepField}:null;
-     Object.assign(gesture,{pinch:true,target:pinchContext(center),variant:interaction.variant,
+     const target=pinchContext(center);
+     const familyTarget=interaction.variant==='b'&&fieldStart&&stepFamily(sceneNode(target.hit))?target.hit:null;
+     const opticalFamily=familyTarget??(interaction.variant==='b'&&fieldStart?.familyId&&stage===fieldStart.stage?fieldStart.familyId:null);
+     Object.assign(gesture,{pinch:true,target,opticalFamily,variant:interaction.variant,
        branchFit:stack.length&&(projection.local||fullPreview&&mode==='steps'&&level>1)?initialFit().z:null,
        fieldScoped:Boolean(stage||fieldStart),stage,fieldStart,fieldOrigin:center,initial:distance,distance,center,ratio:1});
    }
@@ -1972,8 +2044,10 @@ export async function mountNetworkV4(scope){
      const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
      if(gesture.fieldScoped){
        const ratio=distance/gesture.initial;
-       if(gesture.stage===gesture.fieldStart?.stage||gesture.stage&&ratio>=1.025){
-         stepField=evolveStepField(geometry,projection.stepGroups,gesture.stage,gesture.fieldStart,ratio,gesture.fieldOrigin,center,frame);
+       if(gesture.opticalFamily){
+         stepField=evolveStepFamily(geometry,projection.stepGroups,gesture.fieldStart,gesture.opticalFamily,ratio,gesture.fieldOrigin,center,frame,stepFamilies());
+       }else if(gesture.stage===gesture.fieldStart?.stage||gesture.stage&&ratio>=1.025){
+         stepField=evolveStepField(geometry,projection.stepGroups,gesture.stage,gesture.fieldStart,ratio,gesture.fieldOrigin,center,frame,stepFamilies());
        }else stepField=gesture.fieldStart;
        if(gesture.fieldStart&&!stepField)gesture.collapsedField=true;
        Object.assign(gesture,{center,distance,ratio,moved:true});paint();return;
@@ -2262,12 +2336,12 @@ export async function mountNetworkV4(scope){
    if(allowed())return false;
    stopFocusMotion();cancelAnimationFrame(raf);raf=0;
    ++frameToken;++searchToken;++uiTicket;loadAbort.abort();activePointers.clear();gesture=null;stepField=null;
-   delete graph.dataset.stepField;delete graph.dataset.stepFieldZoom;
+   delete graph.dataset.stepField;delete graph.dataset.stepFieldZoom;delete graph.dataset.stepFieldFamily;delete graph.dataset.stepFieldFamilyZoom;
    delete graph.dataset.stepTrackFocus;graph.removeAttribute('data-step-track-overview');
    if(trackControls)trackControls.hidden=true;
    delete graph.dataset.pilotBranch;delete graph.dataset.pilotGroup;delete graph.dataset.pilotPage;
    branchTools.hidden=true;trail.hidden=true;svg.replaceChildren();svgLayers=null;stepLegend.hidden=true;
-   filterNote.hidden=true;pilotHint.hidden=true;listCache.clear();currentList=null;
+   filterNote.hidden=true;pilotHint.hidden=true;familyOrientation.hidden=true;familyOrientation.replaceChildren();listCache.clear();currentList=null;
    quick.hidden=true;note.hidden=true;edgeNote.hidden=true;list.hidden=true;restoreNotice.hidden=true;directory.open=false;
    for(const panel of [trail,detail,quick,results,searchStatus,note,edgeNote,list,loadStatus,counts,status,
                         verbRows,verbStatus,group,picker,sequenceStatus,restoreNotice])panel.replaceChildren();
@@ -2292,7 +2366,7 @@ export async function mountNetworkV4(scope){
    document.addEventListener('fullscreenchange',syncFrame);
    if(typeof ResizeObserver==='function'){
      const pilotFrameObserver=new ResizeObserver(syncFrame);
-     for(const item of [toolbar,trail,document.querySelector('[data-course-nav]')])if(item)pilotFrameObserver.observe(item);
+     for(const item of [toolbar,trail,familyOrientation,document.querySelector('[data-course-nav]')])if(item)pilotFrameObserver.observe(item);
    }
  }
  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{

@@ -10,7 +10,9 @@ const validStage=n=>Number.isInteger(n)&&n>=1&&n<=5;
 export function cleanStepField(value){
  if(!validStage(value?.stage)||!Number.isFinite(value.z)||value.z<MIN||value.z>MAX||
     ![value.panX,value.panY].every(p=>Number.isFinite(p)&&p>=0&&p<=1))return null;
- return {stage:value.stage,z:value.z,panX:value.panX,panY:value.panY};
+ const family=typeof value.familyId==='string'&&/^pilot-group:(?:lesen|steps:sgrp:[1-5]:(?:words|grammar|listening|reading|response)):(?:[a-z0-9:-]{1,60})$/.test(value.familyId)&&
+   Number.isFinite(value.familyZ)&&value.familyZ>1&&value.familyZ<=MAX;
+ return {stage:value.stage,z:value.z,panX:value.panX,panY:value.panY,...(family?{familyId:value.familyId,familyZ:value.familyZ}:{})};
 }
 export function stepFieldAvailable(frame){
  // A very short canvas (orientation, keyboard, embedded window) should
@@ -37,7 +39,7 @@ export function stepGroupCaptionDock(p,clip,cellWidth){
 }
 
 
-export function layoutStepField(base,grouped,state,frame){
+export function layoutStepField(base,grouped,state,frame,families=null){
  if(!state||!stepFieldAvailable(frame)||base?.bands?.length!==5)return null;
  const t=clamp(Math.log(state.z)/Math.log(EXPAND),0,1),{width,height}=frame;
  const gap=between(7,FIELD_GAP,t);
@@ -66,42 +68,69 @@ export function layoutStepField(base,grouped,state,frame){
  const contentWidth=clip.w*widthScale,cellWidth=contentWidth/columns;
  const pitch=between(12,26,(spread-1)/(MAX/EXPAND-1));
  const memberCols=Math.max(1,Math.floor((cellWidth-22)/pitch));
- const content=new Map();
+ const content=new Map(), familyBoxes=new Map(), familyIds=[];
  let contentHeight=0;
  for(let i=0;i<groups.length;i+=columns){
    const row=groups.slice(i,i+columns);
-   const maxRows=Math.max(1,...row.map(g=>Math.ceil(g.rows.length/memberCols)));
+   let rowHeight=0;
    for(const [column,g] of row.entries()){
      const x=cellWidth*(column+.5)+(columns-row.length)*cellWidth/2;
      const y=contentHeight+GROUP_Y;
      content.set(g.id,{x,y});
-     g.rows.forEach(({node},j)=>{
-       const rowIndex=Math.floor(j/memberCols),len=Math.min(memberCols,g.rows.length-rowIndex*memberCols);
-       content.set(node.id,{x:x+((j%memberCols)-(len-1)/2)*pitch,y:y+27+rowIndex*pitch});
-     });
+     const branch=families?.get(g.id);
+     const parts=branch?.groups??[];
+     const placeMembers=(members,start,pad=0,dotPitch=pitch)=>{
+       const count=Math.max(1,Math.floor((cellWidth-22-pad)/dotPitch));
+       members.forEach((id,j)=>{
+         const rowIndex=Math.floor(j/count),len=Math.min(count,members.length-rowIndex*count);
+         content.set(id,{x:x+((j%count)-(len-1)/2)*dotPitch,y:start+rowIndex*dotPitch});
+       });
+       return Math.max(1,Math.ceil(members.length/count))*dotPitch;
+     };
+     if(parts.length){
+       // The competency stays fixed above independently labelled family
+       // pockets. The underlying canonical preview nodes occur exactly once.
+       let next=y+25;
+       for(const part of parts){
+         const zoom=state.familyId===part.id?state.familyZ??1:1;
+         const extra=(zoom-1)*12, markerY=next+47;
+         const localPitch=pitch*zoom;
+         content.set(part.id,{x,y:markerY});
+         familyIds.push(part.id);
+         const h=placeMembers(part.members,markerY+21+extra,12,localPitch);
+         const rectHeight=47+21+extra+h+8;
+         familyBoxes.set(part.id,{x:x-cellWidth/2+5,y:next,w:cellWidth-10,h:rectHeight,parentId:g.id});
+         next+=rectHeight+7;
+       }
+       rowHeight=Math.max(rowHeight,next-contentHeight);
+     }else{
+       const h=placeMembers(g.members,y+27);
+       rowHeight=Math.max(rowHeight,GROUP_Y+36+h-pitch);
+     }
    }
-   contentHeight+=GROUP_Y+36+(maxRows-1)*pitch;
+   contentHeight+=rowHeight;
  }
  const overflowX=Math.max(0,contentWidth-clip.w),overflowY=Math.max(0,contentHeight-clip.h);
  const positions=new Map([...content].map(([id,p])=>[id,{
    x:clip.x+p.x-state.panX*overflowX,
    y:clip.y+p.y-state.panY*overflowY,
  }]));
- return {bands,clip,positions,overflowX,overflowY,contentWidth,contentHeight,cellWidth,groupIds:groups.map(g=>g.id)};
+ const boxes=new Map([...familyBoxes].map(([id,r])=>[id,{...r,x:clip.x+r.x-state.panX*overflowX,y:clip.y+r.y-state.panY*overflowY}]));
+ return {bands,clip,positions,overflowX,overflowY,contentWidth,contentHeight,cellWidth,groupIds:groups.map(g=>g.id),familyIds,boxes};
 }
 
 // Use the gesture's original scale, not a chain of clamped in/out events.
 // A two-finger translation therefore cannot leave a trace of incidental
 // expansion from the individual pointermove events.
-export function evolveStepField(base,grouped,stage,start,ratio,before,after,frame){
+export function evolveStepField(base,grouped,stage,start,ratio,before,after,frame,families=null){
  if(!validStage(stage)||!stepFieldAvailable(frame)||!Number.isFinite(ratio)||ratio<=0)return null;
  const prior=start?.stage===stage?start:null;
  const z=clamp((prior?.z??1)*ratio,1,MAX);
  if(z<MIN)return null;
- const next={stage,z,panX:prior?.panX??.5,panY:prior?.panY??0};
- const to=layoutStepField(base,grouped,next,frame);
+ const next={stage,z,panX:prior?.panX??.5,panY:prior?.panY??0,...(prior?.familyId?{familyId:prior.familyId,familyZ:prior.familyZ}:{})};
+ const to=layoutStepField(base,grouped,next,frame,families);
  if(!prior||!to)return next;
- const from=layoutStepField(base,grouped,prior,frame);
+ const from=layoutStepField(base,grouped,prior,frame,families);
  if(!from)return next;
  // Keep the same local content location under the midpoint when possible.
  // Pan is normalized so a viewport resize can safely reflow these bounds.
@@ -118,4 +147,24 @@ export function panStepField(state,layout,dx,dy){
  return {...state,
    panX:layout.overflowX?clamp(state.panX-dx/layout.overflowX,0,1):state.panX,
    panY:layout.overflowY?clamp(state.panY-dy/layout.overflowY,0,1):state.panY};
+}
+
+// B remains optical: it changes only spacing of the selected pocket, never
+// the semantic branch, route, stage, or the other families' own sizes.
+export function evolveStepFamily(base,grouped,start,id,ratio,before,after,frame,families){
+ if(!start||!id||!Number.isFinite(ratio)||ratio<=0)return start;
+ const family=[...families?.values()??[]].find(b=>b.parent.stage===start.stage&&b.groups.some(g=>g.id===id));
+ if(!family)return start;
+ const scale=clamp((start.familyId===id?start.familyZ:1)*ratio,1,MAX);
+ const {familyId,familyZ,...prior}=start;
+ const next={...prior,...(scale>1.025?{familyId:id,familyZ:scale}:{})};
+ const from=layoutStepField(base,grouped,start,frame,families),to=layoutStepField(base,grouped,next,frame,families);
+ const a=from?.positions.get(id),b=to?.positions.get(id);
+ if(a&&b){
+   // Retain the selected dot under the hand's midpoint while expanding
+   // its own pocket; siblings keep their size and remain reachable.
+   if(to.overflowX)next.panX=clamp(start.panX+(b.x-a.x+before.x-after.x)/to.overflowX,0,1);
+   if(to.overflowY)next.panY=clamp(start.panY+(b.y-a.y+before.y-after.y)/to.overflowY,0,1);
+ }
+ return next;
 }

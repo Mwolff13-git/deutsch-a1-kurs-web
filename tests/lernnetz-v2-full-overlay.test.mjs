@@ -120,3 +120,14 @@ test('all 25 shallow Q relations resolve fresh exact evidence, never stale/block
  assert.equal(refreshFullEdge(localEdge,full),null);
  assert.equal(refreshFullEdge(localEdge,full,{local:true}),localEdge);
 });
+
+
+test('active full-map bottom navigation retains current mode and opt-in without altering ordinary entry',()=>{
+ const full='https://example.test/kurs/faehigkeiten-baum.html?netz-v4=all&netz-gruppen=v2-voll&netz-gesten=b&private=ignored';
+ const link=new URL(networkReturnHref('./faehigkeiten-baum.html',full));
+ assert.equal(link.search,'?netz-v4=all&netz-gruppen=v2-voll&netz-gesten=b');
+ assert.equal(new URL(networkReturnHref('./faehigkeiten-baum.html',full.replace('=b','=a'))).searchParams.get('netz-gesten'),'a');
+ assert.equal(networkReturnHref('./faehigkeiten-baum.html','https://example.test/kurs/#start'),'./faehigkeiten-baum.html');
+ assert.equal(networkReturnHref('./faehigkeiten-baum.html',full.replace('v2-voll','v2')),'./faehigkeiten-baum.html');
+ assert.equal(networkReturnHref('https://elsewhere.test/faehigkeiten-baum.html',full),'https://elsewhere.test/faehigkeiten-baum.html');
+});

@@ -646,3 +646,46 @@ svg:active{cursor:grabbing}
    display:block;color:var(--muted);font-size:.76rem;line-height:1.1
  }
 }
+
+/* Full learner preview: stage frames keep their own colours. Rails provide
+   orientation only; they are not graph connections or prerequisites. */
+#graph[data-step-track-overview]>svg{min-height:29.5rem}
+#graph[data-network-v4] .v4-step-track-hit{stroke:transparent;stroke-width:20;cursor:pointer}
+#graph[data-network-v4] .v4-step-track-line{stroke:#546571;stroke-width:1.2;opacity:.33;pointer-events:none}
+#graph[data-network-v4] .v4-step-track-line[data-active=true]{stroke:#8cdcff;stroke-width:2.1;opacity:.88}
+#graph[data-network-v4] .step-track-caption{font-size:10px;letter-spacing:-.18px;stroke-width:2;pointer-events:none}
+#graph[data-network-v4] .step-track-caption.v4-zh{font-size:10px;font-weight:500}
+#graph[data-network-v4] .step-track-count{font-size:10px;stroke-width:1;paint-order:stroke;stroke:#151d25}
+#graph[data-network-v4] .step-track-icon{fill:none;stroke:#e9f0f5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#graph[data-network-v4] :is(.step-track-ring-base,.step-track-ring,.step-track-next){fill:none;pointer-events:none}
+#graph[data-network-v4] .step-track-ring-base{stroke:var(--step-progress);stroke-width:1.35;opacity:.55}
+#graph[data-network-v4] .step-track-ring{stroke:#66e7aa;stroke-width:2.5;stroke-linecap:round}
+#graph[data-network-v4] .step-track-next{stroke:#bfe7ff;stroke-width:1.75;stroke-dasharray:4 3}
+#graph[data-network-v4] :is([data-step-track-state=fresh],[data-step-edge-state=fresh],[data-step-track-legend=fresh]){--step-progress:#a4adb6}
+#graph[data-network-v4] :is([data-step-track-state=active],[data-step-edge-state=active],[data-step-track-legend=active]){--step-progress:#ffcf65}
+#graph[data-network-v4] :is([data-step-track-state=learned],[data-step-edge-state=learned],[data-step-track-legend=learned]){--step-progress:#66e7aa}
+#graph[data-network-v4] [data-step-track-state]:not([data-step-group-node]) .v4-dot{fill:var(--step-progress)}
+#graph[data-network-v4] :is([data-step-track-dim=true],[data-step-edge-focus=dim]){opacity:.37}
+#graph[data-network-v4] [data-step-track-dim=true]:is(:focus,:hover,[data-step-recommended]){opacity:1}
+#graph[data-network-v4] .step-track-step-symbol{font:700 11px system-ui;fill:var(--step-progress);pointer-events:none;paint-order:stroke;stroke:#151b21;stroke-width:2.5}
+#graph[data-network-v4] .v4-edge[data-step-edge-state]{stroke:var(--step-progress)}
+#graph[data-network-v4] .v4-edge[data-step-edge-focus=idle]:not(.v4-hot-edge){opacity:.34}
+#graph[data-network-v4] .v4-edge[data-step-edge-focus=dim]:not(.v4-hot-edge){opacity:.15}
+#graph[data-network-v4] .v4-edge[data-step-edge-focus=focus]{opacity:.86;stroke-width:1.9}
+#graph[data-network-v4] .step-track-controls:not([hidden]){display:flex;flex-wrap:wrap;align-items:stretch;gap:.3rem;padding:.35rem .5rem}
+#graph[data-network-v4] .step-track-controls button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .5rem;font-size:.75rem;text-align:start}
+#graph[data-network-v4] .step-track-controls button .zh{display:inline}
+#graph[data-network-v4] .step-track-controls button svg{width:17px;height:17px;flex:none;touch-action:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#graph[data-network-v4] .step-track-controls [aria-pressed=true]{outline:1px solid #8cdcff;border-color:#8cdcff}
+#graph[data-network-v4] [data-step-track-legend]{color:var(--step-progress)}
+#graph[data-network-v4] .v4-step-track-progress{stroke:var(--step-progress);stroke-width:2;opacity:.7;pointer-events:none}
+#graph[data-network-v4] .v4-step-track-progress[data-step-track-dim=true]{opacity:.3}
+
+/* Fachliche Taschen in der aktiven Lernstufe, nicht neue Lernziele. */
+#graph[data-network-v4] .step-family-pocket{fill:#1b2531;fill-opacity:.62;stroke:#62758a;stroke-opacity:.65;stroke-width:1;pointer-events:none}
+#graph[data-network-v4] .step-family-orientation:not([hidden]){display:flex;gap:.35rem;overflow-x:auto;padding:.25rem .45rem;scrollbar-width:thin}
+#graph[data-network-v4] .step-family-orientation button{flex:0 0 auto;min-height:44px;min-width:44px;font-size:.75rem;max-width:12rem;padding:.25rem .45rem;opacity:.67}
+#graph[data-network-v4] .step-family-orientation button[aria-pressed=true]{opacity:1;border-color:#8cdcff;outline:1px solid #8cdcff}
+#graph[data-network-v4] .step-family-pocket[data-family-expanded=true]{stroke:#8cdcff;stroke-width:2}
+#graph[data-network-v4] .step-family-mini{fill:var(--v4-color);opacity:.72;pointer-events:none}
+#graph[data-network-v4] .step-family-count{font-size:9px;stroke-width:1;pointer-events:none}

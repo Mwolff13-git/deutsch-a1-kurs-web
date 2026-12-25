@@ -46,6 +46,10 @@ export function mountCourseNavigation(nav,{base=nav.dataset.courseBase}={}){
     a.dataset.courseLink=id;
     const href=base==='.'&&path.startsWith('#') ? path : (base==='.'?'./':base)+path;
     a.href=id==='lernnetz'?networkReturnHref(href):href;
+    if(id==='lernnetz')a.addEventListener('click',()=>{
+      // A/B can change with history.replaceState after the navigation is mounted.
+      a.href=networkReturnHref(href);
+    });
     a.append(courseIcon(id),caption(de,'de'),caption(zh,'zh-Hans'));
     nav.append(a);
   }
