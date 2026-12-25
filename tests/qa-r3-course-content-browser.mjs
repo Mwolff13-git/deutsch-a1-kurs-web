@@ -34,7 +34,9 @@ try{
   page.setDefaultTimeout(20000);
   try{
    const open=async(set,eid)=>{
-    await page.goto(home+'#ueben/'+set+'/'+eid);
+    const authored=await data(set);
+    assert.ok(['ueben','lernweg'].includes(authored.area)&&authored.entries.some(e=>e.id===eid),set+'/'+eid);
+    await page.goto(home+'#'+authored.area+'/'+set+'/'+eid);
     const view=page.locator('[data-course-set="'+set+'"][data-course-entry="'+eid+'"]');
     await view.waitFor();return view;
    };

@@ -90,8 +90,18 @@ jobs:
           cd "$RUNNER_TEMP/verbs"
           node --test $(find tests -maxdepth 1 -name '*.test.js' ! -name '*browser*' ! -name 'neon-nav-focus*')
       - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
-      - run: CHROMIUM=$(command -v google-chrome) VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs" node tests/qa-20261226-verbs-browser.mjs
-      - run: CHROMIUM=$(command -v google-chrome) VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs" node tests/qa-r1-verben-interleave-browser.mjs
-      - run: CHROMIUM=$(command -v google-chrome) VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs" node tests/qa-r2-verben-browser.mjs
-      - run: CHROMIUM=$(command -v google-chrome) VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs" node tests/qa-r3-grammar-browser.mjs
-      - run: CHROMIUM=$(command -v google-chrome) VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs" node tests/qa-r3-verben-browser.mjs
+      - name: Native Verben-Prüfungen einzeln ausführen
+        shell: bash
+        run: |
+          set +e
+          export CHROMIUM=$(command -v google-chrome)
+          export VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs"
+          status=0
+          for script in qa-20261226-verbs-browser.mjs qa-r1-verben-interleave-browser.mjs qa-r2-verben-browser.mjs qa-r3-grammar-browser.mjs qa-r3-verben-browser.mjs; do
+            echo "== CASE: $script =="
+            timeout 420s node "tests/$script"
+            rc=$?
+            echo "== RESULT: $script exit=$rc =="
+            if (( rc != 0 )); then status=1; fi
+          done
+          exit "$status"

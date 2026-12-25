@@ -118,9 +118,22 @@ try {
    await assertTip(heard.choices[heard.correct].de,'stehst');
    // The authored bilingual instructional explanation remains visible when
    // optional translations are switched off; all exact tips remain usable.
-   await q('#showZh').uncheck();assert.ok((await result.innerText()).includes(heard.explain.zh));
+   // The standalone translation control is in the real settings disclosure;
+   // the course presents the same control directly in its toolbar.
+   const setTranslations=async enabled=>{
+    const settings=q('#gv-settings'),summary=settings.locator(':scope > summary'),control=q('#showZh');
+    if(!embedded&&await settings.getAttribute('open')===null)await summary.tap();
+    await control.waitFor({state:'visible'});
+    if(enabled)await control.check();else await control.uncheck();
+    assert.equal(await control.isChecked(),enabled);
+    if(!embedded){
+     if(await settings.getAttribute('open')!==null)await summary.tap();
+     assert.equal(await settings.getAttribute('open'),null);
+    }
+   };
+   await setTranslations(false);assert.ok((await result.innerText()).includes(heard.explain.zh));
    await assertTip(heard.explain.de,'auf');
-   await q('#showZh').check();
+   await setTranslations(true);
    assert.equal(await q('button button').count(),0);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'viewport overflow');
    assert.deepEqual(errors,[]);
