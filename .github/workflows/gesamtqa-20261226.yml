@@ -1,0 +1,48 @@
+name: Gesamtwebsite Terra Prüfung 2026-12-26
+on:
+  push:
+    branches: ['dot/gesamtqa-20261226']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: course
+            scripts: 'study-browser.test.js study-browser-r4-stimuli.mjs study-browser-r4-audio.mjs study-browser-clock-practice.mjs'
+          - group: graph
+            scripts: 'study-browser-v4.mjs study-browser-step-expansion.mjs study-browser-v2-navigation.mjs study-browser-v2-full-branches.mjs'
+          - group: accessibility-routes
+            scripts: 'study-browser-v2-keyboard-list.mjs study-browser-v2-search-acceptance.mjs study-browser-v2-alias-progress.mjs study-browser-full-abilities.mjs'
+          - group: verbs
+            scripts: 'study-browser-r4-verbs.mjs study-browser-verb-levels.mjs study-browser-verb-application.mjs study-browser-grammar-expansion.mjs'
+          - group: progress-exam
+            scripts: 'study-browser-qa-b-dashboard.mjs study-browser-qa-d-verben-settings.mjs study-browser-v2-qa-r12-focus-exam.mjs study-browser-course-repair-v4.mjs'
+    name: Browser ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+      - name: Unabhängige Browser-Prüfungen einzeln ausführen
+        shell: bash
+        run: |
+          set +e
+          export EDGE_PATH=$(command -v google-chrome)
+          export CHROMIUM="$EDGE_PATH"
+          status=0
+          for script in ${{ matrix.scripts }}; do
+            echo "== CASE: $script =="
+            timeout 420s node "tests/$script" .
+            rc=$?
+            echo "== RESULT: $script exit=$rc =="
+            if (( rc != 0 )); then status=1; fi
+          done
+          exit "$status"
