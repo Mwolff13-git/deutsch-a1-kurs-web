@@ -47,7 +47,9 @@ try{
    assert.equal(await ev("document.querySelector('#bar').style.width"),'0%');
  }
  await ev("document.querySelector('.gv-nav [data-action=practice]').click()");
+ await eventually("document.querySelector('[data-mode=practice]')",'practice mode after coordinated navigation');
  await ev("document.querySelector('[data-mode=practice]').click()");
+ await eventually("Array.from(document.querySelectorAll('.choices > button')).find(x=>x.textContent.includes('36 Aufgaben'))",'legacy grammar choices after coordinated navigation');
  await ev("Array.from(document.querySelectorAll('.choices > button')).find(x=>x.textContent.includes('36 Aufgaben')).click()");
  await eventually("document.querySelector('h2 [data-spoken=Ich]')",'grammar gap word');
  assert.equal(await ev("document.querySelector('h2').textContent"),'Ich _____ Deutsch.');
@@ -55,6 +57,7 @@ try{
  await ev("document.querySelector('h2 [data-spoken=Ich]').click()");
  await eventually("document.querySelector('h2 .gv-word-tip .gv-tip-audio')",'known Ich audio in tip');
  await ev("document.querySelector('.choices > button:nth-child(2)').click()");
+ await eventually("document.querySelector('[role=status] [data-spoken=lerne]')",'coordinated grammar result visible');
  assert.equal(await ev("document.querySelector('h2 .gv-word-tip')===null"),true);
  await ev("document.querySelector('[role=status] [data-spoken=lerne]').click()");
  await eventually("document.querySelector('[role=status] .gv-word-tip .gv-tip-audio')",'post-answer lerne audio in tip');

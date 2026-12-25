@@ -107,7 +107,7 @@ try{
     await openGraph();
     const links=p.locator('[data-v4-related-grammar=anmelden] a[data-grammar-topic]');
     assert.equal(await links.count(),2);
-    await click(links.filter({hasText:'Trennbare Verben'}));
+    await links.filter({hasText:'Trennbare Verben'}).tap();
     await p.locator('h2.gv20-head').filter({hasText:'Trennbare Verben'}).waitFor();
     await p.goto(site+'course/#einstellungen');
     const [download]=await Promise.all([p.waitForEvent('download'),click(p.getByRole('button',{name:/Lernstand exportieren/}))]);
