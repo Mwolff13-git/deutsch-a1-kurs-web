@@ -1,0 +1,25 @@
+name: V3 gezielte Browser-Nachprüfung
+on:
+  push:
+    branches: ['dot/lernnetz-schritte-v3-ci-nachlauf-20261225']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [step-expansion, step-field]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          export EDGE_PATH=$(command -v google-chrome)
+          case "${{ matrix.test }}" in
+            step-expansion) node tests/study-browser-step-expansion.mjs . ;;
+            step-field) node tests/study-browser-step-field.mjs . ;;
+          esac
