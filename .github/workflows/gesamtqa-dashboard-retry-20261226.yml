@@ -1,0 +1,17 @@
+name: Dashboard Browser Wiederholung mit sichtbarem Originaltab
+on:
+  push:
+    branches: ['dot/gesamtqa-20261226-dashboard-retry']
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: EDGE_PATH=$(command -v google-chrome) node tests/study-browser-qa-b-dashboard.mjs .

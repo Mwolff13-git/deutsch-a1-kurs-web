@@ -26,14 +26,14 @@ const server=createServer(async(req,res)=>{
 });
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'de-a1-course-browser-'));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const child=spawn(browser,['--headless=new','--disable-gpu','--no-first-run','--autoplay-policy=no-user-gesture-required','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{windowsHide:true,stdio:'ignore'});
+const child=spawn(browser,['--headless=new','--no-sandbox','--disable-gpu','--no-first-run','--autoplay-policy=no-user-gesture-required','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{windowsHide:true,stdio:'ignore'});
 let launchError;child.on('error',e=>{launchError=e});
 let ws;
 try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const home='http://127.0.0.1:'+server.address().port+prefix;
  let endpoint, target;
- for(let i=0;i<120&&!target;i++){if(launchError)throw launchError;try{const raw=await fs.readFile(path.join(temp,'DevToolsActivePort'),'utf8'); endpoint='http://127.0.0.1:'+raw.split('\n')[0];const t=await fetch(endpoint+'/json/list');target=(await t.json()).find(x=>x.type==='page');}catch{}if(!target)await wait(100);}
+ for(let i=0;i<300&&!target;i++){if(launchError)throw launchError;try{const raw=await fs.readFile(path.join(temp,'DevToolsActivePort'),'utf8'); endpoint='http://127.0.0.1:'+raw.split('\n')[0];const t=await fetch(endpoint+'/json/list');target=(await t.json()).find(x=>x.type==='page');}catch{}if(!target)await wait(100);}
  assert.ok(target,'Edge target');
  ws=new WebSocket(target.webSocketDebuggerUrl);
  await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true});});
@@ -58,8 +58,8 @@ try{
  await eventually("!!document.querySelector('.course-progress-line progress')",'menu retry');
  const first='lernweg-tag-01/'+JSON.parse(await fs.readFile(path.join(dir,'inhalte/lernen/sets/lernweg-tag-01.json'),'utf8')).entries[0].id;
  const before=await ev("document.querySelector('.course-progress-line progress').value");
- await ev(`void window.open(location.origin+'/deutsch-a1-kurs-web/#start','qa-peer')`);
- let peerTarget;for(let i=0;i<50&&!peerTarget;i++){const targets=await (await fetch(endpoint+'/json/list')).json();peerTarget=targets.find(x=>x.url.includes('#start')&&x.id!==target.id);if(!peerTarget)await wait(100);}
+ const createdPeer=await call('Target.createTarget',{url:home+'#start'});
+ let peerTarget;for(let i=0;i<50&&!peerTarget;i++){const targets=await (await fetch(endpoint+'/json/list')).json();peerTarget=targets.find(x=>x.id===createdPeer.targetId&&x.url.includes('#start'));if(!peerTarget)await wait(100);}
  assert.ok(peerTarget,'second tab');
  const peer=new WebSocket(peerTarget.webSocketDebuggerUrl);
  await new Promise((r,j)=>{peer.addEventListener('open',r,{once:true});peer.addEventListener('error',j,{once:true});});
@@ -69,6 +69,9 @@ try{
  await peerEval(`(async()=>{const p=(await import(location.origin+'/deutsch-a1-kurs-web/modules/study/learning-progress-v2.js')).createLearningProgress();return p.record(${JSON.stringify(first)},'learned').ok})()`);
  await eventually("document.querySelector('.course-progress-line progress').value==="+(before+1),'actual cross-tab refresh');
  peer.close();
+ await call('Target.closeTarget',{targetId:createdPeer.targetId});
+ await call('Target.activateTarget',{targetId:target.id});
+ await eventually("!document.hidden",'original tab visible after peer closes');
  await ev("location.hash='#modul/zahlen'");
  await eventually("!!document.querySelector('.course-module-view input')",'number search');
  assert.equal(await ev("document.querySelectorAll('.course-module-view details').length"),5);
