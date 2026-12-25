@@ -154,7 +154,11 @@ try{
        records:[{taskId,result,at,stage:0,dueAt:at+86_400_000}]}));
      await open('#einstellungen');
      const selector='#inhalt input[type=file]';
-     await eventually(visible(selector),'real Settings import control');
+     const importButton=all('#inhalt button')+
+       '.find(x=>x.firstChild?.textContent==="Lernstand importieren"&&x.getClientRects().length&&x.getAttribute("aria-disabled")!=="true")';
+     // Settings intentionally hides the native file input. The visible import
+     // button is the user-facing entry point; CDP selects the actual file.
+     await eventually('Boolean('+$(selector)+')&&Boolean('+importButton+')','real Settings import control');
      const {root}=await call('DOM.getDocument');
      const {nodeId}=await call('DOM.querySelector',{nodeId:root.nodeId,selector});
      assert.ok(nodeId);
