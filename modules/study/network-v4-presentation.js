@@ -294,7 +294,7 @@ export function nextStepLayer(index,level,focusId,current,{pilot=false,permit=()
  const allowedKinds=new Set(['sequence','graph-sequence','prerequisite','v4-containment']);
  for(const parent of current){
    if(parent.id===focusId||parent.kind==='root'||!permit(parent))continue;
-   for(const {node,edges:relations} of index.neighbors(parent.id,{pilot})){
+   for(const {node,edges:relations} of index.neighbors(parent.id,{pilot,mode:'steps'})){
      if(existing.has(node.id)||!permit(node))continue;
      for(const edge of relations){
        if(edge.a!==parent.id||edge.b!==node.id||!allowedKinds.has(edge.kind)||!edgeAllowed(edge,parent,node))continue;

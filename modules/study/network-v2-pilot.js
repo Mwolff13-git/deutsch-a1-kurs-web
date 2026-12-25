@@ -111,8 +111,9 @@ const freezeRows=(rows,branchKey,groupKey,originTitle)=>{
  }));
 };
 
-export function expandSemanticBranches(original,{index,stepGroups,permit=noop,edgeAllowed=noop,pilot=false}={}){
+export function expandSemanticBranches(original,{index,stepGroups,permit=noop,edgeAllowed=noop,pilot=false,stepFamilyTitles=null}={}){
  if(!index)return original;
+ const familyTitle=key=>stepFamilyTitles?.get(key)??familyTitles[key];
  const branches=new Map(original.branches),labels=new Map(original.labels);
  const locations=new Map();
  // The earlier pilot titles keep deterministic search priority. Each
@@ -139,14 +140,29 @@ export function expandSemanticBranches(original,{index,stepGroups,permit=noop,ed
  }
  for(const old of original.branches.values())for(const group of old.byKey.values())for(const node of group.rows)register(node);
  for(const group of stepGroups?.groups??[]){
-   if(group.id===readingPilot&&original.branches.has('lesen')||!permit(group))continue;
+   if(!permit(group))continue;
    const rows=group.rows.filter(({node})=>permit(node)&&node.href).map(({node,family})=>({node,family}));
    const byFamily=new Map();
    for(const row of rows){
      const prior=byFamily.get(row.family)??[];prior.push(row);byFamily.set(row.family,prior);
    }
-   const useFamilies=rows.length>pilotPageSize&&byFamily.size>1&&[...byFamily.keys()].every(k=>familyTitles[k]);
-   const sections=useFamilies?[...byFamily].map(([key,partRows])=>({key:'f:'+key,title:familyTitles[key],rows:partRows})):[];
+   const reading=group.id===readingPilot?original.branches.get('lesen'):null;
+   if(reading){
+     if(!stepFamilyTitles)continue;
+     const key=reading.key,byKey=new Map(reading.byKey),groups=[...reading.groups];
+     const newIds=new Set(group.rows.filter(r=>r.node.stepExpansion).map(r=>r.node.id));
+     for(const [family,part] of byFamily){
+       const added=part.filter(r=>newIds.has(r.node.id));if(!added.length||!familyTitle(family))continue;
+       const groupKey='f:'+family,members=freezeRows(added,key,groupKey,familyTitle(family));
+       const child=Object.freeze({id:groupPrefix+key+':'+groupKey,key:groupKey,pilotKey:key,parentId:group.id,kind:'group',
+         title:Object.freeze([...familyTitle(family)]),members:Object.freeze(members.map(n=>n.id)),href:null,themeIds:group.themeIds??[],order:groups.length});
+       byKey.set(groupKey,Object.freeze({group:child,rows:members}));groups.push(child);for(const row of members)register(row);
+     }
+     branches.set(key,Object.freeze({...reading,parent:group,mode:'steps',groups:Object.freeze(groups),byKey}));
+     continue;
+   }
+   const useFamilies=rows.length>pilotPageSize&&byFamily.size>1&&[...byFamily.keys()].every(k=>familyTitle(k));
+   const sections=useFamilies?[...byFamily].map(([key,partRows])=>({key:'f:'+key,title:familyTitle(key),rows:partRows})):[];
    attach('steps:'+group.id,group,'steps',sections,rows);
  }
  const graph=index.projection('themes',{pilot});

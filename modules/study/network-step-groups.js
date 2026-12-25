@@ -11,12 +11,12 @@ export const STEP_LANES=Object.freeze([
 const laneById=new Map(STEP_LANES.map(l=>[l.id,l]));
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 const ranked=n=>Number.isInteger(n.stage)&&n.stage>=1&&n.stage<=5&&
- (n.kind==='skill'||n.kind==='entry'&&n.stage===5);
+ (n.kind==='skill'||n.kind==='entry'&&(n.stage===5||n.stepExpansion===true));
 export const stepGroupsKey=/^sgrp:[1-5]:(?:words|grammar|listening|reading|response)$/;
 export const isStepGroup=n=>n?.kind==='step-group';
 
 /** Pure display derivation of permitted canonical nodes and relations. */
-export function buildStepGroups(raw,{permit=()=>true,edgeAllowed=()=>true,register=stepGroupRegister}={}){
+export function buildStepGroups(raw,{permit=()=>true,edgeAllowed=()=>true,register=raw?.stepRegister??stepGroupRegister}={}){
  if(!raw)return null;
  const nodes=raw.nodes.filter(permit), byId=new Map(nodes.map(n=>[n.id,n]));
  const grouped=new Map(),memberGroup=new Map(),interfaceNodes=[],unassigned=[];

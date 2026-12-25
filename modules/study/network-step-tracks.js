@@ -1,7 +1,7 @@
 // Presentation-only: never modifies progress, navigation, or the course graph.
 import {canonicalTaskId} from './learning-progress-v2.js';
 import {isReviewedCrossType} from './network-v2-full-bundles.js';
-import {stepCompletionRules} from './network-step-completion.js';
+import {expandedStepCompletionRules as stepCompletionRules} from './network-step-expansion.js';
 
 export const stepTrackIcons=Object.freeze({
  words:'M2 3h6l2 2 2-2h6v14h-6l-2 2-2-2H2z M10 5v14',

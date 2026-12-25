@@ -2,7 +2,7 @@ import {cleanStepField} from './network-step-field.js';
 import {stepGroupsKey} from './network-step-groups.js';
 import {isPilotGroupKey,isFullBranchGroupKey,readingPilot,meetingPilot} from './network-v2-pilot-keys.js';
 const maxFrames=24, modes=['themes','steps'];
-export const networkStateKey=scope=>'a1-kurs-lernnetz-v4:'+(['all','pilot','all-v2','pilot-v2','all-v2-full','pilot-v2-full'].includes(scope)?scope:'pilot');
+export const networkStateKey=scope=>'a1-kurs-lernnetz-v4:'+(['all','pilot','all-v2','pilot-v2','all-v2-full','all-v2-full-v3','pilot-v2-full'].includes(scope)?scope:'pilot');
 const number=Number.isFinite;
 const groupToken=(f)=>f.mode==='themes'&&f.level===4&&/^package:set:[A-Za-z0-9][A-Za-z0-9._-]{0,149}$/.test(f.focus)&&
  typeof f.groupKey==='string'&&/^(?:sub:[a-z0-9:-]{1,150}|slice:[a-z0-9-]{1,70})$/.test(f.groupKey);
