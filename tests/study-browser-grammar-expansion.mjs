@@ -1,3 +1,4 @@
+import {tapSettled} from './helpers/verb-browser-sync.mjs';
 
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -31,7 +32,7 @@ const server=createServer(async (req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const site='http://127.0.0.1:'+server.address().port+'/';
 const errors=[],browser=await chromium.launch({executablePath,headless:true});
-const click=async l=>{await l.waitFor();await l.tap();};
+const click=async l=>{await l.waitFor();await tapSettled(l);};
 const round=async(p,key)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
 const begin=p=>click(p.locator('[data-v20=begin]'));
 const layout=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'page viewport overflow');
@@ -67,6 +68,7 @@ try{
    const first=pronouns.drills[0];
    await click(p.locator('[data-v20=choose]').nth(first.correct));
    assert.match(await p.locator('.gv20-result').innerText(),/Richtig/);
+   await p.waitForFunction(({key,id})=>JSON.parse(localStorage.getItem(key)||'null')?.rounds.some(r=>r[1]==='grammar'&&r[2]===id),{key:insightKey,id:pronouns.id});
    assert.ok((await round(p,insightKey)).rounds.some(r=>r[1]==='grammar'&&r[2]===pronouns.id));
    await click(p.locator('[data-v20=back]'));
    assert.equal(await p.locator('[data-v20-rule]').count(),15);
@@ -92,6 +94,7 @@ try{
    assert.match(await p.locator('.gv20-result').innerText(),/Richtig/);
    assert.ok((await p.locator('.gv20-result').innerText()).includes(heard.listen.text));
    assert.ok(received>=2);
+   await p.waitForFunction(({key,id})=>JSON.parse(localStorage.getItem(key)||'null')?.rounds.some(r=>r[1]==='grammar'&&r[2]===id),{key:insightKey,id:separable.id});
    assert.ok((await round(p,insightKey)).rounds.some(r=>r[1]==='grammar'&&r[2]===separable.id));
    await layout(p);
    if(embedded){

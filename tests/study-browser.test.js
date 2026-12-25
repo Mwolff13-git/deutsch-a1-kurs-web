@@ -220,7 +220,25 @@ try{
  await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await call('Page.navigate',{url:home});
  await eventually("document.querySelectorAll('.course-module-grid a').length===7",'all seven module doors');
- assert.deepEqual(await ev("[...document.querySelectorAll('.course-module-grid a')].map(a=>a.getAttribute('href'))"),['#modul/wortschatz','./verben/','./verben/?ansicht=grammatik','./uhr/','#modul/zahlen','#modul/hoeren','#modul/satzbau']);
+ const moduleRoutes=['#modul/wortschatz','./verben/','./verben/?ansicht=grammatik','./uhr/','#modul/zahlen','#modul/hoeren','#modul/satzbau'];
+ const readModuleRoutes=()=>ev("[...document.querySelectorAll('.course-module-grid a')].map(a=>a.href)");
+ assert.deepEqual(await readModuleRoutes(),moduleRoutes.map(route=>new URL(route,home).href));
+ // The same doors must carry the expanded map's A/B choice and return
+ // scope after a course visit, while not copying unrelated URL parameters.
+ const contextURL=new URL(home);
+ for(const [key,value] of Object.entries({'netz-ursprung':'all','netz-gruppen':'v2-voll','netz-schritte':'v3','netz-gesten':'b','ignored':'1'}))contextURL.searchParams.set(key,value);
+ contextURL.hash='#start';
+ await call('Page.navigate',{url:contextURL.href});
+ await eventually("document.querySelectorAll('.course-module-grid a').length===7&&new URL(location.href).searchParams.get('netz-gesten')==='b'",'scoped module doors');
+ const scopedRoutes=await readModuleRoutes();
+ for(const i of [1,2,3]){
+   const route=new URL(scopedRoutes[i]),expected=new URL(moduleRoutes[i],home);
+   for(const key of ['netz-ursprung','netz-gruppen','netz-schritte','netz-gesten'])expected.searchParams.set(key,contextURL.searchParams.get(key));
+   assert.equal(route.href,expected.href);
+ }
+ await call('Page.navigate',{url:home});
+ await eventually("document.querySelectorAll('.course-module-grid a').length===7&&!new URL(location.href).searchParams.has('netz-gesten')",'plain module doors restored');
+ assert.deepEqual(await readModuleRoutes(),moduleRoutes.map(route=>new URL(route,home).href));
  assert.equal(await ev("document.documentElement.scrollWidth"),320);
  // Navigation remains legible and keeps its one-row touch targets.
  for(const width of [320,390]){

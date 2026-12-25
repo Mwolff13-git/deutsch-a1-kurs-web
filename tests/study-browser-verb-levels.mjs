@@ -1,3 +1,4 @@
+import {tapSettled} from './helpers/verb-browser-sync.mjs';
 // Browser acceptance uses fresh disposable contexts, real course pages and authored answers.
 // EDGE_PATH=/path/to/chrome node tests/study-browser-verb-levels.mjs
 import test from 'node:test';
@@ -40,16 +41,16 @@ const submit=async(p,answer)=>{
     const clips=p.locator('#content [data-action=levelAudio]');
     const count=await clips.count();assert.ok(count>0);
     for(let i=0;i<count;i++){
-      await clips.nth(i).tap();
+      await tapSettled(clips.nth(i));
       await p.waitForFunction(()=>document.querySelector('#mediaStatus')?.textContent.includes('Wiedergabe beendet'),{},{timeout:60000});
     }
   }
-  await check.tap();
+  await tapSettled(check);
 };
 const horizontal=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
 const resetMarkup=async p=>{
-  await nav(p,'progress').tap();await action(p,'settings').tap();
-  p.once('dialog',dialog=>dialog.accept());await p.locator('#reset').tap();
+  await tapSettled(nav(p,'progress'));await tapSettled(action(p,'settings'));
+  p.once('dialog',dialog=>dialog.accept());await tapSettled(p.locator('#reset'));
   await p.locator('.gv-design-hero').waitFor();
 };
 
@@ -86,21 +87,21 @@ test('embedded levels: real unlock and exact audio, reload, whole-course backup,
     await p.goto(url,{waitUntil:'domcontentloaded'});await p.locator('.gv-card').waitFor();
     assert.equal(await p.locator('.gv-level-menu').count(),0,'one tap reaches Verbkarte before mastery');
     assert.deepEqual(levelRequests,[],'fresh ordinary card must not download the higher levels');
-    await action(p,'task').tap();
+    await tapSettled(action(p,'task'));
     for(const answer of first){
-      await action(p,'roundAnswer').filter({hasText:exact(answer)}).tap();
-      await action(p,'roundNext').tap();
+      await tapSettled(action(p,'roundAnswer').filter({hasText:exact(answer)}));
+      await tapSettled(action(p,'roundNext'));
     }
     await p.locator('[data-eleven-phase=done]').waitFor();
     assert.match(await p.locator('[data-eleven-phase=done]').innerText(),/11 von 11 richtig.*5\/5 Sterne/s);
     await p.waitForFunction(k=>JSON.parse(localStorage.getItem(k)||'null')?.verbs.fahren.l1,storageKey);
-    await action(p,'roundFinish').tap();
+    await tapSettled(action(p,'roundFinish'));
     await p.locator('#content button[data-verb=fahren]').waitFor();
     assert.deepEqual(levelRequests,[],'earned Level 1 on ordinary list does not prefetch content');
-    await p.locator('#content button[data-verb=fahren]').tap();await p.locator('.gv-level-menu').waitFor();
+    await tapSettled(p.locator('#content button[data-verb=fahren]'));await p.locator('.gv-level-menu').waitFor();
     assert.equal(await action(p,'levelStart').filter({hasText:/Level 3 üben/}).count(),0);
-    await action(p,'levelRetry').tap();
-    await action(p,'levelStart').filter({hasText:/Level 2 üben/}).tap();
+    await tapSettled(action(p,'levelRetry'));
+    await tapSettled(action(p,'levelStart').filter({hasText:/Level 2 üben/}));
     assert.equal(levelRequests.length,2,'failed optional fetch and successful explicit retry');
     for(let i=0;i<12;i++){
       const item=await taskAt(p,taskMap);assert.equal(item.slot,i+1);
@@ -112,22 +113,22 @@ test('embedded levels: real unlock and exact audio, reload, whole-course backup,
       }
       await submit(p,item.answers[0]);
       const feedback=p.locator('[data-level-feedback]');await feedback.waitFor();assert.match(await feedback.innerText(),/Richtig/);
-      await action(p,'levelNext').tap();
+      await tapSettled(action(p,'levelNext'));
     }
     await p.locator('[data-level-result="2"]').waitFor();
     assert.match(await p.locator('[data-level-result="2"]').innerText(),/12 \/ 12 richtig.*5 \/ 5 Sterne/s);
-    await action(p,'levelMenuPause').tap();await action(p,'levelStart').filter({hasText:/Level 3 üben/}).tap();
+    await tapSettled(action(p,'levelMenuPause'));await tapSettled(action(p,'levelStart').filter({hasText:/Level 3 üben/}));
     let reusedCourseAudio=false;
     for(let i=0;i<12;i++){
       const t=await taskAt(p,taskMap), j=t.audio?.findIndex(a=>a.role==='prompt'&&a.repo==='kurs')??-1;
       if(j!==-1){
         const a=t.audio[j];assert.ok(!(await p.locator('#content').innerText()).includes(a.text));
         const request=p.waitForResponse(res=>res.url()===home+a.clip&&[200,206].includes(res.status()));
-        await action(p,'levelAudio').filter({hasText:/Aufnahme/}).nth(t.audio.slice(0,j).filter(x=>x.role==='prompt').length).tap();
+        await tapSettled(action(p,'levelAudio').filter({hasText:/Aufnahme/}).nth(t.audio.slice(0,j).filter(x=>x.role==='prompt').length));
         await request;reusedCourseAudio=true;break;
       }
-      if(t.answers.length)await submit(p,t.answers[0]);else await action(p,'levelSkip').tap();
-      await p.locator('[data-level-feedback]').waitFor();await action(p,'levelNext').tap();
+      if(t.answers.length)await submit(p,t.answers[0]);else await tapSettled(action(p,'levelSkip'));
+      await p.locator('[data-level-feedback]').waitFor();await tapSettled(action(p,'levelNext'));
     }
     assert.equal(reusedCourseAudio,true,'tested exact existing course media, not an external stand-in');
     const beforeReload=await levelSlot(p), activeId=beforeReload.active.picked[beforeReload.active.i];
@@ -142,12 +143,12 @@ test('embedded levels: real unlock and exact audio, reload, whole-course backup,
     const target=await browser.newContext(mobile(390)),q=await target.newPage();q.on('pageerror',error=>errors.push(error.message));
     await q.goto(home+'#einstellungen',{waitUntil:'domcontentloaded'});
     await q.locator('input[type=file]').setInputFiles({name:'level-evidence.json',mimeType:'application/json',buffer:bytes});
-    await q.getByRole('button',{name:/Import bestätigen/}).tap();
+    await tapSettled(q.getByRole('button',{name:/Import bestätigen/}));
     await q.waitForFunction(k=>localStorage.getItem(k)!==null,storageKey);
     assert.deepEqual(await levelSlot(q),beforeReload);
     const onReturn=[];q.on('request',request=>{if(request.url().endsWith('/verb-levels-v1.json'))onReturn.push(request.url());});
     await q.goto(home+'verben/',{waitUntil:'domcontentloaded'});await nav(q,'progress').waitFor();
-    await nav(q,'progress').tap();
+    await tapSettled(nav(q,'progress'));
     assert.deepEqual(await q.locator('.gv-level-progress progress').evaluateAll(bars=>bars.map(a=>[a.value,a.max])),[[1,152],[1,152],[0,152]]);
     assert.deepEqual(onReturn,[],'progress and ordinary home with old mastery remain storage-only');
     await q.goto(url,{waitUntil:'domcontentloaded'});await q.locator('.gv-level-menu').waitFor();
@@ -163,7 +164,7 @@ test('embedded levels: real unlock and exact audio, reload, whole-course backup,
     await q.evaluate(k=>localStorage.removeItem(k),examStateKey);
     await q.reload({waitUntil:'domcontentloaded'});await q.locator('.gv-level-menu').waitFor();
     await resetMarkup(q);assert.equal(await levelSlot(q),null);
-    await nav(q,'overview').tap();await q.locator('#content button[data-verb=fahren]').tap();
+    await tapSettled(nav(q,'overview'));await tapSettled(q.locator('#content button[data-verb=fahren]'));
     await q.locator('.gv-card').waitFor();assert.equal(await q.locator('.gv-level-menu').count(),0);
     assert.deepEqual(errors,[]);
     await target.close();await ctx.close();

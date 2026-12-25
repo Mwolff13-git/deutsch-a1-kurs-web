@@ -1,3 +1,4 @@
+import {waitVerbWrites,clickSettled} from './helpers/verb-browser-sync.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
@@ -39,10 +40,10 @@ const extra=JSON.parse(await readFile(path.join(course,'verben/data/verb-vertief
 const keys=['a1-verben-guided-v15','a1-verben-round-v16','a1-verben-mixed-v18','a1-verben-insights-v1','a1-verben-levels-v1'];
 async function begin(page,kind,id){
  await page.goto(base+(kind==='kurs'?'/kurs/verben/':'/stand/'));
- await page.locator('.gv-nav [data-action=overview]').click();
+ await clickSettled(page.locator('.gv-nav [data-action=overview]'));
  await page.locator('#gv-query').fill(id);
- await page.locator('#content button[data-verb="'+id+'"]').click();
- await page.locator('#content [data-action=task]').click();
+ await clickSettled(page.locator('#content button[data-verb="'+id+'"]'));
+ await clickSettled(page.locator('#content [data-action=task]'));
  await page.locator('#content [data-action=roundAnswer]').first().waitFor();
 }
 async function finish(page,id){
@@ -50,10 +51,10 @@ async function finish(page,id){
  assert.equal(answers.length,11);
  for(const answer of answers){
   const exact=page.locator('#content [data-action=roundAnswer]').and(page.getByText(answer,{exact:true}));
-  await exact.click();
-  await page.locator('#content [data-action=roundNext]').click();
+  await clickSettled(exact);
+  await clickSettled(page.locator('#content [data-action=roundNext]'));
  }
- await page.locator('#content [data-action=roundFinish]').click();
+ await clickSettled(page.locator('#content [data-action=roundFinish]'));
 }
 const snapshot=(page,prefix)=>page.evaluate(({keys,prefix})=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(prefix+k)])),{keys,prefix});
 try {
@@ -69,7 +70,7 @@ try {
   assert.ok(levels.verbs.sein.l1&&levels.verbs.haben.l1,'both earns persisted');
   assert.ok(insights.rounds.length>=2,'distinct analytics both survived');
   {
-   if(kind==='kurs')await a.goto(base+'/kurs/#einstellungen');
+   if(kind==='kurs')await a.goto(base+'/kurs/#einstellungen');else await a.locator('#gv-settings > summary').click();
    // A stale rendered tab must export newer durable progress, not its in-memory copy.
    const save=a.getByRole('button',{name:/Lernstand exportieren/});
    const [download]=await Promise.all([a.waitForEvent('download'),save.click()]);
@@ -83,7 +84,7 @@ try {
      results:[],feedback:false,objective:false,i:0,day:20300};
    await a.locator(kind==='kurs'?'input[type=file]':'.v18-backup input[type=file]').setInputFiles({name:'invalid-level.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bogus))});
    if(kind==='stand'){await a.locator('.v18-backup [role=status]').filter({hasText:/nicht|ungültig/i}).waitFor();assert.equal(await a.locator('.v18-backup-preview').isVisible(),false);}
-   else{await a.waitForTimeout(400);assert.equal(await a.getByRole('button',{name:/Import bestätigen/}).isVisible(),false);}
+   else{await a.locator('.course-settings-status').filter({hasText:'keine gültige Lernstandssicherung'}).waitFor();assert.equal(await a.getByRole('button',{name:/Import bestätigen/}).isVisible(),false);}
    assert.deepEqual(await snapshot(a,prefix),state);
   }
   assert.deepEqual(errors,[]);
@@ -106,7 +107,7 @@ try {
  // The old UI still contains the old answer. A synthetic click exercises the
  // exact rendered action handler even if a visual exam overlay now hides it.
  await a.locator('#content [data-action=roundAnswer]').first().evaluate(el=>el.click());
- await a.waitForTimeout(300);
+ await waitVerbWrites(a);
  assert.deepEqual(await snapshot(a,'a1-kurs:verben:'),before);
  await b.evaluate(async base=>{const {clearExamAttempts}=await import(base+'/kurs/modules/study/exam-attempts.js');await clearExamAttempts();},base);
  await b.reload();await b.locator('.gv-nav').waitFor();
@@ -115,7 +116,7 @@ try {
  await b.waitForFunction(()=>Number(localStorage.getItem('a1-kurs:verben:a1-verben-navigation-epoch-v16'))>0);
  const afterReset=await snapshot(b,'a1-kurs:verben:');
  await a.locator('#content [data-action=roundAnswer]').first().evaluate(el=>el.click());
- await a.waitForTimeout(300);
+ await waitVerbWrites(a);
  assert.deepEqual(await snapshot(a,'a1-kurs:verben:'),afterReset);
  await ctx.close();
  console.log('integrated stale answer after actual exam start and reset: blocked');

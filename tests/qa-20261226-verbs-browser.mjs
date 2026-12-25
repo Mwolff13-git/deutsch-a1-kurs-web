@@ -1,3 +1,4 @@
+import {clickSettled} from './helpers/verb-browser-sync.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
@@ -105,7 +106,8 @@ try{
   await p.locator('#bank').getByRole('button',{name:'lerne',exact:true}).click();
   await p.locator('#bank').getByRole('button',{name:'ich',exact:true}).click();
   assert.deepEqual(await p.locator('#answer button').allTextContents(),['Deutsch','lerne','ich']);
-  await p.locator('#check').click();
+  await clickSettled(p.locator('#check'));
+  await p.locator('#feedback').filter({hasText:/正确|Richtig/}).waitFor();
   assert.match(await p.locator('#feedback').innerText(),/正确|Richtig/);
   assert.doesNotMatch(await p.locator('#feedback').innerText(),/正确顺序：|Richtige Reihenfolge:/);
   console.log(kind,'V07 position-aware legacy order PASS');

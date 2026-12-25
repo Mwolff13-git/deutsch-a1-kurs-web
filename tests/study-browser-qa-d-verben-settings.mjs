@@ -1,3 +1,4 @@
+import {clickSettled,waitVerbWrites} from './helpers/verb-browser-sync.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -12,7 +13,7 @@ const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json
 const nav=(p,key)=>p.locator('.gv-nav [data-action="'+key+'"]');
 const key='a1-kurs:verben:'+k;
 const answers=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)||'null'),key);
-const click=(p,txt)=>p.locator('#content button').filter({hasText:txt}).first().click();
+const click=(p,txt)=>clickSettled(p.locator('#content button').filter({hasText:txt}).first());
 test('QA D: actual 320/390 grammar, meter and hints, two-tab insights and deferred quiz evidence',async()=>{
  const server=createServer(async(req,res)=>{
   try{const u=new URL(req.url,'http://localhost'),rel=decodeURIComponent(u.pathname).slice(prefix.length);if(!u.pathname.startsWith(prefix))throw Error('prefix');
@@ -32,33 +33,33 @@ test('QA D: actual 320/390 grammar, meter and hints, two-tab insights and deferr
    await p.goto(url+suffix);await nav(p,'practice').waitFor();
    assert.equal(await p.locator('#counter').innerText(),'0 / 152');assert.equal(await p.locator('#taskProgress').getAttribute('aria-valuenow'),'0');
   }
-  await nav(p,'practice').click();await p.locator('[data-mode=practice]').click();await click(p,'Alle Themen (36 Aufgaben)');
+  await clickSettled(nav(p,'practice'));await clickSettled(p.locator('[data-mode=practice]'));await click(p,'Alle Themen (36 Aufgaben)');
   assert.match(await p.locator('#content h2').innerText(),/Ich _____ Deutsch/);
   assert.equal(await p.locator('#content [data-spoken=lerne]').count(),0);
-  await p.locator('#content h2 [data-spoken=Ich]').click();await p.locator('.gv-word-tip').waitFor();
+  await clickSettled(p.locator('#content h2 [data-spoken=Ich]'));await p.locator('.gv-word-tip').waitFor();
   await p.keyboard.press('Escape');await p.locator('.gv-word-tip').waitFor({state:'hidden'});
-  await click(p,'lerne');assert.equal(await p.locator('#content h2 .gv-word-tip').count(),0);
+  await click(p,'lerne');await p.locator('#content .grammar-next button').waitFor();assert.equal(await p.locator('#content h2 .gv-word-tip').count(),0);
   const clip=p.locator('#content [data-spoken="Ich lerne Deutsch."]');await clip.waitFor();
-  await clip.click();
+  await clickSettled(clip);
   await p.waitForFunction(()=>document.querySelector('#mediaStatus')?.textContent.includes('Wiedergabe')||document.querySelector('#mediaStatus')?.textContent.includes('正在播放'),{},{timeout:3000}).catch(()=>{});
   assert.ok(clips.some(s=>s.includes('91c2ccc21a71f1321ef05026.mp3')),'exact grammar sentence requested');
   // Restore selected answer before advancing; then restore Q2.
-  await nav(p,'progress').click();await p.goBack();await p.locator('#content .grammar-next button').waitFor();
+  await clickSettled(nav(p,'progress'));await p.locator('.gv-nav [data-action=progress][aria-current=page]').waitFor();await p.locator('#gv-insight-analysis').waitFor();await p.goBack();await p.locator('#content .grammar-next button').waitFor();
   assert.ok(await p.locator('.choices button').evaluateAll(xs=>xs.every(x=>x.disabled)));
   await click(p,'Weiter');assert.match(await p.locator('#content h2').innerText(),/Du _____ in Wuhan/);
-  await nav(p,'progress').click();await p.goBack();assert.match(await p.locator('#content h2').innerText(),/Du _____ in Wuhan/);
+  await clickSettled(nav(p,'progress'));await p.locator('.gv-nav [data-action=progress][aria-current=page]').waitFor();await p.locator('#gv-insight-analysis').waitFor();await p.goBack();assert.match(await p.locator('#content h2').innerText(),/Du _____ in Wuhan/);
   await click(p,'wohnst');await click(p,'Weiter');
   assert.equal(await answers(p),null,'basic grammar score not falsely added to insights');
   await click(p,'Zur Themenwahl');await click(p,'Bisherige Runde (12 Aufgaben)');
   assert.match(await p.locator('#content h2').innerText(),/Ich _____ Deutsch/);
-  await p.locator('[data-choice="0"]').click();await nav(p,'progress').click();await p.goBack();await p.locator('#nextGrammar').waitFor();
+  await clickSettled(p.locator('[data-choice="0"]'));await clickSettled(nav(p,'progress'));await p.locator('.gv-nav [data-action=progress][aria-current=page]').waitFor();await p.locator('#gv-insight-analysis').waitFor();await p.goBack();await p.locator('#nextGrammar').waitFor();
   assert.ok(await p.locator('#content [data-choice]').evaluateAll(xs=>xs.every(x=>x.disabled)));
-  await p.locator('#nextGrammar').click();
-  for(let i=1;i<4;i++){await p.locator('[data-choice="0"]').click();await p.locator('#nextGrammar').click();}
+  await clickSettled(p.locator('#nextGrammar'));
+  for(let i=1;i<4;i++){await clickSettled(p.locator('[data-choice="0"]'));await clickSettled(p.locator('#nextGrammar'));}
   assert.match(await p.locator('#content h2').innerText(),/neutrale Ja\/Nein-Frage/);
-  await p.locator('[data-choice="0"]').click();assert.match(await p.locator('#feedback').innerText(),/Rückfrage möglich/);
+  await clickSettled(p.locator('[data-choice="0"]'));assert.match(await p.locator('#feedback').innerText(),/Rückfrage möglich/);
   // Learned-only restricted verb feedback and normal hint visibility.
-  await p.goto(url+'?verb=regnen');await p.locator('[data-action=task]').waitFor();await p.locator('[data-action=task]').click();
+  await p.goto(url+'?verb=regnen');await p.locator('[data-action=task]').waitFor();await clickSettled(p.locator('[data-action=task]'));
   await p.locator('#content details.gv-translation').waitFor();
   await p.locator('#showZh').uncheck();assert.equal(await p.locator('#content details.gv-translation').isVisible(),false);
   await p.locator('#showZh').check();assert.equal(await p.locator('#content details.gv-translation').isVisible(),true);
@@ -68,18 +69,18 @@ test('QA D: actual 320/390 grammar, meter and hints, two-tab insights and deferr
   // actual objective answer in the second tab, but test evidence is withheld.
   const fresh=await browser.newContext({viewport:{width:390,height:820},isMobile:true,hasTouch:true});
   const a=await fresh.newPage(),b=await fresh.newPage();for(const tab of [a,b]){tab.on('pageerror',e=>error.push(e.message));await tab.goto(url);await nav(tab,'home').waitFor();}
-  await nav(a,'progress').click();assert.match(await a.locator('#content').innerText(),/Noch keine auswertbaren Erstantworten/);
-  await nav(b,'practice').click();await b.locator('[data-action=application]').click();await b.locator('[data-application-choice="sein"]').click();await b.locator('[data-action=applicationTyped]').click();
-  await b.locator('#gv-application-answer').fill('bin');await b.locator('#gv-application-answer').press('Enter');await b.locator('[data-application-feedback]').waitFor();
+  await clickSettled(nav(a,'progress'));assert.match(await a.locator('#content').innerText(),/Noch keine auswertbaren Erstantworten/);
+  await clickSettled(nav(b,'practice'));await clickSettled(b.locator('[data-action=application]'));await clickSettled(b.locator('[data-application-choice="sein"]'));await clickSettled(b.locator('[data-action=applicationTyped]'));
+  await b.locator('#gv-application-answer').fill('bin');await b.locator('#gv-application-answer').press('Enter');await waitVerbWrites(b);await b.locator('[data-application-feedback]').waitFor();
   await a.waitForFunction(()=>document.querySelector('[data-insight-key="typed"]')?.getAttribute('data-attempts')==='1');
   const before=await answers(b);
-  await nav(b,'practice').click();await b.locator('[data-mode=test]').click();
-  await b.locator('[data-value]').first().click();await nav(b,'progress').click();
+  await clickSettled(nav(b,'practice'));await clickSettled(b.locator('[data-mode=test]'));
+  await clickSettled(b.locator('[data-value]').first());await clickSettled(nav(b,'progress'));await b.locator('.gv-nav [data-action=progress][aria-current=page]').waitFor();
   assert.deepEqual(await answers(b),before);await b.goBack();await b.locator('#advance').waitFor();
-  await b.locator('#advance').click();
-  for(let i=1;i<10;i++){await b.locator('[data-value]').first().click();await b.locator('#advance').click();}
+  await clickSettled(b.locator('#advance'));
+  for(let i=1;i<10;i++){await clickSettled(b.locator('[data-value]').first());await clickSettled(b.locator('#advance'));}
   await b.locator('#again').waitFor();const after=await answers(b);assert.ok(after.rounds.filter(x=>x[1]==='test').length>0);
-  await nav(b,'progress').click();await b.goBack();assert.deepEqual(await answers(b),after,'completed test flush only once');
+  await clickSettled(nav(b,'progress'));await b.goBack();assert.deepEqual(await answers(b),after,'completed test flush only once');
   assert.ok(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(error,[]);
   await fresh.close();
  }finally{await browser?.close();await new Promise(r=>server.close(r));}

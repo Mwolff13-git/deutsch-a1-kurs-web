@@ -83,7 +83,7 @@ jobs:
         with:
           persist-credentials: false
       - run: git clone --depth=1 --branch dot/gesamtqa-folgerunde1-verben-20261226 https://github.com/Mwolff13-git/a1-verben-web.git "$RUNNER_TEMP/verbs"
-      - run: test "$(git -C "$RUNNER_TEMP/verbs" rev-parse HEAD)" = b581f66a230b23847beca1ff3d2a4094e0ce790e
+      - run: test "$(git -C "$RUNNER_TEMP/verbs" rev-parse HEAD)" = 113a14f9f507ee8f365d5aa4ee1ffcd28f726f9b
       - run: |
           cd "$RUNNER_TEMP/verbs"
           node --test $(find tests -maxdepth 1 -name '*.test.js' ! -name '*browser*' ! -name 'neon-nav-focus*')
