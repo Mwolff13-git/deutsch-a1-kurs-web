@@ -2281,7 +2281,9 @@ export async function mountNetworkV4(scope){
 
  document.fonts?.ready.then(()=>{
    textWidths.clear();if(!allowed()||!geometry||!camera)return;
-   const last=capture();geometry=null;update({previous:last});save();
+   // Font metrics affect map geometry, not the selected learning context.
+   // Keep the live relation disclosure, selection, and keyboard focus intact.
+   const last=capture();geometry=null;update({previous:last,panels:!fullPreview});save();
  });
  if(interaction.compare){
    const syncFrame=()=>{if(allowed())measurePilotViewport();};
@@ -2298,7 +2300,9 @@ export async function mountNetworkV4(scope){
    const now=observedFrame();if(now.width===frame.width&&now.height===frame.height)return;
    stopFocusMotion();
    if(fullPreview){activePointers.clear();gesture=null;}
-   const last=capture();update({previous:last});save();
+   // A responsive canvas resize is likewise not a new branch. In the full
+   // map it must not replace the open native relation picker with a closed one.
+   const last=capture();update({previous:last,panels:!fullPreview});save();
  }).observe(svg);
  const prior=saved[mode];
  const legacyFocus=Object.keys(saved).length===0

@@ -149,6 +149,12 @@ try{
  await eventually(`${g}.dataset.pilotGroup==='f:menschen'&&!!${$(picker)}&&! ${$(picker)}.hidden`,'No accessible transfer/people relation picker');
  if(!await ev(`${$(picker)}.open`))await click(picker+' summary');
  assert.deepEqual(await ev(`[...${$(select)}.options].map(o=>o.value).filter(Boolean)`),['inventory:f3ae01bfc894e249b3'],'Expected the exact sole sequence before applying the cross-only filter');
+ // Force a real visual viewport resize while the one exact relation picker
+ // is open and selected. Geometry reflow must not replace this live control.
+ await ev(`window.__activeRelationPicker=${$(picker)};${$(select)}.value='inventory:f3ae01bfc894e249b3';${$(select)}.dispatchEvent(new Event('change',{bubbles:true}));${$(select)}.focus();window.__previousMapWidth=${g}.querySelector(':scope > svg').getBoundingClientRect().width`);
+ await metrics(360,800);
+ await eventually(`${g}.querySelector(':scope > svg').getBoundingClientRect().width!==window.__previousMapWidth&&Number(${g}.querySelector(':scope > svg').viewBox.baseVal.width.toFixed(2))===Number(${g}.querySelector(':scope > svg').getBoundingClientRect().width.toFixed(2))`,'Resized graph geometry was not rendered');
+ assert.ok(await ev(`window.__activeRelationPicker===${$(picker)}&&${$(picker)}.open&&${$(select)}.value==='inventory:f3ae01bfc894e249b3'&&document.activeElement===${$(select)}`),'Geometry-only resize replaced picker or lost its open/selection/focus state');
  await click(cross);
  const empty=picker+' [data-v4-edge-empty]';
  await eventually(`${isVisible(empty)}&&${$(empty)}.innerText.includes('keine Querverbindungen')&&${$(empty)}.innerText.includes('此视图没有跨主题关联。')`,'No bilingual empty state in branch with only sequence relation');
