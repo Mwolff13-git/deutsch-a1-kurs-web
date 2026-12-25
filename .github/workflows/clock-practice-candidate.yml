@@ -1,7 +1,7 @@
 name: Kurs Uhr Übungsmodi Kandidatenprüfung
 on:
   push:
-    branches: ['dot/uhr-dialog-uebungen-kurs-kandidat-20261225']
+    branches: ['main', 'dot/uhr-dialog-uebungen-kurs-kandidat-20261225']
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,8 @@ jobs:
           persist-credentials: false
       - run: npm test && npm run check && npm run check:lernnetz
       - run: npm run test:lernnetz
-      - run: node --test tests/lernnetz-clock-practice-integration.test.mjs
+      - run: node --test tests/lernnetz-clock-practice-integration.test.mjs uhr/tests/clock-dialog-data.test.js
+      - run: node uhr/tools/validate-clock-dialog-data.mjs
       - run: node tools/build-step-expansion-v3.mjs --check && node tools/build-step-completion-rules.mjs --check
   browser:
     runs-on: ubuntu-24.04

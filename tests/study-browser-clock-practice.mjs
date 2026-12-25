@@ -53,7 +53,7 @@ try{
    }
    await p.getByRole('heading',{name:/Rundenergebnis/}).waitFor();assert.deepEqual(await snapshot(),before);
    await setup('dialogue');
-   const title=(await p.locator('[data-clock-practice-question] h3').first().innerText());
+   const title=(await p.locator('[data-clock-practice-question] h3').nth(1).innerText());
    const stimulus=catalogue.stimuli.find(s=>title===s.title.de+' · '+s.title.zh);assert.ok(stimulus);
    const selectedPath=stimulus.audio.normal.url;assert.match(selectedPath,/^medien\/lernen\/[a-f0-9]{64}\.wav$/);
    const source=await readFile(path.join(root,selectedPath));assert.equal(createHash('sha256').update(source).digest('hex'),stimulus.audio.normal.sha256);

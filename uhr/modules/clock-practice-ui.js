@@ -66,7 +66,7 @@ function answerClock(format,change,enabled,displayOnly=null){
  const readout=el('p',undefined,'time');
  const h=selectTimeField('Stunde','小时',format==='12h'?12:24,format==='12h'?1:0);
  const m=selectTimeField('Minute','分钟',60);
- const tools=el('div',undefined,'dial-hand-mode'),fields=el('div',undefined,'free-clock-fields'),steps=el('div',undefined,'free-clock-steps');
+ const tools=el('div',undefined,'dial-hand-mode'),fields=el('div',undefined,'free-clock-fields'),steps=el('div',undefined,'free-clock-steps');fields.append(h.label,m.label);
  const hands={hour:button('Stundenzeiger','时针',()=>choose('hour')),minute:button('Minutenzeiger','分针',()=>choose('minute'))};
  function choose(hand){if(!enabled())return;chosenHand=hand;paint();}
  for(const [k,b] of Object.entries(hands)){tools.append(b);b.setAttribute('aria-pressed',String(k===chosenHand));}
