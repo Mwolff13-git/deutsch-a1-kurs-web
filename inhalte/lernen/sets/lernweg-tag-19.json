@@ -1318,7 +1318,7 @@
         {
           "text": "Reparatur",
           "zh": "修理",
-          "ipa": "ˈreːparˌɑtuːɾ",
+          "ipa": "ʁepaʁaˈtuːɐ̯",
           "start": 4
         }
       ],
@@ -1326,7 +1326,7 @@
         "normal": "medien/lernen/8a6e69a407f4bf65d78c1b3fb9ddb06c1bbde633810ec14080e36f60b2f5aa87.wav",
         "slow": "medien/lernen/15f438c5fe224a2e30d80e20a5d49c9c18ac5d5a4f24e3423aaba2add7605545.wav"
       },
-      "ipa": "diː ˈreːparˌɑtuːɾ",
+      "ipa": "diː ʁepaʁaˈtuːɐ̯",
       "sourceType": "lernweg-karte",
       "help": "Die Reparatur dauert einen Tag.",
       "helpZh": "维修需要一天。"

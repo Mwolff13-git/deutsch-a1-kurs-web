@@ -327,124 +327,146 @@
     {
       "id": "d14-redaktion-03-a",
       "type": "card",
-      "prompt": "Die Ankunft ist das Ende der Fahrt.",
-      "zh": "到达是行程的终点。",
+      "prompt": "Ankunft: Der Zug kommt am Bahnhof an.",
+      "zh": "到达：火车到达一个车站。",
       "words": [
-        {
-          "text": "Die",
-          "zh": "定冠词（阴性或复数）",
-          "ipa": "diː",
-          "start": 0
-        },
         {
           "text": "Ankunft",
           "zh": "到达",
-          "ipa": "ˈankˌʊnft",
-          "start": 4
+          "ipa": "ˈankʊnft",
+          "start": 0
         },
         {
-          "text": "ist",
-          "zh": "是（sein 的第三人称单数）；是；在",
-          "ipa": "ɪst",
-          "audio": {
-            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
-          },
-          "start": 12
-        },
-        {
-          "text": "das",
-          "zh": "这个；中性定冠词；这；这个",
-          "ipa": "das",
-          "audio": {
-            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
-          },
-          "start": 16
-        },
-        {
-          "text": "Ende",
-          "zh": "结束",
-          "ipa": "ˈɛndə",
-          "start": 20
-        },
-        {
-          "text": "der",
-          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "text": "Der",
+          "zh": "阳性定冠词",
           "ipa": "deːɐ̯",
           "audio": {
             "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
           },
-          "start": 25
+          "start": 9
         },
         {
-          "text": "Fahrt",
-          "zh": "行程；乘车",
-          "ipa": "ˈfɑːɾt",
-          "start": 29
+          "text": "Zug",
+          "zh": "火车",
+          "ipa": "t͡suːk",
+          "audio": {
+            "normal": "medien/lernen/71d8ddf06627e91c33afa32f02968c177cfaf844f7c1cac9ca9b41fe8bf0f8fb.wav"
+          },
+          "start": 13
+        },
+        {
+          "text": "kommt",
+          "zh": "来（与 an 组成 ankommen，到达）",
+          "ipa": "kɔmt",
+          "audio": {
+            "normal": "medien/lernen/55ae78e7ed53bf29a422207466ac5be28c47e6f223f1644b8ef8b53090a608b4.wav"
+          },
+          "start": 17
+        },
+        {
+          "text": "am",
+          "zh": "在（an dem 的缩合）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 23
+        },
+        {
+          "text": "Bahnhof",
+          "zh": "火车站",
+          "ipa": "ˈbaːnhoːf",
+          "audio": {
+            "normal": "medien/lernen/4cee4c5d6bef724985617c545f452d923e126403bd04885779f205bee533a749.wav"
+          },
+          "start": 26
+        },
+        {
+          "text": "an",
+          "zh": "ankommen 的可分前缀",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 34
         }
       ],
-      "ipa": "diː ˈʔankʊnft ɪst das ˈʔɛndə deːɐ̯ faːɐ̯t",
-      "sourceType": "lernweg-karte"
+      "ipa": "ˈʔankʊnft deːɐ̯ t͡suːk kɔmt ʔam ˈbaːnhoːf ʔan",
+      "sourceType": "lernweg-karte",
+      "help": "Ankunft und Abfahrt gibt es auch an Zwischenbahnhöfen. Sie sind nicht immer das Ende oder der Beginn der gesamten Fahrt.",
+      "helpZh": "中途停靠站也有到达和出发时间，并不一定是整段行程的终点或起点。"
     },
     {
       "id": "d14-redaktion-03-b",
       "type": "card",
-      "prompt": "Die Abfahrt ist der Beginn der Fahrt.",
-      "zh": "出发是行程的起点。",
+      "prompt": "Abfahrt: Der Zug fährt am Bahnhof ab.",
+      "zh": "出发：火车从一个车站开走。",
       "words": [
-        {
-          "text": "Die",
-          "zh": "定冠词（阴性或复数）",
-          "ipa": "diː",
-          "start": 0
-        },
         {
           "text": "Abfahrt",
           "zh": "出发",
-          "ipa": "ˈapfˌɑːɾt",
-          "start": 4
+          "ipa": "ˈapfaːɐ̯t",
+          "start": 0
         },
         {
-          "text": "ist",
-          "zh": "是（sein 的第三人称单数）；是；在",
-          "ipa": "ɪst",
-          "audio": {
-            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
-          },
-          "start": 12
-        },
-        {
-          "text": "der",
-          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "text": "Der",
+          "zh": "阳性定冠词",
           "ipa": "deːɐ̯",
           "audio": {
             "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
           },
-          "start": 16
+          "start": 9
         },
         {
-          "text": "Beginn",
-          "zh": "开始时间",
-          "ipa": "bəɡˈɪn",
-          "start": 20
-        },
-        {
-          "text": "der",
-          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
-          "ipa": "deːɐ̯",
+          "text": "Zug",
+          "zh": "火车",
+          "ipa": "t͡suːk",
           "audio": {
-            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+            "normal": "medien/lernen/71d8ddf06627e91c33afa32f02968c177cfaf844f7c1cac9ca9b41fe8bf0f8fb.wav"
           },
-          "start": 27
+          "start": 13
         },
         {
-          "text": "Fahrt",
-          "zh": "行程；乘车",
-          "ipa": "ˈfɑːɾt",
-          "start": 31
+          "text": "fährt",
+          "zh": "行驶（与 ab 组成 abfahren，出发）",
+          "ipa": "fɛːɐ̯t",
+          "audio": {
+            "normal": "medien/lernen/b5e796a87a79be2e4d70e41c311327db39c0839f336a1b07081dcdb3d9c74eb3.wav"
+          },
+          "start": 17
+        },
+        {
+          "text": "am",
+          "zh": "在（an dem 的缩合）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 23
+        },
+        {
+          "text": "Bahnhof",
+          "zh": "火车站",
+          "ipa": "ˈbaːnhoːf",
+          "audio": {
+            "normal": "medien/lernen/4cee4c5d6bef724985617c545f452d923e126403bd04885779f205bee533a749.wav"
+          },
+          "start": 26
+        },
+        {
+          "text": "ab",
+          "zh": "abfahren 的可分前缀",
+          "ipa": "ap",
+          "audio": {
+            "normal": "medien/lernen/14f7f5d4f0c4a6da53d28d856d42f7d233d399c5fd68697098406073e661437b.wav"
+          },
+          "start": 34
         }
       ],
-      "ipa": "diː ˈʔapfaːɐ̯t ɪst deːɐ̯ bəˈɡɪn deːɐ̯ faːɐ̯t",
-      "sourceType": "lernweg-karte"
+      "ipa": "ˈʔapfaːɐ̯t deːɐ̯ t͡suːk fɛːɐ̯t ʔam ˈbaːnhoːf ʔap",
+      "sourceType": "lernweg-karte",
+      "help": "Ankunft und Abfahrt gibt es auch an Zwischenbahnhöfen. Sie sind nicht immer das Ende oder der Beginn der gesamten Fahrt.",
+      "helpZh": "中途停靠站也有到达和出发时间，并不一定是整段行程的终点或起点。"
     },
     {
       "id": "d14-redaktion-03-quiz",

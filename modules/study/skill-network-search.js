@@ -13,6 +13,13 @@ const terms=Object.freeze({
 });
 export const searchLiteral=s=>String(s??'').toLocaleLowerCase('de').normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 export const searchAlias=s=>searchLiteral(s).replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').normalize('NFD').replace(/\p{M}/gu,'');
+// Match German umlauts either as base letters or their conventional ae/oe/ue spelling.
+export const searchForms=value=>{
+ const literal=String(value??'').trim().toLocaleLowerCase('de').normalize('NFKC');
+ const fold=text=>text.normalize('NFKD').replace(/\p{M}/gu,'').replace(/ß/gu,'ss');
+ return [fold(literal),fold(literal.replace(/ä/gu,'ae').replace(/ö/gu,'oe').replace(/ü/gu,'ue'))];
+};
+export const searchFormsMatch=(a,b,match)=>match(a[0],b[0])||match(a[1],b[1]);
 export function searchSkills(query,records){
  const words=searchLiteral(query).split(/\s+/).filter(Boolean);
  if(!words.length)return [];
@@ -20,10 +27,10 @@ export function searchSkills(query,records){
    if(!node.position)return [];
    const titles=[...node.title,...(terms[node.id]??[])].map(searchLiteral);
    const more=[entry?.prompt,entry?.title,entry?.zh,entry?.titleZh,...(node.step?.instruction??[])].map(searchLiteral);
-   const aliases=titles.map(searchAlias),fallback=more.map(searchAlias);
+   const aliases=titles.map(searchForms),fallback=more.map(searchForms);
    const score=words.map(q=>{
-     const alias=searchAlias(q);
-     return titles.includes(q)?10:aliases.includes(alias)?9:titles.some(t=>t.includes(q))?6:aliases.some(t=>t.includes(alias))?5:more.some(t=>t.includes(q))?3:fallback.some(t=>t.includes(alias))?2:0;
+     const alias=searchForms(q);
+     return titles.includes(q)?10:aliases.some(t=>searchFormsMatch(t,alias,(a,b)=>a===b))?9:titles.some(t=>t.includes(q))?6:aliases.some(t=>searchFormsMatch(t,alias,(a,b)=>a.includes(b)))?5:more.some(t=>t.includes(q))?3:fallback.some(t=>searchFormsMatch(t,alias,(a,b)=>a.includes(b)))?2:0;
    });
    return score.includes(0)?[]:[{node,entry,score:score.reduce((sum,x)=>sum+x,0)}];
  }).sort((a,b)=>b.score-a.score||a.node.id.localeCompare(b.node.id));

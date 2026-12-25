@@ -202,6 +202,46 @@ try{
    assert.equal(await ev("new URL(location.href).searchParams.get('netz-gesten')"),variant);
    console.log('STEP_EXPANSION PASS '+JSON.stringify({width,height,variant,newFamily,exact,accesses:221,goals:216,groups:22}));
  }
+
+ // Regression check of actual global nav, lane focus, comparison links and
+ // dropdown: comparison and lane selection must not silently reset.
+ await load(390,844,'a');
+ await click('[data-step-track-toggle="reading"]');
+ await eventually(`${graph}.dataset.stepTrackFocus==='reading'`,'G09 track focus absent');
+ assert.equal((await saved()).ui.selectedTrack,'reading');
+ await click('[data-course-link="start"]');
+ await eventually("location.hash==='#start'&&new URL(location.href).searchParams.get('netz-schritte')==='v3'",'S03 start dropped V3');
+ await click('[data-course-link="lernnetz"]');
+ await eventually(`${graph}?.dataset.stepExpansion==='v3'&&${graph}.dataset.stepTrackFocus==='reading'`,'G09/S03 return lost map or track focus');
+ await click('#zoom-reset');
+ await eventually(`!${graph}.dataset.stepTrackFocus`,'G09 reset left dampened lanes');
+ assert.equal((await saved()).ui?.selectedTrack,undefined);
+ await click('[data-v2-gesture-toggle]');
+ await eventually(`${graph}.dataset.zoomGesture==='b'`,'G12 gesture switch failed');
+ for(const selector of ['[data-step-expansion-previous]','[data-pilot-compare]']){
+   assert.equal(await ev(`new URL(${$(selector)}.href).searchParams.get('netz-gesten')`),'b');
+ }
+ // Stage filter must outrank a local family scope for the node picker.
+ await ev(`${$('[data-step-group-node="sgrp:3:reading"]')}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
+ await eventually(`${graph}.dataset.pilotBranch==='lesen'`,'G06 reading branch absent');
+ await click('[data-pilot-pick-group="zahlen-uhrzeit"]');
+ await eventually(`${graph}.dataset.pilotGroup==='zahlen-uhrzeit'`,'G06 family absent');
+ await ev(`(()=>{const e=document.getElementById('group-picker');e.value='stage:5';e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+ const picked=await ev("[...document.getElementById('node-picker').options].slice(1).map(o=>o.value)");
+ assert.equal(picked.length,18,'G06 stage 5 should expose all stage 5 access rows, not the old family');
+ assert.ok(!picked.includes('zug-abfahrt-lesen'));
+ console.log('GRAPH_QA navigation, track focus, stage filter and gesture comparison pass');
+ // Short layout intentionally preserves readable touch targets, so the
+ // branch button should advertise a start position, not a false full fit.
+ await load(320,380,'b');
+ await ev(`${$('[data-step-group-node="sgrp:3:reading"]')}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
+ await eventually(`${graph}.dataset.pilotBranch==='lesen'`,'G13 reading branch absent');
+ await click('[data-pilot-pick-group="zahlen-uhrzeit"]');
+ await eventually(`${graph}.dataset.pilotGroup==='zahlen-uhrzeit'`,'G13 family absent');
+ await eventually(`${$('[data-v5-branch-fit]')}.textContent.includes('Astanfang')`,'G13 scrollable branch misleadingly promises fit');
+ await click('[data-v5-branch-fit]');
+ assert.equal((await saved()).frame.wholeBranch,undefined);
+ console.log('GRAPH_QA scrollable branch start pass');
  await open('faehigkeiten-baum.html?netz-v4=all&netz-gruppen=v2-voll');
  await eventually(`${graph}?.dataset.focusId==='a1-root'`,'prior map missing');
  await click('[data-v4-mode=steps]');

@@ -34,7 +34,8 @@ export function cleanNetworkViewUI(raw){
  const listId=viewId(raw.listId),mapId=viewId(raw.mapId),focus=['search','list','map'].includes(raw.focus)?raw.focus:null;
  const queryLimit=Number.isInteger(raw.queryLimit)&&raw.queryLimit>=40&&raw.queryLimit<=4000&&raw.queryLimit%40===0?raw.queryLimit:40;
  const documentScroll=scroll(raw.documentScroll),listScroll=scroll(raw.listScroll),resultScroll=scroll(raw.resultScroll);
- const flags={...(raw.cross===true?{cross:true}:{}),...(raw.sequence===true?{sequence:true}:{})};
+ const track=['words','grammar','listening','reading','response'].includes(raw.selectedTrack)?raw.selectedTrack:null;
+ const flags={...(track?{selectedTrack:track}:{}),...(raw.cross===true?{cross:true}:{}),...(raw.sequence===true?{sequence:true}:{})};
  const state={...(query?{query,queryLimit}:{}),...(group?{group}:{}),...(searchId?{searchId}:{}),...(listId?{listId}:{}),...(mapId?{mapId}:{}),
   ...(focus?{focus}:{}),...(documentScroll!==null?{documentScroll}:{}),...(listScroll!==null?{listScroll}:{}),...(resultScroll!==null?{resultScroll}:{}),...flags};
  return Object.keys(state).length?state:null;

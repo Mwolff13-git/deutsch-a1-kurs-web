@@ -24,7 +24,7 @@ import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBl
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
 import {isFullSequencePreview,sequenceForTask} from './learning-sequence-navigation.js';
 import {studySequenceControls} from './learning-sequence-study-ui.js';
-import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
+import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseProgressReadable,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
 import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
 import {networkReturnHref} from './network-return-route.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
@@ -48,7 +48,7 @@ const courseModuleViews=new Map();
 let learningDirectoryQuery="";
 async function loadSet(entry){
   if(!cache.has(entry.id)){
-    const payload=await readJSON('inhalte/lernen/sets/'+entry.file);
+    const payload=await readJSON('inhalte/lernen/sets/'+entry.file,{recover:false});
     cache.set(entry.id,validateSet(payload,entry));
   }
   return cache.get(entry.id);
@@ -104,7 +104,9 @@ function directory(area,move){
   if(area==='ueben'){input.value=practiceDirectory.query;group.value=practiceDirectory.group;}
   else input.value=learningDirectoryQuery;
 
-  let ratings=area==='lernweg'?readPerformance(storage,learningProgress.snapshot().records,menuIndex?.objectiveKeys??new Set()):null;
+  const learning=area==='lernweg',snapshot=learning?learningProgress.snapshot():null;
+  const ratings=learning&&menuIndex&&courseProgressReadable(snapshot)?
+    readPerformance(storage,snapshot.records,menuIndex.objectiveKeys,menuIndex.mixedObjectiveKeys):null;
   const counter=node('p');counter.setAttribute('aria-live','polite');
   const ordinary=s=>{
     const li=node('li'),a=link(s.title,s.zh,'#'+area+'/'+s.id);
@@ -138,10 +140,10 @@ function directory(area,move){
     counter.textContent=found.length?String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
   }
   input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);
-  if(ratings)pane.append(skillsInvitation(isFullSequencePreview()));
-  if(ratings)pane.append(dual('p','Treffsicherheit: Die Sterne zählen nur bewertete Aufgaben. Pro Aufgabe gilt das letzte Ergebnis.','答题准确率：星级只统计已评分的题目，每题以最近一次结果为准。','hint study-rating-help'));
-  else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
-  if(area==='lernweg'&&!menuIndex)pane.append(dual('p','Treffsicherheit nicht verfügbar.','暂时无法显示答题准确率。','hint'),passiveRetry());
+  if(learning)pane.append(skillsInvitation(isFullSequencePreview()));
+  if(ratings)pane.append(dual('p','Treffsicherheit: Pro bewerteter Aufgabe gilt das letzte Ergebnis. Selbst geprüfte Texte zählen nicht; bei gemischten Aufgaben zählen nur die prüfbaren Angaben nach bestätigtem Vergleich.','答题准确率：每道计分题以最近一次结果为准。自查文本不计分；综合任务须确认核对，且仅统计可评分的信息。','hint study-rating-help'));
+  else if(!learning)pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
+  if(learning&&!ratings)pane.append(dual('p','Treffsicherheit nicht verfügbar.','暂时无法显示答题准确率。','hint'),passiveRetry());
   pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);
   if(area==='ueben')pane.prepend(link('Freies Üben','自由练习','#start'));
   page.replaceChildren(pane);if(move)focus(h);
@@ -169,10 +171,21 @@ function trackEntry(taskId,afterSave,topicId){
     label.replaceChildren(...(copy?[dual('span',...copy)]:[]));
     label.hidden=!copy;
   };
-  const priorResult=learningResult(snapshot,taskId);
-  showStatus(priorResult);
-  if(snapshot.warnings.includes('damaged'))notice.append(dual('p',
-    'Ein Teil des gespeicherten Lernstands konnte nicht gelesen werden.','部分已保存的学习进度无法读取。'));
+  const priorResult=courseProgressReadable(snapshot)?learningResult(snapshot,taskId):null;
+  const refreshStatus=()=>{
+    const current=learningProgress.snapshot();
+    showStatus(courseProgressReadable(current)?learningResult(current,taskId):null);
+    if(!courseProgressReadable(current)) notice.replaceChildren(dual('p',
+      'Der gespeicherte Lernstand konnte nicht vollständig gelesen werden.','无法完整读取已保存的学习进度。'));
+    else if(notice.dataset.readWarning==='true')notice.replaceChildren();
+    notice.dataset.readWarning=String(!courseProgressReadable(current));
+  };
+  refreshStatus();
+  // Update only the badge: an exercise's unsubmitted fields and disclosures
+  // remain in the current DOM, even when another tab writes a result.
+  const observe=event=>{if(isLearningProgressKey(event.key))refreshStatus();};
+  window.addEventListener('storage',observe);
+  screen.push(()=>window.removeEventListener('storage',observe));
   const onResult=result=>{
     if(!canOpenNetworkTarget(taskId))return;
     const saved=learningProgress.record(taskId,result);
@@ -180,8 +193,11 @@ function trackEntry(taskId,afterSave,topicId){
       afterSave?.(result);
       showStatus(result);
       notice.replaceChildren();
+      delete notice.dataset.readWarning;
+      refreshStatus();
       sequence.onSaved(result);
     }else{
+      delete notice.dataset.readWarning;
       notice.replaceChildren(dual('p',
         'Der Lernstand konnte nicht gespeichert werden. Du kannst die Aufgabe weiter bearbeiten.',
         '无法保存学习进度。你可以继续做这道题。'));
@@ -302,6 +318,12 @@ async function show(move=true){
     if(move)focus(h);
     return;
   }
+  if(route.invalidReview){
+    const h=dual('h2','Diese Nachbereitung ist nicht verfügbar.','此复盘链接不可用。');
+    page.replaceChildren(h,link('Zum Prüfungstraining','查看考试练习','#pruefungen'));
+    if(move)focus(h);
+    return;
+  }
   if(current||review||isExamSet(examSet)){
     if(!isExamSet(examSet)){
       page.replaceChildren(dual('p','Dieses Prüfungstraining ist nicht verfügbar.','此考试练习不可用。'));
@@ -385,10 +407,11 @@ async function show(move=true){
     if(key)page.replaceChildren(dual('p',...(fullRailSeries?['Lernschritt lädt …','正在加载学习步骤…']:['Pilotschritt lädt …','正在加载试学步骤…'])));
     try{
       const step=await loadPilotStep(key,loadEntry);
-      if(ordinaryFrame())renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext,fullRailSeries});
+      if(ordinaryFrame())renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry,sourceSet:id=>catalogueById.get(id),repeating:route.repeating,sequenceContext,fullRailSeries});
     }catch{
       if(ordinaryFrame())page.replaceChildren(
         dual('p',...(fullRailSeries?['Der Lernschritt konnte nicht geladen werden.','无法加载学习步骤。']:['Der Pilotschritt konnte nicht geladen werden.','无法加载试学步骤。'])),
+        btn('Erneut laden','重新加载',()=>show()),
         link(...(fullRailSeries?['Zur Übersicht der Lernreihe','返回学习系列总览']:['Zur Pilotübersicht','返回试学目录']),'#lernweg/'+pilotId),
         link('Zum Lernweg','返回学习路径','#lernweg'));
     }
@@ -400,10 +423,11 @@ async function show(move=true){
     if(planned)page.replaceChildren(dual('p','Lernschritt lädt …','正在加载学习步骤…'));
     try{
       const step=await loadSkillStep(planned,loadEntry);
-      if(ordinaryFrame())renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext,fullRailSeries:isFullSequencePreview()});
+      if(ordinaryFrame())renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry,sourceSet:id=>catalogueById.get(id),repeating:route.repeating,sequenceContext,fullRailSeries:isFullSequencePreview()});
     }catch{
       if(ordinaryFrame())page.replaceChildren(
         dual('p','Der Lernschritt konnte nicht geladen werden.','无法加载学习步骤。'),
+        btn('Erneut laden','重新加载',()=>show()),
         link('Zum Fähigkeitenbaum','返回技能树',skillsRoute()),
         link('Gezielt üben','专项练习','#ueben'));
     }
@@ -432,10 +456,10 @@ async function show(move=true){
     if(examSignature(examAttempts.snapshot())!==seenExamState){void show(move);return;}
     item(area,entry,entries,hash,move,numberIndex,sequenceContext);
     if(/\?modul=zahlen$/.test(hash)&&!numberIndex)page.append(dual('p','Zahlenauswahl nicht verfügbar.','数字练习暂不可用。','hint'),passiveRetry());
-  }catch{if(ordinaryFrame())page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),link('Alle Themen','所有主题','#'+area));}
+  }catch{if(ordinaryFrame())page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),btn('Erneut laden','重新加载',()=>show()),link('Alle Themen','所有主题','#'+area));}
 }
 try {
-  catalogue=validateCatalogue(await readJSON('inhalte/lernen/katalog.json'));
+  catalogue=validateCatalogue(await readJSON('inhalte/lernen/katalog.json',{recover:false}));
   catalogueById=new Map(catalogue.map(set=>[set.id,set]));
   const passive=()=>['start','fortschritt'].includes(courseRoute(location.hash).page);
   async function refreshPassive(){
@@ -457,4 +481,4 @@ try {
   window.addEventListener('pageshow',e=>{if(e.persisted&&!passive())void show(false);else if(passive())void refreshPassive();});
   watchExamState(()=>{if(examSignature(examAttempts.snapshot())!==seenExamState)void show(false);});
   await show(false);
-}catch{page.replaceChildren(dual('p','Lerninhalte konnten nicht geladen werden.','无法加载学习内容。'),link('Lernweg neu laden','重新打开学习路径','./'));}
+}catch{page.replaceChildren(dual('p','Lerninhalte konnten nicht geladen werden.','无法加载学习内容。'),btn('Erneut laden','重新加载',()=>location.reload()));}

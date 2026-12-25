@@ -145,6 +145,7 @@ export function renderClockPractice({mode,allowed=()=>true,signal,base=new URL('
      items=shuffled(dialogues.filter(x=>x.level===level)).slice(0,3);
     }else{
      index??=await loadClockAudio(request.signal);items=selectTimeRound(makeTimePool(index,level,mode),countValue);
+     if(items.length!==countValue)throw Error('incomplete clock practice round');
     }
     if(!active()||generation!==own||request.signal.aborted)return;
     if(!items.length){showSetup(['Für diese Stufe sind noch keine geprüften Aufgaben verfügbar.','这一难度暂无经过审核的练习。']);return;}

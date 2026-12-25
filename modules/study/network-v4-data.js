@@ -1,3 +1,4 @@
+import {searchForms,searchFormsMatch as compareForms} from './skill-network-search.js';
 import {canUseNetwork,isExamCourseRoute,isExamSet} from './exam-network-policy.js';
 import {reviewedV4EntryTitle} from './network-v4-reviewed-titles.js';
 import {prepareFullNetwork} from './network-v2-full-overlay.js';
@@ -11,10 +12,6 @@ const compare=(a,b)=>a<b?-1:a>b?1:0;
 const sortNodes=(a,b)=>(a.order??0)-(b.order??0)||compare(a.id,b.id);
 const protectedId=value=>typeof value==='string'&&value.split(/[/:#]/u).some(isExamSet);
 const allowedRoute=value=>value==null||/^#(?:lernweg|ueben)\/[\w.-]+(?:\/[\w.-]+)*$/u.test(value)||/^\.\/verben\/\?(?:verb|grammatik)=[\w%.-]+$/u.test(value);
-const cleanSearch=value=>String(value??'').trim().toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/ß/gu,'ss');
-const searchUmlautAlias=value=>cleanSearch(String(value??'').toLowerCase().normalize('NFKC').replace(/ä/gu,'ae').replace(/ö/gu,'oe').replace(/ü/gu,'ue'));
-const searchForms=value=>[cleanSearch(value),searchUmlautAlias(value)];
-const compareForms=(a,b,match)=>match(a[0],b[0])||match(a[1],b[1]);
 const contains=(text,query)=>text.includes(query);
 const equals=(text,query)=>text===query;
 const starts=(text,query)=>text.startsWith(query);

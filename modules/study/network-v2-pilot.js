@@ -91,21 +91,26 @@ const familyTitles=Object.freeze({
 });
 
 const anonymousTitle=n=>[n.title[0],n.title[1]];
-const freezeRows=(rows,branchKey,groupKey,originTitle)=>{
+const freezeRows=(rows,branchKey,groupKey,originTitle,reviewedLabels)=>{
+ const reviewedTitle=node=>{
+   const prior=reviewedLabels?.get(node.id);
+   return prior?.progressId===node.progressId&&prior?.href===node.href&&node.title[1]==='学习内容'&&prior.title[1]!=='学习内容'
+     ?[...prior.title]:anonymousTitle(node);
+ };
  // Contextually duplicate labels must remain distinct in either language,
  // without generating a teaching claim or changing a stored source title.
  const counts=[new Map(),new Map()];
- for(const row of rows)row.node.title.forEach((value,i)=>counts[i].set(value,(counts[i].get(value)??0)+1));
+ for(const row of rows)reviewedTitle(row.node).forEach((value,i)=>counts[i].set(value,(counts[i].get(value)??0)+1));
  const ordinal=[new Map(),new Map()];
  return Object.freeze(rows.map(({node,source})=>{
-   const baseTitle=anonymousTitle(node);
+   const baseTitle=reviewedTitle(node);
    const mapTitle=baseTitle.map((value,i)=>{
      if(counts[i].get(value)===1)return value;
      const current=(ordinal[i].get(value)??0)+1;
      ordinal[i].set(value,current);
      return value+' ('+current+')';
    });
-   return Object.freeze({...node,pilotId:node.id,pilotKey:branchKey,pilotGroupKey:groupKey,
+   return Object.freeze({...node,title:Object.freeze(baseTitle),pilotId:node.id,pilotKey:branchKey,pilotGroupKey:groupKey,
      pilotTitleDetails:source?.title??originTitle,pilotSource:source??null,
      pilotMapTitle:mapTitle.some((v,i)=>v!==baseTitle[i])?Object.freeze(mapTitle):null});
  }));
@@ -124,9 +129,9 @@ export function expandSemanticBranches(original,{index,stepGroups,permit=noop,ed
  }
  function attach(key,parent,mode,sections,rows,packages=[]){
    const byKey=new Map(),groups=[];
-   const direct=sections.length?null:freezeRows(rows,key,null,parent.title);
+   const direct=sections.length?null:freezeRows(rows,key,null,parent.title,original.labels);
    for(const [order,part] of sections.entries()){
-     const members=freezeRows(part.rows,key,part.key,part.title);
+     const members=freezeRows(part.rows,key,part.key,part.title,original.labels);
      const group=Object.freeze({id:groupPrefix+key+':'+part.key,key:part.key,pilotKey:key,
        parentId:parent.id,kind:'group',title:Object.freeze([...part.title]),members:Object.freeze(members.map(n=>n.id)),
        href:null,themeIds:parent.themeIds??[],order});
@@ -153,7 +158,7 @@ export function expandSemanticBranches(original,{index,stepGroups,permit=noop,ed
      const newIds=new Set(group.rows.filter(r=>r.node.stepExpansion).map(r=>r.node.id));
      for(const [family,part] of byFamily){
        const added=part.filter(r=>newIds.has(r.node.id));if(!added.length||!familyTitle(family))continue;
-       const groupKey='f:'+family,members=freezeRows(added,key,groupKey,familyTitle(family));
+       const groupKey='f:'+family,members=freezeRows(added,key,groupKey,familyTitle(family),original.labels);
        const child=Object.freeze({id:groupPrefix+key+':'+groupKey,key:groupKey,pilotKey:key,parentId:group.id,kind:'group',
          title:Object.freeze([...familyTitle(family)]),members:Object.freeze(members.map(n=>n.id)),href:null,themeIds:group.themeIds??[],order:groups.length});
        byKey.set(groupKey,Object.freeze({group:child,rows:members}));groups.push(child);for(const row of members)register(row);
@@ -185,7 +190,7 @@ export function expandSemanticBranches(original,{index,stepGroups,permit=noop,ed
    if(meeting){
      const key=meeting.key,byKey=new Map(meeting.byKey),groups=[...meeting.groups];
      for(const part of sections){
-       const members=freezeRows(part.rows,key,part.key,part.title);
+       const members=freezeRows(part.rows,key,part.key,part.title,original.labels);
        const group=Object.freeze({id:groupPrefix+key+':'+part.key,key:part.key,pilotKey:key,parentId:parent.id,kind:'group',
          title:part.title,members:Object.freeze(members.map(n=>n.id)),href:null,themeIds:parent.themeIds??[],order:groups.length});
        byKey.set(group.key,Object.freeze({group,rows:members}));groups.push(group);

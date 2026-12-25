@@ -1,0 +1,1328 @@
+{
+  "schema": "course-qa-reviewed-overlay/v5",
+  "status": "approved",
+  "base": "befd9d50be081a91b2b43ee5c22b3c61c6cabd9b",
+  "priorRepairSha256": "ff61ed8b6aad8853396daa29513e6c80bd7b912409819ad07fa3829aa1563a0e",
+  "review": {
+    "reviewer": "Independent Astra QA 2026-12-26",
+    "scope": "12 exact ordinary-content sets, 20 canonical entries and 149 leaf pointers independently approved; formal exam bytes, IDs, roster and relationships unchanged. C11 and M05 UI still independently verified separately."
+  },
+  "files": [
+    {
+      "path": "inhalte/lernen/sets/a1-m07-l01.json",
+      "beforeSha256": "0782e7a5bff42e65a7adf5073b5827b8afe90bb4f24594cb2a22941bb1e171be",
+      "afterSha256": "193ecf41b2ca50b9012a230d680ec0f639a1c43e41aa5d405193d3ee3483628d",
+      "entries": [
+        {
+          "id": "m07-l01-write",
+          "pointers": [
+            {
+              "pointer": "/fields/2/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "0be81dc6bc2d9c8df50e3c69e82b4f8401042de3c001368bad30dd3ccd226d02",
+              "newValue": "0157000 019"
+            },
+            {
+              "pointer": "/fields/2/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "36dc824c294bfc4f79a9e38494ef5d9fb505a2d7a808a2cd7cbdb74fa1320c14",
+              "newValue": "0157000-019"
+            },
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "37046cbf0e868ef2b278d1a5614acd0e0473e8aa643ba6fd4a318191cb01a434",
+              "newValue": "0157 000019"
+            },
+            {
+              "pointer": "/fields/2/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "66f2f29ce31bec07d397e8248c492cc7a206da4ed9310b7e1fe590d234d98f5b",
+              "newValue": "0157 000-019"
+            },
+            {
+              "pointer": "/fields/2/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "793c92e533cddbbcc499fef7c963831d0641636121d1085231de0c9f647552b1",
+              "newValue": "0157-000019"
+            },
+            {
+              "pointer": "/fields/2/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "5c84d3eb1c1c564288b250b8a8a7fec539957f3b5e52f1aa3faa657796a178bc",
+              "newValue": "0157-000 019"
+            }
+          ]
+        },
+        {
+          "id": "m07-l01-review-write-1",
+          "pointers": [
+            {
+              "pointer": "/fields/2/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "01da3986e943e576d56c1fa328283b53fcb55048a4c72051d15f2ec3102713ed",
+              "newValue": "0157009 702"
+            },
+            {
+              "pointer": "/fields/2/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "0b52ec41b14133780cbe806c5f7da64389bd20fe906f4a01ce692a52ae61e0b1",
+              "newValue": "0157009-702"
+            },
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "6806fc5fc4f0b2d25987366ca5f970b9311e5e2daff98cd0683728fa439a3702",
+              "newValue": "0157 009702"
+            },
+            {
+              "pointer": "/fields/2/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "91fbda5844e94000a3f2f244cbf0ffb08e74b079f5e0bafa97d8db0dea01f467",
+              "newValue": "0157 009-702"
+            },
+            {
+              "pointer": "/fields/2/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "0365d42f9e0487d0db7a3e578e1ff46144241fdf8dafb4b6fe413d8678908fb4",
+              "newValue": "0157-009702"
+            },
+            {
+              "pointer": "/fields/2/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "cb6947be2da6357e6183b7400c1fd6ad57f71ca93ba47941ec53ee800a068077",
+              "newValue": "0157-009 702"
+            }
+          ]
+        },
+        {
+          "id": "m07-l01-review-write-2",
+          "pointers": [
+            {
+              "pointer": "/fields/2/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "422117edf3907edb9102e7ed28b66a3bb4d01189e8f2616331aa493050346050",
+              "newValue": "0176010 656"
+            },
+            {
+              "pointer": "/fields/2/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "805fd79f03df10ef863129c852c442e3260574ab476f6202cd829097c66e60ce",
+              "newValue": "0176010-656"
+            },
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b90fbf9c1029254ee85f4626682036609f411605ee8fa87aa4f3cc9867590293",
+              "newValue": "0176 010656"
+            },
+            {
+              "pointer": "/fields/2/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "efbecddf8fb0e2b7ce523f0f7d152e303186be97cdf378117a219cf189faa9e9",
+              "newValue": "0176 010-656"
+            },
+            {
+              "pointer": "/fields/2/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "6d29424058eb1d58618e13bc50f2fa5c4c0fb59ba7b35471216f076f961e59f2",
+              "newValue": "0176-010656"
+            },
+            {
+              "pointer": "/fields/2/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "c94bd4309d1c36e8e00ea297fa93dfd09912ab6a52328d5124725b2f084f06a8",
+              "newValue": "0176-010 656"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m07-l04.json",
+      "beforeSha256": "e7d603d10c103a5fe13bb6179617b913593e94c691ea3b48a40e4ce118ebf7d3",
+      "afterSha256": "c156bd8b911f76bbee85a8437dae9d17f93b766ad518ab3afd3b0e5a784c9340",
+      "entries": [
+        {
+          "id": "m07-l04-write",
+          "pointers": [
+            {
+              "pointer": "/fields/5/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "05327b8ff73658d83cf60862bb7f55ee1c6591a3566ff1da0fc474031a46db6c",
+              "newValue": "15:00 Uhr"
+            },
+            {
+              "pointer": "/fields/5/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9c49ec03bc65616947a77ae798324da445e2c32f153111cfa77a7b3a0064a205",
+              "newValue": "15.00"
+            },
+            {
+              "pointer": "/fields/5/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "af88cc7c017b517689c9d862e123176942a77c2602cefd881edd445c23287d72",
+              "newValue": "15.00 Uhr"
+            }
+          ]
+        },
+        {
+          "id": "m07-l04-review-write-1",
+          "pointers": [
+            {
+              "pointer": "/fields/5/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "54c7a728e6bda07aa988bd37155c229906e332ffcff7387ae1c9efb154d892bc",
+              "newValue": "14:00 Uhr"
+            },
+            {
+              "pointer": "/fields/5/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "4231b9e027a5109bc0cebdc150235a92b1e673c484714e223499c15826769e57",
+              "newValue": "14.00"
+            },
+            {
+              "pointer": "/fields/5/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "fd773a25af7fda5a025ee7532106b160775a18d994655c0a057b58394f3db032",
+              "newValue": "14.00 Uhr"
+            }
+          ]
+        },
+        {
+          "id": "m07-l04-review-write-2",
+          "pointers": [
+            {
+              "pointer": "/fields/5/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "6ad2fee9c1e758110d582ffa65172a0ab9555b8121c8a2301a4204b1fc52ef0c",
+              "newValue": "11:00 Uhr"
+            },
+            {
+              "pointer": "/fields/5/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "7563d6d0607e21e06838bf062693e032f3e060a520406474804398845e5baa9f",
+              "newValue": "11.00"
+            },
+            {
+              "pointer": "/fields/5/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b35ff9207d622a02250536c43e292e9da145b06629b23f14a451509069b65c2d",
+              "newValue": "11.00 Uhr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m08-l01.json",
+      "beforeSha256": "4a7b77e302ae69641f41e535afce9b398a0ff0875ca3c5c651a23dee481a6649",
+      "afterSha256": "6960f46a2522d884cb16adfc2e33b4a49b54a2b4d93508b16a041afa47e7768b",
+      "entries": [
+        {
+          "id": "m08-l01-review-write-1",
+          "pointers": [
+            {
+              "pointer": "/fields/3/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "c9a4f262919224abc8da653ba0cce6762422e068dbfa26a73c631e0161d42d67",
+              "newValue": "03.07"
+            },
+            {
+              "pointer": "/fields/3/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "aab34a7e5a885c57c82cfe8cbdc2fff53c3cf64eb1fbda58f306c622af205085",
+              "newValue": "03.7"
+            },
+            {
+              "pointer": "/fields/3/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "46ef82744f248feead4afac6ed660400c7bb85ae8a11d2b99d902f70edcbbeed",
+              "newValue": "03.7."
+            },
+            {
+              "pointer": "/fields/3/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "10ac67dc94ceb4cf0079767f4719853c57e8b9c10f7d3cd5d2d5d6287bd3f71e",
+              "newValue": "3.07"
+            },
+            {
+              "pointer": "/fields/3/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "087c8677a1e66fdbd9d4699a286eec4d0a3225fc8d30c0ef3d39e979404538de",
+              "newValue": "3.07."
+            },
+            {
+              "pointer": "/fields/3/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "1c7cc7f46639036b6c0dfd158ec3a8963278375202eb3fd244bda3d35e0cfb99",
+              "newValue": "3.7"
+            },
+            {
+              "pointer": "/fields/3/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "aa0d7f080b836e47e91640e5543f8aa35a62131bec801beb26077387ce2f0e24",
+              "newValue": "3.7."
+            },
+            {
+              "pointer": "/fields/3/answers/9",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9e1a7f7b146b628a108800faa2d58317caf8ed22e44ff0604c1f723d5371a611",
+              "newValue": "03. Juli"
+            },
+            {
+              "pointer": "/fields/4/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "768f8b682b23355a9fad7655745c92d0ddcb6e87b958e041636308033986d006",
+              "newValue": "06.07"
+            },
+            {
+              "pointer": "/fields/4/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "09815d82cc7b13c49e8b95807ce385707a2c479d5c4f11eab4361cd257fff857",
+              "newValue": "06.7"
+            },
+            {
+              "pointer": "/fields/4/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "295288421ba2c6f44a085037d8d99f03340185e3b33bc09eac46a5b4f23652a1",
+              "newValue": "06.7."
+            },
+            {
+              "pointer": "/fields/4/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "e3b79928a305e38c43d6aa5f8be218210646bf7ffdeb8c2f06ea86b368a66153",
+              "newValue": "6.07"
+            },
+            {
+              "pointer": "/fields/4/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "94595ada1a6c1a2762d6931fed600272c3af3982d5aa05917047afc2d6542ae9",
+              "newValue": "6.07."
+            },
+            {
+              "pointer": "/fields/4/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "6a5f2d1f8c292fb324dcce6d83d961e95bdffb0bf865abd403e4b8d328dd47f9",
+              "newValue": "6.7"
+            },
+            {
+              "pointer": "/fields/4/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "d2e00f68e65b313793198b8702e50f36ef510848e7d9c2520efc5a08dcf9e778",
+              "newValue": "6.7."
+            },
+            {
+              "pointer": "/fields/4/answers/9",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "6e8be1084cbdfae4ad5204f7fedfb5e0ee3a0b3271d891d7d4da7036f5126f24",
+              "newValue": "06. Juli"
+            }
+          ]
+        },
+        {
+          "id": "m08-l01-review-write-2",
+          "pointers": [
+            {
+              "pointer": "/fields/3/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "3e5247a8ee3f4cdc741da82cfcdddf2b0db2b7f188f570fcd034d3130b63d278",
+              "newValue": "08.06"
+            },
+            {
+              "pointer": "/fields/3/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "50e69ad6a79978f9da7f06d64b031c7bf162ad017923160562daadd2b772d284",
+              "newValue": "08.6"
+            },
+            {
+              "pointer": "/fields/3/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "d8b268d35598506083a51ac30f9a06794d3c6368916f97d8827a5e15456f4669",
+              "newValue": "08.6."
+            },
+            {
+              "pointer": "/fields/3/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "712cacf597605d6fcd3f877d6b9b638f710132a2ee6babf84ec66422edb70e74",
+              "newValue": "8.06"
+            },
+            {
+              "pointer": "/fields/3/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "f300517f9901c57743d56e60966ed5a0160333b8b3f01a88a286e06239ab3fd5",
+              "newValue": "8.06."
+            },
+            {
+              "pointer": "/fields/3/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "ddae9672fde1c8d81ea10765c96fe69ebb623ff82b642b3b7bfe4c71920f196e",
+              "newValue": "8.6"
+            },
+            {
+              "pointer": "/fields/3/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "58d726ebf9c21ec423b0baefa9d6c6a7c7d626a19381b63fd7fb963e5ada6b51",
+              "newValue": "8.6."
+            },
+            {
+              "pointer": "/fields/3/answers/9",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "42a4abac64a5fe46617928362d04225e7a2e01fc8a031f7ae4fc7f292452c42a",
+              "newValue": "08. Juni"
+            },
+            {
+              "pointer": "/fields/4/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "cf1dc1cc29a7433e7ea1b6b6b7b6669677490da2c54a4379b2cec71eba5b2bbc",
+              "newValue": "11.06"
+            },
+            {
+              "pointer": "/fields/4/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "67dd5be7cb2c48446d920483d0526fb5e6b7b761296b5ae1d10b0add7d7a033c",
+              "newValue": "11.6"
+            },
+            {
+              "pointer": "/fields/4/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "21a369551c74f0a91bd1aed343964c8995c432dd018ba627c670f965cc6df16a",
+              "newValue": "11.6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/extra-m04-l02-cafe-payment.json",
+      "beforeSha256": "b92e457875d9ed37a14638c293df31bfad74275a318e034dcd751a6032c64685",
+      "afterSha256": "041928717c49cf19e1b270be6b22b77d6cb8c6e0172907d743dfdfd401dcef0b",
+      "entries": [
+        {
+          "id": "extra-m04-l02-cafe-payment-1",
+          "pointers": [
+            {
+              "pointer": "/passage",
+              "change": "replace",
+              "oldValueSha256": "81e666dbc75ba0c67584a1a2b4570cf46059a953abeace5f211f5c2824bafea7",
+              "newValueSha256": "afadff8984bab015dc6b8a82188267ce8bab202dacac1de9cc1dc4902bd5756a",
+              "oldValue": "Ich bezahle für uns beide.",
+              "newValue": "Tom hat einen Kaffee bestellt, du einen Tee. Tom sagt: „Ich bezahle für uns beide.“"
+            },
+            {
+              "pointer": "/passageZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "21b0fdb381881b3fceb44e2547ee337f1ba9903ee80f13e7aa6781ae398458eb",
+              "newValue": "汤姆点了一杯咖啡，你点了一杯茶。汤姆说：“我们两个人的我都付。”"
+            },
+            {
+              "pointer": "/prompt",
+              "change": "replace",
+              "oldValueSha256": "123b3acb61e41bc5dfe652859d8e7e8ea8c094947d12ba040f38eed6c0c38bdd",
+              "newValueSha256": "c891c8258dcfe31acfe8485832c45973634391d13192416eba7df094d62b2205",
+              "oldValue": "Drei verschiedene Situationen.",
+              "newValue": "Was bezahlt Tom?"
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "31ebbc8e8b84a3cf822d252e090be8e5efbbdefc2b3c8852e8a8930a30d6432e",
+              "newValueSha256": "11032c6b7dedd51f7c04cdf27d535149718ef5ae06f5cb7e52b1f45ed77256e2",
+              "oldValue": "以下是三种不同的情况。",
+              "newValue": "汤姆付哪些饮品的钱？"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/finder-06.json",
+      "beforeSha256": "8251f2e7eea7a89620674c4fdc3a379b403c6f84ccf96afa4245ac72b976bd6b",
+      "afterSha256": "9f9e2e69f48484f7fc70d7ef4f8c5bb98f55252b1a08f560c5ac27d7771aa545",
+      "entries": [
+        {
+          "id": "a1-alltag-f06",
+          "pointers": [
+            {
+              "pointer": "/sentenceCase",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+              "newValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-08.json",
+      "beforeSha256": "0da1dc9b2a13e6c789803a0a245f634efe2261cc673a7ca81cb69a5223d0cceb",
+      "afterSha256": "4ae13d2e7b47f0917e7a9ce884085110d4835160468c1a3728218ff201b5e64f",
+      "entries": [
+        {
+          "id": "d08-web-write",
+          "pointers": [
+            {
+              "pointer": "/solution",
+              "change": "replace",
+              "oldValueSha256": "316310db30ac1cbccd1e786590b3b8be81bf3e125912343063ef8ace5ecbe33a",
+              "newValueSha256": "28d7379dd1826856ff729560dac96d4dac5c1a4304e2d2d44f54046e7f756a31",
+              "oldValue": "Um sieben Uhr morgens frühstücke ich. Um neunzehn Uhr gehe ich ins Kino.",
+              "newValue": "Um neun Uhr morgens habe ich einen Arzttermin. Um sieben Uhr abends treffe ich mich mit Anna."
+            },
+            {
+              "pointer": "/solutionZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "e1427dfe52c2539fbc1f129a15107f9983b54db4bb1ad7f69a57024fc52e801e",
+              "newValue": "早上九点我约了医生。晚上七点我约了安娜见面。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-14.json",
+      "beforeSha256": "c238d0de7064c6d5e207969d8564435315ebb7adb804d45f50a3944dd2b1593a",
+      "afterSha256": "ede279bc0bdaa7364e687055cdfbffded579f3be25eb26f8df68c1b37a101b5d",
+      "entries": [
+        {
+          "id": "d14-redaktion-03-a",
+          "pointers": [
+            {
+              "pointer": "/help",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "3e8ce505a86baff1497d552ef763586e238fbbb95e482b43e82f9b0f85e98131",
+              "newValue": "Ankunft und Abfahrt gibt es auch an Zwischenbahnhöfen. Sie sind nicht immer das Ende oder der Beginn der gesamten Fahrt."
+            },
+            {
+              "pointer": "/helpZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "f3dd0e8c1f43682919bf9f437ad260d745f3a6c66b29c11414411693cb9c5add",
+              "newValue": "中途停靠站也有到达和出发时间，并不一定是整段行程的终点或起点。"
+            },
+            {
+              "pointer": "/ipa",
+              "change": "replace",
+              "oldValueSha256": "fc479e651a42a51cf5f03cebe2fd31c668ab9ce882af90f2683a0b214fbba32f",
+              "newValueSha256": "ed4a3e1e5ffe10beeab996f2bfe7603c71ab8c202b13a9ca42769a4c87145520",
+              "oldValue": "diː ˈʔankʊnft ɪst das ˈʔɛndə deːɐ̯ faːɐ̯t",
+              "newValue": "ˈʔankʊnft deːɐ̯ t͡suːk kɔmt ʔam ˈbaːnhoːf ʔan"
+            },
+            {
+              "pointer": "/prompt",
+              "change": "replace",
+              "oldValueSha256": "c728b5788bc1f3de1f96ffc7f7f4b60b19507fdbe2563ea3560370500f810d63",
+              "newValueSha256": "5c4a71581d8f3703ab773ec5c7bddf030f50915ddef641a787e6ecd20799e317",
+              "oldValue": "Die Ankunft ist das Ende der Fahrt.",
+              "newValue": "Ankunft: Der Zug kommt am Bahnhof an."
+            },
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "2f17001b460b3a4f9da32102d1d611595f29468af62dfa1c23bfdfb1897b0640",
+              "newValueSha256": "5b7d29fdf83c0b9e86b02dc862ff3816231f6b4030452aa0296f3b0960bae85a",
+              "oldValue": "diː",
+              "newValue": "ˈankʊnft"
+            },
+            {
+              "pointer": "/words/0/text",
+              "change": "replace",
+              "oldValueSha256": "77749913994a6a94ec32972d1d21b0ad830fa1e58f91d1ed5a99504a2f1893c5",
+              "newValueSha256": "7621c450b6b7d2a348067bd5f4c1d4dc8ccd8c0a789198ce7bd7cd8dd4ebf7a7",
+              "oldValue": "Die",
+              "newValue": "Ankunft"
+            },
+            {
+              "pointer": "/words/0/zh",
+              "change": "replace",
+              "oldValueSha256": "01f64dddb77f257be5729334367f57eb9d5b0889ecc42441824847da1cc08f01",
+              "newValueSha256": "76dcc1c8523e7e37876f17b367b965d6161ff2df80183fad4fa71c9d16f28244",
+              "oldValue": "定冠词（阴性或复数）",
+              "newValue": "到达"
+            },
+            {
+              "pointer": "/words/1/audio",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "56cf7fb7e299b1e36fabaa7ebcee2457b50b6e7121db2b673398df07c2132bac",
+              "newValue": {
+                "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+              }
+            },
+            {
+              "pointer": "/words/1/ipa",
+              "change": "replace",
+              "oldValueSha256": "cacbf18b8a048e2da84d79629f7993846908934916d0f41a9c65f7efc3bf327c",
+              "newValueSha256": "7320e46ef00851c49019e03bc4306163c408933e4bc5975c409f134e1423c36a",
+              "oldValue": "ˈankˌʊnft",
+              "newValue": "deːɐ̯"
+            },
+            {
+              "pointer": "/words/1/start",
+              "change": "replace",
+              "oldValueSha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+              "newValueSha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+              "oldValue": 4,
+              "newValue": 9
+            },
+            {
+              "pointer": "/words/1/text",
+              "change": "replace",
+              "oldValueSha256": "7621c450b6b7d2a348067bd5f4c1d4dc8ccd8c0a789198ce7bd7cd8dd4ebf7a7",
+              "newValueSha256": "cab472bb05062d5207fd7a01b034651e6c32a6b35c6c04575bf088e86f09faf9",
+              "oldValue": "Ankunft",
+              "newValue": "Der"
+            },
+            {
+              "pointer": "/words/1/zh",
+              "change": "replace",
+              "oldValueSha256": "76dcc1c8523e7e37876f17b367b965d6161ff2df80183fad4fa71c9d16f28244",
+              "newValueSha256": "0522362200f6acb959d6daf361eaa842edc82d3dd2c931dbc38662ec536bb4d3",
+              "oldValue": "到达",
+              "newValue": "阳性定冠词"
+            },
+            {
+              "pointer": "/words/2/audio/normal",
+              "change": "replace",
+              "oldValueSha256": "1cf3f756119f124483a264341e96c46e8d5ed96022a78b3a9ecde44126de9aa5",
+              "newValueSha256": "2ba198293eac24bc8bfc63ef557b4966d74ebbbbe06267c731966fb1c4544139",
+              "oldValue": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav",
+              "newValue": "medien/lernen/71d8ddf06627e91c33afa32f02968c177cfaf844f7c1cac9ca9b41fe8bf0f8fb.wav"
+            },
+            {
+              "pointer": "/words/2/ipa",
+              "change": "replace",
+              "oldValueSha256": "3e310e7a4eb37f5304d774be50efc60bd801ce169474929fae77241d039031b8",
+              "newValueSha256": "2ba16f4a389cd72ebb5a8795e42d55d4efc638d789ef79fb6f4c4e97f06060a1",
+              "oldValue": "ɪst",
+              "newValue": "t͡suːk"
+            },
+            {
+              "pointer": "/words/2/start",
+              "change": "replace",
+              "oldValueSha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+              "newValueSha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+              "oldValue": 12,
+              "newValue": 13
+            },
+            {
+              "pointer": "/words/2/text",
+              "change": "replace",
+              "oldValueSha256": "7ae260ab816a5ae6118dd8e73754305d59bec62f32574c6c082eef7e498d9274",
+              "newValueSha256": "724d6810deea4bc7f8127c4f3d93e20829b295a385bcade2217d78e42b9c9d99",
+              "oldValue": "ist",
+              "newValue": "Zug"
+            },
+            {
+              "pointer": "/words/2/zh",
+              "change": "replace",
+              "oldValueSha256": "7d0fb60231ef8ee2a16655aae0baaf0dd02c5935a504ba81674505243445e545",
+              "newValueSha256": "b97aa4c8fed3502e9553665f25e7b8726ce6f5e6329c17f14fea421b7945eb8e",
+              "oldValue": "是（sein 的第三人称单数）；是；在",
+              "newValue": "火车"
+            },
+            {
+              "pointer": "/words/3/audio/normal",
+              "change": "replace",
+              "oldValueSha256": "1762209a35fb7102040cad4c0b44103b4eb9360e77a42b8fc87619c79c911bff",
+              "newValueSha256": "66341d3e39e9f840c8ef8061329d18b99588b379d1d2e96052f6a2688d86eaf2",
+              "oldValue": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav",
+              "newValue": "medien/lernen/55ae78e7ed53bf29a422207466ac5be28c47e6f223f1644b8ef8b53090a608b4.wav"
+            },
+            {
+              "pointer": "/words/3/ipa",
+              "change": "replace",
+              "oldValueSha256": "8d3751310fef75a32ed5b325f30a8cc9b8e84345b41cf54ded5c33ca5e841a18",
+              "newValueSha256": "7abb19dff14ec8105d7de3038f675d64c12ade9ee30e69152770ddac673a53c6",
+              "oldValue": "das",
+              "newValue": "kɔmt"
+            },
+            {
+              "pointer": "/words/3/start",
+              "change": "replace",
+              "oldValueSha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+              "newValueSha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+              "oldValue": 16,
+              "newValue": 17
+            },
+            {
+              "pointer": "/words/3/text",
+              "change": "replace",
+              "oldValueSha256": "8d3751310fef75a32ed5b325f30a8cc9b8e84345b41cf54ded5c33ca5e841a18",
+              "newValueSha256": "891e590a9b53db4b312316e8993b9b96d080127f14c7d88ede860eeee7e7f75a",
+              "oldValue": "das",
+              "newValue": "kommt"
+            },
+            {
+              "pointer": "/words/3/zh",
+              "change": "replace",
+              "oldValueSha256": "58619bbf9d084fa0b2f63987cf0ec35c07b592c9077bf3ab6f901a777c007029",
+              "newValueSha256": "b3575a00e1a54acb38a26ba45db67a5f58760400ad6f582114eb49da124db58a",
+              "oldValue": "这个；中性定冠词；这；这个",
+              "newValue": "来（与 an 组成 ankommen，到达）"
+            },
+            {
+              "pointer": "/words/4/audio",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "74852becc471ab1cc518f11376f023b741e5f67524a06102cef900acf2c991c5",
+              "newValue": {
+                "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+              }
+            },
+            {
+              "pointer": "/words/4/ipa",
+              "change": "replace",
+              "oldValueSha256": "2e031d9cb668796428842c919de05a7d16c19a227288af20a134915708c63fee",
+              "newValueSha256": "55a609f7739e774952c9cc69dde721a6d1a0aca52f27790113bf3002c593d1f5",
+              "oldValue": "ˈɛndə",
+              "newValue": "am"
+            },
+            {
+              "pointer": "/words/4/start",
+              "change": "replace",
+              "oldValueSha256": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+              "newValueSha256": "535fa30d7e25dd8a49f1536779734ec8286108d115da5045d77f3b4185d8f790",
+              "oldValue": 20,
+              "newValue": 23
+            },
+            {
+              "pointer": "/words/4/text",
+              "change": "replace",
+              "oldValueSha256": "64679b69637c1ccbb1d57ab6fbf656c84e22e55b671380ddc890a203d361aa6f",
+              "newValueSha256": "55a609f7739e774952c9cc69dde721a6d1a0aca52f27790113bf3002c593d1f5",
+              "oldValue": "Ende",
+              "newValue": "am"
+            },
+            {
+              "pointer": "/words/4/zh",
+              "change": "replace",
+              "oldValueSha256": "066677b08dba3e7e6909c8475d13b7e1a48ca0d46328c6455bae6c6c3e860cae",
+              "newValueSha256": "ae60d5682c5dd986b6bfb841849ba2f5ec5f55c060dbadeb7969785da53f2c7a",
+              "oldValue": "结束",
+              "newValue": "在（an dem 的缩合）"
+            },
+            {
+              "pointer": "/words/5/audio/normal",
+              "change": "replace",
+              "oldValueSha256": "2d80d6c345915e6fe782b430178b357a29da0e7eceaf278a5c66016705282fef",
+              "newValueSha256": "bca34b1c8e0f0f06379589f3ca212c191dbbd70fd36b3362055feb90cc93209b",
+              "oldValue": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav",
+              "newValue": "medien/lernen/4cee4c5d6bef724985617c545f452d923e126403bd04885779f205bee533a749.wav"
+            },
+            {
+              "pointer": "/words/5/ipa",
+              "change": "replace",
+              "oldValueSha256": "7320e46ef00851c49019e03bc4306163c408933e4bc5975c409f134e1423c36a",
+              "newValueSha256": "c6cc28517e5f9d0d8f06ab5b74323482550461c220c3586ac39cdc52544256f1",
+              "oldValue": "deːɐ̯",
+              "newValue": "ˈbaːnhoːf"
+            },
+            {
+              "pointer": "/words/5/start",
+              "change": "replace",
+              "oldValueSha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569",
+              "newValueSha256": "5f9c4ab08cac7457e9111a30e4664920607ea2c115a1433d7be98e97e64244ca",
+              "oldValue": 25,
+              "newValue": 26
+            },
+            {
+              "pointer": "/words/5/text",
+              "change": "replace",
+              "oldValueSha256": "f812f2cb7777ea05359d674c1767dbfe48d691596557d8caaced95c9e61f12c3",
+              "newValueSha256": "a9a24ca0fa3d1d685e45aed474d6a1c949b8de400694fb12afdce49639208b4d",
+              "oldValue": "der",
+              "newValue": "Bahnhof"
+            },
+            {
+              "pointer": "/words/5/zh",
+              "change": "replace",
+              "oldValueSha256": "7c09e925108011b75862552ea772d9d1ec677ea66450acf2a5c5c9e3786f5f7d",
+              "newValueSha256": "bde6fd9a391e75fa9555a21cd81df2eaa24572c74b23e0e56b2c03595c906c62",
+              "oldValue": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+              "newValue": "火车站"
+            },
+            {
+              "pointer": "/words/6/audio",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "c65237186425cd1119afcaff9c5f86aa1a71a6e8a66e3e5ea6a06947f143ede9",
+              "newValue": {
+                "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+              }
+            },
+            {
+              "pointer": "/words/6/ipa",
+              "change": "replace",
+              "oldValueSha256": "b1d3194e093cda6e35e5676ef6a7191a68a8d2b608782c4e14f645a35e3028f9",
+              "newValueSha256": "43537784dd4e72c9d524fa6b329a56ccd79cf532dd58323cfbb17b7d12be4fab",
+              "oldValue": "ˈfɑːɾt",
+              "newValue": "an"
+            },
+            {
+              "pointer": "/words/6/start",
+              "change": "replace",
+              "oldValueSha256": "35135aaa6cc23891b40cb3f378c53a17a1127210ce60e125ccf03efcfdaec458",
+              "newValueSha256": "86e50149658661312a9e0b35558d84f6c6d3da797f552a9657fe0558ca40cdef",
+              "oldValue": 29,
+              "newValue": 34
+            },
+            {
+              "pointer": "/words/6/text",
+              "change": "replace",
+              "oldValueSha256": "14cf6de32d15718ab458f542e3adad5cfe01e6c8ac11cf00617acd89bac4ec89",
+              "newValueSha256": "43537784dd4e72c9d524fa6b329a56ccd79cf532dd58323cfbb17b7d12be4fab",
+              "oldValue": "Fahrt",
+              "newValue": "an"
+            },
+            {
+              "pointer": "/words/6/zh",
+              "change": "replace",
+              "oldValueSha256": "54f92f03a6d65c22619a748dcb1c87db62d0351fe0d5bfefcd33b3fd5e00ab2a",
+              "newValueSha256": "f14ab058dbf780e6e0cac2842bb8d1be81ec3f2b158f8583b8f499fb6fa7f35f",
+              "oldValue": "行程；乘车",
+              "newValue": "ankommen 的可分前缀"
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "06e4ecffe02e82f2090f8568abbf8ef9f26cadf0ff2611173b708106ee18f41a",
+              "newValueSha256": "03626d5ef244f9c2e8efcba43a627ec44a255adde4f219ac902f0463149dcbab",
+              "oldValue": "到达是行程的终点。",
+              "newValue": "到达：火车到达一个车站。"
+            }
+          ]
+        },
+        {
+          "id": "d14-redaktion-03-b",
+          "pointers": [
+            {
+              "pointer": "/help",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "3e8ce505a86baff1497d552ef763586e238fbbb95e482b43e82f9b0f85e98131",
+              "newValue": "Ankunft und Abfahrt gibt es auch an Zwischenbahnhöfen. Sie sind nicht immer das Ende oder der Beginn der gesamten Fahrt."
+            },
+            {
+              "pointer": "/helpZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "f3dd0e8c1f43682919bf9f437ad260d745f3a6c66b29c11414411693cb9c5add",
+              "newValue": "中途停靠站也有到达和出发时间，并不一定是整段行程的终点或起点。"
+            },
+            {
+              "pointer": "/ipa",
+              "change": "replace",
+              "oldValueSha256": "bb942cdf15abf1b248740b45aa9fb309b33ba372b1276a1297322d04e5019f15",
+              "newValueSha256": "33aa071fb22ede36d75b90a69b4b551c64881c2c4def8d2cfc514a69d3b20cff",
+              "oldValue": "diː ˈʔapfaːɐ̯t ɪst deːɐ̯ bəˈɡɪn deːɐ̯ faːɐ̯t",
+              "newValue": "ˈʔapfaːɐ̯t deːɐ̯ t͡suːk fɛːɐ̯t ʔam ˈbaːnhoːf ʔap"
+            },
+            {
+              "pointer": "/prompt",
+              "change": "replace",
+              "oldValueSha256": "11f6a1b38d4fbc08a5464bcdec5790aec0a5cae37e625c2dd81dd9e4384a6fb8",
+              "newValueSha256": "cb2f06216083231b046bceb29ae3121cd58d5e9a1de5835b25cedde8b5ae3994",
+              "oldValue": "Die Abfahrt ist der Beginn der Fahrt.",
+              "newValue": "Abfahrt: Der Zug fährt am Bahnhof ab."
+            },
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "2f17001b460b3a4f9da32102d1d611595f29468af62dfa1c23bfdfb1897b0640",
+              "newValueSha256": "349dee250239082fe2e60bfe93935d85a46e9ed9868eb674a9c99ffa7a921022",
+              "oldValue": "diː",
+              "newValue": "ˈapfaːɐ̯t"
+            },
+            {
+              "pointer": "/words/0/text",
+              "change": "replace",
+              "oldValueSha256": "77749913994a6a94ec32972d1d21b0ad830fa1e58f91d1ed5a99504a2f1893c5",
+              "newValueSha256": "a131220d1b2e38f308ad165433f1aa5a6a300c633639d5d3db18808fbc0c28ba",
+              "oldValue": "Die",
+              "newValue": "Abfahrt"
+            },
+            {
+              "pointer": "/words/0/zh",
+              "change": "replace",
+              "oldValueSha256": "01f64dddb77f257be5729334367f57eb9d5b0889ecc42441824847da1cc08f01",
+              "newValueSha256": "3b715895620439104568170c1a6e754baccdb5b3e93566e0eab75e92feef4ccc",
+              "oldValue": "定冠词（阴性或复数）",
+              "newValue": "出发"
+            },
+            {
+              "pointer": "/words/1/audio",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "56cf7fb7e299b1e36fabaa7ebcee2457b50b6e7121db2b673398df07c2132bac",
+              "newValue": {
+                "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+              }
+            },
+            {
+              "pointer": "/words/1/ipa",
+              "change": "replace",
+              "oldValueSha256": "e76982cdb6e878303412c6c2d7856f688653e99ab4d90dad84e79d26b6daa599",
+              "newValueSha256": "7320e46ef00851c49019e03bc4306163c408933e4bc5975c409f134e1423c36a",
+              "oldValue": "ˈapfˌɑːɾt",
+              "newValue": "deːɐ̯"
+            },
+            {
+              "pointer": "/words/1/start",
+              "change": "replace",
+              "oldValueSha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+              "newValueSha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+              "oldValue": 4,
+              "newValue": 9
+            },
+            {
+              "pointer": "/words/1/text",
+              "change": "replace",
+              "oldValueSha256": "a131220d1b2e38f308ad165433f1aa5a6a300c633639d5d3db18808fbc0c28ba",
+              "newValueSha256": "cab472bb05062d5207fd7a01b034651e6c32a6b35c6c04575bf088e86f09faf9",
+              "oldValue": "Abfahrt",
+              "newValue": "Der"
+            },
+            {
+              "pointer": "/words/1/zh",
+              "change": "replace",
+              "oldValueSha256": "3b715895620439104568170c1a6e754baccdb5b3e93566e0eab75e92feef4ccc",
+              "newValueSha256": "0522362200f6acb959d6daf361eaa842edc82d3dd2c931dbc38662ec536bb4d3",
+              "oldValue": "出发",
+              "newValue": "阳性定冠词"
+            },
+            {
+              "pointer": "/words/2/audio/normal",
+              "change": "replace",
+              "oldValueSha256": "1cf3f756119f124483a264341e96c46e8d5ed96022a78b3a9ecde44126de9aa5",
+              "newValueSha256": "2ba198293eac24bc8bfc63ef557b4966d74ebbbbe06267c731966fb1c4544139",
+              "oldValue": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav",
+              "newValue": "medien/lernen/71d8ddf06627e91c33afa32f02968c177cfaf844f7c1cac9ca9b41fe8bf0f8fb.wav"
+            },
+            {
+              "pointer": "/words/2/ipa",
+              "change": "replace",
+              "oldValueSha256": "3e310e7a4eb37f5304d774be50efc60bd801ce169474929fae77241d039031b8",
+              "newValueSha256": "2ba16f4a389cd72ebb5a8795e42d55d4efc638d789ef79fb6f4c4e97f06060a1",
+              "oldValue": "ɪst",
+              "newValue": "t͡suːk"
+            },
+            {
+              "pointer": "/words/2/start",
+              "change": "replace",
+              "oldValueSha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+              "newValueSha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+              "oldValue": 12,
+              "newValue": 13
+            },
+            {
+              "pointer": "/words/2/text",
+              "change": "replace",
+              "oldValueSha256": "7ae260ab816a5ae6118dd8e73754305d59bec62f32574c6c082eef7e498d9274",
+              "newValueSha256": "724d6810deea4bc7f8127c4f3d93e20829b295a385bcade2217d78e42b9c9d99",
+              "oldValue": "ist",
+              "newValue": "Zug"
+            },
+            {
+              "pointer": "/words/2/zh",
+              "change": "replace",
+              "oldValueSha256": "7d0fb60231ef8ee2a16655aae0baaf0dd02c5935a504ba81674505243445e545",
+              "newValueSha256": "b97aa4c8fed3502e9553665f25e7b8726ce6f5e6329c17f14fea421b7945eb8e",
+              "oldValue": "是（sein 的第三人称单数）；是；在",
+              "newValue": "火车"
+            },
+            {
+              "pointer": "/words/3/audio/normal",
+              "change": "replace",
+              "oldValueSha256": "2d80d6c345915e6fe782b430178b357a29da0e7eceaf278a5c66016705282fef",
+              "newValueSha256": "dde9379e367f8ea78f58733a422c700bc1c5eac02aeeecd9bade80573f0ff28d",
+              "oldValue": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav",
+              "newValue": "medien/lernen/b5e796a87a79be2e4d70e41c311327db39c0839f336a1b07081dcdb3d9c74eb3.wav"
+            },
+            {
+              "pointer": "/words/3/ipa",
+              "change": "replace",
+              "oldValueSha256": "7320e46ef00851c49019e03bc4306163c408933e4bc5975c409f134e1423c36a",
+              "newValueSha256": "03b9a5ced41ebe8c750b21b873230eb03ea8ee632a9f92dabdd4bcefd03f7039",
+              "oldValue": "deːɐ̯",
+              "newValue": "fɛːɐ̯t"
+            },
+            {
+              "pointer": "/words/3/start",
+              "change": "replace",
+              "oldValueSha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+              "newValueSha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+              "oldValue": 16,
+              "newValue": 17
+            },
+            {
+              "pointer": "/words/3/text",
+              "change": "replace",
+              "oldValueSha256": "f812f2cb7777ea05359d674c1767dbfe48d691596557d8caaced95c9e61f12c3",
+              "newValueSha256": "ab4fbcfdef19a368b2f6d6f2b6efc31954634d45977644874066a9aae9109136",
+              "oldValue": "der",
+              "newValue": "fährt"
+            },
+            {
+              "pointer": "/words/3/zh",
+              "change": "replace",
+              "oldValueSha256": "7c09e925108011b75862552ea772d9d1ec677ea66450acf2a5c5c9e3786f5f7d",
+              "newValueSha256": "6e1e7637274480df870c728e65c8b0e7f67efa99e2b4ad4f7439557b4871607a",
+              "oldValue": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+              "newValue": "行驶（与 ab 组成 abfahren，出发）"
+            },
+            {
+              "pointer": "/words/4/audio",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "74852becc471ab1cc518f11376f023b741e5f67524a06102cef900acf2c991c5",
+              "newValue": {
+                "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+              }
+            },
+            {
+              "pointer": "/words/4/ipa",
+              "change": "replace",
+              "oldValueSha256": "c30b4b3312d0ee5157dd88b3169296437ddcebadc371415963f6e9d2e29ef69c",
+              "newValueSha256": "55a609f7739e774952c9cc69dde721a6d1a0aca52f27790113bf3002c593d1f5",
+              "oldValue": "bəɡˈɪn",
+              "newValue": "am"
+            },
+            {
+              "pointer": "/words/4/start",
+              "change": "replace",
+              "oldValueSha256": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+              "newValueSha256": "535fa30d7e25dd8a49f1536779734ec8286108d115da5045d77f3b4185d8f790",
+              "oldValue": 20,
+              "newValue": 23
+            },
+            {
+              "pointer": "/words/4/text",
+              "change": "replace",
+              "oldValueSha256": "a9d50b1412e32a78b1947024e90fb2fbe9ad85af4e4bb71cfa576178c0c4a702",
+              "newValueSha256": "55a609f7739e774952c9cc69dde721a6d1a0aca52f27790113bf3002c593d1f5",
+              "oldValue": "Beginn",
+              "newValue": "am"
+            },
+            {
+              "pointer": "/words/4/zh",
+              "change": "replace",
+              "oldValueSha256": "046384bf1ab1f824af22afee2e453af73caf31f78840536baf6b8303e9a896a6",
+              "newValueSha256": "ae60d5682c5dd986b6bfb841849ba2f5ec5f55c060dbadeb7969785da53f2c7a",
+              "oldValue": "开始时间",
+              "newValue": "在（an dem 的缩合）"
+            },
+            {
+              "pointer": "/words/5/audio/normal",
+              "change": "replace",
+              "oldValueSha256": "2d80d6c345915e6fe782b430178b357a29da0e7eceaf278a5c66016705282fef",
+              "newValueSha256": "bca34b1c8e0f0f06379589f3ca212c191dbbd70fd36b3362055feb90cc93209b",
+              "oldValue": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav",
+              "newValue": "medien/lernen/4cee4c5d6bef724985617c545f452d923e126403bd04885779f205bee533a749.wav"
+            },
+            {
+              "pointer": "/words/5/ipa",
+              "change": "replace",
+              "oldValueSha256": "7320e46ef00851c49019e03bc4306163c408933e4bc5975c409f134e1423c36a",
+              "newValueSha256": "c6cc28517e5f9d0d8f06ab5b74323482550461c220c3586ac39cdc52544256f1",
+              "oldValue": "deːɐ̯",
+              "newValue": "ˈbaːnhoːf"
+            },
+            {
+              "pointer": "/words/5/start",
+              "change": "replace",
+              "oldValueSha256": "670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf",
+              "newValueSha256": "5f9c4ab08cac7457e9111a30e4664920607ea2c115a1433d7be98e97e64244ca",
+              "oldValue": 27,
+              "newValue": 26
+            },
+            {
+              "pointer": "/words/5/text",
+              "change": "replace",
+              "oldValueSha256": "f812f2cb7777ea05359d674c1767dbfe48d691596557d8caaced95c9e61f12c3",
+              "newValueSha256": "a9a24ca0fa3d1d685e45aed474d6a1c949b8de400694fb12afdce49639208b4d",
+              "oldValue": "der",
+              "newValue": "Bahnhof"
+            },
+            {
+              "pointer": "/words/5/zh",
+              "change": "replace",
+              "oldValueSha256": "7c09e925108011b75862552ea772d9d1ec677ea66450acf2a5c5c9e3786f5f7d",
+              "newValueSha256": "bde6fd9a391e75fa9555a21cd81df2eaa24572c74b23e0e56b2c03595c906c62",
+              "oldValue": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+              "newValue": "火车站"
+            },
+            {
+              "pointer": "/words/6/audio",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "bf5f7cc864200a1c21c767bb225bed5b843acb5db9322103dfcde32b4aecc248",
+              "newValue": {
+                "normal": "medien/lernen/14f7f5d4f0c4a6da53d28d856d42f7d233d399c5fd68697098406073e661437b.wav"
+              }
+            },
+            {
+              "pointer": "/words/6/ipa",
+              "change": "replace",
+              "oldValueSha256": "b1d3194e093cda6e35e5676ef6a7191a68a8d2b608782c4e14f645a35e3028f9",
+              "newValueSha256": "6c363952a23fd578066942006456041f2eff52e525e1b6b9abdff586c989e9b5",
+              "oldValue": "ˈfɑːɾt",
+              "newValue": "ap"
+            },
+            {
+              "pointer": "/words/6/start",
+              "change": "replace",
+              "oldValueSha256": "eb1e33e8a81b697b75855af6bfcdbcbf7cbbde9f94962ceaec1ed8af21f5a50f",
+              "newValueSha256": "86e50149658661312a9e0b35558d84f6c6d3da797f552a9657fe0558ca40cdef",
+              "oldValue": 31,
+              "newValue": 34
+            },
+            {
+              "pointer": "/words/6/text",
+              "change": "replace",
+              "oldValueSha256": "14cf6de32d15718ab458f542e3adad5cfe01e6c8ac11cf00617acd89bac4ec89",
+              "newValueSha256": "782beb2948d61c6b50ae083a2c63328c5c4d6f41c746c2fc6061d3dac370bc92",
+              "oldValue": "Fahrt",
+              "newValue": "ab"
+            },
+            {
+              "pointer": "/words/6/zh",
+              "change": "replace",
+              "oldValueSha256": "54f92f03a6d65c22619a748dcb1c87db62d0351fe0d5bfefcd33b3fd5e00ab2a",
+              "newValueSha256": "fc52da48b16d6520407970735e62a9c371895da009db2306b4f7042443433bba",
+              "oldValue": "行程；乘车",
+              "newValue": "abfahren 的可分前缀"
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "2283d6e53edbfeb394c3a90cc26304283f2b70ece9686fab4408119b998e7631",
+              "newValueSha256": "fcd5cc3ad2a8d7b993411643cae765965611406517cc6b6e272f410b0f8d7766",
+              "oldValue": "出发是行程的起点。",
+              "newValue": "出发：火车从一个车站开走。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-18.json",
+      "beforeSha256": "2b6613833f834406620d4c00ad9dd361a7654abd475aa7e9351dd10a3075f786",
+      "afterSha256": "1a808a737deaab789638d7ec126cc2bc339e11538c6ef26ac85213fce7964867",
+      "entries": [
+        {
+          "id": "d18-m09-l03-read-wort2",
+          "pointers": [
+            {
+              "pointer": "/ipa",
+              "change": "replace",
+              "oldValueSha256": "a2e5809ee7c7bc6f94cc352873de32cab3748acfc5d44f4672b343919806f7f6",
+              "newValueSha256": "71504d5d863f1c75a2b1ba76d73169fc28964bac27c3b695a747d2b8af351ea6",
+              "oldValue": "diː ˈtɑfəl",
+              "newValue": "diː ˈtaːfl̩"
+            },
+            {
+              "pointer": "/words/1/ipa",
+              "change": "replace",
+              "oldValueSha256": "5bc93f0d7a339185daa5ebfae5feae25872cfcff3232cf7a157bb216eb4f28a5",
+              "newValueSha256": "ff9cde23a430f978c698c3903e480c9045c51bef5a039841a27288f8cd35e05e",
+              "oldValue": "ˈtɑfəl",
+              "newValue": "ˈtaːfl̩"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-19.json",
+      "beforeSha256": "a087ff5d7daf2e11e472366125526b646c11a2682821d57d9edb6978b4bc08de",
+      "afterSha256": "275f6fe2e19c914e6026982e945fa54cf403f2e4870f47b7f550bb1d4c7ee472",
+      "entries": [
+        {
+          "id": "d19-m10-l04-read-wort1",
+          "pointers": [
+            {
+              "pointer": "/ipa",
+              "change": "replace",
+              "oldValueSha256": "ea78847f6177057164f1a1904c50a8c64de2692b7b71c3771083397cfbe77105",
+              "newValueSha256": "77cb96d0ba09fbd1fb621865187d830fab08a3f02f1120967b733b031d739829",
+              "oldValue": "diː ˈreːparˌɑtuːɾ",
+              "newValue": "diː ʁepaʁaˈtuːɐ̯"
+            },
+            {
+              "pointer": "/words/1/ipa",
+              "change": "replace",
+              "oldValueSha256": "9d3558f4f07a60f182a16997d1c39ec4fcf9e49ca4c49cf48f40edbedbd7b815",
+              "newValueSha256": "ae550091b352b16a456213725ac36e1d9e8f6c8a38dd53d5881e81902dd661c5",
+              "oldValue": "ˈreːparˌɑtuːɾ",
+              "newValue": "ʁepaʁaˈtuːɐ̯"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-27.json",
+      "beforeSha256": "5056a447f40e2d4df518d801e4ebc7f80aae672fd620545ac2763c274b43851a",
+      "afterSha256": "64f86df23ca642015e7bca9da44b6254a2e5e289b03aba243de997df954b47c9",
+      "entries": [
+        {
+          "id": "d27-web-write",
+          "pointers": [
+            {
+              "pointer": "/passage",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "eb79a91e7c1c5a7a0cfc704e10ccea4a81d7dd383e1c7d5fa16eaaff490e51be",
+              "newValue": "Bitte antworten Sie bis Freitag. Am Montag ist es zu spät."
+            },
+            {
+              "pointer": "/passageZh",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "51030e8abe02b634ad39d1ad9a406b2136ba143ff8a87651c18898396405efce",
+              "newValue": "请在星期五之前（含星期五）回复。星期一就太晚了。"
+            },
+            {
+              "pointer": "/prompt",
+              "change": "replace",
+              "oldValueSha256": "d5738618d4a48176a43553fe7b5f1ee890f94741e0b4d2bcb4f75e49e5a7dfb8",
+              "newValueSha256": "348a0526f72680850b7945466c91819b0e7499b7508e9b863a7105820d1e785b",
+              "oldValue": "Wähle einen schwierigen Hinweis. Schreibe, was du jetzt tun sollst.",
+              "newValue": "Lies den Hinweis. Schreibe mit eigenen Worten, was du jetzt tun sollst."
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "10e120e4de3fe84e01fc48b19814cf7b2617bcf7b03373221bde43abc07c35c7",
+              "newValueSha256": "2d926aaac732c204887103ec7682bbb83d21b54b76557596c6cc86dc95ca5fd4",
+              "oldValue": "选一条难懂的提示，用自己的话写出现在该做什么。",
+              "newValue": "阅读这条提示，用自己的话写出现在该做什么。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/ort-1.json",
+      "beforeSha256": "f23409f683ce02857bc41fa89d8bd2cac4bce2b6cbec190b960a99813744c5cb",
+      "afterSha256": "785690083a70670ab24763b7685be9322d0597018db21a4b726e052eb1694537",
+      "entries": [
+        {
+          "id": "ort-above",
+          "pointers": [
+            {
+              "pointer": "/passage",
+              "change": "replace",
+              "oldValueSha256": "a2cbca0071f4337b8e74d96cbf5fe41269fc6bf4a3eb58bdd5ac729b954c8cde",
+              "newValueSha256": "af8de0a88984ac72143d211d2847d57861501f9b65b6ccbc58c454c8e9878189",
+              "oldValue": "Die Lampe ist höher als der Tisch. Ihr Licht fällt senkrecht auf die Mitte der Tischplatte.",
+              "newValue": "Die Lampe hängt höher als der Tisch und berührt ihn nicht. Ihr Licht fällt senkrecht auf die Mitte der Tischplatte."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-abruf.json",
+      "beforeSha256": "fb8e8dbd4fa133a6ccfeeb3c8a9ad9ba98089cc3a242127cd7101a5432c5052a",
+      "afterSha256": "bf0dafb86a565c2037b17e2df01139e629dfa073db759d5b45dbc5e4ea67537e",
+      "entries": [
+        {
+          "id": "orig-1bad0292271ec9e9441f-abruf",
+          "pointers": [
+            {
+              "pointer": "/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b2afad0fe32fe83d5dc959d1cbcd07c65e9808c7dbe399588ad3e87943919cd1",
+              "newValue": "erkrankt"
+            }
+          ]
+        },
+        {
+          "id": "orig-b73ee734c4348174689b-abruf",
+          "pointers": [
+            {
+              "pointer": "/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "a5b690e36b27846b4e6d809101eab8f5b24a08e2fa5a60f82ab5836b52902bd8",
+              "newValue": "die Unterstützung"
+            }
+          ]
+        },
+        {
+          "id": "orig-88d476a25c4b708958ae-abruf",
+          "pointers": [
+            {
+              "pointer": "/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "2c3f74892b8ba632aa4009916eae1ccd399062f2919644e1796ed45169be7101",
+              "newValue": "untersagt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

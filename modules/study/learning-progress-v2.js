@@ -189,6 +189,7 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     const warnings = new Set();
     const upper = now() + futureTolerance;
     const sequences = new Map();
+    const sequenceRaw = new Map();
     const sidecars = new Map();
     const events = new Map();
     const legacy = [];
@@ -259,6 +260,7 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
           }
         } else if (suffix.startsWith('sequence:')) {
           const id = suffix.slice('sequence:'.length);
+          sequenceRaw.set(id,raw);
           if (raw === 'null') {
             sequences.delete(id);
             continue;
@@ -314,7 +316,7 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
         warnings: [...warnings],
       };
       Object.defineProperty(view, sequenceEvidence, {value: {local, tracked}});
-      return {generation, winners, events, legacy, sidecars, sequenceOrder: ordered[0]?.order ?? 0, view};
+      return {generation, winners, events, legacy, sidecars, sequenceRaw, sequenceOrder: ordered[0]?.order ?? 0, view};
     }
   }
 
@@ -423,18 +425,39 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     return canonicalTaskId(taskId) ? write(read(), 'entry', taskId) : {ok: false, reason: 'input'};
   }
 
-  function startSequence(skillId, taskIds, {trackActions = false} = {}) {
+  function startSequence(skillId, taskIds, {trackActions = false, preserveActive = false, restartCompleted = null} = {}) {
     const at = now();
     const sequence = readSequence({skillId, taskIds, startedAt: at}, at);
     if (!sequence) return {ok: false, reason: 'input'};
     const state = read();
+    if(state.view.warnings.includes('storage'))return {ok:false,reason:'storage'};
+    const matchesSaved = saved => saved?.skillId===skillId && saved.taskIds.length===taskIds.length &&
+      saved.taskIds.every((id,i)=>canonicalTaskId(id)===canonicalTaskId(taskIds[i]));
+    const existing=state.view.sequences.find(matchesSaved);
+    // An explicit replay may replace a completed run, never an unfinished
+    // peer run. The caller supplies the canonical completion predicate and
+    // we verify the same primary record again before the write.
+    const replay=!!(preserveActive&&existing&&typeof restartCompleted==='function'&&restartCompleted(state.view,existing));
+    const expectedPrimary=state.sequenceRaw.get(skillId)??null;
+    if(preserveActive&&existing&&!replay)return {ok:true,resumed:true};
+    function replayStillAllowed(){
+      const fresh=read(), active=fresh.view.sequences.find(matchesSaved);
+      if(fresh.view.warnings.includes('storage'))return {ok:false,reason:'storage'};
+      if((fresh.sequenceRaw.get(skillId)??null)!==expectedPrimary||!active)
+        return {ok:false,reason:'changed'};
+      return restartCompleted(fresh.view,active)?null:{ok:true,resumed:true};
+    }
     const maxOrder = [...state.sidecars.values()].reduce((order, row) => Math.max(order, row.order), state.sequenceOrder);
     // Leave distinct room for independent starts racing from the same stored
     // view, while preserving the legacy reader's ascending integer ordering.
     const order = maxOrder + (trackActions ? 2 + Math.floor(Math.random() * 0x1000000) : 1);
     if (!Number.isSafeInteger(order)) return {ok: false, reason: 'storage'};
     const primary = 'sequence:' + skillId;
-    if (!trackActions) return write(state, primary, JSON.stringify({sequence, order}));
+    if (!trackActions) {
+      if(replay){const outcome=replayStillAllowed();if(outcome)return outcome;}
+      else if(preserveActive&&read().view.sequences.some(matchesSaved))return {ok:true,resumed:true};
+      return write(state, primary, JSON.stringify({sequence, order}));
+    }
     const reservation = token();
     const key = sidecarKey({sequence, order}) + ':' + reservation;
     const scope = namespace + state.generation + ':';
@@ -456,6 +479,11 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     const saved = JSON.stringify({sequence, order});
     try {
       const previous = storage.getItem(scope + primary);
+      if(replay){
+        if(previous!==expectedPrimary)return {ok:false,reason:'changed'};
+        const outcome=replayStillAllowed();if(outcome)return outcome;
+      }else if(preserveActive&&matchesSaved(readSequence(parse(previous)?.sequence,at+futureTolerance)))
+        return {ok:true,resumed:true};
       if (storage.getItem(scope + key) !== null) return {ok: false, reason: 'changed'};
       const reserved = write(state, key, payload);
       if (!reserved.ok) return reserved;
@@ -464,6 +492,14 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
           storage.removeItem(scope + key);
         }
         return {ok: false, reason: 'changed'};
+      }
+      if(replay){
+        const outcome=replayStillAllowed();
+        if(outcome){
+          if(storage.getItem(scope + key)===payload&&storage.getItem(scope + primary)!==saved)
+            storage.removeItem(scope+key);
+          return outcome;
+        }
       }
       const result = write(state, primary, saved);
       if (!result.ok) {
@@ -582,6 +618,16 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
       }
       storage.removeItem(legacyNetwork);
       storage.removeItem(legacyStudy);
+      // A damaged generation token prevents associating old scoped records
+      // with a valid generation. Report residual data, not a clean erasure.
+      if(!state.generation){
+        const newScope=namespace+currentGeneration()+':';
+        for(let index=0;index<storage.length;index++){
+          const key=storage.key(index);
+          if(key!==generationKey&&key?.startsWith(namespace)&&!key.startsWith(newScope))
+            return {ok:true,warnings:['cleanup']};
+        }
+      }
       return {ok: true};
     } catch {
       return {ok: true, warnings: ['cleanup']};

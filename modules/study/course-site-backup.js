@@ -37,7 +37,7 @@ export async function loadVerbBackupCorpus(read=readReleaseFile){
   const names=['catalog-index.json','data/verb-expansion.json','data/v16-practice.json','data/v17-catalogue.json',
     ...[1,2,3,4].map(i=>'data/v17-source/batch-'+i+'.txt')];
   const [index,expansion,practice,meta,...batches]=await Promise.all(names.map((name,i)=>
-    read(new URL('../../verben/'+name,import.meta.url),i<4?'json':'text')));
+    read(new URL('../../verben/'+name,import.meta.url),i<4?'json':'text',{recover:false})));
   // The original 20 identifiers and display names come from the same release
   // catalogue as the graph. The six exact forms are already in the practice
   // corpus. Example sentences are not needed for state validation.

@@ -3,7 +3,8 @@ import {numberGroups} from './course-number-groups.js';
 import {createV4Index,BONN_ENTRY,BONN_STEP} from './network-v4-data.js';
 import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_LANES,stepCountLabel} from './network-step-groups.js';
 import {cleanStepField,stepFieldAvailable,hitStepBand,layoutStepField,evolveStepField,panStepField,inStepClip,stepBoxInClip,stepGroupCaptionDock,canGrowStepField,evolveStepFamily,stepFieldPanDirections} from './network-step-field.js';
-import {stepTrackIcons,trackCaptionChoice,trackStateCopy,trackTaskState,trackGroupSummary,trackRelationState,trackDirection} from './network-step-tracks.js';
+import {stepTrackIcons,trackCaptionChoice,trackStateCopy,trackTaskState,trackDue,trackGroupSummary,trackRelationState,trackDirection} from './network-step-tracks.js';
+import {isCapabilitySequenceReview} from './network-step-expansion.js';
 import {familyTargetGrid} from './network-step-family-layout.js';
 import {layoutV5Graph} from './network-v5-layout.js';
 import {createV5GroupIndex} from './network-v5-groups.js';
@@ -100,6 +101,41 @@ export function hitNetworkTarget(drawn,p){
  if(nearest?.distance<=1)return nearest.id;
  if(labels.length===1)return labels[0];
  return nearest?.id??null;
+}
+
+// For a field lens, DOM order follows root, competency, families and
+// their members, not current paint priority or lexicographically unknown IDs.
+export function fieldMarkOrder(nodes,groups,families){
+ const byId=new Map(nodes.map(n=>[n.id,n]));
+ const rows=nodes.filter(n=>n.kind==='root'||n.kind==='navigation');
+ for(const group of groups){
+   rows.push(group);
+   const parts=families?.get(group.id)?.groups??[];
+   if(parts.length)for(const part of parts){
+     rows.push(part);
+     for(const id of part.members)if(byId.has(id))rows.push(byId.get(id));
+   }else for(const id of group.members)if(byId.has(id))rows.push(byId.get(id));
+ }
+ return [...rows,...nodes];
+}
+
+// Explicit selection takes priority over the current branch's local rows.
+export function stepPickerCandidates(projection,whole,explicitStage,stage){
+ const byStage=()=>whole.nodes.filter(n=>n.stage===stage);
+ return explicitStage&&stage?byStage():
+   projection.pilotRows??(projection.stepGroup?projection.stepGroup.rows.map(({node})=>node):
+   stage?byStage():projection.stepOverview?projection.available:projection.nodes.filter(n=>!projection.nextIds.has(n.id)));
+}
+export const branchFitCopy=(compare,scrollable)=>scrollable?['Astanfang','分支起点']:
+ compare?['Ast einpassen','适配整个分支']:['Ast komplett','整个分支'];
+export function comparisonGestureHref(href,current,variant,{scope,comparison=false,fullSelf=false}={}){
+ try{
+   const from=new URL(current),target=new URL(href,from);
+   if(target.origin!==from.origin||!['a','b'].includes(variant))return href;
+   if(target.searchParams.get('netz-ursprung')!==scope&&!fullSelf&&!(comparison&&target.pathname===from.pathname))return href;
+   target.searchParams.set('netz-gesten',variant);
+   return target.href;
+ }catch{return href;}
 }
 
 export async function mountNetworkV4(scope){
@@ -256,11 +292,14 @@ export async function mountNetworkV4(scope){
  if(fullPreview)dual(stepLegend,'p',['Im Kasten spreizen: Nur diese Lernstufe vergrößert sich. Mit einem Finger kannst du darin verschieben.','在框内张开双指，只放大该学习阶段。可单指拖动查看。']);
  const laneList=add(stepLegend,'ul');
  let trackControls=null;const trackButtons=new Map();
+ function setTrackFocus(id){
+   selectedTrack=fullPreview&&mode==='steps'&&trackButtons.has(id)?id:null;
+   for(const [key,control] of trackButtons)control.setAttribute('aria-pressed',String(key===selectedTrack));
+ }
  function toggleTrack(id){
    if(!allowed()||!fullPreview||mode!=='steps')return;
-   selectedTrack=selectedTrack===id?null:id;
-   for(const [key,control] of trackButtons)control.setAttribute('aria-pressed',String(key===selectedTrack));
-   paint();
+   setTrackFocus(selectedTrack===id?null:id);
+   paint();save();
  }
  if(fullPreview){
    trackControls=add(graph,'div',null,'step-track-controls');trackControls.hidden=true;
@@ -303,13 +342,12 @@ export async function mountNetworkV4(scope){
      const url=new URL(location.href);
      if(scope==='pilot'&&!interaction.compare){paintGestureChoice();save();return;}
      url.searchParams.set('netz-gesten',interaction.variant);
-     history.replaceState(history.state,'',url.href);
+     try{history.replaceState(history.state,'',url.href);}catch{/* still update existing links */}
      for(const link of document.querySelectorAll('a[href]')){
        const target=new URL(link.href,location.href);
        const fullSelf=fullPreview&&link.dataset.courseLink==='lernnetz'&&target.pathname===url.pathname&&target.searchParams.get('netz-gruppen')==='v2-voll';
-       if(target.origin===url.origin&&(target.searchParams.get('netz-ursprung')===scope||fullSelf)){
-         target.searchParams.set('netz-gesten',interaction.variant);link.href=target.href;
-       }
+       const comparison=mapInfo.contains(link)||loadStatus.contains(link);
+       link.href=comparisonGestureHref(link.href,url.href,interaction.variant,{scope,fullSelf,comparison});
      }
    }catch{/* blocked history/storage must never prevent the current toggle */}
    paintGestureChoice();save();
@@ -782,8 +820,10 @@ export async function mountNetworkV4(scope){
      return;
    }
    if(!projection.local)return;
-   dualText(branchFit,interaction.compare?['Ast einpassen','适配整个分支']:['Ast komplett','整个分支']);
-   branchFit.setAttribute('aria-pressed',String(wholeBranch));
+   const scrollable=Boolean(geometry.pilotGrid?.scrollable);
+   dualText(branchFit,branchFitCopy(interaction.compare,scrollable));
+   const fit=initialFit();
+   branchFit.setAttribute('aria-pressed',String(scrollable?Math.abs(camera.x-fit.x)<1e-6&&Math.abs(camera.y-fit.y)<1e-6&&Math.abs(camera.z-fit.z)<1e-6:wholeBranch));
    const misses=allDots.filter(p=>!inFrame(p,frame));
    const canonical=misses.filter(p=>p.n.kind!=='group').length;
    const message=canonical?[canonical+' Knoten außerhalb des Ausschnitts ·',canonical+' 个节点在视野外']:
@@ -1084,7 +1124,10 @@ export async function mountNetworkV4(scope){
    // A regular learning-step overview also repaints on focusin. Keep
    // its DOM Tab order independent of active-node paint priority, without
    // changing the earlier layout, label placement or hit calculations.
-   if(interaction.compare||stepMap)orderNetworkMarks(rows,projection.pilotRows??projection.nodes,permit);
+   if(interaction.compare||stepMap){
+     const source=field?fieldMarkOrder(projection.nodes,projection.stepGroups.groups,stepFamilies()):projection.pilotRows??projection.nodes;
+     orderNetworkMarks(rows,source,permit);
+   }
    syncSvg(dots,nodeCache,rows,()=>{
      const el=document.createElementNS(ns,'g');
      return {el,hit:sv(el,'circle'),dot:sv(el,'circle'),title:sv(el,'title'),extra:[]};
@@ -1158,7 +1201,7 @@ export async function mountNetworkV4(scope){
  }
  function save(){
    if(!allowed()||!camera||!focusId)return;
-   const ui=cleanNetworkViewUI({query:query.value,queryLimit,group:mode==='steps'?stepPickerGroup:group.value,cross:cross.checked,sequence:sequence.checked,
+   const ui=cleanNetworkViewUI({query:query.value,queryLimit,group:mode==='steps'?stepPickerGroup:group.value,selectedTrack:mode==='steps'?selectedTrack:null,cross:cross.checked,sequence:sequence.checked,
      searchId:searchSelection,listId:listSelection,mapId:mapSelection,focus:focusOrigin,
      documentScroll:window.scrollY,listScroll:list.scrollTop,resultScroll:results.scrollTop});
    saved[mode]={frame:capture(),history:stack.slice(-24),list:listOpen,...(ui?{ui}:{})};
@@ -1218,7 +1261,7 @@ export async function mountNetworkV4(scope){
      stopFocusMotion();stepField={...stepField,panX:.5,panY:0};paint();save();return;
    }
    if(!projection.local)return;
-   stopFocusMotion();wholeBranch=true;
+   stopFocusMotion();wholeBranch=!geometry.pilotGrid?.scrollable;
    camera=initialFit();
    paint();save();
  }
@@ -1245,6 +1288,7 @@ export async function mountNetworkV4(scope){
  function clearEdge(){hotEdge=null;edgeNote.hidden=true;edgeNote.replaceChildren();}
  function edgeKindLabel(edge){
    return edge.fullType==='also-at'?['Weiterer Zugang zum selben Lernziel','同一学习目标的另一入口']:
+     isCapabilitySequenceReview(edge)?['Wiederholung in der gewählten Fähigkeitsfolge (Pflichtschritt); auf der freien Karte eine Querverbindung','所选能力序列中的必做复习步骤；在自由学习地图中是跨组关联']:
      edge.fullType==='optional'?['Freiwilliges Beispiel','可选示例']:
      edge.fullType==='recommendation'?['Passende freiwillige Übung','相关的可选练习']:
      edge.fullType==='transfer'?['Anwendung in einer anderen Situation','在不同情境中应用']:
@@ -1279,6 +1323,7 @@ export async function mountNetworkV4(scope){
    // to repeat the same grading operation or a newly invented sequence.
    const action=index.get(fullLessonActionId(e));
    const actionCopy=e.fullType==='also-at'?['Weiteren Zugang öffnen','打开另一入口']:
+     isCapabilitySequenceReview(e)?['Wiederholung öffnen','打开复习步骤']:
      e.fullType==='optional'?['Freiwilliges Beispiel öffnen','打开可选示例']:['Lernziel öffnen','打开学习目标'];
    const launched=hrefFor(action)?makeLink(add(parent,'p'),action,actionCopy):null;
    addEdgeExamples(parent,e,launched?action.id:null);
@@ -1423,8 +1468,7 @@ export async function mountNetworkV4(scope){
    if(mode==='steps')for(const [i,copy] of stages.entries())opt(group,'stage:'+(i+1),copy.join(' · '));
    if([...group.options].some(o=>o.value===chosen))group.value=chosen;
    const stage=mode==='steps'&&group.value.startsWith('stage:')?Number(group.value.slice(6)):null;
-   const candidates=projection.pilotRows??(projection.stepGroup&&!stepPickerGroup?projection.stepGroup.rows.map(({node})=>node):
-     stage?whole.nodes.filter(n=>n.stage===stage):projection.stepOverview?projection.available:projection.nodes.filter(n=>!projection.nextIds.has(n.id)));
+   const candidates=stepPickerCandidates(projection,whole,mode==='steps'&&Boolean(stepPickerGroup),stage);
    picker.replaceChildren();opt(picker,'','Knoten auswählen · 选择节点');
    for(const n of candidates.filter(permit))opt(picker,n.id,title(n).filter(Boolean).join(' · '));
    if([...picker.options].some(o=>o.value===visualFocus()))picker.value=visualFocus();
@@ -1784,10 +1828,13 @@ export async function mountNetworkV4(scope){
    if(listOpen)paintBranchList(n,peers);
  }
  function refreshSelectedProgress(){
-   const current=index?.get(focusId),progress=$('selected-progress');
-   if(progress&&current?.progressId){
-     const [,de,zh]=statusLabel[progressState(progressSnapshot(),current.progressId)];
-     dualText(progress,[de,zh]);
+   const current=sceneNode(visualFocus())??index?.get(focusId),element=$('selected-progress');
+   if(element&&current?.progressId){
+     const records=progress.snapshot().records;
+     const state=progressState(Object.fromEntries([...records].map(([id,r])=>[id,r.result])),current.progressId);
+     const [,de,zh]=statusLabel[state];
+     const copy=trackDue(records,current.progressId)?['Wiederholen fällig · Letztes Ergebnis: '+de,'待复习 · 上次结果：'+zh]:[de,zh];
+     dualText(element,copy);
    }
  }
  function update({reset=false,previous=null,panels=true}={}){
@@ -1839,7 +1886,7 @@ export async function mountNetworkV4(scope){
      ++uiTicket;++searchToken;results.replaceChildren();searchStatus.replaceChildren();
      query.value=ui?.query??'';queryLimit=ui?.queryLimit??40;
      searchSelection=ui?.searchId??null;listSelection=ui?.listId??null;mapSelection=ui?.mapId??null;focusOrigin=ui?.focus??null;
-     cross.checked=ui?.cross===true;sequence.checked=ui?.sequence===true;
+     cross.checked=ui?.cross===true;sequence.checked=ui?.sequence===true;setTrackFocus(ui?.selectedTrack);
    }
    stepGroupKey=mode==='steps'&&focusId===rootFor()?stepGroups()?.byGroup.get(v?.stepGroupKey)?.id??null:null;
    level=focusId===rootFor()?(stepGroupKey?2:1):v?.level??rank(viewNode(focusId));
@@ -2007,7 +2054,7 @@ export async function mountNetworkV4(scope){
  }
  function reset(){
    if(!allowed()||!index)return;
-   nextFrame();group.value='';cross.checked=false;sequence.checked=false;
+   nextFrame();group.value='';cross.checked=false;sequence.checked=false;setTrackFocus(null);
    restore({list:listOpen,history:[]});
  }
  async function switchMode(next){

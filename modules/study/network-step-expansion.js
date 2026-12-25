@@ -43,3 +43,12 @@ export function prepareStepExpansion({overview,nodes,edges,active}){
    // original relations stay reachable in the topic projection unchanged.
    oldEdgeAllowed:e=>!added.has(e.a)&&!added.has(e.b)};
 }
+
+// A backward transition is a dashed, non-prerequisite relation in the free
+// map; if the learner chooses that particular capability it is mandatory
+// in the authored sequence. Match the reviewed evidence, never infer from
+// arbitrary edge IDs or stage numbers alone.
+export function isCapabilitySequenceReview(edge){
+ return edge?.fullType==='optional'&&stepExpansionV3.evidence.some(row=>
+   row.optional&&row.edgeId===edge.id&&row.a===edge.a&&row.b===edge.b);
+}

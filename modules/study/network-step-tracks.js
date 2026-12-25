@@ -38,10 +38,15 @@ export const trackStateCopy={
 const sequenceKinds=new Set(['sequence','graph-sequence','prerequisite']);
 export const isTrackSequence=edge=>!!edge&&!edge.originals&&!isReviewedCrossType(edge)&&sequenceKinds.has(edge.kind);
 
+export function trackDue(records,id,now=Date.now()){
+ const target=canonicalTaskId(id),record=target&&records?.get(target);
+ return Boolean(record&&record.dueAt!=null&&record.dueAt<=now);
+}
+
 export function trackTaskState(records,id,now=Date.now(),rules=stepCompletionRules){
  const target=canonicalTaskId(id),r=target&&records?.get(target);
  if(!r)return 'fresh';
- if(r.dueAt!=null&&r.dueAt<=now)return 'active';
+ if(trackDue(records,id,now))return 'active';
  const expected=Object.hasOwn(rules,target)?rules[target]:undefined;
  return r.result===(expected??'learned')?'learned':'active';
 }

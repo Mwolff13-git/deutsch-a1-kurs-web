@@ -240,3 +240,23 @@ test('only the two exact ein sentences get a contextual separable-particle gloss
   const {legacy}=legacyFixture(legacySource,exp);
   assert.equal(legacy.wordMeaning('ein','Ich kaufe ein Buch.'),'一个');
 });
+
+test('legacy order builds and scores the exact authorized inverted sentence with correct capitalization',()=>{
+ const {legacy,get}=legacyFixture(legacySource+'\nqidx=5;orderRound=0;',exp);
+ for(const name of ['#bank','#answer']){
+   const node=get(name);
+   node.children=[];
+   node.replaceChildren=()=>{node.children=[];};
+   node.appendChild=child=>{node.children.push(child);};
+ }
+ legacy.open('order');
+ const pick=word=>{
+   const chip=get('#bank').children.find(b=>b.textContent===word&&!b.disabled);
+   assert.ok(chip,'missing chip '+word);chip.onclick();
+ };
+ pick('Deutsch');pick('lerne');pick('ich');
+ assert.deepEqual(get('#answer').children.map(b=>b.textContent),['Deutsch','lerne','ich']);
+ get('#check').onclick();
+ assert.match(get('#feedback').innerHTML,/Richtig!/);
+ assert.match(get('#feedback').innerHTML,/Diese Reihenfolge ist auch richtig/);
+});

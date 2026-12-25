@@ -93,3 +93,17 @@ export function carryNetworkOrigin(href,current=globalThis.location?.href){
    return to.href;
  }catch{return href;}
 }
+
+// Preserve selected comparison only across same-course global navigation.
+// A tab's current map choice travels with the explicit route; no persisted
+// learner data, unrelated query parameters or arbitrary URL is carried over.
+export function carryCourseNavigation(href,current=globalThis.location?.href){
+ try{
+   const from=new URL(current),to=new URL(href,from);
+   if(!/^https?:$/.test(from.protocol)||from.origin!==to.origin||!/^#(?:start|lernweg|fortschritt)$/.test(to.hash))return href;
+   const scope=mapPath(from)?mapScope(from):originScope(from);
+   if(scope==='all'||scope==='pilot')to.searchParams.set(originParam,scope);
+   copyComparison(from,to);
+   return to.href;
+ }catch{return href;}
+}
