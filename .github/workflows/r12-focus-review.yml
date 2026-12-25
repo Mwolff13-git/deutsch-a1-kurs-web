@@ -14,13 +14,7 @@ jobs:
         with: {node-version: 22}
       - run: |
           export EDGE_PATH=$(command -v google-chrome)
-          if node tests/study-browser-v2-qa-r12-focus-exam.mjs . --focus-only > /tmp/focus-baseline.log 2>&1; then
-            cat /tmp/focus-baseline.log
-            echo "Original error did not reproduce"
-            exit 1
-          fi
-          cat /tmp/focus-baseline.log
-          grep -F 'Delayed relation changed focus incorrectly (away)' /tmp/focus-baseline.log
+          node tests/study-browser-v2-qa-r12-focus-exam.mjs . --expect-focus-bug
   corrected:
     runs-on: ubuntu-latest
     timeout-minutes: 15

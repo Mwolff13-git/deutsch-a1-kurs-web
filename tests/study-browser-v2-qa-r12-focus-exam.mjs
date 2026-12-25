@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // R12 full-map delayed keyboard focus and practice-exam lifecycle.
-// EDGE_PATH=/path/to/chrome node tests/study-browser-v2-qa-r12-focus-exam.mjs <built-candidate> [--focus-only]
+// EDGE_PATH=/path/to/chrome node tests/study-browser-v2-qa-r12-focus-exam.mjs <built-candidate> [--focus-only|--expect-focus-bug]
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import * as fs from 'node:fs/promises';
@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 const dir=path.resolve(process.argv[2]??'.');
 const pathPrefix='/deutsch-a1-kurs-web/';
 const chrome=process.env.EDGE_PATH??'chromium';
+const expectFocusBug=process.argv.includes('--expect-focus-bug');
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const requests=[];
 let gate=null;
@@ -153,12 +154,13 @@ try{
    await ev('window.__r12WantedFocus=document.activeElement');
    state.release();
    await eventually(`!${note}.hidden&&${exactExample}&&${hasReturn}`,'Explanation/keyboard return control never became visible');
-   const actual=await ev(`document.activeElement===${movement==='none'?heading:'window.__r12WantedFocus'}`);
+   const actual=await ev(`document.activeElement===${movement==='none'||expectFocusBug?heading:'window.__r12WantedFocus'}`);
    assert.equal(actual,true,`Delayed relation changed focus incorrectly (${movement}); active: `+
      await ev('document.activeElement?.outerHTML?.slice(0,180)'));
  }
- console.log('PASS full V2 delayed native Enter; Tab away and away/back keep focus, unchanged focus reaches real explanation, all explanations keep a keyboard return action.');
- if(!process.argv.includes('--focus-only')){
+ console.log(expectFocusBug?'REPRO full V2 delayed native Enter steals focus after Tab away and away/back.':
+   'PASS full V2 delayed native Enter; Tab away and away/back keep focus, unchanged focus reaches real explanation, all explanations keep a keyboard return action.');
+ if(!expectFocusBug&&!process.argv.includes('--focus-only')){
    const examRoute='#ueben/pruefungstraining-modell-a';
    const examKey='de-a1.exam-attempts.v1';
    const status=(value,sessionId)=>eventually(`JSON.parse(localStorage.getItem(${Q(examKey)}))?.current?.status===${Q(value)}`,'Practice exam state not '+value,10000,sessionId);
