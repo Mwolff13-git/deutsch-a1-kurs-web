@@ -399,9 +399,9 @@ export async function mountNetworkV4(scope){
    finally{clearTimeout(timer);guard.removeEventListener('abort',abort);abort();}
  }
  const rebuild=(data,c,r)=>{
-   const next=createV4Index({overview:data,catalog:c,relations:r,full:fullPreview,fullData,stepExpansion:requestedExpansion,context:()=>({href:location.href})});
+   const next=createV4Index({overview:data,catalog:c,relations:r,full:fullPreview,fullData,stepExpansion:requestedExpansion,stepExpansionRevision:4,context:()=>({href:location.href})});
    if(requestedExpansion&&c&&r&&!next.stepExpansionActive)throw Error('Step expansion validation failed');
-   if(next.stepExpansionActive)graph.dataset.stepExpansion='v3';
+   if(next.stepExpansionActive){graph.dataset.stepExpansion='v3';graph.dataset.stepExpansionRevision=String(next.stepExpansionRevision);}
    overview=data;catalog=c;relations=r;index=next;indexEpoch++;hydrateGroupIndex();
  };
  function loadGroups(){
@@ -2435,7 +2435,7 @@ export async function mountNetworkV4(scope){
    stopFocusMotion();cancelAnimationFrame(raf);raf=0;
    ++frameToken;++searchToken;++uiTicket;loadAbort.abort();activePointers.clear();gesture=null;stepField=null;
    delete graph.dataset.stepField;delete graph.dataset.stepFieldZoom;delete graph.dataset.stepFieldFamily;delete graph.dataset.stepFieldFamilyZoom;
-   delete graph.dataset.stepTrackFocus;delete graph.dataset.stepExpansion;graph.removeAttribute('data-step-track-overview');
+   delete graph.dataset.stepTrackFocus;delete graph.dataset.stepExpansion;delete graph.dataset.stepExpansionRevision;graph.removeAttribute('data-step-track-overview');
    if(trackControls)trackControls.hidden=true;
    delete graph.dataset.pilotBranch;delete graph.dataset.pilotGroup;delete graph.dataset.pilotPage;
    branchTools.hidden=true;trail.hidden=true;svg.replaceChildren();svgLayers=null;stepLegend.hidden=true;

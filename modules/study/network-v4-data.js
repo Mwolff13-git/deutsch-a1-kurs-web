@@ -31,7 +31,7 @@ const hasVerifiedBonnSource=n=>n?.progressId===BONN_ENTRY&&
  n?.setId==='extra-m06-l03-train-timetable'&&n?.entryId==='extra-m06-l03-train-timetable-3';
 
 /** Read-only projection over allowlisted, separately loaded metadata. Never accepts a raw exercise set. */
-export function createV4Index({overview,catalog,relations,context,full=false,fullData=null,stepExpansion=false}={}) {
+export function createV4Index({overview,catalog,relations,context,full=false,fullData=null,stepExpansion=false,stepExpansionRevision=3,stepExpansionV4Data}={}) {
  const sourceCommit=overview?.sourceCommit;
  if(overview?.schema!=='lernnetz-v4-overview/v1'||!sourceCommit||!Array.isArray(overview.nodes))throw Error('Invalid V4 overview');
  for(const [doc,name,field] of [[catalog,'catalog','nodes'],[relations,'relations','edges']]){
@@ -69,7 +69,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
   edges.set(id,edge);add(adjacency,a,edge);if(b!==a)add(adjacency,b,edge);
   if(kind==='v4-membership'||kind==='v4-containment'||kind==='v4-retention'||kind==='v4-theme'||kind==='v4-context-package')add(descendants,a,edge);
  }
- const stepProjection=prepareStepExpansion({overview,nodes,edges,active:stepExpansion===true&&expanded?.active===true});
+ const stepProjection=prepareStepExpansion({overview,nodes,edges,active:stepExpansion===true&&expanded?.active===true,revision:stepExpansionRevision,continuation:stepExpansionV4Data});
  const modeNode=(id,mode)=>mode==='steps'&&stepProjection?stepProjection.stepNode(id):nodes.get(id);
  const modeOldEdge=(edge,mode)=>mode!=='steps'||!stepProjection||stepProjection.oldEdgeAllowed(edge);
  const allowed=()=>canUseNetwork(typeof context==='function'?context():context);
@@ -157,6 +157,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
  return Object.freeze({
   get(id){return allowed()?nodes.get(id)??null:null;},
   get stepExpansionActive(){return allowed()&&!!stepProjection;},
+  get stepExpansionRevision(){return allowed()?stepProjection?.revision??null:null;},
   get stepFamilyTitles(){return allowed()?new Map(stepProjection?.familyTitles):new Map();},
   stepNode(id){return allowed()?modeNode(id,'steps')??null:null;},
   neighbors(id,{pilot=false,mode='themes'}={}){return allowed()?localNeighbors(id,pilot,mode):[];},

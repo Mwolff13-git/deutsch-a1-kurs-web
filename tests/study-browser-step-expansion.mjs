@@ -156,8 +156,8 @@ try{
 
  for(const [width,height,variant] of [[320,640,'a'],[390,844,'b'],[800,390,'b'],[1280,900,'a']]){
    await load(width,height,variant);
-   await eventually(`${graph}.dataset.stepExpansion==='v3'&&document.querySelector('[data-step-total]')?.dataset.stepTotal==='221'`,'expanded data not verified');
-   assert.equal(await ev("document.querySelector('[data-step-total]').dataset.stepTargetTotal"),'216');
+   await eventually(`${graph}.dataset.stepExpansion==='v3'&&${graph}.dataset.stepExpansionRevision==='4'&&document.querySelector('[data-step-total]')?.dataset.stepTotal==='264'`,'expanded data not verified');
+   assert.equal(await ev("document.querySelector('[data-step-total]').dataset.stepTargetTotal"),'259');
    assert.equal((await groups()).length,22);
    assert.equal(await ev(`${svg}.querySelectorAll('[data-v4-stage-band]').length`),5);
    assert.equal(await ev(`${svg}.querySelectorAll('.step-track-caption').length`),44);
@@ -200,7 +200,7 @@ try{
    await click('[data-course-nav] [data-course-link="lernnetz"]');
    await eventually(`${graph}?.dataset.stepExpansion==='v3'&&${graph}.dataset.pilotGroup===${Q(newFamily)}`,'exact variant/family not restored after exercise',20000);
    assert.equal(await ev("new URL(location.href).searchParams.get('netz-gesten')"),variant);
-   console.log('STEP_EXPANSION PASS '+JSON.stringify({width,height,variant,newFamily,exact,accesses:221,goals:216,groups:22}));
+   console.log('STEP_EXPANSION PASS '+JSON.stringify({width,height,variant,newFamily,exact,accesses:264,goals:259,groups:22}));
  }
 
  // Regression check of actual global nav, lane focus, comparison links and
@@ -242,6 +242,35 @@ try{
  await click('[data-v5-branch-fit]');
  assert.equal((await saved()).frame.wholeBranch,undefined);
  console.log('GRAPH_QA scrollable branch start pass');
+ // Exact newly reviewed names must be searchable in both languages and lead
+ // to their real existing exercise, without creating a new progress route.
+ await load(320,640,'b');
+ await click('[data-v2-map-search]');
+ const samples=[
+   ['Hausnummer hören','lernweg-tag-02/d02-m01-l03-listen-quiz'],
+   ['听出办公室电话号码','lernweg-tag-03/d03-m02-l01-listen-quiz'],
+   ['Nach Balkon und Miete fragen','module-wohnen/wohnen-write'],
+   ['听出可使用的电梯','finder-34/a1-alltag-ah02'],
+   ['Weg zur Apotheke erklären','module-wege/wege-write']
+ ];
+ for(const [queryText,target] of samples){
+   await ev(`(()=>{const q=document.getElementById('search-input');q.value=${Q(queryText)};q.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+   const row='[data-v4-search-row="'+target+'"]';
+   await eventually(`!!${$(row)}`,'V4 reviewed search absent: '+target);
+   const links=await ev(`[...${$(row)}.querySelectorAll('a[data-v4-search-entrance]')].map(a=>[a.dataset.v4SearchEntrance,a.href])`);
+   assert.deepEqual(links.map(x=>x[0]),['themes','steps']);
+   const route=new URL(links.find(x=>x[0]==='steps')[1]);
+   assert.ok(route.hash.endsWith('/'+target),target);
+   assert.equal(route.searchParams.get('netz-schritte'),'v3');
+ }
+ const lastTarget=samples.at(-1)[1],row='[data-v4-search-row="'+lastTarget+'"] [data-v4-search-entrance="steps"]';
+ const href=await ev(`${$(row)}.href`);
+ await click(row);await eventually(`location.href===${Q(href)}&&document.readyState==='complete'`,'continued step did not open');
+ await click('[data-course-nav] [data-course-link="lernnetz"]');
+ await eventually(`${graph}?.dataset.stepExpansionRevision==='4'`,'V4 return absent');
+ assert.equal(await ev("new URL(location.href).searchParams.get('netz-gesten')"),'b');
+ console.log('STEP_EXPANSION_V4 real bilingual search, canonical links and B return pass');
+
  await open('faehigkeiten-baum.html?netz-v4=all&netz-gruppen=v2-voll');
  await eventually(`${graph}?.dataset.focusId==='a1-root'`,'prior map missing');
  await click('[data-v4-mode=steps]');
