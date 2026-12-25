@@ -29,14 +29,14 @@ export function examCoordinationUnavailable(announce = true) {
   return announce ? message(...label) : dual('span', ...label);
 }
 
-function question(panel, entry, mediaFig) {
+function question(panel, entry, mediaFig,{review=false}={}) {
   panel.append(node('p', entry.prompt, 'phrase study-answer'));
   if (entry.passage && entry.type !== 'listen') panel.append(node('p', entry.passage, 'study-answer'));
   const image = mediaFig(entry);
   if (image) panel.append(image);
   if (entry.goals?.length) {
     const list = node('ul');
-    for (const goal of entry.goals) list.append(node('li', goal.de));
+    for (const goal of entry.goals) list.append(review?dual('li',goal.de,goal.zh):node('li',goal.de));
     panel.append(list);
   }
 }
@@ -316,7 +316,7 @@ export function renderExamReview(page, {set, entries, fingerprint, attempt, key,
     const panel = node('article', null, 'panel');
     panel.dataset.examReview = entry.id;
     view.append(dual('p', 'Aufgabe ' + (index + 1) + ' von ' + entries.length, '第 ' + (index + 1) + ' / ' + entries.length + ' 题'), panel);
-    question(panel, entry, mediaFig);
+    question(panel, entry, mediaFig,{review:true});
     // Replay the exact original recording only inside a completed and currently
     // permitted review. This player neither scores nor unlocks any exercise.
     if(entry.type==='listen'&&attempt.status==='completed'&&Array.isArray(dispose)&&typeof allowed==='function'&&allowed()){

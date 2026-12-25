@@ -14,11 +14,16 @@
         {
           "text": "die Größe",
           "zh": "尺码",
-          "ipa": "ˈɡʁøːsə"
+          "ipa": "ˈɡʁøːsə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Haben Sie Größe 40?"
+      "passage": "Haben Sie Größe 40?",
+      "audio": {
+        "normal": "medien/lernen/c2443cde90a4b95a0a19153a55ea78c1460f1b3e438d666abae1437369181c11.wav",
+        "slow": "medien/lernen/67853afba079dfb61b905bce7da9720bee30748e0c5e0e5adfa408545932afde.wav"
+      }
     },
     {
       "id": "kleidung-word-2",
@@ -33,7 +38,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Kann ich die Jacke anprobieren?"
+      "passage": "Kann ich die Jacke anprobieren?",
+      "audio": {
+        "normal": "medien/lernen/7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2.wav",
+        "slow": "medien/lernen/c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9.wav"
+      }
     },
     {
       "id": "kleidung-word-3",

@@ -3,7 +3,7 @@ import {readJSON} from './assets.js';
 import {canDisplayNetwork,canDisplayNetworkTarget} from './exam-network-policy.js';
 import {watchExamState} from './exam-attempts.js';
 import {capabilityById, capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js?v=netz35';
-import {createLearningProgress, learningResult, tracksSequenceActions} from './learning-progress-v2.js?v=netz35';
+import {createLearningProgress, learningResult, sequenceRunIdentity, tracksSequenceActions} from './learning-progress-v2.js?v=netz35';
 import {validateCatalogue} from './model.js';
 import {searchLiteral,searchForms,searchFormsMatch} from './skill-network-search.js';
 import {createNetwork} from './skill-network-model.js?v=netz16-sectors1';
@@ -135,7 +135,7 @@ function mountCapabilities(shell) {
   const getNodes = () => nodes ??= new Map(createNetwork().nodes.map(node => [node.id, node]));
 
   function loadCatalogue() {
-    catalogueRequest ??= readJSON('inhalte/lernen/katalog.json')
+    catalogueRequest ??= readJSON('inhalte/lernen/katalog.json',{recover:false})
       .then(validateCatalogue)
       .then(sets => new Map(sets.map(set => [set.id, set])))
       .catch(error => {
@@ -224,7 +224,10 @@ function mountCapabilities(shell) {
   const savedSequence = (snapshot, id) => (snapshot.sequences ?? [snapshot.activeSequence])
     .find(sequence => sequence?.skillId === id && (!isFullSequencePreview() || matchesAbilitySequence(sequence)));
 
-  const sequenceSignature=(snapshot,sequence)=>JSON.stringify(sequence?[sequence.skillId,sequence.startedAt,sequence.taskIds,tracksSequenceActions(snapshot,sequence)]:null);
+  const sequenceSignature=(snapshot,sequence)=>JSON.stringify(sequence?[
+    sequenceRunIdentity(snapshot,sequence),tracksSequenceActions(snapshot,sequence),
+    !sequenceNextStep(snapshot,sequence,{full:isFullSequencePreview()||tracksSequenceActions(snapshot,sequence)})
+  ]:null);
 
   function relatedTopics(article, id) {
     const ids = topicIdsForCapability(id);
@@ -342,7 +345,14 @@ function mountCapabilities(shell) {
         link(article, ['Zur offenen Übungsfolge', '返回未完成的练习序列'], capabilityHref(ability.id, 'folge'), 'open-step');
         return heading;
       }
-      if (active && !unfinished) remember(progress.finishSequence(ability.id));
+      if (active && !unfinished) {
+        const outcome=progress.finishSequence(ability.id,{expected:sequenceRunIdentity(snapshot,active)});
+        remember(outcome);
+        if(!outcome.ok){
+          link(article,['Zur offenen Übungsfolge','返回未完成的练习序列'],capabilityHref(ability.id,'folge'),'open-step');
+          return heading;
+        }
+      }
       conclusion(article, ability);
       return heading;
     }
@@ -352,10 +362,21 @@ function mountCapabilities(shell) {
     const sequence = add(article, 'div', null, 'capability-toolbar');
     if (phase === 'folge' && active) {
       const full = isFullSequencePreview() || tracked;
+      const expected=sequenceRunIdentity(snapshot,active);
+      if(full&&!sequenceNextStep(snapshot,active,{full})){
+        const finish=link(sequence,['Übungsfolge abschließen','完成练习序列'],capabilityHref(ability.id,'abschluss'),'open-step');
+        const stillSame=event=>{
+          const fresh=progress.snapshot(),current=savedSequence(fresh,ability.id);
+          if(!current||sequenceRunIdentity(fresh,current)!==expected||sequenceNextStep(fresh,current,{full})){
+            event.preventDefault();refreshProgress();
+          }
+        };
+        for(const event of ['click','auxclick','contextmenu'])finish.addEventListener(event,stillSame);
+      }
       button(sequence, full ? ['Übungsfolge verlassen', '退出练习序列'] : ['Übungsfolge jetzt beenden', '现在结束练习序列'], () => {
-        const outcome = progress.finishSequence(ability.id);
+        const outcome = progress.finishSequence(ability.id,{expected});
         remember(outcome);
-        if (!full || outcome.ok) location.hash = capabilityHref(ability.id, full ? undefined : 'abschluss');
+        if (outcome.ok) location.hash = capabilityHref(ability.id, full ? undefined : 'abschluss');
       });
     } else {
       if (active) {

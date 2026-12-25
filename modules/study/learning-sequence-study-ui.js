@@ -95,7 +95,7 @@ export function studyRelatedLinks(taskId,topicId){
   return {topic,links:[...links.values()]};
 }
 
-export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId, loadEntry}) {
+export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId, loadEntry, writingDraft}) {
   const requestedSkill = new URLSearchParams(location.search).get('folge');
   const full = isFullSequencePreview();
   const before = node('aside', null, 'study-learning-context');
@@ -105,7 +105,7 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
   const optional = node('div', null, 'study-learning-context');
   optional.hidden = true;
   let trafficActive = false, permitted = false, explicitActive = false;
-  let pageActive = true, comparisonEdited = false;
+  let pageActive = true, comparisonEdited = writingDraft?.isDirty()??false;
   const contextListeners = [], trafficListeners = [];
   const help = (requestedSkill === trafficSequenceId || full) && loadEntry &&
     (full ? [departureId,canonicalTaskId(departureId)].includes(taskId) : canonicalTaskId(taskId) === canonicalTaskId(departureId))
@@ -208,14 +208,14 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
         }
       }
       description.append(anchor(['Zurück zur Übungsfolge', '返回练习序列'], overview));
-      if (continuation && !comparisonEdited && canDisplayNetworkTarget(continuation.href)) {
+      if (continuation && !comparisonEdited && !writingDraft?.isDirty() && canDisplayNetworkTarget(continuation.href)) {
         const next = anchor(trafficActive ? trafficContinuationCopy(continuation) : continuation.copy, continuation.href);
         if (trafficActive || explicitActive) {
           next.classList.add('study-sequence-primary');
           if (trafficActive) next.dataset.trafficSequenceNext = '';
           if (explicitActive) next.dataset.studySequenceNext = '';
           const stillNext = event => {
-            if (!pageActive || comparisonEdited || !canDisplayNetworkTarget(taskId) ||
+            if (!pageActive || comparisonEdited || writingDraft?.isDirty() || !canDisplayNetworkTarget(taskId) ||
                 getSequence()?.continuation?.href !== continuation.href) event.preventDefault();
           };
           for (const event of ['click','auxclick','contextmenu']) next.addEventListener(event, stillNext);
@@ -246,7 +246,7 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
   }, watchFields(panel) {
     if (requiredSequenceResult(taskId) !== 'reviewed') return;
     panel.addEventListener('input', event => {
-      if (!(explicitActive || trafficActive) || comparisonEdited || !event.target.closest?.('.study-writing')) return;
+      if (comparisonEdited || !event.target.closest?.('.study-writing')) return;
       comparisonEdited = true;
       refresh();
     });

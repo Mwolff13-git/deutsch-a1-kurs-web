@@ -32,7 +32,7 @@ export function trackCaptionChoice(lane,width,measure){
 }
 
 export const trackStateCopy={
- fresh:['○','Neu','未练习'],active:['↻','In Arbeit / Wiederholen','学习中 / 待复习'],
+ unknown:['?','Lernstand nicht verfügbar','学习进度不可用'],fresh:['○','Neu','未练习'],active:['↻','In Arbeit / Wiederholen','学习中 / 待复习'],
  learned:['✓','Lernziel erreicht','已完成学习目标'],
 };
 const sequenceKinds=new Set(['sequence','graph-sequence','prerequisite']);
@@ -59,12 +59,16 @@ export function trackGroupSummary(records,targets,now=Date.now(),rules=stepCompl
 }
 
 export function trackEdgeState(a,b){
- return a==='fresh'||b==='fresh'?'fresh':a==='learned'&&b==='learned'?'learned':'active';
+ return a==='unknown'||b==='unknown'?'unknown':a==='fresh'||b==='fresh'?'fresh':a==='learned'&&b==='learned'?'learned':'active';
 }
 
 export function trackRelationState(edge,endpoints,nodeState){
  const state=trackEdgeState(nodeState(endpoints.a),nodeState(endpoints.b));
- if(!edge.originals?.length||state==='fresh')return state;
+ if(edge.filteredCross&&edge.originals?.length){
+   const states=edge.originals.map(row=>trackEdgeState(nodeState(row.a),nodeState(row.b)));
+   return states.includes('unknown')?'unknown':states.includes('fresh')?'fresh':states.includes('active')?'active':'learned';
+ }
+ if(!edge.originals?.length||state==='fresh'||state==='unknown')return state;
  // Aggregation never promotes a partly new endpoint or conceals an unfinished
  // underlying connection. Evidence stays editable only in the course graph.
  const evidence=edge.originals.map(row=>trackEdgeState(nodeState(row.a),nodeState(row.b)));

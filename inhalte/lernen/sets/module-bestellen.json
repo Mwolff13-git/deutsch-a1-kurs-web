@@ -14,7 +14,8 @@
         {
           "text": "die Zwiebel",
           "zh": "洋葱",
-          "ipa": "ˈtsviːbl̩"
+          "ipa": "ˈtsviːbl̩",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -33,7 +34,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Für mich ohne Zwiebeln, bitte."
+      "passage": "Für mich ohne Zwiebeln, bitte.",
+      "audio": {
+        "normal": "medien/lernen/07fc53a245b83b3042a9fa06b3b362308f07f52126f8d97c8eb98368d65451d6.wav",
+        "slow": "medien/lernen/62f0352867c983e153a0d09f041fb71ca8b9a720110966c62067bfaa9a3923d5.wav"
+      }
     },
     {
       "id": "bestellen-word-3",
@@ -44,7 +49,8 @@
         {
           "text": "die Speisekarte",
           "zh": "菜单",
-          "ipa": "ˈʃpaɪ̯zəˌkaʁtə"
+          "ipa": "ˈʃpaɪ̯zəˌkaʁtə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",

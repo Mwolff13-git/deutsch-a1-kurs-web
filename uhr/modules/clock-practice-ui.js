@@ -141,8 +141,9 @@ export function renderClockPractice({mode,allowed=()=>true,signal,base=new URL('
    say(status,'Aufgaben werden geladen …','正在加载练习……');
    try{
     if(mode==='dialogue'){
-     dialogues??=validateDialogueCatalogue(await readClockJSON(new URL('inhalte/uhr-dialog-quiz.json',base),{signal:request.signal}));
+     dialogues??=validateDialogueCatalogue(await readClockJSON(new URL('inhalte/uhr-dialog-quiz.json',base),{signal:request.signal,cache:'no-store'}));
      items=shuffled(dialogues.filter(x=>x.level===level)).slice(0,3);
+     if(items.length!==3)throw Error('incomplete dialogue round');
     }else{
      index??=await loadClockAudio(request.signal);items=selectTimeRound(makeTimePool(index,level,mode),countValue);
      if(items.length!==countValue)throw Error('incomplete clock practice round');

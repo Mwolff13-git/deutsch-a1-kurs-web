@@ -14,11 +14,16 @@
         {
           "text": "das Büro",
           "zh": "办公室",
-          "ipa": "byˈʁoː"
+          "ipa": "byˈʁoː",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ich arbeite im Büro."
+      "passage": "Ich arbeite im Büro.",
+      "audio": {
+        "normal": "medien/lernen/9fe9a7778dc8ec1162b177ec71bfc1c92285bed8ee9afa34a9d70a9527d021b0.wav",
+        "slow": "medien/lernen/02670a1920c7d5ee093e84126ce0a16e3f84c4632fcd852aa2676f2ea466f332.wav"
+      }
     },
     {
       "id": "arbeit-word-2",
@@ -29,7 +34,8 @@
         {
           "text": "die Pause",
           "zh": "休息时间",
-          "ipa": "ˈpaʊ̯zə"
+          "ipa": "ˈpaʊ̯zə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -44,7 +50,8 @@
         {
           "text": "der Deutschkurs",
           "zh": "德语课",
-          "ipa": "ˈdɔʏ̯tʃkʊʁs"
+          "ipa": "ˈdɔʏ̯tʃkʊʁs",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -59,7 +66,8 @@
         {
           "text": "das Kursbuch",
           "zh": "课本",
-          "ipa": "ˈkʊʁsbuːx"
+          "ipa": "ˈkʊʁsbuːx",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",

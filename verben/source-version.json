@@ -10,7 +10,7 @@
   "inventoryCounts": {
     "files": 873,
     "audio": 792,
-    "overlays": 32
+    "overlays": 38
   },
   "files": [
     {
@@ -4090,7 +4090,7 @@
     },
     {
       "path": "modules/course-storage.js",
-      "sha256": "e1cacb4115125f97871fdcf106f3df70b68f0e22e50231565793fb6d6c005048",
+      "sha256": "388a5ac2bccfac3dadf572e8a00bad6e25ebdf07d1508513375a53c40121ad82",
       "source": "overlay"
     },
     {
@@ -4120,7 +4120,7 @@
     },
     {
       "path": "modules/learning-ui.js",
-      "sha256": "02b1826c6c273dd04b1ec06685170e8e699b0c1e221818d2c5b14d2cb82c7df9",
+      "sha256": "fa387874e3c7c6ffba660aae675352db2b92fa2adad442d85ab55ef0673b6d82",
       "source": "overlay"
     },
     {
@@ -4135,7 +4135,7 @@
     },
     {
       "path": "modules/legacy.js",
-      "sha256": "f28df6b330c21d3285c560d498de2c575252b0e8b5cb6e403256ffe0d92c8b19",
+      "sha256": "a32d0bd70d1be50ad6d05aec39961e6616e64f60c49991a5083947616300e8cf",
       "source": "overlay"
     },
     {
@@ -4155,7 +4155,7 @@
     },
     {
       "path": "modules/v16-round-view.js",
-      "sha256": "100aa6d46c8c869b3a1698d27667a24ceb24217b201e6ce00407e308eb1e5d47",
+      "sha256": "c9d1c74ced78833d9e82f244bca29e50c479dcbe73477bdc4e90d50e2e4ea1a5",
       "source": "overlay"
     },
     {
@@ -4185,8 +4185,8 @@
     },
     {
       "path": "modules/v18-progress-store.js",
-      "sha256": "82eeab665063053625c4bd74713422a104edfe3974ee5d4fcd4d7ca356793dfd",
-      "source": "upstream"
+      "sha256": "0cbe20d6797bd07533127137021d5d55105741aa5b49c5db5910d8fd1ad0552d",
+      "source": "overlay"
     },
     {
       "path": "modules/v18-satzumbau.js",
@@ -4205,8 +4205,8 @@
     },
     {
       "path": "modules/v19-form-feedback.js",
-      "sha256": "5c07dda3e285a13f5814bc78dd3af886a0823f220fb10ee42674f1907e65bd85",
-      "source": "upstream"
+      "sha256": "bf804d72e955a2ff346532262c57cec66a2f30a72f9b9448eacc96e6fcba963d",
+      "source": "overlay"
     },
     {
       "path": "modules/v20-grammar-exact-media.js",
@@ -4220,8 +4220,8 @@
     },
     {
       "path": "modules/v20-grammar-more.js",
-      "sha256": "1e7f76d235f6e891f96fc5db5c22e5781000291edad5074b52c36e5debb967c1",
-      "source": "upstream"
+      "sha256": "745556d5413f144ee91c43079664abd3defd92758f822dac9ffebe36bf945109",
+      "source": "overlay"
     },
     {
       "path": "modules/v20-grammar-personalpronomen.js",
@@ -4250,8 +4250,8 @@
     },
     {
       "path": "modules/v20-grammar-tense.js",
-      "sha256": "b3bc8ba5e416d88c32009abed744a34f078ef4cc5d668e8e8c497890ecbdbf5e",
-      "source": "upstream"
+      "sha256": "515f368595487804e2b9900231ebf1451d0609263874f1938d1d66c892c9cfd6",
+      "source": "overlay"
     },
     {
       "path": "modules/v20-grammar-view.js",
@@ -4335,7 +4335,7 @@
     },
     {
       "path": "modules/verb-insight-ui.js",
-      "sha256": "18a54baab9ec29e0a9c392f6970adeffdfb8cb812e5ad3475be82054ba3309cf",
+      "sha256": "1d7d675a9ae58b350aaa3f52f2752306347183d733e6078c553cae781ac2101c",
       "source": "overlay"
     },
     {
@@ -4345,8 +4345,8 @@
     },
     {
       "path": "modules/verb-insights-store.js",
-      "sha256": "c814a06ab2078dd62c281b6bba7aeeebbe1b872c2ef5881beffd137058c993e3",
-      "source": "upstream"
+      "sha256": "39873516533e6154cbe81284ee1b00b5c1b649fcdecfada0f0d888e9470b8e3e",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-level-listening.js",
@@ -4355,17 +4355,17 @@
     },
     {
       "path": "modules/verb-level-model.js",
-      "sha256": "83264d043d6e36ec39573115aecd79f5187a43bfdfde7832a19f6d54ee6b6372",
+      "sha256": "98d9892e5821b5f4f2f8c17ea0f53e96afd3b3a5939653ed8b8ecd1231e247d2",
       "source": "overlay"
     },
     {
       "path": "modules/verb-level-store.js",
-      "sha256": "a1c555d27f1f5a68d3c7ea007249d34f514d7de8b72668b1d4aeb4d3f56d875a",
-      "source": "upstream"
+      "sha256": "55145dc4907072755bb03aa2dc0c0cd600606c9a2499661c5e4bd2ebaf054520",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-level-view.js",
-      "sha256": "12d4247b6cd8e0f4913b0972b38114736cbcb700accfe193737d90bb2a90ccf7",
+      "sha256": "f25d8c87952163bc2054d7b38ff310d6e18e88adf47a598bfd0aedf90ad61f5c",
       "source": "overlay"
     },
     {

@@ -14,11 +14,16 @@
         {
           "text": "die Wohnung",
           "zh": "住房；公寓",
-          "ipa": "ˈvoːnʊŋ"
+          "ipa": "ˈvoːnʊŋ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Die Wohnung hat zwei Zimmer."
+      "passage": "Die Wohnung hat zwei Zimmer.",
+      "audio": {
+        "normal": "medien/lernen/0b6c214868a89439b1a3ff5ed499c7bf643472e1f0696266d10767651fcf7608.wav",
+        "slow": "medien/lernen/1f8b27dedaee6c6e3b2e3de05fa99752c97a874553d22565d9b0cea5ee316315.wav"
+      }
     },
     {
       "id": "wohnen-word-2",
@@ -29,11 +34,16 @@
         {
           "text": "das Zimmer",
           "zh": "房间",
-          "ipa": "ˈt͡sɪmɐ"
+          "ipa": "ˈt͡sɪmɐ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Mein Zimmer ist klein."
+      "passage": "Mein Zimmer ist klein.",
+      "audio": {
+        "normal": "medien/lernen/38a9a045ecfade5e4c54cf615efe1e93b4773740196db3def9dddb5e5f9c89d5.wav",
+        "slow": "medien/lernen/46ffcc3c8408a7d5ae7f7ce9da19c64e41d4cf7c3d878394fce1bcdda2d20658.wav"
+      }
     },
     {
       "id": "wohnen-word-3",
@@ -44,7 +54,8 @@
         {
           "text": "die Miete",
           "zh": "租金",
-          "ipa": "ˈmiːtə"
+          "ipa": "ˈmiːtə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -59,11 +70,16 @@
         {
           "text": "der Balkon",
           "zh": "阳台",
-          "ipa": "balˈkɔŋ"
+          "ipa": "balˈkɔŋ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Die Wohnung hat einen Balkon."
+      "passage": "Die Wohnung hat einen Balkon.",
+      "audio": {
+        "normal": "medien/lernen/0c87e1cedd5586abebcecadfbd961420c42b1266034a8de498d4a46605e0dd5a.wav",
+        "slow": "medien/lernen/ef523a487deda63ff9e25c0347ffa819a25e8f01ccf886581236fa2ed7a1ac0b.wav"
+      }
     },
     {
       "id": "wohnen-frame",

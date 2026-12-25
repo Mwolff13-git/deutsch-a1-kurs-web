@@ -6,10 +6,12 @@ export function createWritingDrafts(limit=20){
     forTask(setId,entryId){
       const key=JSON.stringify([setId,entryId]);
       return {
-        read:()=>drafts.get(key)?.slice(),
+        read:()=>drafts.get(key)?.values?.slice(),
+        isDirty:()=>drafts.get(key)?.dirty===true,
+        confirm(){const draft=drafts.get(key);if(draft)draft.dirty=false;},
         write(values){
           drafts.delete(key);
-          if(values.some(value=>value.trim()))drafts.set(key,values.slice());
+          drafts.set(key,{values:values.some(value=>value.trim())?values.slice():undefined,dirty:true});
           while(drafts.size>limit)drafts.delete(drafts.keys().next().value);
         },
       };

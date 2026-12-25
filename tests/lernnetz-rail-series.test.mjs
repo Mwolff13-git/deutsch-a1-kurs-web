@@ -93,8 +93,8 @@ test('legacy bilingual search aliases reach the regular theme without leaking pi
  assert.doesNotMatch(entrance.label.join(' · '),hidden);
 });
 
-class Element {
- constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.attributes={};this.textContent='';}
+class Element extends EventTarget {
+ constructor(tag){super();this.tag=tag;this.children=[];this.dataset={};this.attributes={};this.textContent='';}
  append(...nodes){this.children.push(...nodes);}
  replaceChildren(...nodes){this.children=nodes;}
  setAttribute(key,value){this.attributes[key]=value;}
@@ -108,8 +108,9 @@ test('real rail rendering uses neutral learning-series copy only in full, with u
  try{
    const page=new Element('main'),step=pilotSteps.find(item=>item.id==='zahlwort');
    const progress=[];
+   let permitted=true;
    const options={renderEntry(){},trackEntry(id){
-     progress.push(id);return {sequence:{watchSequenceContext(fn){fn(false,true);},watchFields(){},before:new Element('p'),after:new Element('p')}};
+     progress.push(id);return {allowed:()=>permitted,sequence:{watchSequenceContext(fn){fn(false,true);},watchFields(){},before:new Element('p'),after:new Element('p')}};
    }};
    for(const fullRailSeries of [false,true]){
      const render=(args={})=>renderPilot(page,{...options,fullRailSeries,...args});
@@ -120,6 +121,19 @@ test('real rail rendering uses neutral learning-series copy only in full, with u
      assert.match([...page.all('nav')][0].attributes['aria-label'],fullRailSeries?/Lernreihe/u:/Pilot/u);
      assert.ok([...page.all('a')].some(a=>a.href===pilotRoute('zahlrollen')));
      if(fullRailSeries)assert.doesNotMatch(page.text(),/Pilot|试学/u);
+     const panel=[...page.all('article')][0];
+     for(const type of ['click','keydown']){
+       permitted=true;
+       let count=0;const downstream=()=>count++;
+       panel.addEventListener(type,downstream);
+       assert.equal(panel.dispatchEvent(new Event(type,{cancelable:true})),true);
+       assert.equal(count,1);
+       permitted=false;
+       assert.equal(panel.dispatchEvent(new Event(type,{cancelable:true})),false,'fresh peer guard cancels stale action');
+       assert.equal(count,1,'guard suppresses downstream listeners');
+       panel.removeEventListener(type,downstream);
+     }
+     permitted=true;
      render({key:'abschluss'});
      assert.match(page.text(),fullRailSeries?/Abschluss der Lernreihe/u:/Abschluss des Piloten/u);
    }

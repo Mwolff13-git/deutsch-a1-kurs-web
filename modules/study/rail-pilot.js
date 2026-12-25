@@ -65,6 +65,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
     const progress = trackEntry('zug-'+step.id, result => {
       if(step.audioSource && result==='reviewed')saveSkillResult('unterwegs-zugpilot','learned');
     });
+    for(const event of ['click','keydown'])panel.addEventListener(event,e=>{if(!progress.allowed()){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
     progress.sequence.watchSequenceContext((active, permitted)=>{
       navigation.hidden=active||!permitted;
     });
@@ -76,19 +77,20 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
           '请先用正常速度听完整段广播，然后输入你的消息。', 'hint'),
       );
       let enableWriting = () => {};
-      const player = audioControl(step.audio, dispose, () => enableWriting());
+      const player = audioControl(step.audio, dispose, () => enableWriting(),{allowed:progress.allowed});
       if (!player) throw Error('Invalid pilot audio');
       panel.append(player, progress.box);
       const finish = link(...(fullRailSeries?['Lernreihe abschließen','完成学习系列']:['Pilot abschließen','完成试学']), pilotRoute('abschluss'), 'pilot-link pilot-primary');
-      finish.hidden = !courseFinishReady(progress.priorResult,{repeating,sequenceContext});
+      finish.hidden = !!progress.writingDraft?.isDirty()||!courseFinishReady(progress.priorResult,{repeating,sequenceContext});
       if(repeating||sequenceContext)panel.append(dual('p',
         'Prüfe deine neue Nachricht, um diesen Durchgang abzuschließen.',
         '请自查新写的消息，以完成本轮练习。','hint'));
       const unlock = exercise(step.entry, panel, {
         unlocked: false,
+        writingDraft:progress.writingDraft, allowed:progress.allowed,
         onResult: result => {
-          progress.onResult(result);
-          finish.hidden = result !== 'reviewed';
+          const saved=progress.onResult(result);
+          finish.hidden = result !== 'reviewed'||saved===false;
         },
       });
       const message = panel.querySelector('textarea');
@@ -100,7 +102,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       message.addEventListener('input', () => { finish.hidden = true; });
       navigation.append(finish);
     } else {
-      renderEntry(panel, step.entry, dispose, progress.box, progress.onResult,step.source?sourceSet(step.source[0]):undefined);
+      renderEntry(panel, step.entry, dispose, progress.box, progress.onResult,step.source?sourceSet(step.source[0]):undefined,progress.writingDraft,progress.allowed);
       navigation.append(link('Weiter', '下一步', stepHref(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
     }
     progress.sequence.watchFields(panel);

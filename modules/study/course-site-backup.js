@@ -1,3 +1,4 @@
+import {createLevelBank} from '../../verben/modules/verb-level-model.js';
 import {INSIGHTS_KEY} from '../../verben/modules/verb-insights-store.js';
 import {LEVELS_KEY} from '../../verben/modules/verb-level-store.js';
 import {grammarTopics} from '../../verben/modules/v20-grammar-registry.js';
@@ -45,7 +46,8 @@ export async function loadVerbBackupCorpus(read=readReleaseFile){
     practice.verbs[verb.id].round.map(row=>row.answer.toLocaleLowerCase('de-DE')),[]]);
   const original=corpus(base,expansion);
   const {verbs,groups,entries}=extendGoethe(original,meta,batches);
-  return {verbs,groups,grammarTopics,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
+  let bank=null;try{const bankRaw=await read(new URL('../../verben/data/verb-levels-v1.json',import.meta.url),'json',{recover:false});bank=createLevelBank(bankRaw,verbs.map(v=>v.id));if(bank.size!==verbs.length||verbs.some(v=>!bank.get(v.id)?.[3]))bank=null;}catch{}
+  return {verbs,groups,grammarTopics,getLevelBank:()=>bank,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
 }
 
 function verbTransfer(store, corpusData) {
@@ -54,13 +56,7 @@ function verbTransfer(store, corpusData) {
     setItem:(key,value)=>store.setItem(verbValueKey(key),value),
     removeItem:key=>store.removeItem(verbValueKey(key)),
   };
-  return createProgressTransfer({storage,...corpusData,live(){
-    // Do not recover a damaged slot as empty for export. Reuse the canonical
-    // validator on the actual round/mixed state, not the UI's salvage defaults.
-    for(const key of verbRecordKeys)readStoredVerbRecord(storage,key);
-    return {guided:readStoredVerbRecord(storage,guidedKey),
-      round:readStoredVerbRecord(storage,roundKey),mixed:readStoredVerbRecord(storage,MIXED_KEY)};
-  }});
+  return createProgressTransfer({storage,...corpusData});
 }
 
 function transaction(storage){

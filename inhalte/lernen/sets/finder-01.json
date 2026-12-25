@@ -149,7 +149,9 @@
         "3,20 EUR",
         "3.20 EUR",
         "3,2 EUR",
-        "3.2 EUR"
+        "3.2 EUR",
+        "3,2 Euro",
+        "3.2 Euro"
       ],
       "audio": {
         "normal": "medien/lernen/e1d435088865ebf3371ea969769093661aef753fbccdbfaab1d61e3fb61d1f02.wav",

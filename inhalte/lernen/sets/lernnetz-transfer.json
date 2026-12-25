@@ -68,7 +68,7 @@
       "prompt": "Lesevariante · Lies den Fahrplan und die Durchsage. Schreib einer Freundin das Ziel, die Abfahrtszeit und das aktuelle Gleis.",
       "zh": "阅读版 · 阅读时刻表及德语广播文字。给朋友写一条消息，说明目的地、发车时间和现在的站台。",
       "passage": "Fahrplan: Bonn, 14:40 Uhr, Gleis 6.\n\nNeue Durchsage: „Der Zug nach Bonn um 14 Uhr 40 fährt heute von Gleis vier. Die Abfahrtszeit bleibt gleich.“",
-      "passageZh": "原时刻表：波恩，14:40，6 号站台。",
+      "passageZh": "原时刻表：波恩，14:40，6 号站台。\n新广播：今天14:40开往波恩的列车改从4号站台发车，发车时间不变。",
       "solution": "Der Zug nach Bonn fährt um 14:40 Uhr von Gleis 4.",
       "solutionZh": "去波恩的火车 14:40 从 4 号站台出发。",
       "criteria": [

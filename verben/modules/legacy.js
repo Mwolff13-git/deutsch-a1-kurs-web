@@ -33,7 +33,12 @@ const legacyEntries=(mastered,errors,grammar,success)=>[
  ['a1-grammar-history-v1',JSON.stringify(grammar)],['a1-verben-success-v1',JSON.stringify(success)]
 ];
 function save(){return storage.save('legacy',legacyEntries(saved,mistakes,practiceHistory,successes));}
-function recordAnswer(name,ok){if(ok){successes[name]=(successes[name]||0)+1;mistakes[name]=Math.max(0,(mistakes[name]||0)-1)}else{mistakes[name]=(mistakes[name]||0)+1;successes[name]=0}save()}
+function refreshLegacy(){
+ try{mistakes=JSON.parse(storage.getItem('a1-verben-errors-v3')||'{}');successes=JSON.parse(storage.getItem('a1-verben-success-v1')||'{}');saved=JSON.parse(storage.getItem('a1-verben-v2')||'{}');practiceHistory=JSON.parse(storage.getItem('a1-grammar-history-v1')||'{"attempts":0,"best":0}');}catch{return false;}
+ return true;
+}
+function recordAnswer(name,ok){if(!refreshLegacy())return false;
+ if(ok){successes[name]=(successes[name]||0)+1;mistakes[name]=Math.max(0,(mistakes[name]||0)-1)}else{mistakes[name]=(mistakes[name]||0)+1;successes[name]=0}save()}
 const legacyInsightTokens=new Map();
 function legacyInsightId(mode,task){
  const prior=legacyInsightTokens.get(mode);
@@ -52,7 +57,7 @@ const googlePlayer=window.A1VerbenAudio?.create(window.A1_VERBEN_GOOGLE_AUDIO,{o
 // but never resume a recording implicitly.
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden)googlePlayer?.stop();});
 window.addEventListener?.('pagehide',()=>googlePlayer?.stop());
-function speak(t,exactClip,report){if(!googlePlayer){mediaStatus.textContent=statusAudio.missing;report?.('missing');return false;}return googlePlayer.speak(t,exactClip,report);}
+function speak(t,exactClip,report){if(storage.allowed?.()===false)return false;if(!googlePlayer){mediaStatus.textContent=statusAudio.missing;report?.('missing');return false;}return googlePlayer.speak(t,exactClip,report);}
 function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const deText=t=>'<span lang="de">'+escapeHtml(t)+'</span>';
 const zhText=t=>'<span lang="zh-Hans">'+escapeHtml(t)+'</span>';
@@ -203,14 +208,14 @@ function shuffled(choices){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
  return a;
 }
-function optionsFor(target,vi){
- const v=verbs[vi],forms=[...new Set([...v[2],v[0]])];
+function optionsFor(target,vi,finite=false){
+ const v=verbs[vi],forms=[...new Set([...v[2],v[0]].map(x=>finite?x.split(/\s+/u)[0]:x))];
  return shuffled([target,...forms.filter(x=>x!==target).slice(0,3)]);
 }
 function gap(){
  const item=gapItems[qidx],v=verbs[item.vi],insightId=legacyInsightId('gap',qidx);
  // Expansion choices fill the exact printed gap, not a full conjugated phrase.
- const opts=item.options?shuffled(item.options):optionsFor(item.target,item.vi);
+ const opts=item.options?shuffled(item.options):optionsFor(item.target,item.vi,['anrufen','abfahren','einsteigen','aussteigen','aufstehen','einkaufen'].includes(v[0])&&!item.target.includes(' '));
  content.innerHTML=`<article class="card"><small>${bi('Wähle die richtige Verbform','选择正确的动词形式')}</small>
    <h2 lang="de">${escapeHtml(v[0])}</h2>${zh(item.zh)}<h2 lang="de">${exerciseLine(item.sentence,'legacy-gap',v[0],'prompt')}</h2>
    ${opts.map(choiceButton).join('')}<div id="feedback" role="status"></div></article>
@@ -232,9 +237,9 @@ function order(){
  const scrambled=shuffled(words.map((_,i)=>i));
  if(scrambled.length>1&&scrambled.every((x,i)=>x===i))scrambled.reverse();
  selected=[];
- const orderWord=(i,k)=>k===0?words[i].charAt(0).toLocaleUpperCase('de-DE')+words[i].slice(1):i===0&&words[i]==='Ich'?'ich':words[i];
+ const orderWord=(i,k)=>k===0?words[i].charAt(0).toLocaleUpperCase('de-DE')+words[i].slice(1):i===0&&['Ich','Du','Er','Es','Wir','Ihr'].includes(words[i])?words[i].toLocaleLowerCase('de-DE'):words[i];
  content.innerHTML=`<article class="card"><small>${bi('Baue den Satz','组成句子')}</small>${zh(s[1])}
-   <h2>${bi('Tippe die Wörter in der richtigen Reihenfolge an.','请按正确顺序点击单词。')}</h2>
+   <h2>${bi('Tippe die Wörter in der richtigen Reihenfolge an.','请按正确顺序点击单词。')}</h2>${!['Ich lerne Deutsch.','Wir lernen zusammen.'].includes(s[0])?'<p class="hint">Beginne mit „'+escapeHtml(words[0])+'“. 请以 „'+escapeHtml(words[0])+'“ 开头。</p>':''}
    <p class="hint">${bi('Tippe ein Wort im Antwortfeld an, um es zurückzunehmen.','点击答案中的单词可撤销。')}</p>
    <div class="answer" id="answer" role="group" aria-label="Meine Antwort · 我的答案"></div>
    <div class="wordbank" id="bank" role="group" aria-label="Wortauswahl · 待选德语单词"></div><div id="feedback" role="status"></div>
@@ -251,7 +256,7 @@ function order(){
    $('#feedback').innerHTML='<div class="feedback">'+bi('Bitte alle Wörter auswählen.','请选完所有单词。')+'</div>';return;
   }
   const attempt=selected.map(orderWord).join(' '), main=words.join(' '), accepted=[main];
-  if(s[0]==='Ich lerne Deutsch.')accepted.push('Deutsch lerne ich');
+  if(s[0]==='Ich lerne Deutsch.')accepted.push('Deutsch lerne ich');if(s[0]==='Wir lernen zusammen.')accepted.push('Zusammen lernen wir');
   const ok=accepted.includes(attempt);recordAnswer(v[0],ok);legacyFirst(insightId,'order',v[0],ok);
   const rule=/\?$/.test(s[0])?
     bi('Frage: Das konjugierte Verb steht oft am Anfang (Ja/Nein-Frage) oder nach dem Fragewort.','疑问句：动词常在句首或疑问词之后。'):
@@ -334,3 +339,15 @@ window.A1Legacy={
  stop:()=>{googlePlayer?.stop();mediaStatus.textContent='';},
  wordMeaning:(w,sentence)=>wordInSentence[sentence]?.[w.toLocaleLowerCase('de-DE')]||wordZh[w.toLocaleLowerCase('de-DE')]
 };
+
+// Legacy objective actions also share the browser's exclusive progress transaction.
+document.addEventListener?.('click',event=>{
+ const target=event.target.closest?.('button');
+ if(target&&storage.allowed?.()===false){event.preventDefault();event.stopImmediatePropagation();return;}
+ if(!target||(!content.contains(target)&&target.id!=='reset')||!window.A1Flow?.coordinate)return;
+ if(!target.matches('[data-value],#check,#nextQ,#nextConj,#nextTest,#nextPractice,#advance,#reset,#mark,#nextGrammar,#practiceNext'))return;
+ if(typeof target.onclick!=='function'||target.disabled)return;
+ const handler=target.onclick;
+ event.preventDefault();event.stopImmediatePropagation();
+ void window.A1Flow.coordinate(()=>{if((content.contains(target)||target.id==='reset')&&!target.disabled&&(target.id==='reset'||refreshLegacy()))handler.call(target,event);});
+},true);

@@ -14,7 +14,8 @@
         {
           "text": "der Käse",
           "zh": "奶酪",
-          "ipa": "ˈkɛːzə"
+          "ipa": "ˈkɛːzə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -29,11 +30,16 @@
         {
           "text": "das Brötchen",
           "zh": "小面包",
-          "ipa": "ˈbʁøːtçən"
+          "ipa": "ˈbʁøːtçən",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Zwei Brötchen, bitte."
+      "passage": "Zwei Brötchen, bitte.",
+      "audio": {
+        "normal": "medien/lernen/305a349454628ad8e2324e7eac71268df0f0efd549717b4a08c9a971eb8f8e1c.wav",
+        "slow": "medien/lernen/57b0a4626e44be3c77346e38dbec646c6206bfd77ab3a3d417fdb336e57f7206.wav"
+      }
     },
     {
       "id": "lebensmittel-word-3",
@@ -44,7 +50,8 @@
         {
           "text": "das Gramm",
           "zh": "克",
-          "ipa": "ɡʁam"
+          "ipa": "ɡʁam",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -59,11 +66,16 @@
         {
           "text": "das Kilo",
           "zh": "公斤；千克",
-          "ipa": "ˈkiːlo"
+          "ipa": "ˈkiːlo",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ein Kilo sind 1000 Gramm."
+      "passage": "Ein Kilo sind 1000 Gramm.",
+      "audio": {
+        "normal": "medien/lernen/19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704.wav",
+        "slow": "medien/lernen/9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936.wav"
+      }
     },
     {
       "id": "lebensmittel-frame",

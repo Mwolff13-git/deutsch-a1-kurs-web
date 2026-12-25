@@ -1,0 +1,1246 @@
+{
+  "id": "lernweg-tag-05",
+  "title": "Tag 5 · Wochentage, Datum und Geburtstag",
+  "zh": "星期、日期和生日",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d05-redaktion-01-a",
+      "type": "card",
+      "prompt": "Heute ist der fünfte Dezember.",
+      "zh": "今天是十二月五日。",
+      "words": [
+        {
+          "text": "Heute",
+          "zh": "今天",
+          "ipa": "ˈhɔʏtə",
+          "audio": {
+            "normal": "medien/lernen/58459a76b6328a4c233b55194977aba342748dd2429fb8867c5350827007df26.wav",
+            "slow": "medien/lernen/5cfcaf3f6d188c4761605a613358908820d0331c3701635470b52d80f9adf8ea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是（sein 的第三人称单数）；是；在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 10
+        },
+        {
+          "text": "fünfte",
+          "zh": "第五",
+          "start": 14
+        },
+        {
+          "text": "Dezember",
+          "zh": "十二月",
+          "start": 21
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/b008dec18a2f17a8c802a16d697b4786a197bb4a8705dd5669434fd86918bbeb.wav",
+        "slow": "medien/lernen/3c5f3423ee6a1011ba5ad190a89a7791173efc1a74dcda842aefb8430b11c44b.wav",
+        "slowRate": 1
+      },
+      "ipa": "ˈhɔʏ̯tə ɪst deːɐ̯ ˈfʏnftə deˈt͡sɛmbɐ",
+      "sourceType": "lernweg-karte",
+      "help": "„Der fünfte Dezember“ und „am fünften Dezember“ meinen beide den 05.12. Bei „Wann?“ antwortest du mit „am …“.",
+      "helpZh": "“der fünfte Dezember”和“am fünften Dezember”都指 12 月 5 日。回答“什么时候？”可以说“am …”。"
+    },
+    {
+      "id": "d05-redaktion-01-b",
+      "type": "card",
+      "prompt": "Wir treffen uns am fünften Dezember.",
+      "zh": "我们约在十二月五日见面。",
+      "words": [
+        {
+          "text": "Wir",
+          "zh": "我们",
+          "ipa": "viːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/663f3c5e1dcc59b35a48d545dc1378be655bbd28d2d53b7e656e0e4226ed6b67.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "treffen",
+          "zh": "见面；碰面",
+          "ipa": "ˈtɾɛfən",
+          "audio": {
+            "normal": "medien/lernen/a397a6db6f955cca0b8bb80db482c18bbf0727eae2d0930deea81e2ce485d38e.wav",
+            "slow": "medien/lernen/04374ff1af92dd91a4716efafdee6c8985dba3704b928307ecad17a44630e45b.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "uns",
+          "zh": "我们；彼此",
+          "ipa": "ʊns",
+          "audio": {
+            "normal": "medien/lernen/67d4f107c5ea93e8d309589de22bd0d621b1ce3650655b52bacad2214b25de44.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "am",
+          "zh": "在（星期或日期）；an dem 的缩合；在（an dem 的缩写）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 16
+        },
+        {
+          "text": "fünften",
+          "zh": "第五（变格形式）",
+          "ipa": "ˈfʏnftən",
+          "start": 19
+        },
+        {
+          "text": "Dezember",
+          "zh": "十二月",
+          "start": 27
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/4d619a78dd4e411d21f943d1704c79abf0859e1547dbeae6c803ae0c978dbc8a.wav",
+        "slow": "medien/lernen/9fc0b9e76a8a25b2319fe941795c0d63b93f5c203a98a33543c1abcce6644c13.wav"
+      },
+      "ipa": "viːɐ̯ ˈtʁɛfən ʔʊns ʔam ˈfʏnftən deˈt͡sɛmbɐ",
+      "sourceType": "lernweg-karte",
+      "help": "Datum lesen: 07.06. = am siebten Juni; 12.07. = am zwölften Juli; 20.08. = am zwanzigsten August. Mai ist Monat 05.",
+      "helpZh": "德国日期一般先写日、再写月。例如 07.06. 是 6 月 7 日。月份 05 是五月。"
+    },
+    {
+      "id": "d05-redaktion-01-quiz",
+      "type": "choice",
+      "prompt": "Wann ist der Geburtstag?",
+      "zh": "生日是什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Geburtstag",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "Geburtstag",
+          "zh": "生日",
+          "ipa": "ɡəˈbʊʁt͡sˌtaːk",
+          "start": 13
+        }
+      ],
+      "options": [
+        {
+          "text": "Am 7. Mai.",
+          "zh": "5 月 7 日。"
+        },
+        {
+          "text": "Am 5. Juli.",
+          "zh": "7 月 5 日。",
+          "feedback": {
+            "de": "Tag und Monat sind vertauscht. Lies die Zahl für den Tag und den Monatsnamen getrennt.",
+            "zh": "日期中的日和月弄反了。把表示“几日”的数字和月份名称分开看。"
+          }
+        },
+        {
+          "text": "Am 7. März.",
+          "zh": "3 月 7 日。",
+          "feedback": {
+            "de": "Der Tag stimmt, aber der Monat nicht. Vergleiche den Monatsnamen in der Nachricht mit deiner Auswahl.",
+            "zh": "几日答对了，但月份不对。把消息里的月份和你选的月份对一对。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Eine Nachricht lautet: „Ich habe am siebten Mai Geburtstag.“",
+      "feedback": {
+        "de": "„Am siebten Mai“ ist der 7. Mai.",
+        "zh": "“Am siebten Mai”就是 5 月 7 日。"
+      }
+    },
+    {
+      "id": "d05-redaktion-01-quiz-transfer",
+      "type": "choice",
+      "prompt": "Wann ist der Geburtstag?",
+      "zh": "生日是什么时候？",
+      "options": [
+        {
+          "text": "Am 8. Juni.",
+          "zh": "6 月 8 日。"
+        },
+        {
+          "text": "Am 6. August.",
+          "zh": "8 月 6 日。",
+          "feedback": {
+            "de": "Die Zahl nach „am“ gibt den Tag an, nicht den Monat. Lies danach den Monatsnamen.",
+            "zh": "“am”后面的数字表示几日，不是几月。接着看后面的月份名称。"
+          }
+        },
+        {
+          "text": "Am 8. Juli.",
+          "zh": "7 月 8 日。",
+          "feedback": {
+            "de": "Der Tag stimmt, aber der Monat nicht. Lies den Monatsnamen auf der Karte noch einmal.",
+            "zh": "几日答对了，但月份不对。再看一遍卡片上的月份名称。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Auf einer Karte steht: „Ich habe am achten Juni Geburtstag.“",
+      "feedback": {
+        "de": "„Am achten Juni“ heißt: Tag 8 im Monat Juni.",
+        "zh": "「Am achten Juni」指 6 月的第 8 天，也就是 6 月 8 日。"
+      }
+    },
+    {
+      "id": "d05-redaktion-02-a",
+      "type": "card",
+      "prompt": "Ergänzen Sie.",
+      "zh": "请补充填写。",
+      "words": [
+        {
+          "text": "Ergänzen",
+          "zh": "补全",
+          "ipa": "ɛɾɡˈɛntsən",
+          "start": 0
+        },
+        {
+          "text": "Sie",
+          "zh": "她；他们；大写 Sie 表示您；您（正式或礼貌称呼）",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/976b2cdb4bc8c43fb1a73a7597f4d79288a8134ad26ec174bfe296aa4a9713ef.wav"
+          },
+          "start": 9
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/bc6b8a7c517c612f814e325aaab243438669384e1115e7e7ea16afaf0768fcf1.wav",
+        "slow": "medien/lernen/8eadc3e6005b5dfbf8d505dd57a29b77112d590925170254dac9f90decc6f246.wav",
+        "slowRate": 1
+      },
+      "ipa": "ɛɐ̯ˈɡɛnt͡sən ziː",
+      "sourceType": "lernweg-karte",
+      "help": "„Ergänzen Sie“ heißt: etwas Fehlendes hinzufügen. Beispiel: „am … Juni“ → einen Tag einsetzen.",
+      "helpZh": "“Ergänzen Sie”意思是补上缺少的内容。例：“am … Juni”要填哪一天。"
+    },
+    {
+      "id": "d05-redaktion-02-b",
+      "type": "card",
+      "prompt": "Ordnen Sie zu.",
+      "zh": "请配对。",
+      "words": [
+        {
+          "text": "Ordnen",
+          "zh": "排序；整理",
+          "start": 0
+        },
+        {
+          "text": "Sie",
+          "zh": "她；他们；大写 Sie 表示您；您（正式或礼貌称呼）",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/976b2cdb4bc8c43fb1a73a7597f4d79288a8134ad26ec174bfe296aa4a9713ef.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "zu",
+          "zh": "可分动词 zuordnen 的前缀；ordnen … zu 意为“配对”",
+          "ipa": "ˈtsuː",
+          "start": 11
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/754653f83d9e4bdc119093f634057a73de186b837b6ea9a7ff17a887451cc12c.wav",
+        "slow": "medien/lernen/35c6731f9b3510f537c920f350519990633f9b8e89c326854f758a1bb70adc6e.wav",
+        "slowRate": 1
+      },
+      "ipa": "ˈʔɔʁdnən ziː t͡suː",
+      "sourceType": "lernweg-karte",
+      "help": "„Ordnen Sie zu“ heißt: passende Dinge verbinden. Beispiel: „Montag“ ↔ „Mo.“.",
+      "helpZh": "“Ordnen Sie zu”意思是把对应的内容连起来，例如把 Montag（星期一）和它的缩写 Mo. 连起来。"
+    },
+    {
+      "id": "d05-redaktion-02-quiz",
+      "type": "choice",
+      "prompt": "Was sollst du tun?",
+      "zh": "你要做什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "sollst",
+          "zh": "应该；要",
+          "ipa": "zɔlst",
+          "start": 4
+        },
+        {
+          "text": "du",
+          "zh": "你",
+          "ipa": "duː",
+          "audio": {
+            "normal": "medien/lernen/56b64985d57f2645f719d503975ef89913d5bb80cdeca1f3777473787e004899.wav",
+            "slow": "medien/lernen/99482e650c37b7164f18babb609a8ffdd13fbe6b2997efce4049280c84ec0629.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "tun",
+          "zh": "做",
+          "ipa": "tuːn",
+          "start": 14
+        }
+      ],
+      "options": [
+        {
+          "text": "Zwei Bilder verbinden.",
+          "zh": "把两张图连起来。",
+          "feedback": {
+            "de": "Bilder verbinden wäre „zuordnen“. Hier fehlt etwas im Datum, das du eintragen sollst.",
+            "zh": "把图片连起来是“zuordnen”；这里只需补上日期里缺少的部分。"
+          }
+        },
+        {
+          "text": "Das fehlende Datum eintragen.",
+          "zh": "填上缺少的日期。"
+        },
+        {
+          "text": "Den ganzen Satz laut lesen.",
+          "zh": "把整个句子大声读出来。",
+          "feedback": {
+            "de": "Laut lesen wäre eine andere Aufgabe. „Ergänzen“ bedeutet hier, die Lücke auszufüllen.",
+            "zh": "大声读出来是另一种任务；这里的“Ergänzen”是填空。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Im Aufgabenheft steht: „Ergänzen Sie das fehlende Datum: Am … Mai.“",
+      "feedback": {
+        "de": "„Ergänzen“ heißt hier, dass du das leere Feld füllst.",
+        "zh": "这里的“Ergänzen”是说把空着的地方补上。"
+      }
+    },
+    {
+      "id": "d05-m02-l04-listen-frage",
+      "type": "card",
+      "prompt": "Wir treffen uns am fünften Dezember.",
+      "zh": "我们十二月五日见面。",
+      "words": [
+        {
+          "text": "Wir",
+          "zh": "我们",
+          "ipa": "viːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/663f3c5e1dcc59b35a48d545dc1378be655bbd28d2d53b7e656e0e4226ed6b67.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "treffen",
+          "zh": "见面；treffen uns 表示「我们碰面」",
+          "ipa": "ˈtʁɛfən",
+          "audio": {
+            "normal": "medien/lernen/a397a6db6f955cca0b8bb80db482c18bbf0727eae2d0930deea81e2ce485d38e.wav",
+            "slow": "medien/lernen/04374ff1af92dd91a4716efafdee6c8985dba3704b928307ecad17a44630e45b.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "uns",
+          "zh": "我们彼此；和 treffen 连用表示见面",
+          "ipa": "ʊns",
+          "audio": {
+            "normal": "medien/lernen/67d4f107c5ea93e8d309589de22bd0d621b1ce3650655b52bacad2214b25de44.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "am",
+          "zh": "在（用于日期，由 an dem 缩合）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 16
+        },
+        {
+          "text": "fünften",
+          "zh": "第五；这里表示该月的5日",
+          "ipa": "ˈfʏnftən",
+          "start": 19
+        },
+        {
+          "text": "Dezember",
+          "zh": "十二月",
+          "ipa": "deˈt͡sɛmbɐ",
+          "start": 27
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/4d619a78dd4e411d21f943d1704c79abf0859e1547dbeae6c803ae0c978dbc8a.wav",
+        "slow": "medien/lernen/9fc0b9e76a8a25b2319fe941795c0d63b93f5c203a98a33543c1abcce6644c13.wav"
+      },
+      "ipa": "viːɐ̯ ˈtʁɛfən ʔʊns ʔam ˈfʏnftən deˈt͡sɛmbɐ",
+      "sourceType": "lernweg-karte",
+      "help": "Am fünften Dezember schreibt man als 05.12.: erst den Tag, dann den Monat. „Langsam“ spielt dieselbe Aufnahme in langsamerem Tempo.",
+      "helpZh": "05.12. 是12月5日：先写日，再写月。「慢速」播放的是同一段录音的减速版本。"
+    },
+    {
+      "id": "d05-m02-l04-listen-wort1",
+      "type": "card",
+      "prompt": "das Datum",
+      "zh": "日期",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Datum",
+          "zh": "日期",
+          "ipa": "ˈdaːtʊm",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c811146290c8e4c7d4b0cd79b3a33be60f85c3e3d651cc9e8e08fd6171b2db78.wav",
+        "slow": "medien/lernen/89eeae5f6445f562c82c0574f60bb74324a1b895b11ce7e5dceda33d0905dab6.wav"
+      },
+      "ipa": "das ˈdaːtʊm",
+      "sourceType": "lernweg-karte",
+      "help": "Achte auf Korrekturen: „Am siebten Juni? Nein, am achten Juni.“ In diesem Beispiel ersetzt „am achten Juni“ die erste Angabe.",
+      "helpZh": "留意更正：“6 月 7 日吗？不，6 月 8 日。”在这个例子里，更正后的日期是 6 月 8 日。"
+    },
+    {
+      "id": "d05-m02-l04-listen-quiz",
+      "type": "listen",
+      "prompt": "An welchem Datum ist das Fest?",
+      "zh": "聚会是几月几日？",
+      "words": [
+        {
+          "text": "An",
+          "zh": "在（用于日期）",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "welchem",
+          "zh": "哪一个（修饰 Datum，第三格）",
+          "ipa": "ˈvɛlçəm",
+          "audio": {
+            "normal": "medien/lernen/f7bef2db5dae733ec49c87c7a080c746025cf706d08f841a092f53ffce6e8137.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "Datum",
+          "zh": "日期",
+          "ipa": "ˈdaːtʊm",
+          "start": 11
+        },
+        {
+          "text": "ist",
+          "zh": "是；这里指举行",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 17
+        },
+        {
+          "text": "das",
+          "zh": "定冠词，修饰 Fest",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 21
+        },
+        {
+          "text": "Fest",
+          "zh": "庆祝活动",
+          "ipa": "fɛst",
+          "start": 25
+        }
+      ],
+      "options": [
+        {
+          "text": "Am 20.06.",
+          "zh": "6 月 20 日。",
+          "feedback": {
+            "de": "Der Tag stimmt, aber der Monat nicht. Hör noch einmal auf den Monatsnamen im korrigierten Datum.",
+            "zh": "几日答对了，但月份不对。再听一遍更正后的日期，留意月份。"
+          }
+        },
+        {
+          "text": "Am 20.05.",
+          "zh": "5 月 20 日。"
+        },
+        {
+          "text": "Am 12.05.",
+          "zh": "5 月 12 日。",
+          "feedback": {
+            "de": "Der 12. Mai wird zuerst genannt, dann aber im selben Gespräch korrigiert.",
+            "zh": "先提到 5 月 12 日，随后在同一段对话中更正了。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/748c84a22d5f790543a5ce1ebe1dd8508a2355dabd8471b8331948486fb05b56.wav",
+        "slow": "medien/lernen/4c22178044e07a13744921cfe7c7cc659893120273ccd0e28f2ae7a9e0418a3e.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "feedback": {
+        "de": "Der korrigierte Termin ist der zwanzigste Mai.",
+        "zh": "改正后的活动日期是 5 月 20 日。"
+      },
+      "transcript": "Ist das Fest am zwölften Mai? Nein, am zwanzigsten Mai. Treffen wir uns dort? Gern. Um drei Uhr am Eingang? Ja, bis dann!"
+    },
+    {
+      "id": "d05-m02-l04-read-wort1",
+      "type": "card",
+      "prompt": "der Tag",
+      "zh": "天；日子",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Tag",
+          "zh": "一天；白天；天；日子",
+          "ipa": "taːk",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/5b6b948ccd31072fbe56b5e6db6ad2077bbc7892a4b2e3c709c8dc548e332330.wav",
+        "slow": "medien/lernen/cce8889610fdbb5500ad047bac66be62135d2ffbc81d8902924ea79ec99062c8.wav"
+      },
+      "ipa": "dɛɾ ˈtɑːk",
+      "sourceType": "lernweg-karte",
+      "help": "Woche: Montag → Dienstag → Mittwoch → Donnerstag → Freitag → Samstag → Sonntag. „An welchem Tag?“ kann nach einem Wochentag fragen.",
+      "helpZh": "一周的顺序：星期一 Montag → 星期二 Dienstag → 星期三 Mittwoch → 星期四 Donnerstag → 星期五 Freitag → 星期六 Samstag → 星期日 Sonntag。“An welchem Tag?”可以用来问星期几。"
+    },
+    {
+      "id": "d05-m02-l04-read-wort2",
+      "type": "card",
+      "prompt": "der Mittwoch",
+      "zh": "星期三",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Mittwoch",
+          "zh": "星期三",
+          "ipa": "ˈmɪtvɔx",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/fb352b352848f687c23552125da2c7df7594f0600d1f8cb86021af4b9e3d7573.wav",
+        "slow": "medien/lernen/3c52763ffec5243b5eb3384b9bf400b1a95c2a737e46fdd3b9900ecf0c901202.wav"
+      },
+      "ipa": "dɛɾ ˈmɪtvɔx",
+      "sourceType": "lernweg-karte",
+      "help": "Unterscheide „jeden Freitag“ (in jeder Woche) und „am ersten Freitag im Juni“ (nur der erste Freitag im Juni).",
+      "helpZh": "“jeden Freitag”是每周五，“am ersten Freitag im Juni”只指六月的第一个星期五。"
+    },
+    {
+      "id": "d05-m02-l04-read-quiz",
+      "type": "choice",
+      "prompt": "An welchem Tag trifft sich die Gruppe?",
+      "zh": "这个小组星期几见面？",
+      "words": [
+        {
+          "text": "An",
+          "zh": "在（用于日期）",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "welchem",
+          "zh": "哪一个（修饰 Tag，第三格）",
+          "ipa": "ˈvɛlçəm",
+          "audio": {
+            "normal": "medien/lernen/f7bef2db5dae733ec49c87c7a080c746025cf706d08f841a092f53ffce6e8137.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "Tag",
+          "zh": "一天；这里问星期几",
+          "ipa": "taːk",
+          "start": 11
+        },
+        {
+          "text": "trifft",
+          "zh": "和 sich 连用表示见面",
+          "ipa": "tʁɪft",
+          "start": 15
+        },
+        {
+          "text": "sich",
+          "zh": "与 trifft 连用，表示彼此见面",
+          "ipa": "zɪç",
+          "audio": {
+            "normal": "medien/lernen/88187c51550236df562a98516d38ee541ab6a42a4b0f215d87d27ab764f3055c.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Gruppe",
+          "ipa": "diː",
+          "start": 27
+        },
+        {
+          "text": "Gruppe",
+          "zh": "小组",
+          "ipa": "ˈɡʁʊpə",
+          "start": 31
+        }
+      ],
+      "options": [
+        {
+          "text": "Jeden Freitag.",
+          "zh": "每周五。",
+          "feedback": {
+            "de": "Freitag ist nicht der genannte Tag. Schau nach, welcher Wochentag direkt nach „jeden“ steht.",
+            "zh": "文中说的不是星期五。看看“jeden（每个）”后面紧接着的是星期几。"
+          }
+        },
+        {
+          "text": "Jeden Mittwoch.",
+          "zh": "每周三。"
+        },
+        {
+          "text": "Jeden Dienstag.",
+          "zh": "每周二。",
+          "feedback": {
+            "de": "„Jeden“ zeigt, dass sich der Termin wiederholt. Vergleiche Dienstag mit dem Wochentag direkt nach „jeden“.",
+            "zh": "“jeden（每个）”表示活动定期举行。对照一下星期二和紧跟在“jeden”后面的星期几。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Nachbarschaftshaus: Im Juni treffen wir uns jeden Mittwoch um 18 Uhr. Am ersten Mittwoch kochen wir zusammen. Bitte melden Sie sich vorher an.",
+      "feedback": {
+        "de": "„Jeden Mittwoch“ bedeutet, dass sich die Gruppe einmal pro Woche am Mittwoch trifft.",
+        "zh": "“Jeden Mittwoch”指小组每周三见面一次。"
+      }
+    },
+    {
+      "id": "d05-m02-l04-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav",
+        "slowRate": 1
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Montag → Dienstag → Mittwoch → Donnerstag → Freitag → Samstag → Sonntag.",
+      "helpZh": "一周的顺序：星期一 Montag → 星期二 Dienstag → 星期三 Mittwoch → 星期四 Donnerstag → 星期五 Freitag → 星期六 Samstag → 星期日 Sonntag。"
+    },
+    {
+      "id": "d05-m02-l04-review-wort1",
+      "type": "card",
+      "prompt": "heute",
+      "zh": "今天",
+      "words": [
+        {
+          "text": "heute",
+          "zh": "今天",
+          "ipa": "ˈhɔʏtə",
+          "audio": {
+            "normal": "medien/lernen/58459a76b6328a4c233b55194977aba342748dd2429fb8867c5350827007df26.wav",
+            "slow": "medien/lernen/5cfcaf3f6d188c4761605a613358908820d0331c3701635470b52d80f9adf8ea.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/58459a76b6328a4c233b55194977aba342748dd2429fb8867c5350827007df26.wav",
+        "slow": "medien/lernen/5cfcaf3f6d188c4761605a613358908820d0331c3701635470b52d80f9adf8ea.wav"
+      },
+      "ipa": "ˈhɔʏtə",
+      "sourceType": "lernweg-karte",
+      "help": "„Heute“ ist der aktuelle Tag, „morgen“ der nächste. Beispiel: Heute ist Montag. Morgen ist Dienstag.",
+      "helpZh": "“heute”是今天，“morgen”是明天。例：今天星期一，明天星期二。"
+    },
+    {
+      "id": "d05-m02-l04-review-quiz",
+      "type": "choice",
+      "prompt": "Wann ist der Sprachtreff?",
+      "zh": "语言交流活动是什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是；这里指举行",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Sprachtreff",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "Sprachtreff",
+          "zh": "语言交流活动",
+          "start": 13
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Mittwoch.",
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Mittwoch ist schon vorbei. „Morgen“ heißt hier: Geh von „heute“ einen Tag weiter.",
+            "zh": "星期三已经过去了。这里的“morgen（明天）”指从“今天”往后数一天。"
+          }
+        },
+        {
+          "text": "Am Freitag.",
+          "zh": "星期五。"
+        },
+        {
+          "text": "Am Samstag.",
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Samstag kommt zwei Tage nach Donnerstag und ist hier übermorgen.",
+            "zh": "星期六是星期四之后的第二天，这里是后天。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Heute ist Donnerstag. Auf der Nachricht steht: „Der nächste Sprachtreff ist morgen um sieben.“",
+      "feedback": {
+        "de": "„Morgen“ bedeutet „am nächsten Tag“. Nach Donnerstag kommt Freitag.",
+        "zh": "如果今天是星期四，“明天”就是星期五。"
+      }
+    },
+    {
+      "id": "d05-m11-l02-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav",
+        "slowRate": 1
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "„Wann ist die Feier?“ fragt nach dem Tag des Feierns. Der Geburtstag kann an einem anderen Tag sein.",
+      "helpZh": "“Wann ist die Feier?”问庆祝活动是在哪一天，不一定是生日那天。"
+    },
+    {
+      "id": "d05-m11-l02-listen-wort1",
+      "type": "card",
+      "prompt": "der Geburtstag",
+      "zh": "生日",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Geburtstag",
+          "zh": "生日",
+          "ipa": "ɡəbˈʊɐtstɑːk",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a45b93de12c702d94532bb8d0a3ac25ef1ae6f4df50ccf30448550b9ff87a354.wav",
+        "slow": "medien/lernen/4a2f11cb46715bd6a2370f7cb9a707b3010606fe98cfb45cfd9b0a2d59a10959.wav"
+      },
+      "ipa": "deːɐ̯ ɡəˈbuːɐ̯t͡sˌtaːk",
+      "sourceType": "lernweg-karte",
+      "help": "Beispiel: „Mein Geburtstag ist am Montag, aber ich feiere am Mittwoch.“ Geburtstag: Montag. Feier: Mittwoch.",
+      "helpZh": "例：“我星期一过生日，但我星期三庆祝。”生日在星期一，庆祝活动在星期三。"
+    },
+    {
+      "id": "d05-m11-l02-listen-quiz",
+      "type": "listen",
+      "prompt": "An welchem Tag ist die Feier?",
+      "zh": "庆祝活动在哪一天举行？",
+      "words": [
+        {
+          "text": "An",
+          "zh": "在（用于日期）",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "welchem",
+          "zh": "哪一个（修饰 Tag，第三格）",
+          "ipa": "ˈvɛlçəm",
+          "audio": {
+            "normal": "medien/lernen/f7bef2db5dae733ec49c87c7a080c746025cf706d08f841a092f53ffce6e8137.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "Tag",
+          "zh": "日子；哪一天",
+          "ipa": "taːk",
+          "start": 11
+        },
+        {
+          "text": "ist",
+          "zh": "是；这里指举行",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 15
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Feier",
+          "ipa": "diː",
+          "start": 19
+        },
+        {
+          "text": "Feier",
+          "zh": "庆祝活动",
+          "ipa": "ˈfaɪ̯ɐ",
+          "start": 23
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Sonntag.",
+          "zh": "星期日。",
+          "feedback": {
+            "de": "Sonntag wird nicht als Tag der Feier genannt.",
+            "zh": "没有说庆祝活动在星期日。"
+          }
+        },
+        {
+          "text": "Am Dienstag.",
+          "zh": "星期二。",
+          "feedback": {
+            "de": "Dienstag ist der Geburtstag. Gefragt ist der Tag der Feier.",
+            "zh": "星期二是生日；题目问的是庆祝活动的日期。"
+          }
+        },
+        {
+          "text": "Am Samstag.",
+          "zh": "星期六。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/51bc8629eee254aec981dd9654f9aad203b739a2432b4cb813368d8849e94720.wav",
+        "slow": "medien/lernen/1a395ecf84fb2bc8bb3fcdf0af8942486c536bd64e1d5ad9f147277d967c6357.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "feedback": {
+        "de": "Der Geburtstag ist am Dienstag. Gefeiert wird am Samstag.",
+        "zh": "生日是星期二，但庆祝活动在星期六。"
+      },
+      "transcript": "Hallo Amir, hier ist Luz. Ich habe am Dienstag Geburtstag, aber ich feiere erst am Samstag. Komm bitte um sechs zu mir. Bring gern deine Freundin mit!"
+    },
+    {
+      "id": "d05-m11-l02-read-wort1",
+      "type": "card",
+      "prompt": "die Einladung",
+      "zh": "邀请",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Einladung",
+          "zh": "邀请；邀请；请柬",
+          "ipa": "ˈaɪnlˌɑdʊŋ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/0e2353fa530d5122c5fe4761cc64bafb8ca70646ecc33bd9c8170e1664d6807c.wav",
+        "slow": "medien/lernen/fc8c3702bf2de29b67a12d9f22c5df0655e1ed9662ccfa4f0e53fe0f3b56c978.wav"
+      },
+      "ipa": "diː ˈaɪ̯nˌlaːdʊŋ",
+      "sourceType": "lernweg-karte",
+      "help": "Anwenden: „Was sollen die Gäste mitbringen?“ fragt nach etwas, das sie zur Feier mitnehmen sollen.",
+      "helpZh": "应用：“客人应该带什么？”问要带哪些东西去参加活动。"
+    },
+    {
+      "id": "d05-m11-l02-read-wort2",
+      "type": "card",
+      "prompt": "feiern",
+      "zh": "庆祝",
+      "words": [
+        {
+          "text": "feiern",
+          "zh": "庆祝",
+          "ipa": "ˈfaɪɜn",
+          "audio": {
+            "normal": "medien/lernen/17fbe816c8c7eab541d13b3d4d0339bc6ade3f1fdb645a425ac87be76d61c564.wav",
+            "slow": "medien/lernen/d1a0fdaf78154584f4fa01f60573e12c97722084b2143602f90e6d3d477ded78.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/17fbe816c8c7eab541d13b3d4d0339bc6ade3f1fdb645a425ac87be76d61c564.wav",
+        "slow": "medien/lernen/d1a0fdaf78154584f4fa01f60573e12c97722084b2143602f90e6d3d477ded78.wav"
+      },
+      "ipa": "ˈfaɪ̯ɐn",
+      "sourceType": "lernweg-karte",
+      "help": "„Schon da“ heißt: Das musst du nicht mitbringen. Beispiel: „Tee ist schon da. Bring bitte eine Tasse mit.“",
+      "helpZh": "“Schon da”表示已经准备好了，不必再带。例：“茶已经准备好了，请带一个杯子。”"
+    },
+    {
+      "id": "d05-m11-l02-read-quiz",
+      "type": "choice",
+      "prompt": "Was sollen die Gäste mitbringen?",
+      "zh": "客人们应该带什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "sollen",
+          "zh": "应该；要",
+          "ipa": "ˈzɔlən",
+          "start": 4
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Gäste（复数）",
+          "ipa": "diː",
+          "start": 11
+        },
+        {
+          "text": "Gäste",
+          "zh": "客人们",
+          "ipa": "ˈɡɛstə",
+          "start": 15
+        },
+        {
+          "text": "mitbringen",
+          "zh": "带来",
+          "ipa": "ˈmɪtˌbʁɪŋən",
+          "audio": {
+            "normal": "medien/lernen/e3bacd5f0c78455db876b03f636f5c0fcee37c3fc92d0d9480687d565acb43bd.wav"
+          },
+          "start": 21
+        }
+      ],
+      "options": [
+        {
+          "text": "Einen Salat.",
+          "zh": "一份沙拉。",
+          "feedback": {
+            "de": "Das Essen ist schon da. Ein Salat wird nicht verlangt.",
+            "zh": "食物已经准备好了，不需要带沙拉。"
+          }
+        },
+        {
+          "text": "Ein Getränk.",
+          "zh": "一份饮料。",
+          "feedback": {
+            "de": "Getränke sind schon da. Etwas zu trinken musst du nicht mitbringen.",
+            "zh": "饮料已经准备好了，不需要另外带。"
+          }
+        },
+        {
+          "text": "Eine Jacke.",
+          "zh": "一件外套。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Einladung von Nina: Wir feiern im Garten. Essen und Getränke sind schon da. Bitte bringt eine warme Jacke mit. Wenn es regnet, bleiben wir im Haus.",
+      "feedback": {
+        "de": "Essen und Getränke sind schon da. Die Gäste sollen eine Jacke mitbringen.",
+        "zh": "食物和饮料已经准备好了。客人应该带一件外套。"
+      }
+    },
+    {
+      "id": "d05-m11-l02-review-frage",
+      "type": "card",
+      "prompt": "Welche Antwort passt?",
+      "zh": "哪个回答合适？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个；哪些",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Antwort",
+          "zh": "答案；回答",
+          "ipa": "ˈantvɔɾt",
+          "start": 7
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 15
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/274717d64ad65221a62bfb867ea86ed8350d121a624b1640101414bd4b0ecb52.wav",
+        "slow": "medien/lernen/b6ad0bdc86f581c60c5aebbbf656ff40f49b071ff22992d8889ad6811d2c8e0b.wav",
+        "slowRate": 1
+      },
+      "ipa": "ˈvɛlçə ˈantvɔɾt ˈpast",
+      "sourceType": "lernweg-karte",
+      "help": "Anwenden: „Zusagen“ heißt, dass du kommst. „Absagen“ heißt, dass du nicht kommst.",
+      "helpZh": "应用：“zusagen”是答应参加，“absagen”是取消赴约。"
+    },
+    {
+      "id": "d05-m11-l02-review-wort1",
+      "type": "card",
+      "prompt": "die Party",
+      "zh": "派对",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Party",
+          "zh": "派对",
+          "ipa": "ˈpaːɐ̯ti",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/4e58841c1e9dc2d910e424b5853ff82aa8af2dac7c40bdcb27a8e71d18424521.wav",
+        "slow": "medien/lernen/8898ad16947120cebfaf6fcd4096091b5f480a497d3e69af271cc9c34106b620.wav"
+      },
+      "ipa": "diː ˈpaːɐ̯ti",
+      "sourceType": "lernweg-karte",
+      "help": "„Doch nicht“ ändert eine vorherige Zusage. Beispiel: „Ich wollte kommen, aber leider schaffe ich es nicht.“",
+      "helpZh": "这里的“doch nicht”表示改变原先的决定。例：“我本来想来，但可惜来不了了。”"
+    },
+    {
+      "id": "d05-m11-l02-review-quiz",
+      "type": "choice",
+      "prompt": "Welche Nachricht passt?",
+      "zh": "哪条消息适合这个情况？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一条（修饰 Nachricht）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Nachricht",
+          "zh": "消息",
+          "ipa": "ˈnaːxˌʁɪçt",
+          "start": 7
+        },
+        {
+          "text": "passt",
+          "zh": "适合这个情况",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 17
+        }
+      ],
+      "options": [
+        {
+          "text": "Danke, ich bin schon auf der Party.",
+          "zh": "谢谢，我已经在聚会上了。",
+          "feedback": {
+            "de": "Damit sagst du, dass du schon da bist. Du sagst nicht ab.",
+            "zh": "这句话说你已经到了，并没有取消赴约。"
+          }
+        },
+        {
+          "text": "Ich bringe noch einen Gast mit.",
+          "zh": "我还会带一位客人。",
+          "feedback": {
+            "de": "Damit kündigst du eine weitere Person an. Du sagst dein eigenes Kommen nicht ab.",
+            "zh": "这句话是说会多带一个人，没有取消自己的赴约。"
+          }
+        },
+        {
+          "text": "Leider kann ich heute doch nicht kommen.",
+          "zh": "可惜我今天还是来不了了。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Du hast zugesagt und kannst jetzt doch nicht kommen.",
+      "feedback": {
+        "de": "Mit dieser Nachricht sagst du höflich ab, obwohl du vorher zugesagt hast.",
+        "zh": "这条消息是在答应之后又礼貌地说自己不能来了。"
+      }
+    },
+    {
+      "id": "d05-web-write",
+      "type": "self",
+      "prompt": "Schreibe eine Nachricht mit einem Geburtstag und einem möglichen Trefftag.",
+      "zh": "在短信中写出生日和可以见面的日期。",
+      "solution": "Hallo Lea! Mein Geburtstag ist am fünften Mai. Können wir uns am Samstag um drei Uhr treffen? Liebe Grüße, Kim",
+      "sourceType": "lernweg-schreiben",
+      "solutionZh": "你好，Lea！我的生日是五月五日。我们可以星期六三点见面吗？祝好，Kim。"
+    }
+  ]
+}

@@ -107,3 +107,16 @@ export function carryCourseNavigation(href,current=globalThis.location?.href){
    return to.href;
  }catch{return href;}
 }
+
+// Dashboard links into the two same-course submodules retain the current
+// map origin/options, without copying unrelated parameters or cross-site URLs.
+export function carryCourseModule(href,current=globalThis.location?.href){
+ try{
+   const from=new URL(current),to=new URL(href,from),base=new URL('./',from);
+   if(!/^https?:$/.test(from.protocol)||to.origin!==base.origin||
+      !['verben/','verben/index.html','uhr/','uhr/index.html'].some(path=>new URL(path,base).pathname===to.pathname))return href;
+   const scope=mapPath(from)?mapScope(from):originScope(from);
+   if(scope==='all'||scope==='pilot')to.searchParams.set(originParam,scope);
+   copyComparison(from,to);return to.href;
+ }catch{return href;}
+}

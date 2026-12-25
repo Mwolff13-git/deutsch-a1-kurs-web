@@ -4,13 +4,13 @@ import {watchExamState} from './exam-attempts.js';
 import {validateCatalogue} from './model.js';
 import {recommendNext,guidanceCandidates,guidanceTitle,entryQuestions,evaluateEntry} from './skill-network-guidance.js';
 
-export function mountGuidance({network,add,bilingual,progress,selected,loadCourseRows,onAdvice}){
+export function mountGuidance({network,add,bilingual,progress,selected,selectedTargets=()=>[],loadCourseRows,onAdvice,scopedHref=href=>href,projection=()=>null,requiresProjection=false}){
  const next=document.querySelector('#next-skill-content');
  let catalogue,courseRows,loadingCatalogue,loadingRows,index;
  const routeLink=(parent,node,href)=>{
    if(!canDisplayNetworkTarget({...node,href}))return null;
    const a=bilingual(parent,'a',guidanceTitle(node));
-   a.href=href;a.className='open-step';
+   a.href=scopedHref(href);a.className='open-step';
    const check=event=>{if(!canDisplayNetworkTarget({...node,href:a.href}))event.preventDefault();};
    for(const event of ['click','auxclick','contextmenu'])a.addEventListener(event,check);
    return a;
@@ -22,11 +22,18 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
      return;
    }
    const snapshot=progress.snapshot();
-   index??=guidanceCandidates(network,catalogue,courseRows);
+   const projected=projection();
+   index=guidanceCandidates(network,catalogue,courseRows,projected);
+   if(snapshot.warnings?.some(w=>['storage','damaged'].includes(w))||requiresProjection&&!projected){
+     onAdvice?.(null,snapshot);next.replaceChildren();
+     bilingual(next,'p',snapshot.warnings?.some(w=>['storage','damaged'].includes(w))?
+       ['Lernstand nicht verfügbar.','学习进度不可用。']:['Lernziele werden geladen. Falls nötig, lade das Lernnetz erneut.','正在加载学习目标。必要时请重新加载学习网络。']);
+     return;
+   }
    const unknown=[...snapshot.records.values()].some(record=>
      (record.dueAt!==null||record.result==='attempted')&&record.taskId.includes('/')&&!index.canonical.has(record.taskId));
    if(!loadingCatalogue&&(unknown||snapshot.sequences.length||snapshot.preferredSkill||snapshot.lastPracticed)){
-     loadingCatalogue=readJSON('inhalte/lernen/katalog.json').then(validateCatalogue).then(items=>{
+     loadingCatalogue=readJSON('inhalte/lernen/katalog.json',{recover:false}).then(validateCatalogue).then(items=>{
        if(!canDisplayNetwork())return;
        catalogue=new Map(items.map(item=>[item.id,item]));
        index=null;
@@ -41,7 +48,7 @@ export function mountGuidance({network,add,bilingual,progress,selected,loadCours
        refresh();
      }).catch(()=>{loadingRows=null;});
    }
-   const advice=recommendNext(network,snapshot,{selected:selected(),index});
+   const advice=recommendNext(network,snapshot,{selected:selected(),selectedTargets:selectedTargets(),index});
    onAdvice?.(advice,snapshot);
    next.replaceChildren();
    if(!advice){

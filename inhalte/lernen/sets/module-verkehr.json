@@ -14,7 +14,8 @@
         {
           "text": "die Fahrkarte",
           "zh": "车票",
-          "ipa": "ˈfaːɐ̯ˌkaʁtə"
+          "ipa": "ˈfaːɐ̯ˌkaʁtə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -29,11 +30,16 @@
         {
           "text": "das Gleis",
           "zh": "站台轨道",
-          "ipa": "ɡlaɪ̯s"
+          "ipa": "ɡlaɪ̯s",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Der Zug fährt von Gleis vier."
+      "passage": "Der Zug fährt von Gleis vier.",
+      "audio": {
+        "normal": "medien/lernen/601a32cf906f720b4eab0646993fcba158c523549636b9cb9986e1770ee19139.wav",
+        "slow": "medien/lernen/fac1cc0694b9d42b54daae70260a0a17c3f413b1a1a07b4a68d9441b88e390e3.wav"
+      }
     },
     {
       "id": "verkehr-word-3",
@@ -44,11 +50,16 @@
         {
           "text": "die Haltestelle",
           "zh": "公交站",
-          "ipa": "ˈhaltəˌʃtɛlə"
+          "ipa": "ˈhaltəˌʃtɛlə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Die Haltestelle ist vor dem Museum."
+      "passage": "Die Haltestelle ist vor dem Museum.",
+      "audio": {
+        "normal": "medien/lernen/3da19282d006ba80ac0ff059454acdfabb9de99149edc1b981e65c4c2d5b1147.wav",
+        "slow": "medien/lernen/d22deaa73cc00438439b03fded5a389526f58288f355317265c205992df66e7b.wav"
+      }
     },
     {
       "id": "verkehr-word-4",
@@ -63,7 +74,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "In Bonn muss ich umsteigen."
+      "passage": "In Bonn muss ich umsteigen.",
+      "audio": {
+        "normal": "medien/lernen/8a02942bfc974c8b75a175258aa6d98b7e7429f7093927eb94e3e7feeb26ca37.wav",
+        "slow": "medien/lernen/dea3093f35f448d6e38393ebcf25a1f427d852e39f838b81c836bbae808602b2.wav"
+      }
     },
     {
       "id": "verkehr-frame",

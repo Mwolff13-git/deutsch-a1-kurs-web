@@ -1,0 +1,1473 @@
+{
+  "id": "lernweg-tag-08",
+  "title": "Tag 8 · Uhrzeit: volle Stunden und Minuten",
+  "zh": "整点、分钟和24小时制",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d08-redaktion-01-a",
+      "type": "card",
+      "prompt": "Es ist drei Uhr.",
+      "zh": "现在三点。",
+      "words": [
+        {
+          "text": "Es",
+          "zh": "报时间时的形式主语；这里不用单独翻译",
+          "ipa": "ʔɛs",
+          "audio": {
+            "normal": "medien/lernen/cf8d56ebb2408d1c5d741944d2eb79e37ebacb63b596fed0eeaf4f7ea3b3151d.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是（sein 的第三人称单数）；是；在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "drei",
+          "zh": "三",
+          "ipa": "dʁaɪ̯",
+          "audio": {
+            "normal": "medien/lernen/9d708ea0985306808fe8f5732470b2f25ccf3114ccecbb533c47e93cf64aa9c5.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 12
+        }
+      ],
+      "ipa": "ʔɛs ɪst dʁaɪ̯ ʔuːɐ̯",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-redaktion-01-b",
+      "type": "card",
+      "prompt": "Drei Uhr nachmittags ist fünfzehn Uhr.",
+      "zh": "下午三点是十五点。",
+      "words": [
+        {
+          "text": "Drei",
+          "zh": "三",
+          "ipa": "dʁaɪ̯",
+          "audio": {
+            "normal": "medien/lernen/9d708ea0985306808fe8f5732470b2f25ccf3114ccecbb533c47e93cf64aa9c5.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "nachmittags",
+          "zh": "在下午",
+          "ipa": "ˈnaxmɪtˌɑːks",
+          "audio": {
+            "normal": "medien/lernen/baf14be431de9ce32b2728e4da2cd87e2f2aea5164db7e64340618c864127e56.wav",
+            "slow": "medien/lernen/bb03b419a3966f8d5addb68e849c6b2108e3ecc5e9b58673860d7a5c4c37b307.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "ist",
+          "zh": "是（sein 的第三人称单数）；是；在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 21
+        },
+        {
+          "text": "fünfzehn",
+          "zh": "十五",
+          "ipa": "ˈfʏnftseːn",
+          "audio": {
+            "normal": "medien/lernen/b5cfcbb48f230c1807378c18c06ed015fa96075bba46e7ff45ad54c3eb2a9717.wav",
+            "slow": "medien/lernen/de39b25946862763bf6ac2e251e10887ca83238db52c99bd266fa0457facbcc4.wav"
+          },
+          "start": 25
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 34
+        }
+      ],
+      "ipa": "dʁaɪ̯ ʔuːɐ̯ ˈnaːxmɪˌtaːks ɪst ˈfʏnft͡seːn ʔuːɐ̯",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-redaktion-01-quiz",
+      "type": "choice",
+      "prompt": "Wann schließt sie?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "schließt",
+          "zh": "关闭；打烊",
+          "start": 5
+        },
+        {
+          "text": "sie",
+          "zh": "她；也可指阴性名词所指的场所，依上下文判断",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 14
+        }
+      ],
+      "options": [
+        {
+          "text": "Um drei Uhr nachmittags.",
+          "zh": "下午 3 点。"
+        },
+        {
+          "text": "Um drei Uhr morgens.",
+          "zh": "凌晨 3 点。",
+          "feedback": {
+            "de": "Drei Uhr morgens ist 03:00 Uhr; im Text steht 15:00 Uhr.",
+            "zh": "凌晨三点是03:00，而原文写的是15:00。"
+          }
+        },
+        {
+          "text": "Um fünf Uhr nachmittags.",
+          "zh": "下午 5 点。",
+          "feedback": {
+            "de": "Fünf Uhr nachmittags ist 17:00 Uhr; die Praxis schließt schon um 15:00 Uhr.",
+            "zh": "下午五点是17:00，诊所15:00就关门。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Die Praxis hat bis fünfzehn Uhr offen.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Fünfzehn Uhr entspricht drei Uhr nachmittags.",
+        "zh": "十五点就是下午三点。"
+      }
+    },
+    {
+      "id": "d08-redaktion-02-a",
+      "type": "card",
+      "prompt": "Sieben Uhr zehn.",
+      "zh": "七点十分。",
+      "words": [
+        {
+          "text": "Sieben",
+          "zh": "七",
+          "ipa": "ˈziːbən",
+          "audio": {
+            "normal": "medien/lernen/f058f024f5cf5730c51e08faf3d5592bcf436eb2793d24c4fa643106f0d131e1.wav",
+            "slow": "medien/lernen/4a3ea42583ba213cb2b26d3156777a4a6c3e8261462d49f83d397c5542baa277.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "zehn",
+          "zh": "十",
+          "ipa": "tseːn",
+          "audio": {
+            "normal": "medien/lernen/fa072cd5c789dcf22635c2b8bc631b4525dc0cee8129b683011e8b22145ed0f2.wav"
+          },
+          "start": 11
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/e25326f4f14481947175b395fa04056f052cd1b01f199165f8588cfde5d552f7.wav",
+        "slowRate": 0.82
+      },
+      "ipa": "ˈziːbən ʔuːɐ̯ t͡seːn",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-redaktion-02-b",
+      "type": "card",
+      "prompt": "Sieben Uhr eins.",
+      "zh": "七点零一分。",
+      "words": [
+        {
+          "text": "Sieben",
+          "zh": "七",
+          "ipa": "ˈziːbən",
+          "audio": {
+            "normal": "medien/lernen/f058f024f5cf5730c51e08faf3d5592bcf436eb2793d24c4fa643106f0d131e1.wav",
+            "slow": "medien/lernen/4a3ea42583ba213cb2b26d3156777a4a6c3e8261462d49f83d397c5542baa277.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "eins",
+          "zh": "一",
+          "ipa": "ˈaɪns",
+          "audio": {
+            "normal": "medien/lernen/4182dc9df629d0046bfb39e2f39498e0b0fc20fcde8f017ab05653f5ed169db0.wav",
+            "slow": "medien/lernen/fadedeaee1ca2e3b1a0ddb438ea47a4afa9fa74ef83b1d7bb78b421a228e5654.wav"
+          },
+          "start": 11
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/39bc8886acdbeb20f394fce373d97a9378d2bbab606bea86e4adb6963ddb6739.wav",
+        "slowRate": 0.82
+      },
+      "ipa": "ˈziːbən ʔuːɐ̯ ʔaɪ̯ns",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-redaktion-02-quiz",
+      "type": "choice",
+      "prompt": "Wann öffnet er?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "öffnet",
+          "zh": "开门；开始营业",
+          "start": 5
+        },
+        {
+          "text": "er",
+          "zh": "他；也可指阳性名词所指的场所，依上下文判断",
+          "start": 12
+        }
+      ],
+      "options": [
+        {
+          "text": "05:08",
+          "zh": "凌晨 5 点 08 分",
+          "feedback": {
+            "de": "05:08 würde „fünf Uhr acht“ heißen; hier beginnt die Zeitangabe mit acht Uhr.",
+            "zh": "05:08应读作“fünf Uhr acht”，原文先说的是八点。"
+          }
+        },
+        {
+          "text": "08:05",
+          "zh": "早上 8 点 05 分"
+        },
+        {
+          "text": "08:50",
+          "zh": "早上 8 点 50 分",
+          "feedback": {
+            "de": "08:50 heißt „acht Uhr fünfzig“, nicht „acht Uhr fünf“.",
+            "zh": "08:50读作“acht Uhr fünfzig”，不是“acht Uhr fünf”。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Auf dem Schild steht: „Der Laden öffnet um acht Uhr fünf.“",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Zuerst kommt die Stunde, dann die Zahl der Minuten.",
+        "zh": "先说整点，再说分钟。"
+      }
+    },
+    {
+      "id": "d08-redaktion-03-a",
+      "type": "card",
+      "prompt": "Null Uhr ist Mitternacht.",
+      "zh": "零点是午夜。",
+      "words": [
+        {
+          "text": "Null",
+          "zh": "零",
+          "ipa": "ˈnʊl",
+          "audio": {
+            "normal": "medien/lernen/ad0913094aabf5d73e94d5aad2c2ac28db3886df8b4ddb39b3709d69e99e6d7d.wav",
+            "slow": "medien/lernen/be60071672a4f9c14fa6952906e2effd3883a7ac102f495f373918f34930eef7.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "ist",
+          "zh": "是（sein 的第三人称单数）；是；在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "Mitternacht",
+          "zh": "午夜",
+          "start": 13
+        }
+      ],
+      "ipa": "nʊl ʔuːɐ̯ ɪst ˈmɪtɐˌnaxt",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-redaktion-03-b",
+      "type": "card",
+      "prompt": "Zwölf Uhr mittags ist nicht Mitternacht.",
+      "zh": "中午十二点不是午夜。",
+      "words": [
+        {
+          "text": "Zwölf",
+          "zh": "十二",
+          "ipa": "ˈtsvœlf",
+          "audio": {
+            "normal": "medien/lernen/244dc3bdda76023b16b17d08abad589d157509e5eb96904732ef1871cc4bdeb8.wav",
+            "slow": "medien/lernen/c78638e6558cea8767559dbfbe9dea6ae0d0ac75e14c794cde78d747f4383648.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "mittags",
+          "zh": "中午",
+          "ipa": "ˈmɪtɑːks",
+          "start": 10
+        },
+        {
+          "text": "ist",
+          "zh": "是（sein 的第三人称单数）；是；在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 18
+        },
+        {
+          "text": "nicht",
+          "zh": "不；没有；不",
+          "ipa": "nɪçt",
+          "audio": {
+            "normal": "medien/lernen/b4b57e74962104be0bf903578135fcb1fb44cd95326ccd29f509b78b245edac9.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "Mitternacht",
+          "zh": "午夜",
+          "start": 28
+        }
+      ],
+      "ipa": "t͡svœlf ʔuːɐ̯ ˈmɪtaːks ɪst nɪçt ˈmɪtɐˌnaxt",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-redaktion-03-quiz",
+      "type": "choice",
+      "prompt": "Welche Zeit ist gemeint?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个（修饰 Zeit）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Zeit",
+          "zh": "时间；这里指几点",
+          "ipa": "t͡saɪ̯t",
+          "audio": {
+            "normal": "medien/lernen/b9bf77dca6c42ca4a869a6d24fba0e27165f2698525182b824f6272aa6b6a256.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "ist",
+          "zh": "是；和 gemeint 一起表示指的是",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "gemeint",
+          "zh": "所指的",
+          "start": 16
+        }
+      ],
+      "options": [
+        {
+          "text": "00:00 zu Beginn des nächsten Tages",
+          "zh": "次日零点"
+        },
+        {
+          "text": "06:00 morgens",
+          "zh": "早上 6 点",
+          "feedback": {
+            "de": "06:00 Uhr ist morgens um sechs, nicht Mitternacht.",
+            "zh": "06:00是早上六点，不是午夜。"
+          }
+        },
+        {
+          "text": "12:00 mittags",
+          "zh": "中午 12 点",
+          "feedback": {
+            "de": "12:00 Uhr ist Mittag; Mitternacht bezeichnet den Übergang zum nächsten Tag.",
+            "zh": "12:00是中午，午夜指一天结束、下一天开始的时刻。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Die Nachricht lautet: „Das Angebot gilt heute bis Mitternacht.“",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Mitternacht liegt am Ende des genannten Tages; dann beginnt der nächste.",
+        "zh": "午夜是这一天的结束，也是下一天的开始。"
+      }
+    },
+    {
+      "id": "d08-m02-l02-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？ halb 后说下一个整点：早上的 halb acht 是 07:30。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum. Bei „halb“ zählt die nächste volle Stunde: „halb acht“ ist morgens 07:30.",
+      "helpZh": "找出时间、星期几或日期。「halb」后面说下一个整点：早上「halb acht」是七点半。"
+    },
+    {
+      "id": "d08-m02-l02-listen-wort1",
+      "type": "card",
+      "prompt": "die Uhr",
+      "zh": "钟；点钟",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/8cd681257821f07307758193941f7814c3316e9ce3372f4d3757d1439fea2204.wav",
+        "slow": "medien/lernen/42615d7ffedfd42bb813c2177ffc335c5fbfa76e4ca25733d037e5ec10a2f0ba.wav"
+      },
+      "ipa": "diː ˈuːɾ",
+      "sourceType": "lernweg-karte",
+      "help": "Die Uhr im Flur ist neu.",
+      "helpZh": "走廊里的钟是新的。"
+    },
+    {
+      "id": "d08-m02-l02-listen-quiz",
+      "type": "listen",
+      "prompt": "Wann beginnt der Kurs?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "beginnt",
+          "zh": "开始",
+          "ipa": "bəˈɡɪnt",
+          "start": 5
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Kurs",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 13
+        },
+        {
+          "text": "Kurs",
+          "zh": "课程",
+          "ipa": "kʊʁs",
+          "audio": {
+            "normal": "medien/lernen/48a158fc03029708ba72f4c8300977b17b6bb20e4d369a8c08040051cb4dad2f.wav"
+          },
+          "start": 17
+        }
+      ],
+      "options": [
+        {
+          "text": "Um 9:30 Uhr.",
+          "zh": "9 点半。"
+        },
+        {
+          "text": "Um 10:30 Uhr.",
+          "zh": "10 点半。",
+          "feedback": {
+            "de": "„Halb“ im Deutschen bezeichnet die halbe Stunde vor der genannten Stunde.",
+            "zh": "德语中的“halb”指所说整点之前的半小时。"
+          }
+        },
+        {
+          "text": "Um 11:00 Uhr.",
+          "zh": "11 点。",
+          "feedback": {
+            "de": "Die Uhrzeit für die Pause ist nicht die Uhrzeit für den Kursbeginn.",
+            "zh": "休息时间并不是课程开始时间。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/27df4e1abaac9b676a2aa46c59136bc1e9e39c40f3624c5c5f95b33c46b20bc6.wav",
+        "slow": "medien/lernen/1c35bc9aefe8d153fb3a3ea8d86577f220fcabadac299d98610628b85be4fa03.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Halb zehn“ ist eine halbe Stunde vor zehn Uhr, also 9:30 Uhr.",
+        "zh": "「Halb zehn」是十点前半小时，也就是九点半。"
+      },
+      "transcript": "Guten Morgen! Der Kurs beginnt heute um halb zehn. Um elf Uhr machen wir eine Pause. Die Pause dauert zehn Minuten."
+    },
+    {
+      "id": "d08-m02-l02-read-wort1",
+      "type": "card",
+      "prompt": "Viertel nach",
+      "zh": "过一刻",
+      "words": [
+        {
+          "text": "Viertel",
+          "zh": "四分之一；一刻钟",
+          "ipa": "ˈfiːɾtəl",
+          "start": 0
+        },
+        {
+          "text": "nach",
+          "zh": "之后；去（无冠词地名）；向；往",
+          "ipa": "naːx",
+          "audio": {
+            "normal": "medien/lernen/98653a2ad31e461eb80b210cc0af1f6b11bc0746ae468765567a5456d05587cc.wav"
+          },
+          "start": 8
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/9eb57882062ed3223e917dd6a892b3f1dadc18d8950ce106b01327cc48d36dfc.wav",
+        "slow": "medien/lernen/5f70af2f8af0c4b624e300f716b8f140b3b2a07bec09b5dc5be4ade3d1feddda.wav"
+      },
+      "ipa": "ˈfiːɾtəl ˈnɑːx",
+      "sourceType": "lernweg-karte",
+      "help": "Der Film beginnt um Viertel nach acht.",
+      "helpZh": "电影八点一刻开始。"
+    },
+    {
+      "id": "d08-m02-l02-read-wort2",
+      "type": "card",
+      "prompt": "um",
+      "zh": "在（某个时刻）",
+      "words": [
+        {
+          "text": "um",
+          "zh": "在……点（引出具体钟点）",
+          "ipa": "ʊm",
+          "audio": {
+            "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7a68d1a628af95236e6d131f72dbb917b6da40a6ecedae9d020a806630379779.wav",
+        "slow": "medien/lernen/e6620b03713235c35c5be225d61f7c0a4d479368359caa5911208c999f38d8cc.wav"
+      },
+      "ipa": "ˈʊm",
+      "sourceType": "lernweg-karte",
+      "help": "Wir beginnen um neun Uhr.",
+      "helpZh": "我们九点开始。"
+    },
+    {
+      "id": "d08-m02-l02-read-quiz",
+      "type": "choice",
+      "prompt": "Was beginnt um Viertel nach acht?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么；问哪项活动",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "beginnt",
+          "zh": "开始",
+          "ipa": "bəˈɡɪnt",
+          "start": 4
+        },
+        {
+          "text": "um",
+          "zh": "在（某个钟点）",
+          "ipa": "ʊm",
+          "audio": {
+            "normal": "medien/lernen/7a68d1a628af95236e6d131f72dbb917b6da40a6ecedae9d020a806630379779.wav",
+            "slow": "medien/lernen/e6620b03713235c35c5be225d61f7c0a4d479368359caa5911208c999f38d8cc.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "Viertel",
+          "zh": "一刻钟；十五分钟",
+          "start": 15
+        },
+        {
+          "text": "nach",
+          "zh": "在……之后",
+          "ipa": "naːx",
+          "audio": {
+            "normal": "medien/lernen/98653a2ad31e461eb80b210cc0af1f6b11bc0746ae468765567a5456d05587cc.wav"
+          },
+          "start": 23
+        },
+        {
+          "text": "acht",
+          "zh": "八；这里指八点",
+          "ipa": "axt",
+          "audio": {
+            "normal": "medien/lernen/0ca5085b9317fefaa24d3ef943c4b89059c2a856a90bce7487b123cb0cdc9b76.wav",
+            "slow": "medien/lernen/79d065ae6c9e5f9096445b143fcd2251537133f2ac34708f53e7c2a1d8f10b9b.wav"
+          },
+          "start": 28
+        }
+      ],
+      "options": [
+        {
+          "text": "Die Pause.",
+          "zh": "休息时间。",
+          "feedback": {
+            "de": "Die Pause beginnt laut Plan erst um 9:45 Uhr, nicht um 8:15 Uhr.",
+            "zh": "课程表上的休息时间从9:45开始，不是8:15。"
+          }
+        },
+        {
+          "text": "Musik.",
+          "zh": "音乐课。",
+          "feedback": {
+            "de": "Musik beginnt um 10 Uhr, während „Viertel nach acht“ 8:15 Uhr bedeutet.",
+            "zh": "音乐课10点开始，“Viertel nach acht”表示8:15。"
+          }
+        },
+        {
+          "text": "Deutsch.",
+          "zh": "德语课。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Kursplan für Donnerstag: 8:15 Uhr Deutsch, 9:45 Uhr Pause, 10:00 Uhr Musik. Alle Kurse sind in Raum 3.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Viertel nach acht“ ist 8:15 Uhr. Um diese Zeit steht Deutsch im Plan.",
+        "zh": "「Viertel nach acht」是八点一刻。课表上这个时间上德语课。"
+      }
+    },
+    {
+      "id": "d08-m02-l02-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d08-m02-l02-review-wort1",
+      "type": "card",
+      "prompt": "Viertel vor",
+      "zh": "差一刻",
+      "words": [
+        {
+          "text": "Viertel",
+          "zh": "四分之一；一刻钟",
+          "ipa": "ˈfiːɾtəl",
+          "start": 0
+        },
+        {
+          "text": "vor",
+          "zh": "在……前；之前",
+          "ipa": "foːɐ̯",
+          "start": 8
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c5bbaf4b33dd5c5c66b16e6dfc713230b0ca92883c3cf35b6e51632b481d1299.wav",
+        "slow": "medien/lernen/522e97931a14875db1715bad9aea1706736607602d5777ad1dc08f5cf0897bed.wav"
+      },
+      "ipa": "ˈfiːɾtəl foːɐ̯",
+      "sourceType": "lernweg-karte",
+      "help": "Der Bus fährt um Viertel vor neun.",
+      "helpZh": "公交车八点四十五分出发。"
+    },
+    {
+      "id": "d08-m02-l02-review-quiz",
+      "type": "choice",
+      "prompt": "Wann beginnt der Film?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "beginnt",
+          "zh": "开始",
+          "ipa": "bəˈɡɪnt",
+          "start": 5
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Film",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 13
+        },
+        {
+          "text": "Film",
+          "zh": "电影",
+          "ipa": "fɪlm",
+          "start": 17
+        }
+      ],
+      "options": [
+        {
+          "text": "17:45 Uhr.",
+          "zh": "17 点 45 分。"
+        },
+        {
+          "text": "17:15 Uhr.",
+          "zh": "17 点 15 分。",
+          "feedback": {
+            "de": "17:15 Uhr ist Viertel nach fünf, nicht Viertel vor sechs.",
+            "zh": "17:15是五点一刻，不是六点差一刻。"
+          }
+        },
+        {
+          "text": "18:15 Uhr.",
+          "zh": "18 点 15 分。",
+          "feedback": {
+            "de": "18:15 Uhr ist Viertel nach sechs; „vor sechs“ liegt vor 18 Uhr.",
+            "zh": "18:15是六点一刻，而“vor sechs”指18点之前。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Am Eingang hängt ein Zettel: „Heute beginnt der Film um Viertel vor sechs am Abend.“",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Viertel vor sechs“ ist 15 Minuten vor sechs. Am Abend ist das 17:45 Uhr.",
+        "zh": "「Viertel vor sechs」就是六点差一刻。如果说的是傍晚，就是 17:45。"
+      }
+    },
+    {
+      "id": "d08-m03-l02-listen-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d08-m03-l02-listen-wort1",
+      "type": "card",
+      "prompt": "frühstücken",
+      "zh": "吃早餐",
+      "words": [
+        {
+          "text": "frühstücken",
+          "zh": "吃早餐",
+          "ipa": "ˈfryːʃtʏkən",
+          "audio": {
+            "normal": "medien/lernen/30f0717d70680e32861e737dd744d0fb8ef4c413e1e5ea3d7e9990ec46efe3e4.wav",
+            "slow": "medien/lernen/9a8743e120300ced676b33a104c1188e88015c3bc6599aedc858d2c807b032e4.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/30f0717d70680e32861e737dd744d0fb8ef4c413e1e5ea3d7e9990ec46efe3e4.wav",
+        "slow": "medien/lernen/9a8743e120300ced676b33a104c1188e88015c3bc6599aedc858d2c807b032e4.wav"
+      },
+      "ipa": "ˈfryːʃtʏkən",
+      "sourceType": "lernweg-karte",
+      "help": "Wir frühstücken in der Küche.",
+      "helpZh": "我们在厨房吃早餐。"
+    },
+    {
+      "id": "d08-m03-l02-listen-quiz",
+      "type": "listen",
+      "prompt": "Wann frühstücken die beiden?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "frühstücken",
+          "zh": "吃早餐",
+          "ipa": "ˈfʁyːˌʃtʏkən",
+          "audio": {
+            "normal": "medien/lernen/30f0717d70680e32861e737dd744d0fb8ef4c413e1e5ea3d7e9990ec46efe3e4.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "die",
+          "zh": "定冠词；与 beiden 连用，表示这两个人",
+          "ipa": "diː",
+          "start": 17
+        },
+        {
+          "text": "beiden",
+          "zh": "两个人；die beiden 指他们俩",
+          "start": 21
+        }
+      ],
+      "options": [
+        {
+          "text": "Um 7:30 Uhr.",
+          "zh": "7 点半。"
+        },
+        {
+          "text": "Um 7:00 Uhr.",
+          "zh": "7 点。",
+          "feedback": {
+            "de": "Um sieben steht Ben auf; das gemeinsame Frühstück kommt danach.",
+            "zh": "Ben七点起床，共同吃早餐是在之后。"
+          }
+        },
+        {
+          "text": "Um 9:00 Uhr.",
+          "zh": "9 点。",
+          "feedback": {
+            "de": "Um neun beginnt Bens Arbeit, nicht das Frühstück.",
+            "zh": "Ben九点开始工作，不是吃早餐的时间。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/d009a6a9020551ad0160e20ea2559aac72e27e45fb41ec9ccb24ea13a4d238dd.wav",
+        "slow": "medien/lernen/5683d9cc21d4b96d94010d28f14ff6909c8f90f79e66bbcf7487e28546a3a423.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Die beiden essen um halb acht Frühstück. Das ist 7:30 Uhr.",
+        "zh": "两人七点半吃早餐。这里的「halb acht」是早上 7:30。"
+      },
+      "transcript": "Fängst du heute um acht an, Ben? Nein, heute arbeite ich erst ab neun. Ich stehe um sieben auf. Frühstücken wir um halb acht zusammen? Gern, dann habe ich noch Zeit."
+    },
+    {
+      "id": "d08-m03-l02-read-wort1",
+      "type": "card",
+      "prompt": "aufstehen",
+      "zh": "起床",
+      "words": [
+        {
+          "text": "aufstehen",
+          "zh": "起床",
+          "ipa": "ˈaʊfʃtˌeːən",
+          "audio": {
+            "normal": "medien/lernen/3b51f2250f9718d6b01fde6c19117b25b29b7533d6c41000b7e9d9eb94fd05d7.wav",
+            "slow": "medien/lernen/c36f6504ef5bc159fa321dde3fdd3d0cc45ff92cc38c380bcedb7b412805df39.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/3b51f2250f9718d6b01fde6c19117b25b29b7533d6c41000b7e9d9eb94fd05d7.wav",
+        "slow": "medien/lernen/c36f6504ef5bc159fa321dde3fdd3d0cc45ff92cc38c380bcedb7b412805df39.wav"
+      },
+      "ipa": "ˈaʊfʃtˌeːən",
+      "sourceType": "lernweg-karte",
+      "help": "Ich stehe um sieben Uhr auf.",
+      "helpZh": "我七点起床。"
+    },
+    {
+      "id": "d08-m03-l02-read-wort2",
+      "type": "card",
+      "prompt": "nach Hause",
+      "zh": "回家",
+      "words": [
+        {
+          "text": "nach",
+          "zh": "之后；去（无冠词地名）；向；往",
+          "ipa": "naːx",
+          "audio": {
+            "normal": "medien/lernen/98653a2ad31e461eb80b210cc0af1f6b11bc0746ae468765567a5456d05587cc.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Hause",
+          "zh": "家；用在 zu Hause（在家）或 nach Hause（回家）",
+          "ipa": "ˈhaʊzə",
+          "start": 5
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7ad92ad4e60c4c2c24652fdcfc85abe0ffd487a1d8de3ffad742c9793bfb3555.wav",
+        "slow": "medien/lernen/94c3e4af48c5b1b150cd41623518cd776d7afb4d8b3aa9f8d5de912279704709.wav"
+      },
+      "ipa": "nɑːx ˈhaʊzə",
+      "sourceType": "lernweg-karte",
+      "help": "Um sechs gehe ich nach Hause.",
+      "helpZh": "我六点回家。"
+    },
+    {
+      "id": "d08-m03-l02-read-quiz",
+      "type": "choice",
+      "prompt": "Was macht Ines direkt vor dem Heimweg?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "macht",
+          "zh": "做",
+          "ipa": "maxt",
+          "audio": {
+            "normal": "medien/lernen/afbe5798792e256ecf85be7cfbfb3738587709006c1426702c943ad2268fc0f3.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "Ines",
+          "zh": "伊内丝（人名）",
+          "start": 10
+        },
+        {
+          "text": "direkt",
+          "zh": "紧接着；紧挨着",
+          "ipa": "diˈʁɛkt",
+          "audio": {
+            "normal": "medien/lernen/b9c23d53f211c0e9ed712adf3b558d8d7535fdb5a7ad421eb4485bbd9045c77a.wav"
+          },
+          "start": 15
+        },
+        {
+          "text": "vor",
+          "zh": "在……之前",
+          "ipa": "foːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/35fd58a04397040bdd97ca98f9fe41e8e127c89104dd36284b649eaecd163c81.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "dem",
+          "zh": "定冠词，修饰 Heimweg，第三格",
+          "ipa": "deːm",
+          "start": 26
+        },
+        {
+          "text": "Heimweg",
+          "zh": "回家的路；这里指出发回家",
+          "start": 30
+        }
+      ],
+      "options": [
+        {
+          "text": "Sie isst mit Emma.",
+          "zh": "她和 Emma 一起吃饭。",
+          "feedback": {
+            "de": "Das Essen mit Emma ist um 13 Uhr. Die letzte geplante Tätigkeit vor der Rückkehr nach Hause um 19 Uhr ist das Einkaufen um 18 Uhr.",
+            "zh": "和Emma吃饭是在13点。19点到家之前最后一项计划是18点去购物。"
+          }
+        },
+        {
+          "text": "Sie steht auf.",
+          "zh": "她起床。",
+          "feedback": {
+            "de": "Ines steht schon um 7 Uhr auf; das ist nicht die letzte Tätigkeit vor der Heimkehr.",
+            "zh": "Ines早上7点起床，并非回家前的最后一项活动。"
+          }
+        },
+        {
+          "text": "Sie kauft ein.",
+          "zh": "她去购物。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Tagesplan von Ines: 7 Uhr aufstehen. 8 Uhr zur Arbeit fahren. 13 Uhr mit Emma essen. 18 Uhr einkaufen. 19 Uhr nach Hause kommen.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Um 18 Uhr geht Ines einkaufen. Danach geht sie nach Hause.",
+        "zh": "伊内斯十八点去买东西，然后回家。"
+      }
+    },
+    {
+      "id": "d08-m03-l02-review-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d08-m03-l02-review-wort1",
+      "type": "card",
+      "prompt": "zuerst",
+      "zh": "首先",
+      "words": [
+        {
+          "text": "zuerst",
+          "zh": "首先",
+          "ipa": "tsuːˈeːɾst",
+          "audio": {
+            "normal": "medien/lernen/110332b9088781b5227f5572b7e1be6f15249374f86a4fbe61dd5bd12f115741.wav",
+            "slow": "medien/lernen/b2fc6dae48ec7a15a1dcb7aa4555ecba164e31368020abb3a01480d980a839d2.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/110332b9088781b5227f5572b7e1be6f15249374f86a4fbe61dd5bd12f115741.wav",
+        "slow": "medien/lernen/b2fc6dae48ec7a15a1dcb7aa4555ecba164e31368020abb3a01480d980a839d2.wav"
+      },
+      "ipa": "tsuːˈeːɾst",
+      "sourceType": "lernweg-karte",
+      "help": "Zuerst trinke ich Wasser.",
+      "helpZh": "我先喝水。"
+    },
+    {
+      "id": "d08-m03-l02-review-quiz",
+      "type": "choice",
+      "prompt": "Was macht Mara zuerst?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "macht",
+          "zh": "做",
+          "ipa": "maxt",
+          "audio": {
+            "normal": "medien/lernen/afbe5798792e256ecf85be7cfbfb3738587709006c1426702c943ad2268fc0f3.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "Mara",
+          "zh": "玛拉（人名）",
+          "start": 10
+        },
+        {
+          "text": "zuerst",
+          "zh": "首先；最先",
+          "ipa": "t͡suːˈʔeːɐ̯st",
+          "audio": {
+            "normal": "medien/lernen/110332b9088781b5227f5572b7e1be6f15249374f86a4fbe61dd5bd12f115741.wav"
+          },
+          "start": 15
+        }
+      ],
+      "options": [
+        {
+          "text": "Sie fährt mit dem Bus.",
+          "zh": "她坐公交车。",
+          "feedback": {
+            "de": "Der Bus fährt um 8 Uhr; Mara frühstückt vorher um 7:30 Uhr.",
+            "zh": "公交车8点开，Mara在此之前7:30吃早餐。"
+          }
+        },
+        {
+          "text": "Sie arbeitet im Büro.",
+          "zh": "她在办公室工作。",
+          "feedback": {
+            "de": "Im Büro muss Mara erst um 8:30 Uhr sein; zuvor frühstückt sie und nimmt den Bus.",
+            "zh": "Mara必须在8:30到办公室；在那之前先吃早餐，再坐公交车。"
+          }
+        },
+        {
+          "text": "Sie frühstückt.",
+          "zh": "她吃早饭。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Mara sagt: „Um halb neun muss ich im Büro sein. Mein Bus fährt um acht. Ich frühstücke um halb acht.“",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Mara frühstückt um 7:30 Uhr. Danach nimmt sie den Bus und fährt zur Arbeit.",
+        "zh": "玛拉七点半吃早餐，然后坐公交车去上班。"
+      }
+    },
+    {
+      "id": "d08-transfer-audio-a",
+      "type": "card",
+      "prompt": "Zuerst die Stunde, dann die Minuten.",
+      "zh": "先说小时，再说分钟。",
+      "words": [
+        {
+          "text": "Zuerst",
+          "zh": "首先",
+          "ipa": "tsuːˈeːɾst",
+          "audio": {
+            "normal": "medien/lernen/110332b9088781b5227f5572b7e1be6f15249374f86a4fbe61dd5bd12f115741.wav",
+            "slow": "medien/lernen/b2fc6dae48ec7a15a1dcb7aa4555ecba164e31368020abb3a01480d980a839d2.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 7
+        },
+        {
+          "text": "Stunde",
+          "zh": "小时",
+          "ipa": "ˈʃtʊndə",
+          "start": 11
+        },
+        {
+          "text": "dann",
+          "zh": "然后；当时",
+          "ipa": "dan",
+          "start": 19
+        },
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 24
+        },
+        {
+          "text": "Minuten",
+          "zh": "分钟（复数）",
+          "ipa": "miːnˈuːtən",
+          "start": 28
+        }
+      ],
+      "ipa": "t͡suˈʔeːɐ̯st diː ˈʃtʊndə dan diː miˈnuːtən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-transfer-audio-b",
+      "type": "card",
+      "prompt": "„Uhr“ steht nach der Stundenangabe.",
+      "zh": "Uhr 放在小时数后面。",
+      "words": [
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 1
+        },
+        {
+          "text": "steht",
+          "zh": "写着；站立",
+          "ipa": "ˈʃteːt",
+          "start": 6
+        },
+        {
+          "text": "nach",
+          "zh": "之后；去（无冠词地名）；向；往",
+          "ipa": "naːx",
+          "audio": {
+            "normal": "medien/lernen/98653a2ad31e461eb80b210cc0af1f6b11bc0746ae468765567a5456d05587cc.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 17
+        },
+        {
+          "text": "Stundenangabe",
+          "zh": "小时数的表达",
+          "start": 21
+        }
+      ],
+      "ipa": "ʔuːɐ̯ ʃteːt naːx deːɐ̯ ˈʃtʊndənˌʔanɡaːbə",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d08-transfer-audio-quiz",
+      "type": "listen",
+      "prompt": "Welche Uhrzeit hörst du?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个（修饰 Uhrzeit）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Uhrzeit",
+          "zh": "钟点；具体时间",
+          "start": 7
+        },
+        {
+          "text": "hörst",
+          "zh": "听见",
+          "start": 15
+        },
+        {
+          "text": "du",
+          "zh": "你",
+          "ipa": "duː",
+          "audio": {
+            "normal": "medien/lernen/56b64985d57f2645f719d503975ef89913d5bb80cdeca1f3777473787e004899.wav",
+            "slow": "medien/lernen/99482e650c37b7164f18babb609a8ffdd13fbe6b2997efce4049280c84ec0629.wav"
+          },
+          "start": 21
+        }
+      ],
+      "options": [
+        {
+          "text": "07:50",
+          "zh": "7 点 50 分",
+          "feedback": {
+            "de": "07:50 würde „sieben Uhr fünfzig“ heißen; hier hörst du „fünf“.",
+            "zh": "07:50读作“sieben Uhr fünfzig”，这里听到的是“fünf”。"
+          }
+        },
+        {
+          "text": "05:07",
+          "zh": "5 点 07 分",
+          "feedback": {
+            "de": "05:07 wäre „fünf Uhr sieben“; die Stunde und Minuten sind hier vertauscht.",
+            "zh": "05:07是“fünf Uhr sieben”，这里把小时和分钟颠倒了。"
+          }
+        },
+        {
+          "text": "07:05",
+          "zh": "7 点 05 分"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/91b28ce26f7c12af93afba03f933e68b835e015e72332ffe7bdb3dac4ef76287.wav",
+        "slow": "medien/lernen/91b28ce26f7c12af93afba03f933e68b835e015e72332ffe7bdb3dac4ef76287.wav",
+        "slowRate": 0.82
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Sieben Uhr fünf“ ist eine Uhrzeit: 07:05, wenn der Morgen gemeint ist.",
+        "zh": "「Sieben Uhr fünf」是七点零五分。如果说的是早上，就是 07:05。"
+      },
+      "transcript": "Sieben Uhr fünf."
+    },
+    {
+      "id": "d08-web-write",
+      "type": "self",
+      "prompt": "Schreibe zwei Termine: einen am Morgen, einen am Abend.",
+      "zh": "写两个约会时间：一个早上，一个晚上。",
+      "solution": "Um neun Uhr morgens habe ich einen Arzttermin. Um sieben Uhr abends treffe ich mich mit Anna.",
+      "sourceType": "lernweg-schreiben",
+      "solutionZh": "早上九点我约了医生。晚上七点我约了安娜见面。"
+    }
+  ]
+}

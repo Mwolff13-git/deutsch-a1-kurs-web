@@ -98,8 +98,11 @@ export async function loadRelease(version, base, browser = window, importModule 
       if (recovering) return;
     }
     if (retried) {
-      current.searchParams.delete(retryParam);
-      try { history.replaceState(history.state, '', current.href); } catch { /* optional URL cleanup */ }
+      try {
+        const latest = new URL(location.href);
+        latest.searchParams.delete(retryParam);
+        history.replaceState(history.state, '', latest.href);
+      } catch { /* optional URL cleanup */ }
     }
     // On a bfcache restore, retain the document and its pinned dependencies;
     // the exam shield owns its own pageshow/focus/storage revalidation.

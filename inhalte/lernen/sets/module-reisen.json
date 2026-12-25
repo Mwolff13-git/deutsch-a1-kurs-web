@@ -14,11 +14,16 @@
         {
           "text": "das Zimmer",
           "zh": "房间",
-          "ipa": "ˈt͡sɪmɐ"
+          "ipa": "ˈt͡sɪmɐ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ich habe ein Zimmer reserviert."
+      "passage": "Ich habe ein Zimmer reserviert.",
+      "audio": {
+        "normal": "medien/lernen/38a9a045ecfade5e4c54cf615efe1e93b4773740196db3def9dddb5e5f9c89d5.wav",
+        "slow": "medien/lernen/46ffcc3c8408a7d5ae7f7ce9da19c64e41d4cf7c3d878394fce1bcdda2d20658.wav"
+      }
     },
     {
       "id": "reisen-word-2",
@@ -29,7 +34,8 @@
         {
           "text": "die Nacht",
           "zh": "夜；晚",
-          "ipa": "naxt"
+          "ipa": "naxt",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -44,11 +50,16 @@
         {
           "text": "die Rezeption",
           "zh": "前台",
-          "ipa": "ʁet͡sɛpˈt͡si̯oːn"
+          "ipa": "ʁet͡sɛpˈt͡si̯oːn",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Die Rezeption ist im Erdgeschoss."
+      "passage": "Die Rezeption ist im Erdgeschoss.",
+      "audio": {
+        "normal": "medien/lernen/95762b64ad8a2cfe6326b1edb31fdeb68e032776fa8f470e60abc86e90848112.wav",
+        "slow": "medien/lernen/a31bf1aa88d80c6964d6eaeef92cae50efbdf5a2c6690f1b74a5c678b5880f69.wav"
+      }
     },
     {
       "id": "reisen-word-4",
@@ -59,11 +70,16 @@
         {
           "text": "das Frühstück",
           "zh": "早餐",
-          "ipa": "ˈfʁyːʃtʏk"
+          "ipa": "ˈfʁyːʃtʏk",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Das Frühstück beginnt um sieben."
+      "passage": "Das Frühstück beginnt um sieben.",
+      "audio": {
+        "normal": "medien/lernen/ad4b7a57e1208b6c7b761b1a8d8909ea0a573e72bfe9c98817d4dd1cbee85a77.wav",
+        "slow": "medien/lernen/36d7455272e35803313efeef48bdcab2873ba4c82b78b0292bd5ef4796c5618d.wav"
+      }
     },
     {
       "id": "reisen-frame",

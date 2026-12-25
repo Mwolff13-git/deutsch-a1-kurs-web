@@ -15,10 +15,11 @@ export const searchLiteral=s=>String(s??'').toLocaleLowerCase('de').normalize('N
 export const searchAlias=s=>searchLiteral(s).replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').normalize('NFD').replace(/\p{M}/gu,'');
 // Match German umlauts either as base letters or their conventional ae/oe/ue spelling.
 export const searchForms=value=>{
- const literal=String(value??'').trim().toLocaleLowerCase('de').normalize('NFKC');
+ const literal=String(value??'').trim().toLocaleLowerCase('de').normalize('NFKC').replace(/[\u2010-\u2013]/gu,'-');
  const fold=text=>text.normalize('NFKD').replace(/\p{M}/gu,'').replace(/ß/gu,'ss');
  return [fold(literal),fold(literal.replace(/ä/gu,'ae').replace(/ö/gu,'oe').replace(/ü/gu,'ue'))];
 };
+export const searchQueryTerms=value=>searchLiteral(value).split(/\s+/u).filter(Boolean).map(searchForms);
 export const searchFormsMatch=(a,b,match)=>match(a[0],b[0])||match(a[1],b[1]);
 export function searchSkills(query,records){
  const words=searchLiteral(query).split(/\s+/).filter(Boolean);

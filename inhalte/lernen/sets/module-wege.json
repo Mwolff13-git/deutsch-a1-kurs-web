@@ -33,7 +33,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Biegen Sie links ab."
+      "passage": "Biegen Sie links ab.",
+      "audio": {
+        "normal": "medien/lernen/114adb936d03ce6a4165465ce39e6c284bf583c9f717399b5b8ea8c147def2f0.wav",
+        "slow": "medien/lernen/24d111e973e005bd9a168d6fe332f8be0f09e1f18755a806b3121c24fe346ddf.wav"
+      }
     },
     {
       "id": "wege-word-3",
@@ -48,7 +52,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Die Post ist rechts."
+      "passage": "Die Post ist rechts.",
+      "audio": {
+        "normal": "medien/lernen/6e4b4b04135c3cd0a71528496f70757854bde48154f788be482745e566194533.wav",
+        "slow": "medien/lernen/d0b77a2e2ca0dd96ce6862425d7274e6c95c7eb6abf7c6c2330aa696896dbf8a.wav"
+      }
     },
     {
       "id": "wege-word-4",
@@ -59,7 +67,8 @@
         {
           "text": "die Ampel",
           "zh": "红绿灯",
-          "ipa": "ˈampəl"
+          "ipa": "ˈampəl",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",

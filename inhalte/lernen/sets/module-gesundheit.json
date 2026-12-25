@@ -14,7 +14,8 @@
         {
           "text": "der Schmerz",
           "zh": "疼痛",
-          "ipa": "ʃmɛʁt͡s"
+          "ipa": "ʃmɛʁt͡s",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -29,11 +30,16 @@
         {
           "text": "die Praxis",
           "zh": "诊所",
-          "ipa": "ˈpʁaksɪs"
+          "ipa": "ˈpʁaksɪs",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ich rufe in der Praxis an."
+      "passage": "Ich rufe in der Praxis an.",
+      "audio": {
+        "normal": "medien/lernen/024be97552189498b22c77226c60e125efd4791aa9925b166721a8dc7f122e2f.wav",
+        "slow": "medien/lernen/0bafe430021b875f80fa952c582f0e591e760eec036e4651cc081a1b60879dc8.wav"
+      }
     },
     {
       "id": "gesundheit-word-3",
@@ -44,11 +50,16 @@
         {
           "text": "der Termin",
           "zh": "预约",
-          "ipa": "tɛʁˈmiːn"
+          "ipa": "tɛʁˈmiːn",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ich brauche einen Termin."
+      "passage": "Ich brauche einen Termin.",
+      "audio": {
+        "normal": "medien/lernen/7b35143bbba1e4d09d51341df59a73cc28c09adaa1e123d86edf1507a044f67d.wav",
+        "slow": "medien/lernen/eaed71a5eeff62836e16f5b56d5aac54deb418a0f4db6125efd5e40594dc56b5.wav"
+      }
     },
     {
       "id": "gesundheit-word-4",
@@ -59,11 +70,16 @@
         {
           "text": "die Hilfe",
           "zh": "帮助",
-          "ipa": "ˈhɪlfə"
+          "ipa": "ˈhɪlfə",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ich brauche Hilfe."
+      "passage": "Ich brauche Hilfe.",
+      "audio": {
+        "normal": "medien/lernen/a870f05596aca465b9a62a407bff1e1beb252c12c9e21b37892c09cb6bf83ada.wav",
+        "slow": "medien/lernen/d44809ac2687b0f2904e94eae43bbd820877d7bc2dc21536d98cfa041fbb8552.wav"
+      }
     },
     {
       "id": "gesundheit-frame",

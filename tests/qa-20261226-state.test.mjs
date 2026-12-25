@@ -193,15 +193,15 @@ test('S07 after edits a stale answer feedback is removed, no new score written (
   }
 });
 
-test('S09 damaged generation reset discloses remaining old scoped bytes and leaves other modules untouched',()=>{
+test('S09 damaged generation reset cleans retired scopes and leaves other modules untouched',()=>{
   const {values,progress}=storageFixture();
   assert.ok(progress.record('finder-01/example','correct').ok);
   const key=[...values.keys()].find(k=>k.includes(':event:'));
   values.set('a1-kurs-lernstand-v2:generation','BAD!');
   values.set('a1-kurs:verben:keep','v');
-  assert.deepEqual(progress.reset(),{ok:true,warnings:['cleanup']});
+  assert.deepEqual(progress.reset(),{ok:true});
   assert.equal(progress.snapshot().records.size,0);
-  assert.ok(values.has(key));
+  assert.ok(!values.has(key));
   assert.equal(values.get('a1-kurs:verben:keep'),'v');
 });
 

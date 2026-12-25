@@ -18,6 +18,17 @@ export function fullStepPairBundles(bundles){
 
 const reviewedCrossTypes=new Set(['shared','transfer','also-at','optional','recommendation']);
 export const isReviewedCrossType=edge=>reviewedCrossTypes.has(edge?.fullType);
+const crossKinds=new Set(['cross','crosslink','related','relation','transfer','recommendation','tool','reference','reviewed-skill','reviewed-entry','v4-shared-context']);
+export const isCrossEdge=e=>e?.originals?e.originals.some(isCrossEdge):isReviewedCrossType(e)||crossKinds.has(e?.kind)||/crosslink|relation|reviewed-|original-entry-link|resource-recommendation/.test(e?.kind??'');
+export const isSequenceEdge=e=>e?.originals?e.originals.some(isSequenceEdge):(!isReviewedCrossType(e)&&['sequence','graph-sequence','prerequisite'].includes(e?.kind));
+// Filter before deriving any display property. The canonical graph and its
+// edge IDs are unchanged; only this visual projection drops hidden evidence.
+export function visibleBundle(edge,crossOnly){
+ if(!crossOnly)return edge;
+ if(!edge.originals)return isCrossEdge(edge)?edge:null;
+ const originals=edge.originals.filter(isCrossEdge);
+ return originals.length?{...edge,originals,filteredCross:true}:null;
+}
 export function fullLessonActionId(edge){
  if(typeof edge?.targetId==='string')return edge.targetId;
  return ['b-to-a','reverse'].includes(edge?.direction)?edge?.a:edge?.b;

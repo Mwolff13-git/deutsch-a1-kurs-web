@@ -1,5 +1,5 @@
 import {idOK} from './model.js';
-import {searchAlias} from './skill-network-search.js';
+import {searchLiteral,searchQueryTerms,searchForms,searchFormsMatch} from './skill-network-search.js';
 import {isExamSet} from './exam-network-policy.js';
 import {numberIds,resolveNumberGroups} from './course-number-groups.js';
 import {courseModuleTitle} from './course-module-titles.js';
@@ -144,10 +144,10 @@ export function courseModuleEntryLabel(row){
   return [row.word?.[0]||row.title,row.word?.[1]||row.titleZh];
 }
 export function findCourseModuleRows(rows,query){
-  const terms=searchAlias(query).split(' ').filter(Boolean);
+  const terms=searchQueryTerms(query);
   return rows.filter(row=>{
-    const text=searchAlias([row.set.title,row.set.zh,row.title,row.titleZh,...(row.word??[]),...(row.numberAliases??[])].join(' '));
-    return terms.every(term=>text.includes(term));
+    const text=searchForms(searchLiteral([row.set.title,row.set.zh,row.title,row.titleZh,...(row.word??[]),...(row.numberAliases??[])].join(' ')));
+    return terms.every(term=>searchFormsMatch(text,term,(a,b)=>a.includes(b)));
   });
 }
 // Give otherwise identical labels within a topic a stable variant number.

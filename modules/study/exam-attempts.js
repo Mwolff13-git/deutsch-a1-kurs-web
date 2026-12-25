@@ -219,11 +219,12 @@ export function createExamAttempts({storage = getStorage(), coordinate = examSto
     finish(expected, grade) {
       return change(expected, (state, current) => {
         if (current.status !== 'active' || !current.entries.every(id => Object.hasOwn(current.answers, id))) return null;
-        const {answers, ...attempt} = current;
+        const {answers} = current;
+        const attempt=attemptFields(current);
         const summary = grade(answers);
         if (!validResults(attempt.entries, summary)) return null;
         const completed = {...attempt, results: summary, status: 'completed'};
-        return {current: null, completed: {...state.completed, [current.setId]: completed}};
+        return {current: null, completed: {...Object.fromEntries(Object.entries(state.completed).map(([id,row])=>[id,{...attemptFields(row),results:row.results}])), [current.setId]: completed}};
       });
     },
   };

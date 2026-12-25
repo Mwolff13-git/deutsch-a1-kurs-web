@@ -664,7 +664,12 @@
       "ipa": "viː fiːl / viː ˈfiːlə",
       "sourceType": "lernweg-karte",
       "help": "Suche eine Zahl oder Menge.",
-      "helpZh": "梨要三欧元。"
+      "helpZh": "梨要三欧元。",
+      "audio": {
+        "normal": "medien/lernen/193520af00d5db9c47fde95ebc15cd23305a2318a4739b8bc716ad1e237190e3.wav",
+        "slow": "medien/lernen/54dee302b5c23405e9fb95cc1364fedfe3eba6bf1995fc3b78ac7bbc1a4e3759.wav",
+        "slowRate": 1
+      }
     },
     {
       "id": "d22-m08-l02-review-wort1",
