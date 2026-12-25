@@ -1042,19 +1042,25 @@ export async function mountNetworkV4(scope){
    const target=section.querySelector('[data-v4-edge-empty]:not([hidden]) button')??section.querySelector('[data-v4-edge-select]');
    target?.focus();
  }
- function showEdge(edge,{keyboard=false}={}){
+ let edgeFocusEpoch=0;
+ if(fullPreview)document.addEventListener('focusout',()=>{++edgeFocusEpoch;},true);
+ function showEdge(edge,{keyboard=false,moveFocus=keyboard}={}){
    if(!allowed())return;
    if(fullPreview){
      // A cold overview knows endpoints but not all approved example routes.
      // withData owns the frame token: navigating away or entering an exam
      // while the catalogue is loading invalidates this explanation request.
      if(!catalog||!relations){
+       // Keep the keyboard return control, but move focus only if the
+       // learner has not left the initiating control during hydration.
+       const anchor=document.activeElement,epoch=edgeFocusEpoch;
        clearEdge();
-       void withData(true,()=>showEdge(edge,{keyboard}));
+       void withData(true,()=>showEdge(edge,{keyboard,moveFocus:moveFocus&&
+         anchor?.isConnected&&document.activeElement===anchor&&edgeFocusEpoch===epoch}));
        return;
      }
      edge=refreshFullEdge(edge,index,{...opts,local:projection?.local===true});
-     if(!edge){clearEdge();if(keyboard)focusEdgePicker();return;}
+     if(!edge){clearEdge();if(moveFocus)focusEdgePicker();return;}
    }
    if(cross.checked&&!isCrossEdge(edge))return;
    const a=index?.get(edge.a),b=index?.get(edge.b);
@@ -1083,6 +1089,8 @@ export async function mountNetworkV4(scope){
      }
      if(keyboard){
        if(fullPreview)button(edgeNote,['Zur Verbindungsauswahl','返回关联选择'],focusEdgePicker);
+     }
+     if(moveFocus){
        heading.tabIndex=-1;heading.focus();
      }
      paint();return;
@@ -1097,6 +1105,8 @@ export async function mountNetworkV4(scope){
    }
    if(keyboard){
      button(edgeNote,['Zur Verbindungsauswahl','返回关联选择'],fullPreview?focusEdgePicker:()=>{const section=detail.querySelector('[data-v4-edge-picker]');if(section){section.open=true;section.querySelector('[data-v4-edge-select]')?.focus();}});
+   }
+   if(moveFocus){
      heading.tabIndex=-1;heading.focus();
    }
    paint();

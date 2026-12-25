@@ -1,6 +1,6 @@
 import {canOpenNetworkTarget} from './exam-network-policy.js';
 import {capabilityById, capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js?v=netz35';
-import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
+import {canonicalTaskId, hasLocalLearningAction, hasNewSequenceAction, tracksSequenceActions} from './learning-progress-v2.js?v=netz35';
 import {idOK} from './model.js';
 import {pilotRoute, pilotSteps} from './rail-pilot-data.js?v=skills-site3';
 import {skillsRoute, skillPaths} from './skill-tree-data.js?v=netz11';
@@ -35,9 +35,9 @@ export function capabilityBacklinks(targetId) {
   }).map(ability => ({id: ability.id, title: ability.title, href: capabilityHref(ability.id)}));
 }
 
-export function sequenceTaskHref(href, skillId) {
+export function sequenceTaskHref(href, skillId, {full = false} = {}) {
   if (!capabilityById.has(skillId) || typeof href !== 'string' || !/^\.\/#(?:lernweg|ueben)\//.test(href)) return href;
-  return './?folge=' + skillId + href.slice(2);
+  return './?folge=' + skillId + (full ? '&netz-gruppen=v2-voll' : '') + href.slice(2);
 }
 
 const fullPreviewParam = 'netz-gruppen';
@@ -80,7 +80,7 @@ function sequencesForTask(snapshot, targetId, requestedSkillId, full) {
   return sequences.filter(sequence => {
     const ability = capabilityById.get(sequence?.skillId);
     if (!ability || (requestedSkillId && requestedSkillId !== sequence.skillId) ||
-        (full && !matchesAbilitySequence(sequence))) return false;
+        ((full || tracksSequenceActions(snapshot, sequence)) && !matchesAbilitySequence(sequence))) return false;
     return sequence.taskIds.some(id => canonicalTaskId(id) === task) &&
       ability.steps.some(step => canonicalTaskId(step.targetId) === task);
   });
@@ -88,7 +88,8 @@ function sequencesForTask(snapshot, targetId, requestedSkillId, full) {
 
 export function sequenceForTask(snapshot, targetId, requestedSkillId, {full = false} = {}) {
   if (full && !requestedSkillId) return null;
-  return sequencesForTask(snapshot, targetId, requestedSkillId, full)[0] ?? null;
+  return sequencesForTask(snapshot, targetId, requestedSkillId, full)
+    .find(sequence => requestedSkillId || !tracksSequenceActions(snapshot, sequence)) ?? null;
 }
 
 export function sequenceChoicesForTask(snapshot, taskId, catalogue) {
@@ -96,8 +97,9 @@ export function sequenceChoicesForTask(snapshot, taskId, catalogue) {
   if (choices.length < 2) return [];
   const href = capabilityTarget(taskId, null, catalogue);
   if (!href) return [];
-  return choices.map(({skillId}) => ({
-    id: skillId, title: capabilityById.get(skillId).title, href: sequenceTaskHref(href, skillId),
+  return choices.map(sequence => ({
+    id: sequence.skillId, title: capabilityById.get(sequence.skillId).title,
+    href: sequenceTaskHref(href, sequence.skillId, {full: tracksSequenceActions(snapshot, sequence)}),
   }));
 }
 
@@ -108,9 +110,14 @@ export function requiredSequenceResult(targetId) {
 
 export function sequenceStepDone(snapshot, sequence, targetId, {full = false} = {}) {
   const record = snapshot.records.get(canonicalTaskId(targetId));
+  if (tracksSequenceActions(snapshot, sequence)) {
+    return hasNewSequenceAction(snapshot, sequence, targetId) &&
+      resultMatches(requiredSequenceResult(targetId), record?.result);
+  }
   const required = full && requiredSequenceResult(targetId);
   return record?.at != null && record.at >= sequence.startedAt &&
-    (full ? resultMatches(required, record.result) : ['correct', 'reviewed', 'learned'].includes(record.result));
+    (full ? hasLocalLearningAction(snapshot, targetId) && resultMatches(required, record.result)
+      : ['correct', 'reviewed', 'learned'].includes(record.result));
 }
 
 const resultMatches = (required, result) => required !== null && required === result;
@@ -124,19 +131,21 @@ export function studySequenceNavigation(snapshot, taskId, requestedSkillId, cata
   const sequence = sequenceForTask(snapshot, taskId, requestedSkillId, options);
   if (!sequence) return null;
   const ability = capabilityById.get(sequence.skillId);
+  const tracked = tracksSequenceActions(snapshot, sequence);
   const canonical = canonicalTaskId(taskId);
   const index = ability.steps.findIndex(step => canonicalTaskId(step.targetId) === canonical);
-  const overview = './faehigkeiten-baum.html' + capabilityHref(ability.id, 'folge');
+  const mapRoute = './faehigkeiten-baum.html' + (tracked ? '?netz-v4=all&netz-gruppen=v2-voll' : '');
+  const overview = mapRoute + capabilityHref(ability.id, 'folge');
   const step = ability.steps[index];
   let continuation = null;
   if (requestedSkillId && sequenceStepDone(snapshot, sequence, taskId, options)) {
     const next = sequenceNextStep(snapshot, sequence, options);
     const href = next && capabilityTarget(next.targetId, null, catalogue);
     continuation = next ? {
-      href: href ? sequenceTaskHref(href, ability.id) : overview,
+      href: href ? sequenceTaskHref(href, ability.id, {full: tracked}) : overview,
       copy: ['In der Übungsfolge weiter', '继续练习序列'],
     } : {
-      href: './faehigkeiten-baum.html' + capabilityHref(ability.id, 'abschluss'),
+      href: mapRoute + capabilityHref(ability.id, 'abschluss'),
       copy: ['Zum Abschluss der Übungsfolge', '查看练习序列总结'],
     };
   }

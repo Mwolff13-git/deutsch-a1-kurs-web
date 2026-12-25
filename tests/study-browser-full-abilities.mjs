@@ -6,7 +6,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {learningCapabilities,capabilityById} from '../modules/study/learning-capabilities-v1.js';
-import {capabilityTarget, capabilityConclusionVariants} from '../modules/study/learning-sequence-navigation.js';
+import {capabilityTarget, capabilityConclusionVariants, requiredSequenceResult} from '../modules/study/learning-sequence-navigation.js';
 import {pilotSteps} from '../modules/study/rail-pilot-data.js';
 import {skillPaths} from '../modules/study/skill-tree-data.js';
 // Run on the generated private candidate: EDGE_PATH=... node tests/study-browser-full-abilities.mjs .
@@ -142,6 +142,69 @@ try{
    await stepReady(ability,index);
  };
 
+ if (process.env.QA_FUTURE_IMPORT_ONLY==='1'){
+   const ability=capabilityById.get('namen-und-nummern');
+   const [first,write,transfer]=ability.steps.map(step=>step.targetId);
+   assert.equal(write,'a1-m01-l04/m01-l04-write');
+   const backupTime=Date.now();
+   async function settingsImport(taskId,offset){
+     const at=backupTime+offset,result=requiredSequenceResult(taskId);
+     const filePath=path.join(temp,'test-import-'+offset+'.json');
+     await fs.writeFile(filePath,JSON.stringify({format:'a1-kurs-lernstand',version:2,exportedAt:at,
+       records:[{taskId,result,at,stage:0,dueAt:at+86_400_000}]}));
+     await open('#einstellungen');
+     const selector='#inhalt input[type=file]';
+     await eventually(visible(selector),'real Settings import control');
+     const {root}=await call('DOM.getDocument');
+     const {nodeId}=await call('DOM.querySelector',{nodeId:root.nodeId,selector});
+     assert.ok(nodeId);
+     await call('DOM.setFileInputFiles',{nodeId,files:[filePath]});
+     await clickText('#inhalt button','Import bestätigen');
+     let imported;
+     for(let tryCount=0;tryCount<80;tryCount++){
+       imported=(await readProgress()).records.find(([key])=>key===taskId)?.[1];
+       if(imported?.at===at&&imported.result===result)break;
+       await wait(100);
+     }
+     assert.equal(imported?.at,at,'confirmed real Settings import preserves timestamp');
+     assert.equal(imported?.result,result);
+   }
+   await settingsImport(write,120_000);
+   await start(ability);
+   await openStep(ability,0);
+   await assertPrimary(0,'no continuation before the first actual answer');
+   const firstEntry=getSource(first);
+   const normal='.study-audio .controls > button:first-child';
+   await eventually(visible(normal)+'&&!'+$(normal)+'.disabled','authored audio ready',18000);
+   await click(normal);
+   await eventually($('.study-audio audio')+'?.ended','authored audio completed',90000);
+   await selectChoice(firstEntry,firstEntry.correct[0]);
+   await eventually(visible(nextSel),'next after first actual answer');
+   assert.equal(new URL(await ev($(nextSel)+'.href')).hash,routeFor(write),'valid imported future answer must not skip writing');
+   await settingsImport(transfer,180_000);
+   await open('#start');
+   const resume='#inhalt .course-hero a[href*="folge='+ability.id+'"]';
+   await click(resume);
+   await stepReady(ability,1);
+   await assertPrimary(0,'unflagged home resume cannot resurrect the imported writing result');
+   const entry=getSource(write);
+   await typeValues('#inhalt .study-writing input,#inhalt .study-writing textarea',[entry.solution]);
+   await click('#inhalt .study-writing button');
+   await assertPrimary(0,'comparison alone still does not count');
+   await clickText('#inhalt article.panel button','Vergleich bestätigen');
+   await eventually(visible(nextSel),'real local writing check counts even when record timestamp is unchanged');
+   assert.equal(new URL(await ev($(nextSel)+'.href')).hash,routeFor(transfer));
+   assert.equal((await readProgress()).records.find(([id])=>id===write)?.[1].at,backupTime+120_000);
+   await click(nextSel);
+   await stepReady(ability,2);
+   await assertPrimary(0,'future import during run is not a new transfer result');
+   const transferEntry=getSource(transfer);
+   await selectChoice(transferEntry,transferEntry.correct[0]);
+   await eventually(visible(nextSel),'correct real transfer unlocks conclusion');
+   assert.match(new URL(await ev($(nextSel)+'.href')).hash,/\/abschluss$/);
+   assert.deepEqual(errors,[]);
+   console.log(JSON.stringify({status:'PASS',width,futureSettingsImports:2,actualPositions:3,realCourseHomeResume:true}));
+ } else {
  // Real browser search: the resolver must surface native links, not just an
  // in-memory helper's matches. No installed/real learner progress is used.
  await open(graph+'#faehigkeiten');
@@ -330,6 +393,7 @@ try{
  assert.deepEqual({transitions,completions,variants},{transitions:32,completions:16,variants:17});
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({status:'PASS',width,capabilities:16,bilingualSearches:32,taskPositions:48,transitions,completions,variants,heard,selfChecks,R11:'exact source and focus/answer preserved'}));
+ }
 } finally {
  ws?.close();child.kill();server.closeAllConnections();server.close();
  await fs.rm(temp,{recursive:true,force:true}).catch(()=>{});

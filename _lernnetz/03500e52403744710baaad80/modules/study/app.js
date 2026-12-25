@@ -22,7 +22,7 @@ import {chineseExerciseInstruction} from './exercise-instructions-zh.js';
 import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
-import {sequenceForTask} from './learning-sequence-navigation.js';
+import {isFullSequencePreview,sequenceForTask} from './learning-sequence-navigation.js';
 import {studySequenceControls} from './learning-sequence-study-ui.js';
 import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
 import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
@@ -81,7 +81,7 @@ function currentSequence(route,hash){
     else if(route.id===pilotId)taskId='zug-'+route.key;
     else taskId=catalogueTaskId(route.id,route.key);
   }
-  const valid=!!(requested&&taskId&&sequenceForTask(learningProgress.snapshot(),taskId,requested));
+  const valid=!!(requested&&taskId&&sequenceForTask(learningProgress.snapshot(),taskId,requested,{full:isFullSequencePreview(url.href)}));
   if(!valid){url.searchParams.delete('folge');history.replaceState(history.state,'',url);}
   return valid;
 }
@@ -179,7 +179,7 @@ function trackEntry(taskId,afterSave,topicId){
       afterSave?.(result);
       showStatus(result);
       notice.replaceChildren();
-      sequence.refresh();
+      sequence.onSaved(result);
     }else{
       notice.replaceChildren(dual('p',
         'Der Lernstand konnte nicht gespeichert werden. Du kannst die Aufgabe weiter bearbeiten.',
@@ -255,6 +255,7 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   const {box,onResult,sequence}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
   panel.append(sequence.before);
   renderEntry(panel,e,screen,box,onResult,set);
+  sequence.watchFields(panel);
   panel.append(sequence.after);
   const controls=node('div',null,'controls');
   const position=numbers?numbers.index:i,total=numbers?numbers.rows.length:entries.length;
@@ -263,9 +264,9 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   const next=btn(...(position===total-1?returnCopy:['Weiter','下一项']),()=>{location.hash=position===total-1?returnHref:route(position+1);},'primary');
   controls.dataset.studyOrdinaryActions='';
   controls.append(prev,next);view.append(controls);
-  sequence.watchTrafficContext((traffic, permitted)=>{
-    controls.hidden=traffic||!permitted;
-    directoryPosition.hidden=traffic||!permitted;
+  sequence.watchSequenceContext((active, permitted)=>{
+    controls.hidden=active||!permitted;
+    directoryPosition.hidden=active||!permitted;
   });
   appendExamReviewLinks(view,set,e);
   page.replaceChildren(view);if(move)focus(h);

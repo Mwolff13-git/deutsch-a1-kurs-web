@@ -63,8 +63,8 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
     const progress = trackEntry('zug-'+step.id, result => {
       if(step.audioSource && result==='reviewed')saveSkillResult('unterwegs-zugpilot','learned');
     });
-    progress.sequence.watchTrafficContext((traffic, permitted)=>{
-      navigation.hidden=traffic||!permitted;
+    progress.sequence.watchSequenceContext((active, permitted)=>{
+      navigation.hidden=active||!permitted;
     });
     panel.append(progress.sequence.before);
     if (step.audioSource) {
@@ -101,6 +101,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       renderEntry(panel, step.entry, dispose, progress.box, progress.onResult);
       navigation.append(link('Weiter', '下一步', stepHref(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
     }
+    progress.sequence.watchFields(panel);
     panel.append(progress.sequence.after);
     view.append(navigation);
   }

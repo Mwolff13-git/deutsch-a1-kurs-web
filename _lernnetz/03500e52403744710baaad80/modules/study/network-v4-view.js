@@ -12,6 +12,7 @@ import {readReleaseFile} from './release-files.js';
 import {readNetworkState,writeNetworkState,resolveNetworkSwitch,resolveNetworkRestore,cleanNetworkViewUI} from './network-v4-session.js';
 import {markNetworkDeparture} from './network-return-route.js';
 import {readPilotInteraction,readZoomGesturePreference,writeZoomGesturePreference,opticalZoomState,pilotCanvasHeight,orderedBranchRows,orderNetworkMarks,pilotTargetGrid,squaredPilotHit} from './network-v2-interaction.js';
+import {fullStepPairBundles,isReviewedCrossType,fullLessonActionId,refreshFullEdge} from './network-v2-full-bundles.js';
 import {readingPilot,meetingPilot} from './network-v2-pilot-keys.js';
 import {progressSnapshot,progressState,statusLabel} from './skill-network-progress.js';
 import {createLearningProgress,isLearningProgressKey} from './learning-progress-v2.js';
@@ -29,8 +30,8 @@ const captions=[['Übersicht','总览'],['Unterthemen','子主题'],['Themenpake
 const SHARED_CONTEXT='v4-shared-context';
 const laneCaptions=[['Wörter','词汇'],['Grammatik','语法'],['Hören','听力'],['Lesen','阅读'],['Antworten','应答']];
 const crossKinds=new Set(['cross','crosslink','related','relation','transfer','recommendation','tool','reference','reviewed-skill','reviewed-entry',SHARED_CONTEXT]);
-const isSequence=e=>['sequence','graph-sequence','prerequisite'].includes(e.kind);
-const isCrossEdge=e=>crossKinds.has(e.kind)||/crosslink|relation|reviewed-|original-entry-link|resource-recommendation/.test(e.kind);
+const isSequence=e=>e?.originals?.some(isSequence)||(!isReviewedCrossType(e)&&['sequence','graph-sequence','prerequisite'].includes(e?.kind));
+const isCrossEdge=e=>e?.originals?.some(isCrossEdge)||isReviewedCrossType(e)||crossKinds.has(e?.kind)||/crosslink|relation|reviewed-|original-entry-link|resource-recommendation/.test(e?.kind??'');
 const layoutVersion=/\/_lernnetz\/([a-f0-9]{24})\//.exec(import.meta.url)?.[1]??'source-v4-preview';
 const ns='http://www.w3.org/2000/svg';
 const requiredLoadMs=12000, groupLoadMs=1500, groupRetryMs=4000;
@@ -105,10 +106,13 @@ export async function mountNetworkV4(scope){
    searchStatus=$('search-status'),group=$('group-picker'),picker=$('node-picker'),cross=$('cross-only'),
    sequence=$('sequence-toggle'),sequenceStatus=$('sequence-status'),listToggle=$('zoom-courses');
  const markup=new URL(location.href).searchParams;
- const semanticPreview=markup.get('netz-gruppen')==='v2';
+ const fullPreview=markup.get('netz-gruppen')==='v2-voll';
+ const semanticPreview=fullPreview||markup.get('netz-gruppen')==='v2';
  const semanticModule=semanticPreview?await import('./network-v2-pilot.js').catch(()=>null):null;
  if(!allowed())return;
- const pilot=scope==='pilot', opts={pilot}, sessionScope=semanticModule?scope+'-v2':scope;
+ const fullData=fullPreview?await import('./network-v2-full-data.js').then(m=>m.fullNetworkData?.schema==='lernnetz-v2-full/v1'&&m.fullNetworkData.sourceCommit==='f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42'?m.fullNetworkData:null).catch(()=>null):null;
+ if(!allowed())return;
+ const pilot=scope==='pilot', opts={pilot}, sessionScope=semanticModule?scope+(fullPreview?'-v2-full':'-v2'):scope;
  const state=readNetworkState(sessionScope), saved=state.views;
  const modes=['themes','steps'];let mode=state.mode,focusId=null,level=1,camera=null,geometry=null,index=null,packageSubtopicId=null,packageThemeId=null,groupKey=null,stepGroupKey=null,wholeBranch=false;
  let frameToken=0,searchToken=0,indexEpoch=0,loadAbort=new AbortController();
@@ -213,8 +217,16 @@ export async function mountNetworkV4(scope){
    const previous=dual(add(mapInfo,'p'),'a',['Gleiche Karte ohne Pilotgruppierung','关闭试学分组，查看同一地图']);
    previous.href=compare.href;previous.dataset.pilotCompare='';
  }
- dual(mapInfo,'p',pilot?['Pilotansicht','试用视图']:['Gesamtes Lernnetz','完整学习网络'],'v4-preview-scope');
+ dual(mapInfo,'p',fullPreview?['Private Vollansicht','私人完整预览']:pilot?['Pilotansicht','试用视图']:['Gesamtes Lernnetz','完整学习网络'],'v4-preview-scope');
+ if(fullPreview&&!fullData)dual(mapInfo,'p',['Erweiterte Metadaten nicht verfügbar; Originalinhalte bleiben erreichbar.','扩展资料暂不可用，仍可访问原有学习内容。']);
  const loadStatus=add(toolbar,'div');loadStatus.dataset.v4Load='';loadStatus.setAttribute('role','status');
+ if(fullPreview&&!fullData){
+   const unavailable=add(toolbar,'div');unavailable.dataset.fullMetadataUnavailable='';unavailable.setAttribute('role','alert');
+   dual(unavailable,'p',['Vollansicht unvollständig: Erweiterte Informationen konnten nicht geladen werden. Originalinhalte bleiben erreichbar.','完整预览暂不完整：扩展资料未能加载，仍可访问原有内容。']);
+   button(unavailable,['Erneut laden','重新加载'],()=>location.reload());
+   const prior=new URL(location.href);prior.searchParams.set('netz-gruppen','v2');
+   const link=dual(unavailable,'a',['Bisherige Pilotansicht','原试用视图']);link.href=prior.href;link.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
+ }
  const trail=document.createElement('nav');trail.className='v4-trail';toolbar.after(trail);
  trail.dataset.v4Trail='';trail.setAttribute('aria-label','Orientierungspfad · 导航路径');
  const restoreNotice=document.createElement('p');restoreNotice.dataset.v2ReturnNotice='';
@@ -310,7 +322,7 @@ export async function mountNetworkV4(scope){
    finally{clearTimeout(timer);guard.removeEventListener('abort',abort);abort();}
  }
  const rebuild=(data,c,r)=>{
-   const next=createV4Index({overview:data,catalog:c,relations:r,context:()=>({href:location.href})});
+   const next=createV4Index({overview:data,catalog:c,relations:r,full:fullPreview,fullData,context:()=>({href:location.href})});
    overview=data;catalog=c;relations=r;index=next;indexEpoch++;hydrateGroupIndex();
  };
  function loadGroups(){
@@ -399,16 +411,21 @@ export async function mountNetworkV4(scope){
  function semanticPilot(){
    if(!semanticModule||!allowed()||!index)return null;
    if(pilotEpoch!==indexEpoch){
-     pilotCache=semanticModule.createSemanticPilot({index,readingGroup:stepGroups()?.byGroup.get(readingPilot),permit,edgeAllowed:displayed});
+     const grouped=stepGroups();
+     const exact=semanticModule.createSemanticPilot({index,readingGroup:grouped?.byGroup.get(readingPilot),permit,edgeAllowed:displayed,allowAdditions:fullPreview});
+     pilotCache=fullPreview?semanticModule.expandSemanticBranches(exact,{index,stepGroups:grouped,permit,edgeAllowed:displayed,pilot}):exact;
      pilotEpoch=indexEpoch;
    }
    return pilotCache;
  }
- function activePilotBranch(){
-   const key=mode==='steps'&&focusId===rootFor()&&stepGroupKey===readingPilot?'lesen':
-     mode==='themes'&&focusId===meetingPilot?'treffen':null;
-   return key?semanticPilot()?.branches.get(key)??null:null;
+ function pilotBranchFor(m,id,stepKey){
+   const branches=semanticPilot()?.branches;
+   if(!branches)return null;
+   const key=fullPreview?semanticModule.semanticBranchKey(m,id,stepKey,rootFor(m),branches):
+     m==='steps'&&id===rootFor(m)&&stepKey===readingPilot?'lesen':m==='themes'&&id===meetingPilot?'treffen':null;
+   return key?branches.get(key)??null:null;
  }
+ function activePilotBranch(){return pilotBranchFor(mode,focusId,stepGroupKey);}
  function semanticProjection(raw){
    const branch=activePilotBranch();
    if(!branch)return null;
@@ -417,19 +434,26 @@ export async function mountNetworkV4(scope){
    const nodes=[anchor,...rows],nodeIds=new Set(nodes.map(n=>n.id));
    // Links to the synthetic group only facilitate local navigation. Preserve
    // any real source connection visible in this exact subset as evidence.
-   const edges=[];
-   for(const n of rows)for(const {node,edges:neighbors} of index.neighbors(n.id,opts)){
-     if(!nodeIds.has(node.id))continue;
-     for(const edge of neighbors)if(!edges.some(e=>e.id===edge.id)&&displayed(edge,n,node))edges.push(edge);
+   const edges=[],evidence=new Map(),seen=new Set();
+   for(const n of fullPreview?[parent,...rows]:rows)for(const {node,edges:neighbors} of index.neighbors(n.id,opts)){
+     if(!fullPreview&&!nodeIds.has(node.id))continue;
+     for(const edge of neighbors){
+       if(!displayed(edge,n,node))continue;
+       if(fullPreview&&(isCrossEdge(edge)||isSequence(edge)))evidence.set(edge.id,edge);
+       if(nodeIds.has(n.id)&&nodeIds.has(node.id)&&!seen.has(edge.id)){
+         seen.add(edge.id);edges.push(edge);
+       }
+     }
    }
    return {mode,rootId:raw.rootId,local:true,themeFocus:false,nodes,edges,pilotView,pilotRows:rows,pilotAllRows:allRows,
+     ...(fullPreview?{stepEvidence:[...evidence.values()]}:{}),
      stepGroup:mode==='steps'?parent:null,stepOverview:false,stepGroups:mode==='steps'?stepGroups():null,
      groups:[],activeGroup:null,groupedEntries:new Set(),navLinks:rows.map(n=>({a:anchor.id,b:n.id})),
      available:nodes,byId:new Map(nodes.map(n=>[n.id,n])),nextIds:new Set(),nextEdgeIds:new Set(),nextTotal:0,packageOptions:[]};
  }
  function setPilotPage(page,fromList=false){
    const branch=activePilotBranch();
-   if(!allowed()||!branch||!pilotGroupKey)return;
+   if(!allowed()||!branch||!fullPreview&&!pilotGroupKey)return;
    const selected=semanticModule.semanticPilotPage(branch,pilotGroupKey,page);
    if(page!==selected.page||page===pilotPage)return;
    nextFrame();stopFocusMotion();pilotPage=page;wholeBranch=false;camera=null;clearEdge();
@@ -440,6 +464,9 @@ export async function mountNetworkV4(scope){
  function revealPilotMember(id){
    if(!allowed()||!projection?.pilotRows?.some(n=>n.id===id&&n.pilotId))return false;
    if(!drawn.get(id)?.g){wholeBranch=true;camera=initialFit();paintPilotNow();save();}
+   if(fullPreview&&(!geometry?.pilotGrid||!drawn.get(id)?.g)){
+     listSelection=id;openBranchList(pilotHint.querySelector('button')??listToggle);return true;
+   }
    const target=drawn.get(id)?.g??detail.querySelector('h2');
    target?.scrollIntoView({block:'nearest',inline:'nearest'});target?.focus({preventScroll:true});
    return true;
@@ -447,21 +474,21 @@ export async function mountNetworkV4(scope){
  async function showPilotResult(annotation){
    if(!annotation||!allowed())return false;
    const key=annotation.pilotKey;
-   if(key==='lesen'?mode!=='steps':key==='treffen'?mode!=='themes':true)return false;
-   const branch=semanticPilot()?.branches.get(key),grouped=branch?.byKey.get(annotation.pilotGroupKey);
-   if(!grouped)return false;
-   const position=grouped.rows.findIndex(n=>n.id===annotation.id);
+   const branch=semanticPilot()?.branches.get(key);
+   const targetMode=branch?.mode??(key==='lesen'?'steps':key==='treffen'?'themes':null);
+   if(!branch||targetMode!==mode)return false;
+   const grouped=annotation.pilotGroupKey==null?null:branch.byKey.get(annotation.pilotGroupKey);
+   if(annotation.pilotGroupKey!=null&&!grouped)return false;
+   const position=(grouped?.rows??branch.direct??[]).findIndex(n=>n.id===annotation.id);
    if(position<0)return false;
    if(activePilotBranch()?.key!==key){
-     if(key==='lesen'){
-       if(!projection?.stepOverview)reset();
-       await focusNode(readingPilot);
-     }else await focusNode(meetingPilot);
+     if(targetMode==='steps'&&!projection?.stepOverview)reset();
+     await focusNode(branch.parent.id);
    }
    if(!allowed()||activePilotBranch()?.key!==key)return false;
-   if(pilotGroupKey!==grouped.group.key)await focusNode(grouped.group.id);
-   if(!allowed()||activePilotBranch()?.key!==key||pilotGroupKey!==grouped.group.key)return false;
-   const page=Math.floor(position/semanticModule.pilotPageSize);
+   if(grouped&&pilotGroupKey!==grouped.group.key)await focusNode(grouped.group.id);
+   if(!allowed()||activePilotBranch()?.key!==key||pilotGroupKey!==(grouped?.group.key??null))return false;
+   const page=Math.floor(position/semanticModule.semanticPilotPage(branch,grouped?.group.key).size);
    if(page!==pilotPage)setPilotPage(page);
    return revealPilotMember(annotation.id);
  }
@@ -471,7 +498,7 @@ export async function mountNetworkV4(scope){
    const nodes=stepGroup?[stepGroup,...stepGroup.rows.map(r=>r.node)]:
      [...grouped.interfaceNodes,...grouped.groups,...grouped.groups.flatMap(g=>g.rows.map(r=>r.node))];
    const nextIds=new Set(stepGroup?[]:grouped.memberGroup.keys());
-   const edges=stepGroup?stepGroup.internal:grouped.bundles;
+   const edges=stepGroup?stepGroup.internal:fullPreview?fullStepPairBundles(grouped.bundles):grouped.bundles;
    return {mode,local:Boolean(stepGroup),rootId:raw.rootId,nodes,edges,stepGroup,stepOverview:!stepGroup,stepGroups:grouped,
      stepEvidence:stepGroup?stepGroup.internal:grouped.exact,groups:[],activeGroup:null,groupedEntries:new Set(),
      navLinks:stepGroup?stepGroup.members.map(id=>({a:stepGroup.id,b:id})):[],available:stepGroup?nodes:raw.nodes.filter(permit),
@@ -535,7 +562,7 @@ export async function mountNetworkV4(scope){
  }
  const stepsOverview=()=>mode==='steps'&&level===1&&!stepGroupKey;
  const themeOverview=()=>mode==='themes'&&level===1;
- const frameLayoutVersion=()=>activePilotBranch()?layoutVersion+'-pv2':stepsOverview()?layoutVersion+'-stepgroups':
+ const frameLayoutVersion=()=>activePilotBranch()?layoutVersion+(fullPreview?'-pv2f':'-pv2'):stepsOverview()?layoutVersion+'-stepgroups':
    mode==='themes'?layoutVersion+'-theme-v6-complete-fit':layoutVersion+'-step-complete-fit';
  function setGeometry(){
    const size=[Math.round(frame.width),Math.round(frame.height),document.fonts?.status??''];
@@ -752,7 +779,7 @@ export async function mountNetworkV4(scope){
    let visibleSequence=false,visibleCross=false;
    for(const edge of [...projection.edges,...previewEdges].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
      const a=where.get(edge.a),b=where.get(edge.b),isCross=isCrossEdge(edge);
-     if(!a||!b||(cross.checked&&!isCross))continue;
+     if(!a||!b||fullPreview&&edge.localOnly&&!projection.local||(cross.checked&&!isCross))continue;
      const emphasize=hotEdge?.id===edge.id||sequence.checked&&isSequence(edge);
      const highlighted=stepMap&&(edge.a===(stepHover??previewGroup)||edge.b===(stepHover??previewGroup));
      if(stepMap&&!intersectsFrame(a,b,frame))continue;
@@ -910,7 +937,7 @@ export async function mountNetworkV4(scope){
    const stepPreview=stepsOverview()&&previewReady()?
      stepPreviewKey??nearStepGroup(stepPreviewAnchor??{x:frame.width/2,y:frame.height/2}):null;
    return {mode,focus:focusId,level,camera:{...camera},viewport:{...frame},layoutVersion:frameLayoutVersion(),
-     packageSubtopicId,packageThemeId,groupKey,stepGroupKey,stepPreview,wholeBranch,...(pilotGroupKey?{pilotGroupKey,pilotPage}:{})};
+     packageSubtopicId,packageThemeId,groupKey,stepGroupKey,stepPreview,wholeBranch,...(pilotGroupKey?{pilotGroupKey,pilotPage}:fullPreview&&activePilotBranch()?{pilotPage}:{})};
  }
 
  function initialFit(){
@@ -968,32 +995,118 @@ export async function mountNetworkV4(scope){
    cancelAnimationFrame(raf);raf=0;paintSvg();
  }
  function clearEdge(){hotEdge=null;edgeNote.hidden=true;edgeNote.replaceChildren();}
- function showEdge(edge,{keyboard=false}={}){
+ function edgeKindLabel(edge){
+   return edge.fullType==='also-at'?['Weiterer Zugang zum selben Lernziel','同一学习目标的另一入口']:
+     edge.fullType==='optional'?['Freiwilliges Beispiel','可选示例']:
+     edge.fullType==='recommendation'?['Passende freiwillige Übung','相关的可选练习']:
+     edge.fullType==='transfer'?['Anwendung in einer anderen Situation','在不同情境中应用']:
+     edge.kind===SHARED_CONTEXT||edge.fullType==='shared'?['Gemeinsame Lerninhalte','共同学习内容']:
+     isSequence(edge)?['Lernreihenfolge','学习顺序']:isCrossEdge(edge)?['Querverbindung','跨主题关联']:['Verbindung','关联'];
+ }
+ function addEdgeExamples(parent,edge,excludeId){
+   if(!fullPreview||!Array.isArray(edge.evidenceIds)||!allowed())return;
+   const matches=[...new Set(edge.evidenceIds)].filter(id=>id!==excludeId).map(id=>index.get(id)).filter(n=>permit(n)&&hrefFor(n));
+   if(!matches.length)return;
+   const examples=add(parent,'div');examples.dataset.fullEdgeExamples='';
+   for(const n of matches.slice(0,2))makeLink(add(examples,'p'),n,['Beispiel öffnen: '+title(n)[0],'打开示例：'+title(n)[1]]);
+   if(matches.length>2){
+     const more=add(examples,'details');
+     dual(more,'summary',['Weitere geprüfte Beispiele ('+(matches.length-2)+')','其他已核验示例（'+(matches.length-2)+'）']);
+     for(const n of matches.slice(2))makeLink(add(more,'p'),n,title(n));
+   }
+ }
+ function renderFullEdge(parent,e){
+   const a=index.get(e.a),b=index.get(e.b);
+   if(!displayed(e,a,b))return;
+   dual(parent,'small',edgeKindLabel(e));
+   const nodes=add(parent,'div',null,'v4-search-entrances');
+   const reverse=['b-to-a','reverse'].includes(e.direction),from=reverse?b:a,to=reverse?a:b;
+   button(nodes,title(from),()=>focusNode(from.id));
+   const directed=['forward','reverse','a-to-b','b-to-a'].includes(e.direction);
+   const both=['both','bidirectional','runtime-offers-both-directions','bidirectional-navigation-not-prerequisite'].includes(e.direction);
+   nodes.append(document.createTextNode(directed?' → ':both?' ↔ ':' · '));
+   button(nodes,title(to),()=>focusNode(to.id));
+   if(e.reason?.some(Boolean))dual(parent,'p',e.reason);
+   // Same-goal aliases are alternate access points, not a recommendation
+   // to repeat the same grading operation or a newly invented sequence.
+   const action=index.get(fullLessonActionId(e));
+   const actionCopy=e.fullType==='also-at'?['Weiteren Zugang öffnen','打开另一入口']:
+     e.fullType==='optional'?['Freiwilliges Beispiel öffnen','打开可选示例']:['Lernziel öffnen','打开学习目标'];
+   const launched=hrefFor(action)?makeLink(add(parent,'p'),action,actionCopy):null;
+   addEdgeExamples(parent,e,launched?action.id:null);
+ }
+ function focusEdgePicker(){
+   const section=detail.querySelector('[data-v4-edge-picker]');
+   if(!section||section.hidden){cross.focus({preventScroll:true});return;}
+   section.open=true;
+   const target=section.querySelector('[data-v4-edge-empty]:not([hidden]) button')??section.querySelector('[data-v4-edge-select]');
+   target?.focus();
+ }
+ let edgeFocusEpoch=0;
+ if(fullPreview)document.addEventListener('focusout',()=>{++edgeFocusEpoch;},true);
+ function showEdge(edge,{keyboard=false,moveFocus=keyboard}={}){
+   if(!allowed())return;
+   if(fullPreview){
+     // A cold overview knows endpoints but not all approved example routes.
+     // withData owns the frame token: navigating away or entering an exam
+     // while the catalogue is loading invalidates this explanation request.
+     if(!catalog||!relations){
+       // Keep the keyboard return control, but move focus only if the
+       // learner has not left the initiating control during hydration.
+       const anchor=document.activeElement,epoch=edgeFocusEpoch;
+       clearEdge();
+       void withData(true,()=>showEdge(edge,{keyboard,moveFocus:moveFocus&&
+         anchor?.isConnected&&document.activeElement===anchor&&edgeFocusEpoch===epoch}));
+       return;
+     }
+     edge=refreshFullEdge(edge,index,{...opts,local:projection?.local===true});
+     if(!edge){clearEdge();if(moveFocus)focusEdgePicker();return;}
+   }
    if(cross.checked&&!isCrossEdge(edge))return;
    const a=index?.get(edge.a),b=index?.get(edge.b);
    if(edge.originals){
-     const evidence=edge.originals.filter(e=>displayed(e,index.get(e.a),index.get(e.b)));
+     const evidence=edge.originals.filter(e=>(!fullPreview||!cross.checked||isCrossEdge(e))&&displayed(e,index.get(e.a),index.get(e.b)));
      if(!evidence.length)return;
      hotEdge=edge;edgeNote.hidden=false;edgeNote.replaceChildren();
      const heading=dual(edgeNote,'h3',[evidence.length+' gebündelte Verbindungen',evidence.length+' 条合并显示的关联']);
      const ul=add(edgeNote,'ul');
-     for(const e of evidence){
+     if(fullPreview){
+       const ordered=[...evidence].sort((a,b)=>Number(Boolean(b.fullType))-Number(Boolean(a.fullType))||
+         Number(Boolean(b.reason?.length))-Number(Boolean(a.reason?.length))||a.id.localeCompare(b.id));
+       for(const e of ordered.slice(0,2))renderFullEdge(add(ul,'li'),e);
+       if(ordered.length>2){
+         const more=add(edgeNote,'details');dual(more,'summary',
+           ['Weitere Verbindungen ('+(ordered.length-2)+')','其他关联（'+(ordered.length-2)+'）']);
+         const rest=add(more,'ul');
+         for(const e of ordered.slice(2))renderFullEdge(add(rest,'li'),e);
+       }
+     }else for(const e of evidence){
        const li=add(ul,'li');li.dataset.stepSourceEdge=e.id;li.dataset.stepSourceDirection=e.direction??'';
        button(li,title(index.get(e.a)),()=>focusNode(e.a));
        li.append(document.createTextNode(isSequence(e)?' → ':' · '));
        button(li,title(index.get(e.b)),()=>focusNode(e.b));
        if(e.reason?.some(Boolean))dual(li,'small',e.reason);
      }
-     if(keyboard){heading.tabIndex=-1;heading.focus();}
+     if(keyboard){
+       if(fullPreview)button(edgeNote,['Zur Verbindungsauswahl','返回关联选择'],focusEdgePicker);
+     }
+     if(moveFocus){
+       heading.tabIndex=-1;heading.focus();
+     }
      paint();return;
    }
    if(!displayed(edge,a,b))return;
    hotEdge=edge;edgeNote.hidden=false;edgeNote.replaceChildren();
-   const heading=dual(edgeNote,'h3',edge.kind===SHARED_CONTEXT?['Gemeinsame Lerninhalte','共同学习内容']:['Verbindung','关联']);
-   if(Array.isArray(edge.reason))dual(edgeNote,'p',edge.reason);
-   for(const n of [a,b])button(edgeNote,title(n),()=>focusNode(n.id));
+   const heading=dual(edgeNote,'h3',fullPreview?edgeKindLabel(edge):edge.kind===SHARED_CONTEXT?['Gemeinsame Lerninhalte','共同学习内容']:['Verbindung','关联']);
+   if(fullPreview)renderFullEdge(edgeNote,edge);
+   else{
+     if(Array.isArray(edge.reason))dual(edgeNote,'p',edge.reason);
+     for(const n of [a,b])button(edgeNote,title(n),()=>focusNode(n.id));
+   }
    if(keyboard){
-     button(edgeNote,['Zur Verbindungsauswahl','返回关联选择'],()=>{const section=detail.querySelector('[data-v4-edge-picker]');if(section){section.open=true;section.querySelector('[data-v4-edge-select]')?.focus();}});
+     button(edgeNote,['Zur Verbindungsauswahl','返回关联选择'],fullPreview?focusEdgePicker:()=>{const section=detail.querySelector('[data-v4-edge-picker]');if(section){section.open=true;section.querySelector('[data-v4-edge-select]')?.focus();}});
+   }
+   if(moveFocus){
      heading.tabIndex=-1;heading.focus();
    }
    paint();
@@ -1003,11 +1116,13 @@ export async function mountNetworkV4(scope){
  function fillEdgePicker(section){
    const select=section.querySelector('[data-v4-edge-select]'),open=section.querySelector('[data-v4-edge-open]');
    const old=select.value;select.replaceChildren();
-   const rows=(projection?.stepEvidence??projection?.edges??[]).filter(e=>(!cross.checked||isCrossEdge(e))&&displayed(e,index?.get(e.a),index?.get(e.b)));
+   const eligible=(projection?.stepEvidence??projection?.edges??[]).filter(e=>
+     (!fullPreview||!e.localOnly||projection.local)&&displayed(e,index?.get(e.a),index?.get(e.b)));
+   const rows=cross.checked?eligible.filter(isCrossEdge):eligible;
    const prompt=add(select,'option','Verbindung wählen · 选择关联');prompt.value='';
    const labels=rows.map(e=>{
      const from=title(index.get(e.a)),to=title(index.get(e.b));
-     const kind=e.kind===SHARED_CONTEXT?'Gemeinsame Lerninhalte · 共同学习内容':isSequence(e)?'Lernreihenfolge · 学习顺序':isCrossEdge(e)?'Querverbindung · 跨主题关联':'Verbindung · 关联';
+     const kind=fullPreview?edgeKindLabel(e).join(' · '):e.kind===SHARED_CONTEXT?'Gemeinsame Lerninhalte · 共同学习内容':isSequence(e)?'Lernreihenfolge · 学习顺序':isCrossEdge(e)?'Querverbindung · 跨主题关联':'Verbindung · 关联';
      return from[0]+' — '+to[0]+' · '+from[1]+' — '+to[1]+' · '+kind;
    });
    const totals=new Map(),seen=new Map();
@@ -1019,7 +1134,12 @@ export async function mountNetworkV4(scope){
    }
    if(rows.some(e=>e.id===old))select.value=old;
    open.disabled=!select.value;
-   section.hidden=!rows.length;
+   const empty=fullPreview&&cross.checked&&eligible.length>0&&!rows.length;
+   if(fullPreview){
+     section.querySelector('[data-v4-edge-empty]').hidden=!empty;
+     select.closest('label').hidden=open.hidden=empty;
+   }
+   section.hidden=!rows.length&&!empty;
  }
  function addEdgePicker(){
    const section=add(detail,'details');section.dataset.v4EdgePicker='';
@@ -1028,9 +1148,17 @@ export async function mountNetworkV4(scope){
    const select=add(label,'select');select.dataset.v4EdgeSelect='';
    const open=button(section,['Verbindung erklären','解释关联'],()=>{
      const edge=(projection?.stepEvidence??projection?.edges)?.find(e=>e.id===select.value);
-     if(edge)showEdge(edge,{keyboard:true});
+     if(edge&&(!fullPreview||!edge.localOnly||projection.local))showEdge(edge,{keyboard:true});
    },{'data-v4-edge-open':''});
    select.addEventListener('change',()=>{open.disabled=!select.value;});
+   if(fullPreview){
+     const empty=add(section,'div');empty.dataset.v4EdgeEmpty='';
+     dual(empty,'p',['In dieser Ansicht gibt es keine Querverbindungen.','此视图没有跨主题关联。']).role='status';
+     button(empty,['Alle Verbindungen zeigen','显示所有关联'],()=>{
+       if(!allowed())return;
+       cross.checked=false;refreshCrossFilter();focusEdgePicker();
+     });
+   }
    fillEdgePicker(section);
  }
  function buildOptions(){
@@ -1066,7 +1194,7 @@ export async function mountNetworkV4(scope){
    if(!hasRoot)addCrumb(['A1'],'root',()=>{reset();focusPaintedNode();});
    stack.forEach((f,i)=>{
      const n=index.get(f.focus);if(!permit(n))return;
-     const branch=f.pilotGroupKey&&semanticPilot()?.branches.get(f.stepGroupKey===readingPilot?'lesen':'treffen');
+     const branch=f.pilotGroupKey&&pilotBranchFor(f.mode,f.focus,f.stepGroupKey);
      const group=branch?.byKey.get(f.pilotGroupKey)?.group??(f.stepGroupKey?stepGroups()?.byGroup.get(f.stepGroupKey):
        f.groupKey?packageGroups(f.focus,contextualPackage(f.focus,f.packageSubtopicId))?.groups.find(g=>g.key===f.groupKey):null);
      addCrumb(title(group??n),i,()=>{
@@ -1110,7 +1238,7 @@ export async function mountNetworkV4(scope){
      currentList=add(list,'ul');currentList.className='v2-pilot-list';
    }else dualText(list.querySelector('h3'),caption);
    let pagination=list.querySelector('[data-pilot-list-pages]');
-   if(v?.group&&v.pages>1){
+   if((fullPreview||v?.group)&&v?.pages>1){
      if(!pagination){
        pagination=add(list,'div');pagination.dataset.pilotListPages='';
        const summary=dual(pagination,'p',['','']);summary.dataset.pilotListPage='';summary.tabIndex=-1;
@@ -1200,17 +1328,25 @@ export async function mountNetworkV4(scope){
    const heading=dual(detail,'h2',title(projection.pilotView?.group??projection.stepGroup??projection.activeGroup??n));heading.tabIndex=-1;
    if(projection.pilotView){
      const v=projection.pilotView;
-     if(!v.group){
+     if(v.grouped){
        const row=add(detail,'div',null,'v4-search-entrances');
-       for(const g of v.groups)button(row,title(g),()=>focusNode(g.id,{keyboard:true}),{'data-pilot-pick-group':g.key});
-     }else{
+       for(const g of v.rows)button(row,title(g),()=>focusNode(g.id,{keyboard:true}),{'data-pilot-pick-group':g.key});
+     }
+     if(fullPreview&&!v.allRows.length)dual(detail,'p',['Kein bestätigtes Lernziel in diesem Abschnitt.','此部分没有已核验的学习目标。']);
+     if(fullPreview&&!v.group&&!v.grouped&&v.rows.length){
+       // Direct action, especially when there is a single real target.
+       const links=add(detail,'div',null,'v4-search-entrances');links.dataset.fullDirectTargets='';
+       for(const item of v.rows)makeLink(links,item,visibleTitle(item));
+     }
+     if(v.group||fullPreview&&v.pages>1){
        const pages=add(detail,'nav',null,'v4-search-entrances');
-       pages.setAttribute('aria-label','Pilotabschnitte · 试学部分');
-       const pageStatus=dual(pages,'p',[`Abschnitt ${v.page+1} von ${v.pages} · ${v.allRows.length} Übungen`,`第 ${v.page+1} 部分，共 ${v.pages} 部分 · ${v.allRows.length} 项练习`]);
+       pages.setAttribute('aria-label',fullPreview?'Abschnitte dieser Ansicht · 此视图的各部分':'Pilotabschnitte · 试学部分');
+       const unit=v.grouped?['Gruppen','个分组']:['Übungen','项练习'];
+       const pageStatus=dual(pages,'p',[`Abschnitt ${v.page+1} von ${v.pages} · ${v.allRows.length} ${unit[0]}`,`第 ${v.page+1} 部分，共 ${v.pages} 部分 · ${v.allRows.length} ${unit[1]}`]);
        pageStatus.dataset.pilotPageStatus='';pageStatus.tabIndex=-1;
        button(pages,['Vorheriger Abschnitt','上一部分'],()=>setPilotPage(v.page-1),{'data-pilot-page-prev':''}).disabled=v.page===0;
        button(pages,['Nächster Abschnitt','下一部分'],()=>setPilotPage(v.page+1),{'data-pilot-page-next':''}).disabled=v.page+1>=v.pages;
-       button(pages,['Zu den Gruppen','返回分组'],()=>{
+       if(v.group)button(pages,['Zu den Gruppen','返回分组'],()=>{
          const parent=stack.map(f=>f.focus===focusId&&f.stepGroupKey===stepGroupKey&&!f.pilotGroupKey).lastIndexOf(true);
          if(parent>=0){nextFrame();restore({frame:stack[parent],history:stack.slice(0,parent),list:listOpen});}
          else{pilotGroupKey=null;pilotPage=0;update({reset:true});save();}
@@ -1218,7 +1354,10 @@ export async function mountNetworkV4(scope){
        },{'data-pilot-group-parent':''});
        // Keep original whole-package access alongside the scoped exercise
        // choices. Showing it does not discard this group's saved page.
-       const sources=new Map(v.rows.flatMap(row=>row.pilotSource?[[row.pilotSource.id,row.pilotSource]]:[]));
+     }
+     if(v.group||fullPreview){
+       const sources=new Map([...(fullPreview&&!v.group?v.packages:[]).map(src=>[src.id,src]),
+         ...v.rows.flatMap(row=>row.pilotSource?[[row.pilotSource.id,row.pilotSource]]:[])]);
        if(sources.size){
          const original=add(detail,'details');original.dataset.pilotPackageLinks='';
          dual(original,'summary',['Originale Themenpakete','原主题包']);
@@ -1433,7 +1572,8 @@ export async function mountNetworkV4(scope){
    groupKey=groups?.groups.find(g=>g.key===v.groupKey)?.key??null;
    const branch=activePilotBranch();
    pilotGroupKey=branch?.byKey.has(v?.pilotGroupKey)?v.pilotGroupKey:null;
-   pilotPage=pilotGroupKey?semanticModule.semanticPilotPage(branch,pilotGroupKey,v?.pilotPage).page:0;
+   pilotPage=branch&&(pilotGroupKey||fullPreview&&!v?.pilotGroupKey)?
+     semanticModule.semanticPilotPage(branch,pilotGroupKey,v?.pilotPage).page:0;
    const staleGroup=Boolean(v?.groupKey&&!groupKey||v?.stepGroupKey&&!stepGroupKey||v?.pilotGroupKey&&!pilotGroupKey);
    wholeBranch=!staleGroup&&v?.wholeBranch===true;
    stack=history.filter(f=>f.mode===mode);
@@ -1750,7 +1890,11 @@ export async function mountNetworkV4(scope){
  picker.addEventListener('change',()=>{if(allowed()&&picker.value)void focusNode(picker.value,{keyboard:true,fromGraph:true});});
  function refreshCrossFilter(){
    if(!allowed())return;
-   if(cross.checked&&hotEdge&&!isCrossEdge(hotEdge)){const focused=edgeNote.contains(document.activeElement);clearEdge();if(focused)cross.focus({preventScroll:true});}
+   if(hotEdge){
+     const focused=edgeNote.contains(document.activeElement);
+     if(cross.checked&&!isCrossEdge(hotEdge)){clearEdge();if(focused)cross.focus({preventScroll:true});}
+     else if(fullPreview&&hotEdge.originals)showEdge(hotEdge,{keyboard:focused});
+   }
    const section=detail.querySelector('[data-v4-edge-picker]');if(section)fillEdgePicker(section);paint();save();
  }
  cross.addEventListener('change',refreshCrossFilter);
@@ -1763,6 +1907,7 @@ export async function mountNetworkV4(scope){
      if(id)void focusNode(id,{keyboard:true,reveal:true});
    });
  });
+ let capabilitySearchModule=null;
  async function search({pageFrom=null,saveState=true,viewTicket=null}={}){
    if(!allowed())return;
    const token=++searchToken,q=query.value.trim();results.replaceChildren();searchStatus.replaceChildren();
@@ -1770,12 +1915,22 @@ export async function mountNetworkV4(scope){
    dual(searchStatus,'span',['Suche läuft …','正在搜索…']);
    try{
      if(!await requireData(true)||token!==searchToken||viewTicket!==null&&viewTicket!==uiTicket||!allowed())return;
-     const pilotLabels=semanticPilot()?.labels;
+     const semantic=semanticPilot(),pilotLabels=semantic?.labels;
      const rows=index.search(q,{...opts,mode,limit:queryLimit+1,pilotLabels}).filter(permit);
-     searchStatus.replaceChildren();dual(searchStatus,'span',rows.length?['Treffer','搜索结果']:['Keine Treffer','未找到结果']);
+     let capabilities=0;
+     if(fullPreview){
+       const module=await (capabilitySearchModule??=import('./skill-network-capabilities-ui.js').catch(()=>null));
+       if(token!==searchToken||viewTicket!==null&&viewTicket!==uiTicket||!allowed())return;
+       capabilities=module?.appendCapabilitySearchResults?.(results,q)??0;
+     }
+     searchStatus.replaceChildren();dual(searchStatus,'span',rows.length||capabilities?['Treffer','搜索结果']:['Keine Treffer','未找到结果']);
      for(const n of rows.slice(0,queryLimit)){
        const li=add(results,'li');li.dataset.v4SearchRow=n.id;
-       const annotation=pilotLabels?.get(n.id);
+       const matches=fullPreview?(semantic?.locations?.get(n.id)??[]).filter(item=>{
+         const branch=semantic.branches.get(item.pilotKey);
+         return (branch?.mode??(item.pilotKey==='lesen'?'steps':'themes'))===mode&&permit(branch?.parent);
+       }):[];
+       const annotation=fullPreview?matches.find(item=>item.pilotKey===activePilotBranch()?.key)??matches[0]:pilotLabels?.get(n.id);
        const show=button(li,n.searchTitle??visibleTitle(annotation??n),async()=>{
          searchSelection=n.id;focusOrigin='search';
          if(await showPilotResult(annotation))return;
@@ -1784,6 +1939,16 @@ export async function mountNetworkV4(scope){
        show.title='Im Netz zeigen · 在网络图中显示';
        if(annotation?.pilotTitleDetails&&!annotation.pilotMapTitle)dual(li,'small',annotation.pilotTitleDetails,'pilot-source-context');
        if(n.searchEntrances||n.id==='verb:abfahren')dual(show,'small',['Im Netz zeigen','在网络图中显示']);
+       if(fullPreview&&matches.length>1&&!n.searchEntrances){
+         const other=add(li,'details');dual(other,'summary',['Weitere Unterthemen anzeigen','显示其他子主题']);
+         for(const context of matches.filter(item=>item!==annotation)){
+           const branch=semantic.branches.get(context.pilotKey);
+           if(!permit(branch?.parent))continue;
+           button(other,title(branch.parent),async()=>{
+             searchSelection=n.id;focusOrigin='search';await showPilotResult(context);
+           },{'data-v2-search-branch':branch.parent.id});
+         }
+       }
        if(n.searchEntrances){
          dual(li,'small',title(n),'v4-search-question');
          const paths=add(li,'div',null,'v4-search-entrances');
@@ -1813,9 +1978,25 @@ export async function mountNetworkV4(scope){
    if(!allowed())return;
    ++uiTicket;queryLimit=40;searchSelection=null;focusOrigin='search';void search();
  };
- form.addEventListener('submit',e=>{e.preventDefault();initiateSearch();});
- query.addEventListener('input',e=>{if(!e.isComposing)initiateSearch();});
- query.addEventListener('compositionend',initiateSearch);
+ let composing=false,ignoreComposedInput=null;
+ form.addEventListener('submit',e=>{e.preventDefault();if(!composing)initiateSearch();});
+ query.addEventListener('compositionstart',()=>{
+   if(!fullPreview||!allowed())return;
+   composing=true;ignoreComposedInput=null;++searchToken;++uiTicket;
+   results.replaceChildren();searchStatus.replaceChildren();
+ });
+ query.addEventListener('input',e=>{
+   if(e.isComposing||composing)return;
+   if(ignoreComposedInput!==null){
+     const same=query.value===ignoreComposedInput;ignoreComposedInput=null;
+     if(same)return;
+   }
+   initiateSearch();
+ });
+ query.addEventListener('compositionend',()=>{
+   if(fullPreview){composing=false;ignoreComposedInput=query.value;}
+   initiateSearch();
+ });
  const directory=$('verb-map-shortcuts'), verbRows=directory.querySelector('.verb-map-groups'), verbStatus=directory.querySelector('.verb-map-status');
  let verbsLoading=false,verbsReady=false;
  async function populateVerbDirectory(){

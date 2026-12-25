@@ -3,12 +3,12 @@ import {readJSON} from './assets.js';
 import {canDisplayNetwork,canDisplayNetworkTarget} from './exam-network-policy.js';
 import {watchExamState} from './exam-attempts.js';
 import {capabilityById, capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js';
-import {createLearningProgress, learningResult} from './learning-progress-v2.js';
+import {createLearningProgress, learningResult, tracksSequenceActions} from './learning-progress-v2.js';
 import {validateCatalogue} from './model.js';
 import {searchAlias} from './skill-network-search.js';
 import {createNetwork} from './skill-network-model.js';
 import {statusLabel} from './skill-network-progress.js';
-import {capabilityHref, capabilityConclusionVariants, capabilityTarget, sequenceNextStep, sequenceTaskHref} from './learning-sequence-navigation.js';
+import {capabilityHref, capabilityConclusionVariants, capabilityTarget, carryFullSequencePreview, isFullSequencePreview, matchesAbilitySequence, sequenceNextStep, sequenceTaskHref} from './learning-sequence-navigation.js';
 import {topicHref, topicIdsForCapability, topicLinksInto} from './learning-topic-navigation.js';
 
 export {capabilityBacklinks, capabilityConclusionVariants, capabilityTarget} from './learning-sequence-navigation.js';
@@ -80,6 +80,22 @@ function link(parent, copy, href, className) {
   return element;
 }
 
+// V4 keeps capabilities out of the course-entry index. These fixed hashes
+// open the same accessible detail as the original capability directory.
+export function appendCapabilitySearchResults(parent, query) {
+  if (!isFullSequencePreview() || !canDisplayNetwork()) return 0;
+  const items = findCapabilities(query, learningCapabilities.length).items
+    .filter(item => canDisplayNetworkTarget(item.href));
+  if (!items.length) return 0;
+  const group = add(parent, 'li', null, 'network-search-capabilities');
+  add(group, 'strong', ['Fähigkeiten', '学习技能']);
+  const list = add(group, 'ul');
+  for (const item of items) {
+    link(add(list, 'li'), item.title, item.href);
+  }
+  return items.length;
+}
+
 function button(parent, copy, run) {
   const element = add(parent, 'button', copy);
   element.type = 'button';
@@ -136,7 +152,7 @@ function mountCapabilities(shell) {
     }
   }
 
-  function targetActions(parent, step, sequenceId) {
+  function targetActions(parent, step, sequenceId, tracked = false) {
     const actions = add(parent, 'div', null, 'capability-actions');
     const showTarget = href => {
       if (!actions.isConnected || !canDisplayNetworkTarget(step.targetId)) return;
@@ -146,7 +162,7 @@ function mountCapabilities(shell) {
         return;
       }
       const scope=document.querySelector('#graph')?.dataset.networkV4;
-      const marked=markNetworkDeparture(sequenceTaskHref(href, sequenceId),location.href,scope);
+      const marked=carryFullSequencePreview(markNetworkDeparture(sequenceTaskHref(href, sequenceId, {full:tracked}),location.href,scope));
       link(actions, modeLabels.get(step.mode) ?? ['Übung öffnen', '打开练习'], marked, 'open-step');
       button(actions, ['Im Netz zentrieren', '在网络中居中显示'], () => {
         document.dispatchEvent(new CustomEvent('lernnetz:focus-target', {detail: step.targetId}));
@@ -175,7 +191,7 @@ function mountCapabilities(shell) {
     tryLoad();
   }
 
-  function stepCard(parent, step, index, sequenceId) {
+  function stepCard(parent, step, index, sequenceId, tracked) {
     const entry = add(parent, 'li', null, 'capability-step');
     entry.dataset.targetId = step.targetId;
     add(entry, 'h4', stepLabels[index]);
@@ -183,19 +199,23 @@ function mountCapabilities(shell) {
     add(entry, 'p', step.reason);
     const progressLabel = add(entry, 'p', null, 'capability-progress');
     progressLabel.dataset.progressTarget = step.targetId;
-    targetActions(entry, step, sequenceId);
+    targetActions(entry, step, sequenceId, tracked);
   }
 
   function begin(ability) {
     const ids = ability.steps.map(step => step.targetId);
-    remember(progress.startSequence(ability.id, ids));
+    const snapshot = progress.snapshot();
+    const trackActions = isFullSequencePreview() || tracksSequenceActions(snapshot, savedSequence(snapshot, ability.id));
+    const outcome = progress.startSequence(ability.id, ids, {trackActions});
+    remember(outcome);
+    if (trackActions && !outcome.ok) return;
     const route = capabilityHref(ability.id, 'folge');
     if (location.hash === route) render({focus: true});
     else location.hash = route;
   }
 
   const savedSequence = (snapshot, id) => (snapshot.sequences ?? [snapshot.activeSequence])
-    .find(sequence => sequence?.skillId === id);
+    .find(sequence => sequence?.skillId === id && (!isFullSequencePreview() || matchesAbilitySequence(sequence)));
 
   function relatedTopics(article, id) {
     const ids = topicIdsForCapability(id);
@@ -269,7 +289,7 @@ function mountCapabilities(shell) {
     const route = parseCapabilityHash(location.hash);
     const ability = route?.phase === 'folge' && capabilityById.get(route.id);
     const sequence = ability && savedSequence(snapshot, ability.id);
-    const next = sequence && sequenceNextStep(snapshot, sequence);
+    const next = sequence && sequenceNextStep(snapshot, sequence, {full:isFullSequencePreview()});
     for (const label of labels) {
       const target = label.dataset.progressTarget;
       const result = learningResult(snapshot, target);
@@ -295,8 +315,16 @@ function mountCapabilities(shell) {
     heading.tabIndex = -1;
     const snapshot = progress.snapshot();
     const active = savedSequence(snapshot, ability.id);
+    const tracked = tracksSequenceActions(snapshot, active);
     if (phase === 'abschluss') {
-      if (active && !sequenceNextStep(snapshot, active)) remember(progress.finishSequence(ability.id));
+      const full = isFullSequencePreview() || tracked;
+      const unfinished = active && sequenceNextStep(snapshot, active, {full});
+      if (unfinished && full) {
+        add(article, 'p', ['Diese Übungsfolge ist noch nicht abgeschlossen.', '这个练习序列尚未完成。']);
+        link(article, ['Zur offenen Übungsfolge', '返回未完成的练习序列'], capabilityHref(ability.id, 'folge'), 'open-step');
+        return heading;
+      }
+      if (active && !unfinished) remember(progress.finishSequence(ability.id));
       conclusion(article, ability);
       return heading;
     }
@@ -305,9 +333,11 @@ function mountCapabilities(shell) {
     if (ability.languageHelp) add(article, 'p', ability.languageHelp, 'capability-transfer-hint');
     const sequence = add(article, 'div', null, 'capability-toolbar');
     if (phase === 'folge' && active) {
-      button(sequence, ['Übungsfolge jetzt beenden', '现在结束练习序列'], () => {
-        remember(progress.finishSequence(ability.id));
-        location.hash = capabilityHref(ability.id, 'abschluss');
+      const full = isFullSequencePreview() || tracked;
+      button(sequence, full ? ['Übungsfolge verlassen', '退出练习序列'] : ['Übungsfolge jetzt beenden', '现在结束练习序列'], () => {
+        const outcome = progress.finishSequence(ability.id);
+        remember(outcome);
+        if (!full || outcome.ok) location.hash = capabilityHref(ability.id, full ? undefined : 'abschluss');
       });
     } else {
       if (active) {
@@ -334,7 +364,7 @@ function mountCapabilities(shell) {
     const steps = add(panel, 'ol', null, 'capability-steps');
     steps.setAttribute('role', 'list');
     const sequenceId = phase === 'folge' && active ? ability.id : null;
-    ability.steps.forEach((step, index) => stepCard(steps, step, index, sequenceId));
+    ability.steps.forEach((step, index) => stepCard(steps, step, index, sequenceId, tracked));
     if (ability.transferHint) add(article, 'p', ability.transferHint, 'capability-transfer-hint');
     relatedTopics(article, ability.id);
 

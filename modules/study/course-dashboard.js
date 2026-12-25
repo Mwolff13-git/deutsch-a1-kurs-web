@@ -69,7 +69,7 @@ export function courseStartActions({overview,snapshot,catalogue}){
   const recommendation=hasHistory||snapshot?.entrySuggestion||snapshot?.preferredSkill?courseResumeTarget(snapshot,catalogue):null;
   const resume=hasHistory||recommendation?.kind==='entry'||(snapshot?.preferredSkill&&recommendation?.kind==='skill')?recommendation:null;
   const latest=overview?.latest;
-  const sequenceId=resume?.kind==='sequence'&&resume.href.match(/^\.\/\?folge=([^#]+)#/)?.[1];
+  const sequenceId=resume?.kind==='sequence'&&resume.href.match(/^\.\/\?folge=([a-z0-9-]+)(?:&netz-gruppen=v2-voll)?#/i)?.[1];
   const active=sequenceId&&sequenceForTask(snapshot,resume.taskId,sequenceId)?resume:null;
   const same=active&&latest&&(active.href.split('#')[1]===latest.href.split('#')[1]||
     canonicalTaskId(active.taskId)===canonicalTaskId(latest.key));

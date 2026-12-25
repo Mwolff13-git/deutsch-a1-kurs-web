@@ -3,7 +3,8 @@
 const originParam='netz-ursprung';
 const groupParam='netz-gruppen',gestureParam='netz-gesten';
 function copyComparison(from,to,scope){
- if(from.searchParams.get(groupParam)==='v2')to.searchParams.set(groupParam,'v2');
+ const group=from.searchParams.get(groupParam);
+ if(['v2','v2-voll'].includes(group))to.searchParams.set(groupParam,group);
  const gesture=from.searchParams.get(gestureParam);
  if(['a','b'].includes(gesture))to.searchParams.set(gestureParam,gesture);
 }

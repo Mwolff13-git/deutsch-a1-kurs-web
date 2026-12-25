@@ -1,6 +1,7 @@
 import {idOK} from './model.js';
 import {skillPaths} from './skill-tree-data.js';
 import {pilotSteps} from './rail-pilot-data.js';
+import {sequenceResultRules} from './learning-sequence-result-rules.js';
 
 const schema = 2;
 const namespace = 'a1-kurs-lernstand-v2:';
@@ -94,6 +95,12 @@ function token() {
 }
 
 const validToken = value => typeof value === 'string' && /^[a-z0-9-]{1,100}$/.test(value);
+const evidencePrefix = 'seq-evidence:';
+// Shared by the source modules and their cache-busted imports without
+// adding metadata to the exported or persisted learner record.
+const sequenceEvidence = Symbol.for('a1-kurs-lernstand-v2:sequence-evidence');
+const sidecarKey = ({sequence, order}) =>
+  evidencePrefix + sequence.skillId + ':' + order + ':' + sequence.startedAt;
 function parse(value) {
   try { return JSON.parse(value); } catch { return undefined; }
 }
@@ -104,6 +111,29 @@ function readSequence(value, upper) {
       !validTime(value.startedAt, upper)) return null;
   const ids = value.taskIds.map(canonicalTaskId);
   return !ids.includes(null) && new Set(ids).size === ids.length ? value : null;
+}
+
+function readBaseline(value, taskIds) {
+  if (!hasFields(value, ['taskIds', 'baseline', 'reservation']) || !validToken(value.reservation) ||
+      !Array.isArray(value.taskIds) || value.taskIds.length !== taskIds.length ||
+      value.taskIds.some((id, index) => id !== taskIds[index]) ||
+      !Array.isArray(value.baseline) || value.baseline.length !== taskIds.length ||
+      value.baseline.some(tokens => !Array.isArray(tokens) || !tokens.every(validToken))) return null;
+  return value.baseline;
+}
+
+export const tracksSequenceActions = (snapshot, sequence) =>
+  snapshot?.[sequenceEvidence]?.tracked.has(sequence) ?? false;
+
+export function hasNewSequenceAction(snapshot, sequence, id) {
+  return snapshot?.[sequenceEvidence]?.tracked.get(sequence)?.has(canonicalTaskId(id)) ?? false;
+}
+
+export function hasLocalLearningAction(snapshot, id) {
+  // Plain/synthetic snapshots and historical in-memory consumers have no
+  // source metadata. Their intentionally legacy navigation remains usable.
+  const evidence = snapshot?.[sequenceEvidence];
+  return evidence ? evidence.local.has(canonicalTaskId(id)) : true;
 }
 
 function compareEvidence(a, b) {
@@ -159,6 +189,7 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     const warnings = new Set();
     const upper = now() + futureTolerance;
     const sequences = new Map();
+    const sidecars = new Map();
     const events = new Map();
     const legacy = [];
     let generation;
@@ -217,6 +248,13 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
           }
           if (evidence) events.set(key, evidence);
           else warnings.add('damaged');
+        } else if (suffix.startsWith(evidencePrefix)) {
+          const [skillId, order, startedAt, ...extra] = suffix.slice(evidencePrefix.length).split(':');
+          if (isId(skillId) && !extra.length && /^\d+$/.test(order ?? '') &&
+              Number.isSafeInteger(Number(order)) && Number(order) > 0 &&
+              /^\d+$/.test(startedAt ?? '') && Number.isSafeInteger(Number(startedAt))) {
+            sidecars.set(suffix, {skillId, order: Number(order), raw});
+          }
         } else if (suffix.startsWith('sequence:')) {
           const id = suffix.slice('sequence:'.length);
           if (raw === 'null') {
@@ -248,10 +286,25 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
       const lastPracticed = [...records.values()].filter(record => record.at !== null && success.has(record.result))
         .sort((a, b) => b.at - a.at || compareText(a.taskId, b.taskId))[0] ?? null;
       const sequences = ordered.map(item => item.sequence);
-      return {generation, winners, events, legacy, sequenceOrder: ordered[0]?.order ?? 0, view: {
+      const prefix = namespace + generation + ':event:';
+      const local = new Map([...winners].filter(([, winner]) => winner.priority === 3)
+        .map(([id, winner]) => [id, winner.key.slice(prefix.length)]));
+      const tracked = new Map();
+      for (const saved of ordered) {
+        const companion = sidecars.get(sidecarKey(saved));
+        if (!companion) continue;
+        const taskIds = saved.sequence.taskIds.map(canonicalTaskId);
+        const baseline = readBaseline(parse(companion.raw), taskIds);
+        // Malformed matching evidence is never treated as a legacy start.
+        tracked.set(saved.sequence, new Set(baseline ? taskIds.filter((id, i) =>
+          local.has(id) && !baseline[i].includes(local.get(id))) : []));
+      }
+      const view = {
         records, lastPracticed, sequences, activeSequence: sequences[0] ?? null, preferredSkill, entrySuggestion,
         warnings: [...warnings],
-      }};
+      };
+      Object.defineProperty(view, sequenceEvidence, {value: {local, tracked}});
+      return {generation, winners, events, legacy, sidecars, sequenceOrder: ordered[0]?.order ?? 0, view};
     }
   }
 
@@ -360,13 +413,68 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     return canonicalTaskId(taskId) ? write(read(), 'entry', taskId) : {ok: false, reason: 'input'};
   }
 
-  function startSequence(skillId, taskIds) {
+  function startSequence(skillId, taskIds, {trackActions = false} = {}) {
     const at = now();
     const sequence = readSequence({skillId, taskIds, startedAt: at}, at);
     if (!sequence) return {ok: false, reason: 'input'};
     const state = read();
-    const order = state.sequenceOrder + 1;
-    return write(state, 'sequence:' + skillId, JSON.stringify({sequence, order}));
+    const maxOrder = [...state.sidecars.values()].reduce((order, row) => Math.max(order, row.order), state.sequenceOrder);
+    // Leave distinct room for independent starts racing from the same stored
+    // view, while preserving the legacy reader's ascending integer ordering.
+    const order = maxOrder + (trackActions ? 2 + Math.floor(Math.random() * 0x1000000) : 1);
+    if (!Number.isSafeInteger(order)) return {ok: false, reason: 'storage'};
+    const primary = 'sequence:' + skillId;
+    if (!trackActions) return write(state, primary, JSON.stringify({sequence, order}));
+    const key = sidecarKey({sequence, order});
+    const scope = namespace + state.generation + ':';
+    const prefix = scope + 'event:';
+    const canonicalIds = taskIds.map(canonicalTaskId);
+    const localBefore = new Map(canonicalIds.map(id => [id, []]));
+    // Capture even pre-existing local losers. A staged import can be rolled
+    // back, making an old local result visible again without any new action.
+    for (const evidence of state.events.values()) {
+      for (const item of evidence) {
+        const id = item.record.taskId;
+        if (item.priority === 3 && localBefore.has(id)) {
+          localBefore.get(id).push(item.key.slice(prefix.length));
+        }
+      }
+    }
+    const payload = JSON.stringify({taskIds: canonicalIds,
+      baseline: canonicalIds.map(id => localBefore.get(id)), reservation: token()});
+    const saved = JSON.stringify({sequence, order});
+    try {
+      const previous = storage.getItem(scope + primary);
+      if (storage.getItem(scope + key) !== null) return {ok: false, reason: 'changed'};
+      const reserved = write(state, key, payload);
+      if (!reserved.ok) return reserved;
+      if (storage.getItem(scope + key) !== payload || storage.getItem(scope + primary) !== previous) {
+        if (storage.getItem(scope + key) === payload && storage.getItem(scope + primary) !== saved) {
+          storage.removeItem(scope + key);
+        }
+        return {ok: false, reason: 'changed'};
+      }
+      const result = write(state, primary, saved);
+      if (!result.ok) {
+        if (storage.getItem(scope + key) === payload && storage.getItem(scope + primary) !== saved) {
+          storage.removeItem(scope + key);
+        }
+        return result;
+      }
+      if (storage.getItem(scope + primary) !== saved || storage.getItem(scope + key) !== payload) {
+        return {ok: false, reason: 'changed'};
+      }
+      // Do not clear evidence reserved by a newer concurrent start.
+      try {
+        for (const [staleKey, stale] of state.sidecars) {
+          if (stale.skillId === skillId && stale.order < order && storage.getItem(scope + primary) === saved &&
+              storage.getItem(scope + staleKey) === stale.raw) storage.removeItem(scope + staleKey);
+        }
+      } catch { /* The committed new run is valid even if old cleanup fails. */ }
+      return result;
+    } catch {
+      return {ok: false, reason: 'storage'};
+    }
   }
 
   function finishSequence(skillId) {
@@ -375,7 +483,18 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     if (state.view.warnings.includes('storage')) return {ok: false, reason: 'storage'};
     const id = skillId ?? state.view.activeSequence?.skillId;
     if (!state.view.sequences.some(sequence => sequence.skillId === id)) return {ok: true};
-    return write(state, 'sequence:' + id, 'null');
+    const primary = 'sequence:' + id;
+    const result = write(state, primary, 'null');
+    if (result.ok) {
+      try {
+        const scope = namespace + state.generation + ':';
+        for (const [key, row] of state.sidecars) {
+          if (row.skillId === id && storage.getItem(scope + primary) === 'null' &&
+              storage.getItem(scope + key) === row.raw) storage.removeItem(scope + key);
+        }
+      } catch { /* Completed sequence; old companions are inactive. */ }
+    }
+    return result;
   }
 
   function exportBackup({include = () => true} = {}) {
@@ -475,7 +594,8 @@ const reasons = {
   foundation: ['Beginne mit den Grundlagen.', '从基础内容开始。'],
 };
 
-export function recommendLearningNext({progress, candidates = [], branchNext = [], foundations = [], now = Date.now()}) {
+export function recommendLearningNext({progress, candidates = [], branchNext = [], foundations = [], now = Date.now(),
+    sequenceDone = null}) {
   const byRoute = new Map(candidates.map(task => [task.id, task]));
   const byTask = new Map();
   for (const task of candidates) {
@@ -490,7 +610,10 @@ export function recommendLearningNext({progress, candidates = [], branchNext = [
     for (const id of sequence.taskIds) {
       const task = find(id);
       const previous = get(id);
-      const done = previous?.at != null && previous.at >= sequence.startedAt && previous.result !== 'attempted';
+      const done = sequenceDone ? sequenceDone(progress, sequence, id) : tracksSequenceActions(progress, sequence)
+        ? hasNewSequenceAction(progress, sequence, id) &&
+          previous?.result === sequenceResultRules[canonicalTaskId(id)]
+        : previous?.at != null && previous.at >= sequence.startedAt && previous.result !== 'attempted';
       if (task && !done) return {...suggest(task, 'sequence'), sequenceSkillId: sequence.skillId};
     }
   }
