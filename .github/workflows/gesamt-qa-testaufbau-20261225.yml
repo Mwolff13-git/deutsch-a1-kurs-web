@@ -1,0 +1,32 @@
+name: Gesamtwebseite Nachprüfung Testaufbau
+on:
+  push:
+    branches: ['dot/gesamt-qa-20261225-r2']
+permissions:
+  contents: read
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          export EDGE_PATH=$(command -v google-chrome)
+          export CLOCK_WAV="$RUNNER_TEMP/volle-stunden.wav" CLOCK_MP3="$RUNNER_TEMP/clock-0488.mp3"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/Mwolff13-git/deutsch-a1-web/68b1ea94b10efa9f79dd9395e8a56c3f0a35d63b/medien/uhr/volle-stunden.wav' -o "$CLOCK_WAV"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/Mwolff13-git/deutsch-a1-web/68b1ea94b10efa9f79dd9395e8a56c3f0a35d63b/medien/freie-uhr/clock-0488.mp3' -o "$CLOCK_MP3"
+          node tests/study-browser-clock.mjs .
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          chrome=$(command -v google-chrome)
+          printf '#!/bin/sh\nexec "%s" --disable-popup-blocking "$@"\n' "$chrome" > "$RUNNER_TEMP/chrome-qa"
+          chmod +x "$RUNNER_TEMP/chrome-qa"
+          EDGE_PATH="$RUNNER_TEMP/chrome-qa" node tests/study-browser-qa-b-dashboard.mjs .
