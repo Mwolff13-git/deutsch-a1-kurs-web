@@ -1,0 +1,21 @@
+name: Gesamtprüfung Browser-Harness Wiederholung
+on:
+  push:
+    branches: ['dot/gesamtqa-20261226-retry']
+permissions:
+  contents: read
+jobs:
+  retry:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        script: ['study-browser.test.js','study-browser-qa-b-dashboard.mjs']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: EDGE_PATH=$(command -v google-chrome) node tests/${{ matrix.script }} .
