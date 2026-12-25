@@ -1,0 +1,47 @@
+name: Gesamtwebseite Prüfstand
+on:
+  push:
+    branches: ['dot/gesamt-qa-20261225-r1']
+permissions:
+  contents: read
+jobs:
+  site-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          npm test
+          npm run check
+          npm run check:lernnetz
+          for sha in f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42 4221fee9754cd1fc9f1adc4f0867c22a5cf7f970 6804e2a6a30269c7b501427fda21d37be6d3c6fc; do git cat-file -e "$sha^{commit}" || git fetch --no-tags --depth=1 origin "$sha"; done
+          npm run test:lernnetz
+          node --test tests/network-v2-interaction.test.mjs
+  course-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        area: [course, dashboard, clock, grammar, verbs, settings]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          export EDGE_PATH=$(command -v google-chrome)
+          export CHROMIUM="$EDGE_PATH"
+          case "${{ matrix.area }}" in
+            course) node tests/study-browser.test.js . ;;
+            dashboard) node tests/study-browser-qa-b-dashboard.mjs . ;;
+            clock) node tests/study-browser-clock.mjs . ;;
+            *) npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.58.2
+               export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright"
+               case "${{ matrix.area }}" in
+                 grammar) node tests/study-browser-grammar-expansion.mjs && node tests/study-browser-qa-c.mjs ;;
+                 verbs) node tests/study-browser-verb-levels.mjs && node tests/study-browser-verb-application.mjs ;;
+                 settings) node tests/study-browser-qa-d-verben-settings.mjs ;;
+               esac ;;
+          esac
