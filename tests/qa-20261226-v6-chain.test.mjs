@@ -54,7 +54,7 @@ test('synthetic v6 and v7 exact independent approval fixtures; prior grandparent
 
  assert.equal(testPin({COURSE_QA_REVIEWED_OVERLAY:manifest(6),COURSE_QA_REVIEWED_OVERLAY_SHA256:pin6})(target),true);
  assert.throws(()=>testPin({COURSE_QA_REVIEWED_OVERLAY:manifest(6)})(target),/explicit exact manifest SHA256/);
- assert.throws(()=>testPin({})(target),/V5|unreviewed/,'old default cannot authorize a changed source');
+ assert.throws(()=>testPin({COURSE_QA_REVIEWED_OVERLAY:manifest(5),COURSE_QA_REVIEWED_OVERLAY_SHA256:QA5_APPROVAL_SHA256})(target),/V5|unreviewed/,'old exact V5 pin cannot authorize a changed source');
  // A valid independently hashed manifest with the wrong counts, fields or
  // previous digest cannot replace exact proof.
  const raw6=readFileSync(manifest(6));
