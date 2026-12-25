@@ -1,0 +1,18 @@
+name: Lernnetz Gruppenzoom Nachprüfung
+on:
+  push:
+    branches: ['dot/lernnetz-untergruppen-test2-20261225']
+permissions:
+  contents: read
+jobs:
+  step-field:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          export EDGE_PATH=$(command -v google-chrome)
+          node tests/study-browser-step-field.mjs .
