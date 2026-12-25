@@ -1,0 +1,998 @@
+{
+  "id": "lernweg-tag-27",
+  "title": "Tag 27 · Transfer: Lesen und gezieltes Üben",
+  "zh": "针对性复习：听力和短文",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d27-m05-l04-listen-frage",
+      "type": "card",
+      "prompt": "Welche Antwort passt?",
+      "zh": "哪个回答合适？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个；哪些",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Antwort",
+          "zh": "答案；回答",
+          "ipa": "ˈantvɔɾt",
+          "start": 7
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 15
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/274717d64ad65221a62bfb867ea86ed8350d121a624b1640101414bd4b0ecb52.wav",
+        "slow": "medien/lernen/b6ad0bdc86f581c60c5aebbbf656ff40f49b071ff22992d8889ad6811d2c8e0b.wav"
+      },
+      "ipa": "ˈvɛlçə ˈantvɔɾt ˈpast",
+      "sourceType": "lernweg-karte",
+      "help": "Wähle die passende Aussage.",
+      "helpZh": "选出合适的说法。"
+    },
+    {
+      "id": "d27-m05-l04-listen-wort1",
+      "type": "card",
+      "prompt": "bezahlen",
+      "zh": "付款",
+      "words": [
+        {
+          "text": "bezahlen",
+          "zh": "付款",
+          "ipa": "bəˈtsaːlən",
+          "audio": {
+            "normal": "medien/lernen/9d907ee46cc4dce13d5081137e81c6f41ce041878c1f78daacf7600aa872bc35.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/de8cd115cbe7908cbd671d3a3367d11e73734ff41bcbe6c048485975b13895b8.wav",
+        "slow": "medien/lernen/84864df6c3e1179fe41f7d19a56a99e9901fb9e4b38f285033adab9a9458861d.wav"
+      },
+      "ipa": "bəˈt͡saːlən",
+      "sourceType": "lernweg-karte",
+      "help": "Kann ich hier bezahlen?",
+      "helpZh": "我可以在这里付款吗？"
+    },
+    {
+      "id": "d27-m05-l04-listen-quiz",
+      "type": "listen",
+      "prompt": "An welcher Kasse kann man mit Karte bezahlen?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "An",
+          "zh": "在……处",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "welcher",
+          "zh": "哪一个",
+          "ipa": "ˈvɛlçɐ",
+          "start": 3
+        },
+        {
+          "text": "Kasse",
+          "zh": "收银台",
+          "ipa": "ˈkasə",
+          "start": 11
+        },
+        {
+          "text": "kann",
+          "zh": "可以",
+          "ipa": "kan",
+          "audio": {
+            "normal": "medien/lernen/988cb736417ac5e897fa9b31c063b158426e5a614efd5ee83cef3da9cb771a2d.wav"
+          },
+          "start": 17
+        },
+        {
+          "text": "man",
+          "zh": "人们；这里泛指顾客",
+          "ipa": "man",
+          "audio": {
+            "normal": "medien/lernen/33898f1d81c43116721b80c33d6347159a0d4f4e67c99589b83a83a96a72ede6.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "mit",
+          "zh": "用",
+          "ipa": "mɪt",
+          "audio": {
+            "normal": "medien/lernen/5e5611195c5a376a131728e498a59d2f792c0f3ab8ab361dce7214ce06c37c9a.wav",
+            "slow": "medien/lernen/8e5d64ca31965f5d6754f3bee77a228255d9fd86ed6c8754505d4437eb97e1cd.wav"
+          },
+          "start": 26
+        },
+        {
+          "text": "Karte",
+          "zh": "银行卡",
+          "ipa": "ˈkaʁtə",
+          "audio": {
+            "normal": "medien/lernen/14881146012ae8122f28b5c40c00f5db4ad20a04b5f2310a246adc8f8beb1f81.wav"
+          },
+          "start": 30
+        },
+        {
+          "text": "bezahlen",
+          "zh": "付款",
+          "ipa": "bəˈt͡saːlən",
+          "audio": {
+            "normal": "medien/lernen/de8cd115cbe7908cbd671d3a3367d11e73734ff41bcbe6c048485975b13895b8.wav",
+            "slow": "medien/lernen/84864df6c3e1179fe41f7d19a56a99e9901fb9e4b38f285033adab9a9458861d.wav"
+          },
+          "start": 36
+        }
+      ],
+      "options": [
+        {
+          "text": "An Kasse zwei.",
+          "zh": "在 2 号收银台。",
+          "feedback": {
+            "de": "An Kasse zwei ist heute nur Barzahlung möglich; Kartenzahlung geht dort nicht.",
+            "zh": "二号收银台今天只能付现金，不能刷卡。"
+          }
+        },
+        {
+          "text": "An Kasse eins.",
+          "zh": "在 1 号收银台。"
+        },
+        {
+          "text": "An Kasse drei.",
+          "zh": "在 3 号收银台。",
+          "feedback": {
+            "de": "Kasse drei wird in der Ansage nicht als Ort für Kartenzahlung genannt.",
+            "zh": "广播没有说三号收银台可以刷卡。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/096d95eaa7581dc87ea9c582785deea01151ff8dfbbff3d414ddf8d7b2d43407.wav",
+        "slow": "medien/lernen/ebedcd752e5d2706bfc563838f3a870d4bf79a883d73ff94ebbf88454380d4f0.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Mit Karte bezahlt man an Kasse eins. Kasse zwei nimmt heute Bargeld.",
+        "zh": "一号收银台可以刷卡，二号收银台今天收现金。"
+      },
+      "transcript": "Liebe Kundinnen und Kunden, an Kasse zwei ist heute nur Barzahlung möglich. Wenn Sie mit Karte bezahlen möchten, gehen Sie bitte zu Kasse eins. Vielen Dank."
+    },
+    {
+      "id": "d27-m05-l04-read-wort1",
+      "type": "card",
+      "prompt": "die Kasse",
+      "zh": "收银台",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Kasse",
+          "zh": "收银台；售票处；收银台",
+          "ipa": "ˈkasə",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/53ae13e4681773395d06c1e64817aa9ec8b0882b8812cc68a42ae4cca6bfe419.wav",
+        "slow": "medien/lernen/f3205a2a24b072d0417b0e15c27ed08f17150ba555d15f5257fb95ba3c90acaa.wav"
+      },
+      "ipa": "diː ˈkasə",
+      "sourceType": "lernweg-karte",
+      "help": "Die Kasse ist am Ausgang.",
+      "helpZh": "收银台在出口处。"
+    },
+    {
+      "id": "d27-m05-l04-read-wort2",
+      "type": "card",
+      "prompt": "der Kassenbon",
+      "zh": "购物小票",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Kassenbon",
+          "zh": "购物小票",
+          "ipa": "ˈkasənbˌoːn",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/40046930afb1796a6c9b2a8ffde354f77d875004f4212af18bea6fb7cb341945.wav",
+        "slow": "medien/lernen/84dc6b8a6f9087faeb5631694b25dc9df9c1aedd8e2b7956edeffc251eb9730a.wav"
+      },
+      "ipa": "dɛɾ ˈkasənbˌoːn",
+      "sourceType": "lernweg-karte",
+      "help": "Kann ich den Kassenbon haben?",
+      "helpZh": "可以给我购物小票吗？"
+    },
+    {
+      "id": "d27-m05-l04-read-quiz",
+      "type": "choice",
+      "prompt": "Wohin müssen Sie für den Umtausch gehen?",
+      "zh": "注意目的地，不是现在的位置。",
+      "words": [
+        {
+          "text": "Wohin",
+          "zh": "去哪里",
+          "ipa": "voˈhɪn",
+          "start": 0
+        },
+        {
+          "text": "müssen",
+          "zh": "必须",
+          "ipa": "ˈmʏsn̩",
+          "audio": {
+            "normal": "medien/lernen/95126a7bce34d3fd2d9ea3af2e5527389001751206c1176c81aed0b81894c503.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 13
+        },
+        {
+          "text": "für",
+          "zh": "为了办理",
+          "ipa": "fyːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/9b5c46866d8cc518128712b9ebc974ed791b44a4e47e3eaf25ff771ab7b30d6a.wav"
+          },
+          "start": 17
+        },
+        {
+          "text": "den",
+          "zh": "指所说的换货",
+          "ipa": "deːn",
+          "audio": {
+            "normal": "medien/lernen/95cae0764292bf76c5660cea02d36e6fbba9d43d16d2376986e2cbff392faa87.wav"
+          },
+          "start": 21
+        },
+        {
+          "text": "Umtausch",
+          "zh": "换货",
+          "start": 25
+        },
+        {
+          "text": "gehen",
+          "zh": "去",
+          "ipa": "ˈɡeːən",
+          "audio": {
+            "normal": "medien/lernen/fcffdfe77505ea1b75ca5ec985122a926c0a19ae8c483c2234f5f664ca4219f3.wav"
+          },
+          "start": 34
+        }
+      ],
+      "options": [
+        {
+          "text": "Zur Kasse im ersten Stock.",
+          "zh": "去地面以上第一层（通常称二楼）的收银台。",
+          "feedback": {
+            "de": "Für den Umtausch sollst du zum Service im Erdgeschoss gehen, nicht zur Kasse im ersten Stock.",
+            "zh": "通知说换货要去地面层（德国的Erdgeschoss，中国通常称的一楼）的服务台，不是上一层（德国的erster Stock，中国通常称的二楼）的收银台。"
+          }
+        },
+        {
+          "text": "Zum Eingang im Untergeschoss.",
+          "zh": "去地下层的入口。",
+          "feedback": {
+            "de": "Der Eingang im Untergeschoss ist nicht der genannte Umtauschort.",
+            "zh": "地下层入口不是通知指定的换货地点。"
+          }
+        },
+        {
+          "text": "Zum Service im Erdgeschoss.",
+          "zh": "去地面层（通常称一楼）的服务台。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Umtausch im Kaufhaus Damm\nMit Kassenbon bis 14 Tage nach dem Einkauf.\nBitte gehen Sie zum Service im Erdgeschoss.\nÖffnungszeiten: Montag bis Samstag, 10–18 Uhr.",
+      "helpZh": "注意目的地，不是现在的位置。",
+      "feedback": {
+        "de": "Für einen Umtausch schickt der Hinweis die Kunden zum Service im Erdgeschoss.",
+        "zh": "告示说，换货请到底层的服务台。"
+      }
+    },
+    {
+      "id": "d27-m05-l04-review-frage",
+      "type": "card",
+      "prompt": "Welche Antwort passt?",
+      "zh": "哪个回答合适？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个；哪些",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Antwort",
+          "zh": "答案；回答",
+          "ipa": "ˈantvɔɾt",
+          "start": 7
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 15
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/274717d64ad65221a62bfb867ea86ed8350d121a624b1640101414bd4b0ecb52.wav",
+        "slow": "medien/lernen/b6ad0bdc86f581c60c5aebbbf656ff40f49b071ff22992d8889ad6811d2c8e0b.wav"
+      },
+      "ipa": "ˈvɛlçə ˈantvɔɾt ˈpast",
+      "sourceType": "lernweg-karte",
+      "help": "Wähle die passende Aussage.",
+      "helpZh": "选出合适的说法。"
+    },
+    {
+      "id": "d27-m05-l04-review-wort1",
+      "type": "card",
+      "prompt": "mit Karte",
+      "zh": "用银行卡",
+      "words": [
+        {
+          "text": "mit",
+          "zh": "与；用；加",
+          "ipa": "mɪt",
+          "audio": {
+            "normal": "medien/lernen/5e5611195c5a376a131728e498a59d2f792c0f3ab8ab361dce7214ce06c37c9a.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Karte",
+          "zh": "卡（此处指银行卡）；票",
+          "ipa": "ˈkaʁtə",
+          "audio": {
+            "normal": "medien/lernen/14881146012ae8122f28b5c40c00f5db4ad20a04b5f2310a246adc8f8beb1f81.wav"
+          },
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/df059961057c5fbadde498f8f52e4f32688aaf9c1e0f2b31d16253982051d3a5.wav",
+        "slow": "medien/lernen/1b7bdf33ecf3526e2430a67823dc15b673350151f9ab41543142abaa3992e584.wav"
+      },
+      "ipa": "mɪt ˈkaɾtə",
+      "sourceType": "lernweg-karte",
+      "help": "Ich möchte mit Karte bezahlen.",
+      "helpZh": "我想刷卡付款。"
+    },
+    {
+      "id": "d27-m05-l04-review-quiz",
+      "type": "choice",
+      "prompt": "Ihr Einkauf kostet acht Euro. Wie können Sie bezahlen?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Ihr",
+          "zh": "您的",
+          "ipa": "iːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/7b25256477d99aec37157906ddff0ec49057471e242f8a41bd7f19261ab0415c.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Einkauf",
+          "zh": "您买的东西",
+          "start": 4
+        },
+        {
+          "text": "kostet",
+          "zh": "价格是",
+          "ipa": "ˈkɔstət",
+          "audio": {
+            "normal": "medien/lernen/b955d51b1b56ae9b4bd521c92c439876b8749852c22397e378c2cac4a3acd5af.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "acht",
+          "zh": "八",
+          "ipa": "axt",
+          "audio": {
+            "normal": "medien/lernen/0ca5085b9317fefaa24d3ef943c4b89059c2a856a90bce7487b123cb0cdc9b76.wav",
+            "slow": "medien/lernen/79d065ae6c9e5f9096445b143fcd2251537133f2ac34708f53e7c2a1d8f10b9b.wav"
+          },
+          "start": 19
+        },
+        {
+          "text": "Euro",
+          "zh": "欧元",
+          "ipa": "ˈɔɪ̯ʁo",
+          "audio": {
+            "normal": "medien/lernen/0bb60be13f706515507798e8e9bbe7fd7e3317a955739c7f8b71707cfae0ed3e.wav"
+          },
+          "start": 24
+        },
+        {
+          "text": "Wie",
+          "zh": "怎么",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/2fafdc7aadf6dff6ed4a5a7e172e95772b7e7fbc344128dedb369a731b66dbad.wav"
+          },
+          "start": 30
+        },
+        {
+          "text": "können",
+          "zh": "可以",
+          "ipa": "ˈkœnən",
+          "start": 34
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 41
+        },
+        {
+          "text": "bezahlen",
+          "zh": "付款",
+          "ipa": "bəˈt͡saːlən",
+          "audio": {
+            "normal": "medien/lernen/de8cd115cbe7908cbd671d3a3367d11e73734ff41bcbe6c048485975b13895b8.wav",
+            "slow": "medien/lernen/84864df6c3e1179fe41f7d19a56a99e9901fb9e4b38f285033adab9a9458861d.wav"
+          },
+          "start": 45
+        }
+      ],
+      "options": [
+        {
+          "text": "Bar oder mit Karte.",
+          "zh": "现金或刷卡都可以。",
+          "feedback": {
+            "de": "Bei acht Euro bist du unter der Mindestgrenze von zehn Euro für Kartenzahlung.",
+            "zh": "8欧元低于刷卡的最低金额10欧元，因此不能任选支付方式。"
+          }
+        },
+        {
+          "text": "Bar.",
+          "zh": "付现金。"
+        },
+        {
+          "text": "Nur mit Karte.",
+          "zh": "只能刷卡。",
+          "feedback": {
+            "de": "Bei einem Betrag unter zehn Euro verlangt das Schild Barzahlung, nicht Kartenzahlung.",
+            "zh": "金额不足10欧元时，牌子要求付现金，不能只刷卡。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Mit Karte ab 10 €. Unter 10 € bitte bar bezahlen.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Die Kartenzahlung beginnt bei zehn Euro. Acht Euro sind weniger, deshalb musst du bar bezahlen.",
+        "zh": "十欧元起可以刷卡。八欧元不到十欧元，所以要付现金。"
+      }
+    },
+    {
+      "id": "d27-m12-l02-listen-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d27-m12-l02-listen-wort1",
+      "type": "card",
+      "prompt": "geöffnet",
+      "zh": "营业中；开放的",
+      "words": [
+        {
+          "text": "geöffnet",
+          "zh": "开放的，营业的；营业中；开放的",
+          "ipa": "ɡəˈœfnət",
+          "audio": {
+            "normal": "medien/lernen/67c6100869a57152e6b604414e13503838fc6dab235110829dc8980335c11292.wav",
+            "slow": "medien/lernen/eb153ad892e5a37156e3c087e2c55955f2eb4b76c64a22cfbdf57041e12a1b76.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/67c6100869a57152e6b604414e13503838fc6dab235110829dc8980335c11292.wav",
+        "slow": "medien/lernen/eb153ad892e5a37156e3c087e2c55955f2eb4b76c64a22cfbdf57041e12a1b76.wav"
+      },
+      "ipa": "ɡəˈœfnət",
+      "sourceType": "lernweg-karte",
+      "help": "Die Halle ist heute geöffnet.",
+      "helpZh": "大厅今天开放。"
+    },
+    {
+      "id": "d27-m12-l02-listen-quiz",
+      "type": "listen",
+      "prompt": "Was möchte die Person auf dem Markt machen?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "möchte",
+          "zh": "想要",
+          "ipa": "ˈmœçtə",
+          "audio": {
+            "normal": "medien/lernen/1ef9c3bcdd1b3d0ca754acd695512cd6677cb596dbc996ba27802861936a32b2.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "die",
+          "zh": "指题目里说的人",
+          "ipa": "diː",
+          "start": 11
+        },
+        {
+          "text": "Person",
+          "zh": "人",
+          "ipa": "pɛʁˈzoːn",
+          "start": 15
+        },
+        {
+          "text": "auf",
+          "zh": "在……",
+          "ipa": "aʊ̯f",
+          "start": 22
+        },
+        {
+          "text": "dem",
+          "zh": "指说的这个市场",
+          "ipa": "deːm",
+          "start": 26
+        },
+        {
+          "text": "Markt",
+          "zh": "市场",
+          "start": 30
+        },
+        {
+          "text": "machen",
+          "zh": "做",
+          "ipa": "ˈmaxn̩",
+          "audio": {
+            "normal": "medien/lernen/ddfae502b79fd19978158b5b6b55ce94a2c8812230048c86838908a13fd047a9.wav"
+          },
+          "start": 36
+        }
+      ],
+      "options": [
+        {
+          "text": "Ein Rad reparieren.",
+          "zh": "修自行车。",
+          "feedback": {
+            "de": "Von einer Reparatur spricht die Person nicht; sie sucht ein kleines Fahrrad für ihre Tochter.",
+            "zh": "此人没有说要修车，而是想为女儿找一辆小自行车。"
+          }
+        },
+        {
+          "text": "Ein Rad verkaufen.",
+          "zh": "卖自行车。",
+          "feedback": {
+            "de": "Auf die Frage nach einem Verkauf antwortet sie mit „Nein“. Sie sucht ein Rad.",
+            "zh": "对方问是否要卖车时，此人回答“不”，并说在找车。"
+          }
+        },
+        {
+          "text": "Ein Rad für ihr Kind kaufen.",
+          "zh": "给孩子买自行车。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/3c4a6301d053d12b3029f2918bd7f36eb10d82f67fd7d66a5ad4f41152e494e1.wav",
+        "slow": "medien/lernen/4959840b750aa1202132ef577b652d515a60c7d3565ee20cd8c5c54a561be526.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Sie sucht ein kleines Fahrrad für ihre Tochter. Sie will eines kaufen.",
+        "zh": "她在给女儿找一辆小自行车，想买一辆。"
+      },
+      "transcript": "Ist der Fahrradmarkt auch am Sonntag geöffnet? Nein, nur am Samstag. Willst du ein Rad verkaufen? Nein. Ich suche ein kleines Rad für meine Tochter."
+    },
+    {
+      "id": "d27-m12-l02-read-wort1",
+      "type": "card",
+      "prompt": "die Anzeige",
+      "zh": "广告；启事",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Anzeige",
+          "zh": "广告，房源信息；广告；启事",
+          "ipa": "ˈantsˌaɪɡə",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/752a7e3ef576b51f523cadf27ac290b57a73f92bbc14ba02fc3b0c7e5e2cdae5.wav",
+        "slow": "medien/lernen/238aa6db191e4c0d7037004b38a768d8034e5cdd0ea111bb918f89efd6338e72.wav"
+      },
+      "ipa": "diː ˈantsˌaɪɡə",
+      "sourceType": "lernweg-karte",
+      "help": "Die Anzeige steht in der Zeitung.",
+      "helpZh": "报纸上有这则广告或启事。"
+    },
+    {
+      "id": "d27-m12-l02-read-wort2",
+      "type": "card",
+      "prompt": "nur",
+      "zh": "仅；只",
+      "words": [
+        {
+          "text": "nur",
+          "zh": "只；仅仅；仅；只",
+          "ipa": "ˈnuːɾ",
+          "audio": {
+            "normal": "medien/lernen/bb5e24b8a073175a40c07c2c2a09cde079434092a38500b87df4821fd90c5d42.wav",
+            "slow": "medien/lernen/d14463c2617ea1b771237c4092429fc25714f71b5b547eaec136a5c573db884e.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/bb5e24b8a073175a40c07c2c2a09cde079434092a38500b87df4821fd90c5d42.wav",
+        "slow": "medien/lernen/d14463c2617ea1b771237c4092429fc25714f71b5b547eaec136a5c573db884e.wav"
+      },
+      "ipa": "ˈnuːɾ",
+      "sourceType": "lernweg-karte",
+      "help": "Das Angebot gilt nur heute.",
+      "helpZh": "这个优惠只在今天有效。"
+    },
+    {
+      "id": "d27-m12-l02-read-quiz",
+      "type": "choice",
+      "prompt": "Sie möchten am Samstag ein Fahrrad kaufen. Welche Anzeige passt?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "möchten",
+          "zh": "想要",
+          "ipa": "ˈmœçtn̩",
+          "audio": {
+            "normal": "medien/lernen/942492a80b0e5fd923c0a8b3306c9429ec017132e4e0b6581ba40937886d084a.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "am",
+          "zh": "在（某一天）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "Samstag",
+          "zh": "星期六",
+          "ipa": "ˈzamstaːk",
+          "start": 15
+        },
+        {
+          "text": "ein",
+          "zh": "一辆",
+          "ipa": "aɪ̯n",
+          "audio": {
+            "normal": "medien/lernen/45a952803266650e552170366e4a30f07b2aa0d9d69d7202238f8a92fcd378da.wav"
+          },
+          "start": 23
+        },
+        {
+          "text": "Fahrrad",
+          "zh": "自行车",
+          "ipa": "ˈfaːɐ̯ˌʁaːt",
+          "start": 27
+        },
+        {
+          "text": "kaufen",
+          "zh": "买",
+          "ipa": "ˈkaʊ̯fn̩",
+          "audio": {
+            "normal": "medien/lernen/191f070d24d7d6e1db3da7b06900acf180846d67178bc590646ac849de49513d.wav"
+          },
+          "start": 35
+        },
+        {
+          "text": "Welche",
+          "zh": "哪一则",
+          "ipa": "ˈvɛlçə",
+          "start": 43
+        },
+        {
+          "text": "Anzeige",
+          "zh": "广告",
+          "ipa": "ˈanˌtsaɪ̯ɡə",
+          "start": 50
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 58
+        }
+      ],
+      "options": [
+        {
+          "text": "Nur Anzeige A.",
+          "zh": "只有广告 A。"
+        },
+        {
+          "text": "Nur Anzeige B.",
+          "zh": "只有广告 B。",
+          "feedback": {
+            "de": "Anzeige B bietet Reparaturen an und schließt den Verkauf ausdrücklich aus.",
+            "zh": "广告B提供维修，并明确说明不卖自行车。"
+          }
+        },
+        {
+          "text": "Beide Anzeigen.",
+          "zh": "两则广告都合适。",
+          "feedback": {
+            "de": "Nur Anzeige A passt zum Kauf; Anzeige B bietet lediglich Reparaturen.",
+            "zh": "只有广告A适合购买自行车，广告B只提供维修服务。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Anzeige A: Fahrradmarkt im Hof, Samstag 9–13 Uhr. Räder für Kinder und Erwachsene. • Anzeige B: Werkstatt West, Samstag 10–14 Uhr. Wir reparieren Ihr Fahrrad. Kein Verkauf.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Auf dem Markt in Anzeige A werden Räder verkauft. Anzeige B bietet nur Reparaturen an.",
+        "zh": "广告 A 的市场上有自行车出售，广告 B 只提供维修。"
+      }
+    },
+    {
+      "id": "d27-m12-l02-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d27-m12-l02-review-wort1",
+      "type": "card",
+      "prompt": "das Schild",
+      "zh": "标牌",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Schild",
+          "zh": "标牌",
+          "ipa": "ˈʃɪlt",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/921c24a2d6945177a0b86a2157f0b2f81701fc53337a81c384bbbcad0a31621a.wav",
+        "slow": "medien/lernen/cdb1740af5428a91426e4ff0ee6e013b2a8feb4a97320d6acffb4887b910050a.wav"
+      },
+      "ipa": "das ˈʃɪlt",
+      "sourceType": "lernweg-karte",
+      "help": "Am Tor hängt ein Schild.",
+      "helpZh": "大门上挂着一块牌子。"
+    },
+    {
+      "id": "d27-m12-l02-review-quiz",
+      "type": "choice",
+      "prompt": "Wann ist das Tor geschlossen?",
+      "zh": "注意时间、星期或日期。",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "das",
+          "zh": "指说的那扇大门",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "Tor",
+          "zh": "大门",
+          "start": 13
+        },
+        {
+          "text": "geschlossen",
+          "zh": "关着的",
+          "ipa": "ɡəˈʃlɔsən",
+          "audio": {
+            "normal": "medien/lernen/d2c853d9d7cfcc1ceab54498322dc4f2715a3332ec074b8c54c0bdb1f47c3b89.wav",
+            "slow": "medien/lernen/418208b008ad4825157d955ff68956db3d87eb529fcbb9eb13ce3f83a4dbc971.wav"
+          },
+          "start": 17
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Samstag.",
+          "zh": "星期六。",
+          "feedback": {
+            "de": "„Außer montags“ bedeutet, dass an allen anderen Tagen, also auch am Samstag, geöffnet ist.",
+            "zh": "“außer montags”表示除周一以外每天开放，包括周六。"
+          }
+        },
+        {
+          "text": "Am Montag.",
+          "zh": "星期一。"
+        },
+        {
+          "text": "Am Dienstag.",
+          "zh": "星期二。",
+          "feedback": {
+            "de": "Dienstag gehört zu den Tagen, an denen das Tor geöffnet ist; ausgenommen ist Montag.",
+            "zh": "周二是大门开放的日子，例外是周一。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Schild am Tor: Täglich außer montags geöffnet.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Außer montags“ bedeutet, dass Montag der einzige Tag ist, an dem das Tor geschlossen ist.",
+        "zh": "「除了星期一」表示大门只有星期一关着。"
+      }
+    },
+    {
+      "id": "d27-web-write",
+      "type": "self",
+      "prompt": "Lies den Hinweis. Schreibe mit eigenen Worten, was du jetzt tun sollst.",
+      "zh": "阅读这条提示，用自己的话写出现在该做什么。",
+      "solution": "Ich muss bis Freitag antworten. Am Montag ist es zu spät.",
+      "sourceType": "lernweg-schreiben",
+      "passage": "Bitte antworten Sie bis Freitag. Am Montag ist es zu spät.",
+      "passageZh": "请在星期五之前（含星期五）回复。星期一就太晚了。"
+    }
+  ]
+}

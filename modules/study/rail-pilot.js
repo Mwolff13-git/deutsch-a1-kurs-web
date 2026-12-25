@@ -22,7 +22,7 @@ function overview(repeating=false) {
   return list;
 }
 
-export function renderPilot(page, {key, step, move, dispose, renderEntry, trackEntry, repeating=false, sequenceContext=false, fullRailSeries=false}) {
+export function renderPilot(page, {key, step, move, dispose, renderEntry, trackEntry, sourceSet=()=>undefined, repeating=false, sequenceContext=false, fullRailSeries=false}) {
   const stepHref=id=>courseRepeatHref(pilotRoute(id),!!id&&repeating);
   const view = node('section', null, 'study-area rail-pilot');
   view.dataset.pilotStep = step?.id ?? (key === 'abschluss' ? 'abschluss' : 'uebersicht');
@@ -100,7 +100,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       message.addEventListener('input', () => { finish.hidden = true; });
       navigation.append(finish);
     } else {
-      renderEntry(panel, step.entry, dispose, progress.box, progress.onResult);
+      renderEntry(panel, step.entry, dispose, progress.box, progress.onResult,step.source?sourceSet(step.source[0]):undefined);
       navigation.append(link('Weiter', '下一步', stepHref(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
     }
     progress.sequence.watchFields(panel);

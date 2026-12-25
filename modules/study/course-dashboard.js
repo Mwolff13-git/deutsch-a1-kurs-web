@@ -2,7 +2,7 @@ import {resolveNumberGroups} from './course-number-groups.js';
 import {dual,node,focus,reveal} from './components.js';
 import {carryNetworkOrigin,networkReturnHref} from './network-return-route.js';
 import {courseIcon} from './course-navigation.js';
-import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions} from './course-dashboard-model.js';
+import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions,courseProgressReadable} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
 import {examRoute} from './exam-attempt-ui.js';
 import {canon} from './model.js';
@@ -84,8 +84,9 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   const home=node('section',null,'course-home');
   const heading=dashboardHeading('Dein Lernweg','学习路径');heading.classList.add('course-sr');
   const hero=node('section',null,'study-resume course-hero');
-  const {href,resume,sequence}=courseStartActions({overview,snapshot,catalogue});
-  const copy=resume?.kind==='entry'&&href===resume.href&&!overview?.latest
+  const readable=courseProgressReadable(snapshot);
+  const {href,resume,sequence}=courseStartActions({overview,snapshot:readable?snapshot:null,catalogue});
+  const copy=!readable?{kind:null,kicker:['DEIN LERNWEG','学习路径'],title:['Lernweg öffnen','打开学习路径'],action:['Lernweg öffnen','打开学习路径']}:resume?.kind==='entry'&&href===resume.href&&!overview?.latest
     ?{kind:'lernweg',kicker:['DEIN LERNWEG','学习路径'],title:['Empfohlener Einstieg','推荐学习起点'],action:['Vorschlag öffnen','打开推荐内容']}
     :resume?.kind==='skill'&&href===resume.href&&!overview?.latest&&!snapshot?.lastPracticed
       ?{kind:'lernweg',kicker:['DEIN LERNWEG','学习路径'],title:['Mit gewählter Fähigkeit starten','从所选技能开始'],action:['Fähigkeit öffnen','打开技能']}
@@ -95,6 +96,7 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
     const {set,title,titleZh}=overview.latest;
     hero.append(dual('p','Zuletzt: '+(title||set.title),'上次：'+(titleZh||set.zh),'hint'));
   } else if(resume) hero.append(dual('p',...resume.title,'hint'));
+  else if(!readable)hero.append(dual('p','Der Lernstand ist gerade nicht verfügbar. Gespeicherte Daten bleiben unverändert.','暂时无法读取学习进度，已保存的数据保持不变。','hint'));
   else hero.append(dual('p','Von der ersten Lernkarte zur passenden Übung.','从第一张学习卡开始，再做配套练习。','hint'));
   if(copy.kind==='lernweg'&&overview?.counts.get('lernweg')?.done)hero.append(progressLine('lernweg',overview.counts.get('lernweg')));
   hero.append(makeLink(href,...copy.action,'study-resume-action'));
@@ -137,7 +139,8 @@ export function renderCourseProgress(page,{overview,move,examState,clock=null,fu
     const r=overview.revisit;
     review.append(dashboardHeading('Zum Wiederholen','建议复习'),
       makeLink(r.href,r.title||r.set.title,r.titleZh||r.set.zh,'course-text-link'));
-  }else review.append(dual('p','Noch keine Wiederholung vorgeschlagen.','暂无复习建议。','hint'));
+  }else if(overview) review.append(dual('p','Noch keine Wiederholung vorgeschlagen.','暂无复习建议。','hint'));
+  else review.append(dual('p','Wiederholungsvorschläge gerade nicht verfügbar.','暂时无法显示复习建议。','hint'));
   const other=node('section',null,'panel');
   other.append(dual('p','Verben, Grammatik und Uhrzeit zeigen ihren Fortschritt im jeweiligen Bereich.','动词、语法与时间的进度在各自练习区查看。','hint'));
   for(const m of moduleDefinitions.filter(({id})=>['verben','grammatik','uhrzeit'].includes(id)))other.append(makeLink(m.href,...m.label,'course-text-link'));

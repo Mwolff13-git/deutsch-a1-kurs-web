@@ -8,8 +8,8 @@
     {
       "id": "extra-m04-l02-cafe-payment-1",
       "type": "choice",
-      "prompt": "Drei verschiedene Situationen.",
-      "zh": "以下是三种不同的情况。",
+      "prompt": "Was bezahlt Tom?",
+      "zh": "汤姆付哪些饮品的钱？",
       "options": [
         {
           "text": "Nur den Kaffee",
@@ -40,11 +40,12 @@
       "titleZh": "汤姆付哪一份的钱？",
       "sourceId": "m04-l02",
       "skill": "read",
-      "passage": "Ich bezahle für uns beide.",
+      "passage": "Tom hat einen Kaffee bestellt, du einen Tee. Tom sagt: „Ich bezahle für uns beide.“",
       "feedback": {
         "de": "„Für uns beide“ heißt: Tom bezahlt seinen Kaffee und deinen Tee.",
         "zh": "“我们两个人的”指汤姆自己的咖啡和你的茶，所以两杯他都付。"
-      }
+      },
+      "passageZh": "汤姆点了一杯咖啡，你点了一杯茶。汤姆说：“我们两个人的我都付。”"
     },
     {
       "id": "extra-m04-l02-cafe-payment-2",

@@ -1,16 +1,24 @@
 // Navigation markers contain only allowlisted view settings. Actual return
 // context remains in this browser tab; no saved node or learner data in URLs.
-const originParam='netz-ursprung', scopeParam='netz-v4', groupParam='netz-gruppen', gestureParam='netz-gesten';
+const originParam='netz-ursprung', scopeParam='netz-v4', groupParam='netz-gruppen', gestureParam='netz-gesten', expansionParam='netz-schritte';
 const mapScopes=['all','pilot','legacy'], groups=['v2','v2-voll'], gestures=['a','b'];
 const mapPath=url=>url.pathname.endsWith('/faehigkeiten-baum.html');
 const read=(url,key,values)=>values.includes(url.searchParams.get(key))?url.searchParams.get(key):null;
 const mapScope=url=>read(url,scopeParam,mapScopes);
 const originScope=url=>read(url,originParam,['all','pilot']);
 const groupMode=url=>read(url,groupParam,groups);
-function copyComparison(from,to,{group=true}={}){
+const expansionMode=url=>url.searchParams.getAll(expansionParam).length===1&&url.searchParams.get(expansionParam)==='v3'&&
+ url.searchParams.getAll(groupParam).length===1&&groupMode(url)==='v2-voll'&&
+ (mapPath(url)?url.searchParams.getAll(scopeParam).length===1&&mapScope(url)==='all':
+   (!url.searchParams.has(scopeParam)||url.searchParams.getAll(scopeParam).length===1&&mapScope(url)==='all')&&
+   (!url.searchParams.has(originParam)||url.searchParams.getAll(originParam).length===1&&originScope(url)==='all'));
+const cleanExpansion=url=>{if(!expansionMode(url))url.searchParams.delete(expansionParam);};
+function copyComparison(from,to,{group=true,expansion=true}={}){
  const mode=groupMode(from),gesture=read(from,gestureParam,gestures);
  if(group&&mode&&!groupMode(to))to.searchParams.set(groupParam,mode);
  if(gesture&&!read(to,gestureParam,gestures))to.searchParams.set(gestureParam,gesture);
+ if(expansion&&expansionMode(from)&&!to.searchParams.has(expansionParam))to.searchParams.set(expansionParam,'v3');
+ cleanExpansion(to);
 }
 
 // A bare map entry is now the full V2 course. An explicit all/pilot/legacy
@@ -25,7 +33,7 @@ export function networkEntryHref(current=globalThis.location?.href){
      url.searchParams.set(scopeParam,'all');
      if(!groupMode(url))url.searchParams.set(groupParam,'v2-voll');
    }
-   return url.href;
+   cleanExpansion(url);return url.href;
  }catch{return current;}
 }
 export function markNetworkDeparture(target,current,scope){
@@ -57,7 +65,7 @@ export function networkReturnHref(path='./faehigkeiten-baum.html',current=global
        else if(!scope)to.searchParams.set(groupParam,'v2-voll');
      }
    }
-   copyComparison(selection,to,{group:false});
+   copyComparison(selection,to,{group:false,expansion:!explicit&&!explicitGroup});
    if((!self||groupMode(selection)!=='v2-voll')&&marked&&restore&&!to.hash&&!explicit&&!explicitGroup)to.searchParams.set('netz-zurueck','1');
    else to.searchParams.delete('netz-zurueck');
    // Explicit catalogue/ability links never restore a stale frame on arrival.
@@ -81,6 +89,20 @@ export function carryNetworkOrigin(href,current=globalThis.location?.href){
       ![base.pathname,base.pathname+'index.html'].includes(to.pathname)||
       !/^#(?:lernweg|ueben)\//u.test(to.hash))return href;
    if(scope)to.searchParams.set(originParam,scope);
+   copyComparison(from,to);
+   return to.href;
+ }catch{return href;}
+}
+
+// Preserve selected comparison only across same-course global navigation.
+// A tab's current map choice travels with the explicit route; no persisted
+// learner data, unrelated query parameters or arbitrary URL is carried over.
+export function carryCourseNavigation(href,current=globalThis.location?.href){
+ try{
+   const from=new URL(current),to=new URL(href,from);
+   if(!/^https?:$/.test(from.protocol)||from.origin!==to.origin||!/^#(?:start|lernweg|fortschritt)$/.test(to.hash))return href;
+   const scope=mapPath(from)?mapScope(from):originScope(from);
+   if(scope==='all'||scope==='pilot')to.searchParams.set(originParam,scope);
    copyComparison(from,to);
    return to.href;
  }catch{return href;}

@@ -244,9 +244,9 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
     contextListeners.push(notify);
     notify(trafficActive || explicitActive, permitted, explicitActive);
   }, watchFields(panel) {
-    if (!full || requiredSequenceResult(taskId) !== 'reviewed') return;
+    if (requiredSequenceResult(taskId) !== 'reviewed') return;
     panel.addEventListener('input', event => {
-      if (!explicitActive || comparisonEdited || !event.target.closest?.('.study-writing')) return;
+      if (!(explicitActive || trafficActive) || comparisonEdited || !event.target.closest?.('.study-writing')) return;
       comparisonEdited = true;
       refresh();
     });

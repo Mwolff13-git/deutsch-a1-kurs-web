@@ -108,7 +108,7 @@ function render(){
   if(tab==='test'&&!testQuestions.length)startTest();
   updateHeader();if(tab==='home')home();else if(tab==='learn')learn();else if(tab==='conj')conjugate();else if(tab==='gap')gap();else if(tab==='order')order();else if(tab==='grammar')grammar();else if(tab==='practice')practice();else test();
   if(['conj','gap','order','test'].includes(tab))content.querySelector('article')?.insertAdjacentHTML('afterbegin',
-    '<p class="hint gv-legacy-scope">'+bi('Auswahl: '+verbs.length+' Verben','动词范围：'+verbs.length+' 个')+'</p>');
+    '<p class="hint gv-legacy-scope">'+bi('Auswahl: '+verbs.length+' Verben (von insgesamt 152)','基础动词：'+verbs.length+'／152 个')+'</p>');
 }
 function home(){const learned=verbs.filter(v=>saved[v[0]]).length;const difficult=verbs.map(v=>({name:v[0],errors:mistakes[v[0]]||0})).filter(x=>x.errors>0).sort((a,b)=>b.errors-a.errors).slice(0,5);content.innerHTML=`<article class="card"><small>Dein Lernstand · 学习进度</small><h2>欢迎回来！ 👋</h2><p><span class="badge">📖 ${learned} / ${verbs.length} 个动词已学</span> <span class="badge">🎯 ${practiceHistory.best||0} / 12 语法练习最高分</span></p><div class="progress"><div style="width:${learned/verbs.length*100}%"></div></div><p class="hint">先学习动词，再练习变位，最后用小测验检验学习效果。</p><div class="actions"><button class="primary" id="homeLearn">📖 学习</button><button id="homePractice">🎯 语法练习</button><button id="homeTest">🏆 小测验</button></div></article><article class="card"><h3>🔁 Wiederholen · 复习</h3>${difficult.length?difficult.map(x=>`<p class="test-error">${escapeHtml(x.name)} · 错过 ${x.errors} 次</p>`).join(''):'<p>目前没有需要复习的错题。继续加油！</p>'}<button id="homeReview">练习容易出错的动词 →</button></article>`;$('#homeLearn').onclick=()=>{tab='learn';render()};$('#homePractice').onclick=()=>{tab='practice';render()};$('#homeTest').onclick=()=>{tab='test';render()};$('#homeReview').onclick=()=>{if(difficult.length){conjIndex=verbs.findIndex(v=>v[0]===difficult[0].name);conjPerson=0}tab='conj';render()}}
 function grammar(){
@@ -232,6 +232,7 @@ function order(){
  const scrambled=shuffled(words.map((_,i)=>i));
  if(scrambled.length>1&&scrambled.every((x,i)=>x===i))scrambled.reverse();
  selected=[];
+ const orderWord=(i,k)=>k===0?words[i].charAt(0).toLocaleUpperCase('de-DE')+words[i].slice(1):i===0&&words[i]==='Ich'?'ich':words[i];
  content.innerHTML=`<article class="card"><small>${bi('Baue den Satz','组成句子')}</small>${zh(s[1])}
    <h2>${bi('Tippe die Wörter in der richtigen Reihenfolge an.','请按正确顺序点击单词。')}</h2>
    <p class="hint">${bi('Tippe ein Wort im Antwortfeld an, um es zurückzunehmen.','点击答案中的单词可撤销。')}</p>
@@ -241,15 +242,15 @@ function order(){
    <button class="primary" id="nextQ" hidden>${bi('Nächster Satz →','下一句')}</button>`;
  function paint(){
   const bank=$('#bank'),answer=$('#answer');bank.replaceChildren();answer.replaceChildren();
-  scrambled.forEach(i=>{let b=document.createElement('button');b.lang='de';b.textContent=words[i];b.disabled=selected.includes(i);b.onclick=()=>{selected.push(i);paint()};bank.appendChild(b)});
-  selected.forEach((i,k)=>{let b=document.createElement('button');b.lang='de';b.textContent=words[i];b.onclick=()=>{selected.splice(k,1);paint()};answer.appendChild(b)});
+  scrambled.forEach(i=>{let b=document.createElement('button');b.lang='de';b.textContent=orderWord(i,selected.length);b.disabled=selected.includes(i);b.onclick=()=>{selected.push(i);paint()};bank.appendChild(b)});
+  selected.forEach((i,k)=>{let b=document.createElement('button');b.lang='de';b.textContent=orderWord(i,k);b.onclick=()=>{selected.splice(k,1);paint()};answer.appendChild(b)});
  }
  paint();$('#undo').onclick=()=>{selected.pop();paint()};
  $('#check').onclick=()=>{
   if(selected.length!==words.length){
    $('#feedback').innerHTML='<div class="feedback">'+bi('Bitte alle Wörter auswählen.','请选完所有单词。')+'</div>';return;
   }
-  const attempt=selected.map(i=>words[i]).join(' '), main=words.join(' '), accepted=[main];
+  const attempt=selected.map(orderWord).join(' '), main=words.join(' '), accepted=[main];
   if(s[0]==='Ich lerne Deutsch.')accepted.push('Deutsch lerne ich');
   const ok=accepted.includes(attempt);recordAnswer(v[0],ok);legacyFirst(insightId,'order',v[0],ok);
   const rule=/\?$/.test(s[0])?
@@ -324,10 +325,10 @@ window.A1Legacy={
  header:writeHeader,
  open:mode=>{tab=mode;render();},
  play:speak,
- playLevelClip(record){
+ playLevelClip(record,report){
    if(document.body?.hasAttribute('data-exam-blocked')||!record||typeof record.text!=='string'||typeof record.clip!=='string')return false;
-   if(record.repo==='kurs'&&/^medien\/lernen\/[0-9a-f]{64}\.wav$/.test(record.clip))return speak(record.text,record.clip);
-   if(record.repo==='verben'&&/^audio\/[0-9a-f]{24}\.(?:mp3|wav)$/.test(record.clip))return speak(record.text,'shared-'+record.clip);
+   if(record.repo==='kurs'&&/^medien\/lernen\/[0-9a-f]{64}\.wav$/.test(record.clip))return speak(record.text,record.clip,report);
+   if(record.repo==='verben'&&/^audio\/[0-9a-f]{24}\.(?:mp3|wav)$/.test(record.clip))return speak(record.text,'shared-'+record.clip,report);
    return false;
  },
  stop:()=>{googlePlayer?.stop();mediaStatus.textContent='';},

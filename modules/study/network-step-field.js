@@ -41,14 +41,16 @@ export function stepGroupCaptionDock(p,clip,cellWidth){
 
 export function layoutStepField(base,grouped,state,frame,families=null){
  if(!state||!stepFieldAvailable(frame)||base?.bands?.length!==5)return null;
+ const hasFamilies=grouped.groups.some(g=>g.stage===state.stage&&families?.get(g.id)?.groups?.length);
+ const minActive=hasFamilies?176:MIN_ACTIVE;
  const t=clamp(Math.log(state.z)/Math.log(EXPAND),0,1),{width,height}=frame;
  const gap=between(7,FIELD_GAP,t);
- const top=Math.min(between(base.bands[0].minY,BAND_TOP,t),height-BOTTOM-4*(gap+MIN_STRIP)-MIN_ACTIVE);
+ const top=Math.min(between(base.bands[0].minY,BAND_TOP,t),height-BOTTOM-4*(gap+MIN_STRIP)-minActive);
  const h0=base.bands[0].maxY-base.bands[0].minY;
  const available=height-top-BOTTOM-4*gap;
  // Weak spreading must not replace the overview with a blank field. Make
  // the initial reading layout viable before further optical interpolation.
- const h=Math.min(between(h0,Math.min(FULL_STRIP,h0),t),(available-MIN_ACTIVE)/4);
+ const h=Math.min(between(h0,Math.min(FULL_STRIP,h0),t),(available-minActive)/4);
  const activeH=available-4*h;
  const bands=[]; let y=top;
  for(let stage=1;stage<=5;stage++){
@@ -58,6 +60,9 @@ export function layoutStepField(base,grouped,state,frame,families=null){
    y+=rect.h+gap;
  }
  const active=bands[state.stage-1].rect;
+ // Preserve visual breathing room whenever possible. On compact weak zoom,
+ // keep the first actual family preview available instead of clipping all.
+ const compactFamilyGap=active.h<195;
  const clip={x:active.x+5,y:active.y+21,w:active.w-10,h:Math.max(1,active.h-26)};
  const groups=grouped.groups.filter(g=>g.stage===state.stage);
  const columns=Math.max(1,Math.min(groups.length,width>=620?4:2));
@@ -90,15 +95,16 @@ export function layoutStepField(base,grouped,state,frame,families=null){
      if(parts.length){
        // The competency stays fixed above independently labelled family
        // pockets. The underlying canonical preview nodes occur exactly once.
-       let next=y+25;
+       let next=y+(compactFamilyGap?18:25);
        for(const part of parts){
          const zoom=state.familyId===part.id?state.familyZ??1:1;
-         const extra=(zoom-1)*12, markerY=next+47;
+         const markerOffset=compactFamilyGap?36:47;
+         const extra=(zoom-1)*12, markerY=next+markerOffset;
          const localPitch=pitch*zoom;
          content.set(part.id,{x,y:markerY});
          familyIds.push(part.id);
          const h=placeMembers(part.members,markerY+21+extra,12,localPitch);
-         const rectHeight=47+21+extra+h+8;
+         const rectHeight=markerOffset+21+extra+h+8;
          familyBoxes.set(part.id,{x:x-cellWidth/2+5,y:next,w:cellWidth-10,h:rectHeight,parentId:g.id});
          next+=rectHeight+7;
        }

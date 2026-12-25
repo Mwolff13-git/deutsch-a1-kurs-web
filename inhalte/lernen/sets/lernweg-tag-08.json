@@ -1465,8 +1465,9 @@
       "type": "self",
       "prompt": "Schreibe zwei Termine: einen am Morgen, einen am Abend.",
       "zh": "写两个约会时间：一个早上，一个晚上。",
-      "solution": "Um sieben Uhr morgens frühstücke ich. Um neunzehn Uhr gehe ich ins Kino.",
-      "sourceType": "lernweg-schreiben"
+      "solution": "Um neun Uhr morgens habe ich einen Arzttermin. Um sieben Uhr abends treffe ich mich mit Anna.",
+      "sourceType": "lernweg-schreiben",
+      "solutionZh": "早上九点我约了医生。晚上七点我约了安娜见面。"
     }
   ]
 }

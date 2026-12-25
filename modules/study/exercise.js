@@ -1,5 +1,5 @@
 import {answerResultCopy} from './course-learning-ui.js';
-import {checkAnswer,assessForm,answerFeedback} from './model.js?v=skills-site3';
+import {checkAnswer,assessForm,answerFeedback,orderOptionText} from './model.js?v=skills-site3';
 import {node,dual,btn,shuffled,reveal} from './components.js?v=skills-site3';
 function field(label,zh,tag='input'){
   const parent=node('label',null,'study-field'),control=node(tag);
@@ -19,7 +19,7 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
     if(note)result.append(dual('p',typeof note==='string'?note:note.de||'',note.zh,'study-option-feedback'));
     if(e.type==='listen'&&e.transcript){const t=Array.isArray(e.transcript)?e.transcript.join('\n'):e.transcript;result.append(reveal('Hörtext anzeigen','查看听力原文',node('p',t,'study-answer')));}
     if(!ok&&(answer||e.answers?.length||(e.correct?.length&&e.options))){
-      const solution=node('p',answer||e.answers?.join(' / ')||e.correct.map(i=>e.options[i]?.text).join(' / '),'study-answer');
+      const solution=node('p',answer||e.answers?.join(' / ')||e.correct.map((i,pos)=>e.type==='order'?orderOptionText(e,i,pos):e.options[i]?.text).join(' / '),'study-answer');
       // A keyed overall explanation may name the right answer. Keep it inside
       // the deliberate post-answer disclosure rather than an automatic hint.
       const explanation=answerFeedback(e,true);
@@ -52,6 +52,7 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
     const {parent,control}=field('Antwort','答案');control.autocomplete='off';
     const form=node('form');form.append(parent);const submit=btn('Prüfen','检查',()=>form.requestSubmit());submit.disabled=lock;controls.push(submit);form.append(submit);
     form.addEventListener('submit',evt=>{evt.preventDefault();if(!lock&&requireTypedAnswer([control]))feedback(checkAnswer(e,control.value));});
+    control.addEventListener('input',()=>result.replaceChildren());
     choices.append(form);
   } else if(e.type==='listen'&&e.fields?.length){
     const form=node('form');const inputs=e.fields.map(f=>{const x=field(f.label,f.zh);form.append(x.parent);x.control.disabled=lock;controls.push(x.control);return x.control;});
@@ -82,7 +83,8 @@ export function exercise(e,root,{unlocked=true,onResult,writingDraft}){
       const {parent,control}=field(order?'Position '+(i+1):e.pairs[i].left,order?'第 '+(i+1)+' 项':null,'select');
       const empty=node('option','Auswählen · 请选择');empty.value='';control.append(empty);
       const unique=[...new Map(src.map((t,j)=>[t,j]))];
-      for(const [text,j] of shuffled(unique)){const option=node('option',text);option.value=String(j);control.append(option);}
+      for(const [text,j] of shuffled(unique)){const option=node('option',order?orderOptionText(e,j,i):text);option.value=String(j);control.append(option);}
+      control.addEventListener('change',()=>result.replaceChildren());
       group.append(parent);return control;
     });
     root.append(group);

@@ -59,14 +59,14 @@ test('all new practice round scores are local memory only; legacy imported clock
  assert.equal(dialog.summary().complete,1);
  assert.deepEqual(JSON.parse(JSON.stringify(readClockProgress(storage))),imported);assert.deepEqual(writes,[]);
 });
-test('native exam guards, existing V2 return link, course backup and runtime scope remain separated',async()=>{
+test('native exam guards, V3 return link, course backup and runtime scope remain separated',async()=>{
  const ui=(await read('uhr/modules/clock-ui.js')).toString(),practice=(await read('uhr/modules/clock-practice-ui.js')).toString(),html=(await read('uhr/index.html')).toString();
  assert.match(html,/data-exam-blocked/);assert.match(html,/data-exam-shield/);
  assert.ok(html.indexOf('modules/study/exam-page-shield.js')<html.indexOf('uhr/modules/clock-ui.js'));
  assert.match(ui,/readExamState\(\)/);assert.match(ui,/watchExamState\(protect\)/);assert.match(ui,/allowed:permitted,signal:controller.signal,base,resolveDialogueAudio:/);
  assert.match(ui,/controller.abort\(\);screen\?\.dispose\(\)/);assert.doesNotMatch(practice,/\blocalStorage\b|\bsessionStorage\b|recordAnswer\(|CLOCK_PROGRESS_KEY/);
  assert.match((await read('modules/study/course-site-backup.js')).toString(),/domainNames=\['course','verbs','clock'\]/);
- const current=base.href+'uhr/?netz-ursprung=all&netz-gruppen=v2-voll&netz-gesten=b';
+ const current=base.href+'uhr/?netz-ursprung=all&netz-gruppen=v2-voll&netz-schritte=v3&netz-gesten=b';
  const ret=new URL(networkReturnHref('../faehigkeiten-baum.html',current));
- assert.equal(ret.searchParams.get('netz-schritte'),null);assert.equal(ret.searchParams.get('netz-gruppen'),'v2-voll');assert.equal(ret.searchParams.get('netz-gesten'),'b');assert.equal(ret.searchParams.get('netz-v4'),'all');
+ assert.equal(ret.searchParams.get('netz-schritte'),'v3');assert.equal(ret.searchParams.get('netz-gruppen'),'v2-voll');assert.equal(ret.searchParams.get('netz-gesten'),'b');assert.equal(ret.searchParams.get('netz-v4'),'all');
 });

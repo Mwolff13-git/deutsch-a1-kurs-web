@@ -33,7 +33,7 @@
    const shared=explicit?sharedClip.exec(relative):null, course=explicit&&courseClip.test(relative);
    if (typeof relative !== 'string' || relative!==relative.trim() || (!shared&&!course&&!valid.test(relative))) { emit('missing'); return false; }
    let a;
-   let terminal=false;
+   let terminal=false, interrupted=false;
    function fail(){ if(id!==serial || terminal) return; terminal=true; active=null; emit('error'); }
    try {
     // Relative path is intentionally beneath the Pages project, not origin root.
@@ -42,7 +42,12 @@
     const url=shared?new URL(shared[1],sharedBase):new URL(course?'../'+relative:relative,page);
     if(!shared&&url.origin!==page.origin) { emit('missing'); return false; }
     a=makeAudio(url.href); active=a;
-    a.addEventListener('error',fail,{once:true}); a.addEventListener('ended',()=>{if(id===serial&&!terminal){ terminal=true; active=null; emit('ended'); }},{once:true});
+    // Seeking or a non-terminal pause is not a completed hearing attempt.
+    // A stale player is invalidated by the serial in stop() before pause().
+    const interrupt=()=>{if(id===serial&&!terminal)interrupted=true;};
+    a.addEventListener('seeking',interrupt); a.addEventListener('pause',()=>{if(!a.ended)interrupt();});
+    a.addEventListener('error',fail,{once:true}); 
+    a.addEventListener('ended',()=>{if(id===serial&&!terminal){ terminal=true; active=null; emit(interrupted?'stopped':'ended'); }},{once:true});
     const p=a.play(); // iOS requires the original click stack, no async fetch first.
     if(p && typeof p.then==='function') p.then(()=>{if(id===serial&&!terminal) emit('playing');}, fail);
     return true;

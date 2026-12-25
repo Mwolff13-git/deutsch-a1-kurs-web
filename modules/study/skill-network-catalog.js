@@ -3,7 +3,7 @@ import {idOK,validateCatalogue,validateSet} from './model.js';
 import {readJSON} from './assets.js';
 import {catalogGroups,collectCourseGroups,entryKey,directEntryHref} from './skill-network-catalog-model.js?v=netz14';
 import {entryChineseTitle} from './skill-network-course-zoom-model.js';
-import {searchAlias} from './skill-network-search.js';
+import {searchLiteral,searchForms,searchFormsMatch} from './skill-network-search.js';
 import {canDisplayNetwork,canDisplayNetworkTarget} from './exam-network-policy.js';
 import {watchExamState} from './exam-attempts.js';
 import {buildTopicFilter,topicsHash,topicForHash,topicNavigation,topicLinksInto} from './learning-topic-navigation.js';
@@ -27,9 +27,9 @@ const getState=()=>{
  catch{return catalogViewState(null);}
 };
 export function courseCatalogMatch(set,query){
- const terms=searchAlias(query).split(' ').filter(Boolean);
- const title=searchAlias([set.title,set.zh,set.id].join(' '));
- return canDisplayNetworkTarget(set)&&terms.every(term=>title.includes(term));
+ const terms=searchLiteral(query).split(' ').filter(Boolean).map(searchForms);
+ const title=searchForms(searchLiteral([set.title,set.zh,set.id].join(' ')));
+ return canDisplayNetworkTarget(set)&&terms.every(term=>searchFormsMatch(title,term,(text,word)=>text.includes(word)));
 }
 export function mountCourseCatalog({network,add,bilingual}){
  const shell=document.querySelector('#alle-kursinhalte'), root=shell.querySelector('.course-catalog-body');

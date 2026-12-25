@@ -1,7 +1,7 @@
 // Presentation-only: never modifies progress, navigation, or the course graph.
 import {canonicalTaskId} from './learning-progress-v2.js';
 import {isReviewedCrossType} from './network-v2-full-bundles.js';
-import {stepCompletionRules} from './network-step-completion.js';
+import {expandedStepCompletionRules as stepCompletionRules} from './network-step-expansion.js';
 
 export const stepTrackIcons=Object.freeze({
  words:'M2 3h6l2 2 2-2h6v14h-6l-2 2-2-2H2z M10 5v14',
@@ -38,10 +38,15 @@ export const trackStateCopy={
 const sequenceKinds=new Set(['sequence','graph-sequence','prerequisite']);
 export const isTrackSequence=edge=>!!edge&&!edge.originals&&!isReviewedCrossType(edge)&&sequenceKinds.has(edge.kind);
 
+export function trackDue(records,id,now=Date.now()){
+ const target=canonicalTaskId(id),record=target&&records?.get(target);
+ return Boolean(record&&record.dueAt!=null&&record.dueAt<=now);
+}
+
 export function trackTaskState(records,id,now=Date.now(),rules=stepCompletionRules){
  const target=canonicalTaskId(id),r=target&&records?.get(target);
  if(!r)return 'fresh';
- if(r.dueAt!=null&&r.dueAt<=now)return 'active';
+ if(trackDue(records,id,now))return 'active';
  const expected=Object.hasOwn(rules,target)?rules[target]:undefined;
  return r.result===(expected??'learned')?'learned':'active';
 }

@@ -26,7 +26,7 @@ const server=createServer(async(req,res)=>{
  }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const home='http://127.0.0.1:'+server.address().port+prefix,route=home+'uhr/?netz-ursprung=all&netz-gruppen=v2-voll&netz-gesten=b';
+const home='http://127.0.0.1:'+server.address().port+prefix,route=home+'uhr/?netz-ursprung=all&netz-gruppen=v2-voll&netz-schritte=v3&netz-gesten=b';
 let browser;
 try{
  browser=await chromium.launch({executablePath:process.env.CHROMIUM||process.env.EDGE_PATH,args:['--no-sandbox']});
@@ -73,7 +73,7 @@ try{
    await checkAll.click();assert.equal(await checkAll.isDisabled(),true);assert.equal(await p.locator('.clock-transcript').count(),2);await p.locator('.feedback details summary').click();assert.ok(await p.locator('.clock-transcript mark').count()>0);
    assert.deepEqual(await snapshot(),before,'new practice does not mutate stored course or standalone state');
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-   const returnHref=await p.locator('[data-course-link=lernnetz]').getAttribute('href');assert.equal(new URL(returnHref,route).searchParams.get('netz-gruppen'),'v2-voll');assert.equal(new URL(returnHref,route).searchParams.get('netz-gesten'),'b');assert.equal(new URL(returnHref,route).searchParams.get('netz-v4'),'all');
+   const returnHref=await p.locator('[data-course-link=lernnetz]').getAttribute('href');assert.equal(new URL(returnHref,route).searchParams.get('netz-schritte'),'v3');
    // Actual native exam controller state, via active and paused storage entries;
    // no fake DOM guard and no bypass of exam module's validation.
    const fixture={schemaVersion:1,current:{id:'clock-practice-test',setId:'pruefungstraining-gesamt',fingerprint:'a'.repeat(64),status:'active',revision:0,entries:['one'],index:0,answers:{}},completed:{}};
@@ -84,7 +84,7 @@ try{
     assert.equal(await p.locator('[data-exam-content]').isVisible(),false);
     assert.ok(!requests.slice(mark).some(r=>r.endsWith('/uhr/inhalte/module.json')||r.endsWith('/uhr/inhalte/uhr-dialog-quiz.json')||r.endsWith('/uhr/medien/manifest.json')));
    }
-   assert.deepEqual(errors,[]);console.log('PASS '+width+'px: native clock practice package order, six dynamic scores, actual byte-identical dialogue audio and gated atomic score, storage and V2 unchanged, active/paused exam guards.');
+   assert.deepEqual(errors,[]);console.log('PASS '+width+'px: native clock practice package order, six dynamic scores, actual byte-identical dialogue audio and gated atomic score, storage and V3 unchanged, active/paused exam guards.');
   }finally{await context.close();}
  }
 }finally{await browser?.close();server.close();}

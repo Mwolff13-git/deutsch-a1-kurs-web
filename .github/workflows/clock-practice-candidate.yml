@@ -1,0 +1,28 @@
+name: Kurs Uhr Übungsmodi Kandidatenprüfung
+on:
+  push:
+    branches: ['main', 'dot/uhr-dialog-uebungen-kurs-kandidat-20261225']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npm test && npm run check && npm run check:lernnetz
+      - run: npm run test:lernnetz
+      - run: node --test tests/lernnetz-clock-practice-integration.test.mjs uhr/tests/clock-dialog-data.test.js
+      - run: node uhr/tools/validate-clock-dialog-data.mjs
+      - run: node tools/build-step-expansion-v3.mjs --check && node tools/build-step-completion-rules.mjs --check
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+      - run: CHROMIUM=$(command -v google-chrome) node tests/study-browser-clock-practice.mjs .
+      - run: EDGE_PATH=$(command -v google-chrome) node tests/study-browser-step-expansion.mjs .

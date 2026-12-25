@@ -265,7 +265,8 @@
       "feedback": {
         "de": "Du kannst mit „Heute“ oder mit „Meine Schwester“ anfangen. In beiden Sätzen steht „fährt“ gleich danach.",
         "zh": "可以用 Heute 或 Meine Schwester 开头。两种说法里，fährt 都紧跟在开头的成分后面。"
-      }
+      },
+      "sentenceCase": true
     }
   ]
 }

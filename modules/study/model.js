@@ -16,6 +16,13 @@ export function assessForm(fields,values){
   const overall=state.includes('blank')?'incomplete':state.includes('incorrect')?'attempted':state.includes('open')?'reviewed':'correct';
   return {state,overall};
 }
+// Only authored sentence-order tasks request position-sensitive capitalization.
+// Keep the underlying token index and exact grading unchanged.
+export function orderOptionText(entry,optionIndex,positionIndex){
+  const text=entry.options[optionIndex].text;
+  return entry.sentenceCase===true&&positionIndex===0
+    ?text.replace(/^\p{L}/u,c=>c.toLocaleUpperCase('de')):text;
+}
 export function validateCatalogue(data){
   if(data?.schemaVersion!==1 || !Array.isArray(data.sets)) throw Error('Invalid study catalogue');
   const seen=new Set();
@@ -52,6 +59,7 @@ export function validateSet(s, expected) {
     if(e.goals!==undefined&&(!['self','form'].includes(e.type)||!Array.isArray(e.goals)||e.goals.length!==3||
       !e.goals.every(g=>string(g?.de)&&string(g?.zh)))) throw Error('Invalid writing goals: '+e.id);
     if(e.type==='order'&&(!Array.isArray(e.options)||!e.options.every(o=>string(o?.text))||e.options.length<2||!Array.isArray(e.correct)||e.correct.length!==e.options.length||new Set(e.correct).size!==e.options.length||e.correct.some(x=>!Number.isInteger(x)||x<0||x>=e.options.length))) throw Error('Invalid order: '+e.id);
+    if(e.sentenceCase!==undefined&&(e.type!=='order'||e.sentenceCase!==true)) throw Error('Invalid sentence case: '+e.id);
     if(e.type==='match'&&(!Array.isArray(e.pairs)||e.pairs.length<2||!e.pairs.every(p=>string(p?.left)&&string(p?.right)))) throw Error('Invalid matching: '+e.id);
     if(e.words!==undefined&&(!Array.isArray(e.words)||!e.words.every(w=>string(w?.text)&&(w.ipaScope===undefined||w.ipaScope==='noun'&&string(w.ipa))))) throw Error('Invalid word tips: '+e.id);
   }

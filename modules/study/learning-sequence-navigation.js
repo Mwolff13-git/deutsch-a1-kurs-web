@@ -62,7 +62,16 @@ export function carryFullSequencePreview(href, current = globalThis.location?.hr
     const map = to.pathname === base.pathname + 'faehigkeiten-baum.html' &&
       (/^#(?:faehigkeiten|alle-kursinhalte)(?:\/|$)/u.test(to.hash));
     if (!task && !map) return href;
-    return map ? networkReturnHref(to.href,current,{restore:false}) : carryNetworkOrigin(to.href,current);
+    if(map){
+      const from=new URL(current),p=from.searchParams;
+      // Ability routes explicitly target the full map, not the historical
+      // comparison. Carry the validated expanded variant on this exact path.
+      if(p.getAll('netz-schritte').length===1&&p.get('netz-schritte')==='v3'&&p.get('netz-gruppen')==='v2-voll'&&
+        (!p.has('netz-ursprung')||p.get('netz-ursprung')==='all')&&(!p.has('netz-v4')||p.get('netz-v4')==='all')&&
+        to.searchParams.get('netz-v4')==='all'&&to.searchParams.get('netz-gruppen')==='v2-voll')to.searchParams.set('netz-schritte','v3');
+      return networkReturnHref(to.href,current,{restore:false});
+    }
+    return carryNetworkOrigin(to.href,current);
   } catch { return href; }
 }
 

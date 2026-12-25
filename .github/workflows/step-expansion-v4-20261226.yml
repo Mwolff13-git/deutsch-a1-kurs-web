@@ -1,0 +1,24 @@
+name: Weitere Lernschritte V4 prüfen
+on:
+  push:
+    branches: ['dot/lernstep-expansion-v4-20261226']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tools/build-step-expansion-v4.mjs --check && npm run check:lernnetz
+      - run: node --test tests/lernnetz-step-expansion-v4.test.mjs tests/lernnetz-step-expansion-v3.test.mjs tests/qa-20261226-graph.test.mjs tests/lernnetz-step-expansion-ui.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+      - run: EDGE_PATH=$(command -v google-chrome) node tests/study-browser-step-expansion.mjs .

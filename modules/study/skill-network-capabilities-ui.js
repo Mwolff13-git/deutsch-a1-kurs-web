@@ -5,7 +5,7 @@ import {watchExamState} from './exam-attempts.js';
 import {capabilityById, capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js?v=netz35';
 import {createLearningProgress, learningResult, tracksSequenceActions} from './learning-progress-v2.js?v=netz35';
 import {validateCatalogue} from './model.js';
-import {searchAlias} from './skill-network-search.js';
+import {searchLiteral,searchForms,searchFormsMatch} from './skill-network-search.js';
 import {createNetwork} from './skill-network-model.js?v=netz16-sectors1';
 import {statusLabel} from './skill-network-progress.js';
 import {capabilityHref, capabilityConclusionVariants, capabilityTarget, carryFullSequencePreview, isFullSequencePreview, matchesAbilitySequence, sequenceNextStep, sequenceTaskHref} from './learning-sequence-navigation.js';
@@ -39,18 +39,18 @@ export function parseCapabilityHash(hash) {
 }
 
 export function findCapabilities(query, limit = 6) {
-  const normalized = searchAlias(query);
-  if (!normalized) return {count: 0, items: []};
-  const terms = normalized.split(' ');
+  const literal=searchLiteral(query);
+  if (!literal) return {count: 0, items: []};
+  const normalized=searchForms(query),terms=literal.split(' ').map(searchForms);
   const ranked = [];
   for (const ability of learningCapabilities) {
-    const titles = ability.title.map(searchAlias);
-    const keywords = ability.keywords.flat().map(searchAlias);
-    const words = [...titles, ...keywords, ...ability.goal.map(searchAlias)];
-    if (!terms.every(term => words.some(word => word.includes(term)))) continue;
-    const rank = titles.includes(normalized) ? 0
-      : keywords.includes(normalized) ? 1
-      : titles.some(title => title.startsWith(normalized)) ? 2 : 3;
+    const titles = ability.title.map(searchForms);
+    const keywords = ability.keywords.flat().map(searchForms);
+    const words = [...titles, ...keywords, ...ability.goal.map(searchForms)];
+    if (!terms.every(term => words.some(word => searchFormsMatch(word,term,(a,b)=>a.includes(b))))) continue;
+    const rank = titles.some(title=>searchFormsMatch(title,normalized,(a,b)=>a===b)) ? 0
+      : keywords.some(word=>searchFormsMatch(word,normalized,(a,b)=>a===b)) ? 1
+      : titles.some(title=>searchFormsMatch(title,normalized,(a,b)=>a.startsWith(b))) ? 2 : 3;
     ranked.push({rank, id: ability.id, title: ability.title, goal: ability.goal, href: capabilityHref(ability.id)});
   }
   ranked.sort((a, b) => a.rank - b.rank);
@@ -129,7 +129,7 @@ function mountCapabilities(shell) {
   const content = shell.querySelector('.capabilities-content');
   const status = shell.querySelector('.capabilities-status');
   const progress = createLearningProgress();
-  let catalogueRequest, nodes, rendered, storageFailure;
+  let catalogueRequest, nodes, rendered, storageFailure, renderedSequence;
   let view = 'map';
   let renderVersion = 0;
   const getNodes = () => nodes ??= new Map(createNetwork().nodes.map(node => [node.id, node]));
@@ -202,13 +202,20 @@ function mountCapabilities(shell) {
     targetActions(entry, step, sequenceId, tracked);
   }
 
-  function begin(ability) {
+  function begin(ability,{restart=false}={}) {
     const ids = ability.steps.map(step => step.targetId);
     const snapshot = progress.snapshot();
-    const trackActions = isFullSequencePreview() || tracksSequenceActions(snapshot, savedSequence(snapshot, ability.id));
-    const outcome = progress.startSequence(ability.id, ids, {trackActions});
+    if(snapshot.warnings.includes('storage')){remember({ok:false,reason:'storage'});return;}
+    const active=savedSequence(snapshot,ability.id);
+    const trackActions = isFullSequencePreview() || tracksSequenceActions(snapshot, active);
+    // The detail may have been open before another tab started this ability.
+    // Resume that actual run rather than replacing its baseline.
+    const outcome = active&&!restart?{ok:true,resumed:true}:progress.startSequence(ability.id, ids, {
+      trackActions,preserveActive:true,
+      restartCompleted:restart?(fresh,run)=>!sequenceNextStep(fresh,run,{full:isFullSequencePreview()||tracksSequenceActions(fresh,run)}):null,
+    });
     remember(outcome);
-    if (trackActions && !outcome.ok) return;
+    if (!outcome.ok) return;
     const route = capabilityHref(ability.id, 'folge');
     if (location.hash === route) render({focus: true});
     else location.hash = route;
@@ -216,6 +223,8 @@ function mountCapabilities(shell) {
 
   const savedSequence = (snapshot, id) => (snapshot.sequences ?? [snapshot.activeSequence])
     .find(sequence => sequence?.skillId === id && (!isFullSequencePreview() || matchesAbilitySequence(sequence)));
+
+  const sequenceSignature=(snapshot,sequence)=>JSON.stringify(sequence?[sequence.skillId,sequence.startedAt,sequence.taskIds,tracksSequenceActions(snapshot,sequence)]:null);
 
   function relatedTopics(article, id) {
     const ids = topicIdsForCapability(id);
@@ -247,7 +256,7 @@ function mountCapabilities(shell) {
 
   function conclusion(article, ability) {
     const actions = add(article, 'div', null, 'capability-actions');
-    button(actions, ['Nochmal üben', '再练习一遍'], () => begin(ability));
+    button(actions, ['Nochmal üben', '再练习一遍'], () => begin(ability,{restart:true}));
     link(actions, ['Zur Fähigkeit', '返回学习技能'], capabilityHref(ability.id), 'open-step');
     const returnRoute=networkReturnHref();
     if(returnRoute!=='./faehigkeiten-baum.html')link(actions,['Zur Ausgangskarte','返回原来的地图位置'],returnRoute);
@@ -287,8 +296,16 @@ function mountCapabilities(shell) {
     if (!labels.length) return;
     const snapshot = progress.snapshot();
     const route = parseCapabilityHash(location.hash);
-    const ability = route?.phase === 'folge' && capabilityById.get(route.id);
-    const sequence = ability && savedSequence(snapshot, ability.id);
+    const ability = route?.id && capabilityById.get(route.id);
+    const active = ability && savedSequence(snapshot, ability.id);
+    if (ability&&route.phase!=='abschluss'&&renderedSequence!==sequenceSignature(snapshot,active)) {
+      // Rebuild the toolbar and task links as their sequence context changed.
+      // Progress-only changes use the targeted label updates below.
+      rendered = undefined;
+      render();
+      return;
+    }
+    const sequence = route?.phase==='folge'&&active;
     const next = sequence && sequenceNextStep(snapshot, sequence, {full:isFullSequencePreview()});
     for (const label of labels) {
       const target = label.dataset.progressTarget;
@@ -316,6 +333,7 @@ function mountCapabilities(shell) {
     const snapshot = progress.snapshot();
     const active = savedSequence(snapshot, ability.id);
     const tracked = tracksSequenceActions(snapshot, active);
+    renderedSequence=sequenceSignature(snapshot,active);
     if (phase === 'abschluss') {
       const full = isFullSequencePreview() || tracked;
       const unfinished = active && sequenceNextStep(snapshot, active, {full});

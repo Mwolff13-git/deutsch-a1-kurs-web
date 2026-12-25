@@ -27,6 +27,9 @@ export function courseRoute(hash){
   const moduleHash=/^(#(?:ueben|lernweg)\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=[a-z]+$/i.exec(hash);
   const [route,id,key,stepId]=(repeated?.[1]??moduleHash?.[1]??hash).replace(/^#/,'').split('/');
   const area=route==='ueben'||route==='nachbereitung'?'ueben':'lernweg';
+  if(route==='nachbereitung'&&(!valid(id)||(stepId!==undefined)||(key!==undefined&&!valid(key)))){
+    return {page:'directory',area,review:true,id:valid(id),key:null,stepId:null,invalidReview:true};
+  }
   if(route==='modul'&&(indexedModules.includes(id)||id==='zahlen'))return {page:'modul',area:'ueben',moduleId:id};
   if(route===''||route==='start'||route==='fortschritt'||route==='pruefungen'||route==='einstellungen'){
     return {page:route||'start',area};
@@ -95,6 +98,11 @@ export function courseObjectiveKeys(catalogue,entrySets){
       || (['self','form'].includes(e.type)&&e.fields?.some(f=>f.answers?.length)))
     .map(e=>set.id+'/'+e.id));
 }
+export function courseMixedObjectiveKeys(catalogue,entrySets){
+  return catalogue.filter(set=>!isExamSet(set)).flatMap(set=>entrySets.get(set.id)
+    .filter(e=>['self','form'].includes(e.type)&&e.fields?.some(f=>f.answers?.length)
+      &&e.fields.some(f=>!f.answers?.length)).map(e=>set.id+'/'+e.id));
+}
 export function resolveCourseIndex(payload,catalogue){
   if(payload?.version!==1||!Array.isArray(payload.sets))throw Error('Invalid course menu index');
   const all=[], seen=new Set(), byModule=new Map(indexedModules.map(m=>[m,[]]));
@@ -122,7 +130,15 @@ export function resolveCourseIndex(payload,catalogue){
       objectiveKeys.add(key);
     }
   }
-  return {all,byModule,objectiveKeys};
+  const mixedObjectiveKeys=new Set();
+  if(payload.mixedObjectiveKeys!==undefined){
+    if(!Array.isArray(payload.mixedObjectiveKeys))throw Error('Invalid mixed objective menu index');
+    for(const key of payload.mixedObjectiveKeys){
+      if(!objectiveKeys.has(key)||mixedObjectiveKeys.has(key))throw Error('Invalid mixed objective menu key');
+      mixedObjectiveKeys.add(key);
+    }
+  }
+  return {all,byModule,objectiveKeys,mixedObjectiveKeys};
 }
 export function courseModuleEntryLabel(row){
   return [row.word?.[0]||row.title,row.word?.[1]||row.titleZh];
@@ -130,7 +146,7 @@ export function courseModuleEntryLabel(row){
 export function findCourseModuleRows(rows,query){
   const terms=searchAlias(query).split(' ').filter(Boolean);
   return rows.filter(row=>{
-    const text=searchAlias([row.set.title,row.set.zh,row.title,row.titleZh,...(row.word??[])].join(' '));
+    const text=searchAlias([row.set.title,row.set.zh,row.title,row.titleZh,...(row.word??[]),...(row.numberAliases??[])].join(' '));
     return terms.every(term=>text.includes(term));
   });
 }
@@ -145,7 +161,11 @@ export function courseModuleVariants(rows){
   for(const keys of groups.values())if(keys.length>1)keys.forEach((key,i)=>numbers.set(key,i+1));
   return numbers;
 }
+export function courseProgressReadable(snapshot){
+  return !!snapshot&&!snapshot.warnings?.some(w=>w==='storage'||w==='damaged');
+}
 export function courseOverview(index,snapshot,now=Date.now()){
+  if(!courseProgressReadable(snapshot))return null;
   const counts=new Map([['kurs',{done:0,total:0,repeat:0}],['lernweg',{done:0,total:0,repeat:0}],
     ...[...indexedModules,'zahlen'].map(m=>[m,{done:0,total:0,repeat:0}])]);
   let latest=null, revisit=null, due=null;

@@ -1,8 +1,16 @@
 import {assetURL} from './assets.js?v=skills-site3';
 import {node,btn,dual} from './components.js?v=skills-site3';
+// Two reviewed pairs have a shorter nominal slow recording. Keep the exact
+// normal recording and provide deliberate pitch-preserving slower playback.
+// This is deliberately pair-specific: unrelated slow clips and scoring stay unchanged.
+const slowFallbacks=new Map([
+  ['medien/lernen/56b64985d57f2645f719d503975ef89913d5bb80cdeca1f3777473787e004899.wav','medien/lernen/99482e650c37b7164f18babb609a8ffdd13fbe6b2997efce4049280c84ec0629.wav'],
+  ['medien/lernen/62fb002078e03ad24adf7fbd542801b71c5ce10512abeac7b14440fccde9c330.wav','medien/lernen/a716663b60d3ae023db98b139f3e490f61bf7c6cbc95cac6951ea2c03763c9ab.wav']
+]);
 export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,completeWithSlowClip=false,explainNormalCompletion=false,allowed=()=>true}={}){
   const normal=assetURL(typeof audio==='string'?audio:audio?.normal);
-  const slow=assetURL(audio?.slow);
+  const slowFallback=typeof audio?.slow==='string'&&slowFallbacks.get(audio.normal)===audio.slow;
+  const slow=slowFallback?normal:assetURL(audio?.slow);
   if(!normal)return null;
   const box=node('div',null,'study-audio');
   const controls=node('div',null,'controls');
@@ -11,7 +19,7 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   let active=true, playback=0, eligible=false, running=false, completed=false;
   // The static test host can return a complete WAV to a Range request.
   // Prepare same-origin object URLs so play() stays inside the click handler.
-  const pending = new Map(), objects = new Map();
+  const pending = new Map(), objects = new Map(), retryFresh = new Set();
   const buttons = new Map();
   const canUse=()=>active&&allowed();
   function register(url,button){
@@ -26,7 +34,7 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     pending.clear();
     delete status.dataset.loading;
   }
-  function prepare(url){
+  function prepare(url,requested=false){
     if(!canUse()||pending.has(url)||objects.has(url))return;
     setDisabled(url,true);
     const controller=new AbortController(),request={controller,timer:null};
@@ -37,7 +45,12 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
       clearTimeout(request.timer);pending.delete(url);setDisabled(url,false);
       if(!canUse())return;
       if(failed){
+        retryFresh.add(url);
         status.textContent='Audio konnte nicht geladen werden. Tippe erneut auf die Wiedergabe. · 无法加载音频。请再次点按播放。';
+        delete status.dataset.loading;
+      }else if(requested){
+        retryFresh.delete(url);
+        status.textContent='Audio bereit. Tippe erneut auf die gewünschte Wiedergabe. · 音频已就绪。请再次点按所需的播放按钮。';
         delete status.dataset.loading;
       }else if(!pending.size&&status.dataset.loading){
         status.textContent='';delete status.dataset.loading;
@@ -48,7 +61,7 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
       controller.abort();finish(true);
     },8000);
     // A hung response body is bounded by the same deadline as headers.
-    Promise.resolve().then(()=>canUse()&&current()?fetch(url,{credentials:'same-origin',signal:controller.signal}):null)
+    Promise.resolve().then(()=>canUse()&&current()?fetch(url,{credentials:'same-origin',signal:controller.signal,...(retryFresh.has(url)?{cache:'no-store'}:{})}):null)
       .then(async response=>{
         if(!response)return;
         if(!response.ok)throw Error('Audio download failed');
@@ -71,13 +84,15 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
     if(!src){
       status.textContent='Audio wird geladen. · 正在加载音频。';
       status.dataset.loading='true';
-      prepare(url);
+      prepare(url,true);
       return;
     }
     delete status.dataset.loading;
     stop();const current=playback;
     if(player.src!==src)player.src=src;
-    player.playbackRate=speed==='slow'?(audio?.slowRate??(slow?1:0.82)):1;
+    player.preservesPitch=true;
+    if('webkitPreservesPitch' in player)player.webkitPreservesPitch=true;
+    player.playbackRate=speed==='slow'?(slowFallback?0.82:(audio?.slowRate??(slow?1:0.82))):1;
     // Only a separate, natively slower recording may complete an opted-in listening task.
     // Replaying the normal clip at a reduced playback rate never completes it.
     eligible=speed==='normal'||(completeWithSlowClip&&!normalOnly&&slow&&slow!==normal&&player.playbackRate===1);
@@ -110,7 +125,27 @@ export function audioControl(audio, dispose, onEnd=()=>{}, {normalOnly=false,com
   });
   player.addEventListener('seeking',()=>{if(player.currentTime>0)eligible=false;});
   player.addEventListener('ratechange',()=>{if(player.playbackRate!==1)eligible=false;});
-  player.addEventListener('error',()=>{running=false;eligible=false;if(active)status.textContent='Audio konnte nicht geladen werden. · 无法加载音频。';});
+  player.addEventListener('error',()=>{
+    // A successful HTTP response is not proof of decodable media. Release only
+    // the object actually assigned to this player; a later click fetches fresh bytes.
+    if(!active)return;
+    const failed=player.src;
+    if(![...objects.values()].includes(failed))return;
+    stop();
+    for(const [url,object] of objects){
+      if(object!==failed)continue;
+      objects.delete(url);
+      retryFresh.add(url);
+      player.removeAttribute('src');
+      player.load();
+      URL.revokeObjectURL(object);
+      break;
+    }
+    if(canUse()){
+      status.textContent='Audio konnte nicht geladen werden. Tippe erneut auf die Wiedergabe. · 无法加载音频。请再次点按播放。';
+      delete status.dataset.loading;
+    }
+  });
   function hide(){if(document.hidden&&running)stop(true);}
   // Stop another player on the same page when a new clip starts.
   const peer=event=>{if(event.detail!==player&&running)stop(true);};

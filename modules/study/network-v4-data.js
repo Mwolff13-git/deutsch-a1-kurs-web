@@ -1,8 +1,10 @@
+import {searchForms,searchFormsMatch as compareForms} from './skill-network-search.js';
 import {canUseNetwork,isExamCourseRoute,isExamSet} from './exam-network-policy.js';
 import {reviewedV4EntryTitle} from './network-v4-reviewed-titles.js';
 import {prepareFullNetwork} from './network-v2-full-overlay.js';
 import {RAIL_THEME,RAIL_PORTAL,railThemeTitle,railSeriesTitle,railSeriesLinkTitle,railFamilyTitles} from './rail-series-labels.js';
 import {stepGroupRegister} from './network-step-register.js';
+import {prepareStepExpansion} from './network-step-expansion.js';
 
 const ROOT='a1-root';
 const retention='ret:v4-catalog';
@@ -10,10 +12,6 @@ const compare=(a,b)=>a<b?-1:a>b?1:0;
 const sortNodes=(a,b)=>(a.order??0)-(b.order??0)||compare(a.id,b.id);
 const protectedId=value=>typeof value==='string'&&value.split(/[/:#]/u).some(isExamSet);
 const allowedRoute=value=>value==null||/^#(?:lernweg|ueben)\/[\w.-]+(?:\/[\w.-]+)*$/u.test(value)||/^\.\/verben\/\?(?:verb|grammatik)=[\w%.-]+$/u.test(value);
-const cleanSearch=value=>String(value??'').trim().toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/ß/gu,'ss');
-const searchUmlautAlias=value=>cleanSearch(String(value??'').toLowerCase().normalize('NFKC').replace(/ä/gu,'ae').replace(/ö/gu,'oe').replace(/ü/gu,'ue'));
-const searchForms=value=>[cleanSearch(value),searchUmlautAlias(value)];
-const compareForms=(a,b,match)=>match(a[0],b[0])||match(a[1],b[1]);
 const contains=(text,query)=>text.includes(query);
 const equals=(text,query)=>text===query;
 const starts=(text,query)=>text.startsWith(query);
@@ -33,7 +31,7 @@ const hasVerifiedBonnSource=n=>n?.progressId===BONN_ENTRY&&
  n?.setId==='extra-m06-l03-train-timetable'&&n?.entryId==='extra-m06-l03-train-timetable-3';
 
 /** Read-only projection over allowlisted, separately loaded metadata. Never accepts a raw exercise set. */
-export function createV4Index({overview,catalog,relations,context,full=false,fullData=null}={}) {
+export function createV4Index({overview,catalog,relations,context,full=false,fullData=null,stepExpansion=false,stepExpansionRevision=3,stepExpansionV4Data}={}) {
  const sourceCommit=overview?.sourceCommit;
  if(overview?.schema!=='lernnetz-v4-overview/v1'||!sourceCommit||!Array.isArray(overview.nodes))throw Error('Invalid V4 overview');
  for(const [doc,name,field] of [[catalog,'catalog','nodes'],[relations,'relations','edges']]){
@@ -71,6 +69,9 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
   edges.set(id,edge);add(adjacency,a,edge);if(b!==a)add(adjacency,b,edge);
   if(kind==='v4-membership'||kind==='v4-containment'||kind==='v4-retention'||kind==='v4-theme'||kind==='v4-context-package')add(descendants,a,edge);
  }
+ const stepProjection=prepareStepExpansion({overview,nodes,edges,active:stepExpansion===true&&expanded?.active===true,revision:stepExpansionRevision,continuation:stepExpansionV4Data});
+ const modeNode=(id,mode)=>mode==='steps'&&stepProjection?stepProjection.stepNode(id):nodes.get(id);
+ const modeOldEdge=(edge,mode)=>mode!=='steps'||!stepProjection||stepProjection.oldEdgeAllowed(edge);
  const allowed=()=>canUseNetwork(typeof context==='function'?context():context);
  const edgeVisible=(edge,pilot)=>(!edge.pilotOnly||pilot===true)&&!expanded?.hidden.has(edge.id);
  const ownedSubtopics=(themeId,{pilot=false}={})=>{
@@ -78,14 +79,15 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
   return [...new Set((descendants.get(themeId)??[]).filter(e=>e.kind==='v4-membership'&&edgeVisible(e,pilot)).map(e=>e.b))]
    .map(id=>nodes.get(id)).filter(n=>n.kind==='subtopic'&&n.themeIds.includes(themeId)).sort(sortNodes);
  };
- const localNeighbors=(id,pilot)=>{
+ const localNeighbors=(id,pilot,mode='themes')=>{
+  if(pilot)mode='themes';
   const unique=new Map();
-  for(const edge of adjacency.get(id)??[]){
+  for(const edge of [...(adjacency.get(id)??[]).filter(e=>modeOldEdge(e,mode)),...(mode==='steps'&&!pilot?stepProjection?.adjacency.get(id)??[]:[])]){
    if(!edgeVisible(edge,pilot))continue;
    const peer=edge.a===id?edge.b:edge.a;
    if(peer!==id)add(unique,peer,edge);
   }
-  return Array.from(unique,([peer,all])=>({node:nodes.get(peer),edge:all[0],edges:all})).sort((a,b)=>sortNodes(a.node,b.node));
+  return Array.from(unique,([peer,all])=>({node:modeNode(peer,mode),edge:all[0],edges:all})).sort((a,b)=>sortNodes(a.node,b.node));
  };
  const bonnStep=nodes.get(BONN_STEP),bonnEntry=nodes.get(BONN_ENTRY);
  const verifiedBonn=hasVerifiedBonnSource(bonnStep)&&hasVerifiedBonnSource(bonnEntry)&&
@@ -122,7 +124,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
  };
  const searchable=[...nodes.values()].filter(n=>n.kind!=='retention'&&(!full||n.id!==RAIL_PORTAL)).sort(sortNodes);
  const searchText=new Map(searchable.map(n=>{
-  const labels=[...n.title,...(originalTitles.get(n.id)??[]),...(expanded?.aliases.get(n.id)??[]),n.id,...(isBonn(n)?bonnAliases:n.id==='verb:abfahren'&&n.href==='./verben/?verb=abfahren'?['出发']:[])];
+  const labels=[...n.title,...(originalTitles.get(n.id)??[]),...(expanded?.aliases.get(n.id)??[]),n.id,...(stepProjection?.added.get(n.id)?.title??[]),...(isBonn(n)?bonnAliases:n.id==='verb:abfahren'&&n.href==='./verben/?verb=abfahren'?['出发']:[])];
   if(full&&n.id===RAIL_THEME)labels.push('Zugpilot','火车试学',RAIL_PORTAL,...railSeriesTitle);
   return [n.id,{fields:labels.map(searchForms),combined:searchForms(labels.join(' '))}];
  }));
@@ -135,7 +137,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
    if(mode==='themes'&&nodes.get(focusId).kind==='theme'){
     if(pilot&&!pilotThemes.has(focusId))return {mode,rootId:focusId,nodes:[],edges:[]};
     ids=new Set([focusId,ROOT,...ownedSubtopics(focusId,{pilot}).map(n=>n.id)]);
-   }else ids=new Set([focusId,...localNeighbors(focusId,pilot).map(x=>x.node.id)]);
+   }else ids=new Set([focusId,...localNeighbors(focusId,pilot,mode).map(x=>x.node.id)]);
   }else{
    ids=new Set([ROOT]);
    for(const node of overview.nodes){
@@ -146,12 +148,19 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
      }
     }else if(node.kind==='skill'||node.kind==='navigation'&&(!full||node.id!==RAIL_PORTAL)||node.kind==='entry'&&node.stage===5)ids.add(node.id);
    }
+   if(mode==='steps'&&!pilot&&stepProjection)for(const id of stepProjection.added.keys())ids.add(id);
   }
-  return {mode,rootId:focusId??ROOT,nodes:[...ids].map(id=>nodes.get(id)).sort(sortNodes),edges:[...edges.values()].filter(e=>edgeVisible(e,pilot)&&(!e.localOnly||focusId!=null)&&ids.has(e.a)&&ids.has(e.b))};
+  const isExpanded=mode==='steps'&&!pilot&&stepProjection;
+  const projectionMode=pilot?'themes':mode;
+  return {mode,rootId:focusId??ROOT,nodes:[...ids].map(id=>modeNode(id,projectionMode)).sort(sortNodes),edges:[...[...edges.values()].filter(e=>modeOldEdge(e,projectionMode)),...(isExpanded?stepProjection.edges:[])].filter(e=>edgeVisible(e,pilot)&&(!e.localOnly||focusId!=null)&&ids.has(e.a)&&ids.has(e.b)),...(isExpanded?{stepRegister:stepProjection.register}:{})};
  }
  return Object.freeze({
   get(id){return allowed()?nodes.get(id)??null:null;},
-  neighbors(id,{pilot=false}={}){return allowed()?localNeighbors(id,pilot):[];},
+  get stepExpansionActive(){return allowed()&&!!stepProjection;},
+  get stepExpansionRevision(){return allowed()?stepProjection?.revision??null:null;},
+  get stepFamilyTitles(){return allowed()?new Map(stepProjection?.familyTitles):new Map();},
+  stepNode(id){return allowed()?modeNode(id,'steps')??null:null;},
+  neighbors(id,{pilot=false,mode='themes'}={}){return allowed()?localNeighbors(id,pilot,mode):[];},
   ownedSubtopics,
   children(id,{pilot=false}={}){
    if(!allowed())return [];
@@ -188,7 +197,17 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
    for(const node of ranks.flat()){
     if(!isBonn(node)){
       const key=sharedById.get(node.id);
-      if(!key){results.push(node);continue;}
+      if(!key){
+        const extra=stepProjection?.added.get(node.id);
+        if(extra){
+          const family=stepProjection.familyTitles.get(stepProjection.register[node.id][1]);
+          const steps={mode:'steps',node:extra,label:Object.freeze(['Lernschritte · Stufe '+extra.stage+' · '+family[0],'学习步骤 · 第 '+extra.stage+' 级 · '+family[1]])};
+          const theme=entranceOf(node);
+          const chosen=mode==='steps'?extra:node;
+          results.push(Object.freeze({...chosen,searchEntrances:Object.freeze([Object.freeze(theme),Object.freeze(steps)])}));
+        }else results.push(node);
+        continue;
+      }
       if(seenShared.has(key))continue;
       seenShared.add(key);
       const alternatives=shared.get(key);

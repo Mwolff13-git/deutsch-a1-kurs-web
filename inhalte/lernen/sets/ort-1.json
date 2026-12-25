@@ -207,7 +207,7 @@
       "passageZh": "灯正对着桌面中心的上方，没有碰到桌子。",
       "sourceId": "ort-above",
       "skill": "read",
-      "passage": "Die Lampe ist höher als der Tisch. Ihr Licht fällt senkrecht auf die Mitte der Tischplatte.",
+      "passage": "Die Lampe hängt höher als der Tisch und berührt ihn nicht. Ihr Licht fällt senkrecht auf die Mitte der Tischplatte.",
       "feedback": {
         "de": "Die Lampe hängt höher als der Tisch und berührt ihn nicht.",
         "zh": "灯在桌子上方，没有碰到桌子。"

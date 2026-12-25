@@ -987,10 +987,12 @@
     {
       "id": "d27-web-write",
       "type": "self",
-      "prompt": "Wähle einen schwierigen Hinweis. Schreibe, was du jetzt tun sollst.",
-      "zh": "选一条难懂的提示，用自己的话写出现在该做什么。",
+      "prompt": "Lies den Hinweis. Schreibe mit eigenen Worten, was du jetzt tun sollst.",
+      "zh": "阅读这条提示，用自己的话写出现在该做什么。",
       "solution": "Ich muss bis Freitag antworten. Am Montag ist es zu spät.",
-      "sourceType": "lernweg-schreiben"
+      "sourceType": "lernweg-schreiben",
+      "passage": "Bitte antworten Sie bis Freitag. Am Montag ist es zu spät.",
+      "passageZh": "请在星期五之前（含星期五）回复。星期一就太晚了。"
     }
   ]
 }

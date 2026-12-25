@@ -40,7 +40,7 @@ function pathLinks(view, path, fullRailSeries) {
   view.append(grid);
 }
 
-export function renderSkills(page, {path, step, stepId, move, dispose, renderEntry, trackEntry, repeating=false, sequenceContext=false, fullRailSeries=false}) {
+export function renderSkills(page, {path, step, stepId, move, dispose, renderEntry, trackEntry, sourceSet=()=>undefined, repeating=false, sequenceContext=false, fullRailSeries=false}) {
   const stepHref=(pathId,stepId)=>courseRepeatHref(skillsRoute(pathId,stepId),repeating);
   const view = node('section', null, 'study-area rail-pilot skills-view');
   view.dataset.skillView = step?.id ?? (path ? path.id + (stepId === 'abschluss' ? '-abschluss' : '') : 'uebersicht');
@@ -108,7 +108,7 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
       renderEntry(panel, step.entry, dispose, progress.box, result => {
         progress.onResult(result);
         if (requiresSelfCheck) next.hidden = result !== 'reviewed';
-      });
+      },step.source?sourceSet(step.source[0]):undefined);
       progress.sequence.watchFields(panel);
       progress.sequence.watchSequenceContext((_active, permitted, fullSequence) => {
         footer.hidden = fullSequence || !permitted;

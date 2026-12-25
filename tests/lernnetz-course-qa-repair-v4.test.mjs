@@ -1,14 +1,15 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,mkdirSync,cpSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {assessForm,checkAnswer} from '../modules/study/model.js';
 import {isExamSet} from '../modules/study/exam-network-policy.js';
-import {describeRepairDelta,proposeRepairOverlay,repairBaseCorpus,historicalCorpus,verifyCourseQaOverlay,REPAIR_SCHEMA,REPAIR_BASE,PRIOR_REST_SHA256} from '../tools/check-course-qa-overlay.mjs';
+import {describeRepairDelta,proposeRepairOverlay,repairBaseCorpus,historicalCorpus,verifyCourseQaOverlay,REPAIR_SCHEMA,REPAIR_BASE,PRIOR_REST_SHA256,QA5_BASE} from '../tools/check-course-qa-overlay.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const source=process.env.COURSE_QA_HISTORICAL_SOURCE??root;
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -432,16 +433,23 @@ test('active recall accepts exact synonyms but not different action or missing/w
 });
 test('V4 verifies exact previous approvals and candidate repair pointers, but a draft itself never authorizes publication',t=>{
  const base=repairBaseCorpus(source),original=historicalCorpus(source);
- const draft=proposeRepairOverlay({site:root,source});
+ // The V4 gate must be tested against exactly the V4 release, not later
+ // independently approved V5 edits. Keep every former assertion, including
+ // raw exam bytes and exact candidate hashes, on the pinned pre-V5 corpus.
+ const dir=mkdtempSync(join(tmpdir(),'course-qa-repair-fixture-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const site=join(dir,'v4-site');mkdirSync(join(site,'inhalte/lernen/sets'),{recursive:true});mkdirSync(join(site,'tools/inventories'),{recursive:true});
+ for(const path of original.sets.keys())writeFileSync(join(site,path),execFileSync('git',['-C',source,'show',QA5_BASE+':'+path]));
+ for(const path of ['inhalte/lernen/katalog.json','tools/inventories/course-qa-overlay-v1.json','tools/inventories/course-qa-overlay-v2.json','tools/inventories/course-qa-overlay-v3.json'])writeFileSync(join(site,path),execFileSync('git',['-C',source,'show',QA5_BASE+':'+path]));
+ cpSync(join(root,'inhalte/lernen/network-v4'),join(site,'inhalte/lernen/network-v4'),{recursive:true});
+ const draft=proposeRepairOverlay({site,source});
  assert.equal(draft.schema,REPAIR_SCHEMA);assert.equal(draft.baseSource,REPAIR_BASE);
  assert.equal(draft.priorRestOverlaySha256,PRIOR_REST_SHA256);assert.equal(draft.status,'draft');
  assert.deepEqual(draft.totals,{sets:237,entries:1802,formalSets:7,formalEntries:93});
  assert.equal(draft.sets.length,9);assert.equal(draft.sets.flatMap(s=>s.entries).length,20);
  assert.equal(draft.sets.flatMap(s=>s.entries.flatMap(e=>e.changes)).length,68);
- const dir=mkdtempSync(join(tmpdir(),'course-qa-repair-fixture-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const mf=join(dir,'review.json');
  const write=obj=>{const raw=bytes(obj);writeFileSync(mf,raw);return sha(raw);};
- const verify=pin=>verifyCourseQaOverlay({site:root,source,manifestPath:mf,manifestSha256:pin});
+ const verify=pin=>verifyCourseQaOverlay({site,source,manifestPath:mf,manifestSha256:pin});
  assert.throws(()=>verify(write(draft)),/draft cannot/);
  // Synthetic fixture checks only verifier mechanics, not release approval.
  const fixture=structuredClone(draft);fixture.status='approved';fixture.review={reviewer:'Synthetic unit-test reviewer',scope:'Fixture only; never a release approval'};
@@ -449,7 +457,7 @@ test('V4 verifies exact previous approvals and candidate repair pointers, but a 
  const pin=write(fixture);const gate=verify(pin);
  assert.equal(gate.changedSets,199);
  for(const set of draft.sets){
-  const raw=readFileSync(join(root,set.path));assert.equal(sha(raw),set.newSha256);
+  const raw=readFileSync(join(site,set.path));assert.equal(sha(raw),set.newSha256);
   assert.ok(gate.allowsPinnedSet(set.path,sha(original.sets.get(set.path)),sha(raw)));
   assert.equal(sha(base.sets.get(set.path)),set.oldSha256);
  }
@@ -459,7 +467,7 @@ test('V4 verifies exact previous approvals and candidate repair pointers, but a 
  const extra=structuredClone(fixture);extra.sets[0].entries[0].changes[0].qaIssueIds=['OTHER'];
  assert.throws(()=>verify(write(extra)),/missing\/wrong QA approval ID/);
  for(const [path,content]of base.sets){
-  const s=JSON.parse(content);if(isExamSet(s))assert.equal(sha(readFileSync(join(root,path))),sha(content),path+' immutable exam');
+  const s=JSON.parse(content);if(isExamSet(s))assert.equal(sha(readFileSync(join(site,path))),sha(content),path+' immutable exam');
  }
 });
 test('repair eligibility rejects altered IDs, protected fields, wrong aliases, partial context, prior-answer removals and unapproved changes',()=>{

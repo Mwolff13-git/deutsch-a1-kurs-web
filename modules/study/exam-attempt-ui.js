@@ -130,8 +130,20 @@ export function renderExamAttempt(page, {set, entries, fingerprint, state, store
   async function save(action, href) {
     if (pending) return;
     pending = true;
-    const result = await action();
-    pending = false;
+    // The accepted value must remain the only editable answer until this
+    // transaction settles. Otherwise a newer unsaved draft can be lost when
+    // the committed revision triggers a redraw.
+    const controls = [...view.querySelectorAll('input, textarea, select, button')];
+    const states = controls.map(control => control.disabled);
+    controls.forEach(control => { control.disabled = true; });
+    notice.replaceChildren(dual('span','Prüfung wird gespeichert …','正在保存考试…'));
+    let result;
+    try { result = await action(); }
+    catch { result = {ok:false,reason:'storage'}; }
+    finally {
+      pending = false;
+      controls.forEach((control,index)=>{ control.disabled = states[index]; });
+    }
     if (!view.isConnected) {
       if (result.ok) redraw();
       return;

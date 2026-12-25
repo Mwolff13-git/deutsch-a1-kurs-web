@@ -1,0 +1,1111 @@
+[
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyKey": "xt-1-words-alphabet",
+    "familyDe": "Alphabet und Buchstabieren",
+    "familyZh": "字母与拼读",
+    "targetId": "lernweg-tag-02/d02-redaktion-03-a",
+    "title": [
+      "V wie Vau",
+      "字母 V 的读法"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-02/d02-redaktion-03-a",
+    "themeIds": [],
+    "entryPromptDe": "Das V heißt Vau.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-02.json",
+    "sourceEntryId": "d02-redaktion-03-a",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/5a52beecdde61c337e3364b319f45bacd3861a5fe5cc72ff8f00424a0fa9cb14.wav",
+        "bytes": 73484,
+        "sha256": "5a52beecdde61c337e3364b319f45bacd3861a5fe5cc72ff8f00424a0fa9cb14"
+      },
+      "slow": {
+        "path": "medien/lernen/1b77585a3b1a40dea9cafaad3c02012c8703dcb45d8a34e279419316f3818280.wav",
+        "bytes": 85918,
+        "sha256": "1b77585a3b1a40dea9cafaad3c02012c8703dcb45d8a34e279419316f3818280"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyKey": "xt-1-words-alphabet",
+    "familyDe": "Alphabet und Buchstabieren",
+    "familyZh": "字母与拼读",
+    "targetId": "lernweg-tag-02/d02-redaktion-03-b",
+    "title": [
+      "W wie We",
+      "字母 W 的读法"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-02/d02-redaktion-03-b",
+    "themeIds": [],
+    "entryPromptDe": "Das W heißt We.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-02.json",
+    "sourceEntryId": "d02-redaktion-03-b",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/0a84709da388686722e17969a53824bedd1abc730147326aa8d2ff53291863af.wav",
+        "bytes": 76364,
+        "sha256": "0a84709da388686722e17969a53824bedd1abc730147326aa8d2ff53291863af"
+      },
+      "slow": {
+        "path": "medien/lernen/5c07bc1c783c118bc0ccd9c9ba03a29ecda29c5c8302df9cdb38ca38e4ac42b9.wav",
+        "bytes": 88914,
+        "sha256": "5c07bc1c783c118bc0ccd9c9ba03a29ecda29c5c8302df9cdb38ca38e4ac42b9"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyKey": "xt-1-words-alphabet",
+    "familyDe": "Alphabet und Buchstabieren",
+    "familyZh": "字母与拼读",
+    "targetId": "lernweg-tag-02/d02-redaktion-02-a",
+    "title": [
+      "Namen buchstabieren: Lea",
+      "逐字母拼出 Lea"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-02/d02-redaktion-02-a",
+    "themeIds": [],
+    "entryPromptDe": "L – E – A",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-02.json",
+    "sourceEntryId": "d02-redaktion-02-a",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/2be4e41b24e793f6b92723128c19fbe083a8ef0c4df523be8a6390a286945638.wav",
+        "bytes": 79724,
+        "sha256": "2be4e41b24e793f6b92723128c19fbe083a8ef0c4df523be8a6390a286945638"
+      },
+      "slow": {
+        "path": "medien/lernen/37dc4f47fe358b9d3994314b27543056de9fea6cf06b07b741ff16c31b8c8391.wav",
+        "bytes": 93076,
+        "sha256": "37dc4f47fe358b9d3994314b27543056de9fea6cf06b07b741ff16c31b8c8391"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyKey": "xt-1-words-instruction",
+    "familyDe": "Aufgaben verstehen",
+    "familyZh": "理解练习指令",
+    "targetId": "lernweg-tag-02/d02-redaktion-04-a",
+    "title": [
+      "Hören Sie",
+      "请听"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-02/d02-redaktion-04-a",
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Hören Sie.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-02.json",
+    "sourceEntryId": "d02-redaktion-04-a",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/6d9314c147fb5ad457b177e685e55b3fbe7a0c763c79b627250e4fe62a17e181.wav",
+        "bytes": 31020,
+        "sha256": "6d9314c147fb5ad457b177e685e55b3fbe7a0c763c79b627250e4fe62a17e181"
+      },
+      "slow": {
+        "path": "medien/lernen/2f27e52ccf9d062bc14652084141c394258192ad289d3b6456821a9a5ca5dd92.wav",
+        "bytes": 36140,
+        "sha256": "2f27e52ccf9d062bc14652084141c394258192ad289d3b6456821a9a5ca5dd92"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyKey": "xt-1-words-instruction",
+    "familyDe": "Aufgaben verstehen",
+    "familyZh": "理解练习指令",
+    "targetId": "lernweg-tag-02/d02-redaktion-04-b",
+    "title": [
+      "Kreuzen Sie an",
+      "请勾选"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-02/d02-redaktion-04-b",
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Kreuzen Sie an.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-02.json",
+    "sourceEntryId": "d02-redaktion-04-b",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/b3276943d80f55356b6556e03ab719313713ff056f9db6b4e81b21104a2c4958.wav",
+        "bytes": 45132,
+        "sha256": "b3276943d80f55356b6556e03ab719313713ff056f9db6b4e81b21104a2c4958"
+      },
+      "slow": {
+        "path": "medien/lernen/6b2c6696740dce79bb8c01676c27269db520380f1d9a6d761f324d082ccca67a.wav",
+        "bytes": 53064,
+        "sha256": "6b2c6696740dce79bb8c01676c27269db520380f1d9a6d761f324d082ccca67a"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyKey": "xt-1-grammar-present",
+    "familyDe": "Sein und haben",
+    "familyZh": "sein 和 haben",
+    "targetId": "finder-05/a1-alltag-a06",
+    "title": [
+      "Ich und haben",
+      "ich 对应的 haben 形式"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/finder-05/a1-alltag-a06",
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "Welche Form von „haben“ passt zu „ich“?",
+    "sourceFile": "inhalte/lernen/sets/finder-05.json",
+    "sourceEntryId": "a1-alltag-a06",
+    "audio": {}
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyKey": "xt-1-grammar-present",
+    "familyDe": "Sein und haben",
+    "familyZh": "sein 和 haben",
+    "targetId": "special-m09-l01-workplace-person/special-m09-l01-workplace-person-1",
+    "title": [
+      "Beruf: sein mit er",
+      "职业表达：er 与 sein"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/special-m09-l01-workplace-person/special-m09-l01-workplace-person-1",
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "Ben ___ Koch.",
+    "sourceFile": "inhalte/lernen/sets/special-m09-l01-workplace-person.json",
+    "sourceEntryId": "special-m09-l01-workplace-person-1",
+    "audio": {}
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyKey": "x-1-grammar-01",
+    "familyDe": "Satz und Frage als Muster",
+    "familyZh": "陈述句与疑问句示例",
+    "targetId": "lernweg-tag-01/d01-c11",
+    "title": [
+      "Wo wohnst du?",
+      "你住在哪里？"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-01/d01-c11",
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Wo wohnst du?",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-01.json",
+    "sourceEntryId": "d01-c11",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/1978f7b40854d48390d1cb74947a2fbd4f1a4e63440ad69db0cafda738ff0367.wav",
+        "bytes": 39852,
+        "sha256": "1978f7b40854d48390d1cb74947a2fbd4f1a4e63440ad69db0cafda738ff0367"
+      },
+      "slow": {
+        "path": "medien/lernen/69cb774a9e065b3d87e6981aa96da9d51b164e2a3f54580d9b9f3cc4dab3acea.wav",
+        "bytes": 46426,
+        "sha256": "69cb774a9e065b3d87e6981aa96da9d51b164e2a3f54580d9b9f3cc4dab3acea"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "listening",
+    "familyKey": "xt-1-listening-numbers",
+    "familyDe": "Zahlen im Gehör",
+    "familyZh": "听辨数字",
+    "targetId": "lernweg-tag-02/d02-m01-l03-listen-quiz",
+    "title": [
+      "Hausnummer hören",
+      "听出门牌号码"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#lernweg/lernweg-tag-02/d02-m01-l03-listen-quiz",
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Welche Hausnummer ist richtig?",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-02.json",
+    "sourceEntryId": "d02-m01-l03-listen-quiz",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/76a5f25202136908590aae1d1bf6d3c9ee57849cd4d6f7d5234df66774822fb4.wav",
+        "bytes": 466604,
+        "sha256": "76a5f25202136908590aae1d1bf6d3c9ee57849cd4d6f7d5234df66774822fb4"
+      },
+      "slow": {
+        "path": "medien/lernen/49efd606bda038dc1738278688596ad2de4dac7ec275e3306452f9d6ab8dbfbd.wav",
+        "bytes": 753164,
+        "sha256": "49efd606bda038dc1738278688596ad2de4dac7ec275e3306452f9d6ab8dbfbd"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "listening",
+    "familyKey": "xt-1-listening-numbers",
+    "familyDe": "Zahlen im Gehör",
+    "familyZh": "听辨数字",
+    "targetId": "lernweg-tag-03/d03-m02-l01-listen-quiz",
+    "title": [
+      "Telefonnummer des Büros hören",
+      "听出办公室电话号码"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#lernweg/lernweg-tag-03/d03-m02-l01-listen-quiz",
+    "themeIds": [],
+    "entryPromptDe": "Welche Nummer hat das Büro?",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-03.json",
+    "sourceEntryId": "d03-m02-l01-listen-quiz",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/dd9e4a0ad9c36dc39314f478f5795222f00a2cba33d1edfda4b8cf237a541b19.wav",
+        "bytes": 713324,
+        "sha256": "dd9e4a0ad9c36dc39314f478f5795222f00a2cba33d1edfda4b8cf237a541b19"
+      },
+      "slow": {
+        "path": "medien/lernen/b33677d86acdb5766c69eb5a27f388caa1c899e0bd3c11b3eef1917de989b4bc.wav",
+        "bytes": 890924,
+        "sha256": "b33677d86acdb5766c69eb5a27f388caa1c899e0bd3c11b3eef1917de989b4bc"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "lane": "reading",
+    "familyKey": "x-1-reading-01",
+    "familyDe": "Name und Adressangabe",
+    "familyZh": "姓名与地址信息",
+    "targetId": "finder-13/a1-alltag-u01",
+    "title": [
+      "Familiennamen im Formular finden",
+      "在表格中找出姓氏"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/finder-13/a1-alltag-u01",
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Was ist Maras Familienname?",
+    "sourceFile": "inhalte/lernen/sets/finder-13.json",
+    "sourceEntryId": "a1-alltag-u01",
+    "audio": {}
+  },
+  {
+    "stage": 1,
+    "lane": "response",
+    "familyKey": "x-1-response-01",
+    "familyDe": "Vorstellen und verabschieden",
+    "familyZh": "自我介绍与告别",
+    "targetId": "lernweg-tag-01/d01-q2-transfer",
+    "title": [
+      "Nach dem Namen gefragt antworten",
+      "被问到姓名时回答"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#lernweg/lernweg-tag-01/d01-q2-transfer",
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Was antwortest du?",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-01.json",
+    "sourceEntryId": "d01-q2-transfer",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "words",
+    "familyKey": "x-2-words-02",
+    "familyDe": "Gesundheit und Hilfe",
+    "familyZh": "健康与帮助",
+    "targetId": "module-gesundheit/gesundheit-word-1",
+    "title": [
+      "der Schmerz",
+      "疼痛"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#ueben/module-gesundheit/gesundheit-word-1",
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "der Schmerz",
+    "sourceFile": "inhalte/lernen/sets/module-gesundheit.json",
+    "sourceEntryId": "gesundheit-word-1",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "words",
+    "familyKey": "xt-2-words-home",
+    "familyDe": "Wohnung und Räume",
+    "familyZh": "住房与房间",
+    "targetId": "module-wohnen/wohnen-word-3",
+    "title": [
+      "die Miete",
+      "房租"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#ueben/module-wohnen/wohnen-word-3",
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "die Miete",
+    "sourceFile": "inhalte/lernen/sets/module-wohnen.json",
+    "sourceEntryId": "wohnen-word-3",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyKey": "xt-2-grammar-articles",
+    "familyDe": "Artikel und Nomen",
+    "familyZh": "冠词与名词",
+    "targetId": "finder-01/a1-alltag-e05",
+    "title": [
+      "Passenden Artikel wählen",
+      "选择正确的冠词"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/finder-01/a1-alltag-e05",
+    "themeIds": [
+      "t:essen"
+    ],
+    "entryPromptDe": "Welcher Artikel passt?",
+    "sourceFile": "inhalte/lernen/sets/finder-01.json",
+    "sourceEntryId": "a1-alltag-e05",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyKey": "x-2-grammar-02",
+    "familyDe": "Verb und Satzklammer erkennen",
+    "familyZh": "认识动词位置与句框",
+    "targetId": "special-m09-l01-workplace-person/special-m09-l01-workplace-person-2",
+    "title": [
+      "Arbeiten: Mia im Laden",
+      "arbeiten 变位：Mia 在商店工作"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/special-m09-l01-workplace-person/special-m09-l01-workplace-person-2",
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "Mia ___ in einem Laden.",
+    "sourceFile": "inhalte/lernen/sets/special-m09-l01-workplace-person.json",
+    "sourceEntryId": "special-m09-l01-workplace-person-2",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyKey": "xt-2-grammar-date",
+    "familyDe": "Datumsangaben",
+    "familyZh": "日期表达",
+    "targetId": "lernweg-tag-05/d05-redaktion-01-a",
+    "title": [
+      "Heute ist der fünfte Dezember",
+      "今天是十二月五日"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-05/d05-redaktion-01-a",
+    "themeIds": [],
+    "entryPromptDe": "Heute ist der fünfte Dezember.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-05.json",
+    "sourceEntryId": "d05-redaktion-01-a",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/b008dec18a2f17a8c802a16d697b4786a197bb4a8705dd5669434fd86918bbeb.wav",
+        "bytes": 89324,
+        "sha256": "b008dec18a2f17a8c802a16d697b4786a197bb4a8705dd5669434fd86918bbeb"
+      },
+      "slow": {
+        "path": "medien/lernen/3c5f3423ee6a1011ba5ad190a89a7791173efc1a74dcda842aefb8430b11c44b.wav",
+        "bytes": 104304,
+        "sha256": "3c5f3423ee6a1011ba5ad190a89a7791173efc1a74dcda842aefb8430b11c44b"
+      }
+    }
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyKey": "xt-2-grammar-date",
+    "familyDe": "Datumsangaben",
+    "familyZh": "日期表达",
+    "targetId": "lernweg-tag-05/d05-redaktion-01-b",
+    "title": [
+      "Treffen am fünften Dezember",
+      "十二月五日见面"
+    ],
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "href": "#lernweg/lernweg-tag-05/d05-redaktion-01-b",
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Wir treffen uns am fünften Dezember.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-05.json",
+    "sourceEntryId": "d05-redaktion-01-b",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/4d619a78dd4e411d21f943d1704c79abf0859e1547dbeae6c803ae0c978dbc8a.wav",
+        "bytes": 82604,
+        "sha256": "4d619a78dd4e411d21f943d1704c79abf0859e1547dbeae6c803ae0c978dbc8a"
+      },
+      "slow": {
+        "path": "medien/lernen/9fc0b9e76a8a25b2319fe941795c0d63b93f5c203a98a33543c1abcce6644c13.wav",
+        "bytes": 96230,
+        "sha256": "9fc0b9e76a8a25b2319fe941795c0d63b93f5c203a98a33543c1abcce6644c13"
+      }
+    }
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyKey": "x-2-grammar-03",
+    "familyDe": "Wo und Wohin unterscheiden",
+    "familyZh": "区分位置与方向",
+    "targetId": "ort-4/ort-door-out",
+    "title": [
+      "Woher kommst du?",
+      "你从哪里来？"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/ort-4/ort-door-out",
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Woher kommst du?",
+    "sourceFile": "inhalte/lernen/sets/ort-4.json",
+    "sourceEntryId": "ort-door-out",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyKey": "xt-2-listening-dates",
+    "familyDe": "Datum und Termin hören",
+    "familyZh": "听日期与预约",
+    "targetId": "lernweg-tag-05/d05-m02-l04-listen-quiz",
+    "title": [
+      "Datum eines Fests hören",
+      "听出节日日期"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#lernweg/lernweg-tag-05/d05-m02-l04-listen-quiz",
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "An welchem Datum ist das Fest?",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-05.json",
+    "sourceEntryId": "d05-m02-l04-listen-quiz",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/748c84a22d5f790543a5ce1ebe1dd8508a2355dabd8471b8331948486fb05b56.wav",
+        "bytes": 430604,
+        "sha256": "748c84a22d5f790543a5ce1ebe1dd8508a2355dabd8471b8331948486fb05b56"
+      },
+      "slow": {
+        "path": "medien/lernen/4c22178044e07a13744921cfe7c7cc659893120273ccd0e28f2ae7a9e0418a3e.wav",
+        "bytes": 598604,
+        "sha256": "4c22178044e07a13744921cfe7c7cc659893120273ccd0e28f2ae7a9e0418a3e"
+      }
+    }
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyKey": "xt-2-listening-prices",
+    "familyDe": "Zahlen und Mengen hören",
+    "familyZh": "听价格与数量",
+    "targetId": "finder-27/a1-alltag-aa04",
+    "title": [
+      "Gewicht der Tomaten hören",
+      "听出番茄的重量"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#ueben/finder-27/a1-alltag-aa04",
+    "themeIds": [
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Wie viel wiegen die Tomaten?",
+    "sourceFile": "inhalte/lernen/sets/finder-27.json",
+    "sourceEntryId": "a1-alltag-aa04",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/180ef124563cfabe65200169ce6270395c99764c6ff75e1e5ebe4a29b35ded54.wav",
+        "bytes": 302444,
+        "sha256": "180ef124563cfabe65200169ce6270395c99764c6ff75e1e5ebe4a29b35ded54"
+      },
+      "slow": {
+        "path": "medien/lernen/ed57d1901e68109c30f593945647e4aadb0bf87afbc6574b61dc10f72511b730.wav",
+        "bytes": 522284,
+        "sha256": "ed57d1901e68109c30f593945647e4aadb0bf87afbc6574b61dc10f72511b730"
+      }
+    }
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyKey": "xt-2-listening-place",
+    "familyDe": "Ort und Raumnummer hören",
+    "familyZh": "听地点与房间号码",
+    "targetId": "finder-13/a1-alltag-u02",
+    "title": [
+      "Raumnummer im Bürgerbüro hören",
+      "听出市民服务中心的房间号码"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#ueben/finder-13/a1-alltag-u02",
+    "themeIds": [],
+    "entryPromptDe": "Vor welchem Raum sollen Sie warten?",
+    "sourceFile": "inhalte/lernen/sets/finder-13.json",
+    "sourceEntryId": "a1-alltag-u02",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/bca4ea370950c71238500b37433bf1d608749baa19373baa0b6321f808f4adb6.wav",
+        "bytes": 396044,
+        "sha256": "bca4ea370950c71238500b37433bf1d608749baa19373baa0b6321f808f4adb6"
+      },
+      "slow": {
+        "path": "medien/lernen/29d882c2582d496b55a15be00c086fcbfd52f74fb5d94830b168dc218f4c2064.wav",
+        "bytes": 579404,
+        "sha256": "29d882c2582d496b55a15be00c086fcbfd52f74fb5d94830b168dc218f4c2064"
+      }
+    }
+  },
+  {
+    "stage": 2,
+    "lane": "reading",
+    "familyKey": "x-2-reading-01",
+    "familyDe": "Persönliche Information und Treffpunkt",
+    "familyZh": "个人信息与见面地点",
+    "targetId": "extra-m01-l02-home-city/extra-m01-l02-home-city-1",
+    "title": [
+      "Wohnort und Herkunft unterscheiden",
+      "区分居住城市和来源地"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/extra-m01-l02-home-city/extra-m01-l02-home-city-1",
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Im Formular steht „Wohnort“. Welche Stadt trägst du für jede Vorstellung ein?",
+    "sourceFile": "inhalte/lernen/sets/extra-m01-l02-home-city.json",
+    "sourceEntryId": "extra-m01-l02-home-city-1",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "reading",
+    "familyKey": "xt-2-reading-instructions",
+    "familyDe": "Arbeitsanweisungen lesen",
+    "familyZh": "阅读任务指令",
+    "targetId": "lernweg-tag-02/d02-redaktion-04-quiz",
+    "title": [
+      "Ankreuzen nach dem Hören",
+      "听后勾选"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#lernweg/lernweg-tag-02/d02-redaktion-04-quiz",
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Was machst du nach dem Hören?",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-02.json",
+    "sourceEntryId": "d02-redaktion-04-quiz",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "response",
+    "familyKey": "xt-2-response-clarify",
+    "familyDe": "Kurz nachfragen und antworten",
+    "familyZh": "简短询问与回应",
+    "targetId": "extra-m12-l04-clarify/extra-m12-l04-clarify-1",
+    "title": [
+      "Passende Rückfrage wählen",
+      "选择合适的追问"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/extra-m12-l04-clarify/extra-m12-l04-clarify-1",
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Drei erfundene Gespräche. Wähle jeweils die passende Rückfrage.",
+    "sourceFile": "inhalte/lernen/sets/extra-m12-l04-clarify.json",
+    "sourceEntryId": "extra-m12-l04-clarify-1",
+    "audio": {}
+  },
+  {
+    "stage": 2,
+    "lane": "response",
+    "familyKey": "x-2-response-02",
+    "familyDe": "Einfaches Formular",
+    "familyZh": "简单表格",
+    "targetId": "lernweg-tag-03/d03-web-write",
+    "title": [
+      "Wohnort, Hausnummer, Telefonnummer",
+      "写居住地、门牌号与电话号码"
+    ],
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "href": "#lernweg/lernweg-tag-03/d03-web-write",
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Fülle die drei Felder aus: Wohnort, Hausnummer und Telefonnummer. Verwende erfundene Daten. Schreibe darunter einen kurzen Satz zum Wohnort.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-03.json",
+    "sourceEntryId": "d03-web-write",
+    "audio": {}
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyKey": "xt-3-grammar-separable",
+    "familyDe": "Trennbare Verben im Präsens",
+    "familyZh": "现在时可分动词",
+    "targetId": "special-m08-l03-weather-take/special-m08-l03-weather-take-2",
+    "title": [
+      "Mitnehmen: du und Satzklammer",
+      "mitnehmen：du 与分离结构"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/special-m08-l03-weather-take/special-m08-l03-weather-take-2",
+    "themeIds": [],
+    "entryPromptDe": "Du ___ eine Jacke ___.",
+    "sourceFile": "inhalte/lernen/sets/special-m08-l03-weather-take.json",
+    "sourceEntryId": "special-m08-l03-weather-take-2",
+    "audio": {}
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyKey": "xt-3-grammar-separable",
+    "familyDe": "Trennbare Verben im Präsens",
+    "familyZh": "现在时可分动词",
+    "targetId": "finder-05/a1-alltag-a05",
+    "title": [
+      "Anfangen: Verbteil ergänzen",
+      "anfangen：补全可分前缀"
+    ],
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "href": "#ueben/finder-05/a1-alltag-a05",
+    "themeIds": [],
+    "entryPromptDe": "Ergänze nur den fehlenden Teil von „anfangen“.",
+    "sourceFile": "inhalte/lernen/sets/finder-05.json",
+    "sourceEntryId": "a1-alltag-a05",
+    "audio": {}
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyKey": "x-3-grammar-02",
+    "familyDe": "Satzstellung und Fragewort",
+    "familyZh": "语序与疑问词",
+    "targetId": "finder-13/a1-alltag-u05",
+    "title": [
+      "Nach der Wortbedeutung fragen",
+      "询问词义"
+    ],
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "href": "#ueben/finder-13/a1-alltag-u05",
+    "themeIds": [],
+    "entryPromptDe": "Ergänzen Sie das Fragewort: ___ bedeutet dieses Wort?",
+    "sourceFile": "inhalte/lernen/sets/finder-13.json",
+    "sourceEntryId": "a1-alltag-u05",
+    "audio": {}
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyKey": "x-3-listening-05",
+    "familyDe": "Wohnen und Störungen",
+    "familyZh": "住房与故障",
+    "targetId": "finder-16/a1-alltag-q02",
+    "title": [
+      "Waschmaschine: freie Zeit hören",
+      "听出洗衣机可使用的时间"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#ueben/finder-16/a1-alltag-q02",
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Ab wann kann Kim die Waschmaschine benutzen?",
+    "sourceFile": "inhalte/lernen/sets/finder-16.json",
+    "sourceEntryId": "a1-alltag-q02",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/42b108fe08369a053da69510e6fe1005546d6ec8b5ca2067cc46cb219f04240d.wav",
+        "bytes": 325484,
+        "sha256": "42b108fe08369a053da69510e6fe1005546d6ec8b5ca2067cc46cb219f04240d"
+      },
+      "slow": {
+        "path": "medien/lernen/c3774048e4d624f00fb2c3b22a0d3566ace6016c7a70a6ed9e8a6f2550551ad4.wav",
+        "bytes": 472844,
+        "sha256": "c3774048e4d624f00fb2c3b22a0d3566ace6016c7a70a6ed9e8a6f2550551ad4"
+      }
+    }
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyKey": "x-3-listening-02",
+    "familyDe": "Einkaufen und Essen",
+    "familyZh": "购物与饮食",
+    "targetId": "finder-01/a1-alltag-e04",
+    "title": [
+      "Einkaufsbetrag notieren",
+      "记下购物金额"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#ueben/finder-01/a1-alltag-e04",
+    "themeIds": [
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Wie viel kostet der Einkauf? Schreib den Betrag in Ziffern, z. B. 2,40.",
+    "sourceFile": "inhalte/lernen/sets/finder-01.json",
+    "sourceEntryId": "a1-alltag-e04",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/e1d435088865ebf3371ea969769093661aef753fbccdbfaab1d61e3fb61d1f02.wav",
+        "bytes": 113324,
+        "sha256": "e1d435088865ebf3371ea969769093661aef753fbccdbfaab1d61e3fb61d1f02"
+      },
+      "slow": {
+        "path": "medien/lernen/e4ab9fd4891edde3fbb70206eab6e19b7b2b9ec2b03e7e6be3bae2f4d47bfb8a.wav",
+        "bytes": 186764,
+        "sha256": "e4ab9fd4891edde3fbb70206eab6e19b7b2b9ec2b03e7e6be3bae2f4d47bfb8a"
+      }
+    }
+  },
+  {
+    "stage": 3,
+    "lane": "reading",
+    "familyKey": "xt-3-reading-work",
+    "familyDe": "Dienstplan und Kurs lesen",
+    "familyZh": "阅读排班表与课程安排",
+    "targetId": "finder-05/a1-alltag-a01",
+    "title": [
+      "Arbeitszeit im Dienstplan finden",
+      "在排班表中找出工作时间"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/finder-05/a1-alltag-a01",
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "Wer arbeitet am Dienstag um 14 Uhr?",
+    "sourceFile": "inhalte/lernen/sets/finder-05.json",
+    "sourceEntryId": "a1-alltag-a01",
+    "audio": {}
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyKey": "xt-3-response-home",
+    "familyDe": "Wohnung anfragen",
+    "familyZh": "询问住房",
+    "targetId": "module-wohnen/wohnen-write",
+    "title": [
+      "Nach Balkon und Miete fragen",
+      "询问阳台和月租"
+    ],
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "href": "#ueben/module-wohnen/wohnen-write",
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Du suchst eine Wohnung. Frag in zwei kurzen Sätzen nach dem Balkon und der monatlichen Miete.",
+    "sourceFile": "inhalte/lernen/sets/module-wohnen.json",
+    "sourceEntryId": "wohnen-write",
+    "audio": {}
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyKey": "xt-3-response-course",
+    "familyDe": "Kursanfrage schreiben",
+    "familyZh": "写课程咨询",
+    "targetId": "module-arbeit/arbeit-write",
+    "title": [
+      "Kursbeginn und Preis erfragen",
+      "询问开课时间及价格"
+    ],
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "href": "#ueben/module-arbeit/arbeit-write",
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Schreib der Sprachschule. Sag, dass du einen A1-Kurs suchst. Frage nach dem Beginn und dem Preis.",
+    "sourceFile": "inhalte/lernen/sets/module-arbeit.json",
+    "sourceEntryId": "arbeit-write",
+    "audio": {}
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyKey": "x-3-response-03",
+    "familyDe": "Beschwerden und Termin",
+    "familyZh": "症状与预约",
+    "targetId": "lernweg-tag-19/d19-web-write",
+    "title": [
+      "Beschwerde und freie Zeit mitteilen",
+      "写明不适症状及空闲时间"
+    ],
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "href": "#lernweg/lernweg-tag-19/d19-web-write",
+    "themeIds": [],
+    "entryPromptDe": "Schreibe in einer kurzen Nachricht, welche Beschwerde du hast und wann du Zeit hast.",
+    "sourceFile": "inhalte/lernen/sets/lernweg-tag-19.json",
+    "sourceEntryId": "d19-web-write",
+    "audio": {}
+  },
+  {
+    "stage": 4,
+    "lane": "grammar",
+    "familyKey": "x-4-grammar-02",
+    "familyDe": "Satzklammer und Vergangenheit im Alltag",
+    "familyZh": "日常句框与过去时",
+    "targetId": "finder-19/a1-alltag-d05",
+    "title": [
+      "Fahrrad abholen",
+      "取回自行车"
+    ],
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "href": "#ueben/finder-19/a1-alltag-d05",
+    "themeIds": [],
+    "entryPromptDe": "Ergänzen Sie den abtrennbaren Teil: Ich hole mein Fahrrad am Samstag ___.",
+    "sourceFile": "inhalte/lernen/sets/finder-19.json",
+    "sourceEntryId": "a1-alltag-d05",
+    "audio": {}
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyKey": "x-4-listening-02",
+    "familyDe": "Durchsage und Wegänderung",
+    "familyZh": "广播与路线变更",
+    "targetId": "finder-34/a1-alltag-ah02",
+    "title": [
+      "Funktionsfähigen Aufzug hören",
+      "听出可使用的电梯"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#ueben/finder-34/a1-alltag-ah02",
+    "themeIds": [],
+    "entryPromptDe": "Welcher Aufzug funktioniert heute?",
+    "sourceFile": "inhalte/lernen/sets/finder-34.json",
+    "sourceEntryId": "a1-alltag-ah02",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/c3883d3602a9776b09b54a409636cf7dbb63acbfd49f5c3a6a9c4e22351fe5b5.wav",
+        "bytes": 317324,
+        "sha256": "c3883d3602a9776b09b54a409636cf7dbb63acbfd49f5c3a6a9c4e22351fe5b5"
+      },
+      "slow": {
+        "path": "medien/lernen/0ed2d039e8d6fc6b7b984d5773c1ea45444ea1226fcbac7fd5e430eeb101df2c.wav",
+        "bytes": 550604,
+        "sha256": "0ed2d039e8d6fc6b7b984d5773c1ea45444ea1226fcbac7fd5e430eeb101df2c"
+      }
+    }
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyKey": "xt-4-listening-environment",
+    "familyDe": "Umwelt und Hinweise",
+    "familyZh": "环保与通知",
+    "targetId": "finder-38/a1-alltag-al02",
+    "title": [
+      "Container für Pappe hören",
+      "听出纸板回收箱"
+    ],
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "href": "#ueben/finder-38/a1-alltag-al02",
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "Welcher Container ist für Pappe?",
+    "sourceFile": "inhalte/lernen/sets/finder-38.json",
+    "sourceEntryId": "a1-alltag-al02",
+    "audio": {
+      "normal": {
+        "path": "medien/lernen/d1925d694f28efd6e100b945a16562cbca52e8abcd252cf0545758fe7235796d.wav",
+        "bytes": 299564,
+        "sha256": "d1925d694f28efd6e100b945a16562cbca52e8abcd252cf0545758fe7235796d"
+      },
+      "slow": {
+        "path": "medien/lernen/d61443f2b115f904665ad1123c363a7c4779e63a65b9fbac048f992c68f1822f.wav",
+        "bytes": 528524,
+        "sha256": "d61443f2b115f904665ad1123c363a7c4779e63a65b9fbac048f992c68f1822f"
+      }
+    }
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyKey": "xt-4-reading-environment",
+    "familyDe": "Umwelt und Hinweise",
+    "familyZh": "环保与通知",
+    "targetId": "finder-38/a1-alltag-al01",
+    "title": [
+      "Öffnungszeit des Recyclinghofs lesen",
+      "阅读回收站的开放时间"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/finder-38/a1-alltag-al01",
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "Wann kann man laut Schild zum Recyclinghof kommen?",
+    "sourceFile": "inhalte/lernen/sets/finder-38.json",
+    "sourceEntryId": "a1-alltag-al01",
+    "audio": {}
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyKey": "xt-4-reading-rent",
+    "familyDe": "Wohnungsangebote vergleichen",
+    "familyZh": "比较住房信息",
+    "targetId": "extra-m07-l01-apartment-rent/extra-m07-l01-apartment-rent-1",
+    "title": [
+      "Warmmiete und Balkon vergleichen",
+      "比较含暖气的租金与阳台"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/extra-m07-l01-apartment-rent/extra-m07-l01-apartment-rent-1",
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Lies diese drei erfundenen Anzeigen und vergleiche sie.",
+    "sourceFile": "inhalte/lernen/sets/extra-m07-l01-apartment-rent.json",
+    "sourceEntryId": "extra-m07-l01-apartment-rent-1",
+    "audio": {}
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyKey": "xt-4-reading-transport",
+    "familyDe": "Weg und Fahrtrichtung prüfen",
+    "familyZh": "核对路线与行车方向",
+    "targetId": "extra-m06-l02-transit-direction/extra-m06-l02-transit-direction-1",
+    "title": [
+      "Endstation des Busses prüfen",
+      "核对公交车终点站"
+    ],
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "href": "#ueben/extra-m06-l02-transit-direction/extra-m06-l02-transit-direction-1",
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Welche Endstation steht auf dem Bus?",
+    "sourceFile": "inhalte/lernen/sets/extra-m06-l02-transit-direction.json",
+    "sourceEntryId": "extra-m06-l02-transit-direction-1",
+    "audio": {}
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyKey": "xt-4-response-clothes",
+    "familyDe": "Einkauf und Umtausch",
+    "familyZh": "购物与退换",
+    "targetId": "module-kleidung/kleidung-write",
+    "title": [
+      "Größe und Anprobe erfragen",
+      "询问尺码与试穿"
+    ],
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "href": "#ueben/module-kleidung/kleidung-write",
+    "themeIds": [
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Die grüne Jacke ist dir zu klein. Frage schriftlich nach der Jacke in Größe 40 und ob du sie anprobieren kannst.",
+    "sourceFile": "inhalte/lernen/sets/module-kleidung.json",
+    "sourceEntryId": "kleidung-write",
+    "audio": {}
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyKey": "xt-4-response-directions",
+    "familyDe": "Weg und Orientierung",
+    "familyZh": "路线与方向",
+    "targetId": "module-wege/wege-write",
+    "title": [
+      "Weg zur Apotheke erklären",
+      "说明去药店的路线"
+    ],
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "href": "#ueben/module-wege/wege-write",
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Schreib einer Freundin: An der Kreuzung rechts abbiegen. Die Apotheke ist links.",
+    "sourceFile": "inhalte/lernen/sets/module-wege.json",
+    "sourceEntryId": "wege-write",
+    "audio": {}
+  }
+]

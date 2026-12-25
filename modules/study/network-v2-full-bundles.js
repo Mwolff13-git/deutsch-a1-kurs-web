@@ -26,10 +26,10 @@ export function fullLessonActionId(edge){
 // A graph on screen may still hold shallow overview edges even after search
 // loads the deeper index. Resolve exactly that scoped edge, not an arbitrary
 // neighbour or stale object with missing (or newly excluded) evidence.
-export function refreshFullEdge(edge,index,{pilot=false,local=false}={}){
+export function refreshFullEdge(edge,index,{pilot=false,local=false,mode='themes'}={}){
  const resolve=row=>{
    if(!row?.id||!row.a||!row.b||!index)return null;
-   return index.neighbors(row.a,{pilot}).flatMap(peer=>peer.edges).find(next=>
+   return index.neighbors(row.a,{pilot,mode}).flatMap(peer=>peer.edges).find(next=>
      next.id===row.id&&next.a===row.a&&next.b===row.b&&next.kind===row.kind&&(!next.localOnly||local))??null;
  };
  if(edge?.originals){

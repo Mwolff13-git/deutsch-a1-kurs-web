@@ -1,0 +1,1705 @@
+[
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyDe": "Kontakt und Namen",
+    "familyZh": "初次见面与姓名",
+    "targetId": "module-kennenlernen/kennenlernen-word-3",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "die Stadt",
+    "href": "#ueben/module-kennenlernen/kennenlernen-word-3"
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyDe": "Kontakt und Namen",
+    "familyZh": "初次见面与姓名",
+    "targetId": "module-kennenlernen/kennenlernen-word-4",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "buchstabieren",
+    "href": "#ueben/module-kennenlernen/kennenlernen-word-4"
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyDe": "Kontakt und Namen",
+    "familyZh": "初次见面与姓名",
+    "targetId": "lernweg-tag-02/d02-m01-l04-read-wort2",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "danke",
+    "href": "#lernweg/lernweg-tag-02/d02-m01-l04-read-wort2"
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyDe": "Ziffern und Telefonnummer",
+    "familyZh": "数字与电话号码",
+    "targetId": "lernweg-tag-03/d03-redaktion-01-a",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": true,
+    "themeIds": [],
+    "entryPromptDe": "Die Null am Anfang bleibt.",
+    "href": "#lernweg/lernweg-tag-03/d03-redaktion-01-a"
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyDe": "Ziffern und Telefonnummer",
+    "familyZh": "数字与电话号码",
+    "targetId": "lernweg-tag-02/d02-m01-l03-listen-frage",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": true,
+    "themeIds": [],
+    "entryPromptDe": "achtzehn",
+    "href": "#lernweg/lernweg-tag-02/d02-m01-l03-listen-frage"
+  },
+  {
+    "stage": 1,
+    "lane": "words",
+    "familyDe": "Ziffern und Telefonnummer",
+    "familyZh": "数字与电话号码",
+    "targetId": "lernweg-tag-02/d02-m01-l03-listen-wort1",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": true,
+    "themeIds": [],
+    "entryPromptDe": "achtzig",
+    "href": "#lernweg/lernweg-tag-02/d02-m01-l03-listen-wort1"
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyDe": "Satz und Frage als Muster",
+    "familyZh": "陈述句与疑问句示例",
+    "targetId": "lernweg-tag-01/d01-c2",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Hallo, ich bin Lea.",
+    "href": "#lernweg/lernweg-tag-01/d01-c2"
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyDe": "Satz und Frage als Muster",
+    "familyZh": "陈述句与疑问句示例",
+    "targetId": "lernweg-tag-01/d01-c3",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Wie heißt du?",
+    "href": "#lernweg/lernweg-tag-01/d01-c3"
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyDe": "Satz und Frage als Muster",
+    "familyZh": "陈述句与疑问句示例",
+    "targetId": "lernweg-tag-01/d01-c7",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Woher kommst du?",
+    "href": "#lernweg/lernweg-tag-01/d01-c7"
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyDe": "Du, Sie und höflich fragen",
+    "familyZh": "你、您与礼貌提问",
+    "targetId": "lernweg-tag-07/d07-redaktion-01-a",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Wie heißen Sie?",
+    "href": "#lernweg/lernweg-tag-07/d07-redaktion-01-a"
+  },
+  {
+    "stage": 1,
+    "lane": "grammar",
+    "familyDe": "Du, Sie und höflich fragen",
+    "familyZh": "你、您与礼貌提问",
+    "targetId": "lernweg-tag-02/d02-redaktion-01-b",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Können Sie das buchstabieren?",
+    "href": "#lernweg/lernweg-tag-02/d02-redaktion-01-b"
+  },
+  {
+    "stage": 1,
+    "lane": "listening",
+    "familyDe": "Namen, Herkunft, Buchstaben",
+    "familyZh": "姓名、来源与字母",
+    "targetId": "lernweg-tag-01/d01-q1",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Wer spricht?",
+    "href": "#lernweg/lernweg-tag-01/d01-q1"
+  },
+  {
+    "stage": 1,
+    "lane": "listening",
+    "familyDe": "Namen, Herkunft, Buchstaben",
+    "familyZh": "姓名、来源与字母",
+    "targetId": "lernweg-tag-01/d01-q5",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Woher kommt die Person?",
+    "href": "#lernweg/lernweg-tag-01/d01-q5"
+  },
+  {
+    "stage": 1,
+    "lane": "listening",
+    "familyDe": "Namen, Herkunft, Buchstaben",
+    "familyZh": "姓名、来源与字母",
+    "targetId": "lernweg-tag-02/d02-m01-l04-listen-quiz",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Welcher Name ist richtig?",
+    "href": "#lernweg/lernweg-tag-02/d02-m01-l04-listen-quiz"
+  },
+  {
+    "stage": 1,
+    "lane": "reading",
+    "familyDe": "Name und Adressangabe",
+    "familyZh": "姓名与地址信息",
+    "targetId": "a1-m01-l01/m01-l01-read",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:lernen",
+      "t:person"
+    ],
+    "entryPromptDe": "Wie heißt die Lehrerin?",
+    "href": "#ueben/a1-m01-l01/m01-l01-read"
+  },
+  {
+    "stage": 1,
+    "lane": "reading",
+    "familyDe": "Name und Adressangabe",
+    "familyZh": "姓名与地址信息",
+    "targetId": "lernweg-tag-02/d02-m01-l03-review-quiz",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Was schreibt Ana bei „Wohnort“?",
+    "href": "#lernweg/lernweg-tag-02/d02-m01-l03-review-quiz"
+  },
+  {
+    "stage": 1,
+    "lane": "response",
+    "familyDe": "Begrüßen und verabschieden",
+    "familyZh": "问候与告别",
+    "targetId": "lernweg-tag-01/d01-q2",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Welche Antwort passt?",
+    "href": "#lernweg/lernweg-tag-01/d01-q2"
+  },
+  {
+    "stage": 1,
+    "lane": "response",
+    "familyDe": "Begrüßen und verabschieden",
+    "familyZh": "问候与告别",
+    "targetId": "lernweg-tag-01/d01-q8",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Was passt zum Abschied?",
+    "href": "#lernweg/lernweg-tag-01/d01-q8"
+  },
+  {
+    "stage": 2,
+    "lane": "words",
+    "familyDe": "Arbeit und Deutschkurs",
+    "familyZh": "工作与德语课程",
+    "targetId": "module-arbeit/arbeit-word-1",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "das Büro",
+    "href": "#ueben/module-arbeit/arbeit-word-1"
+  },
+  {
+    "stage": 2,
+    "lane": "words",
+    "familyDe": "Gesundheit und Hilfe",
+    "familyZh": "健康与帮助",
+    "targetId": "module-gesundheit/gesundheit-word-4",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "die Hilfe",
+    "href": "#ueben/module-gesundheit/gesundheit-word-4"
+  },
+  {
+    "stage": 2,
+    "lane": "words",
+    "familyDe": "Umwelt und Wetter",
+    "familyZh": "环境与天气",
+    "targetId": "themenwortschatz-m08/orig-f63e1997e87a1dff75d6",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "der Sommer",
+    "href": "#ueben/themenwortschatz-m08/orig-f63e1997e87a1dff75d6"
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyDe": "Frageform und Anrede",
+    "familyZh": "疑问句和称呼",
+    "targetId": "extra-m01-l01-duSie/extra-m01-l01-duSie-1",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Beide Fragen sind grammatisch richtig. Welche passt in der Situation? Vergleiche die Verbendung und die Anrede. Das höfliche Sie schreibt man groß.",
+    "href": "#ueben/extra-m01-l01-duSie/extra-m01-l01-duSie-1"
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyDe": "Frageform und Anrede",
+    "familyZh": "疑问句和称呼",
+    "targetId": "lernweg-tag-01/d01-q4",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Was fragt „Woher“?",
+    "href": "#lernweg/lernweg-tag-01/d01-q4"
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyDe": "Verb und Satzklammer erkennen",
+    "familyZh": "认识动词位置与句框",
+    "targetId": "special-m03-l02-word-order-illustration/special-m03-l02-word-order-illustration-1",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Ich stehe um sieben Uhr auf.",
+    "href": "#ueben/special-m03-l02-word-order-illustration/special-m03-l02-word-order-illustration-1"
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyDe": "Verb und Satzklammer erkennen",
+    "familyZh": "认识动词位置与句框",
+    "targetId": "special-m03-l02-word-order-illustration/special-m03-l02-word-order-illustration-3",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:essen",
+      "t:person"
+    ],
+    "entryPromptDe": "Wir frühstücken um halb acht.",
+    "href": "#ueben/special-m03-l02-word-order-illustration/special-m03-l02-word-order-illustration-3"
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyDe": "Wo und Wohin unterscheiden",
+    "familyZh": "区分位置与方向",
+    "targetId": "ort-3/ort-book-on",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Wo liegt das Buch? Es liegt __ Tisch.",
+    "href": "#ueben/ort-3/ort-book-on"
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyDe": "Nur und außer unterscheiden",
+    "familyZh": "区分仅限与例外",
+    "targetId": "special-m12-l02-sign-comparison/special-m12-l02-sign-comparison-1",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Nur montags geöffnet.",
+    "href": "#ueben/special-m12-l02-sign-comparison/special-m12-l02-sign-comparison-1"
+  },
+  {
+    "stage": 2,
+    "lane": "grammar",
+    "familyDe": "Nur und außer unterscheiden",
+    "familyZh": "区分仅限与例外",
+    "targetId": "special-m12-l02-sign-comparison/special-m12-l02-sign-comparison-2",
+    "exerciseType": "card",
+    "resultRule": "learned",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Täglich außer montags geöffnet.",
+    "href": "#ueben/special-m12-l02-sign-comparison/special-m12-l02-sign-comparison-2"
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyDe": "Person, Wohnen, Kurs",
+    "familyZh": "人物、住房与课程",
+    "targetId": "module-familie/familie-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Wer spielt Klavier?",
+    "href": "#ueben/module-familie/familie-hear"
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyDe": "Person, Wohnen, Kurs",
+    "familyZh": "人物、住房与课程",
+    "targetId": "module-wohnen/wohnen-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Wo findet Li die Wohnung?",
+    "href": "#ueben/module-wohnen/wohnen-hear"
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyDe": "Person, Wohnen, Kurs",
+    "familyZh": "人物、住房与课程",
+    "targetId": "module-arbeit/arbeit-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Was sollen Sie morgen mitbringen?",
+    "href": "#ueben/module-arbeit/arbeit-hear"
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyDe": "Praxis und Abholung",
+    "familyZh": "诊所与领取",
+    "targetId": "module-gesundheit/gesundheit-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Bis wann sollen Sie zurückrufen?",
+    "href": "#ueben/module-gesundheit/gesundheit-hear"
+  },
+  {
+    "stage": 2,
+    "lane": "listening",
+    "familyDe": "Praxis und Abholung",
+    "familyZh": "诊所与领取",
+    "targetId": "module-dienste/dienste-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Wie lautet die Abholnummer?",
+    "href": "#ueben/module-dienste/dienste-hear"
+  },
+  {
+    "stage": 2,
+    "lane": "reading",
+    "familyDe": "Persönliche Information und Treffpunkt",
+    "familyZh": "个人信息与见面地点",
+    "targetId": "extra-m01-l02-profile-gap/extra-m01-l02-profile-gap-1",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Drei erfundene Personen stellen sich vor. Welche Information fehlt jeweils: Herkunft, Wohnort oder Sprachen? Wähle die passende Frage.",
+    "href": "#ueben/extra-m01-l02-profile-gap/extra-m01-l02-profile-gap-1"
+  },
+  {
+    "stage": 2,
+    "lane": "reading",
+    "familyDe": "Persönliche Information und Treffpunkt",
+    "familyZh": "个人信息与见面地点",
+    "targetId": "extra-m12-l01-questionFocus/extra-m12-l01-questionFocus-2",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Wo treffen sich Paul und Anna?",
+    "href": "#ueben/extra-m12-l01-questionFocus/extra-m12-l01-questionFocus-2"
+  },
+  {
+    "stage": 2,
+    "lane": "response",
+    "familyDe": "Persönliche Angaben",
+    "familyZh": "个人信息",
+    "targetId": "lernweg-tag-01/d01-q6-transfer",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Wie beantwortet Sam die Frage „Wo wohnst du?“",
+    "href": "#lernweg/lernweg-tag-01/d01-q6-transfer"
+  },
+  {
+    "stage": 2,
+    "lane": "response",
+    "familyDe": "Persönliche Angaben",
+    "familyZh": "个人信息",
+    "targetId": "a1-m01-l01/m01-l01-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:lernen",
+      "t:person"
+    ],
+    "entryPromptDe": "Sie sind neu im Kurs. Schreiben Sie zwei Sätze für die Kursgruppe. Begrüßen Sie die Gruppe und nennen Sie Ihren Namen.",
+    "href": "#ueben/a1-m01-l01/m01-l01-write"
+  },
+  {
+    "stage": 2,
+    "lane": "response",
+    "familyDe": "Einfaches Formular",
+    "familyZh": "简单表格",
+    "targetId": "a1-m12-l03/m12-l03-review-write-1",
+    "exerciseType": "self",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit",
+      "t:person"
+    ],
+    "entryPromptDe": "Mila Kern möchte eine Lesekarte. Sie ist am 12. Mai 2001 geboren und wohnt in Mainz.",
+    "href": "#ueben/a1-m12-l03/m12-l03-review-write-1"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Person und Dienste",
+    "familyZh": "主动回忆：人物与服务",
+    "targetId": "themenwortschatz-abruf/orig-3d6b7bf8c30728d94c4f-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 朋友（男）；男朋友",
+    "href": "#ueben/themenwortschatz-abruf/orig-3d6b7bf8c30728d94c4f-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Person und Dienste",
+    "familyZh": "主动回忆：人物与服务",
+    "targetId": "themenwortschatz-abruf/orig-7308520ee08b34dcd4d0-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 医生（男）",
+    "href": "#ueben/themenwortschatz-abruf/orig-7308520ee08b34dcd4d0-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Person und Dienste",
+    "familyZh": "主动回忆：人物与服务",
+    "targetId": "themenwortschatz-abruf/orig-deef5d1ceed39cffbbb8-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 银行",
+    "href": "#ueben/themenwortschatz-abruf/orig-deef5d1ceed39cffbbb8-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Alltag und Beruf",
+    "familyZh": "主动回忆：日常与职业",
+    "targetId": "themenwortschatz-abruf/orig-dd605bc92ff03ffe4512-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:essen"
+    ],
+    "entryPromptDe": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 饥饿",
+    "href": "#ueben/themenwortschatz-abruf/orig-dd605bc92ff03ffe4512-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Alltag und Beruf",
+    "familyZh": "主动回忆：日常与职业",
+    "targetId": "themenwortschatz-abruf/orig-bda85c6de898c44adf8d-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 房子",
+    "href": "#ueben/themenwortschatz-abruf/orig-bda85c6de898c44adf8d-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Alltag und Beruf",
+    "familyZh": "主动回忆：日常与职业",
+    "targetId": "themenwortschatz-abruf/orig-5a9da191db07ef4a7e5f-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 工作；职位",
+    "href": "#ueben/themenwortschatz-abruf/orig-5a9da191db07ef4a7e5f-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Handlungen und Regeln",
+    "familyZh": "主动回忆：动作与规定",
+    "targetId": "themenwortschatz-abruf/orig-9c6aa9a233f93a4736a0-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Schreibe das deutsche Verb für die Handlung an einer Tür oder einem Fenster. · 打开（门或窗）",
+    "href": "#ueben/themenwortschatz-abruf/orig-9c6aa9a233f93a4736a0-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Handlungen und Regeln",
+    "familyZh": "主动回忆：动作与规定",
+    "targetId": "themenwortschatz-abruf/orig-39997b9cd40a3d22e674-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Schreibe den deutschen Ausdruck. · 参加",
+    "href": "#ueben/themenwortschatz-abruf/orig-39997b9cd40a3d22e674-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "words",
+    "familyDe": "Aktiver Abruf: Handlungen und Regeln",
+    "familyZh": "主动回忆：动作与规定",
+    "targetId": "themenwortschatz-abruf/orig-88d476a25c4b708958ae-abruf",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Schreibe den deutschen Ausdruck. · 禁止的",
+    "href": "#ueben/themenwortschatz-abruf/orig-88d476a25c4b708958ae-abruf"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Ort oder Richtung",
+    "familyZh": "位置还是方向",
+    "targetId": "ort-3/ort-book-to",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Wohin lege ich das Buch? Ich lege es __ Tisch.",
+    "href": "#ueben/ort-3/ort-book-to"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Ort oder Richtung",
+    "familyZh": "位置还是方向",
+    "targetId": "special-m07-l02-room-gap/special-m07-l02-room-gap-1",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Das Bett steht an dem Fenster.",
+    "href": "#ueben/special-m07-l02-room-gap/special-m07-l02-room-gap-1"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Satzstellung und Fragewort",
+    "familyZh": "语序与疑问词",
+    "targetId": "finder-06/a1-alltag-f05",
+    "exerciseType": "order",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Bilde einen Satz. Beginne mit „Am Sonntag“. Wer besucht wen?",
+    "href": "#ueben/finder-06/a1-alltag-f05"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Satzstellung und Fragewort",
+    "familyZh": "语序与疑问词",
+    "targetId": "finder-07/a1-alltag-k06",
+    "exerciseType": "order",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Bilden Sie eine Frage mit „Wann“ am Anfang.",
+    "href": "#ueben/finder-07/a1-alltag-k06"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Satzstellung und Fragewort",
+    "familyZh": "语序与疑问词",
+    "targetId": "finder-09/a1-alltag-b06",
+    "exerciseType": "order",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Beginnen Sie mit „Wo“. Bilden Sie eine Frage.",
+    "href": "#ueben/finder-09/a1-alltag-b06"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Negation und Satzergänzung",
+    "familyZh": "否定与补全句子",
+    "targetId": "module-bestellen/bestellen-frame",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:essen"
+    ],
+    "entryPromptDe": "Du willst einen Salat. Darin sollen keine Zwiebeln sein. Ergänze den Satz.",
+    "href": "#ueben/module-bestellen/bestellen-frame"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Negation und Satzergänzung",
+    "familyZh": "否定与补全句子",
+    "targetId": "module-gesundheit/gesundheit-frame",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Du möchtest sagen, was dir fehlt. Ergänze den Satz mit einer passenden Beschwerde.",
+    "href": "#ueben/module-gesundheit/gesundheit-frame"
+  },
+  {
+    "stage": 3,
+    "lane": "grammar",
+    "familyDe": "Höfliche Bitte",
+    "familyZh": "礼貌请求",
+    "targetId": "module-verkehr/verkehr-frame",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Du willst von hier nach Dresden fahren. Ergänze die Bitte am Schalter.",
+    "href": "#ueben/module-verkehr/verkehr-frame"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Namen und Nummern",
+    "familyZh": "姓名与号码",
+    "targetId": "module-kennenlernen/kennenlernen-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Wie schreibt man den Nachnamen?",
+    "href": "#ueben/module-kennenlernen/kennenlernen-hear"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Einkaufen und Essen",
+    "familyZh": "购物与饮食",
+    "targetId": "module-bestellen/bestellen-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:essen"
+    ],
+    "entryPromptDe": "Was bestellt die Person jetzt?",
+    "href": "#ueben/module-bestellen/bestellen-hear"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Einkaufen und Essen",
+    "familyZh": "购物与饮食",
+    "targetId": "module-kleidung/kleidung-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Nach welcher Größe und Farbe fragt die Person?",
+    "href": "#ueben/module-kleidung/kleidung-hear"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Verkehr und Unterkunft",
+    "familyZh": "交通与住宿",
+    "targetId": "module-reisen/reisen-hear",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Welche Nummer hat das neue Zimmer?",
+    "href": "#ueben/module-reisen/reisen-hear"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Verkehr und Unterkunft",
+    "familyZh": "交通与住宿",
+    "targetId": "a1-m08-l01/m08-l01-listen",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "An welchem Tag fahren die Reisenden zurück?",
+    "href": "#ueben/a1-m08-l01/m08-l01-listen"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Arbeitszeit",
+    "familyZh": "工作时间",
+    "targetId": "a1-m09-l02/m09-l02-listen",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "Wann beginnt Ritas Schicht am Freitag?",
+    "href": "#ueben/a1-m09-l02/m09-l02-listen"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Wohnen und Störungen",
+    "familyZh": "住房与故障",
+    "targetId": "a1-m07-l04/m07-l04-listen",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Welches Problem meldet Wei Lin?",
+    "href": "#ueben/a1-m07-l04/m07-l04-listen"
+  },
+  {
+    "stage": 3,
+    "lane": "listening",
+    "familyDe": "Wetter und Ausflug",
+    "familyZh": "天气与出游",
+    "targetId": "a1-m08-l03/m08-l03-listen",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "Wie ist das Wetter am Nachmittag?",
+    "href": "#ueben/a1-m08-l03/m08-l03-listen"
+  },
+  {
+    "stage": 3,
+    "lane": "reading",
+    "familyDe": "Umwelt und Tiere",
+    "familyZh": "环境与动物",
+    "targetId": "finder-38/a1-alltag-al03",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "Was darf laut Hinweis in diese Tonne?",
+    "href": "#ueben/finder-38/a1-alltag-al03"
+  },
+  {
+    "stage": 3,
+    "lane": "reading",
+    "familyDe": "Umwelt und Tiere",
+    "familyZh": "环境与动物",
+    "targetId": "finder-26/a1-alltag-y01",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "An welchem Tag soll Mei nach der Katze sehen?",
+    "href": "#ueben/finder-26/a1-alltag-y01"
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyDe": "Vorstellen und persönliche Angaben",
+    "familyZh": "介绍与个人信息",
+    "targetId": "module-familie/familie-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Stelle eine Person aus deiner Familie vor. Du kannst sie erfinden. Nenne Name, Beziehung und Wohnort.",
+    "href": "#ueben/module-familie/familie-write"
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyDe": "Vorstellen und persönliche Angaben",
+    "familyZh": "介绍与个人信息",
+    "targetId": "a1-m01-l04/m01-l04-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:person"
+    ],
+    "entryPromptDe": "Auf einer Liste steht „Mia Han“. Sie heißen Mia Hahn. Schreiben Sie Kim. Sagen Sie, was falsch ist, und buchstabieren Sie Ihren Namen.",
+    "href": "#ueben/a1-m01-l04/m01-l04-write"
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyDe": "Vorstellen und persönliche Angaben",
+    "familyZh": "介绍与个人信息",
+    "targetId": "a1-m11-l01/m11-l01-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Stellen Sie sich in einer Freizeitgruppe vor. Nennen Sie zwei Hobbys und sagen Sie, wann Sie Zeit haben.",
+    "href": "#ueben/a1-m11-l01/m11-l01-write"
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyDe": "Zeit und Verabredung",
+    "familyZh": "时间与约见",
+    "targetId": "a1-m02-l02/m02-l02-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Sie gehen mit Ben ins Kino. Der Film beginnt um 19:30 Uhr. Schreiben Sie Ben, wann der Film beginnt und wann Sie sich treffen möchten.",
+    "href": "#ueben/a1-m02-l02/m02-l02-write"
+  },
+  {
+    "stage": 3,
+    "lane": "response",
+    "familyDe": "Beschwerden und Termin",
+    "familyZh": "症状与预约",
+    "targetId": "module-gesundheit/gesundheit-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Schreib der Praxis: Du hast seit gestern Halsschmerzen. Bitte um einen Termin am Freitag.",
+    "href": "#ueben/module-gesundheit/gesundheit-write"
+  },
+  {
+    "stage": 4,
+    "lane": "grammar",
+    "familyDe": "Fragen und Bitte in neuer Situation",
+    "familyZh": "在新情境中提问和请求",
+    "targetId": "finder-08/a1-alltag-r06",
+    "exerciseType": "order",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Beginnen Sie mit „Können Sie mir …“. Bilden Sie eine höfliche Frage.",
+    "href": "#ueben/finder-08/a1-alltag-r06"
+  },
+  {
+    "stage": 4,
+    "lane": "grammar",
+    "familyDe": "Fragen und Bitte in neuer Situation",
+    "familyZh": "在新情境中提问和请求",
+    "targetId": "finder-28/a1-alltag-ab06",
+    "exerciseType": "order",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Bilden Sie eine höfliche Bestellung. Beginnen Sie mit „Ich hätte gern“ und nennen Sie zuerst die Anzahl der Karten.",
+    "href": "#ueben/finder-28/a1-alltag-ab06"
+  },
+  {
+    "stage": 4,
+    "lane": "grammar",
+    "familyDe": "Fragen und Bitte in neuer Situation",
+    "familyZh": "在新情境中提问和请求",
+    "targetId": "finder-14/a1-alltag-v06",
+    "exerciseType": "order",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "Bilden Sie einen Satz. Beginnen Sie mit „Bei Regen“.",
+    "href": "#ueben/finder-14/a1-alltag-v06"
+  },
+  {
+    "stage": 4,
+    "lane": "grammar",
+    "familyDe": "Satzklammer und Vergangenheit im Alltag",
+    "familyZh": "日常句框与过去时",
+    "targetId": "finder-18/a1-alltag-c05",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Ergänzen Sie den abtrennbaren Teil: Ich hebe am Automaten Geld ___.",
+    "href": "#ueben/finder-18/a1-alltag-c05"
+  },
+  {
+    "stage": 4,
+    "lane": "grammar",
+    "familyDe": "Satzklammer und Vergangenheit im Alltag",
+    "familyZh": "日常句框与过去时",
+    "targetId": "finder-35/a1-alltag-ai05",
+    "exerciseType": "text",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Ergänzen Sie die Form im Perfekt: Ich habe meinen Schlüssel ___.",
+    "href": "#ueben/finder-35/a1-alltag-ai05"
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyDe": "Angebot, Termin und Dienstleistung",
+    "familyZh": "报价、时间与服务",
+    "targetId": "finder-18/a1-alltag-c04",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Welcher Automat funktioniert?",
+    "href": "#ueben/finder-18/a1-alltag-c04"
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyDe": "Angebot, Termin und Dienstleistung",
+    "familyZh": "报价、时间与服务",
+    "targetId": "finder-21/a1-alltag-i04",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Welchen neuen Termin schlägt Frau Sommer vor?",
+    "href": "#ueben/finder-21/a1-alltag-i04"
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyDe": "Angebot, Termin und Dienstleistung",
+    "familyZh": "报价、时间与服务",
+    "targetId": "finder-31/a1-alltag-ae04",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:arbeit"
+    ],
+    "entryPromptDe": "Wo findet das Gespräch heute statt?",
+    "href": "#ueben/finder-31/a1-alltag-ae04"
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyDe": "Angebot, Termin und Dienstleistung",
+    "familyZh": "报价、时间与服务",
+    "targetId": "finder-32/a1-alltag-af04",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Wann kann die Person die Bestellung abholen?",
+    "href": "#ueben/finder-32/a1-alltag-af04"
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyDe": "Durchsage und Wegänderung",
+    "familyZh": "广播与路线变更",
+    "targetId": "finder-34/a1-alltag-ah04",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "An welcher Tür soll man auf die Rampe warten?",
+    "href": "#ueben/finder-34/a1-alltag-ah04"
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyDe": "Durchsage und Wegänderung",
+    "familyZh": "广播与路线变更",
+    "targetId": "finder-29/a1-alltag-ac04",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Welche Treffzeit schlägt die Person vor?",
+    "href": "#ueben/finder-29/a1-alltag-ac04"
+  },
+  {
+    "stage": 4,
+    "lane": "listening",
+    "familyDe": "Durchsage und Wegänderung",
+    "familyZh": "广播与路线变更",
+    "targetId": "finder-39/a1-alltag-am02",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Wo hält die Linie 8 heute?",
+    "href": "#ueben/finder-39/a1-alltag-am02"
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyDe": "Preis und Zahlung",
+    "familyZh": "价格与付款",
+    "targetId": "extra-m05-l04-cash/extra-m05-l04-cash-1",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste",
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Du kaufst ein und bezahlst bar.",
+    "href": "#ueben/extra-m05-l04-cash/extra-m05-l04-cash-1"
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyDe": "Kurs oder Büro wählen",
+    "familyZh": "选择课程或办公地点",
+    "targetId": "a1-m09-l04/m09-l04-read",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Sie haben nur abends Zeit. Welcher Kurs passt?",
+    "href": "#ueben/a1-m09-l04/m09-l04-read"
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyDe": "Kurs oder Büro wählen",
+    "familyZh": "选择课程或办公地点",
+    "targetId": "extra-m06-l04-officeSlot/extra-m06-l04-officeSlot-1",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Drei verschiedene Büros, drei erfundene Beispiele. Was stimmt heute um 10 Uhr? Du hast noch keinen Termin gebucht.",
+    "href": "#ueben/extra-m06-l04-officeSlot/extra-m06-l04-officeSlot-1"
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyDe": "Wetter, Parkplatz und Freizeit",
+    "familyZh": "天气、停车与休闲",
+    "targetId": "extra-m08-l03-weather-temperature/extra-m08-l03-weather-temperature-1",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "Vergleiche die Temperaturen am Nachmittag. Die drei Vorhersagen sind unabhängig voneinander.",
+    "href": "#ueben/extra-m08-l03-weather-temperature/extra-m08-l03-weather-temperature-1"
+  },
+  {
+    "stage": 4,
+    "lane": "reading",
+    "familyDe": "Wetter, Parkplatz und Freizeit",
+    "familyZh": "天气、停车与休闲",
+    "targetId": "finder-25/a1-alltag-x03",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Was dürfen Besucher in der Ausstellung tun?",
+    "href": "#ueben/finder-25/a1-alltag-x03"
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyDe": "Dienstleistung und Terminänderung",
+    "familyZh": "服务与改期",
+    "targetId": "a1-m10-l03/m10-l03-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Sie heißen Mei Lin. Ihr Termin am 14. März um 9 Uhr passt nicht. Schreiben Sie dem Büro und bitten Sie um einen Termin am Nachmittag.",
+    "href": "#ueben/a1-m10-l03/m10-l03-write"
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyDe": "Dienstleistung und Terminänderung",
+    "familyZh": "服务与改期",
+    "targetId": "goethe-a1-schreiben-alltag/r1-reparatur-verspaetung",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Sie haben um 15 Uhr einen Termin bei einer Fahrradwerkstatt. Ihr Bus kommt zu spät. Schreiben Sie eine kurze Nachricht an die Werkstatt (etwa 30 Wörter).",
+    "href": "#ueben/goethe-a1-schreiben-alltag/r1-reparatur-verspaetung"
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyDe": "Fundsache melden",
+    "familyZh": "报告失物",
+    "targetId": "a1-m10-l02/m10-l02-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:dienste"
+    ],
+    "entryPromptDe": "Melden Sie einen Verlust. Sie heißen Ben Kunz. Gestern haben Sie im Bus 3 einen roten Rucksack verloren. Schreiben Sie dem Fundbüro.",
+    "href": "#ueben/a1-m10-l02/m10-l02-write"
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyDe": "Wohnen und Reparatur",
+    "familyZh": "住房与维修",
+    "targetId": "a1-m07-l04/m07-l04-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Melden Sie eine kaputte Heizung über das Hausservice-Formular. Schreiben Sie danach eine kurze Nachricht und bitten Sie um einen Termin.",
+    "href": "#ueben/a1-m07-l04/m07-l04-write"
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyDe": "Wohnen und Reparatur",
+    "familyZh": "住房与维修",
+    "targetId": "a1-m10-l04/m10-l04-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Melden Sie dem Kundendienst eine kaputte Waschmaschine. Beschreiben Sie das Problem und sagen Sie, wann Sie zu Hause sind.",
+    "href": "#ueben/a1-m10-l04/m10-l04-write"
+  },
+  {
+    "stage": 4,
+    "lane": "response",
+    "familyDe": "Unterkunft anfragen",
+    "familyZh": "询问住宿",
+    "targetId": "a1-m08-l02/m08-l02-write",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": true,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Fragen Sie ein Doppelzimmer an. Füllen Sie das Formular aus und schreiben Sie dem Hotel. Fragen Sie, ob Frühstück im Preis ist.",
+    "href": "#ueben/a1-m08-l02/m08-l02-write"
+  },
+  {
+    "stage": 5,
+    "lane": "listening",
+    "familyDe": "Gespräch",
+    "familyZh": "日常对话",
+    "targetId": "finder-41/a1-d-h1-01",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Wie viel bezahlt die Person?",
+    "href": "#ueben/finder-41/a1-d-h1-01"
+  },
+  {
+    "stage": 5,
+    "lane": "listening",
+    "familyDe": "Gespräch",
+    "familyZh": "日常对话",
+    "targetId": "finder-41/a1-d-h1-02",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Wohin fährt die Person?",
+    "href": "#ueben/finder-41/a1-d-h1-02"
+  },
+  {
+    "stage": 5,
+    "lane": "listening",
+    "familyDe": "Durchsage",
+    "familyZh": "公共广播",
+    "targetId": "finder-41/a1-d-h2-02",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Das Kinderprogramm findet auf dem Marktplatz statt.",
+    "href": "#ueben/finder-41/a1-d-h2-02"
+  },
+  {
+    "stage": 5,
+    "lane": "listening",
+    "familyDe": "Telefonmitteilung",
+    "familyZh": "电话留言",
+    "targetId": "finder-41/a1-d-h3-01",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Was bringt Jule morgen mit?",
+    "href": "#ueben/finder-41/a1-d-h3-01"
+  },
+  {
+    "stage": 5,
+    "lane": "listening",
+    "familyDe": "Telefonmitteilung",
+    "familyZh": "电话留言",
+    "targetId": "finder-41/a1-d-h3-02",
+    "exerciseType": "listen",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [],
+    "entryPromptDe": "Um wie viel Uhr möchte Tina Herrn Berg sehen?",
+    "href": "#ueben/finder-41/a1-d-h3-02"
+  },
+  {
+    "stage": 5,
+    "lane": "reading",
+    "familyDe": "Kurze Notiz und Mitteilung",
+    "familyZh": "便条与短消息",
+    "targetId": "finder-41/a1-d-l1-01",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:essen"
+    ],
+    "entryPromptDe": "Jakob soll einen großen Topf mitbringen.",
+    "href": "#ueben/finder-41/a1-d-l1-01"
+  },
+  {
+    "stage": 5,
+    "lane": "reading",
+    "familyDe": "Kurze Notiz und Mitteilung",
+    "familyZh": "便条与短消息",
+    "targetId": "finder-41/a1-d-l1-02",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Rita und Deniz wollen vor dem Theaterstück zusammen essen.",
+    "href": "#ueben/finder-41/a1-d-l1-02"
+  },
+  {
+    "stage": 5,
+    "lane": "reading",
+    "familyDe": "Anzeigen vergleichen",
+    "familyZh": "比较广告",
+    "targetId": "finder-41/a1-d-l2-02",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:umwelt"
+    ],
+    "entryPromptDe": "Sie verreisen. Jemand soll Ihre Katze zu Hause füttern. Welche Anzeige passt?",
+    "href": "#ueben/finder-41/a1-d-l2-02"
+  },
+  {
+    "stage": 5,
+    "lane": "reading",
+    "familyDe": "Schilder und Aushänge",
+    "familyZh": "指示牌和公告",
+    "targetId": "finder-41/a1-d-l3-01",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Nach dem Konzert sollen die Gäste ihre Jacken abholen.",
+    "href": "#ueben/finder-41/a1-d-l3-01"
+  },
+  {
+    "stage": 5,
+    "lane": "reading",
+    "familyDe": "Schilder und Aushänge",
+    "familyZh": "指示牌和公告",
+    "targetId": "finder-41/a1-d-l3-02",
+    "exerciseType": "choice",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:reisen"
+    ],
+    "entryPromptDe": "Am Samstag braucht man hier keinen Parkschein.",
+    "href": "#ueben/finder-41/a1-d-l3-02"
+  },
+  {
+    "stage": 5,
+    "lane": "response",
+    "familyDe": "Formular ausfüllen",
+    "familyZh": "填写表格",
+    "targetId": "finder-41/a1-d-w1-01",
+    "exerciseType": "self",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:einkauf"
+    ],
+    "entryPromptDe": "Ihre Nachbarin Amal Said möchte eine Kiste Äpfel bestellen. Sie wohnt in der Seestraße 24 in Lübeck. Der Laden liefert die Äpfel am Freitag. Tragen Sie ihre Angaben in den Bestellschein ein.",
+    "href": "#ueben/finder-41/a1-d-w1-01"
+  },
+  {
+    "stage": 5,
+    "lane": "response",
+    "familyDe": "Formular ausfüllen",
+    "familyZh": "填写表格",
+    "targetId": "finder-41/a1-d-w1-02",
+    "exerciseType": "self",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Ihr Freund Tom Berger bestellt Eintrittskarten für eine Ausstellung. Er braucht vier Karten für den 9. Mai 2027. Die Karten sollen an tom@example.net geschickt werden. Füllen Sie die Bestellung für ihn aus.",
+    "href": "#ueben/finder-41/a1-d-w1-02"
+  },
+  {
+    "stage": 5,
+    "lane": "response",
+    "familyDe": "Formular ausfüllen",
+    "familyZh": "填写表格",
+    "targetId": "goethe-a1-schreiben-alltag/r1-formular-kurs-umbuchen",
+    "exerciseType": "form",
+    "resultRule": "correct",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:lernen"
+    ],
+    "entryPromptDe": "Helfen Sie Samira Yilmaz bei der Umbuchung. Lesen Sie ihre Nachricht und tragen Sie die fünf Angaben ein.",
+    "href": "#ueben/goethe-a1-schreiben-alltag/r1-formular-kurs-umbuchen"
+  },
+  {
+    "stage": 5,
+    "lane": "response",
+    "familyDe": "Kurze persönliche Nachricht",
+    "familyZh": "简短私人消息",
+    "targetId": "finder-41/a1-d-w2-02",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:freizeit"
+    ],
+    "entryPromptDe": "Ihre Freundin Ina möchte mit Ihnen spazieren gehen. Sie können heute nicht. Schreiben Sie Ina eine Nachricht (etwa 30 Wörter). Schreiben Sie zu allen drei Punkten. Denken Sie an Anrede und Gruß.",
+    "href": "#ueben/finder-41/a1-d-w2-02"
+  },
+  {
+    "stage": 5,
+    "lane": "response",
+    "familyDe": "Kurze persönliche Nachricht",
+    "familyZh": "简短私人消息",
+    "targetId": "goethe-a1-schreiben-alltag/r1-nachbar-rueckgabe",
+    "exerciseType": "self",
+    "resultRule": "reviewed",
+    "requiredCapability": false,
+    "numberExisting": false,
+    "themeIds": [
+      "t:wohnen"
+    ],
+    "entryPromptDe": "Ihr Nachbar Tom hat Ihnen eine Backform geliehen. Schreiben Sie ihm eine kurze Nachricht (etwa 30 Wörter). Begrüßen Sie Tom und verabschieden Sie sich.",
+    "href": "#ueben/goethe-a1-schreiben-alltag/r1-nachbar-rueckgabe"
+  }
+]

@@ -53,7 +53,8 @@
       "prompt": "Schreibe den deutschen Ausdruck. · 生病的",
       "zh": "请写出对应的德语表达。",
       "answers": [
-        "krank"
+        "krank",
+        "erkrankt"
       ],
       "solution": "krank",
       "sourceType": "a1-thematic-word-recall",
@@ -256,7 +257,8 @@
       "prompt": "Schreibe das deutsche Nomen mit dem bestimmten Artikel. · 帮助",
       "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
-        "die Hilfe"
+        "die Hilfe",
+        "die Unterstützung"
       ],
       "solution": "die Hilfe",
       "sourceType": "a1-thematic-word-recall",
@@ -299,7 +301,8 @@
       "prompt": "Schreibe den deutschen Ausdruck. · 禁止的",
       "zh": "请写出对应的德语表达。",
       "answers": [
-        "verboten"
+        "verboten",
+        "untersagt"
       ],
       "solution": "verboten",
       "sourceType": "a1-thematic-word-recall",

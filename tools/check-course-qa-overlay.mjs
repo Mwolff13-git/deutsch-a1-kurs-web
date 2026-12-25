@@ -22,6 +22,10 @@ export const EDITORIAL_REST_BASE='6804e2a6a30269c7b501427fda21d37be6d3c6fc';
 export const PRIOR_EDITORIAL_SHA256='79a91867c454df915401fa41316f229ba8886e766fdf4fe190df1642ed245942';
 export const REPAIR_SCHEMA='course-qa-reviewed-overlay/v4';
 export const REPAIR_BASE='0e22010deac850369183fb2f5913849a68aa5d6c';
+export const QA5_SCHEMA='course-qa-reviewed-overlay/v5';
+export const QA5_BASE='befd9d50be081a91b2b43ee5c22b3c61c6cabd9b';
+export const PRIOR_REPAIR_SHA256='ff61ed8b6aad8853396daa29513e6c80bd7b912409819ad07fa3829aa1563a0e';
+const priorRepairPath='tools/inventories/course-qa-overlay-v4.json';
 export const PRIOR_REST_SHA256='3d07535704dc68cf20d3c2a2e2b4e013a38aaa5cd40c4ee5d2cb681a01228c8e';
 const priorRestPath='tools/inventories/course-qa-overlay-v3.json';
 const priorOverlayPath='tools/inventories/course-qa-overlay-v1.json';
@@ -570,7 +574,7 @@ function checkedEditorialRestCandidate({site=root,source=process.env.COURSE_QA_H
 }
 export function proposeEditorialRestOverlay(options){return checkedEditorialRestCandidate(options).draft;}
 
-function checkedRepairCandidate({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root}={}){
+function checkedRepairCandidate({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root}={},pinnedCandidate=null){
  site=resolve(site);source=resolve(source);
  const base=repairBaseCorpus(source);
  const {draft:priorDraft,original}=checkedEditorialRestCandidate({site,source},base);
@@ -582,7 +586,7 @@ function checkedRepairCandidate({site=root,source=process.env.COURSE_QA_HISTORIC
  for(const [file,digest]of Object.entries(graphPins))
   assert.equal(sha(git(source,['show',REPAIR_BASE+':inhalte/lernen/network-v4/'+file])),digest,'V4 base graph pin changed');
  verifyApprovedManifest(JSON.parse(retainedV3),priorDraft);
- const {totals,sets}=deltasFromCorpus(base,path=>readFileSync(join(site,path)),describeRepairDelta);
+ const {totals,sets}=deltasFromCorpus(base,path=>pinnedCandidate?pinnedCandidate.sets.get(path):readFileSync(join(site,path)),describeRepairDelta);
  // A release proposal is complete, not an arbitrary subset of this round.
  const seen=new Set(sets.flatMap(set=>set.entries.flatMap(entry=>entry.changes.map(change=>entry.entryId+change.pointer))));
  const expected=new Set();
@@ -637,6 +641,63 @@ export function verifyCourseQaOverlay({site=root,source=process.env.COURSE_QA_HI
  assert.match(manifestSha256??'',/^[0-9a-f]{64}$/,'independent exact manifest SHA256 pin required');
  const raw=readFileSync(resolve(manifestPath));assert.equal(sha(raw),manifestSha256,'reviewed manifest hash mismatch');
  const approved=JSON.parse(raw);
+ if(approved.schema===QA5_SCHEMA){
+  const base=corpusAtCommit(source,QA5_BASE);
+  const {draft:priorDraft,original}=checkedRepairCandidate({site,source},base);
+  const paths=sorted(original.sets.keys());
+  assert.deepEqual(sorted(base.sets.keys()),paths,'v5 base roster changed');
+  assertCandidatePins(site,paths);
+  const priorRaw=readFileSync(join(site,priorRepairPath));
+  for(const data of [priorRaw,git(source,['show',QA5_BASE+':'+priorRepairPath])])
+   assert.equal(sha(data),PRIOR_REPAIR_SHA256,'prior v4 approval hash mismatch');
+  for(const [file,digest]of Object.entries(graphPins))
+   assert.equal(sha(git(source,['show',QA5_BASE+':inhalte/lernen/network-v4/'+file])),digest,'v5 base graph pin changed');
+  verifyApprovedManifest(JSON.parse(priorRaw),priorDraft);
+  assert.ok(exactKeys(approved,['schema','status','base','priorRepairSha256','review','files']),'invalid V5 manifest schema');
+  assert.equal(approved.status,'approved','draft cannot authorize changes');
+  assert.equal(approved.base,QA5_BASE);assert.equal(approved.priorRepairSha256,PRIOR_REPAIR_SHA256);
+  assert.ok(exactKeys(approved.review,['reviewer','scope'])&&str(approved.review.reviewer)&&str(approved.review.scope),'independent review record required');
+  assert.ok(Array.isArray(approved.files)&&approved.files.length===12,'reviewed V5 file inventory mismatch');
+  const rows=new Map(approved.files.map(row=>[row.path,row]));
+  assert.equal(rows.size,12,'duplicate approved V5 path');
+  const changed=new Map(),totals={sets:0,entries:0,formalSets:0,formalEntries:0};let entryCount=0,pointerCount=0;
+  for(const path of paths){
+   const before=base.sets.get(path),after=readFileSync(join(site,path)),old=JSON.parse(before),now=JSON.parse(after),row=rows.get(path);
+   totals.sets++;totals.entries+=old.entries.length;
+   if(formalSet(old)){totals.formalSets++;totals.formalEntries+=old.entries.length;assert.ok(before.equals(after),'protected exam bytes changed: '+path);}
+   assert.deepEqual({...now,entries:null},{...old,entries:null},'set metadata changed: '+path);
+   assert.deepEqual(now.entries.map(e=>e.id),old.entries.map(e=>e.id),'canonical entry roster/order changed: '+path);
+   if(before.equals(after)){assert.ok(!row,'approved row did not change: '+path);}
+   else{
+    assert.ok(row&&exactKeys(row,['path','beforeSha256','afterSha256','entries']),'unreviewed V5 changed path: '+path);
+    assert.equal(row.beforeSha256,sha(before),'V5 base digest mismatch: '+path);assert.equal(row.afterSha256,sha(after),'V5 result digest mismatch: '+path);
+    assert.ok(Array.isArray(row.entries));const entries=new Map(row.entries.map(e=>[e.id,e]));
+    assert.equal(entries.size,row.entries.length,'duplicate V5 entry');
+    for(const [index,oldEntry]of old.entries.entries()){
+     const next=now.entries[index],review=entries.get(oldEntry.id),diff=pointerDiff(oldEntry,next);
+     for(const k of ['id','type','sourceId','skill','themeIds','relatedIds','prerequisites'])assert.deepEqual(next[k],oldEntry[k],'entry identity/relationship changed: '+path+'/'+oldEntry.id+'/'+k);
+     if(!diff.length){assert.ok(!review,'unchanged approved entry');continue;}
+     assert.ok(review&&exactKeys(review,['id','pointers'])&&Array.isArray(review.pointers),'unreviewed entry: '+path+'/'+oldEntry.id);
+     const byPointer=new Map(review.pointers.map(p=>[p.pointer,p]));assert.equal(byPointer.size,review.pointers.length,'duplicate V5 pointer');
+     assert.equal(diff.length,byPointer.size,'V5 pointer count mismatch');
+     for(const d of diff){
+      const v=byPointer.get(d.pointer);assert.ok(v,'unreviewed pointer: '+path+'/'+oldEntry.id+d.pointer);
+      const {oldValue,newValue,...record}=v;assert.deepEqual(record,d,'V5 pointer proof mismatch');
+      if(Object.hasOwn(v,'oldValue'))assert.equal(valueHash(oldValue),d.oldValueSha256,'old reviewed value hash mismatch');
+      if(Object.hasOwn(v,'newValue'))assert.equal(valueHash(newValue),d.newValueSha256,'new reviewed value hash mismatch');
+      byPointer.delete(d.pointer);pointerCount++;
+     }
+     entries.delete(oldEntry.id);entryCount++;
+    }
+    assert.equal(entries.size,0,'extra V5 approved entry');rows.delete(path);
+   }
+   const oldSha256=sha(original.sets.get(path)),newSha256=sha(after);
+   if(oldSha256!==newSha256)changed.set(path,{oldSha256,newSha256});
+  }
+  assert.equal(rows.size,0,'extra V5 approved path');assert.equal(entryCount,20);assert.equal(pointerCount,149);
+  assert.deepEqual(totals,{sets:237,entries:1802,formalSets:7,formalEntries:93});
+  return makeGate(totals,changed);
+ }
  if(approved.schema===REPAIR_SCHEMA){
   const {draft,original,base}=checkedRepairCandidate({site,source});
   const repairs=verifyApprovedManifest(approved,draft);

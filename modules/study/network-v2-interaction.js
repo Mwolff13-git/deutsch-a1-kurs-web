@@ -46,7 +46,7 @@ export function orderedBranchRows(rows,permitted=()=>true){
 // other groups and thereby skip the next group on Tab.
 export function orderNetworkMarks(marks,source,permitted=()=>true){
  const order=new Map(orderedBranchRows(source,permitted).map((node,index)=>[node.id,index]));
- return marks.sort((a,b)=>(order.get(a.id)??-1)-(order.get(b.id)??-1)||a.id.localeCompare(b.id));
+ return marks.sort((a,b)=>(order.get(a.id)??Number.MAX_SAFE_INTEGER)-(order.get(b.id)??Number.MAX_SAFE_INTEGER)||a.id.localeCompare(b.id));
 }
 
 export function squaredPilotHit(point,row){

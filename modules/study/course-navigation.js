@@ -1,4 +1,4 @@
-import {networkReturnHref} from './network-return-route.js';
+import {networkReturnHref,carryCourseNavigation} from './network-return-route.js';
 
 export const navDestinations = [
   ['start', 'Start', '首页', '#start'],
@@ -45,11 +45,10 @@ export function mountCourseNavigation(nav,{base=nav.dataset.courseBase}={}){
     const a=document.createElement('a');
     a.dataset.courseLink=id;
     const href=base==='.'&&path.startsWith('#') ? path : (base==='.'?'./':base)+path;
-    a.href=id==='lernnetz'?networkReturnHref(href):href;
-    if(id==='lernnetz')a.addEventListener('click',()=>{
-      // A/B can change with history.replaceState after the navigation is mounted.
-      a.href=networkReturnHref(href);
-    });
+    const resolve=()=>id==='lernnetz'?networkReturnHref(href):carryCourseNavigation(href);
+    a.href=resolve();
+    // A/B can change with history.replaceState after navigation was mounted.
+    a.addEventListener('click',()=>{a.href=resolve();});
     a.append(courseIcon(id),caption(de,'de'),caption(zh,'zh-Hans'));
     nav.append(a);
   }
