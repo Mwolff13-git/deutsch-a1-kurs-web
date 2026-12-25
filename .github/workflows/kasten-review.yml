@@ -1,0 +1,42 @@
+name: Lernnetz Kastenzoom und Zug-Lernreihe
+on:
+  push:
+    branches: ['dot/lernnetz-kasten-test-20261225']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          for sha in f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42 4221fee9754cd1fc9f1adc4f0867c22a5cf7f970 6804e2a6a30269c7b501427fda21d37be6d3c6fc; do git cat-file -e "$sha^{commit}" || git fetch --no-tags --depth=1 origin "$sha"; done
+          npm run test:lernnetz
+          node --test tests/network-v2-interaction.test.mjs
+          npm test
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [step-field, rail-series, legacy-gestures, abilities, focus-search, settings-import]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          export EDGE_PATH=$(command -v google-chrome)
+          case "${{ matrix.test }}" in
+            step-field) node tests/study-browser-step-field.mjs . ;;
+            rail-series) node tests/study-browser-rail-series.mjs . ;;
+            legacy-gestures) node tests/study-browser-v2-interaction.mjs . && node tests/study-browser-v2-keyboard-list.mjs . && node tests/study-browser-v4.mjs . ;;
+            abilities) node tests/study-browser-full-abilities.mjs . ;;
+            focus-search) node tests/study-browser-v2-qa-r12-focus-exam.mjs . && node tests/study-browser-v2-full-relations.mjs . && node tests/study-browser-v2-search-acceptance.mjs . ;;
+            settings-import) QA_FUTURE_IMPORT_ONLY=1 node tests/study-browser-full-abilities.mjs . ;;
+          esac
