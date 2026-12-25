@@ -143,6 +143,51 @@ try{
    await eventually(`${mode}==='steps'&&${level}==='1'&&${svg}.querySelectorAll('[data-v4-stage-band]').length===5`,'steps overview not ready');
    await settle();
  }
+ async function checkTracks(){
+   await eventually(`${svg}.querySelectorAll('.step-track-caption').length===28`,'missing two direct captions for each of the 14 groups');
+   assert.equal(await ev(`${svg}.querySelectorAll('[data-step-lane-head]').length`),0,'duplicate over-the-map column headings remained');
+   assert.equal(await ev(`${svg}.querySelectorAll('[data-step-track-line]').length`),5);
+   assert.equal(await ev(`${svg}.querySelectorAll('[data-step-group-node] .step-track-icon').length`),14);
+   assert.equal(await ev(`${svg}.querySelectorAll('[data-step-group-node] .step-track-ring-base').length`),14);
+   const issues=await ev(`(()=>{
+     const view=${svg},bounds=view.getBoundingClientRect(),all=[...view.querySelectorAll('.step-track-caption')];
+     const boxes=all.map(label=>[label,label.getBoundingClientRect()]);
+     const pairs=boxes.flatMap(([n,a],i)=>boxes.slice(i+1).flatMap(([m,b])=>
+       n.closest('[data-step-group-node]')!==m.closest('[data-step-group-node]')&&
+       a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom?[n.textContent+' / '+m.textContent]:[]));
+     return pairs.concat(boxes.flatMap(([n,a])=>{
+       const g=n.closest('[data-step-group-node]');
+       const dot=g.querySelector('.v4-dot').getBoundingClientRect();
+       return a.left<bounds.left+1||a.right>bounds.right-1||a.top<bounds.top||a.bottom>dot.top+1?[g.dataset.stepGroupNode+': '+n.textContent]:[];
+     }));
+   })()`);
+   assert.deepEqual(issues,[],'direct headings overlap, drift or clip');
+   assert.ok(await ev(`![...${svg}.querySelectorAll('[data-step-bundle-count]')].some(e=>e.hasAttribute('marker-end')||e.hasAttribute('marker-start'))`),'aggregate relation invented a direction');
+   await click('[data-step-track-toggle="grammar"]');
+   await eventually(`${graph}.dataset.stepTrackFocus==='grammar'`,'track did not focus');
+   assert.equal(await ev(`${$('[data-step-track-toggle="grammar"]')}.getAttribute('aria-pressed')`),'true');
+   assert.ok(await ev(`[...${svg}.querySelectorAll('[data-step-group-node]')].every(n=>n.dataset.stepTrackDim===String(n.dataset.stepLane!=='grammar'))`),'track focus removed or mis-dimmed a group');
+   await ev(`${$('[data-step-track-toggle="grammar"]')}.focus()`);
+   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+   await eventually(`!${graph}.dataset.stepTrackFocus`,'Escape did not reset track focus');
+   assert.equal(await ev(`${$('[data-step-track-toggle="grammar"]')}.getAttribute('aria-pressed')`),'false');
+   assert.equal(await ev(`[...document.querySelectorAll('[data-step-track-legend] span[lang="zh-Hans"]')].filter(el=>/[\u4e00-\u9fff]/.test(el.textContent)).length`),3,'bilingual progress key incomplete');
+ }
+ async function checkFixtureProgress(){
+   const seeded=await ev(`(async()=>{
+     const manifest=await fetch('./lernnetz-release.json').then(r=>r.json());
+     const {createLearningProgress}=await import('./_lernnetz/'+manifest.version+'/modules/study/learning-progress-v2.js');
+     const progress=createLearningProgress();
+     const ids=['module-kennenlernen/kennenlernen-word-1','module-kennenlernen/kennenlernen-word-2','lernweg-tag-02/d02-m01-l04-read-wort1','lernweg-tag-03/d03-redaktion-01-b'];
+     const ok=ids.every(id=>progress.record(id,'learned').ok);
+     window.dispatchEvent(new PageTransitionEvent('pageshow'));
+     return ok;
+   })()`);
+   assert.ok(seeded,'synthetic progress could not be recorded');
+   await eventually(`${$('[data-step-group-node="sgrp:1:words"]')}?.dataset.stepTrackCompletion==='4/8'`,'ring did not reflect canonical progress');
+   assert.ok(await ev(`!!${$('[data-step-group-node="sgrp:1:words"] .step-track-ring')}`));
+ }
  await cdp('Runtime.enable');await cdp('Page.enable');
  await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:3});
  for(const [width,height] of [[320,640],[390,844]])for(const variant of ['a','b']){
@@ -150,6 +195,7 @@ try{
      await load(width,height,variant);
      const initial=await bandInfo(),originalGroups=await groups(),stage=2;
      assert.equal(originalGroups.length,14);
+     await checkTracks();
      await click('#zoom-courses');
      const originalList=await list();assert.ok(originalList.length>100,'full list not accessible');
      await click('#zoom-courses');
@@ -243,6 +289,16 @@ try{
      throw e;
    }
  }
+ for(const [width,height] of [[320,568],[1280,900]]){
+   await load(width,height,'b');
+   await checkTracks();
+   await click('[data-v4-mode=themes]');
+   await eventually(`${mode}==='themes'&&! ${svg}.querySelector('[data-step-track-line], .step-track-caption, [data-step-track-state]')`,'Lernspuren leaked to themes');
+   await click('[data-v4-mode=steps]');
+   await eventually(`${mode}==='steps'&&!!${svg}.querySelector('.step-track-caption')`,'return lost track rendering');
+ }
+ await checkFixtureProgress();
+ console.log('STEP_TRACKS PASS: mobile 320/390, short 320, desktop 1280, focus/reset, progress and mode scope');
  assert.deepEqual(exceptions,[],'Unhandled browser errors');
 } finally {
  ws?.close();child?.kill();
