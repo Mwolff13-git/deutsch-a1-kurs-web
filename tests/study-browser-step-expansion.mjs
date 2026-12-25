@@ -17,6 +17,9 @@ const server=createServer(async(req,res)=>{
  try{
    const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
    if(!p.startsWith(pathPrefix))return res.writeHead(404).end();
+   // Test-only inert same-origin document. It has no application scripts
+   // or observers that could restore/save a graph frame during fixture reset.
+   if(p===pathPrefix+'__qa-session-reset.html')return res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'}).end('<!doctype html><title>QA reset</title>');
    const relative=p.slice(pathPrefix.length),file=path.resolve(dir,relative+(p.endsWith('/')?'index.html':''));
    if(!file.startsWith(dir+path.sep))return res.writeHead(404).end();
    const bytes=await fs.readFile(file);
@@ -129,17 +132,25 @@ try{
  };
  const tap=async({x,y})=>{await touch('touchStart',[{x,y}]);await touch('touchEnd');};
  async function load(width,height,variant){
-   await cdp('Page.navigate',{url:'about:blank'});
-   await eventually("location.href==='about:blank'&&document.readyState==='complete'",'fresh blank document absent');
+   // A prior test deliberately returned to its family. Blank cross-origin
+   // navigation plus an unchecked preload hook could leave that exact saved
+   // frame in place. Establish a same-origin inert document, clear the
+   // navigation fixture synchronously, and prove it is gone before startup.
+   await open('__qa-session-reset.html');
+   await eventually("location.pathname.endsWith('/__qa-session-reset.html')&&document.readyState==='complete'&&document.title==='QA reset'",'same-origin QA reset document absent');
    await metrics(width,height);
-   const clear=await cdp('Page.addScriptToEvaluateOnNewDocument',{
-     source:'if(location.origin==='+Q(new URL(home).origin)+')sessionStorage.removeItem('+Q(sessionKey)+');'
-   });
+   const keys=[sessionKey,'a1-kurs-lernnetz-ansicht-v1'];
+   const clean=await ev(`(()=>{const keys=${Q(keys)};keys.forEach(k=>sessionStorage.removeItem(k));return keys.every(k=>sessionStorage.getItem(k)===null)})()`);
+   assert.equal(clean,true,'fresh view fixture not cleared');
+   await open('faehigkeiten-baum.html?netz-v4=all&netz-gruppen=v2-voll&netz-schritte=v3&netz-gesten='+variant);
    try{
-     await open('faehigkeiten-baum.html?netz-v4=all&netz-gruppen=v2-voll&netz-schritte=v3&netz-gesten='+variant);
      await eventually(`${focus}==='a1-root'&&${graph}.dataset.zoomGesture===${Q(variant)}`,'full V2 overview absent');
-   }finally{await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:clear.identifier});}
-   await eventually(`${mode}==='steps'&&${level}==='1'&&${svg}.querySelectorAll('[data-v4-stage-band]').length===5`,'steps overview not ready');
+     await eventually(`${mode}==='steps'&&${level}==='1'&&${svg}.querySelectorAll('[data-v4-stage-band]').length===5`,'steps overview not ready');
+   }catch(err){
+     const diagnostics=await ev(`({href:location.href,graph:{...document.querySelector('#graph')?.dataset},bands:document.querySelectorAll('[data-v4-stage-band]').length,session:sessionStorage.getItem(${Q(sessionKey)}),load:document.querySelector('[data-v4-load]')?.textContent})`).catch(()=>null);
+     console.error('STEP_EXPANSION_STARTUP_FAILURE',JSON.stringify({width,height,variant,diagnostics}));
+     throw err;
+   }
    await settle();
  }
 
