@@ -1,0 +1,41 @@
+name: Gesamtwebseite gezielte Nachprüfung
+on:
+  push:
+    branches: ['dot/gesamt-qa-20261225-r3']
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          chrome=$(command -v google-chrome)
+          printf '#!/bin/sh\nexec "%s" --disable-popup-blocking "$@"\n' "$chrome" > "$RUNNER_TEMP/chrome-qa"
+          chmod +x "$RUNNER_TEMP/chrome-qa"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tests/study-browser-qa-b-dashboard.mjs')
+          s=p.read_text()
+          s=s.replace(' peer.close();',' peer.close();\n await fetch(endpoint+"/json/close/"+peerTarget.id);\n await call("Page.bringToFront");\n await eventually("!document.hidden","first tab foregrounded");')
+          s=s.replace(" await eventually(\"document.querySelector('.study-audio audio')?.ended\",'actual verified playback ended',30000);"," try { await eventually(\"document.querySelector('.study-audio audio')?.ended\",'actual verified playback ended',30000); } catch(e) {console.error(await ev(\"JSON.stringify({visibility:document.visibilityState,status:document.querySelector('.study-audio [role=status]')?.textContent,audio:[...document.querySelectorAll('.study-audio audio')].map(a=>({duration:a.duration,currentTime:a.currentTime,paused:a.paused,ended:a.ended,error:a.error?.message,ready:a.readyState}))})\"));throw e;}")
+          p.write_text(s)
+          PY
+          EDGE_PATH="$RUNNER_TEMP/chrome-qa" node tests/study-browser-qa-b-dashboard.mjs .
+  clock-retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          export CHROMIUM=$(command -v google-chrome)
+          export CLOCK_WAV="$RUNNER_TEMP/volle-stunden.wav"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/Mwolff13-git/deutsch-a1-web/68b1ea94b10efa9f79dd9395e8a56c3f0a35d63b/medien/uhr/volle-stunden.wav' -o "$CLOCK_WAV"
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.58.2
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright"
+          node tests/study-browser-qa-c.mjs .
