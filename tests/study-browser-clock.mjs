@@ -73,7 +73,7 @@ try{
    await ev("location.hash='#start'");
    await eventually("document.querySelector('[data-module-accent=uhrzeit]')",'return from numbers');
    await ev("document.querySelector('[data-module-accent=uhrzeit]').click()");
-   await eventually("document.querySelectorAll('.lesson-bar button').length===14",'native clock lessons');
+   await eventually("document.querySelectorAll('.clock-packages button').length===14",'native clock lessons');
    assert.equal(await ev("document.querySelectorAll('[data-course-nav] a').length"),4);
    await ev("document.querySelector('[data-mode=free]').click()");
    await eventually("document.querySelectorAll('.free-clock-field select').length===2",'free clock controls');
@@ -97,7 +97,9 @@ try{
    assert.ok(served.includes(exactRoot+'freie-uhr/clock-0488.mp3'));
    await select('.free-clock-field:first-child select','0');await select('.free-clock-field:nth-child(2) select','0');
    assert.match(await ev("document.querySelector('.free-expression-list').textContent"),/vierundzwanzig Uhr/);
-   await ev("document.querySelector('[data-mode=quiz]').click()");
+   await ev("document.querySelector('[data-mode=practice]').click()");
+   await eventually("document.querySelector('[data-practice-mode=quiz]')",'practice options');
+   await ev("document.querySelector('[data-practice-mode=quiz]').click()");
    await eventually("document.querySelectorAll('.choices button').length===3",'quiz options');
    assert.equal(await ev("[...document.querySelectorAll('.choices button')].every(b=>b.disabled)"),true);
    await ev("document.querySelector('.controls .primary').click()");

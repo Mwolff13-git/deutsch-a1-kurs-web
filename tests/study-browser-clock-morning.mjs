@@ -62,8 +62,8 @@ try{
    }else await route.fulfill({status:200,headers,body:bytes});
   });
   try{
-   await p.goto(home+'uhr/');await p.locator('.lesson-bar button').nth(13).waitFor();
-   const chooseMode=mode=>p.locator('[data-mode='+mode+']').click();
+   await p.goto(home+'uhr/');await p.locator('.clock-packages details').nth(3).waitFor();
+   const chooseMode=async mode=>{await p.locator('[data-mode='+(mode==='quiz'?'practice':mode)+']').click();if(mode==='quiz')await p.locator('[data-practice-mode=quiz]').click();};
    const hear=async c=>{
     const i=await p.evaluate(()=>window.audioPlayed.length);
     await p.getByRole('button',{name:/^Anhören/}).first().click();
@@ -73,7 +73,7 @@ try{
     assert.equal(await p.evaluate(i=>window.audioPlayed[i].src,i),'https://mwolff13-git.github.io/deutsch-a1-web/'+c.file);
    };
    for(const c of cases){
-    await chooseMode('learn');await p.locator('.lesson-bar button').nth(c.index).click();
+    await chooseMode('learn');const lesson=p.locator('[data-clock-lesson-id='+c.id+']');await lesson.evaluate(node=>node.closest('details').open=true);await lesson.click();
     assert.equal(await p.locator('.learn-grid .phrase').innerText(),c.de);
     assert.equal(await p.locator('.learn-grid .time').innerText(),c.time);
     assert.match(await p.locator('.learn-grid p[lang="zh-Hans"]').innerText(),/早上/);

@@ -3,6 +3,9 @@ import {examStorageCoordinator} from '../../modules/study/exam-storage-coordinat
 import {CLOCK_PROGRESS_KEY,readClockProgress} from '../../modules/study/course-clock-progress.js';
 import {readClockJSON} from './clock-fetch.js';
 import {renderFreeClock} from './free-clock-ui.js';
+import {renderClockPractice,renderClockPracticeMenu} from './clock-practice-ui.js';
+import {renderClockPackages,getLessonOrder} from './clock-packages.js';
+import {resolveCourseDialogueAudio} from './course-clock-practice-audio.js';
 
 import {validateContent,createListeningGate,readProgress,recordAnswer} from './clock-model.js';
 
@@ -75,7 +78,7 @@ function analog(time) {
   return svg;
 }
 function setMode(next) {
-  if (!permitted() || (next!=='free'&&!catalogue.length) || next===mode) return;
+  if (!permitted() || !['learn','free','practice','quiz','listen-set','time-expression','dialogue'].includes(next) || (next!=='free'&&!catalogue.length) || next===mode) return;
   mode=next; render();
 }
 function permute(options) {
@@ -88,7 +91,7 @@ function render(move=true){
   screen?.dispose();
   const current={dispose(){}}; screen=current;
   for(const item of modeButtons){
-    if(item.dataset.mode===mode) item.setAttribute('aria-current','page');
+    if(item.dataset.mode===mode || (item.dataset.mode==='practice'&&['quiz','listen-set','time-expression','dialogue'].includes(mode))) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
   if(mode==='free'){
@@ -98,12 +101,20 @@ function render(move=true){
     if(move)focused(heading);
     return;
   }
+  if(mode==='practice'||['listen-set','time-expression','dialogue'].includes(mode)){
+    const next = mode==='practice'?renderClockPracticeMenu({onChoose:setMode}):renderClockPractice({mode,allowed:permitted,signal:controller.signal,base,resolveDialogueAudio:resolveCourseDialogueAudio,onBack:()=>setMode('practice')});
+    current.dispose=next.dispose??(()=>{});current.interrupt=next.interrupt;
+    page.replaceChildren(next.panel);
+    if(move)focused(next.heading);
+    return;
+  }
   const lesson=catalogue[lessonIndex], counting=readProgress(storage).lessons[lesson.id]||{attempts:0,correct:0};
   const generic=lesson.quiz;
   const panel=element('section',{className:'panel'});
   const heading=mode==='learn'?dual('h2','Uhrzeit lernen','学习时间表达'):dual('h2','Hörquiz','听力测验');
   panel.append(heading);
-  const counter=dual('p','Übung '+(lessonIndex+1)+' / '+catalogue.length,'第 '+(lessonIndex+1)+' / '+catalogue.length+' 课','counter');
+  const displayPosition=mode==='learn'?getLessonOrder(catalogue).indexOf(lessonIndex)+1:lessonIndex+1;
+  const counter=dual('p','Übung '+displayPosition+' / '+catalogue.length,'第 '+displayPosition+' / '+catalogue.length+' 课','counter');
   panel.append(counter);
   const controls=group('controls'), status=element('p',{className:'hint'});
   status.setAttribute('role','status'); status.setAttribute('aria-atomic','true');
@@ -221,6 +232,16 @@ function render(move=true){
     }
     sync();
   }
+  if(mode==='learn'){
+    const order=getLessonOrder(catalogue), position=order.indexOf(lessonIndex);
+    const step=delta=>{const index=order[position+delta];if(!permitted()||index===undefined)return;lessonIndex=index;render();};
+    const nav=group('controls');
+    const back=button('Zurück','上一课',()=>step(-1)),forward=button('Weiter','下一课',()=>step(1));
+    back.disabled=position<=0;forward.disabled=position>=order.length-1;nav.append(back,forward);
+    panel.append(nav,renderClockPackages({catalogue,lessonIndex,progress:readProgress(storage),onChoose:index=>{if(!permitted()||!Number.isInteger(index)||!catalogue[index]||lessonIndex===index)return;lessonIndex=index;render();}}));
+    page.replaceChildren(panel);if(move)focused(heading);return;
+  }
+  panel.append(button('Zu den Übungsarten','返回练习类型',()=>setMode('practice')));
   const lessonBar=group('lesson-bar');
   lessonBar.setAttribute('role','group');
   lessonBar.setAttribute('aria-label','Lektion wechseln · 更换课程');
