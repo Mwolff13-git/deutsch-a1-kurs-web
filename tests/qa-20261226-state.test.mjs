@@ -23,12 +23,40 @@ function storageFixture(){
     getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};
   return {values,storage,progress:createLearningProgress({storage,now:()=>now}),peer:()=>createLearningProgress({storage,now:()=>now+1})};
 }
-function globals(t,bindings){
+function globals(t,bindings,settle){
   const restore=Object.fromEntries(Object.keys(bindings).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
   for(const [key,value] of Object.entries(bindings))Object.defineProperty(globalThis,key,{value,writable:true,configurable:true});
-  t.after(()=>{for(const [key,descriptor] of Object.entries(restore)){
-    if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];
-  }});
+  t.after(async()=>{
+    try { if(settle)await settle(); }
+    finally {for(const [key,descriptor] of Object.entries(restore)){
+      if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];
+    }}
+  });
+}
+// The mounted capability detail lazily loads its real catalogue and
+// renders task links from a body-read promise. In Node 22 reading the
+// Response stream can outlive the assertions. Keep globals installed
+// until every started body read and the resulting render microtasks settle.
+function trackedCatalogueFetch(){
+  const reads=[];
+  return {
+    fetch:async()=>{
+      const response=Response.json(data('inhalte/lernen/katalog.json'));
+      return {ok:response.ok,headers:response.headers,json(){
+        const read=response.json();reads.push(read);return read;
+      }};
+    },
+    settle:async()=>{
+      const turn=()=>new Promise(resolve=>setImmediate(resolve));
+      await turn();
+      let count;
+      do {
+        count=reads.length;
+        await Promise.all(reads);
+        await turn();
+      }while(count!==reads.length);
+    },
+  };
 }
 class Element extends EventTarget {
   constructor(tag){super();this.tag=tag;this.children=[];this.dataset={};this.attrs=new Map();this.hidden=false;this.disabled=false;this.value='';this.checked=false;this.defaultChecked=false;this.ownText='';this.style={setProperty(){}};this.classList={add:name=>{this.className=(this.className??'')+' '+name;}};}
@@ -290,9 +318,13 @@ test('X03 actual mounted ability toolbar reacts to another tab and stale start r
   document.querySelector=selector=>selector==='#faehigkeiten'?shell:null;
   document.createElement=tag=>new Element(tag);
   const location=new URL('https://course.test/faehigkeiten-baum.html?netz-gruppen=v2-voll#faehigkeiten/'+id);
+  const lazyCatalogue=trackedCatalogueFetch();
   globals(t,{window,document,location,localStorage:storage,requestAnimationFrame:fn=>{fn();return 0;},
     addEventListener:window.addEventListener.bind(window),removeEventListener:window.removeEventListener.bind(window),
-    fetch:async()=>Response.json(data('inhalte/lernen/katalog.json'))});
+    fetch:lazyCatalogue.fetch},async()=>{
+      await lazyCatalogue.settle();
+      assert.doesNotMatch(content.textContent,/Übungslink wird geladen/,'lazy capability links finish before fixture teardown');
+    });
   await import('../modules/study/skill-network-capabilities-ui.js?qa-20261226-state');
   const stale=content.find('button','Übungsfolge starten');
   assert.ok(stale);
@@ -318,9 +350,13 @@ test('X03 finish-page replay expressly starts a fresh baseline rather than prese
   document.querySelector=selector=>selector==='#faehigkeiten'?shell:null;
   document.createElement=tag=>new Element(tag);
   const location=new URL('https://course.test/faehigkeiten-baum.html?netz-gruppen=v2-voll#faehigkeiten/'+id+'/abschluss');
+  const lazyCatalogue=trackedCatalogueFetch();
   globals(t,{window,document,location,localStorage:storage,requestAnimationFrame:fn=>{fn();return 0;},
     addEventListener:window.addEventListener.bind(window),removeEventListener:window.removeEventListener.bind(window),
-    fetch:async()=>Response.json(data('inhalte/lernen/katalog.json'))});
+    fetch:lazyCatalogue.fetch},async()=>{
+      await lazyCatalogue.settle();
+      assert.doesNotMatch(content.textContent,/Übungslink wird geladen/,'lazy capability links finish before fixture teardown');
+    });
   const progress=createLearningProgress({storage});
   assert.ok(progress.startSequence(id,ids,{trackActions:true}).ok);
   for(const task of ids)assert.ok(progress.record(task,requiredSequenceResult(task)).ok);
