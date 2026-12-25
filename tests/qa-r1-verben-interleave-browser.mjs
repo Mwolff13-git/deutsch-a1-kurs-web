@@ -83,7 +83,7 @@ try {
      id:'sein',level:2,token:'0000000000-'+'a'.repeat(24),picked:Array.from({length:12},(_,i)=>'nonexistent-slot-'+i),
      results:[],feedback:false,objective:false,i:0,day:20300};
    await a.locator(kind==='kurs'?'input[type=file]':'.v18-backup input[type=file]').setInputFiles({name:'invalid-level.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bogus))});
-   if(kind==='stand'){await a.locator('.v18-backup [role=status]').filter({hasText:/nicht|ungültig/i}).waitFor();assert.equal(await a.locator('.v18-backup-preview').isVisible(),false);}
+   if(kind==='stand'){await a.locator('.v18-backup [role=status]').filter({hasText:/Keine gültige Sicherung dieser App|这不是此应用的有效备份/}).waitFor();assert.equal(await a.locator('.v18-backup-preview').isVisible(),false);}
    else{await a.locator('.course-settings-status').filter({hasText:'keine gültige Lernstandssicherung'}).waitFor();assert.equal(await a.getByRole('button',{name:/Import bestätigen/}).isVisible(),false);}
    assert.deepEqual(await snapshot(a,prefix),state);
   }

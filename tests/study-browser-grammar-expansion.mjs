@@ -55,15 +55,15 @@ try{
    assert.equal(await p.locator('.gv20-case-table tbody tr').count(),9);
    assert.match(await p.locator('.gv20-case-table tbody tr').last().innerText(),/Ihnen/);
    await layout(p);
-   await click(p.locator('.gv20-links a[href="?grammatik=trennbare-verben"]'));
+   await p.locator('.gv20-links a[href="?grammatik=trennbare-verben"]').tap();
    await p.locator('h2.gv20-head').filter({hasText:'Trennbare Verben'}).waitFor();
    const ein=p.locator('[data-word-sentence="Mia kauft heute ein."][data-spoken="ein"]');
    await click(ein);
    assert.match(await ein.locator('..').innerText(),/可分前缀/);
-   await click(p.locator('.gv20-links a[href="?verb=anmelden"]'));
+   await p.locator('.gv20-links a[href="?verb=anmelden"]').tap();
    await p.locator('.gv-card').waitFor();
    assert.ok(await p.locator('.gv-card .gv20-links a[href="?grammatik=personalpronomen"]').isVisible());
-   await click(p.locator('.gv-card .gv20-links a[href="?grammatik=personalpronomen"]'));
+   await p.locator('.gv-card .gv20-links a[href="?grammatik=personalpronomen"]').tap();
    await begin(p);
    const first=pronouns.drills[0];
    await click(p.locator('[data-v20=choose]').nth(first.correct));

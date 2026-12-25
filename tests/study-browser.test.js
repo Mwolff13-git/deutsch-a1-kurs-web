@@ -234,6 +234,7 @@ try{
  for(const i of [1,2,3]){
    const route=new URL(scopedRoutes[i]),expected=new URL(moduleRoutes[i],home);
    for(const key of ['netz-ursprung','netz-gruppen','netz-schritte','netz-gesten'])expected.searchParams.set(key,contextURL.searchParams.get(key));
+   route.searchParams.sort();expected.searchParams.sort();
    assert.equal(route.href,expected.href);
  }
  await call('Page.navigate',{url:home});
