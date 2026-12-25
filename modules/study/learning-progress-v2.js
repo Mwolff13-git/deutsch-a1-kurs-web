@@ -249,11 +249,13 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
           if (evidence) events.set(key, evidence);
           else warnings.add('damaged');
         } else if (suffix.startsWith(evidencePrefix)) {
-          const [skillId, order, startedAt, ...extra] = suffix.slice(evidencePrefix.length).split(':');
-          if (isId(skillId) && !extra.length && /^\d+$/.test(order ?? '') &&
+          const [skillId, order, startedAt, reservation, ...extra] = suffix.slice(evidencePrefix.length).split(':');
+          if (isId(skillId) && /^\d+$/.test(order ?? '') &&
               Number.isSafeInteger(Number(order)) && Number(order) > 0 &&
               /^\d+$/.test(startedAt ?? '') && Number.isSafeInteger(Number(startedAt))) {
-            sidecars.set(suffix, {skillId, order: Number(order), raw});
+            sidecars.set(suffix, {skillId, order: Number(order), raw,
+              identity: evidencePrefix + skillId + ':' + order + ':' + startedAt,
+              reservation, validSuffix: !extra.length && (reservation === undefined || validToken(reservation))});
           }
         } else if (suffix.startsWith('sequence:')) {
           const id = suffix.slice('sequence:'.length);
@@ -291,13 +293,21 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
         .map(([id, winner]) => [id, winner.key.slice(prefix.length)]));
       const tracked = new Map();
       for (const saved of ordered) {
-        const companion = sidecars.get(sidecarKey(saved));
-        if (!companion) continue;
+        const companions = [...sidecars.values()].filter(row => row.identity === sidecarKey(saved));
+        if (!companions.length) continue;
         const taskIds = saved.sequence.taskIds.map(canonicalTaskId);
-        const baseline = readBaseline(parse(companion.raw), taskIds);
-        // Malformed matching evidence is never treated as a legacy start.
-        tracked.set(saved.sequence, new Set(baseline ? taskIds.filter((id, i) =>
-          local.has(id) && !baseline[i].includes(local.get(id))) : []));
+        const baselines = companions.map(companion => {
+          const value = parse(companion.raw);
+          return companion.validSuffix &&
+            (companion.reservation === undefined || value?.reservation === companion.reservation)
+            ? readBaseline(value, taskIds) : null;
+        });
+        // Even two simultaneous starts with the same legacy identity have
+        // separate immutable reservations. Use the union of their baselines
+        // (conservative on a collision); neither can restore prior credit.
+        // Malformed matching evidence never becomes an untracked start.
+        tracked.set(saved.sequence, new Set(baselines.every(Boolean) ? taskIds.filter((id, i) =>
+          local.has(id) && baselines.every(baseline => !baseline[i].includes(local.get(id)))) : []));
       }
       const view = {
         records, lastPracticed, sequences, activeSequence: sequences[0] ?? null, preferredSkill, entrySuggestion,
@@ -425,7 +435,8 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
     if (!Number.isSafeInteger(order)) return {ok: false, reason: 'storage'};
     const primary = 'sequence:' + skillId;
     if (!trackActions) return write(state, primary, JSON.stringify({sequence, order}));
-    const key = sidecarKey({sequence, order});
+    const reservation = token();
+    const key = sidecarKey({sequence, order}) + ':' + reservation;
     const scope = namespace + state.generation + ':';
     const prefix = scope + 'event:';
     const canonicalIds = taskIds.map(canonicalTaskId);
@@ -441,7 +452,7 @@ export function createLearningProgress({storage = localStorageIfAvailable(), now
       }
     }
     const payload = JSON.stringify({taskIds: canonicalIds,
-      baseline: canonicalIds.map(id => localBefore.get(id)), reservation: token()});
+      baseline: canonicalIds.map(id => localBefore.get(id)), reservation});
     const saved = JSON.stringify({sequence, order});
     try {
       const previous = storage.getItem(scope + primary);

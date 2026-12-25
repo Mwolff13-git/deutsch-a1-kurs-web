@@ -202,3 +202,36 @@ test('QA R12: a verified restart remains successful if optional stale metadata c
   assert.equal(next(store()),first);
   assert.equal(isDone(store(),first),false);
 });
+
+test('QA R12: racing identical sequence identities cannot replace the winning baseline', () => {
+  const {progress, storage, store, values} = fixture();
+  const original = storage.setItem, randomness = Math.random;
+  let interleaved = false;
+  try {
+    // Force the numeric order collision while preserving separate reservation
+    // tokens. Both tabs read the same initial state at the same clock tick.
+    Math.random = () => 0.25;
+    storage.setItem = (key, value) => {
+      if (!interleaved && key.includes(':seq-evidence:')) {
+        interleaved = true;
+        record(store(),first);
+        start(store());
+        assert.equal(isDone(store(),first),false,'winning tab saw a pre-existing local result');
+      }
+      original(key,value);
+    };
+    assert.equal(progress.startSequence(name,ids(),{trackActions:true}).ok,false);
+    assert.equal([...values.keys()].filter(key=>key.includes(':seq-evidence:')).length,2);
+    assert.equal(isDone(store(),first),false,'the loser cannot turn a pre-start result into a new answer');
+    record(progress,first);
+    assert.equal(isDone(store(),first),true,'a genuine new answer still counts');
+    const one = [...values.keys()].find(key=>key.includes(':seq-evidence:'));
+    original(one,'{}');
+    assert.equal(isDone(store(),first),false,'a malformed matching reservation fails closed');
+    start(progress);
+    assert.equal([...values.keys()].filter(key=>key.includes(':seq-evidence:')).length,1);
+  } finally {
+    Math.random = randomness;
+    storage.setItem = original;
+  }
+});
