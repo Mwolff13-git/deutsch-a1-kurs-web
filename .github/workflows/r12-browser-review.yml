@@ -1,0 +1,18 @@
+name: Lernnetz R12 Browser-Prüfrunde
+on:
+  push:
+    branches: ['dot/lernnetz-qa-r12-browsertest-20261225']
+permissions:
+  contents: read
+jobs:
+  import-round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          export EDGE_PATH=$(command -v google-chrome)
+          QA_FUTURE_IMPORT_ONLY=1 node tests/study-browser-full-abilities.mjs .
