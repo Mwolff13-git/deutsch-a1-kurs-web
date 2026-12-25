@@ -1,0 +1,40 @@
+name: Uhr-Prüfrunde Standalone und Kurs
+on:
+  push:
+    branches: ['dot/uhr-pruefrunde-20261225']
+permissions:
+  contents: read
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [course, standalone]
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: course}
+      - uses: actions/checkout@v4
+        with:
+          repository: Mwolff13-git/deutsch-a1-web
+          ref: 68b1ea94b10efa9f79dd9395e8a56c3f0a35d63b
+          path: clock
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Existing exact browser suites
+        run: |
+          export EDGE_PATH=$(command -v google-chrome)
+          cd course
+          node tools/build-lernnetz-release.mjs --pages-root --check
+          if [ "${{ matrix.target }}" = course ]; then
+             export CLOCK_WAV="$GITHUB_WORKSPACE/clock/medien/uhr/volle-stunden.wav"
+             export CLOCK_MP3="$GITHUB_WORKSPACE/clock/medien/freie-uhr/clock-0488.mp3"
+             node tests/study-browser-clock.mjs .
+          else
+             cd ../clock
+             npm test
+             npm run check
+             PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+             CHROMIUM="$EDGE_PATH" node --test tests/clock-browser.test.js
+          fi
