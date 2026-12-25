@@ -323,8 +323,15 @@ try{
      await click('#zoom-courses');
      assert.deepEqual(await list(),['einkaufen-kleidungsschild','einkaufen-speisekarte']);
      const soup='#zoom-course [data-v4-list-row="einkaufen-speisekarte"] a';
+     const soupHref='#lernweg/faehigkeiten/einkaufen/einkaufen-speisekarte';
+     assert.equal(await ev(`new URL(${$(soup)}.href).hash`),soupHref,'incorrect skill entrance');
      await click(soup);
-     await eventually("location.hash.includes('module-bestellen/bestellen-read')&&!!document.querySelector('#inhalt:not([hidden])')",'exact soup task not reached');
+     const soupView='#inhalt:not([hidden]) [data-skill-view="einkaufen-speisekarte"]';
+     await eventually(`location.hash===${Q(soupHref)}&&!!${$(soupView)}&&${$(soupView)}.textContent.includes("Welche Suppe ist laut Karte ohne Fleisch?")&&${$(soupView)}.textContent.includes("根据菜单，哪种汤不含肉？")`,'exact soup task not reached');
+     const choices=await ev(`[...${$(soupView)}.querySelectorAll('.controls button')].map(n=>n.firstChild.textContent)`);
+     assert.deepEqual(choices.sort(),['Die Kürbissuppe.','Die Kartoffelsuppe.','Keine von beiden.'].sort(),'wrong exercise content at the reviewed entrance');
+     await ev(`[...${$(soupView)}.querySelectorAll('.controls button')].find(n=>n.firstChild.textContent==='Die Kürbissuppe.').click()`);
+     await eventually(`!!${$(soupView+' [data-choice-result="correct"]')}`,'actual soup exercise did not accept its source solution');
      await click('[data-course-nav] [data-course-link="lernnetz"]');
      await eventually(`${graph}.dataset.pilotGroup==='einkauf-essen'`,'return lost selected family');
      assert.equal(await ev("new URL(location.href).searchParams.get('netz-gruppen')"),'v2-voll');
