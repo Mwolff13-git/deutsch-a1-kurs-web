@@ -137,7 +137,7 @@ function directory(area,move){
     counter.textContent=found.length?String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
   }
   input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);
-  if(ratings)pane.append(skillsInvitation());
+  if(ratings)pane.append(skillsInvitation(isFullSequencePreview()));
   if(ratings)pane.append(dual('p','Treffsicherheit: Die Sterne zählen nur bewertete Aufgaben. Pro Aufgabe gilt das letzte Ergebnis.','答题准确率：星级只统计已评分的题目，每题以最近一次结果为准。','hint study-rating-help'));
   else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
   if(area==='lernweg'&&!menuIndex)pane.append(dual('p','Treffsicherheit nicht verfügbar.','暂时无法显示答题准确率。','hint'),passiveRetry());
@@ -373,21 +373,22 @@ async function show(move=true){
     const overview=index?courseOverview(index,snapshot):null;
     if(route.page==='start'){renderCourseStart(page,{overview,snapshot,catalogue:catalogueById,move});if(!index)page.append(dual('p','Übersicht nicht verfügbar.','概览暂不可用。','hint'),passiveRetry());return;}
     let clock=null;try{clock=clockSummary(readClockProgress(storage));}catch{}
-    renderCourseProgress(page,{overview,clock,examState:examAttempts.snapshot(),move});
+    renderCourseProgress(page,{overview,clock,examState:examAttempts.snapshot(),move,fullRailSeries:isFullSequencePreview()});
     const settings=link('Einstellungen','设置','#einstellungen');
     settings.className='course-text-link';
     page.firstElementChild.append(settings);if(!index)page.append(passiveRetry());
     return;
   }
   if(area==='lernweg'&&id===pilotId){
-    if(key)page.replaceChildren(dual('p','Pilotschritt lädt …','正在加载试学步骤…'));
+    const fullRailSeries=isFullSequencePreview();
+    if(key)page.replaceChildren(dual('p',...(fullRailSeries?['Lernschritt lädt …','正在加载学习步骤…']:['Pilotschritt lädt …','正在加载试学步骤…'])));
     try{
       const step=await loadPilotStep(key,loadEntry);
-      if(ordinaryFrame())renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
+      if(ordinaryFrame())renderPilot(page,{key,step,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext,fullRailSeries});
     }catch{
       if(ordinaryFrame())page.replaceChildren(
-        dual('p','Der Pilotschritt konnte nicht geladen werden.','无法加载试学步骤。'),
-        link('Zur Pilotübersicht','返回试学目录','#lernweg/'+pilotId),
+        dual('p',...(fullRailSeries?['Der Lernschritt konnte nicht geladen werden.','无法加载学习步骤。']:['Der Pilotschritt konnte nicht geladen werden.','无法加载试学步骤。'])),
+        link(...(fullRailSeries?['Zur Übersicht der Lernreihe','返回学习系列总览']:['Zur Pilotübersicht','返回试学目录']),'#lernweg/'+pilotId),
         link('Zum Lernweg','返回学习路径','#lernweg'));
     }
     return;
@@ -398,7 +399,7 @@ async function show(move=true){
     if(planned)page.replaceChildren(dual('p','Lernschritt lädt …','正在加载学习步骤…'));
     try{
       const step=await loadSkillStep(planned,loadEntry);
-      if(ordinaryFrame())renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext});
+      if(ordinaryFrame())renderSkills(page,{path,step,stepId,move,dispose:screen,renderEntry,trackEntry,repeating:route.repeating,sequenceContext,fullRailSeries:isFullSequencePreview()});
     }catch{
       if(ordinaryFrame())page.replaceChildren(
         dual('p','Der Lernschritt konnte nicht geladen werden.','无法加载学习步骤。'),

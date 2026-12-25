@@ -1,6 +1,7 @@
 import {pilotDisplayMetadata} from './network-v2-pilot-metadata.js';
 import {packageInSubtopic} from './network-v4-presentation.js';
 import {canonicalTaskId} from './learning-progress-v2.js';
+import {railFamilyTitles} from './rail-series-labels.js';
 
 import {readingPilot,meetingPilot,readGroups,meetGroups} from './network-v2-pilot-keys.js';
 export const pilotPageSize=6;
@@ -86,8 +87,7 @@ const familyTitles=Object.freeze({
  einkaufen:['Einkaufen & Essen','购物与饮食'],grundlagen:['Grundlagen','基础'],
  menschen:['Menschen & Kontakte','人际交流'],organisation:['Organisation des Alltags','日常安排'],
  unterwegs:['Unterwegs & Reisen','出行与旅行'],pruefungsvorbereitung:['Prüfungsvorbereitung','备考'],
- 'pilot-zug-1':['Zugpilot · 1','火车试学 · 1'],'pilot-zug-2':['Zugpilot · 2','火车试学 · 2'],
- 'pilot-zug-3':['Zugpilot · 3','火车试学 · 3'],'pilot-zug-4':['Zugpilot · 4','火车试学 · 4']
+ ...railFamilyTitles
 });
 
 const anonymousTitle=n=>[n.title[0],n.title[1]];

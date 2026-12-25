@@ -1,6 +1,8 @@
 import {canUseNetwork,isExamCourseRoute,isExamSet} from './exam-network-policy.js';
 import {reviewedV4EntryTitle} from './network-v4-reviewed-titles.js';
 import {prepareFullNetwork} from './network-v2-full-overlay.js';
+import {RAIL_THEME,RAIL_PORTAL,railThemeTitle,railSeriesTitle,railSeriesLinkTitle,railFamilyTitles} from './rail-series-labels.js';
+import {stepGroupRegister} from './network-step-register.js';
 
 const ROOT='a1-root';
 const retention='ret:v4-catalog';
@@ -47,7 +49,8 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
   if(protectedId(row.id)||isExamSet(row.setId)||isExamCourseRoute(row.href)||row.exam||row.review)continue;
   if(!allowedRoute(row.href)||nodes.has(row.id))throw Error('Invalid or duplicate V4 node: '+row.id);
   const {id,kind,href,stage,subrank,order,status,progressId,setId,entryId,themeIds,layoutThemeIds,layoutAffinity}=row;
-  const original=reviewedV4EntryTitle(row),title=expanded?.titles.get(row.id)??original;
+  const original=reviewedV4EntryTitle(row),title=full&&id===RAIL_THEME?railThemeTitle:
+   full&&id===RAIL_PORTAL?railSeriesTitle:expanded?.titles.get(id)??original;
   if(title!==original)originalTitles.set(row.id,original);
   const optional={stage,subrank,order,status,progressId,setId,entryId};
   if(layoutThemeIds!=null||layoutAffinity!=null){
@@ -113,12 +116,14 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
      const pkg=nodes.get('package:set:'+n.setId),t=pkg?.title??n.title;
      return {mode:'themes',node:n,label:['Themen · '+t[0],'主题 · '+t[1]]};
    }
-   const parts=n.href?.split('/')??[], family=parts[1]==='faehigkeiten'?parts[2]:parts[1],label=nodes.get(family)?.title??(family==='pilot-zug'?['Zugpilot','火车试学']:n.title);
+   const parts=n.href?.split('/')??[], family=parts[1]==='faehigkeiten'?parts[2]:parts[1],label=nodes.get(family)?.title??
+    (family==='pilot-zug'?(full?railFamilyTitles[stepGroupRegister[n.id]?.[1]]??railSeriesTitle:['Zugpilot','火车试学']):n.title);
    return {mode:'steps',node:n,label:['Lernschritte'+(n.stage?' · Stufe '+n.stage:'')+' · '+label[0],'学习步骤'+(n.stage?' · 第 '+n.stage+' 级':'')+' · '+label[1]]};
  };
- const searchable=[...nodes.values()].filter(n=>n.kind!=='retention').sort(sortNodes);
+ const searchable=[...nodes.values()].filter(n=>n.kind!=='retention'&&(!full||n.id!==RAIL_PORTAL)).sort(sortNodes);
  const searchText=new Map(searchable.map(n=>{
   const labels=[...n.title,...(originalTitles.get(n.id)??[]),...(expanded?.aliases.get(n.id)??[]),n.id,...(isBonn(n)?bonnAliases:n.id==='verb:abfahren'&&n.href==='./verben/?verb=abfahren'?['出发']:[])];
+  if(full&&n.id===RAIL_THEME)labels.push('Zugpilot','火车试学',RAIL_PORTAL,...railSeriesTitle);
   return [n.id,{fields:labels.map(searchForms),combined:searchForms(labels.join(' '))}];
  }));
  function projection(mode,{pilot=false,focusId}={}){
@@ -139,7 +144,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
      if(node.kind==='theme'&&(!pilot||pilotThemes.has(node.id))){
       ids.add(node.id);for(const child of ownedSubtopics(node.id,{pilot}))ids.add(child.id);
      }
-    }else if(node.kind==='skill'||node.kind==='navigation'||node.kind==='entry'&&node.stage===5)ids.add(node.id);
+    }else if(node.kind==='skill'||node.kind==='navigation'&&(!full||node.id!==RAIL_PORTAL)||node.kind==='entry'&&node.stage===5)ids.add(node.id);
    }
   }
   return {mode,rootId:focusId??ROOT,nodes:[...ids].map(id=>nodes.get(id)).sort(sortNodes),edges:[...edges.values()].filter(e=>edgeVisible(e,pilot)&&(!e.localOnly||focusId!=null)&&ids.has(e.a)&&ids.has(e.b))};
@@ -153,10 +158,18 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
    if(nodes.get(id)?.kind==='theme')return ownedSubtopics(id,{pilot});
    return [...new Set((descendants.get(id)??[]).filter(e=>edgeVisible(e,pilot)).map(e=>e.b))].map(id=>nodes.get(id)).sort(sortNodes);
   },
+  trainSeriesEntrance(id){
+   const parent=nodes.get(id),portal=nodes.get(RAIL_PORTAL);
+   if(!allowed()||!full||id!==RAIL_THEME||parent?.kind!=='subtopic'||!parent.themeIds.includes('t:reisen')||
+     portal?.kind!=='navigation'||portal.href!=='#lernweg/pilot-zug')return null;
+   // Use the focused subtopic as the departure identity, not the historic
+   // portal, so the browser returns to the normal theme and its link.
+   return Object.freeze({id,kind:'navigation',title:railSeriesLinkTitle,href:portal.href});
+  },
   search(query,{limit=40,mode='themes',pilotLabels=null}={}){
    const words=String(query??'').trim().split(/\s+/u).filter(Boolean).map(searchForms).filter(([word])=>word);
    if(!words.length||!allowed())return [];
-   const full=searchForms(query), ranks=[[],[],[]];
+   const wholeQuery=searchForms(query), ranks=[[],[],[]];
    for(const node of searchable){
     let {combined,fields}=searchText.get(node.id);
     const annotation=pilotLabels?.get(node.id);
@@ -167,8 +180,8 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
      combined=combined.map((v,i)=>v+' '+extra[i]);
     }
     if(!words.every(term=>compareForms(combined,term,contains)))continue;
-    const exact=fields.some(field=>compareForms(field,full,equals));
-    const prefix=!exact&&fields.some(field=>compareForms(field,full,starts));
+    const exact=fields.some(field=>compareForms(field,wholeQuery,equals));
+    const prefix=!exact&&fields.some(field=>compareForms(field,wholeQuery,starts));
     ranks[exact?0:prefix?1:2].push(node);
    }
    const results=[],seenShared=new Set();let seenBonn=false;
@@ -179,7 +192,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
       if(seenShared.has(key))continue;
       seenShared.add(key);
       const alternatives=shared.get(key);
-      const exact=alternatives.find(n=>compareForms(searchForms(n.id),full,equals));
+      const exact=alternatives.find(n=>compareForms(searchForms(n.id),wholeQuery,equals));
       const primary=exact??alternatives.find(n=>mode==='steps'?n.kind==='skill':n.kind==='entry')??node;
       const list=alternatives.map(entranceOf),counts=[new Map(),new Map()],seen=[new Map(),new Map()];
       for(const choice of list)choice.label.forEach((v,i)=>counts[i].set(v,(counts[i].get(v)||0)+1));
@@ -193,10 +206,10 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
     seenBonn=true;
     // Direct ID searches keep the requested ID; natural-language searches
     // use the matching view. Both explicit entries always stay available.
-    const exactId=[BONN_STEP,BONN_ENTRY].includes(full[0]);
+    const exactId=[BONN_STEP,BONN_ENTRY].includes(wholeQuery[0]);
     const primary=exactId?node:mode==='steps'?bonnStep:bonnEntry;
     const entrances=Object.freeze([
-      Object.freeze({mode:'themes',node:bonnEntry,label:bonnContextLabel.themes}),
+      Object.freeze({mode:'themes',node:bonnEntry,label:full?railThemeTitle:bonnContextLabel.themes}),
       Object.freeze({mode:'steps',node:bonnStep,label:bonnContextLabel.steps})
     ]);
     results.push(Object.freeze({...primary,searchTitle:bonnTitle,searchEntrances:entrances}));

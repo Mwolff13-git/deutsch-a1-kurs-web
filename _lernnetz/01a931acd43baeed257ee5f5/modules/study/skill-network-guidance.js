@@ -1,7 +1,7 @@
 import {canOpenNetworkTarget,canUseNetwork} from './exam-network-policy.js';
 import {capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js';
-import {canonicalTaskId, learningResult, recommendLearningNext} from './learning-progress-v2.js';
-import {capabilityTarget, sequenceTaskHref} from './learning-sequence-navigation.js';
+import {canonicalTaskId, learningResult, recommendLearningNext, tracksSequenceActions} from './learning-progress-v2.js';
+import {capabilityTarget, isFullSequencePreview, matchesAbilitySequence, sequenceStepDone, sequenceTaskHref} from './learning-sequence-navigation.js';
 
 const examples={
  "grundlagen-wochentage|menschen-transfer-geburtstag":["Wochentage helfen dir, den Geburtstag vom Tag der Feier zu unterscheiden.","看懂星期几，就能区分生日当天和聚会日期。"],
@@ -83,7 +83,7 @@ export function guidanceCandidates(network,catalogue,courseRows=[]){
  return {candidates:[...candidates.values()],canonical};
 }
 
-export function recommendNext(network,progress,{selected,catalogue,courseRows,now,index}={}){
+export function recommendNext(network,progress,{selected,catalogue,courseRows,now,index,full=isFullSequencePreview()}={}){
  if(!canUseNetwork())return null;
  const {candidates,canonical}=index??guidanceCandidates(network,catalogue,courseRows);
  const mapped=new Map(candidates.map(task=>[task.id,task]));
@@ -101,10 +101,19 @@ export function recommendNext(network,progress,{selected,catalogue,courseRows,no
  ];
  const foundations=candidates.filter(task=>task.group==='grundlagen').map(task=>task.id)
    .concat(candidates.filter(task=>task.group).map(task=>task.id));
- const advice=recommendLearningNext({progress,candidates,branchNext,foundations,now});
+ const sequenceDone=(snapshot,sequence,id)=>{
+   if(full||tracksSequenceActions(snapshot,sequence)){
+     return !matchesAbilitySequence(sequence)||sequenceStepDone(snapshot,sequence,id,{full:true});
+   }
+   const record=snapshot?.records.get(canonicalTaskId(id));
+   return record?.at!=null&&record.at>=sequence.startedAt&&record.result!=='attempted';
+ };
+ const advice=recommendLearningNext({progress,candidates,branchNext,foundations,now,sequenceDone});
  if(!advice)return null;
  const {task,kind,reason,sequenceSkillId}=advice;
- const href=sequenceSkillId?sequenceTaskHref(task.href,sequenceSkillId):task.href;
+ const sequence=(progress?.sequences??[progress?.activeSequence]).find(row=>row?.skillId===sequenceSkillId);
+ const href=sequenceSkillId?sequenceTaskHref(task.href,sequenceSkillId,
+   {full:full||tracksSequenceActions(progress,sequence)}):task.href;
  return {node:{...task,href},kind,reason};
 }
 

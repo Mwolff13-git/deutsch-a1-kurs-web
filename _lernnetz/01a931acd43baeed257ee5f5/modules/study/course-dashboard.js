@@ -69,7 +69,7 @@ export function courseStartActions({overview,snapshot,catalogue}){
   const recommendation=hasHistory||snapshot?.entrySuggestion||snapshot?.preferredSkill?courseResumeTarget(snapshot,catalogue):null;
   const resume=hasHistory||recommendation?.kind==='entry'||(snapshot?.preferredSkill&&recommendation?.kind==='skill')?recommendation:null;
   const latest=overview?.latest;
-  const sequenceId=resume?.kind==='sequence'&&resume.href.match(/^\.\/\?folge=([^#]+)#/)?.[1];
+  const sequenceId=resume?.kind==='sequence'&&resume.href.match(/^\.\/\?folge=([a-z0-9-]+)(?:&netz-gruppen=v2-voll)?#/i)?.[1];
   const active=sequenceId&&sequenceForTask(snapshot,resume.taskId,sequenceId)?resume:null;
   const same=active&&latest&&(active.href.split('#')[1]===latest.href.split('#')[1]||
     canonicalTaskId(active.taskId)===canonicalTaskId(latest.key));
@@ -111,7 +111,7 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   page.replaceChildren(home);
   if(move)focus(heading);
 }
-export function renderCourseProgress(page,{overview,move,examState,clock=null}){
+export function renderCourseProgress(page,{overview,move,examState,clock=null,fullRailSeries=false}){
   const view=node('section',null,'course-home'), h=dashboardHeading('Dein Fortschritt','学习进度');
   const summary=node('section',null,'panel course-progress-summary');
   if(overview){
@@ -123,8 +123,11 @@ export function renderCourseProgress(page,{overview,move,examState,clock=null}){
     const text=node('div',null,'course-progress-hero-copy');
     text.append(progressLine('kurs',count),dual('p','Als abgeschlossen zählen gelernte Karten, richtig gelöste und selbst geprüfte Aufgaben. Ein Versuch allein zählt nicht.',
       '已完成包括学过的卡片、答对的练习和已自查的任务。仅尝试不计入。','hint'),
-      dual('p','Gezählt werden nur Einträge im Kurskatalog. Eigene Lernschritte im Lernnetz, der Zugpilot und Prüfungen sind nicht enthalten.',
-        '只统计课程目录中的条目，不含学习网络中的独立学习步骤、火车试学和考试。','hint'));
+      dual('p',...(fullRailSeries?[
+        'Gezählt werden nur Einträge im Kurskatalog. Zusätzliche Lernschritte und Prüfungen sind nicht enthalten.',
+        '只统计课程目录中的条目，不含额外的学习步骤和考试。']:[
+        'Gezählt werden nur Einträge im Kurskatalog. Eigene Lernschritte im Lernnetz, der Zugpilot und Prüfungen sind nicht enthalten.',
+        '只统计课程目录中的条目，不含学习网络中的独立学习步骤、火车试学和考试。']),'hint'));
     chart.append(ring,text);summary.append(chart);
     for(const id of ['lernweg','wortschatz','hoeren','satzbau','zahlen'])summary.append(progressLine(id,overview.counts.get(id)));
   }else summary.append(dual('p','Die Übersicht ist gerade nicht verfügbar. Deine gespeicherten Lernstände bleiben erhalten.','暂时无法显示概览，已保存的学习进度不受影响。','hint'));
