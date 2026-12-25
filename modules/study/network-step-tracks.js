@@ -15,6 +15,22 @@ const shortTitles={
  reading:['Lesen','阅读'],response:['Schreiben','写作'],
 };
 export const trackCompactTitle=lane=>shortTitles[lane.id]??lane.title;
+// Fit the two complete language labels to a lane's own slot. On narrow
+// screens a meaningful abbreviation is preferable to tiny compressed glyphs.
+const abbreviations={
+ words:['Wort','词汇'],grammar:['Gramm.','语法'],listening:['Hör.','听力'],
+ reading:['Les.','阅读'],response:['Schreib.','写作'],
+};
+const tinyTitles={
+ words:['Wort','词汇'],grammar:['Gram.','语法'],listening:['Hör.','听力'],
+ reading:['Les.','阅读'],response:['Text','写作'],
+};
+export function trackCaptionChoice(lane,width,measure){
+ const options=[lane.title,trackCompactTitle(lane),abbreviations[lane.id],tinyTitles[lane.id]].filter(Boolean);
+ return options.find(copy=>copy.every((word,i)=>measure(word,i===1)<=width-3))
+   ??options.at(-1);
+}
+
 export const trackStateCopy={
  fresh:['○','Neu','未练习'],active:['↻','In Arbeit / Wiederholen','学习中 / 待复习'],
  learned:['✓','Lernziel erreicht','已完成学习目标'],

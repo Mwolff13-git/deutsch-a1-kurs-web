@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {trackTaskState,trackGroupSummary,trackEdgeState,trackRelationState,trackDirection} from '../modules/study/network-step-tracks.js';
+import {trackTaskState,trackGroupSummary,trackEdgeState,trackRelationState,trackDirection,trackCaptionChoice} from '../modules/study/network-step-tracks.js';
 import {stepCompletionRules} from '../modules/study/network-step-completion.js';
 import {layoutStepGroups,STEP_LANES} from '../modules/study/network-step-groups.js';
 import {BONN_ENTRY,BONN_STEP} from '../modules/study/network-v4-data.js';
@@ -71,4 +71,14 @@ test('the five fixed lanes stay aligned; ordinary overview layout is unaffected'
      assert.ok(pos.y+20<=band.maxY,'circle plus ring fits its own stage');
    }
  }
+});
+
+test('narrow lanes use meaningful bilingual abbreviations rather than overflow or smaller type',()=>{
+ const width=44.5,measure=(word,zh)=>[...word].length*(zh?11:6.1);
+ const [words,grammar,,,response]=STEP_LANES;
+ assert.deepEqual(trackCaptionChoice(words,width,measure),['Wörter','词汇']);
+ assert.deepEqual(trackCaptionChoice(grammar,width,measure),['Gramm.','语法']);
+ assert.deepEqual(trackCaptionChoice(response,width,measure),['Text','写作']);
+ assert.deepEqual(trackCaptionChoice(grammar,140,measure),grammar.title);
+ for(const lane of STEP_LANES)assert.ok(trackCaptionChoice(lane,width,measure).every((word,i)=>measure(word,i===1)<=width-3));
 });

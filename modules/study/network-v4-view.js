@@ -2,7 +2,7 @@ import {numberGroups} from './course-number-groups.js';
 import {createV4Index,BONN_ENTRY,BONN_STEP} from './network-v4-data.js';
 import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_LANES,stepCountLabel} from './network-step-groups.js';
 import {cleanStepField,stepFieldAvailable,hitStepBand,layoutStepField,evolveStepField,panStepField,inStepClip,stepBoxInClip,stepGroupCaptionDock,canGrowStepField} from './network-step-field.js';
-import {stepTrackIcons,trackCompactTitle,trackStateCopy,trackTaskState,trackGroupSummary,trackRelationState,trackDirection} from './network-step-tracks.js';
+import {stepTrackIcons,trackCaptionChoice,trackStateCopy,trackTaskState,trackGroupSummary,trackRelationState,trackDirection} from './network-step-tracks.js';
 import {layoutV5Graph} from './network-v5-layout.js';
 import {createV5GroupIndex} from './network-v5-groups.js';
 import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
@@ -806,7 +806,7 @@ export async function mountNetworkV4(scope){
    const pitch=(geometry.columns[1]-geometry.columns[0])*camera.z;
    const width=Math.min(170,pitch-4,2*Math.min(p.x-3,frame.width-p.x-3));
    if(width<27)return null;
-   const copy=n.lane.title.every((word,i)=>labelWidth(word,i===1)<=width)?n.lane.title:trackCompactTitle(n.lane);
+   const copy=trackCaptionChoice(n.lane,width,labelWidth);
    const height=22,x=p.x-width/2,y=p.y-p.r-height-4;
    if(y<band.y+17||y+height>band.y+band.h+1||y<0||y+height>frame.height||dots.some(q=>q!==p&&!q.ghost&&
        q.x+q.r>=x&&q.x-q.r<=x+width&&q.y+q.r>=y&&q.y-q.r<=y+height))return null;
