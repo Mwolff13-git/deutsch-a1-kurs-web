@@ -199,6 +199,43 @@ try{
      await click('#zoom-courses');
      const originalList=await list();assert.ok(originalList.length>100,'full list not accessible');
      await click('#zoom-courses');
+     // P2-01: an actual first weak pinch on the second-row competency
+     // must not reflow that precise marker outside the clipped field.
+     const readingId='sgrp:3:reading';
+     const readingVisible=`(()=>{
+       const s=${svg},g=s.querySelector('[data-step-group-node="${readingId}"]');
+       const band=s.querySelector('[data-v4-stage-band="3"]');
+       if(!g||!band)return false;
+       const r=g.querySelector('.v4-dot').getBoundingClientRect(), b=band.getBoundingClientRect();
+       return r.left>=b.left+5&&r.right<=b.right-5&&r.top>=b.top+21&&r.bottom<=b.bottom-5&&
+         !!g.querySelector('.v4-label[lang="zh-Hans"]');
+     })()`;
+     await pinch(await hitGroup(readingId,26),25,26);
+     await eventually(`${selectedStage}==='3'&&${level}==='1'&&${readingVisible}`,'targeted first weak pinch lost Lesen marker or title');
+     const weakField=(await saved()).frame;
+     await click('[data-v5-pan="down"]');
+     await eventually(`JSON.parse(sessionStorage.getItem(${Q(sessionKey)})).views.steps.frame.stepField.panY>${weakField.stepField.panY}`,'field down direction did not pan');
+     assert.deepEqual((await saved()).frame.camera,weakField.camera,'direction button moved global camera instead of stage field');
+     const readingFamily='[data-step-family][data-step-family-parent="sgrp:3:reading"]';
+     await eventually(`!!${$(readingFamily)}`,'first local down pan did not expose reading family');
+     const downField=(await saved()).frame;
+     await ev($(readingFamily)+'.focus()');
+     await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowUp',code:'ArrowUp',windowsVirtualKeyCode:38});
+     await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowUp',code:'ArrowUp',windowsVirtualKeyCode:38});
+     await eventually(`JSON.parse(sessionStorage.getItem(${Q(sessionKey)})).views.steps.frame.stepField.panY<${downField.stepField.panY}`,'keyboard up direction did not pan the field');
+     assert.deepEqual((await saved()).frame.camera,weakField.camera);
+     await click('[data-v2-map-back]');
+     await eventually(`!${selectedStage}`,'Back after field panning did not restore overview');
+     await pinch(await hitGroup(readingId,26),25,26);
+     await eventually(readingVisible,'second targeted opening lost Lesen');
+     for(let i=0;i<3;i++){
+       await click('#zoom-in');await settle();
+       assert.ok(await ev(`!!${svg}.querySelector('[data-step-group-node="${readingId}"],${readingFamily}')`),
+         'repeated centered plus hid the reading group and every family marker');
+     }
+     assert.equal(await ev(level),'1','optical plus changed semantic level');
+     await click('[data-v2-map-back]');
+     await eventually(`!${selectedStage}`,'Back after local plus failed');
      // Stage 3 is the widest competency row. Both a weak activation and a
      // full spread must give it a usable field instead of a clipped jumble.
      const stage3Groups=originalGroups.filter(id=>id.startsWith('sgrp:3:'));

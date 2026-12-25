@@ -39,12 +39,13 @@ jobs:
       - name: Exakte historische Prüfstände laden
         shell: bash
         run: |
-          # The verified V3 proof refers to these exact commits, not necessarily
+          # The verified V4 proof refers to these exact commits, not necessarily
           # ancestors of this shallow checkout. Do not rewrite the checked-out ref.
           pinned=(
             f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42
             4221fee9754cd1fc9f1adc4f0867c22a5cf7f970
             6804e2a6a30269c7b501427fda21d37be6d3c6fc
+            0e22010deac850369183fb2f5913849a68aa5d6c
           )
           missing=()
           for commit in "${pinned[@]}"; do

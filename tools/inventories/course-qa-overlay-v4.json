@@ -1,0 +1,1000 @@
+{
+  "schema": "course-qa-reviewed-overlay/v4",
+  "status": "approved",
+  "historicalSource": "f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42",
+  "baseSource": "0e22010deac850369183fb2f5913849a68aa5d6c",
+  "priorRestOverlaySha256": "3d07535704dc68cf20d3c2a2e2b4e013a38aaa5cd40c4ee5d2cb681a01228c8e",
+  "priorV2OverlaySha256": "79a91867c454df915401fa41316f229ba8886e766fdf4fe190df1642ed245942",
+  "priorV1OverlaySha256": "0de35c223df2d858b35d6ef7307d83779e0cdc2d9c3ec57700f1a55a7c6b9def",
+  "totals": {
+    "sets": 237,
+    "entries": 1802,
+    "formalSets": 7,
+    "formalEntries": 93
+  },
+  "review": {
+    "reviewer": "Independent Astra release reviewer",
+    "scope": "Independently reconciled all 68 pointers in 20 ordinary entries / 9 sets against exact base 0e22010deac850369183fb2f5913849a68aa5d6c: 62 authored field aliases across 21 date/time/address fields, three recall answer additions and three bilingual opening-context fields. Verified every source fact/alias, field/value and set digest, mapped QA IDs, original V1–V3 pins and unchanged formal sets, scoring rules, IDs and media. Real assessForm/checkAnswer acceptance and negative cases passed; search index changed only the same opening context."
+  },
+  "sets": [
+    {
+      "path": "inhalte/lernen/sets/a1-m01-l03.json",
+      "oldSha256": "2bd908cd4c4c24df03cae50c259757053b3434af3c84d22e9f5c4cccc80e34bb",
+      "newSha256": "adee99ebe2222ce1f1161bac123206c2bdff4dd4ae6fe88fda640d14eb65a13c",
+      "entries": [
+        {
+          "entryId": "a1-m01-l03/m01-l03-review-write-2",
+          "changes": [
+            {
+              "pointer": "/fields/2/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "735405d54ec9da0442b22531e50e19dc7ab84fd98eb48aac8be790707db507b9",
+              "eligibleQaIssueIds": [
+                "P2-03-ADDRESS"
+              ],
+              "qaIssueIds": [
+                "P2-03-ADDRESS"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9b424dabbe5478a6523aba6703de37efcfafe38928d059006da433fdc0d4e364",
+              "eligibleQaIssueIds": [
+                "P2-03-ADDRESS"
+              ],
+              "qaIssueIds": [
+                "P2-03-ADDRESS"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m02-l04.json",
+      "oldSha256": "549b1f81e293b3aa4dd5802738fa78fd445f75fb2055c0ab02d2ecb72026433a",
+      "newSha256": "b78b22257af88c794b3314a76c0fd01b4a262d1c0a8a5a7c95b964e96629db12",
+      "entries": [
+        {
+          "entryId": "a1-m02-l04/m02-l04-write",
+          "changes": [
+            {
+              "pointer": "/fields/1/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "4887f2be8515977f4f0b11d59705d5d694dd83040ae2bb08c344ea8416b1d807",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "999416d0e473dfbc8246e6c8491cc7c0f9dc28a7ad51b8e52e355c63013426d1",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "62eaea425481fb3d27247f9f47915efe792148b8f2d30c363f15f8815e94a260",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m02-l04/m02-l04-review-write-1",
+          "changes": [
+            {
+              "pointer": "/fields/1/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "c9a4f262919224abc8da653ba0cce6762422e068dbfa26a73c631e0161d42d67",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "46ef82744f248feead4afac6ed660400c7bb85ae8a11d2b99d902f70edcbbeed",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "aab34a7e5a885c57c82cfe8cbdc2fff53c3cf64eb1fbda58f306c622af205085",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "087c8677a1e66fdbd9d4699a286eec4d0a3225fc8d30c0ef3d39e979404538de",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "10ac67dc94ceb4cf0079767f4719853c57e8b9c10f7d3cd5d2d5d6287bd3f71e",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "aa0d7f080b836e47e91640e5543f8aa35a62131bec801beb26077387ce2f0e24",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "1c7cc7f46639036b6c0dfd158ec3a8963278375202eb3fd244bda3d35e0cfb99",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/9",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9e1a7f7b146b628a108800faa2d58317caf8ed22e44ff0604c1f723d5371a611",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "05327b8ff73658d83cf60862bb7f55ee1c6591a3566ff1da0fc474031a46db6c",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9c49ec03bc65616947a77ae798324da445e2c32f153111cfa77a7b3a0064a205",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "af88cc7c017b517689c9d862e123176942a77c2602cefd881edd445c23287d72",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m02-l04/m02-l04-review-write-2",
+          "changes": [
+            {
+              "pointer": "/fields/1/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "e696dd52d31c312edb66933d797310993ae31dff370f6be30788f81cf81d21d4",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "49177a2fcb532ad52c7aa97fcb1b49df6876cac51d49de8d7a1d307f11030d97",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "710556624efec37b7e9979a0d166b7e3cf498ab461341c0d7f8172ef10ac280a",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "7b259876a03fa99f949a2de344ecd9a4869f6cad99a9bc577f9ee360d464694d",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "518e341fe2d1c813bc6dd2e281ce69168211e3572e3aec879ae3422f00afa9be",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "47d5ef71a216863325ec3a53f065d9f403b73182cc40c713d5c362687fe15866",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "7415afcd3f228a817eb4d2e1ab4552df1cf2779100b9ddd2156560db2c92222a",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "6c8e6905d510b31ef9baaa680dc8a1b2e0efb063744dfb27f64e540db395a3cd",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m05-l02.json",
+      "oldSha256": "aa6df5a222967522c2ee249f7dc28a6bbf7c11ab2f35f7e5a0b7812250f9dbd9",
+      "newSha256": "f6c40c20b8734c724f6aecb97287ed54e0d7a32b12a25787c3fd1fc240c3a03c",
+      "entries": [
+        {
+          "entryId": "a1-m05-l02/m05-l02-write",
+          "changes": [
+            {
+              "pointer": "/fields/2/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "e3d042224bc20500c4a18dcab9f0d332c519e1d248736ebf207fce57b9cb5def",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "ec9335bf03589dc278576ac8df8c2e022b653b4e4c9c95b5c8cb64ebb6880cc7",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "f523702c2120f2388185b99bcb2f2d59e3c1bd2b48a40019239b69f9a90fcb82",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m05-l02/m05-l02-review-write-1",
+          "changes": [
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "2d4c9060efe68420ee7ed5390fd1a5fcd4ffb12a310a41c9c16de35389faf3da",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "981a631298b2656095f0a2505ffd2860a43607c696cac9f339bc225b6e9bcffb",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "99c360496a970d4ad904d34853acfce34fd307d9e1776ca893f505a340e212fb",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "4f55df339b3ba6bb88db52f0f1f77e40eb23e6387d31f041cebef44ca6a226be",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/9",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "250566b83b7b89c0aa44d566984c27a78d2255e77bb1c4a0f6e9d8aeec6d2d28",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m05-l02/m05-l02-review-write-2",
+          "changes": [
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "d8aa5a61620c8db338d9e65cfb9dc9dbefb598264aef671f82525941007fc735",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/6",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "d7076e469a9ffe578e66520bac47059895b97ca24ff64e718c695929ebe99bbe",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/7",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9c2afe0f00f3a3f4de5869f64e1be40075889e2cd8d8ace73dd41a6b25054bc8",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/8",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "2e70e2bc883f210b2e82c3b75228372b1c6d62b646f9e2f9e611979032b0758f",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/9",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "bbb27c3cb07acf553967507b303abbb831533254d080e90ab98a117fc923e102",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m06-l04.json",
+      "oldSha256": "7913ca1ec0d7880bf76432c1e42523779226a91434ff916442085bd186b576e3",
+      "newSha256": "b9e699e0d888faf4bbf22c3781b88b1f09fca11b9f69a8a065cd6766fd9664d3",
+      "entries": [
+        {
+          "entryId": "a1-m06-l04/m06-l04-write",
+          "changes": [
+            {
+              "pointer": "/fields/3/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "d4da61fbc69e74b5ddae52a61014f9b77a1efc4d3756cc67e3dfdaea9307d66b",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "7cc80d96ccb5fee2cdc98ed6c9ad10c441cc17a49747f7e0a58bb329147d002a",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b99a54c2857561e47e360f22633af8daa7c5990272d5c550fa409b5fcda73355",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m06-l04/m06-l04-review-write-1",
+          "changes": [
+            {
+              "pointer": "/fields/3/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "05327b8ff73658d83cf60862bb7f55ee1c6591a3566ff1da0fc474031a46db6c",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9c49ec03bc65616947a77ae798324da445e2c32f153111cfa77a7b3a0064a205",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "af88cc7c017b517689c9d862e123176942a77c2602cefd881edd445c23287d72",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "3ada860d26eb9a90127a53eb50c9b1a17720b07e067c7312878cb9494a489f0a",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m06-l04/m06-l04-review-write-2",
+          "changes": [
+            {
+              "pointer": "/fields/3/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "13ca4ea538a877060479297dec679fa3bc9e268bef228abd4783283bc4f92cb9",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b5ad490995c979f10512bfd38f9bb13e935aa6274add0008994c5a0afcf45cc0",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "933c97894e3f100b8811e144aab456b11463f451bbd36e9549dd50501107a8db",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m07-l01.json",
+      "oldSha256": "3057bc4f48d05be8570ecedebacba3002431c4e5fda9f4ab7c634152d5577bc8",
+      "newSha256": "0782e7a5bff42e65a7adf5073b5827b8afe90bb4f24594cb2a22941bb1e171be",
+      "entries": [
+        {
+          "entryId": "a1-m07-l01/m07-l01-review-write-1",
+          "changes": [
+            {
+              "pointer": "/fields/1/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "8f659b867c2d5cea1dd5f5a0129b8a894fe37badd98e94e30d74dfd218f1451b",
+              "eligibleQaIssueIds": [
+                "P2-03-ADDRESS"
+              ],
+              "qaIssueIds": [
+                "P2-03-ADDRESS"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b8c646cf613ed5a4b17899e526b156ec9a03cce9efc75a45658752042b4d3958",
+              "eligibleQaIssueIds": [
+                "P2-03-ADDRESS"
+              ],
+              "qaIssueIds": [
+                "P2-03-ADDRESS"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m10-l01.json",
+      "oldSha256": "fcda992cf8ea33f1d0f406237f8f80e27fbd67693e486039baec578bdc1d21b3",
+      "newSha256": "42817246a9712293cf99a917ac2c59cf95ca404951b7b457c3c234c0e63aa50a",
+      "entries": [
+        {
+          "entryId": "a1-m10-l01/m10-l01-review-write-2",
+          "changes": [
+            {
+              "pointer": "/fields/1/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "94362631c2c867728e8624b103750acd4ba1bd8be303cc2e5bb87681766774aa",
+              "eligibleQaIssueIds": [
+                "P2-03-ADDRESS"
+              ],
+              "qaIssueIds": [
+                "P2-03-ADDRESS"
+              ]
+            },
+            {
+              "pointer": "/fields/1/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b75c54abc928c65ae48f7e82149a5a780c3e4b3ace99b22a5c0186f8a4954eba",
+              "eligibleQaIssueIds": [
+                "P2-03-ADDRESS"
+              ],
+              "qaIssueIds": [
+                "P2-03-ADDRESS"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m11-l03.json",
+      "oldSha256": "4a8d201a284f45cfef9bd6ac34c885cf2ffa63d7d637cd73ccc53264d8a08d08",
+      "newSha256": "93e46ce7891a6eb5724aade3d8c67c617966eee1c5aaac5100c0786cb40ab530",
+      "entries": [
+        {
+          "entryId": "a1-m11-l03/m11-l03-write",
+          "changes": [
+            {
+              "pointer": "/fields/3/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "566c84784bf1eb605d93d79e8ec6cb9f748e8f2611561d1a0e7a873c0334bc5e",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "53051f8d19d40e2998a1d493fa92efbf73a4687a7d11a1ddab6edc16b31b9c96",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m11-l03/m11-l03-review-write-1",
+          "changes": [
+            {
+              "pointer": "/fields/3/answers/1",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "39a9d44e0a3646b7e5c3a787c6779a3ca28ad0f28309da2e1cd63a600460e6b7",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "6d9f8a089a73df9747ecd762766282c51577439de9ea70eb584c57c8b6c17a83",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "62eaea425481fb3d27247f9f47915efe792148b8f2d30c363f15f8815e94a260",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m11-l03/m11-l03-review-write-2",
+          "changes": [
+            {
+              "pointer": "/fields/3/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "b884f05307e7b7014c90377fec023ee552fa19bfff2d695a51a6be599db493d6",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/3/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "e5635d1f8fdd0ae09515093886052acf56ec8bd2c6cfead97ee3cf847c921367",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/a1-m12-l03.json",
+      "oldSha256": "6be5dc7ff62caa926269407c3c665af9db14938d31bc5d36a29574056b18d354",
+      "newSha256": "87a76ec88bb78b4edb5f3cbd3840821fdef1ab48d321c02a16dbd29bc43160a4",
+      "entries": [
+        {
+          "entryId": "a1-m12-l03/m12-l03-write",
+          "changes": [
+            {
+              "pointer": "/fields/2/answers/4",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "5d77a9b0f15d0bf2e3da7359f010483bd5daed007a04c6522a3d43b19697558f",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            },
+            {
+              "pointer": "/fields/2/answers/5",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "c243ac021d97a2545a1ae579890e096b8b493b330d605855403ec23af63e482f",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m12-l03/m12-l03-review-write-1",
+          "changes": [
+            {
+              "pointer": "/fields/2/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "1badf182020fec52cd7c9830959870313b6e10400ae2d5a3c017a56ae2efc0f6",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "a1-m12-l03/m12-l03-review-write-2",
+          "changes": [
+            {
+              "pointer": "/fields/2/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "a781184a03d6bb8e21e5c9cc384e69c6e9efbbb535b6994fda68dc8035c3d410",
+              "eligibleQaIssueIds": [
+                "P2-03"
+              ],
+              "qaIssueIds": [
+                "P2-03"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-abruf.json",
+      "oldSha256": "aeb5d20a0328c9037d42b2b2aee91249522a87223f55d5c3354fd9d36f105c9e",
+      "newSha256": "fb8e8dbd4fa133a6ccfeeb3c8a9ad9ba98089cc3a242127cd7101a5432c5052a",
+      "entries": [
+        {
+          "entryId": "themenwortschatz-abruf/orig-5a9da191db07ef4a7e5f-abruf",
+          "changes": [
+            {
+              "pointer": "/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "1789f2cefcc0dc35ed58818d956b74eccd864089c6947e43c430ec778ac0644d",
+              "eligibleQaIssueIds": [
+                "P1-RECALL-JOB"
+              ],
+              "qaIssueIds": [
+                "P1-RECALL-JOB"
+              ]
+            },
+            {
+              "pointer": "/answers/3",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "703f33b9256ca43845b6ba704e72aea6f0ec37b8b22bf674bb87a66e53313b77",
+              "eligibleQaIssueIds": [
+                "P1-RECALL-JOB"
+              ],
+              "qaIssueIds": [
+                "P1-RECALL-JOB"
+              ]
+            }
+          ]
+        },
+        {
+          "entryId": "themenwortschatz-abruf/orig-9c6aa9a233f93a4736a0-abruf",
+          "changes": [
+            {
+              "pointer": "/answers/2",
+              "change": "add",
+              "oldValueSha256": null,
+              "newValueSha256": "9249653fac30e68930d5870a6c42b6756316584e27ef39a38631aaadb0dfa339",
+              "eligibleQaIssueIds": [
+                "P1-RECALL-OPEN"
+              ],
+              "qaIssueIds": [
+                "P1-RECALL-OPEN"
+              ]
+            },
+            {
+              "pointer": "/passageZh",
+              "change": "replace",
+              "oldValueSha256": "2238d7681d10ae7e51dd6e97ea197dcff572b55f815ed83c1f168e0043ef897f",
+              "newValueSha256": "df914d035226272257dc6698cd1839195b25076ee58fd81351cecc7f37a9d888",
+              "eligibleQaIssueIds": [
+                "P1-RECALL-OPEN"
+              ],
+              "qaIssueIds": [
+                "P1-RECALL-OPEN"
+              ]
+            },
+            {
+              "pointer": "/prompt",
+              "change": "replace",
+              "oldValueSha256": "f7b8587085eaef6a6987aa114b02f6c2c1f29842c1ae7c6271121eff656da0ea",
+              "newValueSha256": "84f88d9a59e48672ebd4f0d6a2faa24263f940834285d517cb87a7eb403d6498",
+              "eligibleQaIssueIds": [
+                "P1-RECALL-OPEN"
+              ],
+              "qaIssueIds": [
+                "P1-RECALL-OPEN"
+              ]
+            },
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "28026ef6f5f01dfa4e400abcb16c0c6dcf8f64e1b4e00b4ea8922bdeb57d9bac",
+              "newValueSha256": "2ad34724fb65fddf74fe6659965c33713acf2019637c7318bf621dd0a8fabb66",
+              "eligibleQaIssueIds": [
+                "P1-RECALL-OPEN"
+              ],
+              "qaIssueIds": [
+                "P1-RECALL-OPEN"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

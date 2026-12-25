@@ -1,5 +1,6 @@
 import {resolveNumberGroups} from './course-number-groups.js';
 import {dual,node,focus,reveal} from './components.js';
+import {carryNetworkOrigin,networkReturnHref} from './network-return-route.js';
 import {courseIcon} from './course-navigation.js';
 import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
@@ -8,7 +9,7 @@ import {canon} from './model.js';
 import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
 import {sequenceForTask} from './learning-sequence-navigation.js';
 
-const makeLink=(href,de,zh,cls)=>{const a=dual('a',de,zh,cls);a.href=href;return a;};
+const makeLink=(href,de,zh,cls)=>{const a=dual('a',de,zh,cls);a.href=carryNetworkOrigin(href);return a;};
 function stackedCopy(de,zh){
   const copy=node('span',null,'course-copy');
   const detail=node('span',zh,'course-copy-zh');detail.lang='zh-Hans';
@@ -17,7 +18,7 @@ function stackedCopy(de,zh){
 }
 function tile({id,label,href},cls='course-tile'){
   const a=node('a',null,cls);
-  a.href=href;a.dataset.moduleAccent=id;
+  a.href=id==='lernnetz'?networkReturnHref(href,undefined,{restore:false}):href;a.dataset.moduleAccent=id;
   a.append(courseIcon(id),stackedCopy(...label));
   if(cls==='course-wide-tile')a.append(courseIcon('weiter'));
   return a;

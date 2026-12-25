@@ -58,7 +58,7 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
     recommended.append(dual('p', 'Empfohlener Einstieg', '推荐从这里开始', 'eyebrow'), pathCard(start, true));
     const grid = node('div', null, 'skills-grid');
     for (const branch of branches) grid.append(pathCard(branch, false, fullRailSeries));
-    view.append(link('Animierte Baumansicht', '动画树状图', './faehigkeiten-baum.html', true));
+    view.append(link('Animierte Baumansicht', '动画树状图', networkReturnHref('./faehigkeiten-baum.html',undefined,{restore:false}), true));
     view.append(recommended, dual('h3', 'Vier Lernzweige', '四条学习分支'), grid);
   } else if (!step && stepId === 'abschluss') {
     view.append(dual('p', 'Wähle einen weiteren Zweig oder wiederhole diesen Abschnitt.', '选择另一条分支，或复习这一部分。'),

@@ -332,7 +332,9 @@
         {
           "label": "Straße und Hausnummer",
           "answers": [
-            "Marktstraße 6"
+            "Marktstraße 6",
+            "Marktstr. 6",
+            "Marktstrasse 6"
           ],
           "zh": "街道和门牌号"
         },

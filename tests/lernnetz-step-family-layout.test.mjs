@@ -6,7 +6,7 @@ import {fullNetworkData} from '../modules/study/network-v2-full-data.js';
 import {buildStepGroups,layoutStepGroups} from '../modules/study/network-step-groups.js';
 import {createSemanticPilot,expandSemanticBranches} from '../modules/study/network-v2-pilot.js';
 import {readingPilot,readGroups} from '../modules/study/network-v2-pilot-keys.js';
-import {layoutStepField,evolveStepFamily,cleanStepField} from '../modules/study/network-step-field.js';
+import {layoutStepField,evolveStepFamily,cleanStepField,evolveStepField,inStepClip,panStepField,stepFieldPanDirections} from '../modules/study/network-step-field.js';
 import {sequenceLayers,familyTargetGrid} from '../modules/study/network-step-family-layout.js';
 import {trackDirection} from '../modules/study/network-step-tracks.js';
 
@@ -71,6 +71,46 @@ test('optical B zoom enlarges only the targeted family, keeps sibling sizes and 
  const collapsed=evolveStepFamily(base,groups,after,id,.4,p,p,frame,families);
  assert.equal(collapsed.familyId,undefined);assert.equal(collapsed.z,before.z);
  assert.equal(cleanStepField({...after,familyId:'forged-route'}).familyId,undefined);
+});
+
+test('initial pinch follows the exact second-row competency instead of dropping it below the field',()=>{
+ for(const f of [{width:286,height:298},{width:286,height:400},{width:356,height:500},{width:356,height:600}]){
+   const base=layoutStepGroups(groups,f,{tracks:true});
+   for(const target of groups.groups.filter(g=>g.stage===3)){
+     const p=base.positions.get(target.id);
+     const opened=evolveStepField(base,groups,3,null,1.04,p,p,f,families,target.id);
+     const actual=layoutStepField(base,groups,opened,f,families),mark=actual.positions.get(target.id);
+     assert.ok(inStepClip(mark,actual.clip,16),target.id+' initial marker is clipped');
+     assert.ok(mark.y-64>=actual.clip.y-1e-8,target.id+' missing title space');
+     assert.equal(opened.stage,3);
+     if(target.id===readingPilot){
+       const centre={x:f.width/2,y:f.height/2};
+       let current=opened,layout=actual;
+       for(let press=0;press<3;press++){
+         current=evolveStepField(base,groups,3,current,1.28,centre,centre,f,families);
+         layout=layoutStepField(base,groups,current,f,families);
+         assert.ok([readingPilot,...readBranch.groups.map(g=>g.id)].some(id=>inStepClip(layout.positions.get(id),layout.clip,12)),
+           'centred plus hid the selected competency and all its family markers');
+       }
+       // Even when the smallest useful canvas cannot show a parent and a
+       // family together, the field arrows pan that exact clip, not the map.
+       const directions=stepFieldPanDirections(opened,actual);
+       assert.ok(directions.down,'hidden family must have local down navigation');
+       let walk=opened,view=actual;const seen=new Set();
+       for(let i=0;i<80;i++){
+         for(const g of readBranch.groups)if(inStepClip(view.positions.get(g.id),view.clip,12))seen.add(g.id);
+         if(!stepFieldPanDirections(walk,view).down)break;
+         walk=panStepField(walk,view,0,-view.clip.h*.55);
+         view=layoutStepField(base,groups,walk,f,families);
+       }
+       assert.deepEqual([...seen].sort(),[...readBranch.groups.map(g=>g.id)].sort(),'local arrows must expose every reading family');
+       assert.ok(stepFieldPanDirections(walk,view).up);
+       assert.ok(!stepFieldPanDirections(walk,view).down);
+       assert.equal(walk.z,opened.z);
+       assert.equal(walk.stage,opened.stage);
+     }
+   }
+ }
 });
 
 test('only explicit sequence arcs affect rank, cycles and unrelated steps get no invented sequence',()=>{

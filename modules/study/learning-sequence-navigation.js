@@ -1,3 +1,4 @@
+import {carryNetworkOrigin,networkReturnHref} from './network-return-route.js';
 import {canOpenNetworkTarget} from './exam-network-policy.js';
 import {capabilityById, capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js?v=netz35';
 import {canonicalTaskId, hasLocalLearningAction, hasNewSequenceAction, tracksSequenceActions} from './learning-progress-v2.js?v=netz35';
@@ -59,11 +60,9 @@ export function carryFullSequencePreview(href, current = globalThis.location?.hr
     const task = [base.pathname, base.pathname + 'index.html'].includes(to.pathname) &&
       /^#(?:lernweg|ueben)\//u.test(to.hash);
     const map = to.pathname === base.pathname + 'faehigkeiten-baum.html' &&
-      to.hash.startsWith('#faehigkeiten');
+      (/^#(?:faehigkeiten|alle-kursinhalte)(?:\/|$)/u.test(to.hash));
     if (!task && !map) return href;
-    to.searchParams.set(fullPreviewParam, fullPreviewValue);
-    if (map && !to.searchParams.has('netz-v4')) to.searchParams.set('netz-v4', 'all');
-    return to.href;
+    return map ? networkReturnHref(to.href,current,{restore:false}) : carryNetworkOrigin(to.href,current);
   } catch { return href; }
 }
 

@@ -363,7 +363,9 @@
         {
           "label": "Straße und Hausnummer",
           "answers": [
-            "Parkstraße 8"
+            "Parkstraße 8",
+            "Parkstr. 8",
+            "Parkstrasse 8"
           ],
           "zh": "街道和门牌号"
         },

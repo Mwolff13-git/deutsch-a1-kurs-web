@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const defaultManifest=fileURLToPath(new URL('./inventories/course-qa-overlay-v3.json',import.meta.url));
-const defaultSha='3d07535704dc68cf20d3c2a2e2b4e013a38aaa5cd40c4ee5d2cb681a01228c8e';
+const defaultManifest=fileURLToPath(new URL('./inventories/course-qa-overlay-v4.json',import.meta.url));
+const defaultSha='ff61ed8b6aad8853396daa29513e6c80bd7b912409819ad07fa3829aa1563a0e';
 // Pre-release candidate testing requires both independently supplied inputs.
 // Do not change the default manifest/hash until independent review is complete.
 const args=process.argv.slice(2);

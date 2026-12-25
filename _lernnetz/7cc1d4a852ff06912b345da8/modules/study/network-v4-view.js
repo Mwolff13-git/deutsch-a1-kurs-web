@@ -1,0 +1,1398 @@
+import {numberGroups} from './course-number-groups.js';
+import {createV4Index} from './network-v4-data.js';
+import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_LANES} from './network-step-groups.js';
+import {layoutV5Graph} from './network-v5-layout.js';
+import {createV5GroupIndex} from './network-v5-groups.js';
+import {closeThemeOverview,previewSubtopicLabel,pinchFocusCandidate,packageInSubtopic,nextThemeLayer,nextStepLayer,completeBranchFit,initialNetworkFit,stepOverviewBands,chooseAboveLabelBox,reserveThemeOverviewLabels,themeFocusCameraAt,focusHandoffProgress,completedPinchTarget,canAnimateThemeFocus,completedPinchBack,trackedBranchCameraAt,PINCH_BACK_FLOOR,OVERVIEW_LABEL_SCALE} from './network-v4-presentation.js';
+import {toScreen,panCamera,zoomCamera,focusCamera,changeCamera} from './network-v4-camera.js';
+import {themeSpreadLens} from './network-v4-perspective.js';
+import {canUseNetwork,canOpenNetworkTarget,canShowNetworkConnection} from './exam-network-policy.js';
+import {watchExamState} from './exam-attempts.js';
+import {readReleaseFile} from './release-files.js';
+import {readNetworkState,writeNetworkState,resolveNetworkSwitch} from './network-v4-session.js';
+import {progressSnapshot,progressState,statusLabel} from './skill-network-progress.js';
+import {createLearningProgress,isLearningProgressKey} from './learning-progress-v2.js';
+import {createNetwork} from './skill-network-model.js';
+import {mountCourseCatalog} from './skill-network-catalog.js';
+import {mountGuidance} from './skill-network-guidance-ui.js';
+import {readJSON} from './assets.js';
+import {loadVerbIndex} from './skill-network-verb-module.js';
+import {readGraphContext} from './skill-network-context.js';
+
+const stages=[['Grundlagen','基础'],['Verstehen','理解'],['Anwenden','应用'],['Transfer','迁移'],['Prüfungsvorbereitung','备考']];
+const themePalette=['#b4fa69','#5cebd0','#6acaff','#aea7ff','#fda2e0','#ffab94','#ffda77','#84e9ff','#ff91ac','#d6f57a'];
+const stagePalette=['#b4fa69','#72d4ff','#ffda77','#ffa791','#d4abff'];
+const captions=[['Übersicht','总览'],['Unterthemen','子主题'],['Themenpakete','主题包'],['Kursinhalte','课程内容']];
+const SHARED_CONTEXT='v4-shared-context';
+const laneCaptions=[['Wörter','词汇'],['Grammatik','语法'],['Hören','听力'],['Lesen','阅读'],['Antworten','应答']];
+const crossKinds=new Set(['cross','crosslink','related','relation','transfer','recommendation','tool','reference','reviewed-skill','reviewed-entry',SHARED_CONTEXT]);
+const isSequence=e=>['sequence','graph-sequence','prerequisite'].includes(e.kind);
+const isCrossEdge=e=>crossKinds.has(e.kind)||/crosslink|relation|reviewed-|original-entry-link|resource-recommendation/.test(e.kind);
+const layoutVersion=/\/_lernnetz\/([a-f0-9]{24})\//.exec(import.meta.url)?.[1]??'source-v4-preview';
+const ns='http://www.w3.org/2000/svg';
+const requiredLoadMs=12000, groupLoadMs=1500, groupRetryMs=4000;
+const hierarchyKinds=new Set(['v4-theme','v4-membership','v4-containment','v4-context-package']);
+const inFrame=(p,f,pad=0)=>p.x>=-pad&&p.y>=-pad&&p.x<=f.width+pad&&p.y<=f.height+pad;
+// Clip tested segments before creating SVG elements. Culling is presentation
+// only: projections, navigation, counts and edge evidence stay complete.
+function intersectsFrame(a,b,{width,height}){
+ let lo=0,hi=1;
+ for(const [origin,delta,max] of [[a.x,b.x-a.x,width],[a.y,b.y-a.y,height]]){
+   if(!delta){if(origin<0||origin>max)return false;continue;}
+   const u=-origin/delta,v=(max-origin)/delta;
+   lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));
+   if(lo>hi)return false;
+ }
+ return true;
+}
+const $=id=>document.getElementById(id);
+const allowed=()=>canUseNetwork()&&!document.body.hasAttribute('data-exam-blocked');
+const permit=n=>allowed()&&canOpenNetworkTarget(n);
+const add=(target,tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;target.append(e);return e;};
+const dual=(target,tag,pair,cls)=>{
+ const e=add(target,tag,pair?.[0]??'',cls);if(pair?.[1]){const z=add(e,'span',' '+pair[1],'zh');z.lang='zh-Hans';}return e;
+};
+const dualText=(target,[de,zh])=>{
+ if(target.firstChild?.nodeType===3&&target.firstChild.textContent===de&&target.querySelector(':scope > .zh')?.textContent===' '+zh)return;
+ target.textContent=de;
+ const translated=add(target,'span',' '+zh,'zh');translated.lang='zh-Hans';
+};
+const sv=(parent,tag,attrs={})=>{
+ const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));parent.append(e);return e;
+};
+const hrefFor=n=>{
+ if(!n?.href||!permit(n))return null;
+ try{
+   const u=new URL(n.href.startsWith('#')&&!n.href.startsWith('#faehigkeiten')?'./'+n.href:n.href,location.href);
+   return u.origin===location.origin&&/^https?:$/.test(u.protocol)&&canOpenNetworkTarget({...n,href:u.href})?u.href:null;
+ }catch{return null;}
+};
+const isLeaf=n=>['entry','tool','verb','grammar'].includes(n?.kind);
+const rank=n=>n?.kind==='root'?1:n?.kind==='theme'?2:n?.kind==='subtopic'?3:['package','set','entry','tool','retention','verb','grammar'].includes(n?.kind)?4:2;
+const title=n=>n?.kind==='root'?['A1','']:Array.isArray(n?.title)?n.title:[n?.id??'',''];
+const getFile=(name,signal)=>{
+ if(!allowed()||signal.aborted)throw Error('Graph unavailable');
+ return readReleaseFile(new URL('../../inhalte/lernen/network-v4/'+name+'.json',import.meta.url),'json',{recover:false,signal});
+};
+const makeLink=(parent,n,copy=title(n),cls)=>{
+ const href=hrefFor(n);if(!href)return null;
+ const a=dual(parent,'a',copy,cls);a.href=href;
+ a.addEventListener('click',e=>{if(!permit(n)||hrefFor(n)!==a.href)e.preventDefault();});return a;
+};
+
+// Use the drawn surface, not a larger invisible target, and distinguish an
+// overlapping circle from a genuinely ambiguous midpoint.
+export function hitNetworkTarget(drawn,p){
+ const circles=[],labels=[];
+ for(const [id,d] of drawn){
+   const l=d.label;
+   if(l&&p.x>=l.x&&p.x<=l.x+l.w&&p.y>=l.y&&p.y<=l.y+l.h)labels.push(id);
+   const distance=Math.hypot(p.x-d.x,p.y-d.y);
+   if(distance<=d.hit)circles.push({id,distance});
+ }
+ circles.sort((a,b)=>a.distance-b.distance);
+ const [nearest,second]=circles;
+ if(nearest&&second&&second.distance-nearest.distance<=1)return null;
+ if(nearest?.distance<=1)return nearest.id;
+ if(labels.length===1)return labels[0];
+ return nearest?.id??null;
+}
+
+export async function mountNetworkV4(scope){
+ if(!allowed())return;
+ const graph=$('graph'),svg=graph.querySelector(':scope > svg'),detail=$('selection'),quick=$('map-quick-step'),
+   note=$('direct-node-cross-links'),edgeNote=$('skill-related-notes'),status=$('graph-zoom-level'),
+   list=$('zoom-course'),form=$('graph-search'),query=$('search-input'),results=$('search-results'),
+   searchStatus=$('search-status'),group=$('group-picker'),picker=$('node-picker'),cross=$('cross-only'),
+   sequence=$('sequence-toggle'),sequenceStatus=$('sequence-status'),listToggle=$('zoom-courses');
+ const pilot=scope==='pilot', opts={pilot}, state=readNetworkState(scope), saved=state.views;
+ const modes=['themes','steps'];let mode=state.mode,focusId=null,level=1,camera=null,geometry=null,index=null,packageSubtopicId=null,packageThemeId=null,groupKey=null,stepGroupKey=null,wholeBranch=false;
+ let frameToken=0,searchToken=0,indexEpoch=0,loadAbort=new AbortController();
+ let overview=null,catalog=null,relations=null,groupIndex=null,pendingOverview=null,pendingDeep=null,listOpen=false;
+ let groupsFile=null,groupsPending=null,groupsRetryAfter=0;
+ let stack=[],frame={width:1,height:1},projection=null,hotEdge=null,raf=0,queryLimit=40,stepPickerGroup='';
+ let drawn=new Map(), activePointers=new Map(), gesture=null, focusMotion=null, svgLayers=null, stepHover=null, stepPreviewAnchor=null, stepPreviewKey=null;
+ const button=(parent,copy,fn,attrs={})=>{
+   const b=dual(parent,'button',copy);b.type='button';for(const [k,v] of Object.entries(attrs))b.setAttribute(k,v);
+   b.addEventListener('click',()=>{if(allowed())void fn();});return b;
+ };
+ graph.dataset.networkV4=scope;
+ const legend=document.querySelector('.graph-options .legend');
+ if(legend){
+   // Legacy markup and samples remain untouched when V4 is not mounted.
+   legend.classList.add('v4-legend');legend.replaceChildren();
+   for(const [kind,de,zh] of [
+     ['sequence','Lernreihenfolge','学习顺序'],
+     ['cross','Querverbindung','跨主题关联'],
+     ['membership','Zuordnung im Lernnetz','学习网络中的归属关系'],
+     ['group','Orientierung in Themenpaket-Gruppen','主题包分组导航']
+   ]){
+     const li=add(legend,'li');
+     add(li,'span',null,'v4-legend-'+kind).setAttribute('aria-hidden','true');
+     dual(li,'span',[de,zh]);
+   }
+ }
+ dual(graph.querySelector(':scope > .map-help'),'p',['Tastatur: Escape geht auf der Karte eine Stufe zurück.','使用键盘时，按 Esc 返回地图的上一级。'],'graph-hint');
+ const toolbar=document.createElement('div');toolbar.className='v4-map-toolbar';toolbar.dataset.v4MapToolbar='';
+ graph.prepend(toolbar);
+ const controls=add(toolbar,'div',null,'v4-modes');controls.setAttribute('role','group');controls.setAttribute('aria-label','Netzansicht · 网络视图');
+ toolbar.append(graph.querySelector(':scope > .zoom'));
+ const viewButtons=modes.map(m=>button(controls,m==='themes'?['Themen','主题']:['Lernschritte','学习步骤'],()=>switchMode(m),{'data-v4-mode':m}));
+ const legacy=new URL(location.href);legacy.searchParams.set('netz-v4','legacy');
+ const mapInfo=document.createElement('details');mapInfo.className='map-help v4-map-info';mapInfo.dataset.v4MapInfo='';
+ graph.querySelector(':scope > .map-help')?.before(mapInfo);
+ dual(mapInfo,'summary',['Karteninfo','地图信息']);
+ const counts=add(mapInfo,'div',null,'v4-map-counts');counts.dataset.v4MapCounts='';
+ const fallback=dual(add(mapInfo,'p'),'a',['Bisheriges Netz','原网络']);fallback.href=legacy.href;
+ fallback.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
+ dual(mapInfo,'p',pilot?['Pilotansicht','试用视图']:['Gesamtes Lernnetz','完整学习网络'],'v4-preview-scope');
+ const loadStatus=add(toolbar,'div');loadStatus.dataset.v4Load='';loadStatus.setAttribute('role','status');
+ const trail=document.createElement('nav');trail.className='v4-trail';toolbar.after(trail);
+ trail.dataset.v4Trail='';trail.setAttribute('aria-label','Orientierungspfad · 导航路径');
+ const branchTools=add(graph,'div',null,'v5-branch-tools');branchTools.hidden=true;
+ svg.after(branchTools);
+ const stepLegend=add(graph,'div',null,'step-lane-legend');stepLegend.hidden=true;
+ branchTools.after(stepLegend);
+ dual(stepLegend,'p',['Die Zahl zeigt die Lernschritte im Bereich. Antippen öffnet die Gruppe.','数字表示该分组的学习步骤数。点按即可打开分组。']);
+ const laneList=add(stepLegend,'ul');
+ for(const lane of STEP_LANES)dual(add(laneList,'li'),'span',lane.title);
+
+ const branchFit=button(branchTools,['Ast komplett','整个分支'],toggleBranchFit,{'data-v5-branch-fit':''});
+ const branchHint=add(branchTools,'p',null,'v5-branch-hint');branchHint.dataset.v5BranchHint='';
+ const branchPans=add(branchTools,'div',null,'v5-branch-pan');
+ branchPans.setAttribute('role','group');branchPans.setAttribute('aria-label','Weitere Knoten in Richtung · 更多节点方向');
+ const panButtons=Object.fromEntries([
+   ['left','←',['Links verschieben','向左移动'],-1,0],['right','→',['Rechts verschieben','向右移动'],1,0],
+   ['up','↑',['Nach oben verschieben','向上移动'],0,-1],['down','↓',['Nach unten verschieben','向下移动'],0,1]
+ ].map(([key,arrow,[de,zh],dx,dy])=>[key,button(branchPans,[arrow],()=>pagePan(dx,dy),{
+   'aria-label':de+' · '+zh,title:de+' · '+zh,'data-v5-pan':key})]));
+ const anchor=(n)=>({id:n?.id,setId:n?.setId,href:n?.href});
+ const isPackageId=id=>typeof id==='string'&&id.startsWith('package:set:');
+ function groupLoadFailed(){
+   groupsFile=null;groupIndex=null;groupsRetryAfter=Date.now()+groupRetryMs;
+ }
+ function hydrateGroupIndex(){
+   if(!groupsFile||!index||!catalog||!relations){groupIndex=null;return;}
+   try{
+     const next=createV5GroupIndex({data:groupsFile,index,sourceCommit:overview.sourceCommit,context:()=>({href:location.href})});
+     if(!next.valid){groupLoadFailed();return;}
+     groupIndex=next;
+   }catch{groupLoadFailed();}
+ }
+ async function boundedFiles(names,timeout){
+   const guard=loadAbort.signal;
+   if(!allowed()||guard.aborted)throw Error('Graph unavailable');
+   const request=new AbortController(),abort=()=>request.abort();
+   guard.addEventListener('abort',abort,{once:true});
+   const timer=setTimeout(abort,timeout);
+   try{return await Promise.all(names.map(name=>getFile(name,request.signal)));}
+   finally{clearTimeout(timer);guard.removeEventListener('abort',abort);abort();}
+ }
+ const rebuild=(data,c,r)=>{
+   const next=createV4Index({overview:data,catalog:c,relations:r,context:()=>({href:location.href})});
+   overview=data;catalog=c;relations=r;index=next;indexEpoch++;hydrateGroupIndex();
+ };
+ function loadGroups(){
+   if(!allowed()||loadAbort.signal.aborted||groupsFile)return Promise.resolve();
+   if(groupsPending)return groupsPending;
+   // Canonical graph loading never waits for this optional request. Entering a
+   // package may wait for this bounded, already-started request so its layout
+   // is built once. A late result never moves a visible camera or selection.
+   if(Date.now()<groupsRetryAfter)return Promise.resolve();
+   const guard=loadAbort.signal;
+   groupsPending=boundedFiles(['groups'],groupLoadMs).then(([data])=>{
+     if(!allowed()||guard.aborted)return;
+     if(!data){groupLoadFailed();return;}
+     groupsFile=data;hydrateGroupIndex();
+   }).catch(()=>{if(allowed()&&!guard.aborted)groupLoadFailed();}).finally(()=>{groupsPending=null;});
+   return groupsPending;
+ }
+ async function requireData(deep){
+   if(!allowed())return false;
+   if(!overview){
+     const signal=loadAbort.signal;
+     pendingOverview??=boundedFiles(['overview'],requiredLoadMs).then(([data])=>{
+       if(!allowed()||signal.aborted)return false;
+       rebuild(data,null,null);return true;
+     }).finally(()=>{pendingOverview=null;});
+     if(!await pendingOverview||!allowed())return false;
+   }
+   if(deep&&(!catalog||!relations)){
+     void loadGroups();
+     const signal=loadAbort.signal;
+     pendingDeep??=boundedFiles(['catalog','relations'],requiredLoadMs).then(([c,r])=>{
+       if(!allowed()||signal.aborted)return false;
+       rebuild(overview,c,r);return true;
+     }).finally(()=>{pendingDeep=null;});
+     if(!await pendingDeep||!allowed())return false;
+   }
+   return allowed();
+ }
+ function nextFrame(){loadStatus.replaceChildren();return ++frameToken;}
+ async function withData(deep,fn,{groups=false,retry=()=>withData(deep,fn,{groups})}={}){
+   if(!allowed())return false;
+   const token=nextFrame();
+   const loading=(deep&&(!catalog||!relations))||!overview;
+   if(loading)dual(loadStatus,'span',['Netzdaten laden …','正在加载网络数据…']);
+   try{
+     const ok=await requireData(deep);
+     if(ok&&groups&&token===frameToken&&allowed())await loadGroups();
+     if(!ok||token!==frameToken||!allowed())return false;
+     loadStatus.replaceChildren();fn();return true;
+   }catch{
+     if(token!==frameToken||!allowed())return false;
+     loadStatus.replaceChildren();dual(loadStatus,'p',['Netzdaten konnten nicht geladen werden.','无法加载网络数据。']);
+     button(loadStatus,['Erneut laden','重新加载'],retry,{'data-v4-retry':''});return false;
+   }
+ }
+ function observedFrame(){
+   const rect=svg.getBoundingClientRect();return {width:Math.max(1,rect.width),height:Math.max(1,rect.height)};
+ }
+ const rootFor=(m=mode)=>index?.projection(m,opts)?.rootId??'a1-root';
+ const displayed=(e,a,b)=>permit(a)&&permit(b)&&canShowNetworkConnection({...e,source:anchor(a),target:anchor(b)});
+ const owned=themeId=>index.ownedSubtopics(themeId,opts).filter(permit);
+ const contextualPackage=(id,from)=>mode==='themes'?packageInSubtopic(index,id,from,{...opts,permit,edgeAllowed:displayed}):null;
+ const packageChoices=(id,theme)=>mode==='themes'&&theme?owned(theme).map(s=>contextualPackage(id,s.id)).filter(Boolean):[];
+ const packageGroups=(id,context)=>mode==='themes'&&groupIndex&&permit(index.get(id))
+   ?groupIndex.forPackage(id,{...opts,permit,edgeAllowed:displayed,subtopicId:context?.from.id??null,allowedEntryIds:context?.matchingIds}):null;
+ const visualFocus=()=>projection?.stepGroup?.id??projection?.activeGroup?.id??focusId;
+ let cachedStepGroups=null,stepGroupsEpoch=-1;
+ function stepGroups(){
+   if(stepGroupsEpoch!==indexEpoch){
+     cachedStepGroups=buildStepGroups(index?.projection('steps',opts),{permit,edgeAllowed:displayed});
+     stepGroupsEpoch=indexEpoch;
+   }
+   return allowed()?cachedStepGroups:null;
+ }
+ function stepProjection(raw){
+   const grouped=stepGroups();if(!grouped)return null;
+   const stepGroup=grouped.byGroup.get(stepGroupKey)??null;
+   const nodes=stepGroup?[stepGroup,...stepGroup.rows.map(r=>r.node)]:
+     [...grouped.interfaceNodes,...grouped.groups,...grouped.groups.flatMap(g=>g.rows.map(r=>r.node))];
+   const nextIds=new Set(stepGroup?[]:grouped.memberGroup.keys());
+   const edges=stepGroup?stepGroup.internal:grouped.bundles;
+   return {mode,local:Boolean(stepGroup),rootId:raw.rootId,nodes,edges,stepGroup,stepOverview:!stepGroup,stepGroups:grouped,
+     stepEvidence:stepGroup?stepGroup.internal:grouped.exact,groups:[],activeGroup:null,groupedEntries:new Set(),
+     navLinks:stepGroup?stepGroup.members.map(id=>({a:stepGroup.id,b:id})):[],available:stepGroup?nodes:raw.nodes.filter(permit),
+     byId:new Map(nodes.map(n=>[n.id,n])),nextIds,nextEdgeIds:new Set(),nextTotal:0,packageOptions:[]};
+ }
+
+ const sceneNode=id=>projection?.byId.get(id)??index?.get(id);
+ function getProjection(){
+   const root=rootFor(),local=focusId!==root;
+   const raw=index?.projection(mode,local?{...opts,focusId}:opts);
+   if(!raw||!allowed())return null;
+   if(mode==='steps'&&!local)return stepProjection(raw);
+   let available=raw.nodes.filter(permit);
+   const themeFocus=local&&mode==='themes'&&index.get(focusId)?.kind==='theme';
+   const packageView=contextualPackage(focusId,packageSubtopicId);
+   const containerGroups=local&&mode==='themes'&&index.get(focusId)?.kind==='package'?packageGroups(focusId,packageView):null;
+   const activeGroup=containerGroups?.groups.find(g=>g.key===groupKey)??null;
+   const directCross=new Set(raw.edges.flatMap(e=>{
+     if(!isCrossEdge(e)||!displayed(e,index.get(e.a),index.get(e.b)))return [];
+     return e.a===focusId?[e.b]:e.b===focusId?[e.a]:[];
+   }));
+   if(packageView){
+     // Keep the verified curricular subset, but a real connection incident
+     // to the focused package is not an unrelated sibling or containment.
+     const ids=new Set([focusId,packageView.from.id,...packageView.matchingIds,...directCross]);
+     available=available.filter(n=>ids.has(n.id));
+   }else if(themeFocus){
+     const ids=new Set([focusId,root,...owned(focusId).map(n=>n.id),...directCross]);
+     available=available.filter(n=>ids.has(n.id));
+   }else if(local&&mode==='themes'&&level===3){
+     // Genuine direct teaching crosslinks are not taxonomy children.
+     available=available.filter(n=>n.kind!=='entry'||directCross.has(n.id));
+   }
+   if(activeGroup){
+     const members=new Set(activeGroup.members);
+     available=available.filter(n=>n.id===focusId||members.has(n.id));
+   }
+   let nodes=available;
+   const currentIds=new Set(nodes.map(n=>n.id));
+   const edges=raw.edges.filter(e=>currentIds.has(e.a)&&currentIds.has(e.b)&&displayed(e,index.get(e.a),index.get(e.b)));
+   const next=!local?{total:0,nodes:[],edges:[]}:(mode==='themes'?nextThemeLayer:nextStepLayer)(index,level,focusId,nodes,{...opts,permit,edgeAllowed:displayed});
+   const nextIds=new Set(next.nodes.map(n=>n.id)),nextEdgeIds=new Set(next.edges.map(e=>e.id));
+   // A group is a navigation context, not a canonical node. Its links never
+   // enter the course index, connection list or source edge set. Members stay
+   // individually canonical and available (including a direct pinch).
+   const groups=activeGroup?[activeGroup]:containerGroups?.groups.filter(g=>g.members.some(id=>currentIds.has(id)))??[];
+   const groupedEntries=new Set();
+   const navLinks=[];
+   for(const g of groups){
+     if(!permit(g))continue;
+     navLinks.push({a:focusId,b:g.id});
+     for(const id of g.members)if(currentIds.has(id)){
+       navLinks.push({a:g.id,b:id});
+       if(!activeGroup)groupedEntries.add(id);
+     }
+   }
+   nodes=[...nodes,...groups.filter(permit),...next.nodes];
+   return {mode,local,themeFocus,packageView,packageOptions:packageChoices(focusId,packageThemeId),rootId:root,nodes,edges:[...edges,...next.edges],
+     groups,activeGroup,groupedEntries,navLinks,available,byId:new Map(nodes.map(n=>[n.id,n])),nextIds,nextEdgeIds,nextTotal:next.total};
+ }
+ const stepsOverview=()=>mode==='steps'&&level===1&&!stepGroupKey;
+ const themeOverview=()=>mode==='themes'&&level===1;
+ const frameLayoutVersion=()=>stepsOverview()?layoutVersion+'-stepgroups':
+   mode==='themes'?layoutVersion+'-theme-v6-complete-fit':layoutVersion+'-step-complete-fit';
+ function setGeometry(){
+   const size=[Math.round(frame.width),Math.round(frame.height),document.fonts?.status??''];
+   const groupsReady=mode==='themes'&&isPackageId(focusId)&&groupIndex?.valid===true;
+   const key=JSON.stringify([indexEpoch,mode,focusId,packageSubtopicId,packageThemeId,groupKey,stepGroupKey,groupsReady,frameLayoutVersion(),size]);
+   if(geometry?.key===key)return;
+   projection=getProjection();
+   if(!projection){geometry=null;return;}
+   if(projection.stepOverview){
+     geometry={key,...layoutStepGroups(projection.stepGroups,frame)};return;
+   }
+   const parentIdsByChild=new Map();
+   const parent=({a,b})=>{if(!parentIdsByChild.has(b))parentIdsByChild.set(b,new Set());parentIdsByChild.get(b).add(a);};
+   for(const edge of projection.edges)if(hierarchyKinds.has(edge.kind))parent(edge);
+   for(const link of projection.navLinks)parent(link);
+   const layoutEdges=projection.edges.map(e=>({...e,kind:e.kind.replace(/^graph-/,''),confirmed:projection.nextEdgeIds.has(e.id)||!/^v4-(view-access-only|context-access-verified-subset)$/.test(e.status??'')}));
+   // Synthetic links affect layout only. The source projection remains exact.
+   const viewParents=projection.navLinks.map(({a,b})=>({a,b,kind:'v5-view-navigation',confirmed:true}));
+   const labelBoxes=new Map(projection.nodes.map(n=>[n.id,labelVariants(n)[0]??{w:0,h:0}]));
+   geometry={key,groupsReady,...layoutV5Graph({...projection,edges:[...layoutEdges,...viewParents],parentIdsByChild,
+     frame,labelBoxes,completeFit:projection.local,level,focusId:visualFocus(),local:projection.local,nextEdgeIds:projection.nextEdgeIds,
+     previewIds:new Set([...projection.nextIds,...projection.groupedEntries])})};
+   if(themeOverview()){
+     geometry.overviewPockets=new Map();
+     geometry.positions=reserveThemeOverviewLabels(geometry,projection.nodes,frame,labelVariants,geometry.overviewPockets);
+   }
+   if(projection.local){
+     const center=geometry.positions.get(visualFocus());
+     geometry.completeCamera=completeBranchFit(geometry.positions,center,frame);
+   }
+ }
+ const cacheMetrics=document.createElement('canvas').getContext('2d'), textWidths=new Map();
+ function labelWidth(s,zh=false){
+   if(!cacheMetrics)return [...s].length*(zh?11:7);
+   const compact=matchMedia('(max-width:420px)').matches;
+   const font=(zh?'500 ':'600 ')+(zh?(compact?11:12):(compact?12:13))+'px system-ui';
+   const key=font+':'+(document.fonts?.status??'')+':'+s;
+   if(!textWidths.has(key)){
+     if(textWidths.size>6000)textWidths.clear();
+     cacheMetrics.font=font;textWidths.set(key,cacheMetrics.measureText(s).width);
+   }
+   return textWidths.get(key);
+ }
+ function fitted(s,max,zh){
+   if(labelWidth(s,zh)<=max)return s;
+   let t='';for(const c of s){if(labelWidth(t+c+'…',zh)>max)break;t+=c;}return t+'…';
+ }
+ function wrapTitle(text,max,zh){
+   if(!text)return [];
+   if(labelWidth(text,zh)<=max)return [text];
+   const parts=zh?[...text]:text.split(/\s+/), separator=zh?'':' ';
+   const lines=[];let line='';
+   for(const part of parts){
+     if(labelWidth(part,zh)>max)return null;
+     const next=line?line+separator+part:part;
+     if(labelWidth(next,zh)>max){lines.push(line);line=part;}else line=next;
+   }
+   if(line)lines.push(line);
+   return lines.length<=3?lines:null;
+ }
+ function labelVariants(n,{reading=false}={}){
+   const [de,zh='']=title(n),selected=n.id===visualFocus();
+   const cap=Math.min(frame.width*(selected ? .37 : .28),144);
+   const variants=[];
+   const add=(d,z)=>{
+     if(!d||!z)return;
+     const lines=[...d.map(text=>({text,zh:false})),...z.map(text=>({text,zh:true}))].filter(line=>line.text);
+     if(!lines.length)return;
+     const w=Math.ceil(Math.max(...lines.map(line=>labelWidth(line.text,line.zh))))+4,h=lines.length*15;
+     if(!variants.some(previous=>JSON.stringify(previous.lines)===JSON.stringify(lines)))variants.push({w,h,lines});
+   };
+   // On a small branch or closer reading zoom, prefer the actual two-language
+   // title. A shorter form remains optional for a crowded edge of the screen.
+   if((mode==='themes'||projection.stepGroup)&&projection.local&&(reading||projection.nodes.length<=8)){
+     for(const ratio of [selected ? .68 : .56,selected ? .53 : .42]){
+       const width=Math.min(frame.width*ratio,280);
+       add(wrapTitle(de,width,false),wrapTitle(zh,width,true));
+     }
+   }
+   for(const width of [cap,Math.max(42,cap*.70),...(themeOverview()&&n.kind==='theme'?[36]:[])])add([fitted(de,width,false)],[fitted(zh,width,true)]);
+   return variants;
+ }
+ function labelAt(n,p,rects,allDots,{reading=false}={}){
+   for(const {w,h,lines} of labelVariants(n,{reading})){
+     const best=chooseAboveLabelBox(p,w,h,frame,rects,allDots,{radius:p.r});
+     if(!best)continue;
+     rects.push(best);return {...best,lines};
+   }
+   return null;
+ }
+ function replaceAttrs(el,attrs){
+   for(const name of el.getAttributeNames())if(!Object.hasOwn(attrs,name))el.removeAttribute(name);
+   for(const [name,value] of Object.entries(attrs))if(el.getAttribute(name)!==String(value))el.setAttribute(name,String(value));
+ }
+ // Key visible elements, not the whole world. Unchanged visible marks keep
+ // their DOM identity and keyboard focus through requestAnimationFrame.
+ function syncSvg(layer,cache,rows,create,update){
+   const wanted=new Set(rows.map(r=>r.id));
+   for(const [id,item] of cache)if(!wanted.has(id)){item.el.remove();cache.delete(id);}
+   let cursor=layer.firstElementChild;
+   for(const row of rows){
+     let item=cache.get(row.id);
+     if(!item){item=create();cache.set(row.id,item);}
+     update(item,row);
+     if(item.el!==cursor)layer.insertBefore(item.el,cursor);
+     cursor=item.el.nextElementSibling;
+   }
+ }
+ function paintBranchTools(allDots){
+   const adaptive=Boolean(geometry.density?.adaptive);
+   branchTools.hidden=!projection.local;
+   graph.dataset.v5Adaptive=String(adaptive);
+   graph.dataset.v5SceneNodes=String(projection.nodes.length-projection.groups.length);
+   graph.dataset.v5SceneGroups=String(projection.groups.length);
+   graph.dataset.v4DirectCount=String(projection.stepGroup?.members.length??projection.available.length-1);
+   graph.dataset.v5SceneEdges=String(projection.edges.length);
+   if(!projection.local)return;
+   branchFit.setAttribute('aria-pressed',String(wholeBranch));
+   const misses=allDots.filter(p=>!inFrame(p,frame));
+   const canonical=misses.filter(p=>p.n.kind!=='group').length;
+   const message=canonical?[canonical+' Knoten außerhalb des Ausschnitts ·',canonical+' 个节点在视野外']:
+     ['Gesamter Ast ·','整个分支'];
+   dualText(branchHint,message);
+   for(const [key,check] of [['left',p=>p.x<0],['right',p=>p.x>frame.width],['up',p=>p.y<0],['down',p=>p.y>frame.height]]){
+     const hide=!misses.some(check);
+     if(hide&&document.activeElement===panButtons[key])branchFit.focus({preventScroll:true});
+     panButtons[key].hidden=hide;
+   }
+ }
+ function nearStepGroup(point){
+   if(!projection?.stepOverview||!point)return null;
+   const nearest=projection.stepGroups.groups.flatMap(g=>{
+     const p=toScreen(geometry.positions.get(g.id),camera,frame);
+     return inFrame(p,frame,20)?[{id:g.id,d:dist(p,point)}]:[];
+   }).sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id))[0];
+   return nearest?.d<=Math.max(72,Math.min(frame.width,frame.height)*.34)?nearest.id:null;
+ }
+ function laneEdgeOffset(edge,a,b){
+   const d=Math.hypot(b.x-a.x,b.y-a.y)||1;
+   const n=edge.kind==='graph-sequence'?1:edge.kind==='graph-relation'?3:5;
+   return {x:(a.y-b.y)*n/d,y:(b.x-a.x)*n/d};
+ }
+ function paintSvg(){
+   if(!allowed()||!geometry||!projection||!camera)return;
+   const active=document.activeElement?.closest?.('[data-network-node]')?.dataset.networkNode;
+   const box='0 0 '+frame.width+' '+frame.height;
+   if(svg.getAttribute('viewBox')!==box)svg.setAttribute('viewBox',box);
+   if(!svgLayers?.stage.isConnected){
+     svg.replaceChildren();
+     svgLayers={stage:sv(svg,'g',{'aria-hidden':'true'}),lines:sv(svg,'g'),dots:sv(svg,'g'),edgeCache:new Map(),nodeCache:new Map()};
+   }
+   const {stage:svgStage,lines,dots,edgeCache,nodeCache}=svgLayers;
+   if(svgStage.firstChild)svgStage.replaceChildren();
+   drawn=new Map();
+   const lens=activeGraphLens(), visual=visualFocus(), adaptive=Boolean(geometry.density?.adaptive);
+   const stepMap=stepsOverview(), zoomPreview=previewReady(), labelRects=[];
+   const middle={x:frame.width/2,y:frame.height/2};
+   const trackedGroup=stepMap&&focusMotion?.returning?projection.stepGroups.memberGroup.get(focusMotion.trackId):null;
+   const previewGroup=trackedGroup??(stepMap&&zoomPreview?(stepPreviewKey??nearStepGroup(stepPreviewAnchor??middle)):null);
+   const previewEdges=previewGroup?projection.stepGroups.byGroup.get(previewGroup)?.internal??[]:[];
+   const allDots=projection.nodes.flatMap(n=>{
+     if(stepMap&&projection.nextIds.has(n.id)&&projection.stepGroups.memberGroup.get(n.id)!==previewGroup)return [];
+
+     const world=geometry.positions.get(n.id);if(!world)return [];
+     const p=toScreen(lens?lens.forward(world,camera.z):world,camera,frame);
+     const tilt=lens?.marker&&n.stage?lens.marker(world.y,camera.z):1;
+     const ghost=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)||!projection.local&&!stepMap&&n.kind!=='root'&&n.kind!=='theme';
+     const base=stepMap&&isStepGroup(n)?15:stepMap&&n.kind==='navigation'?9:n.id===visual?8:ghost?3.5:6;
+     const r=(n.id===focusMotion?.trackId?focusMotion.radius+(base-focusMotion.radius)*focusMotion.progress:base)*tilt;
+     return Number.isFinite(p.x)&&Number.isFinite(p.y)?[{...p,n,r,ghost}]:[];
+   });
+   if(stepMap&&camera.z<=1.18)for(const [i,caption] of laneCaptions.entries()){
+     const point=toScreen({x:geometry.columns[i],y:geometry.columnY},camera,frame);
+     if(!inFrame(point,frame))continue;
+     const label=sv(svgStage,'text',{x:point.x,y:point.y,class:'step-lane-caption','text-anchor':'middle','data-step-lane-head':STEP_LANES[i].id});
+     label.textContent=caption[0];sv(label,'tspan',{x:point.x,dy:12,lang:'zh-Hans'}).textContent=caption[1];
+   }
+   if(stepMap)for(const {stage,rect,header,polygon} of stepOverviewBands(geometry,camera,frame,lens)){
+     const style='--v4-stage-color:'+stagePalette[stage-1];
+     const bandAttrs={class:'v4-stage',style,'data-v4-stage-band':stage,'data-band-y':rect.y,'data-band-height':rect.h};
+     if(polygon)sv(svgStage,'polygon',{...bandAttrs,points:polygon.map(p=>p.join(',')).join(' '),'stroke-linejoin':'round'});
+     else sv(svgStage,'rect',{...bandAttrs,x:rect.x,y:rect.y,width:rect.w,height:rect.h,rx:6});
+     if(!header)continue;
+     const [de,zh]=stages[stage-1],text=sv(svgStage,'text',{x:header.x,y:header.y+11,class:'v4-stage-label',style,'data-v4-stage-header':stage});
+     text.textContent=stage+' '+de+' · ';
+     sv(text,'tspan',{lang:'zh-Hans'}).textContent=zh;
+     const copy=stage+' '+de+' · '+zh;
+     if(cacheMetrics)cacheMetrics.font='600 11px system-ui';
+     const w=Math.ceil(cacheMetrics?.measureText(copy).width??copy.length*7)+5;
+     labelRects.push({...header,x:header.x-1,w:Math.min(header.w,w)});
+   }
+   paintBranchTools(allDots);
+   const where=new Map(allDots.map(p=>[p.n.id,p]));
+   const visible=allDots.filter(p=>inFrame(p,frame,20));
+   const onscreen=new Set(visible.filter(p=>!adaptive||inFrame(p,frame)).map(p=>p.n.id));
+   const nearby=adaptive&&!wholeBranch?visible.filter(p=>!p.ghost&&p.n.id!==visual&&p.n.id!==focusId)
+     .sort((a,b)=>dist(a,middle)-dist(b,middle)||a.n.id.localeCompare(b.n.id))[0]?.n.id:null;
+   // Shared context behind membership; late emphasis does not mutate edge IDs.
+   const edgeLayer=e=>e.kind===SHARED_CONTEXT?0:1;
+   const edgeRows=[];
+   let visibleSequence=false;
+   for(const edge of [...projection.edges,...previewEdges].sort((a,b)=>edgeLayer(a)-edgeLayer(b))){
+     const a=where.get(edge.a),b=where.get(edge.b),isCross=isCrossEdge(edge);
+     if(!a||!b||(cross.checked&&!isCross))continue;
+     const emphasize=hotEdge?.id===edge.id||sequence.checked&&isSequence(edge);
+     const highlighted=stepMap&&(edge.a===(stepHover??previewGroup)||edge.b===(stepHover??previewGroup));
+     if(stepMap&&!intersectsFrame(a,b,frame))continue;
+     const next=projection.nextEdgeIds.has(edge.id)||projection.groupedEntries.has(edge.b)||stepMap&&!edge.originals;
+     const activeEdge=emphasize||(!wholeBranch&&(edge.a===visual||edge.b===visual||edge.a===nearby||edge.b===nearby));
+     if(adaptive){
+       if(!intersectsFrame(a,b,frame))continue;
+       // Show distant overview dots without up to a hundred competing spokes.
+       // Attention follows the viewport, not a newly selected branch.
+       if(!emphasize&&!cross.checked&&!wholeBranch&&next&&!activeEdge&&(!zoomPreview||!onscreen.has(edge.a)||!onscreen.has(edge.b)))continue;
+     }
+     if(sequence.checked&&isSequence(edge)&&intersectsFrame(a,b,frame))visibleSequence=true;
+     const shift=edge.originals?laneEdgeOffset(edge,a,b):{x:0,y:0};
+     edgeRows.push({id:edge.id,attrs:{x1:a.x+shift.x,y1:a.y+shift.y,x2:b.x+shift.x,y2:b.y+shift.y,'data-edge-id':edge.id,'data-edge-kind':edge.kind,
+       ...(edge.originals?{'data-step-bundle-count':edge.originals.length}:{}),
+       class:'v4-edge'+(isCross?' is-cross':'')+(next?' v4-next-edge':'')+(edge.originals?' step-bundle'+(highlighted?' step-bundle-active':''):'')+
+         (edge.kind===SHARED_CONTEXT&&!projection.local&&!cross.checked?' v4-context-overview':'')+
+         (emphasize?' v4-hot-edge':adaptive?(activeEdge&&!next?' v5-edge-active':!activeEdge?' v5-edge-muted':''):'')}});
+   }
+   if(!cross.checked)for(const {a:from,b:to} of projection.navLinks){
+     const a=where.get(from),b=where.get(to);
+     if(!a||!b||!intersectsFrame(a,b,frame))continue;
+     if(!projection.activeGroup&&projection.groupedEntries.has(to)&&!zoomPreview&&from!==nearby)continue;
+     edgeRows.push({id:JSON.stringify(['view',from,to]),attrs:{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'v5-view-link','aria-hidden':'true'}});
+   }
+   syncSvg(lines,edgeCache,edgeRows,()=>({el:document.createElementNS(ns,'line')}),(item,row)=>replaceAttrs(item.el,row.attrs));
+   if(sequence.checked)dualText(sequenceStatus,visibleSequence?
+     ['Lernreihenfolge hervorgehoben ·','已突出学习顺序']:
+     ['Keine sichtbare Lernreihenfolge in dieser Ansicht ·','当前视图中没有可见的学习顺序']);
+   else if(sequenceStatus.firstChild)sequenceStatus.replaceChildren();
+   const snapshot=progressSnapshot();
+   const themeOrder=new Map(overview.nodes.filter(n=>n.kind==='theme').sort((a,b)=>(a.order??0)-(b.order??0)||a.id.localeCompare(b.id)).map((n,i)=>[n.id,themePalette[i%themePalette.length]]));
+   const color=n=>{
+     if(n.kind==='root')return '#e1f5ff';
+     if(n.kind==='group')return '#e5bdff';
+     if(mode==='steps'&&stagePalette[n.stage-1])return stagePalette[n.stage-1];
+     const ids=n.kind==='theme'?[n.id]:n.themeIds??[];
+     return ids.length===1?themeOrder.get(ids[0])??'#b7c8d9':'#b7c8d9';
+   };
+   const priority=n=>n.id===visual?5:n.id===active?4:n.id===nearby?3:n.kind==='theme'?2:projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)?0:1;
+   visible.sort((a,b)=>priority(b.n)-priority(a.n)||(zoomPreview||adaptive?dist(a,middle)-dist(b,middle):0));
+   const rows=[];
+   const home=themeOverview()?initialFit():null;
+   const reserved=home&&Math.abs(camera.z-home.z)<1e-8&&Math.abs(camera.x-home.x)<1e-6&&Math.abs(camera.y-home.y)<1e-6?geometry.overviewPockets:null;
+   for(const p of adaptive?visible:[...visible,...allDots.filter(p=>projection.nextIds.has(p.n.id)&&!onscreen.has(p.n.id))]){
+     const {n,ghost,r}=p,lookAhead=projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id),selected=n.id===visual;
+     const canPreview=onscreen.has(n.id)&&ghost&&zoomPreview&&(stepMap||lookAhead||n.kind==='subtopic')&&previewSubtopicLabel(p,visible,frame,{step:mode==='steps'});
+     const pocket=reserved?.get(n.id);
+     if(pocket)labelRects.push(pocket);
+     const compact=stepMap&&!ghost;
+     const labels=compact?null:pocket??((!ghost||canPreview)&&onscreen.has(n.id)?labelAt(n,p,labelRects,visible,{reading:zoomPreview}):null);
+     const ownedCount=mode==='themes'&&n.kind==='theme'?owned(n.id).length:null;
+     const accessible=[...title(n).filter(Boolean),...(ownedCount==null?[]:[ownedCount+' Unterthemen',ownedCount+' 个子主题']),
+       ...(n.kind==='group'?[n.members.length+' Kursinhalte',n.members.length+' 项课程内容']:[]),
+       ...(isStepGroup(n)?[stages[n.stage-1].join(' · '),n.members.length+' Lernschritte',n.members.length+' 个学习步骤']:[])].join(' · ');
+     const result=n.progressId?statusLabel[progressState(snapshot,n.progressId)]:null;
+     // Aim for a 44px active target when the scene is actually separated.
+     // Miniature/ghost targets must never expand into a different node.
+     const separated=adaptive&&(!ghost||canPreview)&&visible.every(q=>q===p||dist(p,q)>=45);
+     const hit=compact&&isStepGroup(n)?22:separated?22:ghost?8:14;
+     rows.push({id:n.id,p,n,ghost,r,hit,labels,accessible,result,selected,
+       attrs:{'data-network-node':n.id,'data-node-kind':n.kind,role:'button',tabindex:!onscreen.has(n.id)||ghost&&!labels?'-1':'0',
+         ...(onscreen.has(n.id)?{}:{'aria-hidden':'true'}),'aria-label':[accessible,...(result?result.slice(1):[])].join(' · '),'aria-pressed':selected,class:ghost?'v4-ghost':'',
+         style:'--v4-color:'+color(n),...(focusMotion?.returning&&focusMotion.trackId===n.id?{'data-v4-back-track':''}:{}),...(n.stage?{'data-v4-stage':n.stage}:{}),
+         ...(n.kind==='group'?{'data-v5-group-node':n.key}:{}),
+         ...(isStepGroup(n)?{'data-step-group-node':n.id,'data-step-member-count':n.members.length,'data-step-lane':n.lane.id}:{}),
+         ...(ownedCount==null?{}:{'data-v4-owned-count':ownedCount}),
+         ...(canPreview&&labels?{'data-v4-zoom-label':''}:{}),...(lookAhead?{'data-v4-next-layer':n.kind}:{}),
+         ...(labels?.side?{'data-v4-label-side':labels.side}:{}),
+         ...(projection.packageView?.matchingIds.has(n.id)?{'data-v4-in-subtopic':''}:{})}});
+   }
+   syncSvg(dots,nodeCache,rows,()=>{
+     const el=document.createElementNS(ns,'g');
+     return {el,hit:sv(el,'circle'),dot:sv(el,'circle'),title:sv(el,'title'),extra:[]};
+   },(item,{id,p,n,ghost,r,hit,labels,accessible,result,selected,attrs})=>{
+     replaceAttrs(item.el,attrs);
+     replaceAttrs(item.hit,{cx:p.x,cy:p.y,r:hit,fill:'transparent'});
+     replaceAttrs(item.dot,{cx:p.x,cy:p.y,r,class:'v4-dot'});
+     if(item.title.textContent!==accessible)item.title.textContent=accessible;
+     const extras=[];
+     if(stepMap&&isStepGroup(n))extras.push(['text',{x:p.x,y:p.y+4,class:'step-group-count','text-anchor':'middle'},String(n.members.length)]);
+     if(stepMap&&n.kind==='root')extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'A1']);
+     if(stepMap&&n.kind==='navigation'){
+       extras.push(['text',{x:p.x+13,y:p.y+4,class:'step-lane-caption'},'Zugpilot']);
+       extras.push(['text',{x:p.x+13,y:p.y+16,class:'step-lane-caption',lang:'zh-Hans'},'火车试学']);
+     }
+     if(labels){
+       extras.push(['rect',{x:labels.x,y:labels.y,width:labels.w,height:labels.h,fill:'transparent'},'']);
+       labels.lines.forEach(({text,zh},i)=>extras.push(['text',{x:labels.textX,y:labels.y+12+15*i,class:'v4-label'+(zh?' v4-zh':''),
+         'text-anchor':'middle',...(zh?{lang:'zh-Hans'}:{})},text]));
+     }
+     if(result&&(selected||!ghost))extras.push(['text',{x:p.x+8,y:p.y-8,class:'v4-stage-label','data-state':progressState(snapshot,n.progressId)},result[0]]);
+     for(const [i,[tag,attributes,copy]] of extras.entries()){
+       let element=item.extra[i];
+       if(element?.localName!==tag){element?.remove();element=document.createElementNS(ns,tag);item.extra[i]=element;}
+       replaceAttrs(element,attributes);if(element.textContent!==copy)element.textContent=copy;
+       // A replacement belongs before existing later siblings.
+       const next=item.extra[i+1];
+       if(element.parentNode!==item.el)item.el.insertBefore(element,next?.parentNode===item.el?next:null);
+     }
+     for(const element of item.extra.splice(extras.length))element.remove();
+     if(onscreen.has(id))drawn.set(id,{x:p.x,y:p.y,hit,label:labels,g:item.el});
+   });
+   if(active&&document.activeElement!==drawn.get(active)?.g)drawn.get(active)?.g.focus({preventScroll:true});
+ }
+ function save(){
+   if(!allowed()||!camera||!focusId)return;
+   saved[mode]={frame:capture(),history:stack.slice(-24),list:listOpen};
+   writeNetworkState(scope,{mode,views:saved});
+ }
+ function capture(){
+   const stepPreview=stepsOverview()&&previewReady()?
+     stepPreviewKey??nearStepGroup(stepPreviewAnchor??{x:frame.width/2,y:frame.height/2}):null;
+   return {mode,focus:focusId,level,camera:{...camera},viewport:{...frame},layoutVersion:frameLayoutVersion(),
+     packageSubtopicId,packageThemeId,groupKey,stepGroupKey,stepPreview,wholeBranch};
+ }
+
+ function initialFit(){
+   return geometry.completeCamera??initialNetworkFit(geometry,frame,{local:projection.local,center:geometry.positions.get(visualFocus()),level});
+ }
+ function activeGraphLens(){
+   if(stepsOverview())return null;
+   if(!projection.local)return null;
+   return themeSpreadLens({mode,local:true,level,center:geometry.positions.get(visualFocus()),fitScale:initialFit().z,frame,complete:true});
+ }
+ const cameraBounds=(view,lens=activeGraphLens())=>lens?.boundsAtScale?.(geometry.bounds,view.z)??geometry.bounds;
+ function previewReady(){
+   if(!camera||!geometry||!projection)return false;
+   const fitScale=initialFit().z;
+   if(mode==='steps')return camera.z/fitScale>=OVERVIEW_LABEL_SCALE;
+   const lens=activeGraphLens();
+   return closeThemeOverview({mode,zoom:camera.z*(lens?.boundsAtScale?lens.scale(camera.z):1),fitScale});
+ }
+ function setCamera(reset=false,snapshot=null){
+   if(!geometry)return;
+   const fit=initialFit(), center=geometry.positions.get(visualFocus());
+   const adaptive=projection.local;
+   const home=()=>{wholeBranch=projection.local;return fit;};
+   if(snapshot){
+     const same=snapshot.viewport?.width===frame.width&&snapshot.viewport?.height===frame.height;
+     if(snapshot.layoutVersion!==frameLayoutVersion()||(adaptive||stepsOverview())&&!same){camera=home();return;}
+     const previousFit=!same&&(level===1||projection.local)&&snapshot.viewport?
+       initialNetworkFit(geometry,snapshot.viewport,{local:projection.local,center,level}):null;
+     const resized=previousFit?{...snapshot.camera,
+       ...(themeOverview()?{x:snapshot.camera.x-previousFit.x+fit.x,y:snapshot.camera.y-previousFit.y+fit.y}:{}),
+       z:fit.z*snapshot.camera.z/previousFit.z}:snapshot.camera;
+     const old=panCamera(resized,{x:0,y:0},frame,cameraBounds(resized));
+     camera=same||!projection.local||!center?old:focusCamera(center,old,frame,cameraBounds(old));
+   }else if(reset||!camera)camera=home();
+ }
+ function toggleBranchFit(){
+   if(!allowed()||!projection?.local||!camera)return;
+   stopFocusMotion();wholeBranch=true;
+   camera=initialFit();
+   paint();save();
+ }
+ function pagePan(dx,dy){
+   if(!allowed()||!camera||!geometry)return;
+   stopFocusMotion();wholeBranch=false;
+   camera=panCamera(camera,{x:-dx*frame.width*.55,y:-dy*frame.height*.55},frame,cameraBounds(camera));
+   paint();save();
+ }
+ function paint(){
+   if(!allowed())return;
+   if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(allowed())paintSvg();});
+ }
+ function clearEdge(){hotEdge=null;edgeNote.hidden=true;edgeNote.replaceChildren();}
+ function showEdge(edge,{keyboard=false}={}){
+   if(cross.checked&&!isCrossEdge(edge))return;
+   const a=index?.get(edge.a),b=index?.get(edge.b);
+   if(edge.originals){
+     const evidence=edge.originals.filter(e=>displayed(e,index.get(e.a),index.get(e.b)));
+     if(!evidence.length)return;
+     hotEdge=edge;edgeNote.hidden=false;edgeNote.replaceChildren();
+     const heading=dual(edgeNote,'h3',[evidence.length+' gebündelte Verbindungen',evidence.length+' 条合并显示的关联']);
+     const ul=add(edgeNote,'ul');
+     for(const e of evidence){
+       const li=add(ul,'li');li.dataset.stepSourceEdge=e.id;li.dataset.stepSourceDirection=e.direction??'';
+       button(li,title(index.get(e.a)),()=>focusNode(e.a));
+       li.append(document.createTextNode(isSequence(e)?' → ':' · '));
+       button(li,title(index.get(e.b)),()=>focusNode(e.b));
+       if(e.reason?.some(Boolean))dual(li,'small',e.reason);
+     }
+     if(keyboard){heading.tabIndex=-1;heading.focus();}
+     paint();return;
+   }
+   if(!displayed(edge,a,b))return;
+   hotEdge=edge;edgeNote.hidden=false;edgeNote.replaceChildren();
+   const heading=dual(edgeNote,'h3',edge.kind===SHARED_CONTEXT?['Gemeinsame Lerninhalte','共同学习内容']:['Verbindung','关联']);
+   if(Array.isArray(edge.reason))dual(edgeNote,'p',edge.reason);
+   for(const n of [a,b])button(edgeNote,title(n),()=>focusNode(n.id));
+   if(keyboard){
+     button(edgeNote,['Zur Verbindungsauswahl','返回关联选择'],()=>{const section=detail.querySelector('[data-v4-edge-picker]');if(section){section.open=true;section.querySelector('[data-v4-edge-select]')?.focus();}});
+     heading.tabIndex=-1;heading.focus();
+   }
+   paint();
+ }
+ // One native select and button expose every permitted relation in the
+ // current projection without adding scores of SVG tab stops.
+ function fillEdgePicker(section){
+   const select=section.querySelector('[data-v4-edge-select]'),open=section.querySelector('[data-v4-edge-open]');
+   const old=select.value;select.replaceChildren();
+   const rows=(projection?.stepEvidence??projection?.edges??[]).filter(e=>(!cross.checked||isCrossEdge(e))&&displayed(e,index?.get(e.a),index?.get(e.b)));
+   const prompt=add(select,'option','Verbindung wählen · 选择关联');prompt.value='';
+   const labels=rows.map(e=>{
+     const from=title(index.get(e.a)),to=title(index.get(e.b));
+     const kind=e.kind===SHARED_CONTEXT?'Gemeinsame Lerninhalte · 共同学习内容':isSequence(e)?'Lernreihenfolge · 学习顺序':isCrossEdge(e)?'Querverbindung · 跨主题关联':'Verbindung · 关联';
+     return from[0]+' — '+to[0]+' · '+from[1]+' — '+to[1]+' · '+kind;
+   });
+   const totals=new Map(),seen=new Map();
+   for(const copy of labels)totals.set(copy,(totals.get(copy)??0)+1);
+   for(const [i,e] of rows.entries()){
+     const copy=labels[i],n=(seen.get(copy)??0)+1;seen.set(copy,n);
+     const opt=add(select,'option',copy+(totals.get(copy)>1?' ('+n+'/'+totals.get(copy)+')':''));
+     opt.value=e.id;
+   }
+   if(rows.some(e=>e.id===old))select.value=old;
+   open.disabled=!select.value;
+   section.hidden=!rows.length;
+ }
+ function addEdgePicker(){
+   const section=add(detail,'details');section.dataset.v4EdgePicker='';
+   dual(section,'summary',['Verbindungen dieser Ansicht','此视图中的关联']);
+   const label=dual(section,'label',['Verbindung wählen','选择关联']);
+   const select=add(label,'select');select.dataset.v4EdgeSelect='';
+   const open=button(section,['Verbindung erklären','解释关联'],()=>{
+     const edge=(projection?.stepEvidence??projection?.edges)?.find(e=>e.id===select.value);
+     if(edge)showEdge(edge,{keyboard:true});
+   },{'data-v4-edge-open':''});
+   select.addEventListener('change',()=>{open.disabled=!select.value;});
+   fillEdgePicker(section);
+ }
+ function buildOptions(){
+   const whole=index.projection(mode,opts);
+   const start=mode==='themes'?whole.nodes.filter(n=>n.kind==='theme'&&permit(n)):[];
+   const current=index.get(focusId);
+   const themeIds=projection.packageView?.from.themeIds??current?.themeIds??[];
+   const chosen=mode==='themes'?themeIds.length===1?themeIds[0]:packageThemeId??'':
+     stepPickerGroup||((projection.stepGroup?.stage??current?.stage)?'stage:'+(projection.stepGroup?.stage??current.stage):'');
+   group.replaceChildren();
+   function opt(el,value,label){const o=add(el,'option',label);o.value=value;return o;}
+   opt(group,'','Gesamtes Netz · 全部');
+   for(const n of start)opt(group,n.id,title(n).join(' · '));
+   if(mode==='steps')for(const [i,copy] of stages.entries())opt(group,'stage:'+(i+1),copy.join(' · '));
+   if([...group.options].some(o=>o.value===chosen))group.value=chosen;
+   const stage=mode==='steps'&&group.value.startsWith('stage:')?Number(group.value.slice(6)):null;
+   const candidates=projection.stepGroup&&!stepPickerGroup?projection.stepGroup.rows.map(({node})=>node):
+     stage?whole.nodes.filter(n=>n.stage===stage):projection.stepOverview?projection.available:projection.nodes.filter(n=>!projection.nextIds.has(n.id));
+   picker.replaceChildren();opt(picker,'','Knoten auswählen · 选择节点');
+   for(const n of candidates.filter(permit))opt(picker,n.id,title(n).filter(Boolean).join(' · '));
+   if([...picker.options].some(o=>o.value===visualFocus()))picker.value=visualFocus();
+ }
+ function paintTrail(){
+   const active=document.activeElement?.closest('[data-v4-trail-step]');
+   trail.replaceChildren();trail.hidden=!projection.local;
+   if(trail.hidden)return;
+   const list=add(trail,'ol');
+   const hasRoot=stack.some(f=>f.focus===rootFor()&&!f.stepGroupKey);
+   const addCrumb=(copy,idx,callback)=>{
+     const li=add(list,'li');
+     return button(li,copy,callback,{'data-v4-trail-step':idx});
+   };
+   if(!hasRoot)addCrumb(['A1'],'root',()=>{reset();focusPaintedNode();});
+   stack.forEach((f,i)=>{
+     const n=index.get(f.focus);if(!permit(n))return;
+     const group=f.stepGroupKey?stepGroups()?.byGroup.get(f.stepGroupKey):
+       f.groupKey?packageGroups(f.focus,contextualPackage(f.focus,f.packageSubtopicId))?.groups.find(g=>g.key===f.groupKey):null;
+     addCrumb(title(group??n),i,()=>{
+       nextFrame();
+       restore({frame:f,history:stack.slice(0,i),list:listOpen});
+       focusPaintedNode({listOrigin:listOpen});
+     });
+   });
+   dual(add(list,'li'),'span',title(sceneNode(visualFocus()))).setAttribute('aria-current','location');
+   const restored=active&&trail.querySelector('[data-v4-trail-step="'+active.dataset.v4TrailStep+'"]');
+   if(restored)restored.focus({preventScroll:true});
+   else list.scrollLeft=list.scrollWidth;
+ }
+ function paintPanels(){
+   if(!allowed()||!projection)return;
+   graph.dataset.viewMode=mode;graph.dataset.focusId=focusId;graph.dataset.level=String(level);
+   stepLegend.hidden=!projection.stepOverview;
+   if(projection.stepGroup)graph.dataset.stepGroup=projection.stepGroup.id;else delete graph.dataset.stepGroup;
+   if(projection.packageView)graph.dataset.packageSubtopic=projection.packageView.from.id;
+   else delete graph.dataset.packageSubtopic;
+   if(projection.activeGroup)graph.dataset.v5Group=projection.activeGroup.id;
+   else delete graph.dataset.v5Group;
+   viewButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(modes[i]===mode)));
+   paintTrail();
+   status.replaceChildren();counts.replaceChildren();
+   const n=index.get(focusId);
+   const stage=mode==='steps'&&(projection.stepGroup?.stage??n?.stage)?stages[(projection.stepGroup?.stage??n.stage)-1]:null;
+   const caption=stage??captions[level-1];
+   dual(status,'span',projection.activeGroup?['Gruppe ·','分组']:[level+' · '+caption[0]+' ·',caption[1]]);
+   if(projection.themeFocus){
+     const count=owned(focusId).length;
+     dual(counts,'small',[count+' Unterthemen',count+' 个子主题']).dataset.v4OwnedCount=String(count);
+   }
+   if(projection.stepOverview){
+     const total=projection.stepGroups.memberGroup.size;
+     dual(counts,'small',[total+' Lernschritte in '+projection.stepGroups.groups.length+' Gruppen',
+       total+' 个学习步骤，分为 '+projection.stepGroups.groups.length+' 组']).dataset.stepTotal=String(total);
+   }
+   if(projection.nextTotal){
+     const shown=projection.nextIds.size, kind=mode==='steps'?['Lernschritte','学习步骤']:level===2?['Themenpakete','主题包']:['Kursinhalte','课程内容'];
+     dual(counts,'small',['Vorschau: '+shown+' '+kind[0],'预览：'+shown+' '+kind[1]]).dataset.v4NextCount=String(shown);
+   }
+   buildOptions();
+   detail.replaceChildren();quick.replaceChildren();quick.hidden=true;
+   note.replaceChildren();note.hidden=true;
+   if(!permit(n))return;
+   const heading=dual(detail,'h2',title(projection.stepGroup??projection.activeGroup??n));heading.tabIndex=-1;
+   if(projection.stepGroup){
+     const {members,stage}=projection.stepGroup;
+     dual(detail,'p',[stages[stage-1][0]+' · '+members.length+' Lernschritte',stages[stage-1][1]+' · '+members.length+' 个学习步骤']);
+     button(detail,['Zur Lernschritt-Übersicht','返回学习步骤总览'],()=>{if(stack.length)back();else reset();focusPaintedNode();},{'data-step-group-parent':''});
+   }else if(projection.stepOverview){
+     const portal=projection.stepGroups.interfaceNodes.find(n=>n.kind==='navigation');
+     if(portal)makeLink(add(detail,'p'),portal,['Zugpilot öffnen','打开火车试学'])?.setAttribute('data-step-portal-link','');
+   }
+   if(projection.activeGroup){
+     dual(detail,'p',[projection.activeGroup.members.length+' Kursinhalte in dieser Gruppe',projection.activeGroup.members.length+' 项课程内容']);
+     button(detail,['Zum Themenpaket','返回主题包'],()=>{
+       const parent=stack.at(-1);
+       if(parent?.focus===n.id&&!parent.groupKey&&(parent.packageSubtopicId??null)===packageSubtopicId){back();return;}
+       return focusNode(n.id,{packageUnder:packageSubtopicId,keyboard:true});
+     },{'data-v5-group-parent':n.id});
+   }else if(projection.groups.length){
+     const groups=add(detail,'section');groups.dataset.v5PackageGroups=String(projection.groups.length);
+     dual(groups,'h3',['Gruppen im Themenpaket','主题包分组']);
+     const ul=add(groups,'ul');
+     for(const g of projection.groups)button(add(ul,'li'),title(g),()=>focusNode(g.id,{keyboard:true}),{'data-v5-package-group':g.id});
+     button(groups,['Einzelne Kursinhalte anzeigen','查看各项课程内容'],()=>{
+       listOpen=true;paintPanels();list.querySelector('h3')?.focus();save();
+     },{'data-v5-show-individual':''});
+   }
+   const openLabel=n.kind==='root'?['A1-Lernweg öffnen','打开 A1 学习路径']:n.kind==='tool'?['Lernwerkzeug öffnen','打开学习工具']:['Lerninhalt öffnen','打开学习内容'];
+   const link=projection.activeGroup||projection.stepGroup?null:makeLink(detail,n,openLabel,'open-step');if(link){link.dataset.v4Open=n.id;link.dataset.canonicalTarget=n.id;}
+   if(link&&n.kind!=='root'){
+     const fast=makeLink(quick,n,openLabel,'focus-open-step');if(fast){fast.dataset.v4QuickOpen=n.id;quick.hidden=false;}
+   }
+   if(projection.packageView&&!projection.activeGroup){
+     const {from,all,matching}=projection.packageView;
+     const section=add(detail,'section');section.dataset.v4PackageContext=from.id;
+     dual(section,'h3',['In diesem Unterthema','当前子主题']);
+     dual(section,'p',[title(from)[0]+' · '+matching.length+' geprüfte Einträge',title(from)[1]+' · '+matching.length+' 项已核验内容']);
+     const disclosure=add(section,'details');
+     dual(disclosure,'summary',['Alle Paketinhalte ('+all.length+')','主题包全部内容（'+all.length+'）']);
+     button(disclosure,['Ganzes Paket im Netz anzeigen','在网络中显示整个主题包'],()=>focusNode(n.id),{'data-v4-whole-package':''});
+     const original=add(disclosure,'ul');
+     for(const entry of all){
+       const row=add(original,'li');
+       const link=makeLink(row,entry);if(link)link.dataset.v4OriginalEntry=entry.id;
+     }
+   }else if(mode==='themes'&&n.kind==='package'&&!projection.activeGroup){
+     dual(detail,'h3',['Alle Paketinhalte','主题包全部内容']);
+     if(projection.packageOptions.length>1){
+       const alternatives=add(detail,'section');alternatives.dataset.v4PackageMultiple=String(projection.packageOptions.length);
+       dual(alternatives,'h4',['Mehrere passende Unterthemen','多个相关子主题']);
+       const ul=add(alternatives,'ul');
+       for(const ctx of projection.packageOptions)button(add(ul,'li'),title(ctx.from),
+         ()=>focusNode(n.id,{packageUnder:ctx.from.id}),{'data-v4-package-under':ctx.from.id});
+     }
+   }
+   // Native course tools are related views of already-existing content.
+   // These navigation links leave the reviewed graph/edge catalogue and progress identity untouched.
+   const numberRelated=numberGroups.some(g=>g.ids.includes(n.id));
+   const clockRelated=n.kind==='entry'&&/^(?:lernweg-tag-(08|09|10|14)|module-termine|special-m02-l02-clock-reveal)\//u.test(n.id)
+     && /Uhrzeit|halb (acht|neun)|Zeit|Beginn/i.test(title(n)[0]);
+   if(!projection.stepGroup&&(n.kind==='root'||numberRelated||clockRelated)){
+     const section=add(detail,'section');section.dataset.v4RelatedTools='';
+     dual(section,'h3',['Verwandte Lernwerkzeuge','相关学习工具']);
+     const tools=[{id:'tool:course-numbers',kind:'tool',href:'./#modul/zahlen',title:['Zahlen & Mengen','数字与数量']},
+       {id:'tool:course-clock',kind:'tool',href:'./uhr/',title:['Uhrzeit','时间']}];
+     for(const tool of tools)makeLink(add(section,'p'),tool);
+   }
+   if(!projection.stepGroup&&(n.kind==='tool'||n.kind==='verb')&&n.id.startsWith('verb:')){
+     const verbId=n.id.slice(5);
+     const lessons=[
+       {id:'personalpronomen',de:'Personalpronomen: ich, mich, mir',zh:'人称代词：第一格、第四格和第三格',
+        verbs:['sehen','fragen','besuchen','helfen','danken','antworten','geben','anmelden']},
+       {id:'trennbare-verben',de:'Trennbare Verben',zh:'可分动词',
+        verbs:['aufstehen','anrufen','anmelden','abholen','einkaufen','ausfüllen','ankommen','abfahren','verstehen','bezahlen','besuchen']}
+     ].filter(topic=>topic.verbs.includes(verbId));
+     if(lessons.length){
+       const section=add(detail,'section');section.dataset.v4RelatedGrammar=verbId;
+       dual(section,'h3',['Passende Grammatik','相关语法']);
+       for(const topic of lessons){
+         const target={id:'grammar:'+topic.id,kind:'grammar',href:'./verben/?grammatik='+encodeURIComponent(topic.id),title:[topic.de,topic.zh]};
+         const grammarLink=makeLink(add(section,'p'),target);
+         if(grammarLink)grammarLink.dataset.grammarTopic=topic.id;
+       }
+     }
+   }
+   if(n.progressId){add(detail,'p').id='selected-progress';refreshSelectedProgress();}
+   if(n.status&&/propos|unreview|provision|neutral|ungepr|inherited|needs-content-evidence/i.test(n.status)){
+     dual(detail,'p',['Zuordnung noch nicht fachlich bestätigt. Der Inhalt bleibt erreichbar.','分类尚未审核；仍可打开此内容。']);
+   }else if(n.status?.includes('partial-sample')){
+     dual(detail,'p',['Teilaspekt belegt, noch nicht vollständig geprüft.','仅部分主题有例证，尚未完整核验。']);
+   }else if(n.status?.includes('translation-candidate')){
+     dual(detail,'p',['Quellenbeispiel geprüft; chinesischer Kurztitel noch redaktionell zu prüfen.','已核验来源示例；中文标题仍需审核。']);
+   }else if(n.status?.includes('source-reviewed-round2')){
+     dual(detail,'p',['Geprüftes Beispiel; keine vollständige Paketfreigabe.','已核验示例；不代表整个主题包已审核。']);
+   }
+   const peers=(projection.stepGroup?[]:index.neighbors(n.id,opts)).filter(row=>permit(row.node)&&displayed(row.edge,n,row.node));
+   const crossLinks=peers.filter(row=>projection.byId.has(row.node.id)&&row.edges.some(e=>isCrossEdge(e)&&displayed(e,n,row.node)));
+   if(projection.themeFocus){
+     const own=owned(n.id), ownIds=new Set(own.map(s=>s.id)), seen=new Map();
+     for(const from of own)for(const row of index.neighbors(from.id,opts)){
+       if(ownIds.has(row.node.id)||row.node.kind!=='subtopic')continue;
+       for(const e of row.edges)if(e.kind===SHARED_CONTEXT&&displayed(e,from,row.node)){
+         seen.set(e.id,{from,to:row.node,edge:e});
+       }
+     }
+     if(seen.size){
+       note.hidden=false;
+       const disclosure=add(note,'details');
+       dual(disclosure,'summary',['Themenübergreifende Verbindungen ('+seen.size+')','跨主题联系（'+seen.size+'）']);
+       const ul=add(disclosure,'ul');
+       for(const {from,to,edge} of seen.values()){
+         const li=add(ul,'li');
+         dual(li,'small',title(from));
+         button(li,title(to),()=>focusNode(to.id),{'data-v4-neighbor':to.id,'data-v4-shared-edge':edge.id});
+         if(Array.isArray(edge.reason))dual(li,'small',edge.reason);
+       }
+     }
+   }else if(projection.local&&crossLinks.length){
+     note.hidden=false;dual(note,'h3',['Querverbindungen','关联练习']);
+     const ul=add(note,'ul');
+     for(const row of crossLinks){
+       const li=add(ul,'li');button(li,title(row.node),()=>focusNode(row.node.id),{'data-v4-neighbor':row.node.id});
+       const why=row.edges.find(e=>isCrossEdge(e)&&displayed(e,n,row.node)&&Array.isArray(e.reason));if(why)dual(li,'small',why.reason);
+     }
+   }
+   addEdgePicker();
+   if(!projection.local&&index.get('ret:v4-catalog'))button(detail,['Weitere Kursinhalte','更多课程内容'],()=>focusNode('ret:v4-catalog'));
+   list.hidden=!listOpen;listToggle.setAttribute('aria-expanded',String(listOpen));
+   dualText(listToggle,listOpen?['Astliste schließen','关闭分支列表']:['Ast als Liste','分支列表']);
+   if(listOpen){
+     list.replaceChildren();const h=dual(list,'h3',projection.activeGroup?['In dieser Gruppe','当前分组']:projection.packageView?['In diesem Unterthema','当前子主题']:['Knoten in dieser Ansicht','此视图中的节点']);h.tabIndex=-1;
+     const ul=add(list,'ul');
+     const all=projection.stepGroup?projection.stepGroup.rows.map(r=>r.node):projection.stepOverview?projection.available:projection.activeGroup?[...projection.available,projection.activeGroup]:
+       projection.packageView?[...projection.groups,...projection.packageView.matching]:projection.themeFocus||mode==='themes'&&level===3?projection.available:
+       projection.local?[n,...projection.groups,...peers.map(v=>v.node),...index.children(n.id,opts)]:projection.nodes;
+     const seen=new Set();for(const a of all){if(!permit(a)||seen.has(a.id))continue;seen.add(a.id);const li=add(ul,'li');
+       button(li,title(a),()=>focusNode(a.id,{keyboard:true,fromGraph:true}),{'data-v4-list-node':a.id});makeLink(li,a,['Öffnen','打开']);
+     }
+   }
+ }
+ function refreshSelectedProgress(){
+   const current=index?.get(focusId),progress=$('selected-progress');
+   if(progress&&current?.progressId){
+     const [,de,zh]=statusLabel[progressState(progressSnapshot(),current.progressId)];
+     dualText(progress,[de,zh]);
+   }
+ }
+ function update({reset=false,previous=null,panels=true}={}){
+   if(!allowed())return;
+   frame=observedFrame();setGeometry();setCamera(reset,previous);
+   if(panels)paintPanels();paint();
+ }
+ function stopFocusMotion(){
+   if(!focusMotion)return;
+   cancelAnimationFrame(focusMotion.raf);focusMotion=null;
+   delete graph.dataset.v4FocusTransition;
+ }
+ function beginFocusMotion(handoff){
+   if(!camera||!canAnimateThemeFocus(handoff,frame,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches))return false;
+   const {point,radius,returning=false,trackId=visualFocus()}=handoff;
+   const world=geometry.positions.get(trackId);
+   if(!world)return false;
+   const final={...camera}, initialFrame={...frame}, started=performance.now();
+   const lens=returning?activeGraphLens():null;
+   const pose=progress=>(returning?trackedBranchCameraAt:themeFocusCameraAt)({point,world,final,frame:initialFrame,progress,lens});
+   const motion={raf:0,progress:0,radius,trackId,returning};focusMotion=motion;
+   graph.dataset.v4FocusTransition='';camera=pose(0);
+   const tick=now=>{
+     if(focusMotion!==motion)return;
+     if(!allowed()){stopFocusMotion();return;}
+     const progress=Math.max(0,Math.min(1,(now-started)/220));
+     motion.progress=focusHandoffProgress(progress);camera=pose(progress);
+     if(progress>=1){stopFocusMotion();save();}
+     else motion.raf=requestAnimationFrame(tick);
+     paint();
+   };
+   motion.raf=requestAnimationFrame(tick);paint();return true;
+ }
+ function restore(s,{write=true}={}){
+   if(!allowed()||!index)return;
+   stopFocusMotion();
+   const wanted=s?.focus??s?.frame?.focus;
+   focusId=wanted&&permit(index.get(wanted))?wanted:rootFor();
+   const v=s?.frame?.focus===focusId?s.frame:null;
+   stepGroupKey=mode==='steps'&&focusId===rootFor()?stepGroups()?.byGroup.get(v?.stepGroupKey)?.id??null:null;
+   level=focusId===rootFor()?(stepGroupKey?2:1):v?.level??rank(index.get(focusId));
+   packageSubtopicId=contextualPackage(focusId,v?.packageSubtopicId)?.from.id??null;
+   packageThemeId=!packageSubtopicId&&packageChoices(focusId,v?.packageThemeId).length>1?v.packageThemeId:null;
+   const groups=v?.groupKey?packageGroups(focusId,contextualPackage(focusId,packageSubtopicId)):null;
+   groupKey=groups?.groups.find(g=>g.key===v.groupKey)?.key??null;
+   const staleGroup=Boolean(v?.groupKey&&!groupKey||v?.stepGroupKey&&!stepGroupKey);
+   wholeBranch=!staleGroup&&v?.wholeBranch===true;
+   stack=(s?.history??[]).filter(f=>f.mode===mode&&permit(index.get(f.focus))).slice(-24);
+   listOpen=Boolean(s?.list);group.value='';stepPickerGroup='';stepPreviewAnchor=null;stepHover=null;
+   stepPreviewKey=stepsOverview()&&stepGroups()?.byGroup.has(v?.stepPreview)?v.stepPreview:null;clearEdge();camera=null;
+   update({reset:true,previous:!staleGroup&&v?.focus===focusId?v:null});if(write)save();
+ }
+ function focusPaintedNode({reveal=false,listOrigin=false}={}){
+   const token=frameToken;
+   requestAnimationFrame(()=>{
+     if(!allowed()||token!==frameToken)return;
+     if(reveal)svg.scrollIntoView({block:'nearest',inline:'nearest'});
+     const target=listOrigin?(list.querySelector('h3')??listToggle):drawn.get(visualFocus())?.g??$('zoom-center');
+     target?.focus({preventScroll:true});
+   });
+ }
+ async function focusNode(id,{keyboard=false,prior=null,fromGraph=false,packageUnder=null,handoff=null,refreshPackage=false,reveal=false}={}){
+   if(!allowed())return;
+   stopFocusMotion();
+   const currentRoot=rootFor();
+   if(id===currentRoot){reset();if(reveal)focusPaintedNode({reveal});return;}
+   const last=prior??(camera&&focusId?capture():null);
+   const stepVirtual=projection?.stepOverview&&projection.stepGroups.byGroup.get(id);
+   if(stepVirtual&&permit(stepVirtual)){
+     nextFrame();
+     if(last?.mode===mode)stack=[...stack,last].slice(-24);
+     stepGroupKey=stepVirtual.id;level=2;wholeBranch=false;clearEdge();camera=null;
+     update({reset:true});save();beginFocusMotion(handoff);
+     if(keyboard||reveal)focusPaintedNode({reveal});
+     return true;
+   }
+   const virtual=projection?.groups.find(g=>g.id===id&&g.parentId===focusId&&permit(g));
+   if(virtual){
+     if(virtual.key===groupKey)return true;
+     nextFrame();
+     if(last?.mode===mode)stack=[...stack,last].slice(-24);
+     groupKey=virtual.key;wholeBranch=false;clearEdge();camera=null;
+     update({reset:true});save();beginFocusMotion(handoff);
+     if(keyboard||reveal)focusPaintedNode({reveal});
+     return true;
+   }
+   return withData(true,()=>{
+     const target=index.get(id);if(!permit(target))return;
+     const nextChoices=fromGraph&&projection?.nextIds.has(id)?packageChoices(id,last?.focus):[];
+     const nextSubtopic=contextualPackage(id,packageUnder??(fromGraph?last?.focus:null))?.from.id??
+       (nextChoices.length===1?nextChoices[0].from.id:null);
+     const nextTheme=!nextSubtopic&&nextChoices.length>1?last.focus:null;
+     const sameScope=packageSubtopicId===nextSubtopic&&packageThemeId===nextTheme;
+     if(mode==='themes'&&isPackageId(id)&&focusId===id&&!groupKey&&camera&&
+        geometry?.groupsReady===false&&groupIndex?.valid===true&&(sameScope||refreshPackage)){
+       // A deliberate return can hydrate a previously flat package. Keep the
+       // actual current camera and contextual scope; never redraw on fetch
+       // completion alone or add a history frame for a metadata refresh.
+       const same=capture();wholeBranch=false;update({previous:same});save();
+       if(keyboard||reveal)focusPaintedNode({reveal});
+       return;
+     }
+     if((focusId!==id||packageSubtopicId!==nextSubtopic||packageThemeId!==nextTheme||groupKey||stepGroupKey)&&last?.mode===mode)
+       stack=[...stack,last].slice(-24);
+     packageSubtopicId=nextSubtopic;packageThemeId=nextTheme;groupKey=null;stepGroupKey=null;wholeBranch=false;
+     focusId=id;level=rank(target);stepPickerGroup='';clearEdge();camera=null;
+     update({reset:true});save();beginFocusMotion(handoff);
+     if(keyboard||reveal)focusPaintedNode({reveal});
+   },{groups:mode==='themes'&&isPackageId(id)});
+ }
+ function activateNode(n,{keyboard=false,prior=null}={}){
+   if(!permit(n))return;
+   const url=isLeaf(n)?hrefFor(n):null;
+   if(!url)return focusNode(n.id,{keyboard,prior,fromGraph:true});
+   const ticket=frameToken+1;
+   return focusNode(n.id,{prior}).then(ok=>{
+     if(ok&&ticket===frameToken&&focusId===n.id&&allowed()&&hrefFor(index.get(n.id))===url)location.assign(url);
+   });
+ }
+ function back({trackFocus=false}={}){
+   if(!allowed()||!camera||!geometry)return;
+   const trackId=trackFocus?visualFocus():null,world=trackId&&geometry.positions.get(trackId);
+   const lens=world?activeGraphLens():null;
+   const point=world?toScreen(lens?lens.forward(world,camera.z):world,camera,frame):null;
+   stopFocusMotion();nextFrame();
+   const f=stack.pop();
+   if(f){
+     restore({frame:f,history:stack,list:listOpen});
+     if(point)beginFocusMotion({point,trackId,radius:8,returning:true});
+     return;
+   }
+   wholeBranch=false;camera=zoomCamera(camera,1/1.28,{x:frame.width/2,y:frame.height/2},frame,geometry.bounds,activeGraphLens());paint();save();
+ }
+ function zoomOut(){
+   if(!allowed()||!camera||!geometry)return;
+   // A semantic focus handoff can be transiently magnified. It isn't
+   // a learner-operated optical zoom and keeps its exact Back action.
+   if(focusMotion){back();return;}
+   const fit=initialFit().z;
+   if(camera.z>fit*1.000001){
+     zoom(Math.max(1/1.28,fit/camera.z),undefined,false);
+   }else back();
+ }
+ function reset(){
+   if(!allowed()||!index)return;
+   nextFrame();group.value='';cross.checked=false;sequence.checked=false;
+   restore({list:listOpen,history:[]});
+ }
+ async function switchMode(next){
+   if(!allowed()||next===mode||!modes.includes(next))return;
+   stopFocusMotion();
+   const current=focusId, target=saved[next];save();
+   await withData(Boolean((current&&current!==rootFor())||target?.frame?.level>1),()=>{
+     const root=rootFor(next);
+     const valid=id=>typeof id==='string'&&permit(index.get(id))&&
+       index.projection(next,id===root?opts:{...opts,focusId:id}).nodes.some(n=>n.id===id&&permit(n));
+     const nextState=resolveNetworkSwitch(current,target,valid,root);
+     mode=next;group.value='';restore(nextState);
+   },{groups:next==='themes'&&(isPackageId(current)||isPackageId(target?.frame?.focus))});
+ }
+ function zoom(factor,point={x:frame.width/2,y:frame.height/2},allowHit=true){
+   if(!allowed()||!camera||!geometry)return;
+   stopFocusMotion();
+   if(stepsOverview()){stepPreviewAnchor=point;stepPreviewKey=null;}
+   if(factor>1&&allowHit){
+     const hit=pinchHit(point);
+     if(hit&&hit!==visualFocus()){void focusNode(hit,{fromGraph:true});return;}
+   }
+   wholeBranch=false;camera=zoomCamera(camera,factor,point,frame,geometry.bounds,activeGraphLens());paint();save();
+ }
+ const hitAt=p=>hitNetworkTarget(drawn,p);
+ function pinchContext(point){
+   const hit=hitAt(point),labelled=Boolean(drawn.get(hit)?.label),local=projection?.local;
+   if(stepsOverview()&&hit&&isStepGroup(sceneNode(hit)))return {hit,mode,local,previewReady:previewReady(),labelled:false,lookAhead:true};
+   const thematicGhost=Boolean(mode==='themes'&&hit&&(projection?.nextIds.has(hit)||projection?.groupedEntries.has(hit)||
+     !local&&index.get(hit)?.kind==='subtopic'));
+   const lookAhead=thematicGhost||projection?.nextIds.has(hit)||Boolean(mode==='themes'&&local&&hit&&hit!==visualFocus()&&!labelled);
+   return {hit,mode,local,previewReady:previewReady(),labelled,lookAhead,thematicGhost};
+ }
+ function pinchHit(point){
+   const c=pinchContext(point);
+   // Keep the separate precision Ctrl+wheel shortcut on already named dots.
+   return c.lookAhead&&c.labelled&&c.previewReady?c.hit:pinchFocusCandidate(c);
+ }
+ function pt(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+ const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ svg.addEventListener('pointerdown',e=>{
+   if(!allowed()||!camera||e.button!==0||activePointers.size>=2)return;
+   stopFocusMotion();
+   const p=pt(e);activePointers.set(e.pointerId,p);
+   if(activePointers.size===1)gesture={start:p,original:capture(),hit:hitAt(p),edge:e.target.closest('[data-edge-id]')?.dataset.edgeId,moved:false,pinch:false};
+   else{
+     const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
+     Object.assign(gesture,{pinch:true,target:pinchContext(center),
+       branchFit:projection.local&&stack.length?initialFit().z:null,initial:distance,distance,center,ratio:1});
+   }
+   try{svg.setPointerCapture(e.pointerId);}catch{/* synthetic input or pointer ended */}
+ });
+ svg.addEventListener('pointermove',e=>{
+   if(!allowed()||!gesture||gesture.cancelled||!activePointers.has(e.pointerId)||!camera||!geometry)return;
+   const was=activePointers.get(e.pointerId),p=pt(e);activePointers.set(e.pointerId,p);
+   if(activePointers.size===2){
+     wholeBranch=false;
+     const [a,b]=activePointers.values(),center=mid(a,b),distance=Math.max(2,dist(a,b));
+     const lens=activeGraphLens(),factor=distance/gesture.distance;
+     if(stepsOverview()){stepPreviewAnchor=center;stepPreviewKey=null;}
+     const minZoom=gesture.branchFit?gesture.branchFit*PINCH_BACK_FLOOR:Infinity;
+     camera=changeCamera(camera,factor,gesture.center,center,frame,geometry.bounds,lens,minZoom);
+     Object.assign(gesture,{center,distance,ratio:distance/gesture.initial,moved:true});paint();
+   }else if(!gesture.pinch&&(gesture.moved||dist(p,gesture.start)>5)){
+     const origin=gesture.moved?was:gesture.start;gesture.moved=true;wholeBranch=false;
+     if(stepsOverview()){stepPreviewAnchor=null;stepPreviewKey=null;}
+     camera=panCamera(camera,{x:p.x-origin.x,y:p.y-origin.y},frame,cameraBounds(camera));paint();
+   }
+ });
+ function finish(e,cancel=false){
+   if(!activePointers.has(e.pointerId))return;
+   activePointers.delete(e.pointerId);
+   if(cancel&&gesture)gesture.cancelled=true;
+   if(activePointers.size)return;
+   const action=gesture;gesture=null;
+   if(!allowed()||!action)return;
+   if(action.cancelled){save();return;}
+   if(action.pinch){
+     const target=completedPinchTarget(action);
+     if(target&&target!==visualFocus()){
+       const world=action.target.thematicGhost||stepsOverview()?geometry.positions.get(target):null,lens=activeGraphLens();
+       const handoff=world?{point:toScreen(lens?lens.forward(world,camera.z):world,camera,frame),radius:3.5}:null;
+       void focusNode(target,{prior:action.original,fromGraph:true,handoff});
+     }else if(stack.length&&completedPinchBack(action,camera.z))back({trackFocus:true});else save();
+   }else if(!action.moved&&action.hit&&hitAt(pt(e))===action.hit){
+     const n=sceneNode(action.hit);
+     if(n&&(projection.nextIds.has(n.id)||projection.groupedEntries.has(n.id)))void focusNode(n.id,{prior:action.original,fromGraph:true});
+     else if(n&&(action.hit!==visualFocus()||isLeaf(n)))void activateNode(n,{prior:action.original});
+     else save();
+   }else if(!action.moved&&action.edge){
+     const edge=projection.edges.find(v=>v.id===action.edge)??projection.stepEvidence?.find(v=>v.id===action.edge);if(edge)showEdge(edge);
+   }else save();
+ }
+ // Delegate keyed marks; repainting never reattaches listeners.
+ svg.addEventListener('click',e=>{
+   if(!allowed()||e.detail!==0)return;
+   const id=e.target.closest('[data-network-node]')?.dataset.networkNode, n=id?sceneNode(id):null;
+   if(n&&drawn.has(id)){
+     if(projection.nextIds.has(id)||projection.groupedEntries.has(id))void focusNode(id,{keyboard:true,fromGraph:true});
+     else void activateNode(n,{keyboard:true});
+   }else{
+     const id=e.target.closest('[data-edge-id]')?.dataset.edgeId;
+     const edge=projection.edges.find(row=>row.id===id)??projection.stepEvidence?.find(row=>row.id===id);if(edge)showEdge(edge);
+   }
+ });
+ svg.addEventListener('keydown',e=>{
+   if(!allowed()||!['Enter',' '].includes(e.key))return;
+   const id=e.target.closest('[data-network-node]')?.dataset.networkNode, n=id?sceneNode(id):null;
+   if(!n||!drawn.has(id))return;
+   e.preventDefault();
+   if(e.key==='Enter'&&!projection.nextIds.has(id)&&!projection.groupedEntries.has(id))void activateNode(n,{keyboard:true});
+   else void focusNode(id,{keyboard:true,fromGraph:true});
+ });
+ graph.addEventListener('keydown',e=>{
+   // Do not steal Escape from search, filters, links, or another page section.
+   const listOrigin=list.contains(e.target);
+   if(!allowed()||e.key!=='Escape'||e.defaultPrevented||!listOrigin&&!svg.contains(e.target)||!camera||!geometry)return;
+   if(stack.length||camera.z>initialFit().z*1.000001||loadStatus.firstChild){
+     e.preventDefault();back();focusPaintedNode({listOrigin});
+   }else if(listOrigin&&listOpen){
+     e.preventDefault();listOpen=false;paintPanels();listToggle.focus({preventScroll:true});save();
+   }
+ });
+ svg.addEventListener('pointerover',e=>{
+   if(!stepsOverview()||e.pointerType==='touch')return;
+   const next=e.target.closest('[data-step-group-node]')?.dataset.stepGroupNode??null;
+   if(next!==stepHover){stepHover=next;paint();}
+ });
+ svg.addEventListener('focusin',e=>{
+   if(!stepsOverview())return;
+   const next=e.target.closest('[data-step-group-node]')?.dataset.stepGroupNode??null;
+   if(next!==stepHover){stepHover=next;paint();}
+ });
+ svg.addEventListener('pointerleave',()=>{if(stepHover){stepHover=null;paint();}});
+ svg.addEventListener('pointerup',e=>finish(e));
+ for(const t of ['pointercancel','lostpointercapture'])svg.addEventListener(t,e=>finish(e,true));
+ svg.addEventListener('wheel',e=>{if(!allowed()||!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY<0?1.18:1/1.18,pt(e));},{passive:false});
+ $('zoom-in').addEventListener('click',()=>zoom(1.28,undefined,false));$('zoom-out').addEventListener('click',zoomOut);
+ $('zoom-center').addEventListener('click',()=>{
+   if(!allowed()||!geometry||!camera)return;
+   stopFocusMotion();
+   const point=geometry.positions.get(visualFocus());if(point){wholeBranch=false;camera=focusCamera(point,camera,frame,cameraBounds(camera));paint();save();}
+ });
+ $('zoom-reset').addEventListener('click',reset);
+ listToggle.addEventListener('click',()=>{if(allowed()&&projection){listOpen=!listOpen;paintPanels();if(listOpen)list.querySelector('h3')?.focus();save();}});
+ group.addEventListener('change',()=>{if(allowed()&&index){
+   if(group.value.startsWith('stage:')){stepPickerGroup=group.value;buildOptions();}
+   else if(group.value)void focusNode(group.value);else reset();
+ }});
+ picker.addEventListener('change',()=>{if(allowed()&&picker.value)void focusNode(picker.value,{keyboard:true,fromGraph:true});});
+ cross.addEventListener('change',()=>{if(allowed()){
+   if(cross.checked&&hotEdge&&!isCrossEdge(hotEdge)){const focused=edgeNote.contains(document.activeElement);clearEdge();if(focused)cross.focus({preventScroll:true});}
+   const section=detail.querySelector('[data-v4-edge-picker]');if(section)fillEdgePicker(section);paint();
+ }});
+ sequence.addEventListener('change',()=>{if(allowed())paint();});
+ document.addEventListener('lernnetz:focus-target',event=>{
+   if(!allowed()||typeof event.detail!=='string'||!canOpenNetworkTarget(event.detail))return;
+   const key=event.detail;
+   void withData(true,()=>{
+     const [set,entry,...rest]=key.split('/');const id=index.get(key)?.id??(!rest.length&&entry?index.get(JSON.stringify([set,entry]))?.id:null);
+     if(id)void focusNode(id,{keyboard:true,reveal:true});
+   });
+ });
+ async function search({pageFrom=null}={}){
+   if(!allowed())return;
+   const token=++searchToken,q=query.value.trim();results.replaceChildren();searchStatus.replaceChildren();
+   if(!q)return;
+   dual(searchStatus,'span',['Suche läuft …','正在搜索…']);
+   try{
+     if(!await requireData(true)||token!==searchToken||!allowed())return;
+     const rows=index.search(q,{...opts,limit:queryLimit+1}).filter(permit);
+     searchStatus.replaceChildren();dual(searchStatus,'span',rows.length?['Treffer','搜索结果']:['Keine Treffer','未找到结果']);
+     for(const n of rows.slice(0,queryLimit)){
+       const li=add(results,'li');button(li,title(n),()=>focusNode(n.id,{keyboard:true,refreshPackage:true,reveal:true}),{'data-v4-search-id':n.id});
+       makeLink(li,n,['Öffnen','打开']);
+     }
+     let more=null;
+     if(rows.length>queryLimit)more=button(add(results,'li'),['Weitere Treffer','更多结果'],()=>{const from=queryLimit;queryLimit+=40;return search({pageFrom:from});});
+     if(pageFrom!==null&&document.activeElement===document.body){
+       (results.querySelectorAll('[data-v4-search-id]')[pageFrom]??more??results.querySelector('[data-v4-search-id]'))?.focus();
+     }
+   }catch{
+     if(token!==searchToken||!allowed())return;
+     searchStatus.replaceChildren();dual(searchStatus,'span',['Suche vorübergehend nicht verfügbar.','搜索暂不可用。']);
+     const retry=button(add(results,'li'),['Erneut suchen','重新搜索'],search);
+     if(pageFrom!==null&&document.activeElement===document.body)retry.focus();
+   }
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();if(allowed())void search();});
+ query.addEventListener('input',e=>{if(!e.isComposing){queryLimit=40;void search();}});
+ query.addEventListener('compositionend',()=>{queryLimit=40;void search();});
+ const directory=$('verb-map-shortcuts'), verbRows=directory.querySelector('.verb-map-groups'), verbStatus=directory.querySelector('.verb-map-status');
+ let verbsLoading=false,verbsReady=false;
+ async function populateVerbDirectory(){
+   if(!allowed()||!directory.open||verbsLoading||verbsReady)return;
+   verbsLoading=true;verbRows.replaceChildren();verbStatus.replaceChildren();dual(verbStatus,'span',['Verben laden …','正在加载动词…']);
+   try{
+     if(!await requireData(true)||!allowed())return;
+     const data=await loadVerbIndex();if(!allowed()||!directory.open)return;
+     const groups=new Map(data.groups.map(g=>[g.id,{title:[g.de,g.zh],nodes:[]}]));
+     groups.set('weitere',{title:['Weitere Verben','更多动词'],nodes:[]});
+     for(const item of data.items){
+       const n=item.kind==='verb'?index.get(item.id):null;
+       if(permit(n))(groups.get(item.group)??groups.get('weitere')).nodes.push(n);
+     }
+     let total=0;
+     for(const {title:copy,nodes} of groups.values()){
+       if(!nodes.length)continue;total+=nodes.length;
+       const d=add(add(verbRows,'li'),'details'), ul=add(d,'ul');
+       const summary=dual(d,'summary',copy);d.prepend(summary);add(summary,'small',' '+nodes.length);
+       for(const n of nodes){const li=add(ul,'li');button(li,title(n),()=>focusNode(n.id,{keyboard:true,reveal:true}),{'data-v4-directory-verb':n.id});makeLink(li,n,['Verb öffnen','打开动词']);}
+     }
+     verbsReady=true;verbStatus.replaceChildren();dual(verbStatus,'span',[total+' Verben im Lernnetz','网络中有 '+total+' 个动词']);
+   }catch{
+     if(allowed()){verbStatus.replaceChildren();dual(verbStatus,'span',['Verben konnten nicht geladen werden.','无法加载动词。']);button(add(verbRows,'li'),['Erneut laden','重新加载'],populateVerbDirectory);}
+   }finally{verbsLoading=false;}
+ }
+ directory.addEventListener('toggle',()=>void populateVerbDirectory());
+ const progress=createLearningProgress(),legacyNetwork=createNetwork();
+ const refreshAdvice=mountGuidance({network:legacyNetwork,add,bilingual:dual,progress,selected:()=>focusId,
+   loadCourseRows:()=>allowed()?readJSON('inhalte/lernen/lernnetz-suche.json',{recover:false}).then(rows=>allowed()?rows.filter(permit):null).catch(()=>null):Promise.resolve(null)});
+ mountCourseCatalog({network:legacyNetwork,add,bilingual:dual});
+ document.querySelector('.explore-link')?.addEventListener('click',e=>{if(allowed()){$('explore-title').focus();}else e.preventDefault();});
+ globalThis.addEventListener('storage',e=>{
+   if(allowed()&&isLearningProgressKey(e.key)){progress.observeLegacyChange(e);refreshAdvice();refreshSelectedProgress();paint();}
+ });
+ globalThis.addEventListener('pageshow',()=>{if(allowed()){refreshAdvice();refreshSelectedProgress();paint();}});
+ const protect=e=>{if(!allowed()){e.preventDefault();e.stopImmediatePropagation();}};
+ const shell=graph.closest('[data-exam-content]');
+ for(const event of ['click','submit','keydown','toggle'])shell?.addEventListener(event,protect,true);
+ watchExamState(()=>{
+   if(allowed())return;
+   stopFocusMotion();
+   ++frameToken;++searchToken;loadAbort.abort();activePointers.clear();gesture=null;
+   branchTools.hidden=true;trail.hidden=true;trail.replaceChildren();svg.replaceChildren();svgLayers=null;stepLegend.hidden=true;detail.replaceChildren();quick.replaceChildren();results.replaceChildren();note.replaceChildren();edgeNote.replaceChildren();list.replaceChildren();loadStatus.replaceChildren();
+ });
+ document.fonts?.ready.then(()=>{
+   textWidths.clear();if(!allowed()||!geometry||!camera)return;
+   const last=capture();geometry=null;update({previous:last});save();
+ });
+ if(typeof ResizeObserver==='function')new ResizeObserver(()=>{
+   if(!allowed()||!camera||!geometry)return;
+   const now=observedFrame();if(now.width===frame.width&&now.height===frame.height)return;
+   stopFocusMotion();
+   const last=capture();update({previous:last});save();
+ }).observe(svg);
+ const prior=saved[mode];
+ const legacyFocus=Object.keys(saved).length===0
+   ?readGraphContext(new Map(legacyNetwork.nodes.map(n=>[n.id,n])))?.selected:null;
+ const wanted=prior?.frame?.focus??legacyFocus;
+ const willRestore=Boolean(wanted&&wanted!=='a1-root');
+ const initial=()=>withData(false,()=>{
+   restore(willRestore?{list:prior?.list}:prior,{write:!willRestore});
+   if(willRestore)void withData(true,()=>restore(prior??{focus:legacyFocus}),{groups:mode==='themes'&&isPackageId(wanted)});
+ },{retry:initial});
+ await initial();
+}

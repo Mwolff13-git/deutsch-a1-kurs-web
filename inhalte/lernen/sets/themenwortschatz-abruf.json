@@ -224,7 +224,9 @@
       "zh": "请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。",
       "answers": [
         "der Job",
-        "die Arbeit"
+        "die Arbeit",
+        "die Stelle",
+        "die Arbeitsstelle"
       ],
       "solution": "der Job",
       "sourceType": "a1-thematic-word-recall",
@@ -235,15 +237,16 @@
     {
       "id": "orig-9c6aa9a233f93a4736a0-abruf",
       "type": "text",
-      "prompt": "Schreibe den deutschen Ausdruck. · 打开",
-      "zh": "请写出对应的德语表达。",
+      "prompt": "Schreibe das deutsche Verb für die Handlung an einer Tür oder einem Fenster. · 打开（门或窗）",
+      "zh": "请写出表示打开门或窗的德语动词。",
       "answers": [
         "öffnen",
-        "oeffnen"
+        "oeffnen",
+        "aufmachen"
       ],
       "solution": "öffnen",
       "sourceType": "a1-thematic-word-recall",
-      "passageZh": "打开",
+      "passageZh": "打开（门或窗）",
       "sourceId": "orig-9c6aa9a233f93a4736a0-abruf",
       "skill": "write"
     },

@@ -1,3 +1,4 @@
+import {markNetworkDeparture} from './network-return-route.js';
 import {idOK,validateCatalogue,validateSet} from './model.js';
 import {readJSON} from './assets.js';
 import {catalogGroups,collectCourseGroups,entryKey,directEntryHref} from './skill-network-catalog-model.js?v=netz14';
@@ -80,7 +81,11 @@ export function mountCourseCatalog({network,add,bilingual}){
          for(const {entry,index} of visible){
            const row=add(entries,'li');row.value=index+1;
            const item=bilingual(row,'a',[entry.prompt,entryChineseTitle(entry,'第 '+(index+1)+' 项')]);
-           item.href=directEntryHref(set,entry);item.dataset.courseEntry=entryKey(set.id,entry.id);
+           const source=directEntryHref(set,entry);
+           const scoped=()=>markNetworkDeparture(source,location.href,new URL(location.href).searchParams.get('netz-v4'));
+           item.href=scoped();item.dataset.courseEntry=entryKey(set.id,entry.id);
+           // The shared A/B switch may update history without recreating the catalog.
+           for(const event of ['click','auxclick','contextmenu'])item.addEventListener(event,()=>{item.href=scoped();});
          }
        };
        if(topic){

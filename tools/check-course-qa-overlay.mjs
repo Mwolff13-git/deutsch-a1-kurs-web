@@ -20,6 +20,10 @@ export const PRIOR_OVERLAY_SHA256='0de35c223df2d858b35d6ef7307d83779e0cdc2d9c3ec
 export const EDITORIAL_REST_SCHEMA='course-qa-reviewed-overlay/v3';
 export const EDITORIAL_REST_BASE='6804e2a6a30269c7b501427fda21d37be6d3c6fc';
 export const PRIOR_EDITORIAL_SHA256='79a91867c454df915401fa41316f229ba8886e766fdf4fe190df1642ed245942';
+export const REPAIR_SCHEMA='course-qa-reviewed-overlay/v4';
+export const REPAIR_BASE='0e22010deac850369183fb2f5913849a68aa5d6c';
+export const PRIOR_REST_SHA256='3d07535704dc68cf20d3c2a2e2b4e013a38aaa5cd40c4ee5d2cb681a01228c8e';
+const priorRestPath='tools/inventories/course-qa-overlay-v3.json';
 const priorOverlayPath='tools/inventories/course-qa-overlay-v1.json';
 const priorEditorialPath='tools/inventories/course-qa-overlay-v2.json';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -104,6 +108,321 @@ function editorialRestEligibleIssues(id,before,after,change){
  if(legacy.includes('C08'))return ['C08'];
  return [];
 }
+
+// V4 is a separate exact content repair gate. Only these authored ordinary
+// field variants and two exact active-recall corrections are eligible.
+// No scoring normalizer, formal exam bytes or earlier approval is changed.
+const repairForms=Object.freeze({
+ "a1-m01-l03/m01-l03-review-write-2/2": {
+  "label": "Straße und Hausnummer",
+  "old": [
+   "Parkstraße 8"
+  ],
+  "add": [
+   "Parkstr. 8",
+   "Parkstrasse 8"
+  ],
+  "qa": "P2-03-ADDRESS"
+ },
+ "a1-m02-l04/m02-l04-review-write-1/1": {
+  "label": "Datum (TT.MM.)",
+  "old": [
+   "03.07.",
+   "3. Juli"
+  ],
+  "add": [
+   "03.07",
+   "03.7.",
+   "03.7",
+   "3.07.",
+   "3.07",
+   "3.7.",
+   "3.7",
+   "03. Juli"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m02-l04/m02-l04-review-write-1/2": {
+  "label": "Uhrzeit (24 Stunden)",
+  "old": [
+   "15:00",
+   "15 Uhr"
+  ],
+  "add": [
+   "15:00 Uhr",
+   "15.00",
+   "15.00 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m02-l04/m02-l04-review-write-2/1": {
+  "label": "Datum (TT.MM.)",
+  "old": [
+   "21.05."
+  ],
+  "add": [
+   "21.05",
+   "21.5.",
+   "21.5",
+   "21. Mai"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m02-l04/m02-l04-review-write-2/2": {
+  "label": "Uhrzeit (24 Stunden)",
+  "old": [
+   "09:30",
+   "9:30",
+   "09:30 Uhr",
+   "9:30 Uhr"
+  ],
+  "add": [
+   "09.30",
+   "09.30 Uhr",
+   "9.30",
+   "9.30 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m02-l04/m02-l04-write/1": {
+  "label": "Datum (TT.MM.)",
+  "old": [
+   "14.06.",
+   "14.06",
+   "14. Juni"
+  ],
+  "add": [
+   "14.6.",
+   "14.6"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m02-l04/m02-l04-write/2": {
+  "label": "Uhrzeit (24 Stunden)",
+  "old": [
+   "18:30",
+   "18.30",
+   "18:30 Uhr"
+  ],
+  "add": [
+   "18.30 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m05-l02/m05-l02-review-write-1/2": {
+  "label": "Uhrzeit",
+  "old": [
+   "09:00 Uhr",
+   "9 Uhr",
+   "09:00",
+   "9:00",
+   "9:00 Uhr"
+  ],
+  "add": [
+   "09.00",
+   "09.00 Uhr",
+   "09 Uhr",
+   "9.00",
+   "9.00 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m05-l02/m05-l02-review-write-2/2": {
+  "label": "Uhrzeit",
+  "old": [
+   "08:00",
+   "8 Uhr",
+   "08:00 Uhr",
+   "8:00",
+   "8:00 Uhr"
+  ],
+  "add": [
+   "08.00",
+   "08.00 Uhr",
+   "08 Uhr",
+   "8.00",
+   "8.00 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m05-l02/m05-l02-write/2": {
+  "label": "Uhrzeit",
+  "old": [
+   "10 Uhr",
+   "10:00",
+   "10",
+   "zehn Uhr"
+  ],
+  "add": [
+   "10:00 Uhr",
+   "10.00",
+   "10.00 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m06-l04/m06-l04-review-write-1/3": {
+  "label": "Uhrzeit",
+  "old": [
+   "15:00"
+  ],
+  "add": [
+   "15:00 Uhr",
+   "15.00",
+   "15.00 Uhr",
+   "15 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m06-l04/m06-l04-review-write-2/3": {
+  "label": "Uhrzeit",
+  "old": [
+   "10:30"
+  ],
+  "add": [
+   "10:30 Uhr",
+   "10.30",
+   "10.30 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m06-l04/m06-l04-write/3": {
+  "label": "Uhrzeit",
+  "old": [
+   "16 Uhr",
+   "16:00",
+   "16"
+  ],
+  "add": [
+   "16:00 Uhr",
+   "16.00",
+   "16.00 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m07-l01/m07-l01-review-write-1/1": {
+  "label": "Straße und Hausnummer",
+  "old": [
+   "Marktstraße 6"
+  ],
+  "add": [
+   "Marktstr. 6",
+   "Marktstrasse 6"
+  ],
+  "qa": "P2-03-ADDRESS"
+ },
+ "a1-m10-l01/m10-l01-review-write-2/1": {
+  "label": "Straße und Hausnummer",
+  "old": [
+   "Ringstraße 8"
+  ],
+  "add": [
+   "Ringstr. 8",
+   "Ringstrasse 8"
+  ],
+  "qa": "P2-03-ADDRESS"
+ },
+ "a1-m11-l03/m11-l03-review-write-1/3": {
+  "label": "Uhrzeit",
+  "old": [
+   "18:30"
+  ],
+  "add": [
+   "18:30 Uhr",
+   "18.30",
+   "18.30 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m11-l03/m11-l03-review-write-2/3": {
+  "label": "Uhrzeit",
+  "old": [
+   "20:00",
+   "20 Uhr",
+   "20:00 Uhr"
+  ],
+  "add": [
+   "20.00",
+   "20.00 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m11-l03/m11-l03-write/3": {
+  "label": "Uhrzeit",
+  "old": [
+   "17 Uhr",
+   "17:00",
+   "17.00",
+   "17"
+  ],
+  "add": [
+   "17:00 Uhr",
+   "17.00 Uhr"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m12-l03/m12-l03-review-write-1/2": {
+  "label": "Geburtsdatum",
+  "old": [
+   "12.05.2001",
+   "12. Mai 2001"
+  ],
+  "add": [
+   "12.5.2001"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m12-l03/m12-l03-review-write-2/2": {
+  "label": "Geburtsdatum",
+  "old": [
+   "18.01.1998",
+   "18. Januar 1998"
+  ],
+  "add": [
+   "18.1.1998"
+  ],
+  "qa": "P2-03"
+ },
+ "a1-m12-l03/m12-l03-write/2": {
+  "label": "Geburtsdatum",
+  "old": [
+   "07.04.1999",
+   "7.4.1999",
+   "7. April 1999",
+   "07. April 1999"
+  ],
+  "add": [
+   "07.4.1999",
+   "7.04.1999"
+  ],
+  "qa": "P2-03"
+ }
+});
+const repairRecall=Object.freeze({
+ 'themenwortschatz-abruf/orig-9c6aa9a233f93a4736a0-abruf':{
+  qa:'P1-RECALL-OPEN',old:['öffnen','oeffnen'],add:['aufmachen'],
+  context:{prompt:'Schreibe das deutsche Verb für die Handlung an einer Tür oder einem Fenster. · 打开（门或窗）',zh:'请写出表示打开门或窗的德语动词。',passageZh:'打开（门或窗）'}
+ },
+ 'themenwortschatz-abruf/orig-5a9da191db07ef4a7e5f-abruf':{
+  qa:'P1-RECALL-JOB',old:['der Job','die Arbeit'],add:['die Stelle','die Arbeitsstelle'],context:{}
+ }
+});
+function repairEligibleIssues(id,before,after,change){
+ const p=change.pointer.slice(1).split('/').map(unescapePointer);
+ const [k,i,field,j]=p;
+ if(before.type==='self'&&k==='fields'&&p.length===4&&field==='answers'&&change.change==='add'){
+  const row=repairForms[id+'/'+i],old=before.fields?.[Number(i)],next=after.fields?.[Number(i)];
+  if(row&&old?.label===row.label&&same(old.answers,row.old)&&same(next?.answers,[...row.old,...row.add])&&Number(j)>=row.old.length&&Number(j)<row.old.length+row.add.length)return [row.qa];
+ }
+ const row=repairRecall[id];
+ if(!row||before.type!=='text'||!same(before.answers,row.old)||!same(after.answers,[...row.old,...row.add]))return [];
+ if(!Object.entries(row.context).every(([key,value])=>after[key]===value))return [];
+ if(k==='answers'&&p.length===2&&change.change==='add'&&Number(i)>=row.old.length&&Number(i)<row.old.length+row.add.length)return [row.qa];
+ if(p.length===1&&change.change==='replace'&&Object.hasOwn(row.context,k)&&after[k]===row.context[k])return [row.qa];
+ return [];
+}
+export function describeRepairDelta(path,oldBytes,newBytes){
+ return describeDeltaWithEligibility(path,oldBytes,newBytes,repairEligibleIssues);
+}
 export function describeSetDelta(path,oldBytes,newBytes){
  return describeDeltaWithEligibility(path,oldBytes,newBytes,eligibleIssues);
 }
@@ -166,6 +485,7 @@ function corpusAtCommit(source,commit){
 export function historicalCorpus(source){return corpusAtCommit(source,HISTORICAL_SOURCE);}
 export function editorialBaseCorpus(source){return corpusAtCommit(source,EDITORIAL_BASE);}
 export function editorialRestBaseCorpus(source){return corpusAtCommit(source,EDITORIAL_REST_BASE);}
+export function repairBaseCorpus(source){return corpusAtCommit(source,REPAIR_BASE);}
 
 function assertCandidatePins(site,paths){
  assert.equal(sha(readFileSync(join(site,cataloguePath))),historicalCatalogueSha,'canonical catalogue changed');
@@ -221,7 +541,7 @@ function checkedEditorialCandidate({site=root,source=process.env.COURSE_QA_HISTO
 }
 export function proposeEditorialOverlay(options){return checkedEditorialCandidate(options).draft;}
 
-function checkedEditorialRestCandidate({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root}={}){
+function checkedEditorialRestCandidate({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root}={},pinnedCandidate=null){
  site=resolve(site);source=resolve(source);
  const original=historicalCorpus(source),v1Base=editorialBaseCorpus(source),base=editorialRestBaseCorpus(source);
  const paths=sorted(original.sets.keys());
@@ -243,12 +563,44 @@ function checkedEditorialRestCandidate({site=root,source=process.env.COURSE_QA_H
  const earlier=deltasFromCorpus(v1Base,path=>base.sets.get(path),describeEditorialDelta);
  verifyApprovedManifest(JSON.parse(retainedV2),{schema:EDITORIAL_SCHEMA,status:'draft',historicalSource:HISTORICAL_SOURCE,
   baseSource:EDITORIAL_BASE,priorOverlaySha256:PRIOR_OVERLAY_SHA256,totals:earlier.totals,review:null,sets:earlier.sets});
- const {totals,sets}=deltasFromCorpus(base,path=>readFileSync(join(site,path)),describeEditorialRestDelta);
+ const {totals,sets}=deltasFromCorpus(base,pinnedCandidate?path=>pinnedCandidate.sets.get(path):path=>readFileSync(join(site,path)),describeEditorialRestDelta);
  const draft={schema:EDITORIAL_REST_SCHEMA,status:'draft',historicalSource:HISTORICAL_SOURCE,baseSource:EDITORIAL_REST_BASE,
   priorOverlaySha256:PRIOR_EDITORIAL_SHA256,priorV1OverlaySha256:PRIOR_OVERLAY_SHA256,totals,review:null,sets};
  return {draft,original,base};
 }
 export function proposeEditorialRestOverlay(options){return checkedEditorialRestCandidate(options).draft;}
+
+function checkedRepairCandidate({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root}={}){
+ site=resolve(site);source=resolve(source);
+ const base=repairBaseCorpus(source);
+ const {draft:priorDraft,original}=checkedEditorialRestCandidate({site,source},base);
+ assert.deepEqual(sorted(base.sets.keys()),sorted(original.sets.keys()),'V4 base corpus roster changed');
+ const retainedV3=readFileSync(join(site,priorRestPath));
+ for(const [file,pin]of [[priorOverlayPath,PRIOR_OVERLAY_SHA256],[priorEditorialPath,PRIOR_EDITORIAL_SHA256],[priorRestPath,PRIOR_REST_SHA256]])
+  for(const raw of [git(source,['show',REPAIR_BASE+':'+file]),readFileSync(join(site,file))])
+   assert.equal(sha(raw),pin,'V4 base prior approval hash mismatch: '+file);
+ for(const [file,digest]of Object.entries(graphPins))
+  assert.equal(sha(git(source,['show',REPAIR_BASE+':inhalte/lernen/network-v4/'+file])),digest,'V4 base graph pin changed');
+ verifyApprovedManifest(JSON.parse(retainedV3),priorDraft);
+ const {totals,sets}=deltasFromCorpus(base,path=>readFileSync(join(site,path)),describeRepairDelta);
+ // A release proposal is complete, not an arbitrary subset of this round.
+ const seen=new Set(sets.flatMap(set=>set.entries.flatMap(entry=>entry.changes.map(change=>entry.entryId+change.pointer))));
+ const expected=new Set();
+ for(const [id,row] of Object.entries(repairForms)){
+  const split=id.lastIndexOf('/'),canonical=id.slice(0,split),field=id.slice(split+1);
+  row.add.forEach((_,i)=>expected.add(canonical+'/fields/'+field+'/answers/'+(row.old.length+i)));
+ }
+ for(const [id,row] of Object.entries(repairRecall)){
+  row.add.forEach((_,i)=>expected.add(id+'/answers/'+(row.old.length+i)));
+  Object.keys(row.context).forEach(key=>expected.add(id+'/'+key));
+ }
+ assert.deepEqual(sorted(seen),sorted(expected),'incomplete or extra V4 repair pointers');
+ const draft={schema:REPAIR_SCHEMA,status:'draft',historicalSource:HISTORICAL_SOURCE,baseSource:REPAIR_BASE,
+  priorRestOverlaySha256:PRIOR_REST_SHA256,priorV2OverlaySha256:PRIOR_EDITORIAL_SHA256,priorV1OverlaySha256:PRIOR_OVERLAY_SHA256,totals,review:null,sets};
+ return {draft,original,base};
+}
+export function proposeRepairOverlay(options){return checkedRepairCandidate(options).draft;}
+
 
 // Fill only the draft's issue labels from the lane's exact evidence map.
 // This verifies mapping integrity, not linguistic correctness or approval.
@@ -285,6 +637,16 @@ export function verifyCourseQaOverlay({site=root,source=process.env.COURSE_QA_HI
  assert.match(manifestSha256??'',/^[0-9a-f]{64}$/,'independent exact manifest SHA256 pin required');
  const raw=readFileSync(resolve(manifestPath));assert.equal(sha(raw),manifestSha256,'reviewed manifest hash mismatch');
  const approved=JSON.parse(raw);
+ if(approved.schema===REPAIR_SCHEMA){
+  const {draft,original,base}=checkedRepairCandidate({site,source});
+  const repairs=verifyApprovedManifest(approved,draft);
+  const changed=new Map();
+  for(const [path,before]of original.sets){
+   const oldSha256=sha(before),newSha256=repairs.get(path)?.newSha256??sha(base.sets.get(path));
+   if(oldSha256!==newSha256)changed.set(path,{oldSha256,newSha256});
+  }
+  return makeGate(draft.totals,changed);
+ }
  if(approved.schema===EDITORIAL_REST_SCHEMA){
   const {draft,original,base}=checkedEditorialRestCandidate({site,source});
   const restDigests=verifyApprovedManifest(approved,draft);
@@ -346,8 +708,8 @@ function cli(args){
  assert.notEqual(args.includes('--propose'),args.includes('--verify'),'choose --propose or --verify');
  if(args.includes('--propose')){
   const out=value('--output');assert.ok(out,'--propose requires --output');
-  assert.ok(!(args.includes('--editorial')&&args.includes('--editorial-rest')),'choose one editorial round');
-  const draft=args.includes('--editorial-rest')?proposeEditorialRestOverlay({site,source}):args.includes('--editorial')?proposeEditorialOverlay({site,source}):proposeCourseQaOverlay({site,source});
+  assert.ok(['--editorial','--editorial-rest','--repair'].filter(flag=>args.includes(flag)).length<=1,'choose one editorial round');
+  const draft=args.includes('--repair')?proposeRepairOverlay({site,source}):args.includes('--editorial-rest')?proposeEditorialRestOverlay({site,source}):args.includes('--editorial')?proposeEditorialOverlay({site,source}):proposeCourseQaOverlay({site,source});
   const map=value('--map');if(map)mapDraftQaIssues(draft,JSON.parse(readFileSync(resolve(map),'utf8')),site);
   writeFileSync(resolve(out),JSON.stringify(draft,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify({status:'draft; review still required',sets:draft.sets.length,output:out}));

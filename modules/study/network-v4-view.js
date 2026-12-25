@@ -1,7 +1,7 @@
 import {numberGroups} from './course-number-groups.js';
 import {createV4Index,BONN_ENTRY,BONN_STEP} from './network-v4-data.js';
 import {buildStepGroups,layoutStepGroups,isStepGroup,STEP_LANES,stepCountLabel} from './network-step-groups.js';
-import {cleanStepField,stepFieldAvailable,hitStepBand,layoutStepField,evolveStepField,panStepField,inStepClip,stepBoxInClip,stepGroupCaptionDock,canGrowStepField,evolveStepFamily} from './network-step-field.js';
+import {cleanStepField,stepFieldAvailable,hitStepBand,layoutStepField,evolveStepField,panStepField,inStepClip,stepBoxInClip,stepGroupCaptionDock,canGrowStepField,evolveStepFamily,stepFieldPanDirections} from './network-step-field.js';
 import {stepTrackIcons,trackCaptionChoice,trackStateCopy,trackTaskState,trackGroupSummary,trackRelationState,trackDirection} from './network-step-tracks.js';
 import {familyTargetGrid} from './network-step-family-layout.js';
 import {layoutV5Graph} from './network-v5-layout.js';
@@ -222,7 +222,7 @@ export async function mountNetworkV4(scope){
    const previous=dual(add(mapInfo,'p'),'a',['Gleiche Karte ohne Pilotgruppierung','关闭试学分组，查看同一地图']);
    previous.href=compare.href;previous.dataset.pilotCompare='';
  }
- dual(mapInfo,'p',fullPreview?['Private Vollansicht','私人完整预览']:pilot?['Pilotansicht','试用视图']:['Gesamtes Lernnetz','完整学习网络'],'v4-preview-scope');
+ dual(mapInfo,'p',pilot&&!fullPreview?['Pilotansicht','试用视图']:['Gesamtes Lernnetz','完整学习网络'],'v4-preview-scope');
  if(fullPreview&&!fullData)dual(mapInfo,'p',['Erweiterte Metadaten nicht verfügbar; Originalinhalte bleiben erreichbar.','扩展资料暂不可用，仍可访问原有学习内容。']);
  const loadStatus=add(toolbar,'div');loadStatus.dataset.v4Load='';loadStatus.setAttribute('role','status');
  if(fullPreview&&!fullData){
@@ -748,15 +748,28 @@ export async function mountNetworkV4(scope){
      cursor=item.el.nextElementSibling;
    }
  }
- function paintBranchTools(allDots){
+ function paintBranchTools(allDots,field){
    const adaptive=Boolean(geometry.density?.adaptive);
-   branchTools.hidden=!projection.local;
+   branchTools.hidden=!projection.local&&!field;
    graph.dataset.v5Adaptive=String(adaptive);
    graph.dataset.v5SceneNodes=String(projection.nodes.length-projection.groups.length);
    graph.dataset.v5SceneGroups=String(projection.groups.length);
    graph.dataset.v4DirectCount=String(projection.stepGroup?.members.length??projection.available.length-1);
    graph.dataset.v5SceneEdges=String(projection.edges.length);
+   if(field){
+     dualText(branchFit,['Feldanfang','区域起点']);
+     branchFit.setAttribute('aria-pressed',String(stepField.panY===0&&stepField.panX===.5));
+     const outside=[...field.positions].filter(([id,p])=>!inStepClip(p,field.clip,field.groupIds.includes(id)?16:field.familyIds.includes(id)?12:9)).length;
+     dualText(branchHint,outside?[outside+' Knoten außerhalb des Kastens; mit Pfeilen verschieben.',''+outside+' 个节点在框外，用方向键移动。']:['Kasteninhalt vollständig sichtbar.','框内内容完整可见。']);
+     const directions=stepFieldPanDirections(stepField,field);
+     for(const [key,b] of Object.entries(panButtons)){
+       if(!directions[key]&&document.activeElement===b)branchFit.focus({preventScroll:true});
+       b.hidden=!directions[key];
+     }
+     return;
+   }
    if(!projection.local)return;
+   dualText(branchFit,interaction.compare?['Ast einpassen','适配整个分支']:['Ast komplett','整个分支']);
    branchFit.setAttribute('aria-pressed',String(wholeBranch));
    const misses=allDots.filter(p=>!inFrame(p,frame));
    const canonical=misses.filter(p=>p.n.kind!=='group').length;
@@ -912,7 +925,7 @@ export async function mountNetworkV4(scope){
      if(w>0&&h>0)sv(svgStage,'rect',{x,y,width:w,height:h,rx:6,class:'step-family-pocket','data-step-family-pocket':id,'data-family-expanded':String(stepField.familyId===id)});
    }
    paintSpurs(spurs,{stepMap,field,lens,bands});
-   paintBranchTools(allDots);
+   paintBranchTools(allDots,field);
    const where=new Map(allDots.map(p=>[p.n.id,p]));
    const visible=allDots.filter(p=>inFrame(p,frame,20));
    const onscreen=new Set(visible.filter(p=>!adaptive||inFrame(p,frame)).map(p=>p.n.id));
@@ -1187,7 +1200,11 @@ export async function mountNetworkV4(scope){
    }else if(reset||!camera)camera=home();
  }
  function toggleBranchFit(){
-   if(!allowed()||!projection?.local||!camera)return;
+   if(!allowed()||!projection||!camera)return;
+   if(stepFieldScene()){
+     stopFocusMotion();stepField={...stepField,panX:.5,panY:0};paint();save();return;
+   }
+   if(!projection.local)return;
    stopFocusMotion();wholeBranch=true;
    camera=initialFit();
    paint();save();
@@ -1195,6 +1212,11 @@ export async function mountNetworkV4(scope){
  function pagePan(dx,dy){
    if(!allowed()||!camera||!geometry)return;
    stopFocusMotion();wholeBranch=false;
+   const field=stepFieldScene();
+   if(field){
+     stepField=panStepField(stepField,field,-dx*field.clip.w*.55,-dy*field.clip.h*.55);
+     paint();save();return;
+   }
    camera=panCamera(camera,{x:-dx*frame.width*.55,y:-dy*frame.height*.55},frame,cameraBounds(camera));
    paint();save();
  }
@@ -1987,7 +2009,7 @@ export async function mountNetworkV4(scope){
    if(stage&&(field||factor>1)){
      const family=field&&allowHit&&interaction.variant==='b'&&stepFamily(sceneNode(hitAt(point)));
      stepField=family?evolveStepFamily(geometry,projection.stepGroups,stepField,family.node.id,factor,point,point,frame,stepFamilies()):
-       evolveStepField(geometry,projection.stepGroups,stage,stepField,factor,point,point,frame,stepFamilies());
+       evolveStepField(geometry,projection.stepGroups,stage,stepField,factor,point,point,frame,stepFamilies(),allowHit?hitAt(point):null);
      paint();save();return;
    }
    if(stepsOverview()){stepPreviewAnchor=point;stepPreviewKey=null;}
@@ -2047,7 +2069,7 @@ export async function mountNetworkV4(scope){
        if(gesture.opticalFamily){
          stepField=evolveStepFamily(geometry,projection.stepGroups,gesture.fieldStart,gesture.opticalFamily,ratio,gesture.fieldOrigin,center,frame,stepFamilies());
        }else if(gesture.stage===gesture.fieldStart?.stage||gesture.stage&&ratio>=1.025){
-         stepField=evolveStepField(geometry,projection.stepGroups,gesture.stage,gesture.fieldStart,ratio,gesture.fieldOrigin,center,frame,stepFamilies());
+         stepField=evolveStepField(geometry,projection.stepGroups,gesture.stage,gesture.fieldStart,ratio,gesture.fieldOrigin,center,frame,stepFamilies(),gesture.target.hit);
        }else stepField=gesture.fieldStart;
        if(gesture.fieldStart&&!stepField)gesture.collapsedField=true;
        Object.assign(gesture,{center,distance,ratio,moved:true});paint();return;
@@ -2119,7 +2141,12 @@ export async function mountNetworkV4(scope){
    }
  });
  svg.addEventListener('keydown',e=>{
-   if(!allowed()||!['Enter',' '].includes(e.key))return;
+   if(!allowed())return;
+   const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+   if(dir&&stepFieldScene()){
+     e.preventDefault();pagePan(...dir);return;
+   }
+   if(!['Enter',' '].includes(e.key))return;
    const id=e.target.closest('[data-network-node]')?.dataset.networkNode, n=id?sceneNode(id):null;
    if(!n||!drawn.has(id))return;
    e.preventDefault();
@@ -2129,7 +2156,7 @@ export async function mountNetworkV4(scope){
  graph.addEventListener('keydown',e=>{
    // Do not steal Escape from search, filters, links, or another page section.
    const listOrigin=list.contains(e.target);
-   if(!allowed()||e.key!=='Escape'||e.defaultPrevented||!listOrigin&&!svg.contains(e.target)||!camera||!geometry)return;
+   if(!allowed()||e.key!=='Escape'||e.defaultPrevented||!listOrigin&&!svg.contains(e.target)&&!branchTools.contains(e.target)||!camera||!geometry)return;
    if(interaction.compare&&listOrigin&&listOpen){
      e.preventDefault();closeBranchList();return;
    }

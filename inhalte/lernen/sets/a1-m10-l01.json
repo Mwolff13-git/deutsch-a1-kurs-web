@@ -350,7 +350,9 @@
         {
           "label": "Straße und Hausnummer",
           "answers": [
-            "Ringstraße 8"
+            "Ringstraße 8",
+            "Ringstr. 8",
+            "Ringstrasse 8"
           ],
           "zh": "街道和门牌号"
         },

@@ -26,6 +26,7 @@ import {isFullSequencePreview,sequenceForTask} from './learning-sequence-navigat
 import {studySequenceControls} from './learning-sequence-study-ui.js';
 import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
 import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
+import {networkReturnHref} from './network-return-route.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
 const page=document.querySelector('#inhalt'),navigation=document.querySelector('[data-course-nav]');
 document.querySelector('.skip')?.addEventListener('click',event=>{event.preventDefault();focus(page);});
@@ -247,7 +248,7 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   const returnHref=module?'#modul/'+module:'#'+area;
   const returnCopy=moduleLabel?['Zur Auswahl: '+moduleLabel[0],'返回'+moduleLabel[1]+'列表']:['Zur Themenliste','返回主题列表'];
   header.append(moduleLabel?link(...returnCopy,returnHref):link('Alle Themen','所有主题',returnHref));
-  if(canOpenNetworkTarget(set))header.append(link('Kursinhalte im Lernnetz','学习网络课程目录','./faehigkeiten-baum.html#alle-kursinhalte'));
+  if(canOpenNetworkTarget(set))header.append(link('Kursinhalte im Lernnetz','学习网络课程目录',networkReturnHref('./faehigkeiten-baum.html#alle-kursinhalte',location.href,{restore:false})));
   if(numbers){setCurrentCourseNavigation(navigation,'start',false);header.append(dual('span',numbers.group.title[0],numbers.group.title[1],'hint'));}
   const directoryPosition=dual('span',numbers?(numbers.index+1)+' / '+numbers.rows.length:(i+1)+' / '+entries.length,'进度','counter');
   header.append(directoryPosition);

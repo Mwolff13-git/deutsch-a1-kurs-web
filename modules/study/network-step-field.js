@@ -119,17 +119,49 @@ export function layoutStepField(base,grouped,state,frame,families=null){
  return {bands,clip,positions,overflowX,overflowY,contentWidth,contentHeight,cellWidth,groupIds:groups.map(g=>g.id),familyIds,boxes};
 }
 
+// The overview is laid out in lanes, but opening a field reflows those
+// lanes into rows and adds family pockets. A fractional content coordinate
+// alone cannot survive that change. Align the real touched node instead.
+function alignStepField(next,layout,id,desired){
+ const current=layout?.positions.get(id);
+ if(!current||!desired)return next;
+ const marker=layout.groupIds.includes(id)||layout.familyIds.includes(id);
+ const pad=marker?22:9,topPad=marker?64:9;
+ const {clip}=layout;
+ const goals={x:clamp(desired.x,clip.x+pad,clip.x+clip.w-pad),
+   y:clamp(desired.y,clip.y+topPad,clip.y+clip.h-pad)};
+ for(const [axis,pan,overflow] of [['x','panX','overflowX'],['y','panY','overflowY']]){
+   if(layout[overflow])next[pan]=clamp(next[pan]+(current[axis]-goals[axis])/layout[overflow],0,1);
+ }
+ return next;
+}
+const markerPadding=(layout,id)=>layout.groupIds.includes(id)?16:12;
+function closestStepMarker(layout,point){
+ const ids=[...layout.groupIds,...layout.familyIds];
+ const visible=ids.filter(id=>inStepClip(layout.positions.get(id),layout.clip,markerPadding(layout,id)));
+ const candidates=visible.length?visible:ids;
+ return candidates.map(id=>({id,p:layout.positions.get(id)}))
+   .sort((a,b)=>Math.hypot(a.p.x-point.x,a.p.y-point.y)-Math.hypot(b.p.x-point.x,b.p.y-point.y))[0]?.id;
+}
+export function stepFieldPanDirections(state,layout){
+ return {left:Boolean(layout?.overflowX>0&&state.panX>1e-6),
+   right:Boolean(layout?.overflowX>0&&state.panX<1-1e-6),
+   up:Boolean(layout?.overflowY>0&&state.panY>1e-6),
+   down:Boolean(layout?.overflowY>0&&state.panY<1-1e-6)};
+}
+
 // Use the gesture's original scale, not a chain of clamped in/out events.
 // A two-finger translation therefore cannot leave a trace of incidental
 // expansion from the individual pointermove events.
-export function evolveStepField(base,grouped,stage,start,ratio,before,after,frame,families=null){
+export function evolveStepField(base,grouped,stage,start,ratio,before,after,frame,families=null,anchorId=null){
  if(!validStage(stage)||!stepFieldAvailable(frame)||!Number.isFinite(ratio)||ratio<=0)return null;
  const prior=start?.stage===stage?start:null;
  const z=clamp((prior?.z??1)*ratio,1,MAX);
  if(z<MIN)return null;
  const next={stage,z,panX:prior?.panX??.5,panY:prior?.panY??0,...(prior?.familyId?{familyId:prior.familyId,familyZ:prior.familyZ}:{})};
  const to=layoutStepField(base,grouped,next,frame,families);
- if(!prior||!to)return next;
+ if(!to)return next;
+ if(!prior)return alignStepField(next,to,anchorId,after);
  const from=layoutStepField(base,grouped,prior,frame,families);
  if(!from)return next;
  // Keep the same local content location under the midpoint when possible.
@@ -138,6 +170,25 @@ export function evolveStepField(base,grouped,stage,start,ratio,before,after,fram
    if(!to[overflow]||!from[length])continue;
    const sample=clamp((before[k]-from.clip[k]+prior[pan]*from[overflow])/from[length],0,1);
    next[pan]=clamp((sample*to[length]+to.clip[k]-after[k])/to[overflow],0,1);
+ }
+ // A plus-button or a pinch between nodes can reflow tall pockets again.
+ // Keep a useful nearby marker in view when increasing optical scale;
+ // never snap a pure translation or change the contraction buffer.
+ if(z>prior.z+1e-8){
+   const id=from.positions.has(anchorId)?anchorId:closestStepMarker(from,before);
+   const anchor=from.positions.get(id),reflow=layoutStepField(base,grouped,next,frame,families);
+   const newPoint=reflow?.positions.get(id);
+   if(anchor&&newPoint){
+     const pad=from.groupIds.includes(id)||from.familyIds.includes(id)?markerPadding(from,id):9;
+     // Respect a directly touched node whenever reflow would lose it.
+     // For blank pinch/plus retain the normal map translation as long
+     // as the chosen marker is still completely usable in the field.
+     if(anchorId===id||!inStepClip(newPoint,reflow.clip,pad)){
+       const desired=inStepClip(anchor,from.clip,pad)?
+         {x:anchor.x+after.x-before.x,y:anchor.y+after.y-before.y}:after;
+       alignStepField(next,reflow,id,desired);
+     }
+   }
  }
  return next;
 }

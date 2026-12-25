@@ -25,6 +25,16 @@ test('only definite-article nouns require the article explicitly and scoring sta
   assert.equal(entries.length,21);
   assert.equal(nouns.length,12);
   for(const e of entries){
+    // Reviewed V4 recall repair: this one ambiguous action is disambiguated.
+    if(e.id==='orig-9c6aa9a233f93a4736a0-abruf'){
+      assert.equal(e.prompt,'Schreibe das deutsche Verb für die Handlung an einer Tür oder einem Fenster. · 打开（门或窗）');
+      assert.equal(e.zh,'请写出表示打开门或窗的德语动词。');
+      assert.equal(e.passageZh,'打开（门或窗）');
+      assert.equal(checkAnswer(e,'aufmachen'),true);
+      assert.equal(checkAnswer(e,'anmachen'),false);
+      assert.equal(checkAnswer(e,'aufschließen'),false);
+      continue;
+    }
     assert.equal(e.prompt, (nouns.includes(e)?'Schreibe das deutsche Nomen mit dem bestimmten Artikel.':'Schreibe den deutschen Ausdruck.')+' · '+e.passageZh);
     assert.equal(e.zh,nouns.includes(e)?'请写出对应的德语名词，并写上正确的定冠词（der、die 或 das）。':'请写出对应的德语表达。');
   }
