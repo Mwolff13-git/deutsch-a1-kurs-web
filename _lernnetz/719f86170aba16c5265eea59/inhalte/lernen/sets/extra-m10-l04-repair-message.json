@@ -1,0 +1,135 @@
+{
+  "id": "extra-m10-l04-repair-message",
+  "title": "Bringen, abholen oder vor Ort reparieren?",
+  "zh": "送去修、上门取，还是上门修？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m10-l04-repair-message-1",
+      "type": "choice",
+      "prompt": "Dein Toaster ist kaputt. Der Reparaturdienst schreibt dir. Mit „wir“ und „uns“ meint der Dienst sein Team. Was steht jeweils im Angebot?",
+      "zh": "你的烤面包机坏了。请分别阅读维修店发来的三种方案。“wir”和“uns”都指维修店的工作人员。每种方案怎么安排？",
+      "options": [
+        {
+          "text": "Der Dienst repariert den Toaster bei mir zu Hause.",
+          "zh": "维修人员在我家修理烤面包机。",
+          "feedback": {
+            "de": "„Zu uns bringen“ heißt, das Gerät zur Werkstatt zu transportieren; eine Reparatur bei dir wird nicht angeboten.",
+            "zh": "“zu uns bringen”表示把设备送往维修店，不是上门维修。"
+          }
+        },
+        {
+          "text": "Ich bringe den Toaster zur Werkstatt.",
+          "zh": "我把烤面包机送到维修店。"
+        },
+        {
+          "text": "Der Dienst holt den Toaster bei mir ab.",
+          "zh": "维修人员上门取走烤面包机。",
+          "feedback": {
+            "de": "Der Dienst bittet darum, dass du bringst; er sagt nicht, dass er das Gerät selbst abholt.",
+            "zh": "维修店要求你送去，并没有说他们会上门取件。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请您把烤面包机送到我们店里。",
+      "title": "Bringen, abholen oder vor Ort reparieren?",
+      "titleZh": "送去修、上门取，还是上门修？",
+      "sourceId": "m10-l04",
+      "skill": "read",
+      "passage": "Bitte bringen Sie den Toaster zu uns.",
+      "feedback": {
+        "de": "„Bringen Sie“ heißt: Du bringst den Toaster zur Werkstatt.",
+        "zh": "“Bringen Sie”是请你把烤面包机送到维修店。"
+      }
+    },
+    {
+      "id": "extra-m10-l04-repair-message-2",
+      "type": "choice",
+      "prompt": "Dein Toaster ist kaputt. Der Reparaturdienst schreibt dir. Mit „wir“ und „uns“ meint der Dienst sein Team. Was steht jeweils im Angebot?",
+      "zh": "你的烤面包机坏了。请分别阅读维修店发来的三种方案。“wir”和“uns”都指维修店的工作人员。每种方案怎么安排？",
+      "options": [
+        {
+          "text": "Ich bringe den Toaster zur Werkstatt.",
+          "zh": "我把烤面包机送到维修店。",
+          "feedback": {
+            "de": "„Wir holen … bei Ihnen ab“ heißt, dass der Dienst zu dir kommt und das Gerät mitnimmt.",
+            "zh": "“Wir holen … bei Ihnen ab”表示维修方来你家取走设备。"
+          }
+        },
+        {
+          "text": "Der Dienst repariert den Toaster bei mir zu Hause.",
+          "zh": "维修人员在我家修理烤面包机。",
+          "feedback": {
+            "de": "„Abholen“ ist die Abholung des Geräts, nicht die Zusage einer Reparatur bei dir zu Hause.",
+            "zh": "“abholen”表示来取设备，并未承诺上门维修。"
+          }
+        },
+        {
+          "text": "Der Dienst holt den Toaster bei mir ab.",
+          "zh": "维修人员上门取走烤面包机。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我们会上门取走烤面包机。",
+      "title": "Bringen, abholen oder vor Ort reparieren?",
+      "titleZh": "送去修、上门取，还是上门修？",
+      "sourceId": "m10-l04",
+      "skill": "read",
+      "passage": "Wir holen den Toaster bei Ihnen ab.",
+      "feedback": {
+        "de": "„Holen … ab“ heißt: Der Dienst kommt und nimmt den Toaster mit. Wo er ihn repariert, steht hier nicht.",
+        "zh": "“holen … ab”表示维修人员会上门把机器取走。消息没说在哪里修。"
+      }
+    },
+    {
+      "id": "extra-m10-l04-repair-message-3",
+      "type": "choice",
+      "prompt": "Dein Toaster ist kaputt. Der Reparaturdienst schreibt dir. Mit „wir“ und „uns“ meint der Dienst sein Team. Was steht jeweils im Angebot?",
+      "zh": "你的烤面包机坏了。请分别阅读维修店发来的三种方案。“wir”和“uns”都指维修店的工作人员。每种方案怎么安排？",
+      "options": [
+        {
+          "text": "Der Dienst repariert den Toaster bei mir zu Hause.",
+          "zh": "维修人员在我家修理烤面包机。"
+        },
+        {
+          "text": "Der Dienst holt den Toaster bei mir ab.",
+          "zh": "维修人员上门取走烤面包机。",
+          "feedback": {
+            "de": "Die Nachricht sagt, dass bei dir zu Hause repariert wird, nicht dass das Gerät abgeholt wird.",
+            "zh": "消息说的是在你家维修，并非取走设备。"
+          }
+        },
+        {
+          "text": "Ich bringe den Toaster zur Werkstatt.",
+          "zh": "我把烤面包机送到维修店。",
+          "feedback": {
+            "de": "Die Nachricht nennt dein Zuhause als Reparaturort, nicht die Werkstatt.",
+            "zh": "消息说明维修地点在你家，不是维修店。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我们会在您家修理烤面包机。",
+      "title": "Bringen, abholen oder vor Ort reparieren?",
+      "titleZh": "送去修、上门取，还是上门修？",
+      "sourceId": "m10-l04",
+      "skill": "read",
+      "passage": "Wir reparieren den Toaster bei Ihnen zu Hause.",
+      "feedback": {
+        "de": "„Bei Ihnen zu Hause“ sagt hier, wo der Dienst den Toaster repariert: bei dir zu Hause.",
+        "zh": "这里的“bei Ihnen zu Hause”说明维修地点就在你家。"
+      }
+    }
+  ]
+}

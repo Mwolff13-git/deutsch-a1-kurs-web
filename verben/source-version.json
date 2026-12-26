@@ -10,7 +10,7 @@
   "inventoryCounts": {
     "files": 873,
     "audio": 792,
-    "overlays": 41
+    "overlays": 43
   },
   "files": [
     {
@@ -4065,13 +4065,13 @@
     },
     {
       "path": "data/verb-levels-v1.json",
-      "sha256": "badec41cf9dee834fe2c5d52f2f9f2029a4a40f17c57eb323f3a9324e998e432",
+      "sha256": "b85d463921d0ca98d1ed4287986eeae752d8b8a0a174778a1d341d3590e4a97d",
       "source": "overlay"
     },
     {
       "path": "data/verb-vertiefung-v1.json",
-      "sha256": "a4b57f3f680b0947e98ba731dbdb59854d08d0b3823781a055dff6a2c5a8bed6",
-      "source": "upstream"
+      "sha256": "a266ecb3af69daa44f706eb6ba6d804a0a3857c7f141983a44a59a66a33fbda7",
+      "source": "overlay"
     },
     {
       "path": "index.html",
@@ -4230,7 +4230,7 @@
     },
     {
       "path": "modules/v20-grammar-pilot.js",
-      "sha256": "4c8d8a5b0569f6cc192b202cca94f262b6b94fe996c80a2bfa5b177becffefd7",
+      "sha256": "b2cdf56c51a50695a33231be0efa00024b21a9a65f05cc0df88f6c9a6a299576",
       "source": "overlay"
     },
     {
@@ -4330,8 +4330,8 @@
     },
     {
       "path": "modules/verb-exercise-word-details.js",
-      "sha256": "8de80f9d643ce8e5e0f742a9e56e5255b4e6c3c3f14ece71d5cd2b6d6fc2ae9a",
-      "source": "upstream"
+      "sha256": "8649e5e975efbe3c434efbb5f5175c1a3a868f4a754a5e7bd85cf9db66e12d7f",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-insight-ui.js",

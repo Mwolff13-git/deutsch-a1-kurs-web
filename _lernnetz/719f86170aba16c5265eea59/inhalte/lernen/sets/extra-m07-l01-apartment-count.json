@@ -1,0 +1,135 @@
+{
+  "id": "extra-m07-l01-apartment-count",
+  "title": "Wie viele Zimmer?",
+  "zh": "算几间房？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m07-l01-apartment-count-1",
+      "type": "choice",
+      "prompt": "Lies drei erfundene Wohnungsanzeigen. In diesen Anzeigen zählen nur Wohn- und Schlafräume. Küche und Bad sind immer zusätzlich dabei. Zähle jeden Raum nur einmal.",
+      "zh": "请阅读三则虚构的房源广告。仅在这些广告中，只把客厅和卧室计入房间数。每套房都另有厨房和浴室。同一个房间只算一次。",
+      "options": [
+        {
+          "text": "2 Zimmer",
+          "zh": "2间房",
+          "feedback": {
+            "de": "Neben zwei Schlafzimmern ist ein weiteres Wohnzimmer genannt.",
+            "zh": "除了两间卧室，还另有一间客厅。"
+          }
+        },
+        {
+          "text": "3 Zimmer",
+          "zh": "3间房"
+        },
+        {
+          "text": "5 Zimmer",
+          "zh": "5间房",
+          "feedback": {
+            "de": "Küche und Bad zählen in diesen Beispielanzeigen ausdrücklich nicht zu den Zimmern.",
+            "zh": "这道题明确说明厨房和浴室不计入房间数。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "一间客厅和两间卧室。",
+      "title": "Wie viele Zimmer?",
+      "titleZh": "算几间房？",
+      "sourceId": "m07-l01",
+      "skill": "read",
+      "passage": "Ein Wohnzimmer und zwei Schlafzimmer.",
+      "feedback": {
+        "de": "Zwei Schlafzimmer und ein Wohnzimmer sind drei Zimmer.",
+        "zh": "两间卧室加一间客厅，共三间。"
+      }
+    },
+    {
+      "id": "extra-m07-l01-apartment-count-2",
+      "type": "choice",
+      "prompt": "Lies drei erfundene Wohnungsanzeigen. In diesen Anzeigen zählen nur Wohn- und Schlafräume. Küche und Bad sind immer zusätzlich dabei. Zähle jeden Raum nur einmal.",
+      "zh": "请阅读三则虚构的房源广告。仅在这些广告中，只把客厅和卧室计入房间数。每套房都另有厨房和浴室。同一个房间只算一次。",
+      "options": [
+        {
+          "text": "2 Zimmer",
+          "zh": "2间房",
+          "feedback": {
+            "de": "Ein einziger Raum dient sowohl zum Wohnen als auch zum Schlafen; er wird nur einmal gezählt.",
+            "zh": "同一个房间兼作客厅和卧室，只计一次。"
+          }
+        },
+        {
+          "text": "3 Zimmer",
+          "zh": "3间房",
+          "feedback": {
+            "de": "Weder die zwei Nutzungen desselben Raums noch Küche und Bad erhöhen hier die Anzahl der Räume.",
+            "zh": "同一房间的两种用途以及厨房、浴室都不增加题中房间数。"
+          }
+        },
+        {
+          "text": "1 Zimmer",
+          "zh": "1间房"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "起居和睡觉在同一个房间里。",
+      "title": "Wie viele Zimmer?",
+      "titleZh": "算几间房？",
+      "sourceId": "m07-l01",
+      "skill": "read",
+      "passage": "Ein Raum zum Wohnen und Schlafen.",
+      "feedback": {
+        "de": "Du wohnst und schläfst im selben Raum. Er zählt einmal.",
+        "zh": "起居和睡觉在同一个房间里，只算一间。"
+      }
+    },
+    {
+      "id": "extra-m07-l01-apartment-count-3",
+      "type": "choice",
+      "prompt": "Lies drei erfundene Wohnungsanzeigen. In diesen Anzeigen zählen nur Wohn- und Schlafräume. Küche und Bad sind immer zusätzlich dabei. Zähle jeden Raum nur einmal.",
+      "zh": "请阅读三则虚构的房源广告。仅在这些广告中，只把客厅和卧室计入房间数。每套房都另有厨房和浴室。同一个房间只算一次。",
+      "options": [
+        {
+          "text": "2 Zimmer",
+          "zh": "2间房"
+        },
+        {
+          "text": "1 Zimmer",
+          "zh": "1间房",
+          "feedback": {
+            "de": "Schlafzimmer und Wohnzimmer sind zwei getrennte Räume.",
+            "zh": "卧室和客厅是两个独立的房间。"
+          }
+        },
+        {
+          "text": "4 Zimmer",
+          "zh": "4间房",
+          "feedback": {
+            "de": "Küche und Bad zählen in dieser Aufgabe nicht mit.",
+            "zh": "这道题不把厨房与浴室计算在内。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "卧室在客厅旁边。",
+      "title": "Wie viele Zimmer?",
+      "titleZh": "算几间房？",
+      "sourceId": "m07-l01",
+      "skill": "read",
+      "passage": "Das Schlafzimmer ist neben dem Wohnzimmer.",
+      "feedback": {
+        "de": "Das Schlafzimmer liegt neben dem Wohnzimmer. Es sind zwei getrennte Räume.",
+        "zh": "卧室在客厅旁边，是两个独立的房间。"
+      }
+    }
+  ]
+}

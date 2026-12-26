@@ -1,0 +1,272 @@
+{
+  "id": "a1-m04-l03",
+  "title": "In der Kantine",
+  "zh": "在食堂就餐",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m04-l03-read",
+      "type": "choice",
+      "prompt": "Was kostet bei einem warmen Essen nichts extra?",
+      "options": [
+        {
+          "text": "Die Suppe.",
+          "zh": "汤。",
+          "feedback": {
+            "de": "Die Suppe kostet drei Euro; gratis ist das Wasser zum warmen Essen.",
+            "zh": "汤要三欧元；热餐附送的水是免费的。"
+          }
+        },
+        {
+          "text": "Der Fisch.",
+          "zh": "鱼。",
+          "feedback": {
+            "de": "Fisch gehört zum Reisgericht für sechs Euro; die kostenlose Zugabe ist Wasser.",
+            "zh": "鱼属于六欧元的米饭套餐；免费附送的是水。"
+          }
+        },
+        {
+          "text": "Ein Glas Wasser.",
+          "zh": "一杯水。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m04-l03-read",
+      "skill": "read",
+      "passage": "Kantine · Heute: Kartoffelsuppe 3 €, Reis mit Fisch 6 €, Nudeln mit Gemüse 5 €. Zu jedem warmen Essen bekommen Sie ein Glas Wasser gratis.",
+      "feedback": {
+        "de": "Zu einem warmen Essen gibt es ein Glas Wasser gratis. „Gratis“ bedeutet kostenlos.",
+        "zh": "gratis 是免费。每份热餐送一杯水。"
+      }
+    },
+    {
+      "id": "m04-l03-listen",
+      "type": "listen",
+      "prompt": "Welches warme Essen ist vegetarisch?",
+      "options": [
+        {
+          "text": "Reis mit Huhn.",
+          "zh": "米饭配鸡肉。",
+          "feedback": {
+            "de": "Das Reisgericht enthält Huhn und ist daher nicht vegetarisch.",
+            "zh": "米饭套餐含鸡肉，所以不是素食。"
+          }
+        },
+        {
+          "text": "Nudeln mit Tomaten.",
+          "zh": "番茄意面。"
+        },
+        {
+          "text": "Reis mit Fisch.",
+          "zh": "米饭配鱼。",
+          "feedback": {
+            "de": "Reis mit Fisch wird in der heutigen Ansage nicht angeboten; Fisch wäre zudem nicht vegetarisch.",
+            "zh": "今天的广播没有说有鱼肉配米饭这道菜；鱼肉也不是素食。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/df914a15d054def21e874d9fe16699825a0cb58439b1795abd0438db83c5d3ec.wav",
+        "slow": "medien/lernen/258ecbb4976971e639a8425eb2a3d5b5020442a80c17640256b4e799c0a8557d.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m04-l03-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Ansage nennt Nudeln mit Tomaten als vegetarisches Gericht. Zum Reis gibt es Hähnchen.",
+        "zh": "广播明确说番茄意面是素食，米饭配的是鸡肉。"
+      },
+      "transcript": [
+        "Willkommen in der Kantine. Heute gibt es Reis mit Huhn oder Nudeln mit Tomaten. Die Nudeln sind vegetarisch. Einen kleinen Salat bekommen Sie an der Kasse."
+      ]
+    },
+    {
+      "id": "m04-l03-review",
+      "type": "choice",
+      "prompt": "Wie können Sie Ihr Essen heute bezahlen?",
+      "options": [
+        {
+          "text": "Mit Bargeld.",
+          "zh": "付现金。"
+        },
+        {
+          "text": "Mit Karte.",
+          "zh": "刷卡。",
+          "feedback": {
+            "de": "Kartenzahlung ist erst morgen wieder möglich.",
+            "zh": "刷卡付款要等到明天才能恢复。"
+          }
+        },
+        {
+          "text": "Erst morgen.",
+          "zh": "明天才付款。",
+          "feedback": {
+            "de": "Heute kann man bereits bezahlen, aber nur bar.",
+            "zh": "今天就可以付款，但只能用现金。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m04-l03-review",
+      "skill": "read",
+      "passage": "An der Kasse steht: „Heute bitte bar bezahlen. Zahlung mit Karte erst morgen wieder möglich.“",
+      "feedback": {
+        "de": "„Bar bezahlen“ bedeutet mit Bargeld bezahlen. Mit Karte kann man erst morgen wieder bezahlen.",
+        "zh": "bar bezahlen 意思是付现金。明天才恢复刷卡。"
+      }
+    },
+    {
+      "id": "m04-l03-write",
+      "type": "self",
+      "prompt": "Ihre Kollegin fragt nach dem Mittagessen. Antworten Sie. Schreiben Sie, was es heute gibt, was Sie bestellen und wo Sie sich treffen möchten.",
+      "solution": "Hallo Ayla, heute gibt es Suppe und Nudeln mit Gemüse. Ich nehme die Nudeln. Treffen wir uns vor der Kantine? Viele Grüße, Eva",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m04-l03-write",
+      "skill": "write",
+      "criteria": [
+        "ein Angebot von heute",
+        "Ihre Bestellung",
+        "ein Treffpunkt"
+      ],
+      "criteriaZh": [
+        "今天供应的一道菜",
+        "您点的菜",
+        "一个见面地点"
+      ],
+      "passage": "Kantine · Heute: Kartoffelsuppe 3 €, Reis mit Fisch 6 €, Nudeln mit Gemüse 5 €. Zu jedem warmen Essen bekommen Sie ein Glas Wasser gratis."
+    },
+    {
+      "id": "m04-l03-lh1",
+      "type": "listen",
+      "prompt": "Welches Gericht ist vegetarisch?",
+      "options": [
+        {
+          "text": "Reis mit Hähnchen.",
+          "zh": "米饭配鸡肉。",
+          "feedback": {
+            "de": "Der Reis wird mit Hähnchen angeboten. Hähnchen ist Fleisch.",
+            "zh": "米饭配鸡肉，而鸡肉属于肉类，并非素食。"
+          }
+        },
+        {
+          "text": "Suppe mit Wurst.",
+          "zh": "加香肠的汤。",
+          "feedback": {
+            "de": "Die Suppe enthält Wurst. Die Nudeln mit Gemüse sind ausdrücklich ohne Fleisch.",
+            "zh": "汤里有香肠，蔬菜意面才明确不含肉。"
+          }
+        },
+        {
+          "text": "Nudeln mit Gemüse.",
+          "zh": "蔬菜意面。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/a2aebbd7becfb4c982fe9625cf5b1a7876927d7cc00e8cc9c8956036f223c752.wav",
+        "slow": "medien/lernen/8b933566f93f518ce85d37a11531a9d79291d793717c516eba3f49da4eb07930.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m04-l03-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Nudeln mit Gemüse. 请对照听力原文。"
+      },
+      "transcript": [
+        "Heute gibt es Reis mit Hähnchen, Suppe mit Wurst und Nudeln mit Gemüse. Die Nudeln sind ohne Fleisch."
+      ]
+    },
+    {
+      "id": "m04-l03-lh2",
+      "type": "listen",
+      "prompt": "Welches Gericht ist vegetarisch?",
+      "options": [
+        {
+          "text": "Kartoffeln mit Quark.",
+          "zh": "土豆配新鲜凝乳奶酪（Quark）。"
+        },
+        {
+          "text": "Suppe mit Fleisch.",
+          "zh": "加肉的汤。",
+          "feedback": {
+            "de": "Die Durchsage sagt ausdrücklich, dass Fleisch in der Suppe ist.",
+            "zh": "广播明确说汤里有肉。"
+          }
+        },
+        {
+          "text": "Salat mit Fisch.",
+          "zh": "鱼肉沙拉。",
+          "feedback": {
+            "de": "Zum Salat gibt es Fisch. Als vegetarisch wird das Kartoffelgericht bezeichnet.",
+            "zh": "沙拉配鱼，广播明确指出土豆这道菜是素食。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/8187563ff0f17ed8481521a55b65058c3a10216bc060f9c88663eafc845d000a.wav",
+        "slow": "medien/lernen/9abf9cd4b816f711d7e9177a4eeceabb73d340ad68ed30911cc11f52767ebc17.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m04-l03-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Kartoffeln mit Quark. 请对照听力原文。"
+      },
+      "transcript": [
+        "Die Kartoffeln mit Quark sind vegetarisch. In der Suppe ist Fleisch. Zum Salat gibt es Fisch."
+      ]
+    },
+    {
+      "id": "m04-l03-lr2",
+      "type": "choice",
+      "prompt": "Was kostet beim warmen Essen nichts extra?",
+      "options": [
+        {
+          "text": "Kuchen.",
+          "zh": "蛋糕。",
+          "feedback": {
+            "de": "Kuchen kostet extra. Nur das Glas Wasser ist im Preis des warmen Essens enthalten.",
+            "zh": "蛋糕需要另付费，热餐价格只包含一杯水。"
+          }
+        },
+        {
+          "text": "Ein Glas Wasser.",
+          "zh": "一杯水。"
+        },
+        {
+          "text": "Tee.",
+          "zh": "茶。",
+          "feedback": {
+            "de": "Tee kostet ebenfalls extra; gratis ist das Wasser.",
+            "zh": "茶也需要另付费，水才是免费提供的。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m04-l03-lr2",
+      "skill": "read",
+      "passage": "Mittagstisch: Bei einem warmen Essen ist ein Glas Wasser im Preis. Tee und Kuchen kosten extra.",
+      "feedback": {
+        "zh": "正确答案：Ein Glas Wasser. 请对照阅读材料。"
+      }
+    }
+  ]
+}

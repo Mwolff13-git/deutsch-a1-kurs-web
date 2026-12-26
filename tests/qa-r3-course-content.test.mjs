@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {readFileSync,readdirSync} from 'node:fs';
 import {exercise} from '../modules/study/exercise.js';
 import {checkAnswer,answerFeedback} from '../modules/study/model.js';
@@ -124,12 +126,18 @@ test('V8 evidence: exact 12 add and 18 prior-family IPA replace pointers, same-t
  assert.equal(evidence.filter(row=>row.pointer==='/feedback/zh'&&row.change==='add').length,12);
  assert.equal(evidence.filter(row=>row.pointer.endsWith('/ipa')&&row.change==='replace').length,18);
  assert.equal(new Set(evidence.map(row=>row.setId)).size,10);
+ // The historical V8 approval remains tied to the exact R3 corpus. V9's
+ // independent chain gate checks current bytes and all new leaf edits.
+ const historical=process.env.COURSE_QA_HISTORICAL_SOURCE??fileURLToPath(base);
+ const r3='d796e4f526e06f1d8d52c2bf8091058f43f63569';
+ const pinned=path=>execFileSync('git',['-C',historical,'show',r3+':'+path],{maxBuffer:16*1024*1024});
  const keys=new Set();
  for(const row of evidence){
   const key=row.setId+'/'+row.entryId+row.pointer;assert.ok(!keys.has(key),key);keys.add(key);
   const sourcePath='inhalte/lernen/sets/'+row.setId+'.json';
-  assert.equal(hash(bytes(sourcePath)),row.newFileSha256,sourcePath);
-  const entry=data(row.setId).entries.find(e=>e.id===row.entryId);
+  const reviewedBytes=pinned(sourcePath);
+  assert.equal(hash(reviewedBytes),row.newFileSha256,sourcePath);
+  const entry=JSON.parse(reviewedBytes).entries.find(e=>e.id===row.entryId);
   let val=entry;for(const part of row.pointer.slice(1).split('/'))val=val[part];
   assert.equal(val,row.after,key);assert.equal(hash(JSON.stringify(val)),row.newValueSha256,key);
   if(row.change==='add'){
@@ -139,7 +147,7 @@ test('V8 evidence: exact 12 add and 18 prior-family IPA replace pointers, same-t
    for(const witness of row.witnesses){
     let src;
     if(witness.sourcePath.endsWith('.js'))src=reviewedWordTips;
-    else src=JSON.parse(bytes(witness.sourcePath)).entries.find(e=>e.id===witness.entryId);
+    else src=JSON.parse(pinned(witness.sourcePath)).entries.find(e=>e.id===witness.entryId);
     for(const part of witness.pointer.slice(1).split('/'))src=src[part];
     assert.equal(src,witness.ipa,key);
     // Standard IPA affricate tie-bars, article and monosyllabic stress

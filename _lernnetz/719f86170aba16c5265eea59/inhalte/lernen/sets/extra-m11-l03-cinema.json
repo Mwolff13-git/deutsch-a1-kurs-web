@@ -1,0 +1,135 @@
+{
+  "id": "extra-m11-l03-cinema",
+  "title": "Welche Plätze passen?",
+  "zh": "哪些座位合适？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m11-l03-cinema-1",
+      "type": "choice",
+      "prompt": "Welche Plätze passen?",
+      "zh": "哪些座位合适？",
+      "options": [
+        {
+          "text": "Plätze 4 und 5.",
+          "zh": "4号和5号座位。",
+          "feedback": {
+            "de": "Platz 5 ist nicht unter den freien Plätzen genannt.",
+            "zh": "5 号座位不在空座清单中。"
+          }
+        },
+        {
+          "text": "Plätze 4 und 6.",
+          "zh": "4号和6号座位。",
+          "feedback": {
+            "de": "Platz 4 und Platz 6 sind frei, haben aber einen Platz dazwischen.",
+            "zh": "4 号和 6 号虽空着，但中间隔着一个座位。"
+          }
+        },
+        {
+          "text": "Plätze 6 und 7.",
+          "zh": "6号和7号座位。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我们想要两个相邻的座位。\n虚构的座位表：同一排的 4、6、7 号座位空着，其他座位都已有人订。",
+      "title": "Welche Plätze passen?",
+      "titleZh": "哪些座位合适？",
+      "sourceId": "m11-l03",
+      "skill": "read",
+      "passage": "Wir möchten zwei Plätze nebeneinander.\nErfundener Sitzplan: In derselben Reihe sind die Plätze 4, 6 und 7 frei. Alle anderen Plätze sind belegt.",
+      "feedback": {
+        "de": "Beide Plätze sind frei und direkt nebeneinander.",
+        "zh": "两个座位都空着，而且紧挨着。"
+      }
+    },
+    {
+      "id": "extra-m11-l03-cinema-2",
+      "type": "choice",
+      "prompt": "Welcher freie Platz passt?",
+      "zh": "哪个空位合适？",
+      "options": [
+        {
+          "text": "Reihe 2, Platz 4.",
+          "zh": "第2排4号座位。"
+        },
+        {
+          "text": "Reihe 3, Platz 2.",
+          "zh": "第3排2号座位。",
+          "feedback": {
+            "de": "Platz 2 liegt in Reihe 3, nicht in der gewünschten Reihe 2.",
+            "zh": "2 号空位在第 3 排，而非要求的第 2 排。"
+          }
+        },
+        {
+          "text": "Reihe 2, Platz 3.",
+          "zh": "第2排3号座位。",
+          "feedback": {
+            "de": "In Reihe 2 ist nur Platz 4 frei; Platz 3 ist belegt.",
+            "zh": "第 2 排只有 4 号座位空着，3 号已占用。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我想坐在第 2 排。\n虚构的座位表：第 2 排 4 号和第 3 排 2 号座位空着，其他座位都已有人订。",
+      "title": "Welche Plätze passen?",
+      "titleZh": "哪些座位合适？",
+      "sourceId": "m11-l03",
+      "skill": "read",
+      "passage": "Ich möchte in Reihe 2 sitzen.\nErfundener Sitzplan: In Reihe 2 ist Platz 4 frei. In Reihe 3 ist Platz 2 frei. Alle anderen Plätze sind belegt.",
+      "feedback": {
+        "de": "Reihe 2 stimmt und Platz 4 ist frei.",
+        "zh": "排号对，4号座位也空着。"
+      }
+    },
+    {
+      "id": "extra-m11-l03-cinema-3",
+      "type": "choice",
+      "prompt": "Welche Reihe passt?",
+      "zh": "哪一排合适？",
+      "options": [
+        {
+          "text": "Reihe 1.",
+          "zh": "第1排。",
+          "feedback": {
+            "de": "In Reihe 1 sind 1, 2 und 4 frei; zwischen 2 und 4 ist eine Lücke.",
+            "zh": "第 1 排 1、2、4 号空着，2 和 4 之间有座位间隔。"
+          }
+        },
+        {
+          "text": "Reihe 2.",
+          "zh": "第2排。"
+        },
+        {
+          "text": "Reihe 3.",
+          "zh": "第3排。",
+          "feedback": {
+            "de": "In Reihe 3 sind 2, 4 und 5 frei; nur 4 und 5 sind direkt nebeneinander.",
+            "zh": "第 3 排 2、4、5 号空着，只有 4 和 5 紧挨着。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我们有三个人，想坐在一起。\n虚构的座位表：\n第 1 排：1、2、4 号空着。\n第 2 排：1、2、3 号空着。\n第 3 排：2、4、5 号空着。\n其他座位都已有人订。",
+      "title": "Welche Plätze passen?",
+      "titleZh": "哪些座位合适？",
+      "sourceId": "m11-l03",
+      "skill": "read",
+      "passage": "Wir sind zu dritt und möchten nebeneinander sitzen.\nErfundener Sitzplan:\nReihe 1: Plätze 1, 2 und 4 frei.\nReihe 2: Plätze 1, 2 und 3 frei.\nReihe 3: Plätze 2, 4 und 5 frei.\nAlle anderen Plätze sind belegt.",
+      "feedback": {
+        "de": "Die Plätze 1 bis 3 sind frei und nebeneinander.",
+        "zh": "1到3号座位都空着，连在一起。"
+      }
+    }
+  ]
+}

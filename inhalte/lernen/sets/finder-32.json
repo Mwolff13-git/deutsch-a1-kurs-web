@@ -231,7 +231,7 @@
       "titleZh": "询问何时可以取货",
       "sourceId": "alltag-af06",
       "skill": "write",
-      "passage": "Sie möchten wissen, wann Ihre Bestellung fertig ist.",
+      "passage": "Sie möchten wissen, ab wann Sie Ihre Bestellung abholen können.",
       "feedback": {
         "de": "„Wann kann ich meine Bestellung abholen?“ Nach „Wann“ steht „kann“. „Abholen“ steht am Ende.",
         "zh": "Wann kann ich meine Bestellung abholen?（我什么时候可以取货？）kann 紧跟 Wann，abholen 放在句末。"
