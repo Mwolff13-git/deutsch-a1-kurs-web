@@ -100,15 +100,16 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
     } else {
       const requiresSelfCheck = !following && step.entry.type === 'self';
       const progress = trackEntry(step.id);
-      next.hidden = requiresSelfCheck&&!courseFinishReady(progress.priorResult,{repeating,sequenceContext});
+      next.hidden = requiresSelfCheck&&(!!progress.writingDraft?.isDirty()||!courseFinishReady(progress.priorResult,{repeating,sequenceContext}));
       if(requiresSelfCheck&&(repeating||sequenceContext))panel.append(dual('p',
         'Prüfe deinen neuen Text, um diesen Durchgang abzuschließen.',
         '请自查新写的文本，以完成本轮练习。','hint'));
       panel.append(progress.sequence.before);
       renderEntry(panel, step.entry, dispose, progress.box, result => {
-        progress.onResult(result);
-        if (requiresSelfCheck) next.hidden = result !== 'reviewed';
-      },step.source?sourceSet(step.source[0]):undefined);
+        const saved=progress.onResult(result);
+        if (requiresSelfCheck) next.hidden = result !== 'reviewed'||saved===false;
+        return saved;
+      },step.source?sourceSet(step.source[0]):undefined,progress.writingDraft,progress.allowed);
       progress.sequence.watchFields(panel);
       progress.sequence.watchSequenceContext((_active, permitted, fullSequence) => {
         footer.hidden = fullSequence || !permitted;

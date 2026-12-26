@@ -1,0 +1,92 @@
+name: Gesamt-QA Folgerunde 1 Korrekturprüfung
+on:
+  push:
+    branches: ['dot/gesamtqa-folgerunde1-20261226']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git fetch --no-tags --no-recurse-submodules --depth=1 origin f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42 4221fee9754cd1fc9f1adc4f0867c22a5cf7f970 6804e2a6a30269c7b501427fda21d37be6d3c6fc 0e22010deac850369183fb2f5913849a68aa5d6c befd9d50be081a91b2b43ee5c22b3c61c6cabd9b 2a1217e8dd8526399ad3cab857adba39853f8091
+      - run: npm test && npm run check && npm run check:lernnetz
+      - run: npm run test:lernnetz
+      - run: node --test tests/qa-20261226-*.test.mjs tests/qa-r1*.test.mjs uhr/tests/clock-dialog-data.test.js
+      - run: node uhr/tools/validate-clock-dialog-data.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: course
+            scripts: 'study-browser.test.js study-browser-r4-stimuli.mjs study-browser-r4-audio.mjs study-browser-clock-practice.mjs'
+          - group: graph
+            scripts: 'study-browser-v4.mjs study-browser-step-expansion.mjs study-browser-v2-navigation.mjs study-browser-v2-full-branches.mjs'
+          - group: accessibility-routes
+            scripts: 'study-browser-v2-keyboard-list.mjs study-browser-v2-search-acceptance.mjs study-browser-v2-alias-progress.mjs study-browser-full-abilities.mjs'
+          - group: verbs
+            scripts: 'study-browser-r4-verbs.mjs study-browser-verb-levels.mjs study-browser-verb-application.mjs study-browser-grammar-expansion.mjs'
+          - group: progress-exam
+            scripts: 'study-browser-qa-b-dashboard.mjs study-browser-qa-d-verben-settings.mjs study-browser-v2-qa-r12-focus-exam.mjs study-browser-course-repair-v4.mjs qa-20261226-course-ui.mjs qa-20261226-r1-content-browser.mjs'
+    name: Browser ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+      - name: Unabhängige Browser-Prüfungen einzeln ausführen
+        shell: bash
+        run: |
+          set +e
+          export EDGE_PATH=$(command -v google-chrome)
+          export CHROMIUM="$EDGE_PATH"
+          status=0
+          for script in ${{ matrix.scripts }}; do
+            echo "== CASE: $script =="
+            timeout 420s node "tests/$script" .
+            rc=$?
+            echo "== RESULT: $script exit=$rc =="
+            if (( rc != 0 )); then status=1; fi
+          done
+          exit "$status"
+  clock-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git clone --depth=1 --branch dot/gesamtqa-folgerunde1-clock-20261226 https://github.com/Mwolff13-git/deutsch-a1-web.git "$RUNNER_TEMP/clock"
+      - run: test "$(git -C "$RUNNER_TEMP/clock" rev-parse HEAD)" = 0fae1c6f06210e631f3de86b388e148cbd4e5fc4
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+      - run: CHROMIUM=$(command -v google-chrome) node tests/qa-20261226-clock-native.mjs . "$RUNNER_TEMP/clock"
+      - run: CHROMIUM=$(command -v google-chrome) node tests/qa-r1-20261226-clock-browser.mjs . "$RUNNER_TEMP/clock"
+  verbs-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git clone --depth=1 --branch dot/gesamtqa-folgerunde1-verben-20261226 https://github.com/Mwolff13-git/a1-verben-web.git "$RUNNER_TEMP/verbs"
+      - run: test "$(git -C "$RUNNER_TEMP/verbs" rev-parse HEAD)" = 113a14f9f507ee8f365d5aa4ee1ffcd28f726f9b
+      - run: |
+          cd "$RUNNER_TEMP/verbs"
+          node --test $(find tests -maxdepth 1 -name '*.test.js' ! -name '*browser*' ! -name 'neon-nav-focus*')
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock playwright
+      - run: CHROMIUM=$(command -v google-chrome) VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs" node tests/qa-20261226-verbs-browser.mjs
+      - run: CHROMIUM=$(command -v google-chrome) VERBEN_STANDALONE_ROOT="$RUNNER_TEMP/verbs" node tests/qa-r1-verben-interleave-browser.mjs

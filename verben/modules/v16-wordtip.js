@@ -13,7 +13,7 @@ export function wordTips(mount){
     button.removeAttribute('aria-controls');
     tip.remove();onClose?.();
   };
-  const open=(button,spoken,meaning,{table=false,exercise=false,pronunciation,play,onClose}={})=>{
+  const open=(button,spoken,meaning,{table=false,exercise=false,preferMeaning=false,pronunciation,play,onClose}={})=>{
     if(current?.button===button){close();return false;}
     close();
     const holder=button.closest('.gv-tip-shell');
@@ -22,7 +22,7 @@ export function wordTips(mount){
     tip.setAttribute('role','group');tip.setAttribute('aria-label','Wortdetails · 单词详情');
     const sentence=button.dataset.wordSentence;
     const zh=document.createElement('span');zh.lang='zh-Hans';
-    zh.textContent=(table?meaning:contextualGloss(spoken,sentence)||meaning)||'暂无这个词在本句中的释义';
+    zh.textContent=(table||preferMeaning?meaning:contextualGloss(spoken,sentence)||meaning)||'暂无这个词在本句中的释义';
     const de=document.createElement('strong');de.lang='de';de.textContent=button.textContent||spoken;
     tip.append(de);
     const ipa=contextualIPA(spoken,sentence)||pronunciation;

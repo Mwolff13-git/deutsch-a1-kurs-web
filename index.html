@@ -2,7 +2,7 @@
 <html lang="de">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080A0B"><title>Deutsch A1 · Lernweg, Übungen und Lernnetz</title>
-<link rel="stylesheet" href="./_lernnetz/6ad09c41346eb6cb33d5e33b/styles.css" data-release-style="styles.css"><link rel="stylesheet" href="./_lernnetz/6ad09c41346eb6cb33d5e33b/study.css" data-release-style="study.css"><link rel="stylesheet" href="./_lernnetz/6ad09c41346eb6cb33d5e33b/modules/study/course-theme.css" data-release-style="modules/study/course-theme.css">
+<link rel="stylesheet" href="./_lernnetz/5e398575aa0fe9cb1ad02a16/styles.css" data-release-style="styles.css"><link rel="stylesheet" href="./_lernnetz/5e398575aa0fe9cb1ad02a16/study.css" data-release-style="study.css"><link rel="stylesheet" href="./_lernnetz/5e398575aa0fe9cb1ad02a16/modules/study/course-theme.css" data-release-style="modules/study/course-theme.css">
 <script type="application/lernnetz-module" data-release-script="modules/study/app.js"></script></head>
 <body class="course-site course-study"><a class="skip" href="#inhalt">Zum Inhalt · 跳到内容</a><div class="shell">
 <header class="masthead"><h1>Deutsch A1</h1>
@@ -112,8 +112,11 @@ const loadRelease = async function loadRelease(version, base, browser = window, 
       if (recovering) return;
     }
     if (retried) {
-      current.searchParams.delete(retryParam);
-      try { history.replaceState(history.state, '', current.href); } catch { /* optional URL cleanup */ }
+      try {
+        const latest = new URL(location.href);
+        latest.searchParams.delete(retryParam);
+        history.replaceState(history.state, '', latest.href);
+      } catch { /* optional URL cleanup */ }
     }
     // On a bfcache restore, retain the document and its pinned dependencies;
     // the exam shield owns its own pageshow/focus/storage revalidation.
@@ -121,7 +124,7 @@ const loadRelease = async function loadRelease(version, base, browser = window, 
     recover();
   }
 };
-void loadRelease('6ad09c41346eb6cb33d5e33b', new URL('./', import.meta.url));
+void loadRelease('5e398575aa0fe9cb1ad02a16', new URL('./', import.meta.url));
 </script>
 <!-- lernnetz-release:end -->
 </body></html>

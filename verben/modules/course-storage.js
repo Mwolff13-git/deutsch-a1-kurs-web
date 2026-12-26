@@ -11,8 +11,17 @@
     if(status)status.hidden=failed.size===0;
     return ok;
   }
-  function save(scope, entries) {
+  function allowed(){
     if(root.document?.body?.hasAttribute('data-exam-blocked'))return false;
+    try{
+      const raw=root.localStorage.getItem('de-a1.exam-attempts.v1');
+      if(raw===null)return true;
+      const state=JSON.parse(raw);
+      return state?.schemaVersion===1&&state.current===null&&state.completed!==null&&typeof state.completed==='object'&&!Array.isArray(state.completed);
+    }catch{return false;}
+  }
+  function save(scope, entries) {
+    if(!allowed())return false;
     const previous=[], written=[];
     const write=(storage,key,value)=>value===null?storage.removeItem(key):storage.setItem(key,value);
     try {
@@ -35,8 +44,8 @@
   }
   root.A1CourseVerbsStorage = Object.freeze({
     getItem(key) { return root.localStorage.getItem(prefix + key); },
-    setItem(key, value) { if(root.document?.body?.hasAttribute('data-exam-blocked'))throw Error('blocked');root.localStorage.setItem(prefix + key, value); },
-    removeItem(key) { if(root.document?.body?.hasAttribute('data-exam-blocked'))throw Error('blocked');root.localStorage.removeItem(prefix + key); },
-    save, report:indicate
+    setItem(key, value) { if(!allowed())throw Error('blocked');root.localStorage.setItem(prefix + key, value); },
+    removeItem(key) { if(!allowed())throw Error('blocked');root.localStorage.removeItem(prefix + key); },
+    save, allowed, report:indicate
   });
 })(window);

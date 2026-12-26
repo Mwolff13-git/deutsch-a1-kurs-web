@@ -12,6 +12,15 @@ const m=new Map(),prefix=variant==='embedded'?'a1-kurs:verben:':'';
 const storage={getItem:k=>m.get(prefix+k)??null,setItem:(k,v)=>m.set(prefix+k,String(v)),removeItem:k=>m.delete(prefix+k),
   save:(scope,values)=>{for(const [k,v] of values)(v===null?storage.removeItem(k):storage.setItem(k,v));return true;}};
 let noPlus=false;
+// Scheduling adapter: fake IndexedDB requests retain asynchronous latch order;
+// actual browser exclusion is tested separately with two tabs.
+globalThis.indexedDB={open(){
+ const request={result:{close(){},transaction(){return {objectStore(){return {get(){
+  const latch={};queueMicrotask(()=>latch.onsuccess?.());return latch;
+ }};}};}}};
+ queueMicrotask(()=>request.onsuccess?.());
+ return request;
+}};
 function dom(){
   const doc={};
   class El{
@@ -47,54 +56,55 @@ globalThis.fetch=async url=>{
 };
 const {boot}=await import(new URL('modules/learning-ui.js',app));
 const begin=target=>boot({base:()=>base,extend(){},mount:target,mastered:()=>({}),stop(){},zh:()=>true,header(){}});
-function click(target,action,choice){
+async function click(target,action,choice){
   assert.match(target.innerHTML,new RegExp('data-action="'+action+'"','u'));
   const button={dataset:{action,choice:String(choice??0)}};
-  for(const cb of target.listeners.click)cb({target:{closest:selector=>selector==='button[data-action]'?button:null}});
+  for(const cb of target.listeners.click)cb({target:{closest:selector=>selector==='button[data-action]'?button:null},preventDefault(){}});
+  await new Promise(resolve=>setImmediate(resolve));
 }
-const answer=(target,text)=>{
+const answer=async(target,text)=>{
   const options=[...target.innerHTML.matchAll(/data-action="roundAnswer" data-choice="(\d)"[^>]*>([^<]*)<\/button>/gu)];
   const option=options.find(x=>x[2]===text);
   assert.ok(option,'choice '+text+' not available');
-  click(target,'roundAnswer',Number(option[1]));
-  click(target,'roundNext');
+  await click(target,'roundAnswer',Number(option[1]));
+  await click(target,'roundNext');
 };
 const data=()=>JSON.parse(storage.getItem('a1-verben-guided-v15'));
 
 test('public boot/controller: 11 flow through reload and retries; only one 11-answer score',async()=>{
   await begin(mount);
-  click(mount,'resume');assert.match(mount.innerHTML,/gv-card/);click(mount,'task');
+  await click(mount,'resume');assert.match(mount.innerHTML,/gv-card/);await click(mount,'task');
   assert.match(mount.innerHTML,/1 von 11/u);
   for(const [n,item] of roundData.verbs.sein.round.entries()){
     assert.match(mount.innerHTML,new RegExp((n+1)+' von 11','u'));
-    answer(mount,item.answer);
+    await answer(mount,item.answer);
   }
   assert.match(mount.innerHTML,/7 von 11/u);assert.equal(data().performance,undefined);
-  answer(mount,'bin');assert.match(mount.innerHTML,/8 von 11/u);
+  await answer(mount,'bin');assert.match(mount.innerHTML,/8 von 11/u);
   const second=dom();
-  await begin(second);click(second,'resume');assert.match(second.innerHTML,/8 von 11/u);
-  for(let n=8;n<=11;n++){assert.match(second.innerHTML,new RegExp(n+' von 11','u'));answer(second,'sind');}
+  await begin(second);await click(second,'resume');assert.match(second.innerHTML,/8 von 11/u);
+  for(let n=8;n<=11;n++){assert.match(second.innerHTML,new RegExp(n+' von 11','u'));await answer(second,'sind');}
   assert.match(second.innerHTML,/data-eleven-phase="plusRetry"/u);
   assert.equal(data().performance,undefined);
-  answer(second,'sind');
+  await answer(second,'sind');
   assert.match(second.innerHTML,/10 von 11 richtig/u);
   assert.deepEqual(data().performance.sein,{correct:10,total:11});
-  click(second,'roundFinish');
+  await click(second,'roundFinish');
   assert.match(second.innerHTML,/gv-card/u);
   assert.match(second.innerHTML,/haben/u);
 });
 test('unavailable catalogue preserves current v23 round without issuing or scoring a smaller round',async()=>{
   m.clear();
-  const first=dom();await begin(first);click(first,'resume');click(first,'task');
-  for(const item of roundData.verbs.sein.round)answer(first,item.answer);
+  const first=dom();await begin(first);await click(first,'resume');await click(first,'task');
+  for(const item of roundData.verbs.sein.round)await answer(first,item.answer);
   const saved=storage.getItem('a1-verben-round-v16');
   noPlus=true;
-  const restored=dom();await begin(restored);click(restored,'resume');
+  const restored=dom();await begin(restored);await click(restored,'resume');
   assert.match(restored.innerHTML,/Übungen gerade nicht verfügbar/u);
   assert.doesNotMatch(restored.innerHTML,/data-action="roundAnswer"/u);
   assert.equal(storage.getItem('a1-verben-round-v16'),saved);
   noPlus=false;
-  click(restored,'retryPlusData');
+  await click(restored,'retryPlusData');
   await new Promise(r=>setImmediate(r));
   assert.match(restored.innerHTML,/7 von 11/u);
   assert.equal(data().performance,undefined);

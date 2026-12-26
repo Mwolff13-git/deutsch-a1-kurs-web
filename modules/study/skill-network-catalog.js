@@ -48,7 +48,7 @@ export function mountCourseCatalog({network,add,bilingual}){
  }
  function fetchSet(set){
    if(!fetched.has(set.id)){
-     const result=readJSON('inhalte/lernen/sets/'+set.file).then(data=>validateSet(data,set));
+     const result=readJSON('inhalte/lernen/sets/'+set.file,{recover:false}).then(data=>validateSet(data,set));
      fetched.set(set.id,result);
      result.catch(()=>{if(fetched.get(set.id)===result)fetched.delete(set.id);});
    }
@@ -177,7 +177,7 @@ export function mountCourseCatalog({network,add,bilingual}){
    if(expanded||!canDisplayNetwork())return Promise.resolve();
    if(loading)return loading;
    catalogueStatus.textContent='Kursinhalte laden … · 正在加载课程内容…';
-   loading=readJSON('inhalte/lernen/katalog.json').then(validateCatalogue).then(build).catch(()=>{
+   loading=readJSON('inhalte/lernen/katalog.json',{recover:false}).then(validateCatalogue).then(build).catch(()=>{
      if(!canDisplayNetwork())return;
      catalogueStatus.textContent='Kursinhalte konnten nicht geladen werden. · 无法加载课程内容。';
      root.replaceChildren();

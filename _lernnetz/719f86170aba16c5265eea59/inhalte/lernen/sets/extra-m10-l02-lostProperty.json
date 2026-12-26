@@ -1,0 +1,135 @@
+{
+  "id": "extra-m10-l02-lostProperty",
+  "title": "Was gehört mir?",
+  "zh": "哪件是我的？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m10-l02-lostProperty-1",
+      "type": "choice",
+      "prompt": "Welche Fundmeldung passt zu allen Angaben? Das allein zeigt noch nicht, wem der Gegenstand gehört.",
+      "zh": "哪条招领信息符合所有描述？仅凭描述相符还不能确定物品是谁的。",
+      "options": [
+        {
+          "text": "Blaue Tasche, gefunden im Bus 8",
+          "zh": "蓝色的包，在 8 路公交车上找到",
+          "feedback": {
+            "de": "Farbe und Gegenstand passen, die Busnummer 8 stimmt aber nicht mit 6 überein.",
+            "zh": "颜色和物品符合描述，但 8 路与 6 路公交车不一致。"
+          }
+        },
+        {
+          "text": "Blaue Tasche, gefunden im Bus 6",
+          "zh": "蓝色的包，在 6 路公交车上找到"
+        },
+        {
+          "text": "Schwarze Tasche, gefunden im Bus 6",
+          "zh": "黑色的包，在 6 路公交车上找到",
+          "feedback": {
+            "de": "Busnummer und Gegenstand passen, aber gesucht ist eine blaue, keine schwarze Tasche.",
+            "zh": "线路和物品符合，但丢失的是蓝色包，不是黑色包。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我的包丢在了 6 路公交车上。包是蓝色的。",
+      "title": "Was gehört mir?",
+      "titleZh": "哪件是我的？",
+      "sourceId": "m10-l02",
+      "skill": "read",
+      "passage": "Ich habe meine Tasche im Bus 6 verloren. Sie ist blau.",
+      "feedback": {
+        "de": "Gegenstand, Farbe und Buslinie stimmen: eine blaue Tasche im Bus 6.",
+        "zh": "物品、颜色和线路都符合：6 路公交车上的蓝色包。"
+      }
+    },
+    {
+      "id": "extra-m10-l02-lostProperty-2",
+      "type": "choice",
+      "prompt": "Welche Fundmeldung passt zu allen Angaben? Das allein zeigt noch nicht, wem der Gegenstand gehört.",
+      "zh": "哪条招领信息符合所有描述？仅凭描述相符还不能确定物品是谁的。",
+      "options": [
+        {
+          "text": "Schwarzer Rucksack, gefunden im Bus 6",
+          "zh": "黑色背包，在 6 路公交车上找到",
+          "feedback": {
+            "de": "Der Rucksack und die Farbe passen, aber verloren wurde er in Bus 8, nicht in Bus 6.",
+            "zh": "背包和颜色符合，但丢在 8 路公交车，不是 6 路。"
+          }
+        },
+        {
+          "text": "Schwarze Tasche, gefunden im Bus 8",
+          "zh": "黑色的包，在 8 路公交车上找到",
+          "feedback": {
+            "de": "Farbe und Busnummer passen, aber gesucht ist ein Rucksack, keine Tasche.",
+            "zh": "颜色和线路符合，但丢的是背包，不是普通包。"
+          }
+        },
+        {
+          "text": "Schwarzer Rucksack, gefunden im Bus 8",
+          "zh": "黑色背包，在 8 路公交车上找到"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我的背包是黑色的。我把它丢在了 8 路公交车上。",
+      "title": "Was gehört mir?",
+      "titleZh": "哪件是我的？",
+      "sourceId": "m10-l02",
+      "skill": "read",
+      "passage": "Mein Rucksack ist schwarz. Ich habe ihn im Bus 8 verloren.",
+      "feedback": {
+        "de": "Gegenstand, Farbe und Buslinie stimmen: ein schwarzer Rucksack im Bus 8.",
+        "zh": "物品、颜色和线路都符合：8 路公交车上的黑色背包。"
+      }
+    },
+    {
+      "id": "extra-m10-l02-lostProperty-3",
+      "type": "choice",
+      "prompt": "Welche Fundmeldung passt zu allen Angaben? Das allein zeigt noch nicht, wem der Gegenstand gehört.",
+      "zh": "哪条招领信息符合所有描述？仅凭描述相符还不能确定物品是谁的。",
+      "options": [
+        {
+          "text": "Rote Brille, gefunden im Bus 6",
+          "zh": "红色眼镜，在 6 路公交车上找到"
+        },
+        {
+          "text": "Blaue Brille, gefunden im Bus 6",
+          "zh": "蓝色眼镜，在 6 路公交车上找到",
+          "feedback": {
+            "de": "Brille und Busnummer passen, die Farbe ist aber anders als die gesuchte rote Farbe.",
+            "zh": "物品和线路符合，但颜色不是丢失的红色。"
+          }
+        },
+        {
+          "text": "Rote Brille, gefunden im Bus 8",
+          "zh": "红色眼镜，在 8 路公交车上找到",
+          "feedback": {
+            "de": "Brille und Farbe passen, aber die Busnummer muss 6 statt 8 sein.",
+            "zh": "眼镜和颜色符合，但线路应为 6 而非 8。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我的红色眼镜丢在了 6 路公交车上。",
+      "title": "Was gehört mir?",
+      "titleZh": "哪件是我的？",
+      "sourceId": "m10-l02",
+      "skill": "read",
+      "passage": "Ich habe meine rote Brille im Bus 6 verloren.",
+      "feedback": {
+        "de": "Gegenstand, Farbe und Buslinie stimmen: eine rote Brille im Bus 6.",
+        "zh": "物品、颜色和线路都符合：6 路公交车上的红色眼镜。"
+      }
+    }
+  ]
+}

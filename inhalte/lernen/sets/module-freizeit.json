@@ -14,11 +14,16 @@
         {
           "text": "das Kino",
           "zh": "电影院",
-          "ipa": "ˈkiːno"
+          "ipa": "ˈkiːno",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Gehen wir ins Kino?"
+      "passage": "Gehen wir ins Kino?",
+      "audio": {
+        "normal": "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav",
+        "slow": "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav"
+      }
     },
     {
       "id": "freizeit-word-2",
@@ -29,11 +34,16 @@
         {
           "text": "die Einladung",
           "zh": "邀请",
-          "ipa": "ˈaɪ̯nlaːdʊŋ"
+          "ipa": "ˈaɪ̯nlaːdʊŋ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Danke für die Einladung."
+      "passage": "Danke für die Einladung.",
+      "audio": {
+        "normal": "medien/lernen/0e2353fa530d5122c5fe4761cc64bafb8ca70646ecc33bd9c8170e1664d6807c.wav",
+        "slow": "medien/lernen/fc8c3702bf2de29b67a12d9f22c5df0655e1ed9662ccfa4f0e53fe0f3b56c978.wav"
+      }
     },
     {
       "id": "freizeit-word-3",
@@ -44,11 +54,16 @@
         {
           "text": "der Regen",
           "zh": "雨",
-          "ipa": "ˈʁeːɡn̩"
+          "ipa": "ˈʁeːɡn̩",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Bei Regen bleiben wir zu Hause."
+      "passage": "Bei Regen bleiben wir zu Hause.",
+      "audio": {
+        "normal": "medien/lernen/d58017660bbd1f6aa80364090530aca3341a9f8c495fc9a790116cbf9ce523d1.wav",
+        "slow": "medien/lernen/6fee446ffab1647ace78d5a2d854955756da805e6b564f5772bc750b0076686d.wav"
+      }
     },
     {
       "id": "freizeit-word-4",
@@ -59,7 +74,8 @@
         {
           "text": "der Treffpunkt",
           "zh": "集合地点",
-          "ipa": "ˈtʁɛfpʊŋkt"
+          "ipa": "ˈtʁɛfpʊŋkt",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",

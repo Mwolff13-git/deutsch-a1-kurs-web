@@ -9,28 +9,37 @@
       "id": "special-m03-l02-word-order-illustration-1",
       "type": "card",
       "prompt": "Ich stehe um sieben Uhr auf.",
-      "zh": "时间置于句首",
+      "zh": "我七点起床。",
       "sourceType": "a1-instruction-example",
       "sourceId": "m03-l02",
-      "passage": "Um sieben Uhr stehe ich auf."
+      "passage": "Um sieben Uhr stehe ich auf.",
+      "passageZh": "把时间放在句首：“七点，我起床。”",
+      "help": "Im Aussagesatz steht das konjugierte Verb „stehe“ an zweiter Stelle (nach dem ersten Satzglied). Die Zeitangabe „Um sieben Uhr“ zählt dabei als ein Satzglied; das Subjekt „ich“ steht hinter dem Verb. Das trennbare Präfix „auf“ bleibt am Satzende.",
+      "helpZh": "陈述句中，变位动词 stehe 位于第二位置，即紧跟在第一个句子成分之后。整个时间状语 Um sieben Uhr 算作一个成分，所以主语 ich 在动词后面。可分前缀 auf 仍在句末。"
     },
     {
       "id": "special-m03-l02-word-order-illustration-2",
       "type": "card",
       "prompt": "Ich fange um acht Uhr an.",
-      "zh": "时间置于句首",
+      "zh": "我八点开始。",
       "sourceType": "a1-instruction-example",
       "sourceId": "m03-l02",
-      "passage": "Um acht Uhr fange ich an."
+      "passage": "Um acht Uhr fange ich an.",
+      "passageZh": "把时间放在句首：“八点，我开始。”",
+      "help": "Im Aussagesatz steht das konjugierte Verb „fange“ an zweiter Stelle (nach dem ersten Satzglied). Die Zeitangabe „Um acht Uhr“ zählt dabei als ein Satzglied; das Subjekt „ich“ steht hinter dem Verb. Das trennbare Präfix „an“ bleibt am Satzende.",
+      "helpZh": "陈述句中，变位动词 fange 位于第二位置，即紧跟在第一个句子成分之后。整个时间状语 Um acht Uhr 算作一个成分，所以主语 ich 在动词后面。可分前缀 an 仍在句末。"
     },
     {
       "id": "special-m03-l02-word-order-illustration-3",
       "type": "card",
       "prompt": "Wir frühstücken um halb acht.",
-      "zh": "时间置于句首",
+      "zh": "我们七点半吃早餐。",
       "sourceType": "a1-instruction-example",
       "sourceId": "m03-l02",
-      "passage": "Um halb acht frühstücken wir."
+      "passage": "Um halb acht frühstücken wir.",
+      "passageZh": "把时间放在句首：“七点半，我们吃早餐。”",
+      "help": "Im Aussagesatz steht das konjugierte Verb „frühstücken“ an zweiter Stelle (nach dem ersten Satzglied). Die Zeitangabe „Um halb acht“ zählt dabei als ein Satzglied; das Subjekt „wir“ steht hinter dem Verb.",
+      "helpZh": "陈述句中，变位动词 frühstücken 位于第二位置，即紧跟在第一个句子成分之后。整个时间状语 Um halb acht 算作一个成分，所以主语 wir 在动词后面。"
     }
   ]
 }

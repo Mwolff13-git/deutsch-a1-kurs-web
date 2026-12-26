@@ -5,13 +5,24 @@ const scope = (attempt, entryId) => JSON.stringify([
 ]);
 const copy = value => Array.isArray(value) ? value.slice() : value;
 
-export function createExamAnswerDraft() {
-  let key, draft, readable = false;
+export function createExamAnswerDraft({warningTarget} = {}) {
+  let key, draft, readable = false, warningInstalled = false;
+  const warnBeforeLeave = event => { event.preventDefault(); event.returnValue = true; };
+  // The warning follows the unsaved document-local data, not the question's
+  // mounted DOM. A route change can hide the active exam without ending it.
+  function syncWarning() {
+    const needed = draft !== undefined;
+    if (!warningTarget || needed === warningInstalled) return;
+    if (needed) warningTarget.addEventListener('beforeunload', warnBeforeLeave);
+    else warningTarget.removeEventListener('beforeunload', warnBeforeLeave);
+    warningInstalled = needed;
+  }
 
   function clear() {
     key = undefined;
     draft = undefined;
     readable = false;
+    syncWarning();
   }
 
   return {
@@ -25,6 +36,7 @@ export function createExamAnswerDraft() {
         ? scope(attempt, attempt.entries[attempt.index]) : undefined;
       if (next !== key) draft = undefined;
       key = next;
+      syncWarning();
     },
     forQuestion(attempt, entryId) {
       const question = scope(attempt, entryId);
@@ -32,10 +44,10 @@ export function createExamAnswerDraft() {
       return {
         read: () => visible() && draft ? {value: copy(draft.value)} : undefined,
         write(value) {
-          if (visible()) draft = {value: copy(value)};
+          if (visible()) { draft = {value: copy(value)}; syncWarning(); }
         },
         discard() {
-          if (visible()) draft = undefined;
+          if (visible()) { draft = undefined; syncWarning(); }
         },
       };
     },

@@ -3,17 +3,18 @@ import {readJSON} from './assets.js';
 import {canDisplayNetwork,canDisplayNetworkTarget} from './exam-network-policy.js';
 import {watchExamState} from './exam-attempts.js';
 import {capabilityById, capabilityVariants, learningCapabilities} from './learning-capabilities-v1.js?v=netz35';
-import {createLearningProgress, learningResult, tracksSequenceActions} from './learning-progress-v2.js?v=netz35';
+import {createLearningProgress, sequenceRunIdentity, tracksSequenceActions} from './learning-progress-v2.js?v=netz35';
 import {validateCatalogue} from './model.js';
 import {searchLiteral,searchForms,searchFormsMatch} from './skill-network-search.js';
 import {createNetwork} from './skill-network-model.js?v=netz16-sectors1';
-import {statusLabel} from './skill-network-progress.js';
+import {progressSnapshotFromView, progressState, statusLabel} from './skill-network-progress.js';
 import {capabilityHref, capabilityConclusionVariants, capabilityTarget, carryFullSequencePreview, isFullSequencePreview, matchesAbilitySequence, sequenceNextStep, sequenceTaskHref} from './learning-sequence-navigation.js';
 import {topicHref, topicIdsForCapability, topicLinksInto} from './learning-topic-navigation.js';
 
 export {capabilityBacklinks, capabilityConclusionVariants, capabilityTarget} from './learning-sequence-navigation.js';
 
 const overview = '#faehigkeiten';
+const unavailableProgress = snapshot => snapshot?.warnings?.some(warning => ['storage','damaged'].includes(warning)) === true;
 const viewLabels = new Map([
   ['map', ['Karte', '关系图']],
   ['list', ['Liste', '列表']],
@@ -125,17 +126,27 @@ export function relatedTopicLoader({available,loadCatalogue,loading,show,failed}
   };
 }
 
+// One consistent view for the labels and current sequence marker. A
+// partially readable store is still unknown, even when a record happened
+// to be recovered before the read failed.
+export function capabilityProgressLabels(snapshot,targets,{sequence=null,full=false}={}){
+  const view=progressSnapshotFromView(snapshot);
+  const next=!unavailableProgress(snapshot)&&sequence&&sequenceNextStep(snapshot,sequence,
+    {full:full||tracksSequenceActions(snapshot,sequence)});
+  return targets.map(target=>({result:progressState(view,target),current:next?.targetId===target}));
+}
+
 function mountCapabilities(shell) {
   const content = shell.querySelector('.capabilities-content');
   const status = shell.querySelector('.capabilities-status');
   const progress = createLearningProgress();
-  let catalogueRequest, nodes, rendered, storageFailure, renderedSequence;
+  let catalogueRequest, nodes, rendered, storageFailure, renderedSequence, renderedUnavailable;
   let view = 'map';
   let renderVersion = 0;
   const getNodes = () => nodes ??= new Map(createNetwork().nodes.map(node => [node.id, node]));
 
   function loadCatalogue() {
-    catalogueRequest ??= readJSON('inhalte/lernen/katalog.json')
+    catalogueRequest ??= readJSON('inhalte/lernen/katalog.json',{recover:false})
       .then(validateCatalogue)
       .then(sets => new Map(sets.map(set => [set.id, set])))
       .catch(error => {
@@ -205,7 +216,7 @@ function mountCapabilities(shell) {
   function begin(ability,{restart=false}={}) {
     const ids = ability.steps.map(step => step.targetId);
     const snapshot = progress.snapshot();
-    if(snapshot.warnings.includes('storage')){remember({ok:false,reason:'storage'});return;}
+    if(unavailableProgress(snapshot)){refreshProgress();return;}
     const active=savedSequence(snapshot,ability.id);
     const trackActions = isFullSequencePreview() || tracksSequenceActions(snapshot, active);
     // The detail may have been open before another tab started this ability.
@@ -224,7 +235,10 @@ function mountCapabilities(shell) {
   const savedSequence = (snapshot, id) => (snapshot.sequences ?? [snapshot.activeSequence])
     .find(sequence => sequence?.skillId === id && (!isFullSequencePreview() || matchesAbilitySequence(sequence)));
 
-  const sequenceSignature=(snapshot,sequence)=>JSON.stringify(sequence?[sequence.skillId,sequence.startedAt,sequence.taskIds,tracksSequenceActions(snapshot,sequence)]:null);
+  const sequenceSignature=(snapshot,sequence)=>JSON.stringify(sequence?[
+    sequenceRunIdentity(snapshot,sequence),tracksSequenceActions(snapshot,sequence),
+    !sequenceNextStep(snapshot,sequence,{full:isFullSequencePreview()||tracksSequenceActions(snapshot,sequence)})
+  ]:null);
 
   function relatedTopics(article, id) {
     const ids = topicIdsForCapability(id);
@@ -278,9 +292,11 @@ function mountCapabilities(shell) {
     }
   }
 
-  function showStorageStatus() {
+  function showStorageStatus(snapshot = progress.snapshot()) {
     status.querySelector('.capability-storage-status')?.remove();
-    if (storageFailure) {
+    if (unavailableProgress(snapshot)) {
+      add(status, 'span', statusLabel.unknown.slice(1), 'capability-storage-status');
+    } else if (storageFailure) {
       add(status, 'span', ['Der Lernstand konnte nicht gespeichert werden.', '未能保存学习进度。'], 'capability-storage-status');
     }
   }
@@ -290,30 +306,31 @@ function mountCapabilities(shell) {
     showStorageStatus();
   }
 
-  function refreshProgress() {
+  function refreshProgress({snapshot} = {}) {
     if (!canDisplayNetwork()) return;
+    snapshot ??= progress.snapshot();
+    const unavailable = unavailableProgress(snapshot);
+    showStorageStatus(snapshot);
     const labels = content.querySelectorAll('[data-progress-target]');
-    if (!labels.length) return;
-    const snapshot = progress.snapshot();
     const route = parseCapabilityHash(location.hash);
     const ability = route?.id && capabilityById.get(route.id);
-    const active = ability && savedSequence(snapshot, ability.id);
-    if (ability&&route.phase!=='abschluss'&&renderedSequence!==sequenceSignature(snapshot,active)) {
-      // Rebuild the toolbar and task links as their sequence context changed.
-      // Progress-only changes use the targeted label updates below.
+    const active = !unavailable && ability && savedSequence(snapshot, ability.id);
+    if (ability&&(renderedUnavailable!==unavailable||route.phase!=='abschluss'&&renderedSequence!==sequenceSignature(snapshot,active))) {
+      // Rebuild the toolbar and task links when storage availability or
+      // sequence context changes. Do not infer fresh work from damaged data.
       rendered = undefined;
-      render();
+      render({snapshot});
       return;
     }
+    if (!labels.length) return;
     const sequence = route?.phase==='folge'&&active;
-    const next = sequence && sequenceNextStep(snapshot, sequence, {full:isFullSequencePreview()});
-    for (const label of labels) {
-      const target = label.dataset.progressTarget;
-      const result = learningResult(snapshot, target);
+    const states=capabilityProgressLabels(snapshot,[...labels].map(label=>label.dataset.progressTarget),
+      {sequence,full:isFullSequencePreview()});
+    for (const [index,label] of labels.entries()) {
+      const {result,current}=states[index];
       const [, de, zh] = statusLabel[result];
       label.replaceChildren();
       add(label, 'span', [de, zh]);
-      const current = next?.targetId === target;
       const item = label.closest('.capability-step');
       if (current) {
         item.setAttribute('aria-current', 'step');
@@ -324,17 +341,23 @@ function mountCapabilities(shell) {
     }
   }
 
-  function renderDetail(ability, phase) {
+  function renderDetail(ability, phase, snapshot) {
     const article = add(content, 'article', null, 'capability-detail');
     const toolbar = add(article, 'div', null, 'capability-toolbar');
     link(toolbar, ['Alle Fähigkeiten', '所有学习技能'], overview, 'capability-back');
     const heading = add(article, 'h3', ability.title);
     heading.tabIndex = -1;
-    const snapshot = progress.snapshot();
-    const active = savedSequence(snapshot, ability.id);
+    const unavailable = unavailableProgress(snapshot);
+    const active = !unavailable && savedSequence(snapshot, ability.id);
     const tracked = tracksSequenceActions(snapshot, active);
+    renderedUnavailable=unavailable;
     renderedSequence=sequenceSignature(snapshot,active);
     if (phase === 'abschluss') {
+      if (unavailable) {
+        add(article,'p',statusLabel.unknown.slice(1));
+        link(article,['Zur Fähigkeit','返回学习技能'],capabilityHref(ability.id),'open-step');
+        return heading;
+      }
       const full = isFullSequencePreview() || tracked;
       const unfinished = active && sequenceNextStep(snapshot, active, {full});
       if (unfinished && full) {
@@ -342,7 +365,21 @@ function mountCapabilities(shell) {
         link(article, ['Zur offenen Übungsfolge', '返回未完成的练习序列'], capabilityHref(ability.id, 'folge'), 'open-step');
         return heading;
       }
-      if (active && !unfinished) remember(progress.finishSequence(ability.id));
+      if (active && !unfinished) {
+        const fresh=progress.snapshot();
+        if(unavailableProgress(fresh)){
+          add(article,'p',statusLabel.unknown.slice(1));
+          link(article,['Zur Fähigkeit','返回学习技能'],capabilityHref(ability.id),'open-step');
+          renderedUnavailable=true;
+          return heading;
+        }
+        const outcome=progress.finishSequence(ability.id,{expected:sequenceRunIdentity(snapshot,active)});
+        remember(outcome);
+        if(!outcome.ok){
+          link(article,['Zur offenen Übungsfolge','返回未完成的练习序列'],capabilityHref(ability.id,'folge'),'open-step');
+          return heading;
+        }
+      }
       conclusion(article, ability);
       return heading;
     }
@@ -350,12 +387,26 @@ function mountCapabilities(shell) {
     add(article, 'p', ability.goal, 'capability-goal');
     if (ability.languageHelp) add(article, 'p', ability.languageHelp, 'capability-transfer-hint');
     const sequence = add(article, 'div', null, 'capability-toolbar');
-    if (phase === 'folge' && active) {
+    if (unavailable) {
+      add(sequence,'p',['Übungsfolge momentan nicht verfügbar.','练习序列暂不可用。']);
+    } else if (phase === 'folge' && active) {
       const full = isFullSequencePreview() || tracked;
+      const expected=sequenceRunIdentity(snapshot,active);
+      if(full&&!sequenceNextStep(snapshot,active,{full})){
+        const finish=link(sequence,['Übungsfolge abschließen','完成练习序列'],capabilityHref(ability.id,'abschluss'),'open-step');
+        const stillSame=event=>{
+          const fresh=progress.snapshot(),current=savedSequence(fresh,ability.id);
+          if(unavailableProgress(fresh)||!current||sequenceRunIdentity(fresh,current)!==expected||sequenceNextStep(fresh,current,{full})){
+            event.preventDefault();refreshProgress();
+          }
+        };
+        for(const event of ['click','auxclick','contextmenu'])finish.addEventListener(event,stillSame);
+      }
       button(sequence, full ? ['Übungsfolge verlassen', '退出练习序列'] : ['Übungsfolge jetzt beenden', '现在结束练习序列'], () => {
-        const outcome = progress.finishSequence(ability.id);
+        if(unavailableProgress(progress.snapshot())){refreshProgress();return;}
+        const outcome = progress.finishSequence(ability.id,{expected});
         remember(outcome);
-        if (!full || outcome.ok) location.hash = capabilityHref(ability.id, full ? undefined : 'abschluss');
+        if (outcome.ok) location.hash = capabilityHref(ability.id, full ? undefined : 'abschluss');
       });
     } else {
       if (active) {
@@ -416,7 +467,7 @@ function mountCapabilities(shell) {
     return true;
   }
 
-  function render({focus = false} = {}) {
+  function render({focus = false,snapshot} = {}) {
     if (closeIfBlocked()) return;
     const route = parseCapabilityHash(location.hash);
     if (!shell.open && !route) return;
@@ -430,10 +481,13 @@ function mountCapabilities(shell) {
     if (route?.valid === false) {
       add(status, 'span', ['Diese Fähigkeit ist nicht verfügbar.', '找不到此学习技能。']);
     }
-    showStorageStatus();
-    const heading = route?.id ? renderDetail(capabilityById.get(route.id), route.phase) : shell.querySelector('summary');
+    snapshot ??= progress.snapshot();
+    showStorageStatus(snapshot);
+    const heading = route?.id ? renderDetail(capabilityById.get(route.id), route.phase,snapshot) : shell.querySelector('summary');
     if (!route?.id) directory();
-    refreshProgress();
+    // The conclusion has no progress labels and may have finished a
+    // sequence. Its own fresh guard handles the transition without recursion.
+    if(route?.phase!=='abschluss')refreshProgress({snapshot});
     if (focus && route) requestAnimationFrame(() => {
       if (version !== renderVersion || !canDisplayNetwork()) return;
       heading.focus({preventScroll: true});
@@ -444,6 +498,7 @@ function mountCapabilities(shell) {
   shell.addEventListener('toggle', () => render());
   window.addEventListener('hashchange', () => render({focus: true}));
   window.addEventListener('pageshow', refreshProgress);
+  window.addEventListener('focus', refreshProgress);
   window.addEventListener('storage', refreshProgress);
   watchExamState(closeIfBlocked);
   document.addEventListener('click', event => {
@@ -452,7 +507,7 @@ function mountCapabilities(shell) {
     if (!anchor || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const hash = anchor.getAttribute('href');
     const route = parseCapabilityHash(hash);
-    if (route?.id && !route.phase) remember(progress.chooseSkill(route.id));
+    if (route?.id && !route.phase && !unavailableProgress(progress.snapshot())) remember(progress.chooseSkill(route.id));
     if (hash === location.hash) render({focus: true});
   });
   render({focus: Boolean(parseCapabilityHash(location.hash))});

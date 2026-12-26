@@ -1,0 +1,676 @@
+{
+  "audioRows": [
+    {
+      "targetSet": "module-kennenlernen",
+      "targetId": "kennenlernen-word-4",
+      "sourceSet": "lernweg-tag-02",
+      "sourceId": "d02-m01-l04-listen-wort1",
+      "text": "buchstabieren",
+      "normal": "medien/lernen/f4409a7b85c94c20e49bd22aab0d31ed5592003ea252406771f976615bb7914f.wav",
+      "slow": "medien/lernen/5be46b52ab18f60bc7737bd77d83668145003e902c0c58d861330cebd64ffe7e.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "lernweg-tag-13",
+      "targetId": "d13-m04-l01-review-frage",
+      "sourceSet": "lernweg-tag-03",
+      "sourceId": "d03-m02-l01-listen-frage",
+      "text": "Wie viel? / Wie viele?",
+      "normal": "medien/lernen/193520af00d5db9c47fde95ebc15cd23305a2318a4739b8bc716ad1e237190e3.wav",
+      "slow": "medien/lernen/54dee302b5c23405e9fb95cc1364fedfe3eba6bf1995fc3b78ac7bbc1a4e3759.wav",
+      "slowRate": "1"
+    },
+    {
+      "targetSet": "lernweg-tag-13",
+      "targetId": "d13-m05-l01-listen-frage",
+      "sourceSet": "lernweg-tag-03",
+      "sourceId": "d03-m02-l01-listen-frage",
+      "text": "Wie viel? / Wie viele?",
+      "normal": "medien/lernen/193520af00d5db9c47fde95ebc15cd23305a2318a4739b8bc716ad1e237190e3.wav",
+      "slow": "medien/lernen/54dee302b5c23405e9fb95cc1364fedfe3eba6bf1995fc3b78ac7bbc1a4e3759.wav",
+      "slowRate": "1"
+    },
+    {
+      "targetSet": "lernweg-tag-22",
+      "targetId": "d22-m08-l02-review-frage",
+      "sourceSet": "lernweg-tag-03",
+      "sourceId": "d03-m02-l01-listen-frage",
+      "text": "Wie viel? / Wie viele?",
+      "normal": "medien/lernen/193520af00d5db9c47fde95ebc15cd23305a2318a4739b8bc716ad1e237190e3.wav",
+      "slow": "medien/lernen/54dee302b5c23405e9fb95cc1364fedfe3eba6bf1995fc3b78ac7bbc1a4e3759.wav",
+      "slowRate": "1"
+    },
+    {
+      "targetSet": "module-dienste",
+      "targetId": "dienste-word-1",
+      "sourceSet": "lernweg-tag-03",
+      "sourceId": "d03-m10-l01-listen-wort1",
+      "text": "das Paket",
+      "normal": "medien/lernen/b52f48259bc309c483ba46955dd136de45751b643b552f98b13c631025a0e943.wav",
+      "slow": "medien/lernen/ef3960d0550ec4a2091ad5a0143f35afdebc976c19b82fed6f59696707c0cb9a.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-dienste",
+      "targetId": "dienste-word-2",
+      "sourceSet": "lernweg-tag-03",
+      "sourceId": "d03-m10-l01-review-wort1",
+      "text": "der Schalter",
+      "normal": "medien/lernen/2aa919869aa0a2c6ae28b03d28aba69e8906fc912483685655eaa16938d1c93d.wav",
+      "slow": "medien/lernen/49c0f6ed72768e33382223eb3135f25a71ee4ee81d80e749aa5c018e77224c78.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-familie",
+      "targetId": "familie-word-1",
+      "sourceSet": "lernweg-tag-04",
+      "sourceId": "d04-m03-l01-listen-wort1",
+      "text": "der Bruder",
+      "normal": "medien/lernen/a332cdc70f110edb128d61d41616464b2e7889ce3465a2a41028193e40ccff1d.wav",
+      "slow": "medien/lernen/95010a2c0e364900e698dfe21d9566e3827a7d3cdbef8a7eb5bf607969679bd4.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-familie",
+      "targetId": "familie-word-3",
+      "sourceSet": "lernweg-tag-04",
+      "sourceId": "d04-m03-l01-review-wort1",
+      "text": "die Eltern",
+      "normal": "medien/lernen/16652017ad11a4cddf404463e772ecd18e451f10ed0c0bab254af83fcfc604e6.wav",
+      "slow": "medien/lernen/63d75974ff615fab1b992cee8539e8ddba136c6eec111c8ed96a8a0a146edced.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-arbeit",
+      "targetId": "arbeit-word-1",
+      "sourceSet": "lernweg-tag-04",
+      "sourceId": "d04-m09-l01-read-wort1",
+      "text": "das Büro",
+      "normal": "medien/lernen/9fe9a7778dc8ec1162b177ec71bfc1c92285bed8ee9afa34a9d70a9527d021b0.wav",
+      "slow": "medien/lernen/02670a1920c7d5ee093e84126ce0a16e3f84c4632fcd852aa2676f2ea466f332.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-freizeit",
+      "targetId": "freizeit-word-2",
+      "sourceSet": "lernweg-tag-05",
+      "sourceId": "d05-m11-l02-read-wort1",
+      "text": "die Einladung",
+      "normal": "medien/lernen/0e2353fa530d5122c5fe4761cc64bafb8ca70646ecc33bd9c8170e1664d6807c.wav",
+      "slow": "medien/lernen/fc8c3702bf2de29b67a12d9f22c5df0655e1ed9662ccfa4f0e53fe0f3b56c978.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-lebensmittel",
+      "targetId": "lebensmittel-word-2",
+      "sourceSet": "lernweg-tag-06",
+      "sourceId": "d06-m04-l02-read-wort1",
+      "text": "das Brötchen",
+      "normal": "medien/lernen/305a349454628ad8e2324e7eac71268df0f0efd549717b4a08c9a971eb8f8e1c.wav",
+      "slow": "medien/lernen/57b0a4626e44be3c77346e38dbec646c6206bfd77ab3a3d417fdb336e57f7206.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-bestellen",
+      "targetId": "bestellen-word-2",
+      "sourceSet": "lernweg-tag-06",
+      "sourceId": "d06-m04-l02-review-wort1",
+      "text": "ohne",
+      "normal": "medien/lernen/07fc53a245b83b3042a9fa06b3b362308f07f52126f8d97c8eb98368d65451d6.wav",
+      "slow": "medien/lernen/62f0352867c983e153a0d09f041fb71ca8b9a720110966c62067bfaa9a3923d5.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-gesundheit",
+      "targetId": "gesundheit-word-3",
+      "sourceSet": "lernweg-tag-09",
+      "sourceId": "d09-m06-l04-listen-wort1",
+      "text": "der Termin",
+      "normal": "medien/lernen/7b35143bbba1e4d09d51341df59a73cc28c09adaa1e123d86edf1507a044f67d.wav",
+      "slow": "medien/lernen/eaed71a5eeff62836e16f5b56d5aac54deb418a0f4db6125efd5e40594dc56b5.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-gesundheit",
+      "targetId": "gesundheit-word-2",
+      "sourceSet": "lernweg-tag-10",
+      "sourceId": "d10-m02-l03-read-wort1",
+      "text": "die Praxis",
+      "normal": "medien/lernen/024be97552189498b22c77226c60e125efd4791aa9925b166721a8dc7f122e2f.wav",
+      "slow": "medien/lernen/0bafe430021b875f80fa952c582f0e591e760eec036e4651cc081a1b60879dc8.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-wege",
+      "targetId": "wege-word-2",
+      "sourceSet": "lernweg-tag-11",
+      "sourceId": "d11-m06-l01-read-wort1",
+      "text": "links",
+      "normal": "medien/lernen/114adb936d03ce6a4165465ce39e6c284bf583c9f717399b5b8ea8c147def2f0.wav",
+      "slow": "medien/lernen/24d111e973e005bd9a168d6fe332f8be0f09e1f18755a806b3121c24fe346ddf.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-wege",
+      "targetId": "wege-word-3",
+      "sourceSet": "lernweg-tag-11",
+      "sourceId": "d11-m06-l01-read-wort2",
+      "text": "rechts",
+      "normal": "medien/lernen/6e4b4b04135c3cd0a71528496f70757854bde48154f788be482745e566194533.wav",
+      "slow": "medien/lernen/d0b77a2e2ca0dd96ce6862425d7274e6c95c7eb6abf7c6c2330aa696896dbf8a.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-verkehr",
+      "targetId": "verkehr-word-3",
+      "sourceSet": "lernweg-tag-11",
+      "sourceId": "d11-m06-l02-listen-wort1",
+      "text": "die Haltestelle",
+      "normal": "medien/lernen/3da19282d006ba80ac0ff059454acdfabb9de99149edc1b981e65c4c2d5b1147.wav",
+      "slow": "medien/lernen/d22deaa73cc00438439b03fded5a389526f58288f355317265c205992df66e7b.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-verkehr",
+      "targetId": "verkehr-word-4",
+      "sourceSet": "lernweg-tag-11",
+      "sourceId": "d11-m06-l02-review-wort1",
+      "text": "umsteigen",
+      "normal": "medien/lernen/8a02942bfc974c8b75a175258aa6d98b7e7429f7093927eb94e3e7feeb26ca37.wav",
+      "slow": "medien/lernen/dea3093f35f448d6e38393ebcf25a1f427d852e39f838b81c836bbae808602b2.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-verkehr",
+      "targetId": "verkehr-word-2",
+      "sourceSet": "lernweg-tag-12",
+      "sourceId": "d12-m06-l03-listen-wort1",
+      "text": "das Gleis",
+      "normal": "medien/lernen/601a32cf906f720b4eab0646993fcba158c523549636b9cb9986e1770ee19139.wav",
+      "slow": "medien/lernen/fac1cc0694b9d42b54daae70260a0a17c3f413b1a1a07b4a68d9441b88e390e3.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-lebensmittel",
+      "targetId": "lebensmittel-word-4",
+      "sourceSet": "lernweg-tag-13",
+      "sourceId": "d13-m04-l01-read-wort1",
+      "text": "das Kilo",
+      "normal": "medien/lernen/19f12b13cb361929ab4abcf1db325ebbb80c03a0150e179714c1f20429612704.wav",
+      "slow": "medien/lernen/9082f30bbefbf583f7145fa174765eb70ac7554519ee27b8198e34143125c936.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-wohnen",
+      "targetId": "wohnen-word-1",
+      "sourceSet": "lernweg-tag-15",
+      "sourceId": "d15-m07-l01-listen-wort1",
+      "text": "die Wohnung",
+      "normal": "medien/lernen/0b6c214868a89439b1a3ff5ed499c7bf643472e1f0696266d10767651fcf7608.wav",
+      "slow": "medien/lernen/1f8b27dedaee6c6e3b2e3de05fa99752c97a874553d22565d9b0cea5ee316315.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-reisen",
+      "targetId": "reisen-word-1",
+      "sourceSet": "lernweg-tag-15",
+      "sourceId": "d15-m07-l01-read-wort1",
+      "text": "das Zimmer",
+      "normal": "medien/lernen/38a9a045ecfade5e4c54cf615efe1e93b4773740196db3def9dddb5e5f9c89d5.wav",
+      "slow": "medien/lernen/46ffcc3c8408a7d5ae7f7ce9da19c64e41d4cf7c3d878394fce1bcdda2d20658.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-wohnen",
+      "targetId": "wohnen-word-2",
+      "sourceSet": "lernweg-tag-15",
+      "sourceId": "d15-m07-l01-read-wort1",
+      "text": "das Zimmer",
+      "normal": "medien/lernen/38a9a045ecfade5e4c54cf615efe1e93b4773740196db3def9dddb5e5f9c89d5.wav",
+      "slow": "medien/lernen/46ffcc3c8408a7d5ae7f7ce9da19c64e41d4cf7c3d878394fce1bcdda2d20658.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-wohnen",
+      "targetId": "wohnen-word-4",
+      "sourceSet": "lernweg-tag-15",
+      "sourceId": "d15-m07-l01-read-wort2",
+      "text": "der Balkon",
+      "normal": "medien/lernen/0c87e1cedd5586abebcecadfbd961420c42b1266034a8de498d4a46605e0dd5a.wav",
+      "slow": "medien/lernen/ef523a487deda63ff9e25c0347ffa819a25e8f01ccf886581236fa2ed7a1ac0b.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-freizeit",
+      "targetId": "freizeit-word-1",
+      "sourceSet": "lernweg-tag-17",
+      "sourceId": "d17-m11-l03-read-wort1",
+      "text": "das Kino",
+      "normal": "medien/lernen/762937db837abf3656a3074c8831d748b517c8bf41e5659b02a2a8c94911afd2.wav",
+      "slow": "medien/lernen/6ad92138f6278df2cffd306d09b62b2e9f0905b4f8ea43ccce5a25a6d01c4914.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-freizeit",
+      "targetId": "freizeit-word-3",
+      "sourceSet": "lernweg-tag-20",
+      "sourceId": "d20-m11-l04-read-wort2",
+      "text": "der Regen",
+      "normal": "medien/lernen/d58017660bbd1f6aa80364090530aca3341a9f8c495fc9a790116cbf9ce523d1.wav",
+      "slow": "medien/lernen/6fee446ffab1647ace78d5a2d854955756da805e6b564f5772bc750b0076686d.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-reisen",
+      "targetId": "reisen-word-4",
+      "sourceSet": "lernweg-tag-22",
+      "sourceId": "d22-m08-l02-read-wort1",
+      "text": "das Frühstück",
+      "normal": "medien/lernen/ad4b7a57e1208b6c7b761b1a8d8909ea0a573e72bfe9c98817d4dd1cbee85a77.wav",
+      "slow": "medien/lernen/36d7455272e35803313efeef48bdcab2873ba4c82b78b0292bd5ef4796c5618d.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-reisen",
+      "targetId": "reisen-word-3",
+      "sourceSet": "lernweg-tag-22",
+      "sourceId": "d22-m08-l02-read-wort2",
+      "text": "die Rezeption",
+      "normal": "medien/lernen/95762b64ad8a2cfe6326b1edb31fdeb68e032776fa8f470e60abc86e90848112.wav",
+      "slow": "medien/lernen/a31bf1aa88d80c6964d6eaeef92cae50efbdf5a2c6690f1b74a5c678b5880f69.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-kleidung",
+      "targetId": "kleidung-word-1",
+      "sourceSet": "lernweg-tag-23",
+      "sourceId": "d23-m05-l03-listen-wort1",
+      "text": "die Größe",
+      "normal": "medien/lernen/c2443cde90a4b95a0a19153a55ea78c1460f1b3e438d666abae1437369181c11.wav",
+      "slow": "medien/lernen/67853afba079dfb61b905bce7da9720bee30748e0c5e0e5adfa408545932afde.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-kleidung",
+      "targetId": "kleidung-word-2",
+      "sourceSet": "lernweg-tag-23",
+      "sourceId": "d23-m05-l03-read-wort1",
+      "text": "anprobieren",
+      "normal": "medien/lernen/7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2.wav",
+      "slow": "medien/lernen/c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-dienste",
+      "targetId": "dienste-word-4",
+      "sourceSet": "lernweg-tag-24",
+      "sourceId": "d24-m12-l03-listen-wort1",
+      "text": "das Formular",
+      "normal": "medien/lernen/f729c866d825ac8999737576614edbdb30076840b644c1eaaf0e262dd7ea70f7.wav",
+      "slow": "medien/lernen/e7219fda3d3091d13c7537278d0c4688ce707e5e727c723052bd86f013b1c3e8.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-familie",
+      "targetId": "familie-word-4",
+      "sourceSet": "themenwortschatz-m01",
+      "sourceId": "orig-3d6b7bf8c30728d94c4f",
+      "text": "der Freund",
+      "normal": "medien/lernen/c037b1a1c0f6a3a2a9f96702db34f949c1d228b23b9a3dfb71537cf4a609df62.wav",
+      "slow": "medien/lernen/441f424f739dae0b2a09490f31aa52e2744d0c7399744eaeff60b6b6f7d77a1d.wav",
+      "slowRate": ""
+    },
+    {
+      "targetSet": "module-gesundheit",
+      "targetId": "gesundheit-word-4",
+      "sourceSet": "themenwortschatz-m10",
+      "sourceId": "orig-b73ee734c4348174689b",
+      "text": "die Hilfe",
+      "normal": "medien/lernen/a870f05596aca465b9a62a407bff1e1beb252c12c9e21b37892c09cb6bf83ada.wav",
+      "slow": "medien/lernen/d44809ac2687b0f2904e94eae43bbd820877d7bc2dc21536d98cfa041fbb8552.wav",
+      "slowRate": ""
+    }
+  ],
+  "ipaRows": [
+    [
+      "lernweg-tag-03",
+      "d03-m10-l01-listen-frage",
+      0,
+      "Wohin",
+      "voːhˈiːn",
+      "voˈhɪn"
+    ],
+    [
+      "lernweg-tag-05",
+      "d05-m02-l04-listen-wort1",
+      1,
+      "Datum",
+      "ˈdɑtuːm",
+      "ˈdaːtʊm"
+    ],
+    [
+      "lernweg-tag-07",
+      "d07-redaktion-02-b",
+      3,
+      "vor",
+      "ˈfɔɾ",
+      "foːɐ̯"
+    ],
+    [
+      "lernweg-tag-08",
+      "d08-m02-l02-review-wort1",
+      1,
+      "vor",
+      "ˈfɔɾ",
+      "foːɐ̯"
+    ],
+    [
+      "lernweg-tag-09",
+      "d09-redaktion-02-b",
+      1,
+      "vor",
+      "ˈfɔɾ",
+      "foːɐ̯"
+    ],
+    [
+      "lernweg-tag-09",
+      "d09-redaktion-03-a",
+      1,
+      "vor",
+      "ˈfɔɾ",
+      "foːɐ̯"
+    ],
+    [
+      "lernweg-tag-09",
+      "d09-redaktion-05-a",
+      1,
+      "vor",
+      "ˈfɔɾ",
+      "foːɐ̯"
+    ],
+    [
+      "lernweg-tag-18",
+      "d18-m09-l04-listen-frage",
+      0,
+      "Wohin",
+      "voːhˈiːn",
+      "voˈhɪn"
+    ],
+    [
+      "lernweg-tag-21",
+      "d21-redaktion-02-b",
+      0,
+      "Vor",
+      "ˈfɔɾ",
+      "foːɐ̯"
+    ]
+  ],
+  "nounRows": [
+    [
+      "module-arbeit",
+      "arbeit-word-1",
+      0,
+      "das Büro",
+      "byˈʁoː"
+    ],
+    [
+      "module-arbeit",
+      "arbeit-word-2",
+      0,
+      "die Pause",
+      "ˈpaʊ̯zə"
+    ],
+    [
+      "module-arbeit",
+      "arbeit-word-3",
+      0,
+      "der Deutschkurs",
+      "ˈdɔʏ̯tʃkʊʁs"
+    ],
+    [
+      "module-arbeit",
+      "arbeit-word-4",
+      0,
+      "das Kursbuch",
+      "ˈkʊʁsbuːx"
+    ],
+    [
+      "module-bestellen",
+      "bestellen-word-1",
+      0,
+      "die Zwiebel",
+      "ˈtsviːbl̩"
+    ],
+    [
+      "module-bestellen",
+      "bestellen-word-3",
+      0,
+      "die Speisekarte",
+      "ˈʃpaɪ̯zəˌkaʁtə"
+    ],
+    [
+      "module-dienste",
+      "dienste-word-1",
+      0,
+      "das Paket",
+      "paˈkeːt"
+    ],
+    [
+      "module-dienste",
+      "dienste-word-2",
+      0,
+      "der Schalter",
+      "ˈʃaltɐ"
+    ],
+    [
+      "module-dienste",
+      "dienste-word-3",
+      0,
+      "der Geldautomat",
+      "ˈɡɛltʔaʊ̯tomaːt"
+    ],
+    [
+      "module-dienste",
+      "dienste-word-4",
+      0,
+      "das Formular",
+      "fɔʁmuˈlaːɐ̯"
+    ],
+    [
+      "module-familie",
+      "familie-word-2",
+      0,
+      "die Schwester",
+      "ˈʃvɛstɐ"
+    ],
+    [
+      "module-familie",
+      "familie-word-3",
+      0,
+      "die Eltern",
+      "ˈɛltɐn"
+    ],
+    [
+      "module-familie",
+      "familie-word-4",
+      0,
+      "der Freund",
+      "fʁɔʏ̯nt"
+    ],
+    [
+      "module-freizeit",
+      "freizeit-word-1",
+      0,
+      "das Kino",
+      "ˈkiːno"
+    ],
+    [
+      "module-freizeit",
+      "freizeit-word-2",
+      0,
+      "die Einladung",
+      "ˈaɪ̯nlaːdʊŋ"
+    ],
+    [
+      "module-freizeit",
+      "freizeit-word-3",
+      0,
+      "der Regen",
+      "ˈʁeːɡn̩"
+    ],
+    [
+      "module-freizeit",
+      "freizeit-word-4",
+      0,
+      "der Treffpunkt",
+      "ˈtʁɛfpʊŋkt"
+    ],
+    [
+      "module-gesundheit",
+      "gesundheit-word-1",
+      0,
+      "der Schmerz",
+      "ʃmɛʁt͡s"
+    ],
+    [
+      "module-gesundheit",
+      "gesundheit-word-2",
+      0,
+      "die Praxis",
+      "ˈpʁaksɪs"
+    ],
+    [
+      "module-gesundheit",
+      "gesundheit-word-3",
+      0,
+      "der Termin",
+      "tɛʁˈmiːn"
+    ],
+    [
+      "module-gesundheit",
+      "gesundheit-word-4",
+      0,
+      "die Hilfe",
+      "ˈhɪlfə"
+    ],
+    [
+      "module-kleidung",
+      "kleidung-word-1",
+      0,
+      "die Größe",
+      "ˈɡʁøːsə"
+    ],
+    [
+      "module-lebensmittel",
+      "lebensmittel-word-1",
+      0,
+      "der Käse",
+      "ˈkɛːzə"
+    ],
+    [
+      "module-lebensmittel",
+      "lebensmittel-word-2",
+      0,
+      "das Brötchen",
+      "ˈbʁøːtçən"
+    ],
+    [
+      "module-lebensmittel",
+      "lebensmittel-word-3",
+      0,
+      "das Gramm",
+      "ɡʁam"
+    ],
+    [
+      "module-lebensmittel",
+      "lebensmittel-word-4",
+      0,
+      "das Kilo",
+      "ˈkiːlo"
+    ],
+    [
+      "module-reisen",
+      "reisen-word-1",
+      0,
+      "das Zimmer",
+      "ˈt͡sɪmɐ"
+    ],
+    [
+      "module-reisen",
+      "reisen-word-2",
+      0,
+      "die Nacht",
+      "naxt"
+    ],
+    [
+      "module-reisen",
+      "reisen-word-3",
+      0,
+      "die Rezeption",
+      "ʁet͡sɛpˈt͡si̯oːn"
+    ],
+    [
+      "module-reisen",
+      "reisen-word-4",
+      0,
+      "das Frühstück",
+      "ˈfʁyːʃtʏk"
+    ],
+    [
+      "module-verkehr",
+      "verkehr-word-1",
+      0,
+      "die Fahrkarte",
+      "ˈfaːɐ̯ˌkaʁtə"
+    ],
+    [
+      "module-verkehr",
+      "verkehr-word-2",
+      0,
+      "das Gleis",
+      "ɡlaɪ̯s"
+    ],
+    [
+      "module-verkehr",
+      "verkehr-word-3",
+      0,
+      "die Haltestelle",
+      "ˈhaltəˌʃtɛlə"
+    ],
+    [
+      "module-wege",
+      "wege-word-4",
+      0,
+      "die Ampel",
+      "ˈampəl"
+    ],
+    [
+      "module-wohnen",
+      "wohnen-word-1",
+      0,
+      "die Wohnung",
+      "ˈvoːnʊŋ"
+    ],
+    [
+      "module-wohnen",
+      "wohnen-word-2",
+      0,
+      "das Zimmer",
+      "ˈt͡sɪmɐ"
+    ],
+    [
+      "module-wohnen",
+      "wohnen-word-3",
+      0,
+      "die Miete",
+      "ˈmiːtə"
+    ],
+    [
+      "module-wohnen",
+      "wohnen-word-4",
+      0,
+      "der Balkon",
+      "balˈkɔŋ"
+    ]
+  ]
+}

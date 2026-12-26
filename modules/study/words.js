@@ -2,7 +2,7 @@ import {bindWordTipDismissal} from './course-learning-ui.js';
 import {node,dual,btn} from './components.js?v=skills-site3';
 import {audioControl} from './audio.js?v=skills-site3';
 let nextTip=0;
-export function wordTips(words,dispose,fullText,{allowExactCard=false,inlineOnly=false}={}){
+export function wordTips(words,dispose,fullText,{allowExactCard=false,inlineOnly=false,allowed=()=>true}={}){
   if(!words?.length)return null;
   if(allowExactCard&&words.length===1&&words[0].text===fullText&&!('start' in words[0])&&!('end' in words[0])){
     // The whole prompt is the one target. In a sentence, never infer offsets.
@@ -17,10 +17,11 @@ export function wordTips(words,dispose,fullText,{allowExactCard=false,inlineOnly
     const cell=node('span',null,'study-word');const hint=node('span',null,'study-word-tip');hint.id='word-tip-'+(++nextTip);hint.hidden=true;hint.setAttribute('role','group');hint.setAttribute('aria-label','Wortdetails · 单词详情');
     const local=[];let audio=null;
     const toggle=btn(w.text,null,()=>{
+      if(!allowed())return;
       const opening=hint.hidden;if(active)active();
       if(opening){
         hint.hidden=false;toggle.setAttribute('aria-expanded','true');
-        audio=audioControl(w.audio,local);
+        audio=audioControl(w.audio,local,undefined,{allowed});
         if(audio)hint.append(audio);
         function close(){
           release();

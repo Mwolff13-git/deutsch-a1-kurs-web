@@ -1,15 +1,15 @@
 import {resolveNumberGroups} from './course-number-groups.js';
 import {dual,node,focus,reveal} from './components.js';
-import {carryNetworkOrigin,networkReturnHref} from './network-return-route.js';
+import {carryNetworkOrigin,carryCourseModule,networkReturnHref} from './network-return-route.js';
 import {courseIcon} from './course-navigation.js';
-import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions,courseProgressReadable} from './course-dashboard-model.js';
+import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions,courseProgressReadable,courseRevisitTarget} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
 import {examRoute} from './exam-attempt-ui.js';
 import {canon} from './model.js';
 import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
 import {sequenceForTask} from './learning-sequence-navigation.js';
 
-const makeLink=(href,de,zh,cls)=>{const a=dual('a',de,zh,cls);a.href=carryNetworkOrigin(href);return a;};
+const makeLink=(href,de,zh,cls)=>{const a=dual('a',de,zh,cls);a.href=carryCourseModule(carryNetworkOrigin(href));return a;};
 function stackedCopy(de,zh){
   const copy=node('span',null,'course-copy');
   const detail=node('span',zh,'course-copy-zh');detail.lang='zh-Hans';
@@ -18,10 +18,27 @@ function stackedCopy(de,zh){
 }
 function tile({id,label,href},cls='course-tile'){
   const a=node('a',null,cls);
-  a.href=id==='lernnetz'?networkReturnHref(href,undefined,{restore:false}):href;a.dataset.moduleAccent=id;
+  a.href=id==='lernnetz'?networkReturnHref(href,undefined,{restore:false}):carryCourseModule(href);a.dataset.moduleAccent=id;
   a.append(courseIcon(id),stackedCopy(...label));
   if(cls==='course-wide-tile')a.append(courseIcon('weiter'));
   return a;
+}
+const literacy=[
+  {id:'lesen',label:['Lesen','阅读'],href:'#ueben/goethe-a1-lesen-alltag'},
+  {id:'schreiben',label:['Schreiben','写作'],href:'#ueben/goethe-a1-schreiben-alltag'},
+];
+function literacyTile(){
+  const group=node('div',null,'course-tile course-literacy-tile');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Lesen und Schreiben · 阅读与写作');
+  for(const {id,label,href} of literacy){
+    const link=node('a',null,'course-literacy-link');
+    link.href=carryNetworkOrigin(href);
+    link.dataset.moduleAccent=id;
+    link.append(courseIcon(id),stackedCopy(...label));
+    group.append(link);
+  }
+  return group;
 }
 const wide=[
   {id:'lernnetz',label:['Lernnetz','学习网络'],href:'./faehigkeiten-baum.html'},
@@ -100,13 +117,15 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   else hero.append(dual('p','Von der ersten Lernkarte zur passenden Übung.','从第一张学习卡开始，再做配套练习。','hint'));
   if(copy.kind==='lernweg'&&overview?.counts.get('lernweg')?.done)hero.append(progressLine('lernweg',overview.counts.get('lernweg')));
   hero.append(makeLink(href,...copy.action,'study-resume-action'));
+  const revisit=readable?courseRevisitTarget(overview):null;
+  if(revisit)hero.append(makeLink(revisit.href,'Jetzt wiederholen','去复习','course-text-link course-start-review'));
   if(sequence)hero.append(makeLink(sequence.href,'Aktive Übungsfolge fortsetzen','继续当前练习流程','course-text-link'));
   const modules=node('div',null,'course-module-grid');
   modules.append(...moduleDefinitions.map(m=>{
     const card=tile(m),count=overview?.counts.get(m.id);
     if(count&&(count.done||m.id==='zahlen')){card.append(progressMeter(m.label,count));if(m.id==='zahlen')card.append(dual('small',count.done+' / '+count.total+' abgeschlossen','已完成 '+count.done+' / '+count.total,'hint'));}
     return card;
-  }));
+  }),literacyTile());
   const destinations=node('div',null,'course-wide-grid');destinations.append(...wide.map(m=>tile(m,'course-wide-tile')));
   home.append(heading,hero,dashboardHeading('Freies Üben','自由练习'),modules,
     makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'),destinations,
@@ -135,8 +154,8 @@ export function renderCourseProgress(page,{overview,move,examState,clock=null,fu
     for(const id of ['lernweg','wortschatz','hoeren','satzbau','zahlen'])summary.append(progressLine(id,overview.counts.get(id)));
   }else summary.append(dual('p','Die Übersicht ist gerade nicht verfügbar. Deine gespeicherten Lernstände bleiben erhalten.','暂时无法显示概览，已保存的学习进度不受影响。','hint'));
   const review=node('section',null,'panel');
-  if(overview?.revisit){
-    const r=overview.revisit;
+  const r=courseRevisitTarget(overview);
+  if(r){
     review.append(dashboardHeading('Zum Wiederholen','建议复习'),
       makeLink(r.href,r.title||r.set.title,r.titleZh||r.set.zh,'course-text-link'));
   }else if(overview) review.append(dual('p','Noch keine Wiederholung vorgeschlagen.','暂无复习建议。','hint'));

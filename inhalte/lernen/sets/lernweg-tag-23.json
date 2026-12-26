@@ -594,7 +594,7 @@
         {
           "text": "anprobieren",
           "zh": "试穿",
-          "ipa": "ˈanpɾoːbˌiːrən",
+          "ipa": "ˈanpʁoˌbiːʁən",
           "audio": {
             "normal": "medien/lernen/7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2.wav",
             "slow": "medien/lernen/c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9.wav"
@@ -606,7 +606,7 @@
         "normal": "medien/lernen/7d9a76f50ab48aaebd45b98c82427dcfad4f8a17e0ca90750105d477da4dc8e2.wav",
         "slow": "medien/lernen/c0f31f3c1f612ca361d43a399074b4cf4c06767a48f8ed13d18923c947c1bca9.wav"
       },
-      "ipa": "ˈanpɾoːbˌiːrən",
+      "ipa": "ˈanpʁoˌbiːʁən",
       "sourceType": "lernweg-karte",
       "help": "Kann ich diese Jacke anprobieren?",
       "helpZh": "我可以试穿这件夹克吗？"

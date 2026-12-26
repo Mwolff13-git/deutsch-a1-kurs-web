@@ -46,6 +46,7 @@ export function levelsProgressMarkup(verbs,progress,ui){
 }
 const rowRecord=(n,row,perf,ui)=>{
   if(n===1){
+    if(perf===null)return ui.note('学习进度不可用。','Lernstand nicht verfügbar.');
     if(perf.correct===null)return ui.note('尚未评分。','Noch nicht bewertet.');
     return '<p>'+starMarkup(perf.stars,ui)+'</p>';
   }
@@ -110,6 +111,32 @@ function audioButtons(task,role,ui){
 }
 export function levelTaskMarkup({verb,round,task,navAway,unsaved=false,submitted=null,heard=false},ui){
   const item=round.objective?task.objective:task, result=round.results[round.i];
+  const cue=round.objective?null:({
+    'dürfen/l2-s08-b':['尊称：您','Höfliche Anrede (Sie)'],
+    'leben/l2-s08-b':['单数：她','Eine Frau (sie)'],
+    'liegen/l2-s07-b':['复数：多张卡片','Mehrere Karten (sie)'],
+    'mieten/l2-s08-b':['复数：几位女性','Mehrere Frauen (sie)'],
+    'liegen/l2-s02-a':['复数：多张卡片','Mehrere Karten (sie)'],
+    'mieten/l2-s02-a':['复数：几位女性','Mehrere Frauen (sie)'],
+    'rauchen/l2-s02-a':['单数：她','Eine Frau (sie)'],
+    'telefonieren/l2-s01-a':['复数：他们','Mehrere Personen (sie)'],
+    'telefonieren/l2-s02-b':['复数：他们','Mehrere Personen (sie)'],
+    'wollen/l2-s02-a':['复数：他们','Mehrere Personen (sie)'],
+    'leben/l2-s01-a':['单数：她','Eine Frau (sie)'],
+    'leben/l2-s07-b':['单数：她','Eine Frau (sie)'],
+    'schwimmen/l2-s07-a':['复数：他们','Mehrere Personen (sie)'],
+    'schwimmen/l2-s08-b':['复数：他们','Mehrere Personen (sie)'],
+    'überweisen/l2-s01-a':['复数：他们','Mehrere Personen (sie)'],
+    'überweisen/l2-s07-b':['复数：他们','Mehrere Personen (sie)'],
+    'verkaufen/l2-s01-a':['复数：他们','Mehrere Personen (sie)'],
+    'verkaufen/l2-s07-b':['复数：他们','Mehrere Personen (sie)'],
+    'vermieten/l2-s08-a':['复数：他们','Mehrere Personen (sie)'],
+    'vermieten/l2-s07-b':['复数：他们','Mehrere Personen (sie)'],
+    'vorstellen/l2-s01-a':['复数：他们','Mehrere Personen (sie)'],
+    'vorstellen/l2-s02-b':['复数：他们','Mehrere Personen (sie)'],
+    'wiederholen/l2-s01-a':['复数：他们','Mehrere Personen (sie)'],
+    'wiederholen/l2-s02-b':['复数：他们','Mehrere Personen (sie)']
+  })[verb.id+'/'+task.id];
   const prompt=task.kind==='listen';
   const reportNote=!!(round.objective&&prompt&&task.id.endsWith('-report')&&item.prompt.de.includes('Name: Angabe'));
   const explain=(why,rubric)=>(why?'<p>'+ui.words(why.zh,why.de)+'</p>':'')+
@@ -126,7 +153,7 @@ export function levelTaskMarkup({verb,round,task,navAway,unsaved=false,submitted
     '<h3>'+ui.words(...skills[task.kind])+'</h3>'+
     (round.objective?ui.note('原答案可能还有其他正确写法。请做一道新的同类题来验证。','Deine erste Formulierung kann gültig sein. Zeige dieselbe Fertigkeit in einer neuen, eindeutig prüfbaren Aufgabe.'):
       '')+
-    '<p>'+ui.words(item.prompt.zh,item.prompt.de)+'</p>'+bipair(item.context,ui,task,verb,round.objective?'objective':'context',requiredChineseSource(task,item.context))+
+    '<p>'+ui.words(item.prompt.zh,item.prompt.de)+'</p>'+(cue?ui.note(...cue):'')+bipair(item.context,ui,task,verb,round.objective?'objective':'context',requiredChineseSource(task,item.context))+
     (prompt?'<div class="gv-actions">'+audioButtons(task,'prompt',ui)+'</div>'+
       (round.feedback?'':'<p class="hint" role="status" data-level-listening-status>'+
        (heard?ui.words('录音已全部听完。现在可以检查答案。','Alle Aufnahmen sind vollständig gehört. Du kannst die Antwort prüfen.'):

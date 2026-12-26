@@ -1,5 +1,5 @@
 import {idOK} from './model.js';
-import {searchAlias} from './skill-network-search.js';
+import {searchLiteral,searchQueryTerms,searchForms,searchFormsMatch} from './skill-network-search.js';
 import {isExamSet} from './exam-network-policy.js';
 import {numberIds,resolveNumberGroups} from './course-number-groups.js';
 import {courseModuleTitle} from './course-module-titles.js';
@@ -144,10 +144,10 @@ export function courseModuleEntryLabel(row){
   return [row.word?.[0]||row.title,row.word?.[1]||row.titleZh];
 }
 export function findCourseModuleRows(rows,query){
-  const terms=searchAlias(query).split(' ').filter(Boolean);
+  const terms=searchQueryTerms(query);
   return rows.filter(row=>{
-    const text=searchAlias([row.set.title,row.set.zh,row.title,row.titleZh,...(row.word??[]),...(row.numberAliases??[])].join(' '));
-    return terms.every(term=>text.includes(term));
+    const text=searchForms(searchLiteral([row.set.title,row.set.zh,row.title,row.titleZh,...(row.word??[]),...(row.numberAliases??[])].join(' ')));
+    return terms.every(term=>searchFormsMatch(text,term,(a,b)=>a.includes(b)));
   });
 }
 // Give otherwise identical labels within a topic a stable variant number.
@@ -163,6 +163,16 @@ export function courseModuleVariants(rows){
 }
 export function courseProgressReadable(snapshot){
   return !!snapshot&&!snapshot.warnings?.some(w=>w==='storage'||w==='damaged');
+}
+// Both dashboard surfaces use the same concrete ordinary-course suggestion.
+export function courseRevisitTarget(overview){
+  const row=overview?.revisit;
+  if(typeof row?.key!=='string')return null;
+  const [setId,entryId,extra]=row.key.split('/');
+  const area=row.set?.area;
+  if(extra!==undefined||!valid(setId)||!valid(entryId)||row.set?.id!==setId||
+     !['lernweg','ueben'].includes(area)||isExamSet(row.set))return null;
+  return row.href==='#'+area+'/'+setId+'/'+entryId?row:null;
 }
 export function courseOverview(index,snapshot,now=Date.now()){
   if(!courseProgressReadable(snapshot))return null;

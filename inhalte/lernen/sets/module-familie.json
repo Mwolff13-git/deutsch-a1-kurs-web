@@ -19,7 +19,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Mein Bruder wohnt in Mainz."
+      "passage": "Mein Bruder wohnt in Mainz.",
+      "audio": {
+        "normal": "medien/lernen/a332cdc70f110edb128d61d41616464b2e7889ce3465a2a41028193e40ccff1d.wav",
+        "slow": "medien/lernen/95010a2c0e364900e698dfe21d9566e3827a7d3cdbef8a7eb5bf607969679bd4.wav"
+      }
     },
     {
       "id": "familie-word-2",
@@ -30,7 +34,8 @@
         {
           "text": "die Schwester",
           "zh": "姐妹（姐姐或妹妹）",
-          "ipa": "ˈʃvɛstɐ"
+          "ipa": "ˈʃvɛstɐ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -45,11 +50,16 @@
         {
           "text": "die Eltern",
           "zh": "父母",
-          "ipa": "ˈɛltɐn"
+          "ipa": "ˈɛltɐn",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Meine Eltern wohnen in Bonn."
+      "passage": "Meine Eltern wohnen in Bonn.",
+      "audio": {
+        "normal": "medien/lernen/16652017ad11a4cddf404463e772ecd18e451f10ed0c0bab254af83fcfc604e6.wav",
+        "slow": "medien/lernen/63d75974ff615fab1b992cee8539e8ddba136c6eec111c8ed96a8a0a146edced.wav"
+      }
     },
     {
       "id": "familie-word-4",
@@ -60,11 +70,16 @@
         {
           "text": "der Freund",
           "zh": "男性朋友",
-          "ipa": "fʁɔʏ̯nt"
+          "ipa": "fʁɔʏ̯nt",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Das ist mein Freund Ben."
+      "passage": "Das ist mein Freund Ben.",
+      "audio": {
+        "normal": "medien/lernen/c037b1a1c0f6a3a2a9f96702db34f949c1d228b23b9a3dfb71537cf4a609df62.wav",
+        "slow": "medien/lernen/441f424f739dae0b2a09490f31aa52e2744d0c7399744eaeff60b6b6f7d77a1d.wav"
+      }
     },
     {
       "id": "familie-frame",

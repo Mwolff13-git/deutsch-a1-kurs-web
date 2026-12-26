@@ -10,7 +10,7 @@
   "inventoryCounts": {
     "files": 873,
     "audio": 792,
-    "overlays": 32
+    "overlays": 43
   },
   "files": [
     {
@@ -4065,17 +4065,17 @@
     },
     {
       "path": "data/verb-levels-v1.json",
-      "sha256": "badec41cf9dee834fe2c5d52f2f9f2029a4a40f17c57eb323f3a9324e998e432",
+      "sha256": "b85d463921d0ca98d1ed4287986eeae752d8b8a0a174778a1d341d3590e4a97d",
       "source": "overlay"
     },
     {
       "path": "data/verb-vertiefung-v1.json",
-      "sha256": "a4b57f3f680b0947e98ba731dbdb59854d08d0b3823781a055dff6a2c5a8bed6",
-      "source": "upstream"
+      "sha256": "a266ecb3af69daa44f706eb6ba6d804a0a3857c7f141983a44a59a66a33fbda7",
+      "source": "overlay"
     },
     {
       "path": "index.html",
-      "sha256": "f4357549e7e1a28cf20f69f9f87c93226a4d9976b6d2570e5cd324cb3507a2f7",
+      "sha256": "c242680d37e63dec7d92950361ada1e449d4d63fc34ef0e12e73dc0d1f141729",
       "source": "overlay"
     },
     {
@@ -4090,7 +4090,7 @@
     },
     {
       "path": "modules/course-storage.js",
-      "sha256": "e1cacb4115125f97871fdcf106f3df70b68f0e22e50231565793fb6d6c005048",
+      "sha256": "388a5ac2bccfac3dadf572e8a00bad6e25ebdf07d1508513375a53c40121ad82",
       "source": "overlay"
     },
     {
@@ -4120,7 +4120,7 @@
     },
     {
       "path": "modules/learning-ui.js",
-      "sha256": "02b1826c6c273dd04b1ec06685170e8e699b0c1e221818d2c5b14d2cb82c7df9",
+      "sha256": "f840480c6325d94d237df60002016eeb21e49295b2167447b5cbaee394efa70d",
       "source": "overlay"
     },
     {
@@ -4135,7 +4135,7 @@
     },
     {
       "path": "modules/legacy.js",
-      "sha256": "f28df6b330c21d3285c560d498de2c575252b0e8b5cb6e403256ffe0d92c8b19",
+      "sha256": "cd6ef16ea84b2842472c0952000ad5bd1cdfa0c7b2dd6821d46d208e447559b9",
       "source": "overlay"
     },
     {
@@ -4155,7 +4155,7 @@
     },
     {
       "path": "modules/v16-round-view.js",
-      "sha256": "100aa6d46c8c869b3a1698d27667a24ceb24217b201e6ce00407e308eb1e5d47",
+      "sha256": "c9d1c74ced78833d9e82f244bca29e50c479dcbe73477bdc4e90d50e2e4ea1a5",
       "source": "overlay"
     },
     {
@@ -4165,7 +4165,7 @@
     },
     {
       "path": "modules/v16-wordtip.js",
-      "sha256": "0a5c3501a705fa552358a425053f8526ae1d675703845b58e9f2f4c2c25151c8",
+      "sha256": "5890e9e52c11ea91095df81a8d12a5ef637051396c3bf34135661755d63b8024",
       "source": "overlay"
     },
     {
@@ -4175,8 +4175,8 @@
     },
     {
       "path": "modules/v18-backup.js",
-      "sha256": "537f2218783f5921d9e48a84983a95f03346da803f9698232def1f597904e025",
-      "source": "upstream"
+      "sha256": "41f44b5943db42239f5b0b951a272e6651d10baf5fa0a93542aba209015b7448",
+      "source": "overlay"
     },
     {
       "path": "modules/v18-mixed.js",
@@ -4185,8 +4185,8 @@
     },
     {
       "path": "modules/v18-progress-store.js",
-      "sha256": "82eeab665063053625c4bd74713422a104edfe3974ee5d4fcd4d7ca356793dfd",
-      "source": "upstream"
+      "sha256": "e3fe740b9e5841ae5e5e7e2d7984b9a23770d68bde0bdc3af403e3fc14c78d87",
+      "source": "overlay"
     },
     {
       "path": "modules/v18-satzumbau.js",
@@ -4205,8 +4205,8 @@
     },
     {
       "path": "modules/v19-form-feedback.js",
-      "sha256": "5c07dda3e285a13f5814bc78dd3af886a0823f220fb10ee42674f1907e65bd85",
-      "source": "upstream"
+      "sha256": "bf804d72e955a2ff346532262c57cec66a2f30a72f9b9448eacc96e6fcba963d",
+      "source": "overlay"
     },
     {
       "path": "modules/v20-grammar-exact-media.js",
@@ -4220,8 +4220,8 @@
     },
     {
       "path": "modules/v20-grammar-more.js",
-      "sha256": "1e7f76d235f6e891f96fc5db5c22e5781000291edad5074b52c36e5debb967c1",
-      "source": "upstream"
+      "sha256": "745556d5413f144ee91c43079664abd3defd92758f822dac9ffebe36bf945109",
+      "source": "overlay"
     },
     {
       "path": "modules/v20-grammar-personalpronomen.js",
@@ -4230,7 +4230,7 @@
     },
     {
       "path": "modules/v20-grammar-pilot.js",
-      "sha256": "4c8d8a5b0569f6cc192b202cca94f262b6b94fe996c80a2bfa5b177becffefd7",
+      "sha256": "b2cdf56c51a50695a33231be0efa00024b21a9a65f05cc0df88f6c9a6a299576",
       "source": "overlay"
     },
     {
@@ -4250,12 +4250,12 @@
     },
     {
       "path": "modules/v20-grammar-tense.js",
-      "sha256": "b3bc8ba5e416d88c32009abed744a34f078ef4cc5d668e8e8c497890ecbdbf5e",
-      "source": "upstream"
+      "sha256": "515f368595487804e2b9900231ebf1451d0609263874f1938d1d66c892c9cfd6",
+      "source": "overlay"
     },
     {
       "path": "modules/v20-grammar-view.js",
-      "sha256": "ac744eeffff849751bf38dc869125f0e12196a2d6119f52f18ed1d94a44f00ee",
+      "sha256": "51280dd1aaceca663c04e6d824a3070f6abc636db60c2e80c85fa59150d7b085",
       "source": "overlay"
     },
     {
@@ -4285,8 +4285,8 @@
     },
     {
       "path": "modules/verb-application-view.js",
-      "sha256": "399805df8b4026b4f787223cb94eed6a5377e4359e5d3c1b32307831ecc58204",
-      "source": "upstream"
+      "sha256": "8fe31cf4a6adceb27cb73d50a96d6ef4d741b5587083d2dd43b82eb15eb47e42",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-data.js",
@@ -4295,7 +4295,7 @@
     },
     {
       "path": "modules/verb-design-shell.js",
-      "sha256": "7c811ee82ce4a6ca7a8b860e8433477d8150896eef078de732aa7e5fa562025f",
+      "sha256": "14980ec1787875eb5230ca219c167a2274061725e64b17da030ff3c989a80f1a",
       "source": "overlay"
     },
     {
@@ -4320,7 +4320,7 @@
     },
     {
       "path": "modules/verb-exercise-media.js",
-      "sha256": "e52a100f65197a6ce26ed39c195c6fcf9aa49c402d7aa386e179a58962e39ecc",
+      "sha256": "e0c0694f8fe15d769087d7a628c7336d6a6b0e8ba53cbd0a6a2c929afa1d1500",
       "source": "overlay"
     },
     {
@@ -4330,23 +4330,23 @@
     },
     {
       "path": "modules/verb-exercise-word-details.js",
-      "sha256": "8de80f9d643ce8e5e0f742a9e56e5255b4e6c3c3f14ece71d5cd2b6d6fc2ae9a",
-      "source": "upstream"
+      "sha256": "8649e5e975efbe3c434efbb5f5175c1a3a868f4a754a5e7bd85cf9db66e12d7f",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-insight-ui.js",
-      "sha256": "18a54baab9ec29e0a9c392f6970adeffdfb8cb812e5ad3475be82054ba3309cf",
+      "sha256": "1d7d675a9ae58b350aaa3f52f2752306347183d733e6078c553cae781ac2101c",
       "source": "overlay"
     },
     {
       "path": "modules/verb-insights-model.js",
-      "sha256": "bb50d4716e345b896b03029adb8918aeaff8acfcd1c7e9f7d7b58c93738402da",
-      "source": "upstream"
+      "sha256": "bb36392bb273e9798fff8e5c9bda2fcae556f8ef769bec4d50211c0f5e8fce31",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-insights-store.js",
-      "sha256": "c814a06ab2078dd62c281b6bba7aeeebbe1b872c2ef5881beffd137058c993e3",
-      "source": "upstream"
+      "sha256": "9f77e2f10d7523bdfa5817084f15fff2bd06cdc978a26dbd7acadd624988691b",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-level-listening.js",
@@ -4355,17 +4355,17 @@
     },
     {
       "path": "modules/verb-level-model.js",
-      "sha256": "83264d043d6e36ec39573115aecd79f5187a43bfdfde7832a19f6d54ee6b6372",
+      "sha256": "98d9892e5821b5f4f2f8c17ea0f53e96afd3b3a5939653ed8b8ecd1231e247d2",
       "source": "overlay"
     },
     {
       "path": "modules/verb-level-store.js",
-      "sha256": "a1c555d27f1f5a68d3c7ea007249d34f514d7de8b72668b1d4aeb4d3f56d875a",
-      "source": "upstream"
+      "sha256": "55145dc4907072755bb03aa2dc0c0cd600606c9a2499661c5e4bd2ebaf054520",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-level-view.js",
-      "sha256": "12d4247b6cd8e0f4913b0972b38114736cbcb700accfe193737d90bb2a90ccf7",
+      "sha256": "7f14cf14f2714996f74540958dbb9bb2a04b8615ac548933185d93794653c135",
       "source": "overlay"
     },
     {

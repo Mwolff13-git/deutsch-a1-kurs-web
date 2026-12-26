@@ -271,6 +271,28 @@ try{
  assert.equal(await ev("new URL(location.href).searchParams.get('netz-gesten')"),'b');
  console.log('STEP_EXPANSION_V4 real bilingual search, canonical links and B return pass');
 
+
+ // Real DOM: the learning-order emphasis must not reintroduce hidden
+ // sequence constituents when the cross-only filter is active.
+ await load(1280,900,'b');
+ await eventually("!!document.querySelector('#next-skill-content a')",'expanded guidance missing');
+ const adviceRoute=new URL(await ev("document.querySelector('#next-skill-content a').href"));
+ assert.equal(adviceRoute.searchParams.get('netz-ursprung'),'all');
+ assert.equal(adviceRoute.searchParams.get('netz-gesten'),'b');
+ assert.equal(adviceRoute.searchParams.get('netz-schritte'),'v3');
+ await ev(`${$('[data-step-group-node="sgrp:3:reading"]')}.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))`);
+ await eventually(`${graph}.dataset.pilotBranch==='lesen'`,'focused reading competency absent');
+ await eventually(`document.querySelector('#next-skill-content a')?.href!==${Q(adviceRoute.href)}`,'guidance did not follow semantic focus');
+ await click('[data-v2-map-back]');
+ await eventually(`document.querySelector('#next-skill-content a')?.href===${Q(adviceRoute.href)}`,'guidance did not follow Back to root');
+ await ev("['cross-only','sequence-toggle'].forEach(id=>{const el=document.getElementById(id);el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}))})");
+ await settle();
+ const crossing=await ev("[...document.querySelectorAll('#graph [data-step-bundle-count]')].map(e=>({class:e.getAttribute('class'),count:+e.dataset.stepBundleCount,id:e.dataset.edgeId}))");
+ assert.ok(crossing.length>0);assert.ok(crossing.every(e=>e.class.includes('is-cross')));
+ const mixed=crossing.find(e=>e.id.includes('sgrp:4:listening')&&e.id.includes('sgrp:4:reading'));
+ assert.equal(mixed?.count,1);
+ assert.ok((await ev("document.getElementById('sequence-status').textContent")).includes('Keine sichtbare Lernreihenfolge'));
+ console.log('FOLLOW_R1 scoped guidance and cross-only filtered evidence DOM pass');
  await open('faehigkeiten-baum.html?netz-v4=all&netz-gruppen=v2-voll');
  await eventually(`${graph}?.dataset.focusId==='a1-root'`,'prior map missing');
  await click('[data-v4-mode=steps]');

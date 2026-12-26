@@ -1,3 +1,4 @@
+import {tapSettled} from './helpers/verb-browser-sync.mjs';
 
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -31,7 +32,7 @@ const server=createServer(async (req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const site='http://127.0.0.1:'+server.address().port+'/';
 const errors=[],browser=await chromium.launch({executablePath,headless:true});
-const click=async l=>{await l.waitFor();await l.tap();};
+const click=async l=>{await l.waitFor();await tapSettled(l);};
 const round=async(p,key)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
 const begin=p=>click(p.locator('[data-v20=begin]'));
 const layout=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'page viewport overflow');
@@ -54,19 +55,20 @@ try{
    assert.equal(await p.locator('.gv20-case-table tbody tr').count(),9);
    assert.match(await p.locator('.gv20-case-table tbody tr').last().innerText(),/Ihnen/);
    await layout(p);
-   await click(p.locator('.gv20-links a[href="?grammatik=trennbare-verben"]'));
+   await p.locator('.gv20-links a[href="?grammatik=trennbare-verben"]').tap();
    await p.locator('h2.gv20-head').filter({hasText:'Trennbare Verben'}).waitFor();
    const ein=p.locator('[data-word-sentence="Mia kauft heute ein."][data-spoken="ein"]');
    await click(ein);
    assert.match(await ein.locator('..').innerText(),/可分前缀/);
-   await click(p.locator('.gv20-links a[href="?verb=anmelden"]'));
+   await p.locator('.gv20-links a[href="?verb=anmelden"]').tap();
    await p.locator('.gv-card').waitFor();
    assert.ok(await p.locator('.gv-card .gv20-links a[href="?grammatik=personalpronomen"]').isVisible());
-   await click(p.locator('.gv-card .gv20-links a[href="?grammatik=personalpronomen"]'));
+   await p.locator('.gv-card .gv20-links a[href="?grammatik=personalpronomen"]').tap();
    await begin(p);
    const first=pronouns.drills[0];
    await click(p.locator('[data-v20=choose]').nth(first.correct));
    assert.match(await p.locator('.gv20-result').innerText(),/Richtig/);
+   await p.waitForFunction(({key,id})=>JSON.parse(localStorage.getItem(key)||'null')?.rounds.some(r=>r[1]==='grammar'&&r[2]===id),{key:insightKey,id:pronouns.id});
    assert.ok((await round(p,insightKey)).rounds.some(r=>r[1]==='grammar'&&r[2]===pronouns.id));
    await click(p.locator('[data-v20=back]'));
    assert.equal(await p.locator('[data-v20-rule]').count(),15);
@@ -92,6 +94,7 @@ try{
    assert.match(await p.locator('.gv20-result').innerText(),/Richtig/);
    assert.ok((await p.locator('.gv20-result').innerText()).includes(heard.listen.text));
    assert.ok(received>=2);
+   await p.waitForFunction(({key,id})=>JSON.parse(localStorage.getItem(key)||'null')?.rounds.some(r=>r[1]==='grammar'&&r[2]===id),{key:insightKey,id:separable.id});
    assert.ok((await round(p,insightKey)).rounds.some(r=>r[1]==='grammar'&&r[2]===separable.id));
    await layout(p);
    if(embedded){
@@ -104,7 +107,7 @@ try{
     await openGraph();
     const links=p.locator('[data-v4-related-grammar=anmelden] a[data-grammar-topic]');
     assert.equal(await links.count(),2);
-    await click(links.filter({hasText:'Trennbare Verben'}));
+    await links.filter({hasText:'Trennbare Verben'}).tap();
     await p.locator('h2.gv20-head').filter({hasText:'Trennbare Verben'}).waitFor();
     await p.goto(site+'course/#einstellungen');
     const [download]=await Promise.all([p.waitForEvent('download'),click(p.getByRole('button',{name:/Lernstand exportieren/}))]);

@@ -33,6 +33,7 @@ export function roundMarkup(verb, item, route, ui, manual){
     '<p class="verb" lang="de">'+esc(verb.de)+'</p><p class="gv-round-progress" aria-live="polite">'+
     words('第 '+item.count+' 题，共 '+item.total+' 题',item.count+' von '+item.total)+'</p>'+
     note('请选择合适的动词形式。','Wähle die passende Verbform.')+'<p class="gv-task" lang="de">'+prompt+'</p>'+
+    (review&&/^Sie\b/u.test(item.de)?note((item.actualPerson??item.person)===2?'单数：她':(item.actualPerson??item.person)===5&&item.zh.includes('您')?'尊称：您 / 您们':'复数：他们 / 她们',(item.actualPerson??item.person)===2?'Eine Frau (sie)':(item.actualPerson??item.person)===5&&item.zh.includes('您')?'Höfliche Anrede (Sie)':'Mehrere Personen (sie)'):'')+
     (!fb?'<details class="gv-translation"><summary>'+words('查看中文提示','Chinesische Hilfe anzeigen')+'</summary><p lang="zh-Hans">'+esc(item.zh)+'</p></details>':'')+
     item.options.map((a,i)=>'<button type="button" class="option'+(fb?.choice===a?' '+(fb.ok?'correct':'wrong'):'')+
       '" data-action="roundAnswer" data-choice="'+i+'"'+(fb?' disabled':'')+' lang="de">'+esc(a)+'</button>').join('')+

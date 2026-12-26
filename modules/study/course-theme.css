@@ -36,12 +36,12 @@
 .course-site :where(a){text-underline-offset:.2em}
 .course-site :where(summary){min-block-size:44px;cursor:pointer}
 .course-site [data-module-accent]{--module-accent:var(--course-neon)}
-.course-site [data-module-accent="wortschatz"],.course-site [data-module-accent="lernnetz"]{--module-accent:var(--course-vocab)}
+.course-site [data-module-accent="wortschatz"],.course-site [data-module-accent="lesen"],.course-site [data-module-accent="lernnetz"]{--module-accent:var(--course-vocab)}
 .course-site [data-module-accent="grammatik"],.course-site [data-module-accent="pruefungen"]{--module-accent:var(--course-grammar)}
 .course-site [data-module-accent="zahlen"]{--module-accent:#ffb26b}
 .course-site [data-module-accent="uhrzeit"]{--module-accent:var(--course-clock)}
 .course-site [data-module-accent="hoeren"]{--module-accent:var(--course-listening)}
-.course-site [data-module-accent="satzbau"]{--module-accent:var(--course-syntax)}
+.course-site [data-module-accent="satzbau"],.course-site [data-module-accent="schreiben"]{--module-accent:var(--course-syntax)}
 .course-site .study-area[data-module-accent],.course-site.course-verb-grammar{--accent:var(--module-accent,var(--course-grammar))}
 .course-site .course-icon{
  display:block;inline-size:1.3rem;block-size:1.3rem;flex:none;fill:none;stroke:currentColor;
@@ -77,6 +77,10 @@
 .course-hero .course-kicker{color:var(--course-neon);font-size:.78rem;font-weight:760;letter-spacing:.045em}
 .course-hero .study-resume-action{justify-self:stretch;text-align:center;margin-top:.2rem;color:var(--course-ink);border-radius:var(--course-control-radius)}
 .course-hero .study-resume-action span{color:inherit}
+.course-hero .course-start-review{
+ border:1px solid #27644d;border-radius:var(--course-control-radius);padding-inline:.7rem;text-decoration:none;
+}
+.course-hero .course-start-review:hover{background:#183a2e}
 .course-module-grid,.course-wide-grid{display:grid;gap:.75rem}
 .course-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .course-tile,.course-wide-tile{
@@ -87,6 +91,17 @@
 .course-wide-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65rem;align-items:center}
 .course-tile:hover,.course-wide-tile:hover{border-color:var(--module-accent)}
 .course-tile .course-icon,.course-wide-tile .course-icon:first-child{color:var(--module-accent)}
+.course-literacy-tile{grid-template-rows:repeat(2,minmax(44px,1fr));gap:0;padding:.23rem .45rem}
+.course-literacy-link{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.43rem;
+ min-block-size:44px;min-inline-size:0;padding:.25rem .4rem;color:inherit;text-decoration:none;
+}
+.course-literacy-link+.course-literacy-link{border-block-start:1px solid var(--course-border)}
+.course-literacy-link:hover{background:var(--course-raised)}
+.course-literacy-link:focus-visible{outline-offset:-2px}
+.course-literacy-link .course-icon{inline-size:1.1rem;block-size:1.1rem}
+.course-literacy-link .course-copy{gap:0}
+.course-literacy-link .course-copy-zh{font-size:max(.875rem,14px)}
 .course-wide-tile .course-icon:last-child{justify-self:end;color:var(--course-muted)}
 .course-copy{min-inline-size:0;display:grid;line-height:1.3;gap:.12rem;overflow-wrap:anywhere}
 .course-copy strong{font-size:1.02rem}

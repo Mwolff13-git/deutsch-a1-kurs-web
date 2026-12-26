@@ -141,8 +141,9 @@ export function renderClockPractice({mode,allowed=()=>true,signal,base=new URL('
    say(status,'Aufgaben werden geladen …','正在加载练习……');
    try{
     if(mode==='dialogue'){
-     dialogues??=validateDialogueCatalogue(await readClockJSON(new URL('inhalte/uhr-dialog-quiz.json',base),{signal:request.signal}));
+     dialogues??=validateDialogueCatalogue(await readClockJSON(new URL('inhalte/uhr-dialog-quiz.json',base),{signal:request.signal,cache:'no-store'}));
      items=shuffled(dialogues.filter(x=>x.level===level)).slice(0,3);
+     if(items.length!==3)throw Error('incomplete dialogue round');
     }else{
      index??=await loadClockAudio(request.signal);items=selectTimeRound(makeTimePool(index,level,mode),countValue);
      if(items.length!==countValue)throw Error('incomplete clock practice round');
@@ -227,7 +228,16 @@ export function renderClockPractice({mode,allowed=()=>true,signal,base=new URL('
   },'primary');
   if(mode==='time-expression')body.append(controls);
   body.append(status,check,feedback,button('Runde abbrechen','结束本轮',()=>{if(active())showSetup(['Runde beendet; keine Ergebnisse gespeichert.','已结束本轮，未保存成绩。']);}));
-  onInterrupt=()=>{stop();stopButton.disabled=true;sync();if(!submitted&&gateRequired)say(status,'Audio unterbrochen; bitte erneut vollständig anhören.','录音中断，请重新完整听一遍。');};
+  onInterrupt=()=>{
+   const hadAudio=!!audio,interrupted=hadAudio&&!audio.ended;
+   // The visibility change still revokes every gated listening session.
+   // Do not call completed or never-started recordings interrupted.
+   stop();stopButton.disabled=true;sync();
+   if(!submitted&&gateRequired&&hadAudio){
+    if(interrupted)say(status,'Audio unterbrochen; bitte erneut vollständig anhören.','录音中断，请重新完整听一遍。');
+    else say(status,'Bitte die Aufnahme erneut vollständig anhören.','请重新完整听一遍录音。');
+   }else if(interrupted)say(status,'Wiedergabe unterbrochen. Bitte erneut starten.','播放已中断，请重新播放。');
+  };
   sync();focus(questionHeading);
  }
  showSetup();

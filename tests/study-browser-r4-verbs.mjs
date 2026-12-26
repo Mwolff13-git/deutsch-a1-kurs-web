@@ -29,7 +29,7 @@ try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const home='http://127.0.0.1:'+server.address().port+prefix;
  let endpoint, target;
- for(let i=0;i<120&&!target;i++){if(launchError)throw launchError;try{const raw=await fs.readFile(path.join(temp,'DevToolsActivePort'),'utf8'); endpoint='http://127.0.0.1:'+raw.split('\n')[0];const t=await fetch(endpoint+'/json/list');target=(await t.json()).find(x=>x.type==='page');}catch{}if(!target)await wait(100);}
+ for(let i=0;i<450&&!target;i++){if(launchError)throw launchError;if(child.exitCode!==null)throw Error('Browser process exited before DevTools target: '+child.exitCode);try{const raw=await fs.readFile(path.join(temp,'DevToolsActivePort'),'utf8'); endpoint='http://127.0.0.1:'+raw.split('\n')[0];const t=await fetch(endpoint+'/json/list');target=(await t.json()).find(x=>x.type==='page');}catch{}if(!target)await wait(100);}
  assert.ok(target,'Edge target');
  ws=new WebSocket(target.webSocketDebuggerUrl);
  await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true});});
@@ -47,7 +47,9 @@ try{
    assert.equal(await ev("document.querySelector('#bar').style.width"),'0%');
  }
  await ev("document.querySelector('.gv-nav [data-action=practice]').click()");
+ await eventually("document.querySelector('[data-mode=practice]')",'practice mode after coordinated navigation');
  await ev("document.querySelector('[data-mode=practice]').click()");
+ await eventually("Array.from(document.querySelectorAll('.choices > button')).find(x=>x.textContent.includes('36 Aufgaben'))",'legacy grammar choices after coordinated navigation');
  await ev("Array.from(document.querySelectorAll('.choices > button')).find(x=>x.textContent.includes('36 Aufgaben')).click()");
  await eventually("document.querySelector('h2 [data-spoken=Ich]')",'grammar gap word');
  assert.equal(await ev("document.querySelector('h2').textContent"),'Ich _____ Deutsch.');
@@ -55,6 +57,7 @@ try{
  await ev("document.querySelector('h2 [data-spoken=Ich]').click()");
  await eventually("document.querySelector('h2 .gv-word-tip .gv-tip-audio')",'known Ich audio in tip');
  await ev("document.querySelector('.choices > button:nth-child(2)').click()");
+ await eventually("document.querySelector('[role=status] [data-spoken=lerne]')",'coordinated grammar result visible');
  assert.equal(await ev("document.querySelector('h2 .gv-word-tip')===null"),true);
  await ev("document.querySelector('[role=status] [data-spoken=lerne]').click()");
  await eventually("document.querySelector('[role=status] .gv-word-tip .gv-tip-audio')",'post-answer lerne audio in tip');

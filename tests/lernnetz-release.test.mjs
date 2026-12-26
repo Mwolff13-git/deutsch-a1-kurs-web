@@ -240,3 +240,16 @@ test('retained releases load the exam shield first; an unavailable or misplaced 
     assert.deepEqual(failed.replaced, []);
   }
 });
+
+test('startup retry cleanup preserves navigation changes made during module startup', async () => {
+  const sim = simulate({retry:true});
+  const latest=new URL(sim.browser.location.href);
+  latest.searchParams.set('netz-gesten','b');latest.hash='#lernweg/pilot-zug';
+  await loadRelease(fresh,base,sim.browser,async url=>{
+    const value=await sim.importModule(url);
+    sim.browser.location.href=latest.href;
+    return value;
+  });
+  latest.searchParams.delete('lernnetz-neu');
+  assert.equal(sim.cleaned[0].href,latest.href);
+});

@@ -518,6 +518,10 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] .v4-map-counts:empty{display:none}
 #graph[data-network-v4] .v4-map-info p{font-size:.83rem}
 #graph[data-network-v4] [data-v4-load]:not(:empty){flex:1 0 100%}
+#graph[data-network-v4] [data-v4-partial-scope]:not([hidden]){flex:1 0 100%;min-width:0;padding:.35rem .55rem;border:1px solid #edc46f;border-radius:.5rem}
+#graph[data-network-v4] [data-v4-partial-scope] p{margin:.2rem 0;overflow-wrap:anywhere}
+#graph[data-network-v4] [data-v4-partial-scope] button{min-height:44px}
+
 #graph[data-network-v4] .v4-modes [aria-pressed=true]{border-color:#9bf45c;outline:1px solid #9bf45c}
 #graph[data-network-v4] .v4-stage{fill:#151b21;stroke:#25303a;pointer-events:none}
 #graph[data-network-v4] .v4-stage-label{fill:#aab6c0;font:600 11px system-ui;pointer-events:none}
@@ -661,7 +665,7 @@ svg:active{cursor:grabbing}
 #graph[data-network-v4] .step-track-ring-base{stroke:var(--step-progress);stroke-width:1.35;opacity:.55}
 #graph[data-network-v4] .step-track-ring{stroke:#66e7aa;stroke-width:2.5;stroke-linecap:round}
 #graph[data-network-v4] .step-track-next{stroke:#bfe7ff;stroke-width:1.75;stroke-dasharray:4 3}
-#graph[data-network-v4] :is([data-step-track-state=fresh],[data-step-edge-state=fresh],[data-step-track-legend=fresh]){--step-progress:#a4adb6}
+#graph[data-network-v4] :is([data-step-track-state=fresh],[data-step-edge-state=fresh],[data-step-track-legend=fresh],[data-step-track-state=unknown],[data-step-edge-state=unknown],[data-step-track-legend=unknown]){--step-progress:#a4adb6}
 #graph[data-network-v4] :is([data-step-track-state=active],[data-step-edge-state=active],[data-step-track-legend=active]){--step-progress:#ffcf65}
 #graph[data-network-v4] :is([data-step-track-state=learned],[data-step-edge-state=learned],[data-step-track-legend=learned]){--step-progress:#66e7aa}
 #graph[data-network-v4] [data-step-track-state]:not([data-step-group-node]) .v4-dot{fill:var(--step-progress)}

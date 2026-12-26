@@ -1,3 +1,4 @@
+import {createLevelBank} from '../../verben/modules/verb-level-model.js';
 import {INSIGHTS_KEY} from '../../verben/modules/verb-insights-store.js';
 import {LEVELS_KEY} from '../../verben/modules/verb-level-store.js';
 import {grammarTopics} from '../../verben/modules/v20-grammar-registry.js';
@@ -45,7 +46,8 @@ export async function loadVerbBackupCorpus(read=readReleaseFile){
     practice.verbs[verb.id].round.map(row=>row.answer.toLocaleLowerCase('de-DE')),[]]);
   const original=corpus(base,expansion);
   const {verbs,groups,entries}=extendGoethe(original,meta,batches);
-  return {verbs,groups,grammarTopics,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
+  let bank=null;try{const bankRaw=await read(new URL('../../verben/data/verb-levels-v1.json',import.meta.url),'json',{recover:false});bank=createLevelBank(bankRaw,verbs.map(v=>v.id));if(bankRaw?.version!==1||bank.size!==verbs.length||verbs.some(v=>!bank.get(v.id)?.[2]||!bank.get(v.id)?.[3]))bank=null;}catch{}
+  return {verbs,groups,grammarTopics,getLevelBank:()=>bank,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
 }
 
 function verbTransfer(store, corpusData) {
@@ -54,13 +56,7 @@ function verbTransfer(store, corpusData) {
     setItem:(key,value)=>store.setItem(verbValueKey(key),value),
     removeItem:key=>store.removeItem(verbValueKey(key)),
   };
-  return createProgressTransfer({storage,...corpusData,live(){
-    // Do not recover a damaged slot as empty for export. Reuse the canonical
-    // validator on the actual round/mixed state, not the UI's salvage defaults.
-    for(const key of verbRecordKeys)readStoredVerbRecord(storage,key);
-    return {guided:readStoredVerbRecord(storage,guidedKey),
-      round:readStoredVerbRecord(storage,roundKey),mixed:readStoredVerbRecord(storage,MIXED_KEY)};
-  }});
+  return createProgressTransfer({storage,...corpusData});
 }
 
 function transaction(storage){
@@ -141,7 +137,15 @@ export function createCourseSiteBackup({
   const mayStart=()=>{const state=examState();return state.ok&&!state.current;};
   let loading;
   async function catalogue(){
-    if(!loading)loading=Promise.resolve().then(loadVerbs).catch(error=>{loading=null;throw error;});
+    // Share the in-flight request, but a resolved base catalogue with a
+    // missing level bank is not a permanent cache hit. Subsequent backups
+    // retry while options not requiring the bank can still be exported.
+    if(!loading){
+      const pending=Promise.resolve().then(loadVerbs);
+      loading=pending;
+      pending.then(value=>{if(loading===pending&&!value?.getLevelBank?.())loading=null;},
+        ()=>{if(loading===pending)loading=null;});
+    }
     return await loading;
   }
   async function exportBackup(){
@@ -200,7 +204,7 @@ export function createCourseSiteBackup({
     try{doc=decode(json);}catch{return fail('backup');}
     if(doc.verbs){
       try{corpusData=await catalogue();}catch{return fail('catalogue');}
-      try{verbs=parseVerbBackup(doc.verbs,verbTransfer(storage,corpusData).validate);}catch{return fail('backup');}
+      try{verbs=parseVerbBackup(doc.verbs,verbTransfer(storage,corpusData).validate,{now:now()});}catch{return fail('backup');}
     }
     if(!mayStart())return fail('exam');
     try {

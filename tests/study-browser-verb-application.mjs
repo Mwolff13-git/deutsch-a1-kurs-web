@@ -1,3 +1,4 @@
+import {tapSettled,waitVerbWrites} from './helpers/verb-browser-sync.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -22,10 +23,10 @@ const feedback=p=>p.locator('[data-application-feedback]');
 const stats=(p,mode)=>p.locator('[data-insight-kind="mode"][data-insight-key="'+mode+'"]');
 const storage=p=>p.evaluate(k=>Object.fromEntries(Object.keys(localStorage).filter(x=>x!==k).sort().map(x=>[x,localStorage.getItem(x)])),INSIGHTS_KEY);
 const insight=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),INSIGHTS_KEY);
-const tap=locator=>locator.tap();
+const tap=tapSettled;
 async function submit(p,value){
   await input(p).fill(value);
-  await input(p).press('Enter');
+  await input(p).press('Enter');await waitVerbWrites(p);
   await feedback(p).waitFor();
 }
 async function menu(p){
@@ -83,11 +84,11 @@ test('application practice: typed, first-answer evidence, bounded history, eligi
   const groups=await p.locator('#gv-application-group option').evaluateAll(os=>os.map(o=>o.value));
   assert.ok(groups.length>2);await p.locator('#gv-application-group').selectOption(groups[1]);
   assert.match(await p.locator('[data-application-selection-count]').innerText(),/2 ausgewählt/);
-  await action(p,'applicationResetFilters').tap();
+  await tap(action(p,'applicationResetFilters'));
   assert.equal(await p.locator('[data-application-choice]:checked').count(),2);
   await p.locator('#gv-application-selected-only').check();
   assert.equal(await p.locator('[data-application-choice]').count(),2);
-  await p.locator('[data-application-choice="fahren"]').tap();
+  await tap(p.locator('[data-application-choice="fahren"]'));
   assert.equal(await p.locator('[data-application-choice]').count(),1);
   assert.match(await p.locator('[data-application-selection-count]').innerText(),/1 ausgewählt · 6 Aufgaben/);
   const before=await storage(p);
@@ -104,7 +105,7 @@ test('application practice: typed, first-answer evidence, bounded history, eligi
   assert.equal(await help.isVisible(),true);
   assert.equal(audioRequests.length,0);
   await layout(p);
-  await input(p).fill('   ');await input(p).press('Enter');
+  await input(p).fill('   ');await input(p).press('Enter');await waitVerbWrites(p);
   assert.equal(await insight(p),null);
   assert.equal(await feedback(p).count(),0);
   const unknown='Falsch<xyz>';
@@ -215,7 +216,7 @@ test('application practice: typed, first-answer evidence, bounded history, eligi
   await q.locator('#gv-application-query').fill('sein');await q.locator('[data-application-choice="sein"]').check();await tap(action(q,'applicationTyped'));await layout(q);
   await submit(q,'bin');
   await tap(nav(q,'progress'));await tap(action(q,'settings'));q.once('dialog',d=>d.accept());
-  await q.locator('#reset').tap();await q.locator('.gv-design-hero').waitFor();assert.equal(await insight(q),null);
+  await tap(q.locator('#reset'));await q.locator('.gv-design-hero').waitFor();assert.equal(await insight(q),null);
   await menu(q);assert.equal(await q.locator('[data-application-empty=dialogue]').count(),1);
   // Another application tab's real first-answer error updates the quick
   // selection without replacing the current search field or selected card.

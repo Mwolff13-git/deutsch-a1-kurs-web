@@ -227,7 +227,7 @@
       "titleZh": "询问哪天能取车",
       "sourceId": "alltag-d06",
       "skill": "write",
-      "passage": "Ihr Fahrrad steht in der Werkstatt. Sie möchten wissen, wann es fertig ist.",
+      "passage": "Ihr Fahrrad steht in der Werkstatt. Sie möchten wissen, ab wann Sie es abholen können.",
       "feedback": {
         "de": "„Wann kann ich mein Fahrrad abholen?“ „Kann“ steht nach „Wann“, „abholen“ am Ende.",
         "zh": "Wann kann ich mein Fahrrad abholen?（我什么时候能取自行车？）kann 紧跟在 Wann 后面，abholen 放在句末。"

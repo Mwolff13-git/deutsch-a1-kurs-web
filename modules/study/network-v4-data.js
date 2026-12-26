@@ -1,5 +1,6 @@
 import {searchForms,searchFormsMatch as compareForms} from './skill-network-search.js';
 import {canUseNetwork,isExamCourseRoute,isExamSet} from './exam-network-policy.js';
+import {correctedCourseTitle} from './network-v4-course-corrections.js';
 import {reviewedV4EntryTitle} from './network-v4-reviewed-titles.js';
 import {prepareFullNetwork} from './network-v2-full-overlay.js';
 import {RAIL_THEME,RAIL_PORTAL,railThemeTitle,railSeriesTitle,railSeriesLinkTitle,railFamilyTitles} from './rail-series-labels.js';
@@ -47,7 +48,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
   if(protectedId(row.id)||isExamSet(row.setId)||isExamCourseRoute(row.href)||row.exam||row.review)continue;
   if(!allowedRoute(row.href)||nodes.has(row.id))throw Error('Invalid or duplicate V4 node: '+row.id);
   const {id,kind,href,stage,subrank,order,status,progressId,setId,entryId,themeIds,layoutThemeIds,layoutAffinity}=row;
-  const original=reviewedV4EntryTitle(row),title=full&&id===RAIL_THEME?railThemeTitle:
+  const original=correctedCourseTitle(row)??reviewedV4EntryTitle(row),title=full&&id===RAIL_THEME?railThemeTitle:
    full&&id===RAIL_PORTAL?railSeriesTitle:expanded?.titles.get(id)??original;
   if(title!==original)originalTitles.set(row.id,original);
   const optional={stage,subrank,order,status,progressId,setId,entryId};

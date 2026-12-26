@@ -1,5 +1,6 @@
+let mutating=false;
 import {INSIGHT_PERSONS,INSIGHT_SKILLS,addInsightAttempt,applicationInsightPerson,blankInsights,createInsightsSchema,localReviewDay,mergeInsights,
-  reviewedHistory,summarizeInsights,validInsightRoundId,validateInsights,verbTaskInsight} from './verb-insights-model.js?v=29-application';
+  reviewedHistory,summarizeInsights,validInsightRoundId,validateInsights,verbTaskInsight,insightHistoryTimeValid} from './verb-insights-model.js?v=29-application';
 
 import {LEVEL_SIZE,levelRowId,levelValue} from './verb-level-model.js';
 
@@ -10,28 +11,34 @@ const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 export function createVerbInsights({storage,verbs=[],groups=[],grammarTopics=[],exercises=new Map(),clock=()=>new Date()}){
   const schema=createInsightsSchema({verbs,groups,grammarTopics,exercises});
   let cacheText,cacheState;
+  const checked=(raw,context={})=>{const x=validateInsights(raw,schema);return x&&insightHistoryTimeValid(x,{now:clock(),...context})?x:null;};
   function read({strict=false}={}){
     try{
       const raw=storage.getItem(INSIGHTS_KEY);
       if(raw===null)return blankInsights();
-      if(raw===cacheText&&cacheState)return cacheState;
+      if(raw===cacheText&&cacheState&&insightHistoryTimeValid(cacheState,{now:clock()}))return cacheState;
       if(raw.length>350_000)throw Error('Invalid insight storage size');
-      const state=validateInsights(JSON.parse(raw),schema);
+      const state=checked(JSON.parse(raw));
       if(state){cacheText=raw;cacheState=state;return state;}
       throw Error('Invalid insight storage data');
     }catch(e){if(strict)throw e;return blankInsights();}
   }
+  let saveFailure=false;
   function mutate(fn){
+    saveFailure=false;
+    if(mutating){saveFailure=true;return false;}
+    mutating=true;
     try{
       // Copy the validated snapshot: if the write fails, the last stored
       // version remains authoritative and is safe to retry.
       const x=JSON.parse(JSON.stringify(read({strict:true})));
       if(!fn(x))return false;
+      if(!checked(x))throw Error('Invalid insight timestamp');
       const raw=JSON.stringify(x);
       storage.setItem(INSIGHTS_KEY,raw);
       cacheText=raw;cacheState=x;
       return true;
-    }catch{return false;}
+    }catch{saveFailure=true;return false;}finally{mutating=false;}
   }
   function recordVerb(round,item,ok){
     if(!schema.verbIds.has(round?.id)||!validInsightRoundId(round.insightId)||round.settled||typeof ok!=='boolean')return false;
@@ -143,8 +150,8 @@ export function createVerbInsights({storage,verbs=[],groups=[],grammarTopics=[],
     if(actual===null||person!==actual)return false;
     return mutate(x=>addInsightAttempt(x,token,mode,verbId,index,actual,ok));
   }
-  return {read,recordVerb,completeVerb,recordDailyVerbReview,recordDailyLevelReview,recordGrammar,recordLegacy,recordFocused,recordApplication,
-    validate:raw=>validateInsights(raw,schema),
-    importedWrite:raw=>[INSIGHTS_KEY,JSON.stringify(mergeInsights(read({strict:true}),raw))],
+  return {read,storageFailed:()=>saveFailure,recordVerb,completeVerb,recordDailyVerbReview,recordDailyLevelReview,recordGrammar,recordLegacy,recordFocused,recordApplication,
+    validate:(raw,context)=>checked(raw,context),
+    importedWrite:raw=>{const next=checked(raw);if(!next)throw Error('Invalid insight history');return [INSIGHTS_KEY,JSON.stringify(mergeInsights(read({strict:true}),next))];},
     summary:(statusFor,now=clock())=>summarizeInsights(read(),schema,statusFor,now)};
 }

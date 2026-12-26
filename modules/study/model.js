@@ -1,4 +1,4 @@
-import {searchAlias} from './skill-network-search.js';
+import {searchLiteral,searchQueryTerms,searchForms,searchFormsMatch} from './skill-network-search.js';
 
 export const idOK = /^[a-z0-9][a-z0-9._-]{0,127}$/i;
 const kinds = new Set(['card','choice','text','self','listen','form','order','match']);
@@ -82,10 +82,10 @@ export function checkAnswer(e, given){
   return null;
 }
 export function findSets(sets, area, query=''){
-  const terms=searchAlias(query).split(' ').filter(Boolean);
+  const terms=searchQueryTerms(query);
   return sets.filter(s=>{
     if(s.area!==area)return false;
-    const text=searchAlias([s.title,s.zh,s.topic].filter(Boolean).join(' '));
-    return terms.every(t=>text.includes(t));
+    const text=searchForms(searchLiteral([s.title,s.zh,s.topic].filter(Boolean).join(' ')));
+    return terms.every(t=>searchFormsMatch(text,t,(a,b)=>a.includes(b)));
   });
 }

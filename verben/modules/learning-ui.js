@@ -1,3 +1,6 @@
+import {ordinaryProgressReadable} from './v18-progress-store.js';
+import {readExamState} from '../../modules/study/exam-attempts.js';
+import {examStorageCoordinator} from '../../modules/study/exam-storage-coordination.js';
 import {createLevelListeningGate} from './verb-level-listening.js';
 import {accuracyCopy,answerResultCopy} from '../../modules/study/course-learning-ui.js';
 import {resolveCourseEntry,restorableCourseRoute} from './course-entry.js?v=1';
@@ -14,7 +17,7 @@ import {INSIGHTS_KEY,createVerbInsights,insightResetWrite} from './verb-insights
 import {INSIGHT_PERSONS,INSIGHT_SKILLS,newInsightRoundId,validInsightRoundId} from './verb-insights-model.js';
 import {homeDueMarkup,progressInsightsMarkup,coachingItem,coachingMarkup} from './verb-insight-ui.js?v=29-application';
 import exerciseRecordings from './verb-exercise-recordings.js';
-import {createExerciseMarkup,createExerciseMedia,exerciseMeaning,exerciseWordDetail,mediaKey} from './verb-exercise-media.js';
+import {createExerciseMarkup,createExerciseMedia,exerciseMeaning,exerciseWordDetail,exerciseTokens,mediaKey} from './verb-exercise-media.js';
 import {blank,normalizeState,status,markSeen,record,queueSkip,availableExtras,advance,finishExtra,settleExtra,search,solution,explain,afterExtras,verbPerformance,recordVerbPerformance} from './learning-model.js?v=24-eleven';
 import {manualRepeatStatus,readRepeatPin,readRepeatPins,repeatPinKey,repeatPinWrites,reviewVerbIds,useRepeatPins,validRepeatPin} from './verb-repeat-pin.js';
 import {corpus,spokenTexts,includeAlternates} from './verb-data.js';
@@ -89,9 +92,12 @@ export async function boot(legacy){
   });
   document.addEventListener?.('click',e=>{if(settings?.open&&e.target instanceof Node&&!settings.contains(e.target)&&!e.target.closest?.('[data-action=settings]'))closeSettings();});
   const legacyTabs=document.querySelector('.tabs');if(legacyTabs)legacyTabs.hidden=true;
-  let s=normalizeState(read(),legacy.mastered(),verbs), view='home', manual=null, query={query:'',group:'',progress:'',grammar:'',level:''}, listScroll=0,lastVerb='';
+  const initialRaw=new Map();
+  const initialRead=k=>{try{const value=window.A1CourseVerbsStorage.getItem(k);initialRaw.set(k,value);return value===null?null:JSON.parse(value);}catch{return null;}};
+  const initialEpoch=Number(initialRead(epochKey))||0;
+  let s=normalizeState(initialRead(key),legacy.mastered(),verbs), view='home', manual=null, query={query:'',group:'',progress:'',grammar:'',level:''}, listScroll=0,lastVerb='';
   const pendingCard=c=>({cardPending:c.kind==='review'||c.kind==='reviewFeedback'});
-  const savedGuided=read(roundKey);
+  const savedGuided=initialRead(roundKey);
   let guided=roundModes.has(s.cursor?.kind)?sanitizePracticeRound(savedGuided,s.cursor.id,pendingCard(s.cursor)):null;
   let guidedResumable=!!guided&&matchesPracticeSnapshot(savedGuided,guided);
   // Single-verb rounds already live in app history, not the saved learning data.
@@ -101,13 +107,41 @@ export async function boot(legacy){
   const finishedManualRounds=new Set();
   const manualRoundKey=round=>round.id+':'+round.seed;
   const mixedIds=[...byId.keys()];
-  let mixed=validateMixed(read(MIXED_KEY),mixedIds)??blankMixed(), mixedRoute=false;
+  let mixed=validateMixed(initialRead(MIXED_KEY),mixedIds)??blankMixed(), mixedRoute=false;
+  // A corrupt or future persisted ordinary record must never be silently
+  // replaced by the blank/normalized display state. Recheck all three exact
+  // slots inside the shared coordinator before every normal mutation.
+  function ordinaryReadable(){
+    if(!ordinaryLocked&&!ordinaryProgressReadable(storage,verbs,groups,exercises))ordinaryLocked=true;
+    return !ordinaryLocked;
+  }
   function newMixedCard(){
     return nextMixed(mixed,mixedIds,{review:reviewVerbIds(s),latestScores:s.performance,scheduledDue:insightSummary().due.map(row=>row.id),freshPriority:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id)});
   }
   const storage=window.A1CourseVerbsStorage;
+  const freshAllowed=()=>{const current=readExamState();return storage.allowed?.()!==false&&current.ok&&current.current===null;};
+  // Validate the exact bytes used during boot, not a later recovered read.
+  let ordinaryLocked=!ordinaryProgressReadable({getItem:k=>{if(!initialRaw.has(k))throw Error('Unreadable progress');return initialRaw.get(k);}},verbs,groups,exercises);
   const insights=createVerbInsights({storage,verbs,groups,exercises,grammarTopics:newGrammar});
-  const insightSummary=()=>insights.summary(id=>status(s,id));
+  const unknownProgress=()=>note('学习进度不可用。请在设置中检查或导入有效备份。','Lernstand nicht verfügbar. Prüfe deine Sicherung in den Einstellungen.');
+  function passiveProgress(){
+    try{
+      if(ordinaryLocked)return null;
+      const values=new Map(), snapshot={getItem:k=>{if(!values.has(k))values.set(k,storage.getItem(k));return values.get(k);}};
+      if(!ordinaryProgressReadable(snapshot,verbs,groups,exercises))return null;
+      const parsed=k=>JSON.parse(snapshot.getItem(k)??'null');
+      const legacyState=parsed('a1-verben-v2');
+      if(snapshot.getItem('a1-verben-v2')!==null&&(!legacyState||typeof legacyState!=='object'||Array.isArray(legacyState)||
+         Object.entries(legacyState).some(([id,v])=>typeof v!=='boolean'||!mixedIds.includes(id)&&!verbs.some(x=>x.de===id))))return null;
+      const state=normalizeState(parsed(key),legacyState??{},verbs);
+      useRepeatPins(state,readRepeatPins(snapshot,mixedIds,{strict:true}));
+      const mix=validateMixed(parsed(MIXED_KEY),mixedIds)??blankMixed();
+      return {state,mix};
+    }catch{return null;}
+  }
+  function analyticsReadable(){try{insights.read({strict:true});return true;}catch{return false;}}
+  const insightSummary=()=>{const data=passiveProgress();return insights.summary(id=>data?status(data.state,id):'unknown');};
+
   let coaching=null;
   const levelViews=new Set(['levelMenu','levelSession','levelResult','levelDay']);
   const levelBankUrl=new URL('../data/verb-levels-v1.json',import.meta.url);
@@ -122,6 +156,7 @@ export async function boot(legacy){
   const listeningGate=createLevelListeningGate();
   let levelStore;
   const levelState=()=>levelStore.read();
+  function levelsReadable(){try{levelStore.read({strict:true});return true;}catch{return false;}}
   const liveLevelFilter=value=>value==='2'||value==='3';
   const dayUsesLevelBank=()=>Object.keys(levelState().verbs).length>0;
   const dayBankPending=()=>!levelQueue.length&&dayUsesLevelBank()&&levelLoad!=='ready';
@@ -130,7 +165,7 @@ export async function boot(legacy){
     levelSubmitted=null;mount.querySelector('[data-level-own-answer]')?.remove();
   }
   const levelGuard=()=>{
-    const allowed=!document.body.hasAttribute?.('data-exam-blocked')&&(Number(read(epochKey))||0)===epoch;
+    const allowed=freshAllowed()&&(Number(read(epochKey))||0)===epoch;
     if(!allowed)clearLevelSubmitted();
     return allowed;
   };
@@ -143,12 +178,14 @@ export async function boot(legacy){
     return saved.raw;
   }
   const localDay=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86_400_000);};
-  async function fetchLevels(){
-    if(!levelGuard()||levelLoad==='loading'||levelLoad==='ready')return;
+  let levelLoadingPromise=null;
+  function fetchLevels(){
+    if(levelLoadingPromise)return levelLoadingPromise;
+    if(!levelGuard()||levelLoad==='ready')return Promise.resolve();
     levelLoad='loading';
+    levelLoadingPromise=(async()=>{
     try{
       const data=await readReleaseFile(levelBankUrl,'json',{recover:false});
-      if(!levelGuard()){levelLoad='idle';return;}
       if(!levelGuard()){levelLoad='idle';return;}
       if(data?.version!==1)throw Error('level catalogue version');
       const candidate=createLevelBank(data,mixedIds);
@@ -160,6 +197,8 @@ export async function boot(legacy){
     if(view==='overview')overviewRows();
     if(view==='levelSession'&&!activeLevelRound()&&levelState().verbs[levelVerb]?.l1){view='levelMenu';rh.replace(snapshot());}
     if(view==='levelMenu'||view==='levelDay'||view==='levelSession')render(false);
+    })().finally(()=>{levelLoadingPromise=null;});
+    return levelLoadingPromise;
   }
   function rememberedL1(){
     const scored=mixedIds.filter(id=>[s.performance?.[id],mixed.scores?.[id]].some(raw=>{
@@ -393,6 +432,7 @@ export async function boot(legacy){
     if(failed)mount.querySelector('article')?.insertAdjacentHTML('afterbegin',note('未能开始练习。请重试。','Die Runde konnte nicht gestartet werden. Bitte versuche es erneut.'));
   }
   function dayMarkup(){
+    if(!passiveProgress()||!levelsReadable()||!analyticsReadable())return '<article class="card">'+title('今日练习','Tagesrunde')+unknownProgress()+'</article>';
     if(dayBankPending()){
       if(levelLoad==='idle')void fetchLevels();
       return '<article class="card">'+title('今日练习','Tagesrunde')+
@@ -420,9 +460,8 @@ export async function boot(legacy){
   // changes made in another tab. Never merge it into this tab's paused guided
   // rounds or overwrite the original first-answer evidence.
   const applicationStatuses=()=>{
-    const fresh=normalizeState(read(),read('a1-verben-v2')??{},verbs);
-    useRepeatPins(fresh,readRepeatPins(storage,mixedIds));
-    return id=>status(fresh,id);
+    const data=passiveProgress();
+    return id=>data?status(data.state,id):'unknown';
   };
   const applicationVerbs=verbs.filter(v=>applicationCorpus.typed.has(v.id));
   const applicationFiltered=(statusFor=applicationStatuses())=>filterApplicationVerbs(applicationVerbs,statusFor,applicationFilters,applicationSelected);
@@ -432,7 +471,7 @@ export async function boot(legacy){
     if(view!=='application'||!button||!note)return;
     const difficult=applicationDifficult();
     button.disabled=!difficult.length;
-    note.innerHTML=applicationDifficultyNote(difficult);
+    note.innerHTML=applicationDifficultyNote(difficult,analyticsReadable());
   }
   function updateApplicationSelection({rows=true,resetScroll=false}={}){
     if(view!=='application')return;
@@ -498,13 +537,65 @@ export async function boot(legacy){
   const pinKeys=new Map(mixedIds.map(id=>[repeatPinKey(id),id]));
   useRepeatPins(s,readRepeatPins(storage,mixedIds));
   let lastTargetedReview='';
-  const save=()=>storage.save('guided',[
+  const localSlots=()=>[
     [key,JSON.stringify(s)],
     [roundKey,guided&&s.cursor?.id===guided.id&&roundModes.has(s.cursor.kind)?JSON.stringify(guided):null],
     [MIXED_KEY,mixed.turn||mixed.normalScored.length?JSON.stringify(mixed):null]
-  ]);
-  let exerciseView=null, pendingBack=0, epoch=Number(read(epochKey))||0;
-  levelStore=createLevelStore({storage,ids:mixedIds,epoch});rememberedL1();
+  ];
+  let coordinatedDepth=0;
+  const peerSlots=new Set();
+  let lastLocal=new Map(localSlots()), lastPersisted=new Map(initialRaw);
+  const jsonEqual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const isRecord=o=>o&&typeof o==='object'&&!Array.isArray(o);
+  function mergeChange(before,local,peer,path=[]){
+    if(jsonEqual(before,local))return peer;
+    if(jsonEqual(before,peer)||jsonEqual(local,peer))return local;
+    if((before===undefined||isRecord(before))&&isRecord(local)&&isRecord(peer)){
+      before=before??{};
+      const out=Object.create(null);
+      for(const k of new Set([...Object.keys(before),...Object.keys(local),...Object.keys(peer)])){
+        const merged=mergeChange(before[k],local[k],peer[k],[...path,k]);if(merged!==undefined)out[k]=merged;
+      }
+      return out;
+    }
+    if(path.join('.')==='review'&&[before,local,peer].every(Array.isArray)){
+      const removed=new Set(before.filter(v=>!local.includes(v)));
+      return [...new Set([...peer.filter(v=>!removed.has(v)),...local.filter(v=>!before.includes(v))])];
+    }
+    throw Error('Concurrent progress change');
+  }
+  const save=()=>{
+    if(!coordinatedDepth){void runCoordinated(()=>save());return false;}
+    const slots=localSlots(), written=[];
+    const write=(k,v)=>v===null?storage.removeItem(k):storage.setItem(k,v);
+    const parse=t=>t===null?null:JSON.parse(t);
+    try{
+      if(!ordinaryReadable()){corruptWarning.hidden=false;throw Error('Invalid persisted progress');}
+      if((Number(read(epochKey))||0)!==epoch)throw Error('Stale reset');
+      const next=slots.map(([k,v])=>{
+        const previous=storage.getItem(k), base=lastLocal.get(k), durable=lastPersisted.get(k);
+        if(previous!==durable)peerSlots.add(k);
+        if(!peerSlots.has(k))return [k,v,previous];
+        if(v===base)return [k,previous,previous];
+        const merged=mergeChange(parse(base),parse(v),parse(previous));
+        return [k,merged===null?null:JSON.stringify(merged),previous];
+      });
+      // A merged set must itself be a valid cross-slot snapshot. Checking
+      // only its inputs would still permit separately-valid peer/local
+      // cursors and rounds to combine into an inconsistent saved record.
+      const candidate=new Map(next.map(([k,v])=>[k,v]));
+      if(!ordinaryProgressReadable({getItem:k=>candidate.has(k)?candidate.get(k):storage.getItem(k)},verbs,groups,exercises))
+        throw Error('Invalid combined progress');
+      if(!storage.save('guided',next.map(([k,v])=>[k,v])))throw Error('save');
+      lastLocal=new Map(slots);lastPersisted=new Map(next.map(([k,v])=>[k,v]));
+      return true;
+    }catch{
+      for(const [k,v,previous] of written.reverse())try{if(storage.getItem(k)===v)write(k,previous);}catch{}
+      storage.report?.('guided',false);return false;
+    }
+  };
+  let exerciseView=null, pendingBack=0, epoch=initialEpoch, routeRevision=0;
+  levelStore=createLevelStore({storage,ids:mixedIds,epoch});
   const basicGrammarSessions=new Map(), grammarSessions=new Map(), grammarById=new Map(newGrammar.map(t=>[t.id,t]));
   let grammarFocus=null, grammarQuery='';
   const refreshGrammarZh=()=>translations(mount,legacy.zh());
@@ -522,7 +613,7 @@ export async function boot(legacy){
   const grammarText=(text,id,opts={})=>ui.exercise.textMarkup(text,{id,...opts});
   const exactGrammarClip=clip=>clip.replace(/^audio\//,'shared-audio/');
   const playGrammar=(recording,report)=>legacy.play(recording.text,exactGrammarClip(recording.clip),report);
-  const grammarAllowed=()=>view==='legacy'&&!document.body.hasAttribute('data-exam-blocked');
+  const grammarAllowed=()=>view==='legacy'&&freshAllowed()&&ordinaryReadable();
   const exercisePlaybacks=new Map();
   const grammarListenRecordings=new Map(newGrammarTopics.flatMap(t=>t.drills.filter(d=>d.listen).map(d=>[d.listen.text,d.listen.clip])));
   const grammarExampleAudio=text=>{
@@ -543,6 +634,7 @@ export async function boot(legacy){
       query,listScroll,focusVerb:lastVerb,exerciseView,grammarFocus,grammarQuery};
   }
   function restore(data){
+    routeRevision++;
     clearLevelSubmitted();listeningGate.reset();
     clearTimeout(pendingBack);pendingBack=0;
     if(!['home','overview','practice','progress','legacy','flow','insight','application','applicationSession',...levelViews].includes(data?.view))return;
@@ -619,9 +711,9 @@ export async function boot(legacy){
     transformRounds.clear();manualRounds.clear();finishedManualRounds.clear();activeRoundBonus=null;grammarSessions.clear();basicGrammarSessions.clear();grammarFocus=null;grammarQuery='';coaching=null;applicationSessions.clear();applicationSession=applicationLast=null;applicationSelected.clear();applicationFilters={query:'',group:'',progress:'',selectedOnly:false};epoch++;
     clearLevelSubmitted();
     levelStore=createLevelStore({storage,ids:mixedIds,epoch});levelVerb='';levelToken=null;levelError=null;levelResult=null;resetDay();
-    s=next;useRepeatPins(s,{});lastTargetedReview='';guided=null;guidedResumable=false;mixed=blankMixed();mixedRoute=false;manual=null;listScroll=0;lastVerb='';
+    s=next;useRepeatPins(s,{});lastTargetedReview='';guided=null;guidedResumable=false;mixed=blankMixed();mixedRoute=false;manual=null;listScroll=0;lastVerb='';peerSlots.clear();lastLocal=new Map(localSlots());lastPersisted=new Map([...lastLocal.keys()].map(k=>[k,(()=>{try{return storage.getItem(k);}catch{return undefined;}})()]));
     query={query:'',group:'',progress:'',grammar:'',level:''};
-    go('home',true,'replace');return true;
+    ordinaryLocked=false;corruptWarning.hidden=ordinaryReadable();go('home',true,'replace');return true;
   };
   const resumeLabels={manual:['继续单独练习','Einzelrunde fortsetzen'],guided:['继续学习路径','Lernpfad fortsetzen'],mixed:['继续随机练习','Gemischte Runde fortsetzen']};
   const activeRound=(cursor,round,id)=>!!cursor&&cursor.id===id&&roundModes.has(cursor.kind)&&round?.id===id&&practicePhase(round).kind!=='done';
@@ -691,6 +783,7 @@ export async function boot(legacy){
     return s;
   }
   function go(next,focus=false,mode='push'){
+    routeRevision++;
     clearLevelSubmitted();
     if(pendingBack){clearTimeout(pendingBack);pendingBack=0;}
     legacy.stop();closeSettings();view=next;if(view!=='flow')mixedRoute=false;if(view!=='legacy')exerciseView=null;if(view!=='insight')coaching=null;if(view!=='applicationSession')applicationSession=null;render(focus);
@@ -724,7 +817,7 @@ export async function boot(legacy){
   }
   function clicked(root,event){
     const el=event.target.closest('button[data-action]');
-    if(!el||!root.contains(el)||document.body.hasAttribute?.('data-exam-blocked'))return;
+    if(!el||!root.contains(el)||!freshAllowed())return;
     const kind=el.dataset.action;
     if(kind.startsWith('level')){
       if(!levelGuard())return;
@@ -786,12 +879,14 @@ export async function boot(legacy){
       const detail=exerciseWordDetail(w,sentence);
       const grammarMeaning=view==='legacy'&&(exerciseView==='grammar'||exerciseView?.startsWith('depth:'))?
         grammarWordMeaning(sentence,w,wordId):null;
-      const meaning=grammarMeaning||applicationWordTip(w,sentence,wordVerb)||exerciseMeaning(v,w,sentence)||detail.contextualZh||
+      const occurrenceMeaning=exerciseMeaning(v,w,sentence,wordId);
+      const repeated=occurrenceMeaning&&exerciseTokens(sentence).filter(t=>t.toLocaleLowerCase('de-DE')===key).length>1;
+      const meaning=grammarMeaning||(repeated?occurrenceMeaning:null)||applicationWordTip(w,sentence,wordVerb)||occurrenceMeaning||detail.contextualZh||
         (v?.newGoethe&&v.forms.some(f=>f.toLocaleLowerCase('de-DE')===key)?v.zh:null)||
         legacy.wordMeaning(w,sentence)||detail.zh||verbs.find(x=>[x.de,...x.forms].some(f=>f.toLocaleLowerCase('de-DE')===key))?.zh;
       const clip=exerciseMedia.word(wordId,w);
       const play=clip?()=>legacy.play(clip.text,clip.clip):undefined;
-      if(tips.open(el,w,meaning,{exercise:true,pronunciation:detail.ipa,play,onClose:play?legacy.stop:undefined})){
+      if(tips.open(el,w,meaning,{exercise:true,preferMeaning:!!(grammarMeaning||repeated),pronunciation:detail.ipa,play,onClose:play?legacy.stop:undefined})){
         if(play)play();else legacy.stop();
       }
       return;
@@ -887,7 +982,7 @@ export async function boot(legacy){
       if(!item||coaching.choice!==null||!Number.isInteger(choice)||choice<0||choice>=item.options.length)return;
       const {kind:keyKind,key,verbId,insightId}=coaching;
       coaching.choice=choice;
-      insights.recordFocused(insightId,{verbId,kind:keyKind,key,ok:choice===item.correct});
+      insights.recordFocused(insightId,{verbId,kind:keyKind,key,ok:choice===item.correct});if(insights.storageFailed())insightWarning.hidden=false;
       legacy.stop();render(false);rh.replace(snapshot());mount.querySelector('[data-round-feedback]')?.focus();return;
     }
     if(kind==='overviewReview'||kind==='overviewAll'||kind==='overviewStatus'){
@@ -968,7 +1063,7 @@ export async function boot(legacy){
       if(!answerPracticeRound(r,item,Number(el.dataset.choice)))return;
       if(!manual?.dailyReview&&(item.kind==='main'||item.kind==='plus')){
         if(!r.insightId)r.insightId=newInsightRoundId();
-        insights.recordVerb(r,item,item.kind==='main'?r.feedback.ok:r.plus.choice===item.key);
+        insights.recordVerb(r,item,item.kind==='main'?r.feedback.ok:r.plus.choice===item.key);if(insights.storageFailed())insightWarning.hidden=false;
       }
       if(owner===s)guidedResumable=true;
       save();render(false);rh.replace(snapshot());
@@ -991,7 +1086,7 @@ export async function boot(legacy){
         if(owner===s&&c.kind==='task')scoreMixedMain(mixed,c.id,r.main,'normal');
       }
       if(practicePhase(r).kind==='done'){
-        if(manual?.dailyReview)manual.dailyReviewSaved=insights.recordDailyVerbReview(r);else insights.completeVerb(r);
+        if(manual?.dailyReview)manual.dailyReviewSaved=insights.recordDailyVerbReview(r);else {insights.completeVerb(r);if(insights.storageFailed())insightWarning.hidden=false;}
       }
     }else if(kind==='roundPause'&&roundModes.has(c.kind)){
       save();if(manual?.origin==='levelDay'){manual=null;go('levelDay',true,'replace');return;}manual=null;go('home',true);return;
@@ -1048,33 +1143,99 @@ export async function boot(legacy){
     }else return;
     legacy.stop();save();render(true);rh.replace(snapshot());
   }
-  anchors.addEventListener('click',e=>clicked(anchors,e));mount.addEventListener('click',e=>clicked(mount,e));
-  mount.addEventListener('submit',e=>{
-    const form=e.target;
-    if(form.matches?.('[data-level-form]')){
-      e.preventDefault();
-      if(view==='levelSession'&&mount.contains(form)&&levelGuard())levelAnswer(form.querySelector('#gv-level-answer')?.value??'');
+  const coordinate=examStorageCoordinator();
+  const coordinationWarning=document.createElement('p');
+  coordinationWarning.hidden=true;coordinationWarning.className='hint';coordinationWarning.setAttribute('role','status');
+  coordinationWarning.innerHTML=words('无法保存学习进度，请重新加载后再试。','Lernstand konnte nicht gespeichert werden. Lade die Seite neu und versuche es erneut.');
+  mount.before(coordinationWarning);
+  const corruptWarning=document.createElement('p');
+  corruptWarning.className='hint gv-storage-warning';corruptWarning.setAttribute('role','alert');corruptWarning.setAttribute('data-invalid-verb-progress','');
+  corruptWarning.innerHTML=words('保存的学习进度损坏或来自不支持的版本。为避免丢失，学习记录已设为只读。请重新加载，或在设置中导入有效备份。','Der gespeicherte Lernstand ist beschädigt oder stammt aus einer nicht unterstützten Version. Um Datenverlust zu vermeiden, ist der Lernstand schreibgeschützt. Lade neu oder importiere in den Einstellungen eine gültige Sicherung.');
+  mount.before(corruptWarning);
+  corruptWarning.hidden=ordinaryReadable();
+
+  const insightWarning=document.createElement('p');
+  insightWarning.hidden=true;insightWarning.className='hint';insightWarning.setAttribute('role','status');
+  insightWarning.innerHTML=words('答案已记录，但未能保存学习统计。','Antwort erfasst, Lernstatistik konnte nicht gespeichert werden.');
+  mount.before(insightWarning);
+  const runCoordinated=(operation,{readOnly=false,resetRequested=false}={})=>coordinate(()=>{
+    if(!freshAllowed()||(Number(read(epochKey))||0)!==epoch)return {ok:false};
+    const readable=ordinaryReadable();
+    corruptWarning.hidden=readable;
+    if(!readable&&!readOnly&&!resetRequested)return {ok:false,reason:'invalid-progress'};
+    coordinatedDepth++;try{operation();return {ok:true};}finally{coordinatedDepth--;}
+  }).then(result=>{if(!result?.ok&&result?.reason!=='invalid-progress')coordinationWarning.hidden=false;return result?.ok===true;});
+  if(Object.keys(s.performance??{}).length||Object.keys(mixed.scores??{}).length||insights.read().rounds.length)void runCoordinated(()=>rememberedL1());
+  const dispatch=(root,event)=>{
+    const button=event.target.closest('button[data-action]');if(!button||!root.contains(button))return;
+    if(/audio|word/i.test(button.dataset.action)){clicked(root,event);return;}
+    event.preventDefault();
+    // Display-only navigation neither grades nor saves and must remain usable
+    // when IndexedDB is unavailable. Every writable route still uses the
+    // authoritative coordinator, including resume, launch, answer and reset.
+    if(['home','overview','practice','progress','overviewAll','overviewReview','overviewStatus','overviewTopic','settings','resetFilters','levelBack','levelFilter'].includes(button.dataset.action)){
+      const revision=routeRevision;
+      const display=()=>{
+        if(revision!==routeRevision||!root.contains(button)||!freshAllowed()||document.body.hasAttribute?.('data-exam-blocked')||
+           (Number(read(epochKey))||0)!==epoch||button.disabled)return {ok:false};
+        corruptWarning.hidden=ordinaryReadable();clicked(root,event);return {ok:true};
+      };
+      // In a healthy browser retain the usual ordering with pending actions
+      // and Back. Only a denied/unavailable coordinator can fall back to the
+      // same pure display operation, with fresh route/exam guards.
+      void coordinate(display).then(result=>{if(result?.reason==='coordination')display();});
       return;
     }
-    if(!form.matches?.('[data-application-form]'))return;
+    const revision=routeRevision;
+    const readOnly=['home','overview','practice','progress','overviewAll','overviewReview','overviewStatus','overviewTopic','settings','resetFilters','launch','backList','levelBack'].includes(button.dataset.action);
+    void runCoordinated(()=>{if(revision===routeRevision&&root.contains(button)&&!button.disabled)clicked(root,event);},{readOnly});
+  };
+  anchors.addEventListener('click',e=>dispatch(anchors,e));mount.addEventListener('click',e=>dispatch(mount,e));
+  const pendingForms=new WeakSet();
+  mount.addEventListener('submit',e=>{
+    const form=e.target;
+    if(!form.matches?.('[data-level-form],[data-application-form]'))return;
     e.preventDefault();
-    if(view!=='applicationSession'||!mount.contains(form)||document.body.hasAttribute?.('data-exam-blocked'))return;
-    if((Number(read(epochKey))||0)!==epoch){window.location.reload();return;}
-    const record=applicationRecord(),input=form.querySelector('#gv-application-answer');
-    if(!record||!input)return;
-    if(applicationBlocked(record)){render(true);return;}
-    const {session}=record,item=session.items[session.i],raw=input.value;
-    if(!item||!raw.trim()){
-      input.setCustomValidity('Bitte gib eine Verbform ein. · 请输入动词形式。');input.reportValidity();return;
+    if(pendingForms.has(form)||!freshAllowed()||document.body.hasAttribute?.('data-exam-blocked')||!mount.contains(form))return;
+    const isLevel=form.matches('[data-level-form]'),input=form.querySelector(isLevel?'#gv-level-answer':'#gv-application-answer');
+    if(!input||view!==(isLevel?'levelSession':'applicationSession'))return;
+    const raw=input.value; // capture precisely what the learner submitted
+    const revision=routeRevision,submittedLevel=levelRendered,record=applicationRecord(),submittedSession=record?.session;
+    if(!raw.trim()){
+      input.setCustomValidity?.('Bitte gib eine Antwort ein. · 请输入答案。');input.reportValidity?.();return;
     }
-    const next=session.feedback?retryApplication(session,raw):answerApplication(session,raw);
-    if(next===session)return;
-    if(!session.feedback&&!insights.recordApplication(session.token,{mode:session.mode,verbId:item.verbId,index:item.index,person:item.person,ok:next.feedback.ok}))record.unsaved=true;
-    record.session=next;record.why=applicationExplanation(byId.get(item.verbId),item,raw,next.feedback);
-    render(false);rh.replace(snapshot());mount.querySelector('[data-application-feedback]')?.focus();
+    if(isLevel&&!submittedLevel||!isLevel&&!submittedSession)return;
+    const buttons=Array.from(form.querySelectorAll?.('button[type=submit]')??[]).map(b=>[b,b.disabled]);
+    const wasReadOnly=input.readOnly;
+    pendingForms.add(form);input.readOnly=true;for(const [b] of buttons)b.disabled=true;
+    form.setAttribute?.('aria-busy','true');
+    const waiting=document.createElement('p');waiting.setAttribute('role','status');waiting.className='hint';
+    waiting.innerHTML=words('正在保存答案…','Antwort wird gespeichert …');form.append?.(waiting);
+    void runCoordinated(()=>{
+      if(revision!==routeRevision||!mount.contains(form)||document.body.hasAttribute?.('data-exam-blocked'))return;
+      if(isLevel){
+        // displayedLevelRound also checks the authoritative peer round (token,
+        // task, feedback, objective and prior attempts) before any grading.
+        if(view==='levelSession'&&levelRendered===submittedLevel&&levelGuard())levelAnswer(raw);
+        return;
+      }
+      if(view!=='applicationSession'||applicationRecord()!==record||record?.session!==submittedSession)return;
+      if(applicationBlocked(record)){render(true);return;}
+      const session=submittedSession,item=session.items[session.i];
+      if(!item)return;
+      const next=session.feedback?retryApplication(session,raw):answerApplication(session,raw);
+      if(next===session)return;
+      if(!session.feedback&&!insights.recordApplication(session.token,{mode:session.mode,verbId:item.verbId,index:item.index,person:item.person,ok:next.feedback.ok}))record.unsaved=true;
+      record.session=next;record.why=applicationExplanation(byId.get(item.verbId),item,raw,next.feedback);
+      render(false);rh.replace(snapshot());mount.querySelector('[data-application-feedback]')?.focus();
+    }).finally(()=>{
+      pendingForms.delete(form);waiting.remove?.();form.removeAttribute?.('aria-busy');
+      input.readOnly=wasReadOnly;for(const [b,disabled] of buttons)b.disabled=disabled;
+      if(revision===routeRevision&&mount.contains(form))input.value=raw;
+    });
   });
   mount.addEventListener('input',e=>{
-    if(e.target.id==='gv-application-answer')e.target.setCustomValidity('');
+    if(['gv-application-answer','gv-level-answer'].includes(e.target.id))e.target.setCustomValidity?.('');
     if(view==='application'&&e.target.id==='gv-application-query'){
       applicationFilters.query=e.target.value;
       updateApplicationSelection({resetScroll:true});
@@ -1127,15 +1288,22 @@ export async function boot(legacy){
     if(!['flow','levelMenu'].includes(view)||!byId.has(id)||box!==mount.querySelector('[data-repeat-pin]'))return;
     if(document.body.hasAttribute?.('data-exam-blocked')){updateRepeatControl();return;}
     if((Number(read(epochKey))||0)!==epoch){window.location.reload();return;}
-    const enabled=box.checked;
-    try {
-      const prior=readRepeatPin(storage,id);
-      if(!enabled&&prior!=='review'){refreshPinFromStorage(id);updateRepeatControl();return;}
-      const value=enabled?'review':'learned';
-      storage.setItem(repeatPinKey(id),value);
-      Object.defineProperty(s.repeatPins,id,{value,enumerable:true,writable:true,configurable:true});
-    }catch{updateRepeatControl(true);return;}
-    updateRepeatControl();
+    const enabled=box.checked, revision=routeRevision;
+    // Same-tab events are queued in order. Use the current stored pin inside
+    // the exclusive transaction, not a stale DOM-derived value.
+    box.disabled=true;
+    void runCoordinated(()=>{
+      if(revision!==routeRevision||box!==mount.querySelector('[data-repeat-pin]'))return;
+      try {
+        const prior=readRepeatPin(storage,id);
+        if(prior!==null&&!validRepeatPin(prior))throw Error('Invalid pin');
+        if(!enabled&&prior!=='review'){refreshPinFromStorage(id);updateRepeatControl();return;}
+        const value=enabled?'review':'learned';
+        storage.setItem(repeatPinKey(id),value);
+        Object.defineProperty(s.repeatPins,id,{value,enumerable:true,writable:true,configurable:true});
+        updateRepeatControl();
+      }catch{updateRepeatControl(true);}
+    }).then(ok=>{if(box===mount.querySelector('[data-repeat-pin]')){box.disabled=false;if(!ok){refreshPinFromStorage(id);updateRepeatControl(true);}}});
   });
   function refreshApplicationMenu(){
     const focused=mount.contains(document.activeElement)?document.activeElement:null;
@@ -1162,7 +1330,7 @@ export async function boot(legacy){
       const focused=mount.contains(document.activeElement)?document.activeElement?.dataset?.verb:null;
       overviewRows();
       if(focused)([...mount.querySelectorAll('[data-verb]')].find(el=>el.dataset.verb===focused)??mount.querySelector('#gv-query'))?.focus({preventScroll:true});
-      legacy.header(verbs.filter(v=>status(s,v.id)==='learned').length,verbs.length,'learned');
+      legacy.header(counts().learned,verbs.length,'learned');
     }else if(view==='flow'||view==='levelMenu')updateRepeatControl();
     else if(view==='application')refreshApplicationMenu();
     else if(view==='applicationSession'){
@@ -1178,7 +1346,7 @@ export async function boot(legacy){
   };
   const verbStoragePrefix='a1-kurs:verben:';
   function refreshPassiveInsights(){
-    if(!['home','progress'].includes(view)||document.body.hasAttribute('data-exam-blocked'))return;
+    if(!['home','progress','levelMenu'].includes(view)||document.body.hasAttribute('data-exam-blocked'))return;
     const active=mount.contains(document.activeElement)?document.activeElement:null;
     const controls=[...mount.querySelectorAll('button,summary,a')];
     const signature=el=>JSON.stringify([el.tagName,el.textContent,el.getAttribute('href'),el.getAttribute('data-action'),el.getAttribute('data-verb'),el.getAttribute('data-status')]);
@@ -1195,23 +1363,32 @@ export async function boot(legacy){
     }
     window.scrollTo(0,scroll);
   }
+  function refreshOrdinaryViews(){
+    if(document.body.hasAttribute?.('data-exam-blocked')||!freshAllowed())return;
+    if(view==='overview'||['application','applicationSession'].includes(view))updatePinView();
+    else if(['home','progress','levelMenu'].includes(view))refreshPassiveInsights();
+    else if(view!=='legacy')legacy.header(counts().learned,verbs.length,'learned');
+  }
   window.addEventListener('storage',e=>{
-    if(e.key===verbStoragePrefix+LEVELS_KEY){
+    if(e.key!==null&&!e.key?.startsWith(verbStoragePrefix))return;
+    if(!freshAllowed())return;
+    const name=e.key===null?null:e.key.slice(verbStoragePrefix.length);
+    if(name===LEVELS_KEY){
       clearLevelSubmitted();
       if(view==='overview')overviewRows();
       else if(view==='levelMenu'||view==='progress')render(false);
       return;
     }
-    if(e.key===null){clearLevelSubmitted();syncAllPins();if(['application','applicationSession'].includes(view))updatePinView();else refreshPassiveInsights();return;}
-    if(e.key===verbStoragePrefix+INSIGHTS_KEY){if(view==='application')refreshApplicationDifficult();else refreshPassiveInsights();return;}
-    if((e.key===verbStoragePrefix+key||e.key===verbStoragePrefix+'a1-verben-v2')&&['application','applicationSession'].includes(view)){updatePinView();return;}
-    if(!e.key?.startsWith(verbStoragePrefix))return;
-    const id=pinKeys.get(e.key.slice(verbStoragePrefix.length));
+    if(name===null){clearLevelSubmitted();syncAllPins();refreshOrdinaryViews();return;}
+    if(name===INSIGHTS_KEY){if(view==='application')refreshApplicationDifficult();else refreshPassiveInsights();return;}
+    if([key,roundKey,MIXED_KEY,'a1-verben-v2'].includes(name)){refreshOrdinaryViews();return;}
+    const id=pinKeys.get(name);
     if(id&&refreshPinFromStorage(id))updatePinView();
   });
-  window.addEventListener('pageshow',e=>{if(e.persisted){syncAllPins();if(['application','applicationSession'].includes(view))updatePinView();else refreshPassiveInsights();}});
-  function performanceMarkup(id){
-    const {correct,total,stars}=verbPerformance(s,id,mixed.scores);
+  window.addEventListener('pageshow',e=>{if(e.persisted){syncAllPins();refreshOrdinaryViews();}});
+  function performanceMarkup(id,data=passiveProgress()){
+    if(!data)return '<small class="gv-performance">'+words('学习进度不可用','Lernstand nicht verfügbar')+'</small>';
+    const {correct,total,stars}=verbPerformance(data.state,id,data.mix.scores);
     const [de,zh]=accuracyCopy(stars,correct,total);
     const label=words(zh,de);
     return '<small class="gv-performance" data-stars="'+stars+'" data-scored="'+(correct!==null)+'"><span class="gv-stars" aria-hidden="true"><span class="gv-stars-filled">'+'★'.repeat(stars)+'</span>'+'☆'.repeat(5-stars)+'</span><span>'+label+'</span></small>';
@@ -1228,29 +1405,35 @@ export async function boot(legacy){
       list.innerHTML='<li>'+(failed?action('levelRetry','重新加载练习','Aufgaben erneut laden'):'')+'</li>';
       return;
     }
+    const data=passiveProgress(), levelOk=levelsReadable(), display=data?.state??blank();
+    if(query.progress&&!data||query.level&&!levelOk){
+      label.textContent='学习进度不可用 · Lernstand nicht verfügbar';list.innerHTML='';return;
+    }
     const progress=levelState();
-    const found=search(verbs,s,query).filter(v=>levelOptionMatch(progress,levelBank,v.id,query.level));
+    const found=search(verbs,display,query).filter(v=>levelOptionMatch(progress,levelBank,v.id,query.level));
     label.textContent=found.length+' 个动词 · '+found.length+' Verben';
     list.innerHTML=found.length?found.map(v=>{
       const modes=resumeModes(v.id), mastered=progress.verbs[v.id]?.l1;
-      const first=mastered?undefined:modes[0], others=mastered?modes:modes.slice(1), id=esc(v.id), state=status(s,v.id);
+      const first=mastered?undefined:modes[0], others=mastered?modes:modes.slice(1), id=esc(v.id), state=data?status(display,v.id):'unknown';
       return '<li class="gv-result"><button type="button" class="gv-name" data-action="launch" data-verb="'+id+'"'+
         (first?' data-resume-mode="'+first+'"':'')+'><strong lang="de">'+esc(v.de)+'</strong><span lang="zh-Hans"> '+esc(v.zh)+'</span>'+
         (v.disambiguationZh?'<small lang="zh-Hans">'+esc(v.disambiguationZh)+'</small>':'')+
-        '<small class="gv-state" data-state="'+state+'">'+words(...msg[state])+(manualRepeatStatus(s,v.id)?' · '+words('手动','Manuell'):'')+'</small>'+levelBadge(progress.verbs[v.id],ui)+
-        (first?'<small class="gv-resume-label">'+words(...resumeLabels[first])+'</small>':'')+performanceMarkup(v.id)+
+        '<small class="gv-state" data-state="'+state+'">'+(msg[state]?words(...msg[state]):words('学习进度不可用','Lernstand nicht verfügbar'))+(data&&manualRepeatStatus(display,v.id)?' · '+words('手动','Manuell'):'')+'</small>'+(levelOk?levelBadge(progress.verbs[v.id],ui):'<small>'+words('等级不可用','Levelstand nicht verfügbar')+'</small>')+
+        (first?'<small class="gv-resume-label">'+words(...resumeLabels[first])+'</small>':'')+performanceMarkup(v.id,data)+
         '<small class="gv-grammar-line">'+grammarMarkup(v,words)+'</small></button>'+
         (ui.hasAudio(v.spokenLemma||v.de)?audio(v.spokenLemma||v.de):'')+
         others.map(mode=>action('resumeListed',...resumeLabels[mode],'class="gv-resume-other" data-resume-verb="'+id+'" data-resume-mode="'+mode+'"')).join('')+'</li>';
-    }).join(''):'<li>'+(query.progress==='review'&&!reviewVerbIds(s).length?
+    }).join(''):'<li>'+(query.progress==='review'&&!reviewVerbIds(display).length?
       note('目前没有待复习的动词。可在动词卡中勾选“继续复习”。','Noch keine Verben zum Wiederholen. Markiere sie auf einer Verbkarte mit „Weiter wiederholen“.'):
       note('没有找到动词。请换个词或清除筛选。','Kein Treffer. Suche ändern oder Filter löschen.'))+'</li>';
   }
   function counts(){
+    const data=passiveProgress();
+    if(!data)return {new:null,working:null,review:null,learned:null,rated:null,total:verbs.length};
     const out={new:0,working:0,review:0,learned:0,rated:0,total:verbs.length};
     for(const v of verbs){
-      out[status(s,v.id)]++;
-      if(verbPerformance(s,v.id,mixed.scores).correct!==null)out.rated++;
+      out[status(data.state,v.id)]++;
+      if(verbPerformance(data.state,v.id,data.mix.scores).correct!==null)out.rated++;
     }
     return out;
   }
@@ -1258,7 +1441,7 @@ export async function boot(legacy){
     const c=s.cursor, currentVerb=byId.get(c?.id);
     const liveExtra=c?.kind.startsWith('contrast')||c?.kind.startsWith('dialogue');
     const resume=liveExtra&&!availableExtras(s,groups).some(e=>e.key===c.extra)?null:resumeInfo(currentVerb,c,guided);
-    return homeMarkup({resume,mixedVerb:byId.get(mixed.cursor?.id),learned:counts().learned,total:verbs.length,dueMarkup:homeDueMarkup(insightSummary().due)+tile('levelDay','mixed','Tagesrunde','今日练习','verb')});
+    return homeMarkup({resume,mixedVerb:byId.get(mixed.cursor?.id),learned:counts().learned,total:verbs.length,dueMarkup:(analyticsReadable()&&passiveProgress()?homeDueMarkup(insightSummary().due):unknownProgress())+tile('levelDay','mixed','Tagesrunde','今日练习','verb')});
   }
   function overview(){
     const opts=groups.map(g=>'<option value="'+esc(g.id)+'"'+selected(query.group,g.id)+'>'+esc(g.zh+' · '+g.de)+'</option>').join('');
@@ -1346,14 +1529,14 @@ export async function boot(legacy){
       if(exerciseView?.startsWith('depth:')){
         const t=grammarById.get(exerciseView.slice(6));
         if(t){legacy.open('grammar');if(focus)scrollToTop();renderLesson(mount,t,grammarSessions,{onBack:backToGrammar,onZh:refreshGrammarZh,focus,
-          newSessionId:newInsightRoundId,onObjective:(topic,prior,result)=>insights.recordGrammar(topic,prior,result),
+          newSessionId:newInsightRoundId,onObjective:(topic,prior,result)=>runCoordinated(()=>{insights.recordGrammar(topic,prior,result);if(insights.storageFailed())insightWarning.hidden=false;}),
           related:grammarLinks,text:grammarText,exampleAudio:grammarExampleAudio,playRecording:playGrammar,stopRecording:legacy.stop,allowed:grammarAllowed});return;}
         exerciseView='grammar';
       }
       if(exerciseView==='practice' || exerciseView?.startsWith('grammar:')){
         legacy.open('grammar');
         openTraining(mount,legacy.grammarQuestions(),exerciseView.split(':')[1],legacy.zh,()=>{exerciseView='practice-v17';go('legacy',true);},focus,()=>practiceEntry(mount,newGrammar,openDepth),{...ui,closeTip:()=>{tips.close();legacy.stop();}},{
-          sessions:basicGrammarSessions,allowed:()=>view==='legacy'&&!document.body.hasAttribute('data-exam-blocked'),
+          sessions:basicGrammarSessions,allowed:()=>view==='legacy'&&freshAllowed(),
           selectScope:scope=>{exerciseView=scope?'grammar:'+scope:'practice';go('legacy',true);}
         });
         if(focus)scrollToTop();return;
@@ -1370,7 +1553,7 @@ export async function boot(legacy){
       const id=levelVerb, verb=byId.get(id);
       if(view==='levelDay')mount.innerHTML=dayMarkup();
       else if(view==='levelMenu'&&verb&&levelState().verbs[id]?.l1){
-        mount.innerHTML=verbLevelMenu({verb,progress:levelState(),bank:levelBank,l1Mistakes:!!levelL1Mistake(id),performance:verbPerformance(s,id,mixed.scores),loading:levelLoad==='loading',failed:levelLoad==='failed'},ui);
+        mount.innerHTML=verbLevelMenu({verb,progress:levelState(),bank:levelBank,l1Mistakes:!!levelL1Mistake(id),performance:(()=>{const data=passiveProgress();return data?verbPerformance(data.state,id,data.mix.scores):null;})(),loading:levelLoad==='loading',failed:levelLoad==='failed'},ui);
         if(levelUnsaved)mount.insertAdjacentHTML('beforeend',note('未能保存新的学习轮次。','Die neue Runde konnte nicht gespeichert werden.'));
       }else if(view==='levelResult'&&verb&&levelResult?.id===id)mount.innerHTML=levelResultMarkup({verb,...levelResult},ui);
       else {
@@ -1393,13 +1576,13 @@ export async function boot(legacy){
       if(view==='applicationSession'&&active)mount.innerHTML=applicationSessionMarkup({...active,byId,blocked:applicationBlocked(active)},ui);
       else {
         const statusFor=applicationStatuses();
-        mount.innerHTML=applicationMenuMarkup({verbs:applicationFiltered(statusFor),groups,statusFor,selected:applicationSelected,filters:applicationFilters,difficult:applicationDifficult(),eligible:availableDialogues(),active:!!last&&last.session.i<last.session.items.length&&!applicationBlocked(last),paused:applicationBlocked(last)},ui);
+        mount.innerHTML=applicationMenuMarkup({verbs:applicationFiltered(statusFor),groups,statusFor,selected:applicationSelected,filters:applicationFilters,difficult:applicationDifficult(),statisticsAvailable:analyticsReadable(),progressAvailable:!!passiveProgress(),eligible:availableDialogues(),active:!!last&&last.session.i<last.session.items.length&&!applicationBlocked(last),paused:applicationBlocked(last)},ui);
       }
       translations(mount,legacy.zh());
       if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
       return;
     }
-    mount.innerHTML=view==='home'?home():view==='overview'?overview():view==='practice'?practice():view==='progress'?progressMarkup(counts())+levelsProgressMarkup(verbs,levelState(),ui)+progressInsightsMarkup(insightSummary(),byId,newGrammar):screen();
+    mount.innerHTML=view==='home'?home():view==='overview'?overview():view==='practice'?practice():view==='progress'?progressMarkup(counts())+(levelsReadable()?levelsProgressMarkup(verbs,levelState(),ui):unknownProgress())+(analyticsReadable()&&passiveProgress()?progressInsightsMarkup(insightSummary(),byId,newGrammar):unknownProgress()):screen();
     if(view==='overview'){
       for(const [id,k,type] of [['gv-query','query','input'],['gv-group','group','change'],['gv-progress','progress','change'],['gv-grammar','grammar','change'],['gv-level-filter','level','change']]){
         mount.querySelector('#'+id).addEventListener(type,e=>{query[k]=e.target.value;if(k==='level'&&liveLevelFilter(query.level))void fetchLevels();
@@ -1409,15 +1592,15 @@ export async function boot(legacy){
       overviewRows();
     }
     translations(mount,legacy.zh());
-    legacy.header(verbs.filter(v=>status(s,v.id)==='learned').length,verbs.length,'learned');
+    legacy.header(counts().learned,verbs.length,'learned');
     if(focus){scrollToTop();mount.querySelector('[data-gv-focus]')?.focus();}
   }
-  window.A1Flow={learnedHeader:()=>legacy.header(counts().learned,verbs.length,'learned'),isActive:()=>view!=='legacy',onZh:()=>translations(mount,legacy.zh()),reset,learned:id=>status(s,id)==='learned',repeatStatus:id=>manualRepeatStatus(s,id),
+  window.A1Flow={coordinate:runCoordinated,learnedHeader:()=>legacy.header(counts().learned,verbs.length,'learned'),isActive:()=>view!=='legacy',onZh:()=>translations(mount,legacy.zh()),reset,learned:id=>{const data=passiveProgress();return !!data&&status(data.state,id)==='learned';},repeatStatus:id=>manualRepeatStatus(s,id),
     exerciseMarkup:ui.exercise,clearExerciseMedia,
     newInsightId:newInsightRoundId,
     legacyInsight:(token,answer)=>{
       const v=byId.get(answer.verbId)??verbs.find(v=>v.de===answer.verbId);
-      if(v&&!document.body.hasAttribute?.('data-exam-blocked'))insights.recordLegacy(token,{...answer,verbId:v.id});
+      if(v&&freshAllowed()){insights.recordLegacy(token,{...answer,verbId:v.id});if(insights.storageFailed())insightWarning.hidden=false;}
     },
     audioInventory:()=>spokenTexts(verbs,groups,true)};
   const refreshImportedProgress=()=>{if((Number(read(epochKey))||0)!==epoch)window.location.reload();};

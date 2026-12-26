@@ -1,0 +1,231 @@
+[
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-1",
+    "pointer": "/zh",
+    "change": "replace",
+    "before": "时间置于句首",
+    "after": "我七点起床。",
+    "reason": "TC2-02 align Chinese with original subject-first utterance"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-1",
+    "pointer": "/passageZh",
+    "change": "add",
+    "before": null,
+    "after": "把时间放在句首：“七点，我起床。”",
+    "reason": "TC2-02 explicitly label and translate time-fronted alternative"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-1",
+    "pointer": "/help",
+    "change": "add",
+    "before": null,
+    "after": "Im Aussagesatz steht das konjugierte Verb „stehe“ an zweiter Stelle (nach dem ersten Satzglied). Die Zeitangabe „Um sieben Uhr“ zählt dabei als ein Satzglied; das Subjekt „ich“ steht hinter dem Verb. Das trennbare Präfix „auf“ bleibt am Satzende.",
+    "reason": "TC2-02 clarify finite verb second constituent; subject inversion; separable particle at end where applicable"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-1",
+    "pointer": "/helpZh",
+    "change": "add",
+    "before": null,
+    "after": "陈述句中，变位动词 stehe 位于第二位置，即紧跟在第一个句子成分之后。整个时间状语 Um sieben Uhr 算作一个成分，所以主语 ich 在动词后面。可分前缀 auf 仍在句末。",
+    "reason": "TC2-02 natural Chinese explanation aligned with DE"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-2",
+    "pointer": "/zh",
+    "change": "replace",
+    "before": "时间置于句首",
+    "after": "我八点开始。",
+    "reason": "TC2-02 align Chinese with original subject-first utterance"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-2",
+    "pointer": "/passageZh",
+    "change": "add",
+    "before": null,
+    "after": "把时间放在句首：“八点，我开始。”",
+    "reason": "TC2-02 explicitly label and translate time-fronted alternative"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-2",
+    "pointer": "/help",
+    "change": "add",
+    "before": null,
+    "after": "Im Aussagesatz steht das konjugierte Verb „fange“ an zweiter Stelle (nach dem ersten Satzglied). Die Zeitangabe „Um acht Uhr“ zählt dabei als ein Satzglied; das Subjekt „ich“ steht hinter dem Verb. Das trennbare Präfix „an“ bleibt am Satzende.",
+    "reason": "TC2-02 clarify finite verb second constituent; subject inversion; separable particle at end where applicable"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-2",
+    "pointer": "/helpZh",
+    "change": "add",
+    "before": null,
+    "after": "陈述句中，变位动词 fange 位于第二位置，即紧跟在第一个句子成分之后。整个时间状语 Um acht Uhr 算作一个成分，所以主语 ich 在动词后面。可分前缀 an 仍在句末。",
+    "reason": "TC2-02 natural Chinese explanation aligned with DE"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-3",
+    "pointer": "/zh",
+    "change": "replace",
+    "before": "时间置于句首",
+    "after": "我们七点半吃早餐。",
+    "reason": "TC2-02 align Chinese with original subject-first utterance"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-3",
+    "pointer": "/passageZh",
+    "change": "add",
+    "before": null,
+    "after": "把时间放在句首：“七点半，我们吃早餐。”",
+    "reason": "TC2-02 explicitly label and translate time-fronted alternative"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-3",
+    "pointer": "/help",
+    "change": "add",
+    "before": null,
+    "after": "Im Aussagesatz steht das konjugierte Verb „frühstücken“ an zweiter Stelle (nach dem ersten Satzglied). Die Zeitangabe „Um halb acht“ zählt dabei als ein Satzglied; das Subjekt „wir“ steht hinter dem Verb.",
+    "reason": "TC2-02 clarify finite verb second constituent; subject inversion; separable particle at end where applicable"
+  },
+  {
+    "setId": "special-m03-l02-word-order-illustration",
+    "entryId": "special-m03-l02-word-order-illustration-3",
+    "pointer": "/helpZh",
+    "change": "add",
+    "before": null,
+    "after": "陈述句中，变位动词 frühstücken 位于第二位置，即紧跟在第一个句子成分之后。整个时间状语 Um halb acht 算作一个成分，所以主语 wir 在动词后面。",
+    "reason": "TC2-02 natural Chinese explanation aligned with DE"
+  },
+  {
+    "setId": "lernweg-tag-08",
+    "entryId": "d08-m02-l02-read-wort1",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "ˈfiːɾtəl",
+    "after": "ˈfɪʁtəl",
+    "reason": "R1 IPA residual: Viertel short /ɪ/ as confirmed in same-source complete-sentence IPA"
+  },
+  {
+    "setId": "lernweg-tag-08",
+    "entryId": "d08-m02-l02-read-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "ˈfiːɾtəl ˈnɑːx",
+    "after": "ˈfɪʁtəl ˈnɑːx",
+    "reason": "R1 IPA residual: card main/tooltip consistent; preserve other phonemes"
+  },
+  {
+    "setId": "lernweg-tag-08",
+    "entryId": "d08-m02-l02-review-wort1",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "ˈfiːɾtəl",
+    "after": "ˈfɪʁtəl",
+    "reason": "R1 IPA residual: Viertel short /ɪ/ as confirmed in same-source complete-sentence IPA"
+  },
+  {
+    "setId": "lernweg-tag-08",
+    "entryId": "d08-m02-l02-review-wort1",
+    "pointer": "/ipa",
+    "change": "replace",
+    "before": "ˈfiːɾtəl foːɐ̯",
+    "after": "ˈfɪʁtəl foːɐ̯",
+    "reason": "R1 IPA residual: card main/tooltip consistent; preserve other phonemes"
+  },
+  {
+    "setId": "lernweg-tag-09",
+    "entryId": "d09-redaktion-02-a",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "ˈfiːɾtəl",
+    "after": "ˈfɪʁtəl",
+    "reason": "R1 IPA residual: Viertel short /ɪ/ as confirmed in same-source complete-sentence IPA"
+  },
+  {
+    "setId": "lernweg-tag-09",
+    "entryId": "d09-redaktion-02-b",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "ˈfiːɾtəl",
+    "after": "ˈfɪʁtəl",
+    "reason": "R1 IPA residual: Viertel short /ɪ/ as confirmed in same-source complete-sentence IPA"
+  },
+  {
+    "setId": "themenwortschatz-m02",
+    "entryId": "orig-41a59dfed2f282bab64b",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "dɛɾ ˈkɑːləndɜ",
+    "after": "dɛɾ kaˈlɛndɐ",
+    "reason": "R1 IPA residual: lexical stress/vowel length; preserve existing article pronunciation convention"
+  },
+  {
+    "setId": "themenwortschatz-m05",
+    "entryId": "orig-f9c6473feeb1fd494f11",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "das kɔntˈoː",
+    "after": "das ˈkɔnto",
+    "reason": "R1 IPA residual: lexical stress/vowel length; preserve existing article pronunciation convention"
+  },
+  {
+    "setId": "themenwortschatz-m07",
+    "entryId": "orig-4866692c9476d3a95f38",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "diː ˈduːʃə",
+    "after": "diː ˈdʊʃə",
+    "reason": "R1 IPA residual: lexical stress/vowel length; preserve existing article pronunciation convention"
+  },
+  {
+    "setId": "themenwortschatz-m11",
+    "entryId": "orig-eb41c245c5585fe66d1e",
+    "pointer": "/words/0/ipa",
+    "change": "replace",
+    "before": "dɛɾ ˈfʊsbal",
+    "after": "dɛɾ ˈfuːsbal",
+    "reason": "R1 IPA residual: lexical stress/vowel length; preserve existing article pronunciation convention"
+  },
+  {
+    "setId": "module-kennenlernen",
+    "entryId": "kennenlernen-word-1",
+    "pointer": "/audio",
+    "change": "add",
+    "before": null,
+    "after": {
+      "normal": "medien/lernen/f581e13fdcca2a3fc019c44e47ec1a2ffa9c54b1cc8eb69ba6f972e0020b3c1b.wav",
+      "slow": "medien/lernen/6b8e16f4dce249691372199d036b3bddc482a91f1b4951c4b93716ee679403ee.wav"
+    },
+    "reason": "R1 exact existing word-tip recording for identical utterance and meaning; no synthesis",
+    "source": {
+      "setId": "lernweg-tag-07",
+      "entryId": "d07-redaktion-01-a",
+      "pointer": "/words/1/audio",
+      "exactText": "heißen",
+      "exactZh": "叫作",
+      "files": {
+        "normal": {
+          "path": "medien/lernen/f581e13fdcca2a3fc019c44e47ec1a2ffa9c54b1cc8eb69ba6f972e0020b3c1b.wav",
+          "bytes": 23852,
+          "sha256": "f581e13fdcca2a3fc019c44e47ec1a2ffa9c54b1cc8eb69ba6f972e0020b3c1b"
+        },
+        "slow": {
+          "path": "medien/lernen/6b8e16f4dce249691372199d036b3bddc482a91f1b4951c4b93716ee679403ee.wav",
+          "bytes": 34092,
+          "sha256": "6b8e16f4dce249691372199d036b3bddc482a91f1b4951c4b93716ee679403ee"
+        }
+      }
+    }
+  }
+]

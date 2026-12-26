@@ -14,11 +14,16 @@
         {
           "text": "das Paket",
           "zh": "包裹",
-          "ipa": "paˈkeːt"
+          "ipa": "paˈkeːt",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ich möchte ein Paket abholen."
+      "passage": "Ich möchte ein Paket abholen.",
+      "audio": {
+        "normal": "medien/lernen/b52f48259bc309c483ba46955dd136de45751b643b552f98b13c631025a0e943.wav",
+        "slow": "medien/lernen/ef3960d0550ec4a2091ad5a0143f35afdebc976c19b82fed6f59696707c0cb9a.wav"
+      }
     },
     {
       "id": "dienste-word-2",
@@ -29,11 +34,16 @@
         {
           "text": "der Schalter",
           "zh": "柜台",
-          "ipa": "ˈʃaltɐ"
+          "ipa": "ˈʃaltɐ",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Bitte gehen Sie zum Schalter."
+      "passage": "Bitte gehen Sie zum Schalter.",
+      "audio": {
+        "normal": "medien/lernen/2aa919869aa0a2c6ae28b03d28aba69e8906fc912483685655eaa16938d1c93d.wav",
+        "slow": "medien/lernen/49c0f6ed72768e33382223eb3135f25a71ee4ee81d80e749aa5c018e77224c78.wav"
+      }
     },
     {
       "id": "dienste-word-3",
@@ -44,7 +54,8 @@
         {
           "text": "der Geldautomat",
           "zh": "自动取款机",
-          "ipa": "ˈɡɛltʔaʊ̯tomaːt"
+          "ipa": "ˈɡɛltʔaʊ̯tomaːt",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
@@ -59,11 +70,16 @@
         {
           "text": "das Formular",
           "zh": "表格",
-          "ipa": "fɔʁmuˈlaːɐ̯"
+          "ipa": "fɔʁmuˈlaːɐ̯",
+          "ipaScope": "noun"
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Bitte füllen Sie das Formular aus."
+      "passage": "Bitte füllen Sie das Formular aus.",
+      "audio": {
+        "normal": "medien/lernen/f729c866d825ac8999737576614edbdb30076840b644c1eaaf0e262dd7ea70f7.wav",
+        "slow": "medien/lernen/e7219fda3d3091d13c7537278d0c4688ce707e5e727c723052bd86f013b1c3e8.wav"
+      }
     },
     {
       "id": "dienste-frame",

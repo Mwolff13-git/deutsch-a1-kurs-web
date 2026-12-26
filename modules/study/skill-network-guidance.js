@@ -3,6 +3,8 @@ import {capabilityVariants, learningCapabilities} from './learning-capabilities-
 import {canonicalTaskId, learningResult, recommendLearningNext, tracksSequenceActions} from './learning-progress-v2.js';
 import {capabilityTarget, isFullSequencePreview, matchesAbilitySequence, sequenceStepDone, sequenceTaskHref} from './learning-sequence-navigation.js';
 
+import {expandedStepCompletionRules} from './network-step-expansion.js';
+
 const examples={
  "grundlagen-wochentage|menschen-transfer-geburtstag":["Wochentage helfen dir, den Geburtstag vom Tag der Feier zu unterscheiden.","看懂星期几，就能区分生日当天和聚会日期。"],
  "grundlagen-ziffern|menschen-transfer-rueckruf":["Genaues Lesen der Ziffern hilft dir, die neue Nummer statt der alten zu wählen.","仔细核对数字，就能拨对新号码，而不是旧号码。"],
@@ -46,7 +48,7 @@ const titles={
  'zug-gleiswechsel-lesen':['Einen Gleiswechsel lesen','看懂站台变更'],
 };
 export const guidanceTitle=node=>titles[node.id]??node.title;
-export function guidanceCandidates(network,catalogue,courseRows=[]){
+export function guidanceCandidates(network,catalogue,courseRows=[],projection=null){
  const nodes=new Map(network.nodes.map(node=>[node.id,node]));
  const candidates=new Map(),canonical=new Map();
  function add(id,title,href,group){
@@ -80,27 +82,51 @@ export function guidanceCandidates(network,catalogue,courseRows=[]){
    const href=capabilityTarget(id,nodes,catalogue);
    add(id,row.title,href,row.path?.[0]);
  }
- return {candidates:[...candidates.values()],canonical};
+ const projected=new Set();
+ for(const row of projection?.nodes??[]){
+   if(!['skill','entry'].includes(row.kind)||!row.stage||!canOpenNetworkTarget(row))continue;
+   const id=canonicalTaskId(row.progressId??row.id);
+   if(!id||!Object.hasOwn(expandedStepCompletionRules,id))continue;
+   projected.add(id);
+   if(!canonical.has(id))add(id,row.title,row.href.startsWith('#')?'./'+row.href:row.href,'stage:'+row.stage);
+ }
+ // The old railway portal is a navigation node, not an additional learning
+ // goal. Exclude it and any non-projected candidates in the expanded map.
+ if(projection){
+   for(const [key] of canonical)if(!projected.has(key))canonical.delete(key);
+   for(const [key] of candidates)if(!projected.has(canonicalTaskId(key)))candidates.delete(key);
+ }
+ return {candidates:[...candidates.values()],canonical,projected};
 }
 
-export function recommendNext(network,progress,{selected,catalogue,courseRows,now,index,full=isFullSequencePreview()}={}){
- if(!canUseNetwork())return null;
- const {candidates,canonical}=index??guidanceCandidates(network,catalogue,courseRows);
+export function recommendNext(network,progress,{selected,selectedTargets=[],catalogue,courseRows,now,index,projection,full=isFullSequencePreview()}={}){
+ if(!canUseNetwork()||progress?.warnings?.some(w=>['storage','damaged'].includes(w)))return null;
+ const {candidates,canonical,projected}=index??guidanceCandidates(network,catalogue,courseRows,projection);
+ // The released graph counts completion against the reviewed goal rule.
+ // A mismatched legacy/imported result is practice, not completion.
+ const records=new Map(progress?.records??[]);
+ for(const id of projected??[]){
+   const record=records.get(id);
+   if(record&&record.result!==expandedStepCompletionRules[id])records.set(id,{...record,result:'attempted'});
+ }
+ const recommendationProgress=progress?{...progress,records}:progress;
  const mapped=new Map(candidates.map(task=>[task.id,task]));
  const state=id=>learningResult(progress,id);
  const last=canonical.get(progress?.lastPracticed?.taskId);
- const selectedGroup=network.nodes.find(item=>item.id===selected)?.group;
+ const selectedGroup=network.nodes.find(item=>item.id===selected)?.group??mapped.get(selected)?.group;
  const group=selectedGroup??last?.group;
  const advanced=new Set(['correct','learned','reviewed']);
  const successor=network.edges.filter(edge=>edge.kind==='sequence'&&mapped.has(edge.a)&&mapped.has(edge.b)&&
    advanced.has(state(edge.a))&&state(edge.b)==='neu');
  const branchNext=[
+   ...(selectedTargets??[]),
    ...successor.filter(edge=>mapped.get(edge.b).group===group).map(edge=>edge.b),
    ...candidates.filter(task=>group&&task.group===group).map(task=>task.id),
    ...successor.map(edge=>edge.b),
  ];
  const foundations=candidates.filter(task=>task.group==='grundlagen').map(task=>task.id)
-   .concat(candidates.filter(task=>task.group).map(task=>task.id));
+   .concat(candidates.filter(task=>task.group).map(task=>task.id))
+   .concat([...(projected??[])]);
  const sequenceDone=(snapshot,sequence,id)=>{
    if(full||tracksSequenceActions(snapshot,sequence)){
      return !matchesAbilitySequence(sequence)||sequenceStepDone(snapshot,sequence,id,{full:true});
@@ -108,9 +134,27 @@ export function recommendNext(network,progress,{selected,catalogue,courseRows,no
    const record=snapshot?.records.get(canonicalTaskId(id));
    return record?.at!=null&&record.at>=sequence.startedAt&&record.result!=='attempted';
  };
- const advice=recommendLearningNext({progress,candidates,branchNext,foundations,now,sequenceDone});
+ const options={progress:recommendationProgress,candidates,branchNext,foundations,now,sequenceDone:(_snapshot,sequence,id)=>sequenceDone(progress,sequence,id)};
+ let advice=recommendLearningNext(options);
+ const themeScope=projected?.size&&Array.isArray(selectedTargets)&&/^(?:t:|sub:|package:set:)/.test(selected??'')
+   ?new Set(selectedTargets.map(canonicalTaskId).filter(id=>projected.has(id))):null;
+ // A chosen theme controls ordinary new work. Active sequences, due
+ // repetitions and retries keep their established global priority.
+ // If the theme has no pending goals, use the normal global recommendation
+ // but label it explicitly as beyond the focused theme.
+ if(themeScope&&!['sequence','due','unsure'].includes(advice?.kind)){
+   const local=recommendLearningNext({...options,
+     candidates:candidates.filter(task=>themeScope.has(canonicalTaskId(task.id))),
+     branchNext:[...themeScope],foundations:[]});
+   if(local)advice=local;
+ }
  if(!advice)return null;
- const {task,kind,reason,sequenceSkillId}=advice;
+ const {task,kind,sequenceSkillId}=advice;
+ let reason=advice.reason;
+ if(themeScope&&!themeScope.has(canonicalTaskId(task.id)))reason=[
+   reason[0]+' Empfehlung aus dem gesamten Lernnetz (außerhalb des gewählten Themenbereichs).',
+   reason[1]+' 这是整个学习网络中的推荐（不在当前主题范围内）。'
+ ];
  const sequence=(progress?.sequences??[progress?.activeSequence]).find(row=>row?.skillId===sequenceSkillId);
  const href=sequenceSkillId?sequenceTaskHref(task.href,sequenceSkillId,
    {full:full||tracksSequenceActions(progress,sequence)}):task.href;

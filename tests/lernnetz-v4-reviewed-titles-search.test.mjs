@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {correctedCourseTitle} from '../modules/study/network-v4-course-corrections.js';
 import {createV4Index} from '../modules/study/network-v4-data.js';
 import {renderReviewedV4Titles,reviewedV4Titles} from '../tools/build-network-v4-reviewed-titles.mjs';
 
@@ -16,7 +17,7 @@ test('exact V2-approved beginner Chinese titles are projected without changing o
  assert.equal(approved.size,29);
  for(const row of allNodes){
   const node=index.get(row.id);
-  assert.deepEqual(node?.title,approved.get(row.id)??row.title,row.id);
+  assert.deepEqual(node?.title,correctedCourseTitle(row)??approved.get(row.id)??row.title,row.id);
   assert.equal(node?.href,row.href??null,row.id);
   assert.equal(node?.progressId,row.progressId,row.id);
  }

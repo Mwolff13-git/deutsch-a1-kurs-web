@@ -3,6 +3,8 @@
 // audio must still match the independent reviewed A1 course evidence.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {createExpansionPinVerifier,expansionPinsSha256} from './verify-step-expansion-pin.mjs';
 import {isDeepStrictEqual as equal} from 'node:util';
 import {createV4Index} from '../modules/study/network-v4-data.js';
 import {fullNetworkData} from '../modules/study/network-v2-full-data.js';
@@ -18,7 +20,10 @@ const pinned='befd9d50be081a91b2b43ee5c22b3c61c6cabd9b';
 const idx=createV4Index({...docs,context:{status:'none'},full:true,fullData:fullNetworkData,stepExpansion:true,stepExpansionRevision:3});
 const original=idx.projection('steps'),groups=buildStepGroups(original),oldIds=new Set(original.nodes.map(n=>n.id)),oldTargets=new Set(groups.targets);
 const rows=read('./inventories/step-expansion-v4-reviewed.json'),relations=read('./inventories/step-expansion-v4-relations-reviewed.json');
-const pins=read('./inventories/step-expansion-v4-source-pins.json');
+const pinsRaw=readFileSync(new URL('./inventories/step-expansion-v4-source-pins.json',import.meta.url));
+if(hash(pinsRaw)!==expansionPinsSha256)throw Error('Original expansion source-pin artifact changed');
+const pins=JSON.parse(pinsRaw);
+const verifyEntryPin=createExpansionPinVerifier({site:fileURLToPath(new URL('../',import.meta.url))});
 if(pins.sourceCommit!==pinned||Object.keys(pins.entries).length!==rows.length||groups.targets.length!==216)throw Error('Mismatched expansion source pin');
 const catalogById=new Map(docs.catalog.nodes.map(n=>[n.id,n]));
 const entries=[],rules={},titleMap={},familyScope=new Map(),stageSet=new Set(),seen=new Set(),audioPaths=new Set(),counts={};
@@ -35,7 +40,7 @@ for(const [order,row] of rows.entries()){
     !Number.isInteger(stage)||stage<1||stage>4||!laneIds.has(lane)||!titleOk(title)||!titleOk([row.familyDe,row.familyZh])||
     Object.hasOwn(stepCompletionRules,id)||Object.hasOwn(stepExpansionV3.rules,id)||Object.hasOwn(sequenceResultRules,id))throw Error('Unverified expansion entry '+id);
  const doc=read('../'+row.sourceFile),e=doc.entries.find(e=>e.id===entry);
- if(doc.id!==set||!e||e.type!==type||resultRule(e)!==rule||e.prompt!==row.entryPromptDe||hash(JSON.stringify(e))!==pins.entries[id]||
+ if(doc.id!==set||!e||e.type!==type||resultRule(e)!==rule||e.prompt!==row.entryPromptDe||!verifyEntryPin({id,path:row.sourceFile,entry:e,expectedDigest:pins.entries[id]})||
     !equal(catalogById.get(id)?.themeIds??[],row.themeIds))throw Error('Source content changed; independent review required: '+id);
  const audio=row.audio??{};
  for(const key of ['normal','slow']){

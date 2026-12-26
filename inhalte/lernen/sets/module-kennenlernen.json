@@ -18,7 +18,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Ich heiße Lina."
+      "passage": "Ich heiße Lina.",
+      "audio": {
+        "normal": "medien/lernen/f581e13fdcca2a3fc019c44e47ec1a2ffa9c54b1cc8eb69ba6f972e0020b3c1b.wav",
+        "slow": "medien/lernen/6b8e16f4dce249691372199d036b3bddc482a91f1b4951c4b93716ee679403ee.wav"
+      }
     },
     {
       "id": "kennenlernen-word-2",
@@ -64,7 +68,11 @@
         }
       ],
       "sourceType": "module-vocabulary",
-      "passage": "Kannst du deinen Namen buchstabieren?"
+      "passage": "Kannst du deinen Namen buchstabieren?",
+      "audio": {
+        "normal": "medien/lernen/f4409a7b85c94c20e49bd22aab0d31ed5592003ea252406771f976615bb7914f.wav",
+        "slow": "medien/lernen/5be46b52ab18f60bc7737bd77d83668145003e902c0c58d861330cebd64ffe7e.wav"
+      }
     },
     {
       "id": "kennenlernen-frame",

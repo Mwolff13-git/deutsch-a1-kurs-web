@@ -4,7 +4,8 @@ import {btn, dual, focus, node} from './components.js?v=skills-site3';
 import {capabilityBacklinks, capabilityTarget, carryFullSequencePreview, isFullSequencePreview,
   requiredSequenceResult, sequenceChoicesForTask, studySequenceNavigation} from './learning-sequence-navigation.js';
 import {topicHref, topicNavigation} from './learning-topic-navigation.js';
-import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
+import {canonicalTaskId,isLearningProgressKey} from './learning-progress-v2.js?v=netz35';
+import {examStateKey} from './exam-attempts.js';
 import {pilotRoute, pilotSteps} from './rail-pilot-data.js?v=skills-site3';
 
 const trafficSequenceId = 'verkehrshinweise-weitergeben';
@@ -95,17 +96,18 @@ export function studyRelatedLinks(taskId,topicId){
   return {topic,links:[...links.values()]};
 }
 
-export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId, loadEntry}) {
+export function studySequenceControls(taskId, {snapshot, catalogue, screen, topicId, loadEntry, writingDraft}) {
   const requestedSkill = new URLSearchParams(location.search).get('folge');
   const full = isFullSequencePreview();
   const before = node('aside', null, 'study-learning-context');
   const description = node('div');
   before.append(description);
+  let related=null;
   const after = node('div', null, 'study-learning-context');
   const optional = node('div', null, 'study-learning-context');
   optional.hidden = true;
   let trafficActive = false, permitted = false, explicitActive = false;
-  let pageActive = true, comparisonEdited = false;
+  let pageActive = true, comparisonEdited = writingDraft?.isDirty()??false;
   const contextListeners = [], trafficListeners = [];
   const help = (requestedSkill === trafficSequenceId || full) && loadEntry &&
     (full ? [departureId,canonicalTaskId(departureId)].includes(taskId) : canonicalTaskId(taskId) === canonicalTaskId(departureId))
@@ -162,7 +164,15 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
   }).catch(()=>{});
   const getSequence = () => studySequenceNavigation(snapshot(), taskId, requestedSkill, catalogue, {full});
   const refresh = () => {
-    description.replaceChildren();
+    if (!pageActive) return;
+    // The related links are static for this exact task. Keep the same
+    // disclosure, and leave it attached altogether for the common standalone
+    // task view. If dynamic sequence links change, preserve the still valid
+    // focused logical target while updating them.
+    const focused=document.activeElement;
+    const focusKey=focused?.tagName==='A'&&(description.contains?.(focused)||after.contains?.(focused))
+      ?{href:focused.href,label:focused.textContent}:
+      focused?.tagName==='SUMMARY'&&related?.contains?.(focused)?{summary:true}:null;
     after.replaceChildren();
     after.hidden = true;
     permitted = canDisplayNetworkTarget(taskId);
@@ -173,9 +183,11 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
     for (const notify of trafficListeners) notify(trafficActive, permitted);
     for (const notify of contextListeners) notify(trafficActive || explicitActive, permitted, explicitActive);
     refreshOptional();
-    if (!permitted) { before.hidden = true; return; }
+    if (!permitted) { description.replaceChildren(); related=null; before.hidden = true; return; }
     const {links,topic}=studyRelatedLinks(taskId,topicId);
     const choices = full && !sequence ? sequenceChoicesForTask(snapshot(), taskId, catalogue) : [];
+    const keepRelated=!!related&&!sequence&&!choices.length&&description.childElementCount===1&&description.firstElementChild===related;
+    if(!keepRelated)description.replaceChildren();
     if (!links.length && !topic && !sequence && !choices.length && !help && optional.hidden) { before.hidden = true; return; }
     if (choices.length) {
       const choice = node('div', null, 'study-sequence-choices');
@@ -208,14 +220,14 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
         }
       }
       description.append(anchor(['Zurück zur Übungsfolge', '返回练习序列'], overview));
-      if (continuation && !comparisonEdited && canDisplayNetworkTarget(continuation.href)) {
+      if (continuation && !comparisonEdited && !writingDraft?.isDirty() && canDisplayNetworkTarget(continuation.href)) {
         const next = anchor(trafficActive ? trafficContinuationCopy(continuation) : continuation.copy, continuation.href);
         if (trafficActive || explicitActive) {
           next.classList.add('study-sequence-primary');
           if (trafficActive) next.dataset.trafficSequenceNext = '';
           if (explicitActive) next.dataset.studySequenceNext = '';
           const stillNext = event => {
-            if (!pageActive || comparisonEdited || !canDisplayNetworkTarget(taskId) ||
+            if (!pageActive || comparisonEdited || writingDraft?.isDirty() || !canDisplayNetworkTarget(taskId) ||
                 getSequence()?.continuation?.href !== continuation.href) event.preventDefault();
           };
           for (const event of ['click','auxclick','contextmenu']) next.addEventListener(event, stillNext);
@@ -225,17 +237,27 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
       }
     }
     if (links.length||topic) {
-      const related = node('details');
-      related.append(dual('summary', 'Passende Fähigkeiten', '相关学习技能'));
-      if(topic)related.append(anchor(["Themenmodul im Lernnetz", "学习网络中的主题模块"],network+topicHref(topicId)));
-      for (const link of links) related.append(anchor(link.title, network + link.href));
-      description.append(related);
+      if(!related){
+        related = node('details');
+        related.append(dual('summary', 'Passende Fähigkeiten', '相关学习技能'));
+        if(topic)related.append(anchor(["Themenmodul im Lernnetz", "学习网络中的主题模块"],network+topicHref(topicId)));
+        for (const link of links) related.append(anchor(link.title, network + link.href));
+      }
+      if(!keepRelated)description.append(related);
     }
     before.hidden = false;
+    if(focusKey&&document.activeElement===document.body&&canDisplayNetworkTarget(taskId)){
+      const replacement=focusKey.summary?related?.querySelector('summary'):
+        [...description.querySelectorAll('a'),...after.querySelectorAll('a')]
+          .find(link=>link.href===focusKey.href&&link.textContent===focusKey.label&&canDisplayNetworkTarget(link.href));
+      replacement?.focus({preventScroll:true});
+    }
   };
-  // Keep live results and choices from another tab in sync when a task is open.
-  window.addEventListener('storage', refresh);
-  screen.push(() => { pageActive = false; window.removeEventListener('storage', refresh); });
+  // Only the course progress or exam shield can affect this context. A
+  // storage clear (null) is relevant to both and must still refresh.
+  const observe=event=>{if(isLearningProgressKey(event.key)||event.key===examStateKey)refresh();};
+  window.addEventListener('storage', observe);
+  screen.push(() => { pageActive = false; window.removeEventListener('storage', observe); });
   refresh();
   return {before, after, refresh, watchTrafficContext(notify) {
     trafficListeners.push(notify);
@@ -246,7 +268,7 @@ export function studySequenceControls(taskId, {snapshot, catalogue, screen, topi
   }, watchFields(panel) {
     if (requiredSequenceResult(taskId) !== 'reviewed') return;
     panel.addEventListener('input', event => {
-      if (!(explicitActive || trafficActive) || comparisonEdited || !event.target.closest?.('.study-writing')) return;
+      if (comparisonEdited || !event.target.closest?.('.study-writing')) return;
       comparisonEdited = true;
       refresh();
     });

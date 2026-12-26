@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {readFileSync,readdirSync,writeFileSync,lstatSync} from 'node:fs';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
@@ -26,6 +26,10 @@ export const QA5_SCHEMA='course-qa-reviewed-overlay/v5';
 export const QA5_BASE='befd9d50be081a91b2b43ee5c22b3c61c6cabd9b';
 export const PRIOR_REPAIR_SHA256='ff61ed8b6aad8853396daa29513e6c80bd7b912409819ad07fa3829aa1563a0e';
 const priorRepairPath='tools/inventories/course-qa-overlay-v4.json';
+export const QA5_APPROVAL_SHA256='4a81611a35e3a5527e11e5e8ed5aefa1eec547aedcce1e622085a4c65ea7246f';
+export const QA6_BASE='2a1217e8dd8526399ad3cab857adba39853f8091';
+const chainVersion=s=>{const m=/^course-qa-reviewed-overlay\/v([6-9]|[1-9][0-9])$/.exec(s??'');return m?Number(m[1]):null;};
+const overlayPath=n=>'tools/inventories/course-qa-overlay-v'+n+'.json';
 export const PRIOR_REST_SHA256='3d07535704dc68cf20d3c2a2e2b4e013a38aaa5cd40c4ee5d2cb681a01228c8e';
 const priorRestPath='tools/inventories/course-qa-overlay-v3.json';
 const priorOverlayPath='tools/inventories/course-qa-overlay-v1.json';
@@ -641,6 +645,12 @@ export function verifyCourseQaOverlay({site=root,source=process.env.COURSE_QA_HI
  assert.match(manifestSha256??'',/^[0-9a-f]{64}$/,'independent exact manifest SHA256 pin required');
  const raw=readFileSync(resolve(manifestPath));assert.equal(sha(raw),manifestSha256,'reviewed manifest hash mismatch');
  const approved=JSON.parse(raw);
+ if(chainVersion(approved.schema))assert.ok(lstatSync(resolve(manifestPath)).isFile(),'reviewed manifest is not a regular file');
+ return verifyOverlayAt({approved,site,source});
+}
+function verifyOverlayAt({approved,site,source,pinnedCandidate=null}){
+ const version=chainVersion(approved.schema);
+ if(version)return verifyChainedOverlay({approved,site,source,pinnedCandidate,version});
  if(approved.schema===QA5_SCHEMA){
   const base=corpusAtCommit(source,QA5_BASE);
   const {draft:priorDraft,original}=checkedRepairCandidate({site,source},base);
@@ -662,7 +672,7 @@ export function verifyCourseQaOverlay({site=root,source=process.env.COURSE_QA_HI
   assert.equal(rows.size,12,'duplicate approved V5 path');
   const changed=new Map(),totals={sets:0,entries:0,formalSets:0,formalEntries:0};let entryCount=0,pointerCount=0;
   for(const path of paths){
-   const before=base.sets.get(path),after=readFileSync(join(site,path)),old=JSON.parse(before),now=JSON.parse(after),row=rows.get(path);
+   const before=base.sets.get(path),after=pinnedCandidate?pinnedCandidate.sets.get(path):readFileSync(join(site,path)),old=JSON.parse(before),now=JSON.parse(after),row=rows.get(path);
    totals.sets++;totals.entries+=old.entries.length;
    if(formalSet(old)){totals.formalSets++;totals.formalEntries+=old.entries.length;assert.ok(before.equals(after),'protected exam bytes changed: '+path);}
    assert.deepEqual({...now,entries:null},{...old,entries:null},'set metadata changed: '+path);
@@ -734,6 +744,123 @@ export function verifyCourseQaOverlay({site=root,source=process.env.COURSE_QA_HI
  }
  return makeGate(approved.totals,verifyApprovedManifest(approved,proposeCourseQaOverlay({site,source})));
 }
+// Chain rounds reuse the original V1–V5 policies on pinned Git corpora,
+// not a flattened allowlist or a reconstruction from current learner data.
+// Only independently reviewed exact leaf changes can advance the chain.
+const protectedEntryKeys=['id','type','sourceId','sourceType','skill','themeIds','relatedIds','prerequisites',
+ 'progressId','route','href','nodeId','parentId','edges','relations','relationshipIds','targetId'];
+const shaPin=/^[a-f0-9]{64}$/;
+const gitPin=/^[a-f0-9]{40}$/;
+function safeRead(site,path){
+ assert.ok(!path.startsWith('/')&&path.split('/').every(p=>p&&p!=='.'&&p!=='..'),'noncanonical proof path');
+ let p=resolve(site);
+ for(const [index,part] of path.split('/').entries()){
+  p=join(p,part);const st=lstatSync(p);
+  assert.ok(index===path.split('/').length-1?st.isFile():st.isDirectory(),'non-regular proof path: '+path);
+ }
+ return readFileSync(p);
+}
+function pinnedFile(source,commit,path){
+ const row=git(source,['ls-tree',commit,'--',path],{encoding:'utf8'}).trim();
+ assert.match(row,/^100644 blob [a-f0-9]{40}\t[^\n]+$/,'non-regular pinned proof path: '+path);
+ assert.equal(row.split('\t')[1],path,'unexpected pinned proof path');
+ return git(source,['show',commit+':'+path]);
+}
+function safeSitePins(site,paths){
+ // Refuse symlink or non-file data even if it points to matching bytes.
+ safeRead(site,cataloguePath);
+ for(const path of paths)safeRead(site,path);
+ for(const name of Object.keys(graphPins))safeRead(site,'inhalte/lernen/network-v4/'+name);
+ assertCandidatePins(site,paths);
+}
+function proveChainBase({site,source,version,base,baseTree,priorOverlaySha256}){
+ assert.match(base??'',gitPin,'exact full base commit required');assert.match(baseTree??'',gitPin,'exact full base tree required');
+ assert.match(priorOverlaySha256??'',shaPin,'independent previous approval SHA256 pin required');
+ if(version===6){assert.equal(base,QA6_BASE,'V6 base must be exact approved V5 expansion revision');assert.equal(priorOverlaySha256,QA5_APPROVAL_SHA256,'previous V5 approval pin mismatch');}
+ assert.equal(git(source,['rev-parse',base+'^{commit}'],{encoding:'utf8'}).trim(),base,'base is not an exact commit');
+ assert.equal(git(source,['rev-parse',base+'^{tree}'],{encoding:'utf8'}).trim(),baseTree,'base tree pin mismatch');
+ const corpus=corpusAtCommit(source,base),paths=sorted(corpus.sets.keys());
+ safeSitePins(site,paths);
+ // Independently verify each retained approval against the bytes in the
+ // new base commit, not just the immediate predecessor artifact.
+ for(let n=1;n<version;n++){
+  const path=overlayPath(n),retained=safeRead(site,path),original=pinnedFile(source,base,path);
+  assert.ok(retained.equals(original),'retained prior approval bytes changed: '+path);
+  if(n===version-1)assert.equal(sha(original),priorOverlaySha256,'previous approval digest mismatch');
+ }
+ const pinnedRows=git(source,['ls-tree','-r',base,'--',setDir],{encoding:'utf8'}).trim().split('\n');
+ assert.equal(pinnedRows.length,paths.length,'base roster mode inventory mismatch');
+ for(const row of pinnedRows)assert.match(row,/^100644 blob [a-f0-9]{40}\t[^\n]+$/,'non-regular base corpus path');
+ for(const [name,digest]of Object.entries(graphPins))assert.equal(sha(pinnedFile(source,base,'inhalte/lernen/network-v4/'+name)),digest,'pinned graph proof changed: '+name);
+ const previous=JSON.parse(safeRead(site,overlayPath(version-1)));
+ assert.equal(previous.schema,'course-qa-reviewed-overlay/v'+(version-1),'skipped or invalid predecessor round');
+ // Strict decrement terminates at the immutable V5 policy. Current site
+ // paths are checked above, but the previous result is proven against its
+ // exact committed corpus. This also catches any reapproved corruption.
+ verifyOverlayAt({approved:previous,site,source,pinnedCandidate:corpus});
+ return corpus;
+}
+function exactChainDelta({base,readNext}){
+ const totals={sets:0,entries:0,formalSets:0,formalEntries:0},files=[];
+ let entryCount=0,pointerCount=0;
+ for(const path of sorted(base.sets.keys())){
+  const before=base.sets.get(path),after=readNext(path),old=JSON.parse(before),now=JSON.parse(after);
+  totals.sets++;totals.entries+=old.entries.length;
+  if(formalSet(old)){totals.formalSets++;totals.formalEntries+=old.entries.length;assert.ok(before.equals(after),'protected exam bytes changed: '+path);}
+  assert.deepEqual({...now,entries:null},{...old,entries:null},'set metadata changed: '+path);
+  assert.deepEqual(now.entries.map(e=>e.id),old.entries.map(e=>e.id),'canonical entry roster/order changed: '+path);
+  if(before.equals(after))continue;
+  const entries=[];
+  for(const [index,oldEntry]of old.entries.entries()){
+   const next=now.entries[index];
+   for(const k of protectedEntryKeys)assert.deepEqual(next[k],oldEntry[k],'entry identity/relationship changed: '+path+'/'+oldEntry.id+'/'+k);
+   const pointers=pointerDiff(oldEntry,next);
+   if(!pointers.length)continue;
+   entries.push({id:oldEntry.id,pointers});entryCount++;pointerCount+=pointers.length;
+  }
+  assert.ok(entries.length,'raw bytes changed without reviewed leaf changes: '+path);
+  files.push({path,beforeSha256:sha(before),afterSha256:sha(after),entries});
+ }
+ assert.deepEqual(totals,{sets:237,entries:1802,formalSets:7,formalEntries:93});
+ return {files,counts:{files:files.length,entries:entryCount,pointers:pointerCount},totals};
+}
+function verifyChainedOverlay({approved,site,source,pinnedCandidate,version}){
+ assert.ok(exactKeys(approved,['schema','status','base','baseTree','priorOverlaySha256','review','counts','files']),'invalid chained approval schema');
+ assert.equal(approved.status,'approved','draft cannot authorize changes');
+ assert.ok(exactKeys(approved.review,['reviewer','scope'])&&str(approved.review.reviewer)&&str(approved.review.scope),'independent review record required');
+ const base=proveChainBase({site,source,version,base:approved.base,baseTree:approved.baseTree,priorOverlaySha256:approved.priorOverlaySha256});
+ const readNext=pinnedCandidate?path=>pinnedCandidate.sets.get(path):path=>safeRead(site,path);
+ const delta=exactChainDelta({base,readNext});
+ assert.deepEqual(approved.counts,delta.counts,'reviewed chain file/entry/pointer counts differ');
+ // Normalize only the optional explicit reviewed old/new values: their
+ // digests must still match. Everything else is exact ordered bijection.
+ assert.ok(Array.isArray(approved.files),'missing approved chain inventory');
+ const files=approved.files.map(row=>{
+  assert.ok(exactKeys(row,['path','beforeSha256','afterSha256','entries'])&&Array.isArray(row.entries),'invalid reviewed chain file row');
+  return {...row,entries:row.entries.map(entry=>{
+   assert.ok(exactKeys(entry,['id','pointers'])&&Array.isArray(entry.pointers),'invalid reviewed chain entry row');
+   return {...entry,pointers:entry.pointers.map(v=>{
+    const {oldValue,newValue,...record}=v;
+    if(Object.hasOwn(v,'oldValue'))assert.equal(valueHash(oldValue),record.oldValueSha256,'old reviewed value hash mismatch');
+    if(Object.hasOwn(v,'newValue'))assert.equal(valueHash(newValue),record.newValueSha256,'new reviewed value hash mismatch');
+    return record;
+   })};
+  })};
+ });
+ assert.deepEqual(files,delta.files,'reviewed chain raw digest/pointer proof mismatch');
+ const original=historicalCorpus(source),changed=new Map();
+ for(const [path,before]of original.sets){const oldSha256=sha(before),newSha256=sha(readNext(path));if(oldSha256!==newSha256)changed.set(path,{oldSha256,newSha256});}
+ return makeGate(delta.totals,changed);
+}
+export function proposeChainedOverlay({site=root,source=process.env.COURSE_QA_HISTORICAL_SOURCE||root,version,base,priorOverlaySha256}={}){
+ assert.ok(chainVersion('course-qa-reviewed-overlay/v'+version)===version,'valid chain version 6–99 required');
+ assert.match(base??'',gitPin,'exact full base commit required');
+ const baseTree=git(source,['rev-parse',base+'^{tree}'],{encoding:'utf8'}).trim();
+ const corpus=proveChainBase({site,source,version,base,baseTree,priorOverlaySha256});
+ const delta=exactChainDelta({base:corpus,readNext:path=>safeRead(site,path)});
+ return {schema:'course-qa-reviewed-overlay/v'+version,status:'draft',base,baseTree,priorOverlaySha256,review:null,counts:delta.counts,files:delta.files};
+}
+
 function verifyApprovedManifest(approved,actual){
  assert.ok(exactKeys(approved,Object.keys(actual)),'invalid approved overlay schema');
  for(const key of Object.keys(actual).filter(k=>!['status','review','sets'].includes(k)))assert.deepEqual(approved[key],actual[key],'review header changed: '+key);
@@ -769,11 +896,11 @@ function cli(args){
  assert.notEqual(args.includes('--propose'),args.includes('--verify'),'choose --propose or --verify');
  if(args.includes('--propose')){
   const out=value('--output');assert.ok(out,'--propose requires --output');
-  assert.ok(['--editorial','--editorial-rest','--repair'].filter(flag=>args.includes(flag)).length<=1,'choose one editorial round');
-  const draft=args.includes('--repair')?proposeRepairOverlay({site,source}):args.includes('--editorial-rest')?proposeEditorialRestOverlay({site,source}):args.includes('--editorial')?proposeEditorialOverlay({site,source}):proposeCourseQaOverlay({site,source});
-  const map=value('--map');if(map)mapDraftQaIssues(draft,JSON.parse(readFileSync(resolve(map),'utf8')),site);
+  assert.ok(['--editorial','--editorial-rest','--repair','--chain'].filter(flag=>args.includes(flag)).length<=1,'choose one editorial round');
+  const draft=args.includes('--chain')?proposeChainedOverlay({site,source,version:Number(value('--chain')),base:value('--base'),priorOverlaySha256:value('--prior-sha256')}):args.includes('--repair')?proposeRepairOverlay({site,source}):args.includes('--editorial-rest')?proposeEditorialRestOverlay({site,source}):args.includes('--editorial')?proposeEditorialOverlay({site,source}):proposeCourseQaOverlay({site,source});
+  const map=value('--map');if(map){assert.ok(!args.includes('--chain'),'chain approval requires independent exact review, not a lane map');mapDraftQaIssues(draft,JSON.parse(readFileSync(resolve(map),'utf8')),site);}
   writeFileSync(resolve(out),JSON.stringify(draft,null,2)+'\n',{flag:'wx'});
-  console.log(JSON.stringify({status:'draft; review still required',sets:draft.sets.length,output:out}));
+  console.log(JSON.stringify({status:'draft; review still required',sets:draft.sets?.length??draft.files.length,output:out}));
  }else{
   const result=verifyCourseQaOverlay({site,source,manifestPath:value('--verify'),manifestSha256:value('--manifest-sha256')});
   console.log(JSON.stringify({status:'reviewed exact overlay verified',totals:result.totals,changedSets:result.changedSets}));

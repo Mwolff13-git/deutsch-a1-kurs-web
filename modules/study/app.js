@@ -4,7 +4,7 @@ import {validateCatalogue,validateSet,findSets} from './model.js?v=skills-site3'
 import {readJSON,assetURL} from './assets.js?v=skills-site3';
 import {node,dual,btn,focus,reveal} from './components.js?v=skills-site3';
 import {readPerformance,starRating} from './progress.js?v=netz35';
-import {catalogueTaskId,createLearningProgress,learningResult,isLearningProgressKey} from './learning-progress-v2.js?v=netz35';
+import {canonicalTaskId,catalogueTaskId,createLearningProgress,learningResult,isLearningProgressKey} from './learning-progress-v2.js?v=netz35';
 import {createCourseSiteBackup} from './course-site-backup.js';
 import {renderCourseSettings} from './course-settings.js';
 import {examStorageCoordinator} from './exam-storage-coordination.js';
@@ -19,13 +19,14 @@ import {renderPilot} from './rail-pilot.js?v=netz35';
 import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js?v=netz11';
 import {renderSkills, skillsInvitation} from './skill-tree.js?v=netz35';
 import {chineseExerciseInstruction} from './exercise-instructions-zh.js';
-import {canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
+import {canDisplayNetworkTarget, canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
 import {isFullSequencePreview,sequenceForTask} from './learning-sequence-navigation.js';
 import {studySequenceControls} from './learning-sequence-study-ui.js';
 import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseProgressReadable,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
 import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
+import {numberIds} from './course-number-groups.js';
 import {networkReturnHref} from './network-return-route.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
 const page=document.querySelector('#inhalt'),navigation=document.querySelector('[data-course-nav]');
@@ -34,7 +35,7 @@ let catalogue=[], catalogueById=new Map(), storage, screen=[], generation=0;
 try{storage=localStorage;}catch{}
 const learningProgress=createLearningProgress({storage});
 const examAttempts=createExamAttempts({storage});
-const examDraft=createExamAnswerDraft();
+const examDraft=createExamAnswerDraft({warningTarget:window});
 const withExamGuard=(stillHere,operation)=>examStorageCoordinator()(()=>{
   const state=examAttempts.snapshot();
   return stillHere()&&state.ok&&!state.current?operation():{ok:false,reason:'exam'};
@@ -104,20 +105,36 @@ function directory(area,move){
   if(area==='ueben'){input.value=practiceDirectory.query;group.value=practiceDirectory.group;}
   else input.value=learningDirectoryQuery;
 
-  const learning=area==='lernweg',snapshot=learning?learningProgress.snapshot():null;
-  const ratings=learning&&menuIndex&&courseProgressReadable(snapshot)?
-    readPerformance(storage,snapshot.records,menuIndex.objectiveKeys,menuIndex.mixedObjectiveKeys):null;
+  const learning=area==='lernweg';
+  const getRatings=()=>{
+    const snapshot=learning?learningProgress.snapshot():null;
+    return learning&&menuIndex&&courseProgressReadable(snapshot)?
+      readPerformance(storage,snapshot.records,menuIndex.objectiveKeys,menuIndex.mixedObjectiveKeys):null;
+  };
+  let ratings=getRatings();
+  const ratingRows=new Map();
+  const ratingHelp=dual('p','Treffsicherheit: Pro bewerteter Aufgabe gilt das letzte Ergebnis. Selbst geprüfte Texte zählen nicht; bei gemischten Aufgaben zählen nur die prüfbaren Angaben nach bestätigtem Vergleich.','答题准确率：每道计分题以最近一次结果为准。自查文本不计分；综合任务须确认核对，且仅统计可评分的信息。','hint study-rating-help');
+  const ratingWarning=node('div');ratingWarning.append(dual('p','Treffsicherheit nicht verfügbar.','暂时无法显示答题准确率。','hint'),passiveRetry());
+  const updateRatingHelp=()=>{ratingHelp.hidden=!ratings;ratingWarning.hidden=!!ratings;};
+  const refreshRatings=()=>{
+    ratings=getRatings();
+    for(const [id,a] of ratingRows){
+      a.querySelector('.study-rating')?.remove();
+      if(ratings)a.append(ratingBadge(ratings.get(id)));
+    }
+    updateRatingHelp();
+  };
   const counter=node('p');counter.setAttribute('aria-live','polite');
   const ordinary=s=>{
     const li=node('li'),a=link(s.title,s.zh,'#'+area+'/'+s.id);
     a.append(dual('small',s.count+' Einträge',s.count+' 项'));
-    if(ratings)a.append(ratingBadge(ratings.get(s.id)));li.append(a);return li;
+    if(learning)ratingRows.set(s.id,a);if(ratings)a.append(ratingBadge(ratings.get(s.id)));li.append(a);return li;
   };
   function draw(){
     if(area==='ueben'){practiceDirectory.query=input.value;practiceDirectory.group=group.value;}
     else learningDirectoryQuery=input.value;
     const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||group.value==='all'||practiceGroup(s)===group.value);
-    ul.replaceChildren();
+    ul.replaceChildren();ratingRows.clear();
     if(area==='lernweg'){for(const s of found)ul.append(ordinary(s));}
     else{
       for(const [category,sets] of groupPractice(found)){
@@ -141,9 +158,12 @@ function directory(area,move){
   }
   input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);
   if(learning)pane.append(skillsInvitation(isFullSequencePreview()));
-  if(ratings)pane.append(dual('p','Treffsicherheit: Pro bewerteter Aufgabe gilt das letzte Ergebnis. Selbst geprüfte Texte zählen nicht; bei gemischten Aufgaben zählen nur die prüfbaren Angaben nach bestätigtem Vergleich.','答题准确率：每道计分题以最近一次结果为准。自查文本不计分；综合任务须确认核对，且仅统计可评分的信息。','hint study-rating-help'));
-  else if(!learning)pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
-  if(learning&&!ratings)pane.append(dual('p','Treffsicherheit nicht verfügbar.','暂时无法显示答题准确率。','hint'),passiveRetry());
+  if(learning){
+    pane.append(ratingHelp,ratingWarning);updateRatingHelp();
+    const observe=event=>{if(isLearningProgressKey(event.key))refreshRatings();};
+    window.addEventListener('storage',observe);
+    screen.push(()=>window.removeEventListener('storage',observe));
+  }else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
   pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);
   if(area==='ueben')pane.prepend(link('Freies Üben','自由练习','#start'));
   page.replaceChildren(pane);if(move)focus(h);
@@ -165,7 +185,10 @@ function trackEntry(taskId,afterSave,topicId){
   box.setAttribute('role','status');
   box.append(label,notice);
   const snapshot=learningProgress.snapshot();
-  const sequence=studySequenceControls(taskId,{snapshot:learningProgress.snapshot,catalogue:catalogueById,screen,topicId,loadEntry});
+  const writingDraft=writingDrafts.forTask(canonicalTaskId(taskId));
+  const taskGeneration=generation;
+  const allowed=()=>taskGeneration===generation&&canDisplayNetworkTarget(taskId);
+  const sequence=studySequenceControls(taskId,{snapshot:learningProgress.snapshot,catalogue:catalogueById,screen,topicId,loadEntry,writingDraft});
   const showStatus=result=>{
     const copy=taskProgressLabels[result];
     label.replaceChildren(...(copy?[dual('span',...copy)]:[]));
@@ -187,9 +210,10 @@ function trackEntry(taskId,afterSave,topicId){
   window.addEventListener('storage',observe);
   screen.push(()=>window.removeEventListener('storage',observe));
   const onResult=result=>{
-    if(!canOpenNetworkTarget(taskId))return;
+    if(!allowed())return false;
     const saved=learningProgress.record(taskId,result);
     if(saved.ok){
+      if(result==='reviewed')writingDraft.confirm();
       afterSave?.(result);
       showStatus(result);
       notice.replaceChildren();
@@ -202,15 +226,21 @@ function trackEntry(taskId,afterSave,topicId){
         'Der Lernstand konnte nicht gespeichert werden. Du kannst die Aufgabe weiter bearbeiten.',
         '无法保存学习进度。你可以继续做这道题。'));
     }
+    return saved.ok;
   };
-  return {box,onResult,sequence,priorResult};
+  return {box,onResult,sequence,priorResult,writingDraft,allowed};
 }
-function renderEntry(panel,e,dispose,progress,onResult=()=>{},set){
+function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,taskAllowed){
+  const taskGeneration=generation;
+  const allowed=taskAllowed??(()=>taskGeneration===generation&&canDisplayNetworkTarget(set??e));
+  // Native disclosure controls (summary, hint) also need the fresh guard.
+  const guard=event=>{if(!allowed()){event.preventDefault();event.stopImmediatePropagation();}};
+  panel.addEventListener('click',guard,true);panel.addEventListener('keydown',guard,true);
   const listenToWrite=e.listeningSelfCheck===true, requiresAudio=e.type==='listen'||listenToWrite;
   const lead=node('p',e.prompt,'phrase study-answer');
   const ordinaryListening=e.type==='listen'&&canOpenNetworkTarget(set)&&canOpenNetworkTarget(e);
   const tips=!requiresAudio||ordinaryListening
-    ?wordTips(e.words,dispose,e.prompt,{allowExactCard:e.type==='card',inlineOnly:requiresAudio})
+    ?wordTips(e.words,dispose,e.prompt,{allowExactCard:e.type==='card',inlineOnly:requiresAudio,allowed})
     :null;
   panel.append(tips?.inline?tips.el:lead);if(e.ipa&&!listenToWrite)panel.append(node('p',e.ipa,'study-ipa'));
   if(e.zh){const tr=node('p',e.zh,'hint study-answer');tr.lang='zh-Hans';panel.append(tr);}
@@ -232,19 +262,18 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set){
   if(listenToWrite)panel.append(dual('p','Höre zuerst die ganze Durchsage. Danach kannst du deinen Text selbst prüfen.',
     '请先听完整段广播，再自行检查你写的内容。','hint'));
   let unlock=()=>{};
-  const audio=audioControl(e.audio,dispose,()=>unlock(),{completeWithSlowClip:listenToWrite,explainNormalCompletion:e.type==='listen'});
+  const audio=audioControl(e.audio,dispose,()=>unlock(),{completeWithSlowClip:listenToWrite,explainNormalCompletion:e.type==='listen',allowed});
   if(audio)panel.append(audio);
   if(requiresAudio&&!audio)panel.append(dual('p','Dieses Hörbeispiel ist noch nicht verfügbar.','此听力音频暂不可用。','hint'));
   if(!requiresAudio&&(e.help||e.helpZh))panel.append(reveal('Hinweis','提示',dual('p',e.help||'',e.helpZh)));
   if(progress)panel.append(progress);
-  const writingDraft=set&&!isExamSet(set)&&(e.type==='self'||e.type==='form')
-    ?writingDrafts.forTask(set.id,e.id):undefined;
-  unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult,writingDraft});
+  const writingDraft=(e.type==='self'||e.type==='form')?taskDraft:undefined;
+  unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult,writingDraft,allowed});
 }
 function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
-  const numbers=!inSequence?numberModuleScope(hash,numberIndex):null;
+  const numbersRequested=!inSequence&&/\?modul=zahlen$/i.test(hash);
   const scope=courseModuleScope(hash,area,set,allEntries,{inSequence});
-  const entries=scope.entries,module=numbers?'zahlen':scope.module;
+  const entries=scope.entries;
   const i=courseEntryPosition(scope.hash,entries);
   if(i<0){
     const h=dual('h2','Eintrag nicht gefunden','未找到此条目');
@@ -254,6 +283,20 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
     return;
   }
   const e=entries[i];
+  // The static number roster proves that this is a reviewed number exercise;
+  // the optional menu supplies only the complete, ordered group. Do not fall
+  // back to an unrelated catalogue order while that index is unavailable.
+  const reviewedNumber=numbersRequested&&scope.hash==='#'+area+'/'+set.id+'/'+e.id&&numberIds.has(set.id+'/'+e.id);
+  let numbers=null;
+  if(reviewedNumber&&numberIndex){
+    try{numbers=numberModuleScope(hash,numberIndex);}catch{}
+    // An incomplete group is not a successful index for this route. Allow a
+    // later scoped retry to fetch a new index instead of reusing bad data.
+    if(!numbers)menuIndex=undefined;
+  }
+  const numbersUnavailable=reviewedNumber&&!numbers;
+  const unverifiedNumbers=numbersUnavailable;
+  const module=reviewedNumber?'zahlen':scope.module;
   const view=node('section',null,'study-area');const panel=node('article',null,'panel');const h=dual('h2',set.title,set.zh,'study-set-title');
   view.dataset.courseSet=set.id;view.dataset.courseEntry=e.id;
   if(e.type==='listen'||e.listeningSelfCheck===true)view.dataset.moduleAccent='hoeren';
@@ -265,26 +308,38 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   const returnCopy=moduleLabel?['Zur Auswahl: '+moduleLabel[0],'返回'+moduleLabel[1]+'列表']:['Zur Themenliste','返回主题列表'];
   header.append(moduleLabel?link(...returnCopy,returnHref):link('Alle Themen','所有主题',returnHref));
   if(canOpenNetworkTarget(set))header.append(link('Kursinhalte im Lernnetz','学习网络课程目录',networkReturnHref('./faehigkeiten-baum.html#alle-kursinhalte',location.href,{restore:false})));
-  if(numbers){setCurrentCourseNavigation(navigation,'start',false);header.append(dual('span',numbers.group.title[0],numbers.group.title[1],'hint'));}
-  const directoryPosition=dual('span',numbers?(numbers.index+1)+' / '+numbers.rows.length:(i+1)+' / '+entries.length,'进度','counter');
-  header.append(directoryPosition);
+  if(reviewedNumber)setCurrentCourseNavigation(navigation,'start',false);
+  if(numbers)header.append(dual('span',numbers.group.title[0],numbers.group.title[1],'hint'));
+  const directoryPosition=unverifiedNumbers?null:
+    dual('span',numbers?(numbers.index+1)+' / '+numbers.rows.length:(i+1)+' / '+entries.length,'进度','counter');
+  if(directoryPosition)header.append(directoryPosition);
+  if(unverifiedNumbers){
+    const notice=node('div',null,'hint');
+    const unavailable=dual('p','Zahlenauswahl nicht verfügbar. Die Aufgabe bleibt offen; die Reihenfolge kann noch nicht geprüft werden.',
+      '数字练习暂不可用。当前题目仍可作答，但暂时无法确认练习顺序。');
+    unavailable.setAttribute('role','status');
+    notice.append(unavailable,passiveRetry());
+    header.append(notice);
+  }
   view.append(header,h,panel);
-  const {box,onResult,sequence}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
+  const {box,onResult,sequence,writingDraft,allowed}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
   panel.append(sequence.before);
-  renderEntry(panel,e,screen,box,onResult,set);
+  renderEntry(panel,e,screen,box,onResult,set,writingDraft,allowed);
   sequence.watchFields(panel);
   panel.append(sequence.after);
-  const controls=node('div',null,'controls');
-  const position=numbers?numbers.index:i,total=numbers?numbers.rows.length:entries.length;
-  const route=j=>courseModuleEntryHref(numbers?numbers.rows[j].href:'#'+area+'/'+set.id+'/'+entries[j].id,module);
-  const prev=btn('Zurück','上一项',()=>{location.hash=route(position-1);});prev.disabled=position===0;
-  const next=btn(...(position===total-1?returnCopy:['Weiter','下一项']),()=>{location.hash=position===total-1?returnHref:route(position+1);},'primary');
-  controls.dataset.studyOrdinaryActions='';
-  controls.append(prev,next);view.append(controls);
-  sequence.watchSequenceContext((active, permitted)=>{
-    controls.hidden=active||!permitted;
-    directoryPosition.hidden=active||!permitted;
-  });
+  if(!unverifiedNumbers){
+    const controls=node('div',null,'controls');
+    const position=numbers?numbers.index:i,total=numbers?numbers.rows.length:entries.length;
+    const route=j=>courseModuleEntryHref(numbers?numbers.rows[j].href:'#'+area+'/'+set.id+'/'+entries[j].id,module);
+    const prev=btn('Zurück','上一项',()=>{location.hash=route(position-1);});prev.disabled=position===0;
+    const next=btn(...(position===total-1?returnCopy:['Weiter','下一项']),()=>{location.hash=position===total-1?returnHref:route(position+1);},'primary');
+    controls.dataset.studyOrdinaryActions='';
+    controls.append(prev,next);view.append(controls);
+    sequence.watchSequenceContext((active, permitted)=>{
+      controls.hidden=active||!permitted;
+      directoryPosition.hidden=active||!permitted;
+    });
+  }
   appendExamReviewLinks(view,set,e);
   page.replaceChildren(view);if(move)focus(h);
 }
@@ -346,7 +401,9 @@ async function show(move=true){
       if(review){
         const reviewed=completedExam(id,storage);
         renderExamReview(page,{set:examSet,entries,fingerprint,attempt:reviewed,key,mediaFig,move,dispose:screen,
-          allowed:()=>n===generation&&!!reviewed&&completedExam(id,storage)?.id===reviewed.id});
+          allowed:()=>n===generation&&(reviewed
+            ? completedExam(id,storage)?.id===reviewed.id
+            : !examStateIsBlocked(examAttempts.snapshot()))});
       }
       else renderExamAttempt(page,{set:examSet,entries,fingerprint,state:examState,store:examAttempts,draft:examDraft,dispose:screen,mediaFig,move,redraw:()=>show()});
     }catch{
@@ -447,15 +504,14 @@ async function show(move=true){
     }
     directory(area,move);return;
   }
-  if(!cache.has(entry.id)||(/\?modul=zahlen$/.test(hash)&&!menuIndex))page.replaceChildren(dual('p','Thema lädt …','正在加载主题…'));
+  if(!cache.has(entry.id)||(/\?modul=zahlen$/i.test(hash)&&!menuIndex))page.replaceChildren(dual('p','Thema lädt …','正在加载主题…'));
   try{
     const entries=await loadSet(entry);
     let numberIndex;
-    if(/\?modul=zahlen$/.test(hash))numberIndex=await getMenuIndex();
+    if(/\?modul=zahlen$/i.test(hash))numberIndex=await getMenuIndex();
     if(n!==generation)return;
     if(examSignature(examAttempts.snapshot())!==seenExamState){void show(move);return;}
     item(area,entry,entries,hash,move,numberIndex,sequenceContext);
-    if(/\?modul=zahlen$/.test(hash)&&!numberIndex)page.append(dual('p','Zahlenauswahl nicht verfügbar.','数字练习暂不可用。','hint'),passiveRetry());
   }catch{if(ordinaryFrame())page.replaceChildren(dual('p','Dieses Thema konnte nicht geladen werden.','无法加载此主题。'),btn('Erneut laden','重新加载',()=>show()),link('Alle Themen','所有主题','#'+area));}
 }
 try {

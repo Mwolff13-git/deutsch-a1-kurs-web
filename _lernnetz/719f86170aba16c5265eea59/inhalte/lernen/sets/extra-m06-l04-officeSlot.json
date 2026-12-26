@@ -1,0 +1,126 @@
+{
+  "id": "extra-m06-l04-officeSlot",
+  "title": "Offen und ein Termin frei?",
+  "zh": "开门吗？还有预约名额吗？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m06-l04-officeSlot-1",
+      "type": "choice",
+      "prompt": "Drei verschiedene Büros, drei erfundene Beispiele. Was stimmt heute um 10 Uhr? Du hast noch keinen Termin gebucht.",
+      "zh": "三个不同的办公室，三个虚构的例子。今天上午10点是什么情况？你还没有预约。",
+      "options": [
+        {
+          "text": "Geschlossen",
+          "feedback": {
+            "de": "Zehn Uhr liegt innerhalb der Öffnungszeit von 9 bis 12 Uhr.",
+            "zh": "十点在 9 至 12 点的办公时间内，不是关门。"
+          }
+        },
+        {
+          "text": "Geöffnet, aber um 10 Uhr kein Termin frei"
+        },
+        {
+          "text": "Geöffnet und um 10 Uhr ein Termin frei",
+          "feedback": {
+            "de": "Laut Hinweis ist heute kein Termin mehr frei.",
+            "zh": "通知明确说今天已没有可预约的时间。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "今天9点到12点开放。今天的预约已满。",
+      "title": "Offen und ein Termin frei?",
+      "titleZh": "开门吗？还有预约名额吗？",
+      "sourceId": "m06-l04",
+      "skill": "read",
+      "passage": "Heute von 9 bis 12 Uhr geöffnet. Heute ist kein Termin mehr frei.",
+      "feedback": {
+        "de": "Das Büro ist geöffnet, aber alle Termine für heute sind vergeben.",
+        "zh": "办公室开着，但今天的预约已满。"
+      }
+    },
+    {
+      "id": "extra-m06-l04-officeSlot-2",
+      "type": "choice",
+      "prompt": "Drei verschiedene Büros, drei erfundene Beispiele. Was stimmt heute um 10 Uhr? Du hast noch keinen Termin gebucht.",
+      "zh": "三个不同的办公室，三个虚构的例子。今天上午10点是什么情况？你还没有预约。",
+      "options": [
+        {
+          "text": "Geschlossen"
+        },
+        {
+          "text": "Geöffnet, aber um 10 Uhr kein Termin frei",
+          "feedback": {
+            "de": "Das Büro ist um 10 Uhr noch nicht geöffnet, denn es öffnet erst um 13 Uhr.",
+            "zh": "办事处 13 点才开放，因此 10 点还没开门。"
+          }
+        },
+        {
+          "text": "Geöffnet und um 10 Uhr ein Termin frei",
+          "feedback": {
+            "de": "Der freie Termin ist um 14 Uhr, nicht um 10 Uhr.",
+            "zh": "空余的预约时间是 14 点，不是 10 点。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "今天只在13点到17点开放。14点还有一个可预约的时段。",
+      "title": "Offen und ein Termin frei?",
+      "titleZh": "开门吗？还有预约名额吗？",
+      "sourceId": "m06-l04",
+      "skill": "read",
+      "passage": "Heute nur von 13 bis 17 Uhr geöffnet. Um 14 Uhr ist ein Termin frei.",
+      "feedback": {
+        "de": "Das Büro öffnet erst um 13 Uhr. Um 10 Uhr ist es noch geschlossen.",
+        "zh": "办公室13点才开门，10点还没开门。"
+      }
+    },
+    {
+      "id": "extra-m06-l04-officeSlot-3",
+      "type": "choice",
+      "prompt": "Drei verschiedene Büros, drei erfundene Beispiele. Was stimmt heute um 10 Uhr? Du hast noch keinen Termin gebucht.",
+      "zh": "三个不同的办公室，三个虚构的例子。今天上午10点是什么情况？你还没有预约。",
+      "options": [
+        {
+          "text": "Geschlossen",
+          "feedback": {
+            "de": "Zehn Uhr liegt innerhalb der angegebenen Öffnungszeit.",
+            "zh": "十点在所列办公时间内。"
+          }
+        },
+        {
+          "text": "Geöffnet, aber um 10 Uhr kein Termin frei",
+          "feedback": {
+            "de": "Der Hinweis nennt ausdrücklich einen freien Termin um 10 Uhr.",
+            "zh": "通知明确写着十点仍可预约。"
+          }
+        },
+        {
+          "text": "Geöffnet und um 10 Uhr ein Termin frei"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "今天9点到12点开放。10点还有一个可预约的时段。",
+      "title": "Offen und ein Termin frei?",
+      "titleZh": "开门吗？还有预约名额吗？",
+      "sourceId": "m06-l04",
+      "skill": "read",
+      "passage": "Heute von 9 bis 12 Uhr geöffnet. Um 10 Uhr ist noch ein Termin frei.",
+      "feedback": {
+        "de": "Um 10 Uhr ist das Büro geöffnet und ein Termin frei. Du hast ihn noch nicht gebucht.",
+        "zh": "10点办公室开着，也还有可预约的时段。你还没有预约。"
+      }
+    }
+  ]
+}
