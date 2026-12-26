@@ -1,0 +1,135 @@
+{
+  "id": "extra-m12-l02-museum-bag",
+  "title": "Muss ich meinen Rucksack abgeben?",
+  "zh": "我必须寄存背包吗？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m12-l02-museum-bag-1",
+      "type": "choice",
+      "prompt": "Die drei Schilder hängen in verschiedenen Museen. Lies jedes Schild für sich.",
+      "zh": "三张告示来自不同的博物馆。请分别阅读，独立判断。",
+      "options": [
+        {
+          "text": "Das steht hier nicht.",
+          "zh": "告示上没说。",
+          "feedback": {
+            "de": "Der Rucksack steht ausdrücklich auf dem Schild: „Sie müssen Ihren Rucksack abgeben.“",
+            "zh": "牌子明确写着“Sie müssen Ihren Rucksack abgeben”，有说明背包的规定。"
+          }
+        },
+        {
+          "text": "Ja, ich muss ihn abgeben.",
+          "zh": "必须寄存。"
+        },
+        {
+          "text": "Nein, ich darf selbst entscheiden.",
+          "zh": "不必，我可以自己决定。",
+          "feedback": {
+            "de": "„Müssen“ schreibt die Abgabe verbindlich vor, eine Wahl besteht in diesem Beispiel nicht.",
+            "zh": "“müssen”表示必须寄存，在此情境中没有选择。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "您必须寄存背包。",
+      "title": "Muss ich meinen Rucksack abgeben?",
+      "titleZh": "我必须寄存背包吗？",
+      "sourceId": "m12-l02",
+      "skill": "read",
+      "passage": "Sie müssen Ihren Rucksack abgeben.",
+      "feedback": {
+        "de": "„Müssen“ heißt: Du hast keine Wahl. Du musst den Rucksack abgeben.",
+        "zh": "“müssen”表示必须。你不能自己选择，要寄存背包。"
+      }
+    },
+    {
+      "id": "extra-m12-l02-museum-bag-2",
+      "type": "choice",
+      "prompt": "Die drei Schilder hängen in verschiedenen Museen. Lies jedes Schild für sich.",
+      "zh": "三张告示来自不同的博物馆。请分别阅读，独立判断。",
+      "options": [
+        {
+          "text": "Nein, ich darf selbst entscheiden.",
+          "zh": "不必，我可以自己决定。"
+        },
+        {
+          "text": "Das steht hier nicht.",
+          "zh": "告示上没说。",
+          "feedback": {
+            "de": "Das Schild nennt ausdrücklich beide Möglichkeiten für den Rucksack.",
+            "zh": "牌子明确给出了关于背包的两种选择。"
+          }
+        },
+        {
+          "text": "Ja, ich muss ihn abgeben.",
+          "zh": "必须寄存。",
+          "feedback": {
+            "de": "„Sie können … oder …“ lässt hier die Wahl, statt die Abgabe vorzuschreiben.",
+            "zh": "“Sie können … oder …”在这里允许选择，并没有要求必须寄存。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "您可以寄存背包，也可以带进博物馆。",
+      "title": "Muss ich meinen Rucksack abgeben?",
+      "titleZh": "我必须寄存背包吗？",
+      "sourceId": "m12-l02",
+      "skill": "read",
+      "passage": "Sie können Ihren Rucksack abgeben oder mit ins Museum nehmen.",
+      "feedback": {
+        "de": "Das Schild erlaubt beides. Du darfst den Rucksack auch mitnehmen.",
+        "zh": "告示说两种方式都可以。你也可以随身带着背包。"
+      }
+    },
+    {
+      "id": "extra-m12-l02-museum-bag-3",
+      "type": "choice",
+      "prompt": "Die drei Schilder hängen in verschiedenen Museen. Lies jedes Schild für sich.",
+      "zh": "三张告示来自不同的博物馆。请分别阅读，独立判断。",
+      "options": [
+        {
+          "text": "Ja, ich muss ihn abgeben.",
+          "zh": "必须寄存。",
+          "feedback": {
+            "de": "Die Pflicht gilt auf diesem Schild nur für Jacken, nicht ausdrücklich für Rucksäcke.",
+            "zh": "牌子只写了必须寄存外套，并没有明确要求寄存背包。"
+          }
+        },
+        {
+          "text": "Nein, ich darf selbst entscheiden.",
+          "zh": "不必，我可以自己决定。",
+          "feedback": {
+            "de": "Der Text sagt nichts über Rucksäcke; daraus folgt nicht automatisch, dass die Abgabe freiwillig ist.",
+            "zh": "原文没有说明背包规则，不能因此认定可以自由选择。"
+          }
+        },
+        {
+          "text": "Das steht hier nicht.",
+          "zh": "告示上没说。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "您必须寄存外套。",
+      "title": "Muss ich meinen Rucksack abgeben?",
+      "titleZh": "我必须寄存背包吗？",
+      "sourceId": "m12-l02",
+      "skill": "read",
+      "passage": "Jacken müssen Sie abgeben.",
+      "feedback": {
+        "de": "Die Regel gilt für Jacken. Ob du deinen Rucksack abgeben musst, steht hier nicht.",
+        "zh": "这条规定说的是外套。告示没说背包是否必须寄存。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "extra-m12-l01-questionFocus",
+  "title": "Wer, wo oder wann?",
+  "zh": "谁、在哪里还是何时？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m12-l01-questionFocus-1",
+      "type": "choice",
+      "prompt": "Wer wartet?",
+      "zh": "谁在等？",
+      "options": [
+        {
+          "text": "Am Bahnhof",
+          "feedback": {
+            "de": "„Am Bahnhof“ beantwortet die Frage nach dem Ort, nicht nach der Person.",
+            "zh": "“Am Bahnhof”回答地点，不是问人。"
+          }
+        },
+        {
+          "text": "Mia"
+        },
+        {
+          "text": "Um acht",
+          "feedback": {
+            "de": "„Um acht“ beantwortet die Frage nach der Uhrzeit, nicht nach der Person.",
+            "zh": "“Um acht”回答几点，不是问谁。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "米娅八点在火车站等候。",
+      "title": "Wer, wo oder wann?",
+      "titleZh": "谁、在哪里还是何时？",
+      "sourceId": "m12-l01",
+      "skill": "read",
+      "passage": "Mia wartet um acht am Bahnhof.",
+      "feedback": {
+        "de": "Mia ist die Person, die wartet.",
+        "zh": "等的人是米娅。"
+      }
+    },
+    {
+      "id": "extra-m12-l01-questionFocus-2",
+      "type": "choice",
+      "prompt": "Wo treffen sich Paul und Anna?",
+      "zh": "保罗和安娜在哪里见面？",
+      "options": [
+        {
+          "text": "Paul und Anna",
+          "feedback": {
+            "de": "Paul und Anna sind die Personen; gefragt ist, wo das Treffen ist.",
+            "zh": "Paul 和 Anna 是人物，题目问见面的地点。"
+          }
+        },
+        {
+          "text": "Um zehn",
+          "feedback": {
+            "de": "„Um zehn“ nennt die Uhrzeit, nicht den Ort.",
+            "zh": "“Um zehn”说明时间，不说明地点。"
+          }
+        },
+        {
+          "text": "Im Café"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "保罗十点在咖啡馆和安娜见面。",
+      "title": "Wer, wo oder wann?",
+      "titleZh": "谁、在哪里还是何时？",
+      "sourceId": "m12-l01",
+      "skill": "read",
+      "passage": "Um zehn trifft Paul Anna im Café.",
+      "feedback": {
+        "de": "Das Café ist der Treffpunkt.",
+        "zh": "咖啡馆是见面的地点。"
+      }
+    },
+    {
+      "id": "extra-m12-l01-questionFocus-3",
+      "type": "choice",
+      "prompt": "Wann steht Ben am Schultor?",
+      "zh": "本几点站在校门口？",
+      "options": [
+        {
+          "text": "Um zwölf"
+        },
+        {
+          "text": "Am Schultor",
+          "feedback": {
+            "de": "„Am Schultor“ nennt den Ort, nicht wann Ben dort steht.",
+            "zh": "“Am Schultor”说明地点，不说明 Ben 几点在那里。"
+          }
+        },
+        {
+          "text": "Ben",
+          "feedback": {
+            "de": "Ben ist die Person. Die Frage „Wann?“ richtet sich auf die Zeit.",
+            "zh": "Ben 是人物；“Wann?”问的是时间。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "本十二点站在校门口。",
+      "title": "Wer, wo oder wann?",
+      "titleZh": "谁、在哪里还是何时？",
+      "sourceId": "m12-l01",
+      "skill": "read",
+      "passage": "Am Schultor steht Ben um zwölf.",
+      "feedback": {
+        "de": "„Um zwölf“ nennt die Uhrzeit.",
+        "zh": "“Um zwölf”说明时间是十二点。"
+      }
+    }
+  ]
+}

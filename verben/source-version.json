@@ -4065,12 +4065,12 @@
     },
     {
       "path": "data/verb-levels-v1.json",
-      "sha256": "1fea30d4bb3c4acfb62e08f95148c1939312cdf766e5ca67a5491eec9ac2f7e2",
+      "sha256": "ede0ab58a3baeef569299383a6c04f917a9618aaff32153c516705e83ded00f1",
       "source": "overlay"
     },
     {
       "path": "data/verb-vertiefung-v1.json",
-      "sha256": "1ce2b418d9266e44aac317863eff9643ae7a924a2c114b3f71eaab72c3f87e52",
+      "sha256": "66c6b52374ddcf6db5ab077bc2de92f1e02137511ea5baf7c5e7782d36fdeb8d",
       "source": "overlay"
     },
     {
@@ -4330,7 +4330,7 @@
     },
     {
       "path": "modules/verb-exercise-word-details.js",
-      "sha256": "8649e5e975efbe3c434efbb5f5175c1a3a868f4a754a5e7bd85cf9db66e12d7f",
+      "sha256": "a70d2c92fd57556fabe37ee59aaabcaa0b1a2d4407226519963b39f323f2c5c5",
       "source": "overlay"
     },
     {

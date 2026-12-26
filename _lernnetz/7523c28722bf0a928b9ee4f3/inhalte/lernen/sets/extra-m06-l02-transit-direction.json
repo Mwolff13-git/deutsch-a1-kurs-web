@@ -1,0 +1,102 @@
+{
+  "id": "extra-m06-l02-transit-direction",
+  "title": "Welche Richtung?",
+  "zh": "选哪个方向？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m06-l02-transit-direction-1",
+      "type": "choice",
+      "prompt": "Welche Endstation steht auf dem Bus?",
+      "zh": "车头显示哪个终点站？",
+      "options": [
+        {
+          "text": "Park",
+          "feedback": {
+            "de": "Vom Markt in Richtung Park fährst du in die entgegengesetzte Richtung zum Rathaus.",
+            "zh": "从市场站往公园站方向乘车，会越走越远，背离市政厅站的方向。"
+          }
+        },
+        {
+          "text": "Bahnhof"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Richtung?",
+      "titleZh": "选哪个方向？",
+      "sourceId": "m06-l02",
+      "skill": "read",
+      "passage": "Haltestellen der Beispielstrecke\nPark → Markt → Rathaus → Bahnhof\nStart: Markt\nZiel: Rathaus",
+      "feedback": {
+        "de": "Nimm den Bus Richtung Bahnhof. Steig schon am Rathaus aus.",
+        "zh": "坐往火车站方向的车，到市政厅就下车。"
+      }
+    },
+    {
+      "id": "extra-m06-l02-transit-direction-2",
+      "type": "choice",
+      "prompt": "Welche Endstation steht auf dem Bus?",
+      "zh": "车头显示哪个终点站？",
+      "options": [
+        {
+          "text": "Park"
+        },
+        {
+          "text": "Bahnhof",
+          "feedback": {
+            "de": "Richtung Bahnhof liegt vom Rathaus aus nicht der Markt als nächster Halt.",
+            "zh": "从市政厅站往火车站方向乘车，下一站不是市场站。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Richtung?",
+      "titleZh": "选哪个方向？",
+      "sourceId": "m06-l02",
+      "skill": "read",
+      "passage": "Haltestellen der Beispielstrecke\nPark → Markt → Rathaus → Bahnhof\nStart: Rathaus\nZiel: Markt",
+      "feedback": {
+        "de": "Richtung Park kommt als Nächstes der Markt.",
+        "zh": "往公园方向坐，下一站就是市场。"
+      }
+    },
+    {
+      "id": "extra-m06-l02-transit-direction-3",
+      "type": "choice",
+      "prompt": "Welche Endstation steht auf dem Bus?",
+      "zh": "车头显示哪个终点站？",
+      "options": [
+        {
+          "text": "Bahnhof",
+          "feedback": {
+            "de": "Richtung Bahnhof lässt den Park hinter dir; vom Markt aus liegt der Park in der anderen Richtung.",
+            "zh": "从市场站往火车站方向乘车会远离公园站，因为公园站在相反的方向。"
+          }
+        },
+        {
+          "text": "Park"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Richtung?",
+      "titleZh": "选哪个方向？",
+      "sourceId": "m06-l02",
+      "skill": "read",
+      "passage": "Haltestellen der Beispielstrecke\nPark → Markt → Rathaus → Bahnhof\nStart: Markt\nZiel: Park",
+      "feedback": {
+        "de": "Diesmal ist dein Ziel auch die Endstation.",
+        "zh": "这次你的目的地也是终点站。"
+      }
+    }
+  ]
+}

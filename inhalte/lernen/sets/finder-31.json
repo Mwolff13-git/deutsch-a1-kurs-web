@@ -58,8 +58,8 @@
           "text": "Um 10:00 Uhr.",
           "zh": "在10点。",
           "feedback": {
-            "de": "Um zehn Uhr hat das Café schon den nächsten Termin.",
-            "zh": "10点已经安排了下一场面谈。"
+            "de": "Um zehn Uhr beginnt bereits der nächste Termin.",
+            "zh": "十点是下一个预约。"
           }
         },
         {

@@ -8,6 +8,7 @@ import {fullNetworkData} from '../modules/study/network-v2-full-data.js';
 import {extraTransferSteps} from '../modules/study/skill-extra-transfers.js';
 import {courseModuleTitle} from '../modules/study/course-module-titles.js';
 import {restoreBeforeContentP2} from './verb-content-p2-history.mjs';
+import {restoreBeforeContentP3} from './verb-content-p3-history.mjs';
 const json=path=>JSON.parse(read(new URL(path,import.meta.url)));
 const docs=Object.fromEntries(['overview','catalog','relations'].map(k=>[k,json('../inhalte/lernen/network-v4/'+k+'.json')]));
 const opts={...docs,full:true,fullData:fullNetworkData};
@@ -27,8 +28,9 @@ test('159 exact titles replace only the reviewed Chinese exercise labels, never 
    }
    const match=index.search(id,{limit:5}).find(n=>n.id===id||n.searchEntrances?.some(e=>e.node.id===id));assert.ok(match,id);
  }
+ const p3Titles=new Map(json('./lernnetz-content-p3-title-contract.json').map(([id,,wanted])=>[id,wanted]));
  for(const [id,title] of Object.entries(fullNetworkData.titleByAccess)){
-   if(id!==reviewed.food)assert.deepEqual(index.get(id).title,title,id);
+   if(id!==reviewed.food)assert.deepEqual(index.get(id).title,p3Titles.get(id)??title,id);
  }
  for(const status of ['active','paused']){
    const blocked=createV4Index({...opts,context:{status}});
@@ -59,7 +61,7 @@ test('the actual callback, cafe title and food question express exactly what the
 });
 test('four changed embedded verb inputs reproduce the exact original P1 payload after reversing only the 62 approved Chinese leaves',()=>{
  for(const [scope,p] of Object.entries({levels:'verb-levels-v1.json',extra:'verb-vertiefung-v1.json',practice:'v16-practice.json',batch2:'v17-source/batch-2.txt'}))
-  assert.ok(restoreBeforeContentP2(read(new URL('../verben/data/'+p,import.meta.url),'utf8'),scope));
+  assert.ok(restoreBeforeContentP2(restoreBeforeContentP3(read(new URL('../verben/data/'+p,import.meta.url),'utf8'),scope),scope));
 });
 
 test('the exact semantic meeting row keeps its German caption and old search alias while showing the reviewed Chinese wording',()=>{

@@ -194,7 +194,7 @@
       "id": "ort-sign",
       "type": "choice",
       "prompt": "Du stehst im ersten Stock. Wo ist das WC?",
-      "zh": "卫生间在哪里？",
+      "zh": "你在底层往上一层（德国所说的第一层楼）。卫生间在哪里？",
       "options": [
         {
           "text": "Oben, rechts neben der Treppe.",

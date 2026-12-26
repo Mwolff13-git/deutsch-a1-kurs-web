@@ -196,10 +196,10 @@
       "titleZh": "找信箱",
       "sourceId": "alltag-h05",
       "skill": "write",
-      "passage": "Der Briefkasten hängt links von der Haustür. Er ist also ___ der Haustür.",
+      "passage": "Der Briefkasten hängt an der Wand direkt links vom Türrahmen. Er ist also ___ der Haustür.",
       "feedback": {
-        "de": "Links von der Tür bedeutet hier neben der Tür.",
-        "zh": "门左边在这里就是门旁边，所以用 neben。"
+        "de": "Der Briefkasten hängt direkt links vom Türrahmen, also neben der Haustür.",
+        "zh": "信箱紧靠门框左侧，所以说它在大门旁边，用 neben。"
       }
     },
     {

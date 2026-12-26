@@ -1,0 +1,129 @@
+{
+  "id": "themenwortschatz-m04",
+  "title": "Essen und Trinken",
+  "zh": "饮食与点餐",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-dd605bc92ff03ffe4512",
+      "type": "card",
+      "prompt": "der Hunger",
+      "zh": "饥饿",
+      "words": [
+        {
+          "text": "der Hunger",
+          "zh": "饥饿",
+          "ipa": "dɛɾ ˈhʊŋɜ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/997525977f459cd9af0b17c809a7ddacd9196084e2ac0cdf23e497323be28fdd.wav",
+        "slow": "medien/lernen/1faa248c5bb8f89ae544db56e66a276ca8716655b4eb1bc91bb75572a68f36e2.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-dd605bc92ff03ffe4512",
+      "passage": "Nach der Arbeit habe ich Hunger."
+    },
+    {
+      "id": "orig-4db19cf78f8b2bc2b98e",
+      "type": "card",
+      "prompt": "der Durst",
+      "zh": "口渴",
+      "words": [
+        {
+          "text": "der Durst",
+          "zh": "口渴",
+          "ipa": "dɛɾ ˈdʊʁst"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/961976af292b0904c9fbe931ef268ca465747ae7dcd6d3fc261ff62354e2208a.wav",
+        "slow": "medien/lernen/9b12accfb797e02a332808e3db977ac9a0450fe257c3fbdbfb39547bf2a92b98.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-4db19cf78f8b2bc2b98e",
+      "passage": "Ich habe Durst und trinke Wasser."
+    },
+    {
+      "id": "orig-56e9f8bf88ab5f96b319",
+      "type": "card",
+      "prompt": "das Salz",
+      "zh": "盐",
+      "words": [
+        {
+          "text": "das Salz",
+          "zh": "盐",
+          "ipa": "das ˈzalts"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/2691c932af65b7f9f5869e30f2d0bd8c08ec59c19db0052ce0a98d7eae72f45b.wav",
+        "slow": "medien/lernen/c9dc11f8bbbb83da83d1fc9024b9e19d32ea5f49e27ca24a055169a83f5d7285.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-56e9f8bf88ab5f96b319",
+      "passage": "Kann ich bitte das Salz haben?"
+    },
+    {
+      "id": "orig-7c96e90982b370e393e8",
+      "type": "card",
+      "prompt": "der Löffel",
+      "zh": "勺子",
+      "words": [
+        {
+          "text": "der Löffel",
+          "zh": "勺子",
+          "ipa": "dɛɾ ˈlœfəl"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/1ca69989208da15d8caf7f0f31aba7c43c71323137f0ba7009e19b7aaabbe89e.wav",
+        "slow": "medien/lernen/cab6439155537bec9962e09d7e060ba10a77294e6bc077b92a23a29266159b71.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-7c96e90982b370e393e8",
+      "passage": "Ich brauche einen Löffel für die Suppe."
+    },
+    {
+      "id": "orig-025f5f9d4e73a3797188",
+      "type": "card",
+      "prompt": "die Zitrone",
+      "zh": "柠檬",
+      "words": [
+        {
+          "text": "die Zitrone",
+          "zh": "柠檬",
+          "ipa": "diː t͡siˈtʁoːnə"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/42d45f7e40a4c321e04d928fa909ffb226bd0ba5fb6acaea3a6e14a85e29e0a9.wav",
+        "slow": "medien/lernen/1458b62dacf414f36553f035a5b653cc0787e195a57272916040526fba2d45c1.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-025f5f9d4e73a3797188",
+      "passage": "Möchten Sie Tee mit Zitrone?"
+    },
+    {
+      "id": "orig-4f2eb5d15af7e2219d59",
+      "type": "card",
+      "prompt": "die Rechnung",
+      "zh": "账单",
+      "words": [
+        {
+          "text": "die Rechnung",
+          "zh": "账单",
+          "ipa": "diː ˈrɛçnʊŋ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/31d1df608f8287ac31275e1d88911e489ee429f95243db0aefc9fb5399663b1f.wav",
+        "slow": "medien/lernen/8234fef9d5f9490ae806e6db4f9bf7cb04b1580b7e7018070259b921a68e0de0.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-4f2eb5d15af7e2219d59",
+      "passage": "Die Rechnung bitte!"
+    }
+  ]
+}

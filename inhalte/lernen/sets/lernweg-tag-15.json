@@ -108,11 +108,11 @@
           }
         },
         {
-          "text": "Am ersten Juni um 17 Uhr.",
-          "zh": "6 月 1 日 17 点。",
+          "text": "Am ersten Juni um 16 Uhr.",
+          "zh": "6 月 1 日 16 点。",
           "feedback": {
-            "de": "Einzug und Besichtigung sind zwei unterschiedliche Termine.",
-            "zh": "入住和看房是两个不同的日期。"
+            "de": "Für die Besichtigung vereinbaren beide 17 Uhr, nicht 16 Uhr. Der 1. Juni wird als frühester Einzugstermin genannt.",
+            "zh": "双方约好十七点看房，不是十六点。六月一日是最早可以入住的日期。"
           }
         }
       ],

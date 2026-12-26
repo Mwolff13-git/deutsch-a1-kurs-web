@@ -27,18 +27,29 @@ const families=new Map(groups.groups.flatMap(g=>{
 }));
 test('G01 reviewed name reused for identical task with a generic alternate Chinese title',()=>{
  const example='a1-m03-l04/m03-l04-read';
+ const p2=JSON.parse(readFileSync(new URL('./lernnetz-content-p2-title-contract.json',import.meta.url)));
+ const reviewed=new Map(p2.rows.map(([,id,[de],zh])=>[id,[de,zh]]));
  const prior=pilot.labels.get(example);
- assert.equal(prior.title[1],'理解小组下雨时的计划');
- let affected=0;
+ assert.deepEqual(reviewed.get(example),['Es regnet am Samstag. Was macht die Gruppe?','周六下雨，小组怎么办？']);
+ assert.equal(prior.title[1],reviewed.get(example)[1]);
+ let affected=0,updated=0;
  for(const [id,rows] of expanded.locations){
    const old=pilot.labels.get(id),canonical=index.get(id);
-   if(old?.title[1]&&canonical?.title[1]==='学习内容')for(const row of rows){
+   const exact=reviewed.get(id);
+   if(old?.title[1]&&(canonical?.title[1]==='学习内容'||exact))for(const row of rows){
      if(row.kind==='entry'&&row.pilotKey.startsWith('themes:')&&row.href===old.href&&row.progressId===old.progressId&&row.pilotKey!==old.pilotKey){
-       assert.deepEqual(row.title,old.title,id);affected++;
+       if(exact){
+         assert.deepEqual(canonical.title,exact,id);
+         assert.deepEqual(row.title,exact,id);
+         assert.ok(old.title[1]===exact[1]||old.title[1].startsWith(exact[1]+' · '),id);
+         updated++;
+       }else assert.deepEqual(row.title,old.title,id);
+       affected++;
      }
    }
  }
  assert.ok(affected>=25,'Expected at least the 25 audited alternate access points, got '+affected);
+ assert.equal(updated,26,'All 26 P2-confirmed alternate access points retain the exact reviewed title');
  assert.ok(expanded.locations.get(example).every(r=>r.title[1]!=='学习内容'));
 });
 test('G02 plain and transliterated German accents share one search model',()=>{

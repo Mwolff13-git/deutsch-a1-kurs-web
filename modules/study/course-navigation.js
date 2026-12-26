@@ -19,6 +19,8 @@ const icons = {
   zahlen: 'M8 3 5 21m7-18L9 21M3 9h18M2 15h18',
   hoeren: 'M3 13v-1a9 9 0 0 1 18 0v1m-18 0h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z',
   satzbau: 'M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v5H3zm11 0h7v5h-7z',
+  lesen: 'M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5',
+  schreiben: 'm4 16-1 5 5-1L21 7l-4-4zM14 6l4 4',
   pruefungen: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',
   weiter: 'm9 6 6 6-6 6',
 };

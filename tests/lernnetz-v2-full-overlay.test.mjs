@@ -27,8 +27,9 @@ test('full opt-in metadata only augments permitted canonical original nodes and 
  assert.equal(data.grammarNodes.length,3);
  for(const row of data.grammarNodes){assert.equal(old.get(row.id),null);assert.equal(full.get(row.id).href,'./verben/?grammatik='+row.id.slice(8));}
  assert.equal(Object.keys(data.titleByAccess).length,518);assert.equal(Object.keys(data.themeByAccess).length,137);
+ const p3Titles=new Map(JSON.parse(readFileSync(new URL('./lernnetz-content-p3-title-contract.json',import.meta.url))).map(([id,,wanted])=>[id,wanted]));
  for(const [id,t] of Object.entries(data.titleByAccess)){
-   const reviewed=id==='a1-m04-l03/m04-l03-lh1'?['Welches Gericht ist laut Ansage ohne Fleisch?','听广播：哪道菜不含肉？']:t;
+   const reviewed=p3Titles.get(id)??(id==='a1-m04-l03/m04-l03-lh1'?['Welches Gericht ist laut Ansage ohne Fleisch?','听广播：哪道菜不含肉？']:t);
    assert.deepEqual(full.get(id).title,reviewed,id);
    assert.ok(full.search(id,{limit:5}).some(n=>n.id===id||n.searchEntrances?.some(x=>x.node.id===id)),id);
  }
