@@ -563,7 +563,7 @@
         {
           "text": "Schlafzimmer",
           "zh": "卧室",
-          "ipa": "ˈʃlaftsɪmɜ",
+          "ipa": "ˈʃlaːfˌt͡sɪmɐ",
           "start": 4
         }
       ],
@@ -571,7 +571,7 @@
         "normal": "medien/lernen/bc7cf5387c607b39fcf69db3957a3e41e9a9777c18494a5a4a39c447afb6d9ce.wav",
         "slow": "medien/lernen/067850fe49deddb5a45d36edebc0c3eaa1a7402ca7f5fe063e34222f7d4498c5.wav"
       },
-      "ipa": "das ˈʃlaftsɪmɜ",
+      "ipa": "das ˈʃlaːfˌt͡sɪmɐ",
       "sourceType": "lernweg-karte",
       "help": "Mein Schlafzimmer ist klein.",
       "helpZh": "我的卧室很小。"

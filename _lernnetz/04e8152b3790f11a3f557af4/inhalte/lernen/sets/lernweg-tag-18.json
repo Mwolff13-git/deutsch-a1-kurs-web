@@ -1,0 +1,838 @@
+{
+  "id": "lernweg-tag-18",
+  "title": "Tag 18 · Deutschkurs und Anmeldung",
+  "zh": "语言课、任务指令和报名",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d18-m09-l03-listen-frage",
+      "type": "card",
+      "prompt": "Welche Antwort passt?",
+      "zh": "哪个回答合适？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个；哪些",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Antwort",
+          "zh": "答案；回答",
+          "ipa": "ˈantvɔɾt",
+          "start": 7
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 15
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/274717d64ad65221a62bfb867ea86ed8350d121a624b1640101414bd4b0ecb52.wav",
+        "slow": "medien/lernen/b6ad0bdc86f581c60c5aebbbf656ff40f49b071ff22992d8889ad6811d2c8e0b.wav"
+      },
+      "ipa": "ˈvɛlçə ˈantvɔɾt ˈpast",
+      "sourceType": "lernweg-karte",
+      "help": "Wähle die passende Aussage.",
+      "helpZh": "选出合适的说法。"
+    },
+    {
+      "id": "d18-m09-l03-listen-wort1",
+      "type": "card",
+      "prompt": "wiederholen",
+      "zh": "重复",
+      "words": [
+        {
+          "text": "wiederholen",
+          "zh": "重复",
+          "ipa": "viːdɜhˈoːlən",
+          "audio": {
+            "normal": "medien/lernen/b34fd4d750418668079ba408e0431096b7ba83f2f2b4084f468cd3a467ffce01.wav",
+            "slow": "medien/lernen/738b46814a579b3981d6343f6bad4db9102c6d484d9d0a805ebdaee4cf298b1d.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/b34fd4d750418668079ba408e0431096b7ba83f2f2b4084f468cd3a467ffce01.wav",
+        "slow": "medien/lernen/738b46814a579b3981d6343f6bad4db9102c6d484d9d0a805ebdaee4cf298b1d.wav"
+      },
+      "ipa": "viːdɜhˈoːlən",
+      "sourceType": "lernweg-karte",
+      "help": "Bitte wiederholen Sie das Wort.",
+      "helpZh": "请把这个词再说一遍。"
+    },
+    {
+      "id": "d18-m09-l03-listen-quiz",
+      "type": "listen",
+      "prompt": "Welche Seite brauchen alle jetzt?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一页（修饰 Seite）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Seite",
+          "zh": "页；页面",
+          "start": 7
+        },
+        {
+          "text": "brauchen",
+          "zh": "需要",
+          "ipa": "ˈbʁaʊ̯xn̩",
+          "audio": {
+            "normal": "medien/lernen/96aa939b82c15e0ec330a07fffefc8b3698884a09478079dec4e11e577477a34.wav"
+          },
+          "start": 13
+        },
+        {
+          "text": "alle",
+          "zh": "所有人；大家",
+          "start": 22
+        },
+        {
+          "text": "jetzt",
+          "zh": "现在",
+          "ipa": "jɛt͡st",
+          "audio": {
+            "normal": "medien/lernen/54bbee3c346b8ceb9bbe17a0a10ac3e3e42ad70d5e1dd83e3d556a3a966afb98.wav"
+          },
+          "start": 27
+        }
+      ],
+      "options": [
+        {
+          "text": "Seite 60.",
+          "zh": "第 60 页。",
+          "feedback": {
+            "de": "Die Seite für die Hausaufgabe ist nicht die Seite, die jetzt geöffnet wird.",
+            "zh": "家庭作业的页码不同于现在要打开的页码。"
+          }
+        },
+        {
+          "text": "Seite 16.",
+          "zh": "第 16 页。"
+        },
+        {
+          "text": "Seite 6.",
+          "zh": "第 6 页。",
+          "feedback": {
+            "de": "Achte auf den Unterschied zwischen „sechs“ und „sechzehn“.",
+            "zh": "注意“sechs（六）”和“sechzehn（十六）”的区别。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/f30bddca3a7befdca9b5f627cd42028fa8cde755f59cb92e8171944ca7dde062.wav",
+        "slow": "medien/lernen/f7e41ab26aaba6a893d4e3b89b1efb17544453e653d30b96f39ded076ba9cc6d.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Jetzt öffnen alle Seite 16. Seite 60 ist für die Hausaufgaben.",
+        "zh": "现在大家翻到第 16 页；第 60 页是作业。"
+      },
+      "transcript": "Bitte öffnen Sie das Buch auf Seite sechzehn. Entschuldigung, können Sie das bitte wiederholen? Ja, Seite sechzehn. Die Hausaufgabe ist auf Seite sechzig."
+    },
+    {
+      "id": "d18-m09-l03-read-wort1",
+      "type": "card",
+      "prompt": "das Heft",
+      "zh": "练习本",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Heft",
+          "zh": "练习本",
+          "ipa": "ˈhɛft",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/e72d5e3fb819c66c5c6500f9ba781b085689c5cb551206108cdf2a38629356c1.wav",
+        "slow": "medien/lernen/d0a8f402a821d811025216017e781da92861691e2a6e0f64202259f9a87c371b.wav"
+      },
+      "ipa": "das ˈhɛft",
+      "sourceType": "lernweg-karte",
+      "help": "Ich schreibe ins Heft.",
+      "helpZh": "我在练习本上写字。"
+    },
+    {
+      "id": "d18-m09-l03-read-wort2",
+      "type": "card",
+      "prompt": "die Tafel",
+      "zh": "黑板；白板",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Tafel",
+          "zh": "黑板；白板",
+          "ipa": "ˈtaːfl̩",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/60cec98efe90e7333a8573297bb1aa40c7872c85a1451795fce2e72bb6e1aab3.wav",
+        "slow": "medien/lernen/c2c7c6f1342ef9fcddf40066d24e672d0608c95b3af00100975c1b9038a9df4e.wav"
+      },
+      "ipa": "diː ˈtaːfl̩",
+      "sourceType": "lernweg-karte",
+      "help": "Die Wörter stehen an der Tafel.",
+      "helpZh": "这些词写在黑板上。"
+    },
+    {
+      "id": "d18-m09-l03-read-quiz",
+      "type": "choice",
+      "prompt": "Was sollen die Teilnehmer mitbringen?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "sollen",
+          "zh": "应该",
+          "ipa": "ˈzɔlən",
+          "start": 4
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰复数 Teilnehmer",
+          "ipa": "diː",
+          "start": 11
+        },
+        {
+          "text": "Teilnehmer",
+          "zh": "参加者（复数）",
+          "start": 15
+        },
+        {
+          "text": "mitbringen",
+          "zh": "带来；随身带来",
+          "ipa": "ˈmɪtˌbʁɪŋən",
+          "audio": {
+            "normal": "medien/lernen/e3bacd5f0c78455db876b03f636f5c0fcee37c3fc92d0d9480687d565acb43bd.wav"
+          },
+          "start": 26
+        }
+      ],
+      "options": [
+        {
+          "text": "Das Kursbuch.",
+          "zh": "课本。",
+          "feedback": {
+            "de": "Die Bücher liegen bereits im Raum und müssen daher nicht mitgebracht werden.",
+            "zh": "书已经放在教室里，所以不用带来。"
+          }
+        },
+        {
+          "text": "Eine Tafel.",
+          "zh": "一块黑板。",
+          "feedback": {
+            "de": "Eine Tafel sollen die Teilnehmer laut Nachricht nicht mitbringen.",
+            "zh": "通知没有要求学员带黑板。"
+          }
+        },
+        {
+          "text": "Ein Heft.",
+          "zh": "一个练习本。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Am Donnerstag treffen wir uns in Raum 2. Bringen Sie Ihr Heft mit. Die Bücher liegen schon im Raum. Ihre Kursleiterin Pia",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Bringen Sie Ihr Heft mit“ bedeutet, dass die Teilnehmenden ein Heft dabeihaben sollen.",
+        "zh": "「请带上您的练习本」表示学员来时要带练习本。"
+      }
+    },
+    {
+      "id": "d18-m09-l03-review-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d18-m09-l03-review-wort1",
+      "type": "card",
+      "prompt": "der Kurs",
+      "zh": "课程",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Kurs",
+          "zh": "课程",
+          "ipa": "kʊʁs",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/6574b8255a1342ddad0bf2b8709e593f73bf8de17eb8d7d9ca7931b9c360689c.wav",
+        "slow": "medien/lernen/77ab30b15eb420f15e23946c8cd29ec073f249b4ffe0813987bd20e6240b1ea4.wav"
+      },
+      "ipa": "dɛɾ kʊʁs",
+      "sourceType": "lernweg-karte",
+      "help": "Mein Kurs ist am Abend.",
+      "helpZh": "我的课在晚上。"
+    },
+    {
+      "id": "d18-m09-l03-review-quiz",
+      "type": "choice",
+      "prompt": "Was können Sie sagen?",
+      "zh": "注意问题问的事物或行为。",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "können",
+          "zh": "可以",
+          "ipa": "ˈkœnən",
+          "start": 4
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "sagen",
+          "zh": "说",
+          "ipa": "ˈzaːɡn̩",
+          "start": 15
+        }
+      ],
+      "options": [
+        {
+          "text": "Können Sie bitte langsamer sprechen?",
+          "zh": "您能说慢一点儿吗？"
+        },
+        {
+          "text": "Welches Heft gehört Ihnen?",
+          "zh": "哪个练习本是您的？",
+          "feedback": {
+            "de": "Diese Frage klärt, wem ein Heft gehört; sie hilft nicht, wenn der Lehrer zu schnell spricht.",
+            "zh": "这句话询问练习本是谁的，不能解决老师说得太快的问题。"
+          }
+        },
+        {
+          "text": "Wann ist die Pause?",
+          "zh": "什么时候休息？",
+          "feedback": {
+            "de": "Mit dieser Frage erkundigst du dich nach der Pause, nicht nach langsamerem Sprechen.",
+            "zh": "这句话是在问休息时间，并不是请老师说慢些。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Der Lehrer spricht zu schnell.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Mit dieser Frage bittest du jemanden höflich, langsamer zu sprechen.",
+        "zh": "这个问句是礼貌地请对方说慢一点。"
+      }
+    },
+    {
+      "id": "d18-m09-l04-listen-frage",
+      "type": "card",
+      "prompt": "Wohin?",
+      "zh": "去哪里？",
+      "words": [
+        {
+          "text": "Wohin",
+          "zh": "去哪里",
+          "ipa": "voˈhɪn",
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/e3189d7a68ea4431b14ac1c578c6356de057d54e3af2aec4b27bf280bd86fffc.wav",
+        "slow": "medien/lernen/5521d276cdc34123611a2fc1961ac7aa33fbfad9b7fcec0112ae1fa3dd4ee112.wav"
+      },
+      "ipa": "voˈhɪn",
+      "sourceType": "lernweg-karte",
+      "help": "Suche das Ziel, nicht den aktuellen Ort.",
+      "helpZh": "找出要去的地方，而不是现在所在的地方。"
+    },
+    {
+      "id": "d18-m09-l04-listen-wort1",
+      "type": "card",
+      "prompt": "die Anmeldung",
+      "zh": "报名；登记",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Anmeldung",
+          "zh": "报名；登记；登记处；报名",
+          "ipa": "ˈanmˌɛldʊŋ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/eb4cad5f0f45224ebb22367d6e56189304a9a11de4b9c12b80712a67fa2981e0.wav",
+        "slow": "medien/lernen/06ebdbcb260017252a23274fea40da744f53b7ee7a5fa214d0ba3ae355168e6b.wav"
+      },
+      "ipa": "diː ˈanmˌɛldʊŋ",
+      "sourceType": "lernweg-karte",
+      "help": "Die Anmeldung ist heute.",
+      "helpZh": "今天报名。"
+    },
+    {
+      "id": "d18-m09-l04-listen-quiz",
+      "type": "listen",
+      "prompt": "Wohin gehen Sie zur Anmeldung?",
+      "zh": "注意目的地，不是现在的位置。",
+      "words": [
+        {
+          "text": "Wohin",
+          "zh": "去哪里",
+          "start": 0
+        },
+        {
+          "text": "gehen",
+          "zh": "去",
+          "ipa": "ˈɡeːən",
+          "audio": {
+            "normal": "medien/lernen/fcffdfe77505ea1b75ca5ec985122a926c0a19ae8c483c2234f5f664ca4219f3.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "zur",
+          "zh": "前往（zu der 的缩合）",
+          "ipa": "t͡suːɐ̯",
+          "start": 16
+        },
+        {
+          "text": "Anmeldung",
+          "zh": "报名；登记",
+          "ipa": "ˈanmɛldʊŋ",
+          "start": 20
+        }
+      ],
+      "options": [
+        {
+          "text": "In Raum 1.",
+          "zh": "去 1 号房间。",
+          "feedback": {
+            "de": "Raum 1 wird in der Ansage nicht als Anmeldeort genannt.",
+            "zh": "广播没有把1号房说成报名地点。"
+          }
+        },
+        {
+          "text": "In Raum 7.",
+          "zh": "去 7 号房间。",
+          "feedback": {
+            "de": "In Raum 7 findet später der Unterricht statt, nicht die heutige Anmeldung.",
+            "zh": "7号房是稍后上课的地点，不是今天报名的地点。"
+          }
+        },
+        {
+          "text": "In Raum 3.",
+          "zh": "去 3 号房间。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/044549f0529c090b426bbbe8f05d8289ca94ce4d3c76dd02413a5f1690082385.wav",
+        "slow": "medien/lernen/6ad6706ec0237c47e7e2dc4d70ac3c88a2d5a7d29a717d486a6c4b8b8706edcb.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意目的地，不是现在的位置。",
+      "feedback": {
+        "de": "Die Anmeldung ist in Raum drei. In Raum sieben beginnt später der Kurs.",
+        "zh": "报名在三号房间，稍后在七号房间开始上课。"
+      },
+      "transcript": "Willkommen in der Sprachschule Nord. Die Anmeldung für den Abendkurs ist heute in Raum drei. Der Unterricht ist später in Raum sieben."
+    },
+    {
+      "id": "d18-m09-l04-read-wort1",
+      "type": "card",
+      "prompt": "sich anmelden",
+      "zh": "报名",
+      "words": [
+        {
+          "text": "sich",
+          "zh": "自己（反身代词）",
+          "ipa": "zɪç",
+          "audio": {
+            "normal": "medien/lernen/88187c51550236df562a98516d38ee541ab6a42a4b0f215d87d27ab764f3055c.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "anmelden",
+          "zh": "报名；登记",
+          "ipa": "ˈanmˌɛldən",
+          "start": 5
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/f2c5ff630bdf4fbf08c9bc582e927d2b8c12aba421fafc48ca55b57790ad8df7.wav",
+        "slow": "medien/lernen/52e2f4b04e41664722656f6f40aa16f9e6db39703985a2041802a07752db6497.wav"
+      },
+      "ipa": "zɪç ˈanmˌɛldən",
+      "sourceType": "lernweg-karte",
+      "help": "Ich melde mich zum Kurs an.",
+      "helpZh": "我报名参加这门课。"
+    },
+    {
+      "id": "d18-m09-l04-read-wort2",
+      "type": "card",
+      "prompt": "die Kursnummer",
+      "zh": "课程编号",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Kursnummer",
+          "zh": "课程编号",
+          "ipa": "ˈkʊɐsnʊmɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/26e83ad7ef2a3095a1ffb675090482ad52ef9b68133152b66c69cf818cd8e9e4.wav",
+        "slow": "medien/lernen/f10415dcc064c6f1c31bbec4a81dc98f3293bf18f3f946345c420041121e529f.wav"
+      },
+      "ipa": "diː ˈkʊɐsnʊmɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Die Kursnummer ist D12.",
+      "helpZh": "课程编号是 D12。"
+    },
+    {
+      "id": "d18-m09-l04-read-quiz",
+      "type": "choice",
+      "prompt": "Sie haben nur abends Zeit. Welcher Kurs passt?",
+      "zh": "选出符合原话的陈述。",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "haben",
+          "zh": "有",
+          "audio": {
+            "normal": "medien/lernen/635a2d669536603ee3da79504d10efd9fcd7ea27366958ae2f3d854d99d3b211.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "nur",
+          "zh": "只",
+          "ipa": "nuːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/bb5e24b8a073175a40c07c2c2a09cde079434092a38500b87df4821fd90c5d42.wav"
+          },
+          "start": 10
+        },
+        {
+          "text": "abends",
+          "zh": "晚上；在晚上",
+          "ipa": "ˈaːbənts",
+          "start": 14
+        },
+        {
+          "text": "Zeit",
+          "zh": "时间；这里指空闲时间",
+          "ipa": "t͡saɪ̯t",
+          "audio": {
+            "normal": "medien/lernen/b9bf77dca6c42ca4a869a6d24fba0e27165f2698525182b824f6272aa6b6a256.wav"
+          },
+          "start": 21
+        },
+        {
+          "text": "Welcher",
+          "zh": "哪一门（修饰 Kurs，阳性主格）",
+          "start": 27
+        },
+        {
+          "text": "Kurs",
+          "zh": "课程",
+          "ipa": "kʊʁs",
+          "audio": {
+            "normal": "medien/lernen/48a158fc03029708ba72f4c8300977b17b6bb20e4d369a8c08040051cb4dad2f.wav"
+          },
+          "start": 35
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 40
+        }
+      ],
+      "options": [
+        {
+          "text": "D11 für 48 Euro.",
+          "zh": "48 欧元的 D11 课程。",
+          "feedback": {
+            "de": "D11 kostet 48 Euro, findet aber vormittags statt und passt deshalb nicht.",
+            "zh": "D11的学费是48欧元，但上课时间是上午，因此不适合。"
+          }
+        },
+        {
+          "text": "D12 für 48 Euro.",
+          "zh": "48 欧元的 D12 课程。",
+          "feedback": {
+            "de": "D12 ist der passende Abendkurs, kostet aber laut Anzeige 60 Euro, nicht 48 Euro.",
+            "zh": "D12是合适的晚间班，但广告写的价格是60欧元，不是48欧元。"
+          }
+        },
+        {
+          "text": "D12 für 60 Euro.",
+          "zh": "60 欧元的 D12 课程。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Deutsch A1 • D11: Mo und Mi, 9–11 Uhr, 48 Euro • D12: Di und Do, 18–20 Uhr, 60 Euro • Anmeldung im Büro.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Der Kurs D12 kostet 60 Euro und findet abends von 18 bis 20 Uhr statt.",
+        "zh": "D12 课程收费六十欧元，上课时间是晚上十八点到二十点。"
+      }
+    },
+    {
+      "id": "d18-m09-l04-review-frage",
+      "type": "card",
+      "prompt": "Welches Wort passt?",
+      "zh": "哪个词合适？",
+      "words": [
+        {
+          "text": "Welches",
+          "zh": "哪一个",
+          "ipa": "ˈvɛlçəs",
+          "start": 0
+        },
+        {
+          "text": "Wort",
+          "zh": "单词",
+          "ipa": "ˈvɔɾt",
+          "audio": {
+            "normal": "medien/lernen/11d5c3b06bececb2437352a9ee679a7ab1a13174fb97c3987550b6ec826cc923.wav"
+          },
+          "start": 8
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 13
+        }
+      ],
+      "ipa": "ˈvɛlçəs vɔʁt past",
+      "sourceType": "lernweg-karte",
+      "help": "Wähle das passende Wort.",
+      "helpZh": "选出合适的词。"
+    },
+    {
+      "id": "d18-m09-l04-review-wort1",
+      "type": "card",
+      "prompt": "kostenlos",
+      "zh": "免费的",
+      "words": [
+        {
+          "text": "kostenlos",
+          "zh": "免费的",
+          "ipa": "ˈkɔstənlˌoːs",
+          "audio": {
+            "normal": "medien/lernen/3a5f74a5c949d2b0bf5903e224281db0af0cdb3da8a3686c9312f0bef4668cb3.wav",
+            "slow": "medien/lernen/e75492d544fd7d81beb25451f13946382439edbf7725caf1bef7cc853cc84073.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/3a5f74a5c949d2b0bf5903e224281db0af0cdb3da8a3686c9312f0bef4668cb3.wav",
+        "slow": "medien/lernen/e75492d544fd7d81beb25451f13946382439edbf7725caf1bef7cc853cc84073.wav"
+      },
+      "ipa": "ˈkɔstənlˌoːs",
+      "sourceType": "lernweg-karte",
+      "help": "Das erste Treffen ist kostenlos.",
+      "helpZh": "第一次会面不收费。"
+    },
+    {
+      "id": "d18-m09-l04-review-quiz",
+      "type": "choice",
+      "prompt": "Welches Wort passt?",
+      "zh": "哪个词合适？",
+      "words": [
+        {
+          "text": "Welches",
+          "zh": "哪个（修饰 Wort，中性主格）",
+          "ipa": "ˈvɛlçəs",
+          "start": 0
+        },
+        {
+          "text": "Wort",
+          "zh": "词语",
+          "ipa": "vɔʁt",
+          "audio": {
+            "normal": "medien/lernen/11d5c3b06bececb2437352a9ee679a7ab1a13174fb97c3987550b6ec826cc923.wav"
+          },
+          "start": 8
+        },
+        {
+          "text": "passt",
+          "zh": "合适；符合题意",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 13
+        }
+      ],
+      "options": [
+        {
+          "text": "Spät.",
+          "zh": "晚。",
+          "feedback": {
+            "de": "„Spät“ bezeichnet eine Zeit; es sagt nichts darüber aus, ob etwas bezahlt werden muss.",
+            "zh": "“spät”表示时间晚，与是否要付钱没有关系。"
+          }
+        },
+        {
+          "text": "Besetzt.",
+          "zh": "已被占用。",
+          "feedback": {
+            "de": "„Besetzt“ heißt, dass ein Platz belegt ist, nicht dass etwas nichts kostet.",
+            "zh": "“besetzt”表示位置被占用，不表示免费。"
+          }
+        },
+        {
+          "text": "Kostenlos.",
+          "zh": "免费。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Ein Kurs kostet nichts.",
+      "helpZh": "选出符合句意的单词。",
+      "feedback": {
+        "de": "„Kostenlos“ bedeutet, dass du nichts bezahlen musst.",
+        "zh": "「Kostenlos」就是不用付钱。"
+      }
+    },
+    {
+      "id": "d18-web-write",
+      "type": "self",
+      "prompt": "Frage in einer kurzen Nachricht nach einem Kurs und nach dem Preis.",
+      "zh": "用简短短信询问课程和价格。",
+      "solution": "Guten Tag. Gibt es einen Kurs am Abend? Was kostet er?",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

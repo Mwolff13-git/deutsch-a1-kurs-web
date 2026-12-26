@@ -237,6 +237,10 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,task
   const guard=event=>{if(!allowed()){event.preventDefault();event.stopImmediatePropagation();}};
   panel.addEventListener('click',guard,true);panel.addEventListener('keydown',guard,true);
   const listenToWrite=e.listeningSelfCheck===true, requiresAudio=e.type==='listen'||listenToWrite;
+  if(set?.id==='lernweg-tag-08'&&e.type==='card'&&canOpenNetworkTarget(set)&&canOpenNetworkTarget(e)&&(
+    (e.id==='d08-transfer-audio-a'&&e.prompt==='Zuerst die Stunde, dann die Minuten.')||
+    (e.id==='d08-transfer-audio-b'&&e.prompt==='„Uhr“ steht nach der Stundenangabe.')
+  ))panel.append(dual('p','Formelle Uhrzeit','正式报时','hint'));
   const lead=node('p',e.prompt,'phrase study-answer');
   const ordinaryListening=e.type==='listen'&&canOpenNetworkTarget(set)&&canOpenNetworkTarget(e);
   const tips=!requiresAudio||ordinaryListening

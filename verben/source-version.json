@@ -10,7 +10,7 @@
   "inventoryCounts": {
     "files": 873,
     "audio": 792,
-    "overlays": 43
+    "overlays": 45
   },
   "files": [
     {
@@ -3995,8 +3995,8 @@
     },
     {
       "path": "data/v16-practice.json",
-      "sha256": "3c45d8e71d349554ebc4c8da85551ec1b405abef4ab4a2964007fbdcea141419",
-      "source": "upstream"
+      "sha256": "8838821b4bb5688768c35a38a4622093565799983ce190282d33fb58266dae35",
+      "source": "overlay"
     },
     {
       "path": "data/v17-audio-coverage.json",
@@ -4015,8 +4015,8 @@
     },
     {
       "path": "data/v17-source/batch-2.txt",
-      "sha256": "21d9be4cd80778b733b76da629e605e3fc71e1854c80cbf1dfbcdde3e769ec6b",
-      "source": "upstream"
+      "sha256": "4685a0aea07a207e14c4d1ebaf106bfb0f711e5c4d78edd667dcee4082bf5f9e",
+      "source": "overlay"
     },
     {
       "path": "data/v17-source/batch-3.txt",
@@ -4065,12 +4065,12 @@
     },
     {
       "path": "data/verb-levels-v1.json",
-      "sha256": "b85d463921d0ca98d1ed4287986eeae752d8b8a0a174778a1d341d3590e4a97d",
+      "sha256": "1fea30d4bb3c4acfb62e08f95148c1939312cdf766e5ca67a5491eec9ac2f7e2",
       "source": "overlay"
     },
     {
       "path": "data/verb-vertiefung-v1.json",
-      "sha256": "a266ecb3af69daa44f706eb6ba6d804a0a3857c7f141983a44a59a66a33fbda7",
+      "sha256": "1ce2b418d9266e44aac317863eff9643ae7a924a2c114b3f71eaab72c3f87e52",
       "source": "overlay"
     },
     {

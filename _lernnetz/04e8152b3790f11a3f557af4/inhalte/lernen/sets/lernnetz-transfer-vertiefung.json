@@ -1,0 +1,251 @@
+{
+  "id": "lernnetz-transfer-vertiefung",
+  "title": "A1-Transfer · Andere Situationen",
+  "zh": "A1 学以致用 · 换个情境练习",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "transfer-vorstellung-sportgruppe",
+      "type": "self",
+      "skill": "write",
+      "title": "Eine Nachbarin in der Sportgruppe vorstellen",
+      "titleZh": "在运动小组里介绍一位邻居",
+      "prompt": "Stell deine Nachbarin in einer kurzen Nachricht an die Sportgruppe vor.",
+      "zh": "给运动小组写一条简短的消息，介绍你的邻居。",
+      "passage": "Deine Nachbarin heißt Mira. Sie wohnt in Essen und kommt heute zum ersten Mal zum Training. Nenne ihren Namen, eure Beziehung und ihren Wohnort.",
+      "passageZh": "你的邻居叫 Mira，住在埃森，今天第一次来参加训练。请写出她的名字、你们的关系和她住在哪里。",
+      "solution": "Hallo zusammen, das ist meine Nachbarin Mira. Sie wohnt in Essen. Sie kommt heute zum ersten Mal zum Training.",
+      "solutionZh": "大家好，这是我的邻居 Mira。她住在埃森，今天第一次来参加训练。",
+      "criteria": [
+        {
+          "de": "Ich nenne Mira und sage, dass sie meine Nachbarin ist.",
+          "zh": "我写了她叫 Mira，是我的邻居。"
+        },
+        {
+          "de": "Ich sage, dass sie in Essen wohnt.",
+          "zh": "我写了她住在埃森。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-zeit-buecherei",
+      "type": "self",
+      "skill": "write",
+      "title": "Eine Abholfrist und eine Treffzeit weitergeben",
+      "titleZh": "转告取书截止时间和见面时间",
+      "prompt": "Schreib Ben, wann ihr euch trefft und bis wann ihr das Buch abholen könnt.",
+      "zh": "给 Ben 写一条消息，分别说明见面时间和最迟几点可以取书。",
+      "passage": "Die Bücherei schreibt: „Hol dein Buch bitte am Freitag bis 17 Uhr ab.“ Ihr wollt euch am Freitag um 16:30 Uhr vor der Bücherei treffen.",
+      "passageZh": "图书馆来信：“请在周五 17 点前取书。”你们打算周五 16:30 在图书馆门口见面。",
+      "solution": "Hallo Ben! Wir treffen uns am Freitag um 16:30 Uhr vor der Bücherei. Wir können das Buch bis 17 Uhr abholen.",
+      "solutionZh": "Ben，你好！我们周五 16:30 在图书馆门口见。最迟 17 点可以取书。",
+      "criteria": [
+        {
+          "de": "Ich nenne Freitag und die Treffzeit um 16:30 Uhr.",
+          "zh": "我写了周五 16:30 见面。"
+        },
+        {
+          "de": "Ich sage, dass wir das Buch bis 17 Uhr abholen können.",
+          "zh": "我写了最迟 17 点可以取书。"
+        },
+        {
+          "de": "Mit „um“ nenne ich eine genaue Uhrzeit, mit „bis“ die Grenze.",
+          "zh": "我用 um 表示具体时间，用 bis 表示截止时间。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-nachfrage-kopierladen",
+      "type": "self",
+      "skill": "write",
+      "title": "Im Kopierladen höflich um Hilfe bitten",
+      "titleZh": "在复印店礼貌地请求帮助",
+      "prompt": "Schreib eine kurze Nachricht an den Kopierladen. Bitte höflich um Hilfe und stell eine Frage.",
+      "zh": "给复印店写一条简短的消息，礼貌地请求帮助并提一个问题。",
+      "passage": "Du hast ein Dokument auf deinem Handy und möchtest zwei Ausdrucke. Frage, ob du das Dokument vom Handy schicken kannst.",
+      "passageZh": "你的手机里有一份文件，想打印两份。问一下能不能从手机发送文件。",
+      "solution": "Guten Tag, ich brauche bitte zwei Ausdrucke. Können Sie mir helfen? Kann ich das Dokument vom Handy schicken?",
+      "solutionZh": "您好，我想打印两份文件。请问您能帮我吗？我可以从手机把文件发给您吗？",
+      "criteria": [
+        {
+          "de": "Ich bitte den Kopierladen höflich um Hilfe.",
+          "zh": "我礼貌地请复印店帮忙。"
+        },
+        {
+          "de": "Ich nenne zwei Ausdrucke und frage nach dem Senden vom Handy.",
+          "zh": "我写了要打印两份，并问了能不能从手机发送文件。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-budget-uebernachtung",
+      "type": "self",
+      "skill": "write",
+      "title": "Zwei Übernachtungen mit einem Budget planen",
+      "titleZh": "用预算安排两晚住宿",
+      "prompt": "Schreib einem Freund, was für zwei Nächte in dein Budget passt. Nenne beide Gesamtpreise.",
+      "zh": "给朋友写一条消息，说明两晚住宿哪种方案符合预算，并写出两种方案的总价。",
+      "passage": "Das Zimmer kostet 42 Euro pro Nacht. Frühstück kostet 6 Euro pro Tag extra. Du bleibst zwei Nächte und willst entweder an beiden Tagen frühstücken oder gar nicht. Du hast 90 Euro.",
+      "passageZh": "房间每晚 42 欧元，早餐每天另加 6 欧元。你住两晚，要么两天都订早餐，要么都不订。你的预算是 90 欧元。",
+      "solution": "Zwei Nächte kosten 84 Euro ohne Frühstück. Mit Frühstück an beiden Tagen sind es 96 Euro. Ohne Frühstück reicht mein Budget von 90 Euro.",
+      "solutionZh": "两晚不含早餐是 84 欧元，两天都加早餐是 96 欧元。我的预算是 90 欧元，所以只够不含早餐的方案。",
+      "criteria": [
+        {
+          "de": "Ich rechne 42 Euro pro Nacht mal zwei: 84 Euro.",
+          "zh": "我用每晚 42 欧元乘以两晚，算出 84 欧元。"
+        },
+        {
+          "de": "Zweimal Frühstück kostet 12 Euro extra. Der Preis mit Frühstück ist 96 Euro.",
+          "zh": "两次早餐共加 12 欧元，含早餐的总价是 96 欧元。"
+        },
+        {
+          "de": "Ich entscheide mich für das Zimmer ohne Frühstück, weil 96 Euro mehr als 90 Euro sind.",
+          "zh": "96 欧元超过 90 欧元，所以我选不含早餐的方案。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-fundsache-sporthalle",
+      "type": "self",
+      "skill": "write",
+      "title": "Eine Trinkflasche in der Sporthalle wiederfinden",
+      "titleZh": "寻找落在体育馆的水瓶",
+      "prompt": "Schreib in den Gruppenchat vom Sportkurs und frage, ob jemand deine Flasche gesehen hat.",
+      "zh": "在运动课的群聊里发消息，问有没有人看见你的水瓶。",
+      "passage": "Du hast gestern nach dem Training eine kleine blaue Trinkflasche auf der Bank neben dem Eingang liegen lassen. Auf der Flasche steht dein Name: Sam.",
+      "passageZh": "昨天训练后，你把一个蓝色小水瓶落在入口旁的长椅上了。瓶子上写着你的名字：Sam。",
+      "solution": "Hallo zusammen, hat jemand meine kleine blaue Trinkflasche gesehen? Sie lag gestern auf der Bank neben dem Eingang. Auf der Flasche steht Sam.",
+      "solutionZh": "大家好，有人看到我的蓝色小水瓶吗？昨天它放在入口旁的长椅上。瓶子上写着 Sam。",
+      "criteria": [
+        {
+          "de": "Ich beschreibe die kleine blaue Trinkflasche und nenne den Namen Sam darauf.",
+          "zh": "我描述了蓝色小水瓶，并写明瓶子上的名字是 Sam。"
+        },
+        {
+          "de": "Ich nenne die Bank neben dem Eingang und frage, ob jemand die Flasche gesehen hat.",
+          "zh": "我写了入口旁的长椅，并问有没有人看到水瓶。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-weg-sporthalle",
+      "type": "self",
+      "skill": "write",
+      "title": "Einen neuen Weg zur Sporthalle erklären",
+      "titleZh": "说明去体育馆的新路线",
+      "prompt": "Schreib einer Freundin, wie sie von der Bushaltestelle zum offenen Eingang kommt.",
+      "zh": "给朋友写一条消息，说明从公交站怎么走到开放的入口。",
+      "passage": "Der Haupteingang der Sporthalle ist zu. Von der Bushaltestelle gehst du bis zur Ampel. Dort gehst du nach rechts. Der offene Eingang ist links neben dem Parkplatz.",
+      "passageZh": "体育馆的正门关了。从公交站走到红绿灯，在那里右转。开放的入口在停车场的左边。",
+      "solution": "Geh von der Bushaltestelle bis zur Ampel und dann nach rechts. Der offene Eingang ist links neben dem Parkplatz.",
+      "solutionZh": "从公交站走到红绿灯，然后右转。开放的入口在停车场的左边。",
+      "criteria": [
+        {
+          "de": "Ich schreibe, dass sie an der Ampel nach rechts gehen soll.",
+          "zh": "我写了要在红绿灯处右转。"
+        },
+        {
+          "de": "Ich erkläre, dass der Eingang links neben dem Parkplatz ist. „Links“ beschreibt hier den Ort des Eingangs.",
+          "zh": "我说明入口在停车场的左边。这里的 links 描述入口的位置。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-unterkunft-jugendherberge",
+      "type": "self",
+      "skill": "write",
+      "title": "In einer Jugendherberge ein Zimmer anfragen",
+      "titleZh": "向青年旅社询问有没有房间",
+      "prompt": "Schreib an eine Jugendherberge und frag nach einem Zimmer und nach dem Frühstück.",
+      "zh": "给青年旅社写一条消息，问有没有房间，以及是否含早餐。",
+      "passage": "Du reist mit einem Freund. Ihr kommt am 12. Juli an und fahrt am 14. Juli ab. Ihr möchtet ein Zimmer für zwei Personen.",
+      "passageZh": "你和一位朋友一起旅行。你们 7 月 12 日到，7 月 14 日离开，想订一间能住两个人的房间。",
+      "solution": "Guten Tag, haben Sie vom 12. bis zum 14. Juli ein Zimmer für zwei Personen? Ist Frühstück im Preis inbegriffen?",
+      "solutionZh": "您好，请问 7 月 12 日到 14 日有能住两个人的房间吗？房价含早餐吗？",
+      "criteria": [
+        {
+          "de": "Ich frage nach einem Zimmer für zwei Personen.",
+          "zh": "我问了有没有能住两个人的房间。"
+        },
+        {
+          "de": "Ich nenne den 12. Juli als Anreise und den 14. Juli als Abreise.",
+          "zh": "我写明 7 月 12 日入住、7 月 14 日离店。"
+        },
+        {
+          "de": "Ich frage, ob Frühstück im Preis inbegriffen ist.",
+          "zh": "我问了房价是否含早餐。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-absage-buechereifuehrung",
+      "type": "self",
+      "skill": "write",
+      "title": "Eine Einladung von der Bücherei höflich absagen",
+      "titleZh": "礼貌谢绝图书馆的邀请",
+      "prompt": "Antworte der Bücherei: Bedank dich, sage ab und frage nach dem anderen Tag.",
+      "zh": "回复图书馆：先表示感谢，再说明不能参加，并询问另一天能否参加。",
+      "passage": "Die Bücherei lädt dich am Donnerstag um 16 Uhr zu einer Führung ein. Du musst arbeiten. Auf dem Aushang steht auch eine Führung am Samstag um 11 Uhr.",
+      "passageZh": "图书馆邀请你周四 16 点参加参观活动，但你要工作。海报上还有一场周六 11 点的参观活动。",
+      "solution": "Guten Tag, vielen Dank für die Einladung. Am Donnerstag kann ich leider nicht kommen. Ich muss arbeiten. Kann ich am Samstag um 11 Uhr kommen?",
+      "solutionZh": "您好，感谢邀请。很遗憾，我周四要工作，不能参加。请问我可以周六 11 点来吗？",
+      "criteria": [
+        {
+          "de": "Ich bedanke mich und sage höflich für Donnerstag ab.",
+          "zh": "我表示了感谢，并礼貌地谢绝周四的邀请。"
+        },
+        {
+          "de": "Ich nenne die Arbeit als Grund und frage nach Samstag um 11 Uhr.",
+          "zh": "我说明要工作，并问了能不能周六 11 点来。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-verfuegbarkeit-reparaturtreff",
+      "type": "self",
+      "skill": "write",
+      "title": "Eine passende Zeit zum Mithelfen finden",
+      "titleZh": "找一个合适的帮忙时段",
+      "prompt": "Antworte dem Reparaturtreff. Nenne den passenden Termin und sag, bis wann du an diesem Tag Zeit hast.",
+      "zh": "回复社区维修小组，写出你能参加的时段，并说明当天最晚有空到几点。",
+      "passage": "Der Reparaturtreff sucht Hilfe: Dienstag 17–19 Uhr oder Donnerstag 14–16 Uhr. Du hast am Dienstag erst ab 18 Uhr und am Donnerstag von 13 bis 16 Uhr Zeit. Du sollst für den ganzen Termin bleiben.",
+      "passageZh": "社区维修小组需要人帮忙：周二 17–19 点或周四 14–16 点。你周二 18 点起才有空，周四 13–16 点有空。你需要全程参加。",
+      "solution": "Guten Tag, ich kann am Donnerstag von 14 bis 16 Uhr helfen. Am Donnerstag habe ich bis 16 Uhr Zeit.",
+      "solutionZh": "您好，我可以周四 14–16 点来帮忙。周四我最晚有空到 16 点。",
+      "criteria": [
+        {
+          "de": "Ich wähle Donnerstag von 14 bis 16 Uhr.",
+          "zh": "我选择周四 14–16 点。"
+        },
+        {
+          "de": "Ich nenne 16 Uhr als Ende meiner freien Zeit. Am Dienstag kann ich um 17 Uhr noch nicht kommen.",
+          "zh": "我写了周四最晚有空到 16 点。周二 17 点时我还来不了。"
+        }
+      ]
+    },
+    {
+      "id": "transfer-hilfe-zahnarztpraxis",
+      "type": "self",
+      "skill": "write",
+      "title": "Eine Zahnarztpraxis um Rückruf bitten",
+      "titleZh": "请牙科诊所回电",
+      "prompt": "Schreib der Zahnarztpraxis. Sag, was dir fehlt, und bitte um einen Rückruf.",
+      "zh": "给牙科诊所写一条消息，说明哪里不舒服，并请对方回电。",
+      "passage": "Du hast seit gestern Zahnschmerzen. Du bist heute von 13 bis 15 Uhr unter der Nummer 0123 456 789 erreichbar.",
+      "passageZh": "你从昨天起牙疼。你今天 13–15 点可以接电话，号码是 0123 456 789。",
+      "solution": "Guten Tag, ich habe seit gestern Zahnschmerzen. Können Sie mich bitte heute von 13 bis 15 Uhr unter 0123 456 789 zurückrufen?",
+      "solutionZh": "您好，我从昨天起牙疼。请问您今天 13–15 点能打 0123 456 789 给我回电话吗？",
+      "criteria": [
+        {
+          "de": "Ich beschreibe die Zahnschmerzen und schreibe, seit wann ich sie habe.",
+          "zh": "我写了牙疼，并说明从什么时候开始。"
+        },
+        {
+          "de": "Ich bitte um Rückruf heute zwischen 13 und 15 Uhr und gebe die Nummer richtig an.",
+          "zh": "我请对方今天 13–15 点回电，并写对了电话号码。"
+        }
+      ]
+    }
+  ]
+}

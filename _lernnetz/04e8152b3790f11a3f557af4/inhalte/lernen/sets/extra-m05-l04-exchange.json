@@ -1,0 +1,135 @@
+{
+  "id": "extra-m05-l04-exchange",
+  "title": "Klappt der Umtausch?",
+  "zh": "能换货吗？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m05-l04-exchange-1",
+      "type": "choice",
+      "prompt": "Lies das Schild in einem erfundenen Geschäft. Klappt der Umtausch hier?",
+      "zh": "请阅读一家虚构商店的告示。在这里能换货吗？",
+      "options": [
+        {
+          "text": "Nein, ich habe den Kassenbon nicht dabei.",
+          "zh": "不能，我没带小票。",
+          "feedback": {
+            "de": "Der Kunde hat den Kassenbon laut Text dabei.",
+            "zh": "原文说顾客随身带了购物小票。"
+          }
+        },
+        {
+          "text": "Ja, die Frist passt und ich habe den Kassenbon dabei.",
+          "zh": "能，没超过期限，而且我带了小票。"
+        },
+        {
+          "text": "Nein, 14 Tage sind schon vorbei.",
+          "zh": "不能，已经超过14天了。",
+          "feedback": {
+            "de": "Der Kauf liegt nur fünf Tage zurück, nicht mehr als 14 Tage.",
+            "zh": "购买才过去五天，未超过 14 天。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Klappt der Umtausch?",
+      "titleZh": "能换货吗？",
+      "sourceId": "m05-l04",
+      "skill": "read",
+      "passage": "Schild: In diesem erfundenen Geschäft kannst du innerhalb von 14 Tagen nach dem Kauf umtauschen. Bitte bring den Kassenbon mit.\n\nDer Kauf war vor 5 Tagen. Ich habe den Kassenbon dabei.",
+      "feedback": {
+        "de": "5 Tage sind weniger als 14 Tage. Du hast den Kassenbon dabei.",
+        "zh": "5天不到14天，你也带了小票。"
+      },
+      "passageZh": "告示：在这家虚构的商店，购买后 14 天内可以换货。请带上购物小票。\n\n我 5 天前买的。我带了小票。"
+    },
+    {
+      "id": "extra-m05-l04-exchange-2",
+      "type": "choice",
+      "prompt": "Lies das Schild in einem erfundenen Geschäft. Klappt der Umtausch hier?",
+      "zh": "请阅读一家虚构商店的告示。在这里能换货吗？",
+      "options": [
+        {
+          "text": "Nein, 14 Tage sind schon vorbei.",
+          "zh": "不能，已经超过14天了。",
+          "feedback": {
+            "de": "Drei Tage liegen innerhalb der 14-Tage-Frist des erfundenen Geschäfts.",
+            "zh": "三天仍在这个虚构商店的 14 天期限内。"
+          }
+        },
+        {
+          "text": "Ja, die Frist passt und ich habe den Kassenbon dabei.",
+          "zh": "能，没超过期限，而且我带了小票。",
+          "feedback": {
+            "de": "Die Frist passt, aber der Kassenbon liegt zu Hause.",
+            "zh": "期限符合要求，但购物小票在家里。"
+          }
+        },
+        {
+          "text": "Nein, ich habe den Kassenbon nicht dabei.",
+          "zh": "不能，我没带小票。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Klappt der Umtausch?",
+      "titleZh": "能换货吗？",
+      "sourceId": "m05-l04",
+      "skill": "read",
+      "passage": "Schild: In diesem erfundenen Geschäft kannst du innerhalb von 14 Tagen nach dem Kauf umtauschen. Bitte bring den Kassenbon mit.\n\nDer Kauf war vor 3 Tagen. Der Kassenbon liegt zu Hause.",
+      "feedback": {
+        "de": "Die Frist passt. Aber für den Umtausch hier brauchst du den Kassenbon. Er liegt zu Hause.",
+        "zh": "还没过期，但这里换货要小票。小票在家里。"
+      },
+      "passageZh": "告示：在这家虚构的商店，购买后 14 天内可以换货。请带上购物小票。\n\n我 3 天前买的。小票在家里。"
+    },
+    {
+      "id": "extra-m05-l04-exchange-3",
+      "type": "choice",
+      "prompt": "Lies das Schild in einem erfundenen Geschäft. Klappt der Umtausch hier?",
+      "zh": "请阅读一家虚构商店的告示。在这里能换货吗？",
+      "options": [
+        {
+          "text": "Nein, 14 Tage sind schon vorbei.",
+          "zh": "不能，已经超过14天了。"
+        },
+        {
+          "text": "Nein, ich habe den Kassenbon nicht dabei.",
+          "zh": "不能，我没带小票。",
+          "feedback": {
+            "de": "Der Kassenbon ist laut Text vorhanden.",
+            "zh": "原文说购物小票已经带来了。"
+          }
+        },
+        {
+          "text": "Ja, die Frist passt und ich habe den Kassenbon dabei.",
+          "zh": "能，没超过期限，而且我带了小票。",
+          "feedback": {
+            "de": "20 Tage überschreiten die im Beispiel genannten 14 Tage trotz vorhandenem Bon.",
+            "zh": "虽然带了购物小票，但 20 天已超过题中规定的 14 天。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Klappt der Umtausch?",
+      "titleZh": "能换货吗？",
+      "sourceId": "m05-l04",
+      "skill": "read",
+      "passage": "Schild: In diesem erfundenen Geschäft kannst du innerhalb von 14 Tagen nach dem Kauf umtauschen. Bitte bring den Kassenbon mit.\n\nDer Kauf war vor 20 Tagen. Ich habe den Kassenbon dabei.",
+      "feedback": {
+        "de": "20 Tage sind mehr als 14 Tage. Die Frist ist vorbei, auch mit Kassenbon.",
+        "zh": "20天超过了14天。即使带了小票，也已经过期了。"
+      },
+      "passageZh": "告示：在这家虚构的商店，购买后 14 天内可以换货。请带上购物小票。\n\n我 20 天前买的。我带了小票。"
+    }
+  ]
+}

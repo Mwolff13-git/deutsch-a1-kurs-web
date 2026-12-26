@@ -28,7 +28,8 @@ test('full opt-in metadata only augments permitted canonical original nodes and 
  for(const row of data.grammarNodes){assert.equal(old.get(row.id),null);assert.equal(full.get(row.id).href,'./verben/?grammatik='+row.id.slice(8));}
  assert.equal(Object.keys(data.titleByAccess).length,518);assert.equal(Object.keys(data.themeByAccess).length,137);
  for(const [id,t] of Object.entries(data.titleByAccess)){
-   assert.deepEqual(full.get(id).title,t,id);
+   const reviewed=id==='a1-m04-l03/m04-l03-lh1'?['Welches Gericht ist laut Ansage ohne Fleisch?','听广播：哪道菜不含肉？']:t;
+   assert.deepEqual(full.get(id).title,reviewed,id);
    assert.ok(full.search(id,{limit:5}).some(n=>n.id===id||n.searchEntrances?.some(x=>x.node.id===id)),id);
  }
  for(const [id,themes] of Object.entries(data.themeByAccess)){

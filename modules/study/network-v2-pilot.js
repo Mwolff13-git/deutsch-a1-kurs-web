@@ -2,6 +2,7 @@ import {pilotDisplayMetadata} from './network-v2-pilot-metadata.js';
 import {packageInSubtopic} from './network-v4-presentation.js';
 import {canonicalTaskId} from './learning-progress-v2.js';
 import {railFamilyTitles} from './rail-series-labels.js';
+import {courseNetworkP2Caption} from './network-v4-course-p2-titles.js';
 
 import {readingPilot,meetingPilot,readGroups,meetGroups} from './network-v2-pilot-keys.js';
 export const pilotPageSize=6;
@@ -37,8 +38,28 @@ export function createSemanticPilot({index,readingGroup,permit=noop,edgeAllowed=
        const mapTitle=row.kartentitel?pair(row.kartentitel):null;
        if((row.kontext&&!context)||(row.kartentitel&&!mapTitle))return;
        access.add(value.node.id);rows.add(row.id);
-       members.push(Object.freeze({...value.node,title:t,pilotId:row.id,pilotMapTitle:mapTitle,pilotTitleDetails:context,pilotSource:value.source??null,
-         pilotKey:key,pilotGroupKey:groupId}));
+       const visible=courseNetworkP2Caption(value.node,t),mapCaption=courseNetworkP2Caption(value.node,mapTitle,{distinctMapContext:true});
+       const earlierZh=[...new Set([t!==visible?t[1]:null,mapTitle!==mapCaption?mapTitle[1]:null].filter(Boolean))];
+       members.push(Object.freeze({...value.node,title:visible,pilotId:row.id,pilotMapTitle:mapCaption,pilotTitleDetails:context,pilotSource:value.source??null,
+         ...(earlierZh.length?{pilotSearchAliases:Object.freeze(earlierZh)}:{}),pilotKey:key,pilotGroupKey:groupId}));
+     }
+     // Canonical translations can deliberately be identical across parallel
+     // activities. Keep the previously reviewed short caption as context
+     // where it is needed to distinguish two items on the same page.
+     for(let start=0;start<members.length;start+=pilotPageSize){
+       const page=members.slice(start,start+pilotPageSize),counts=new Map();
+       const shown=n=>(n.pilotMapTitle??n.title)[1];
+       for(const n of page){const zh=shown(n);counts.set(zh,(counts.get(zh)??0)+1);}
+       const occupied=new Set(page.map(shown));
+       for(const [offset,n] of page.entries()){
+         if(!n.pilotSearchAliases?.length||counts.get(shown(n))<2)continue;
+         const key=n.pilotMapTitle?'pilotMapTitle':'title';
+         const base=shown(n)+' · '+n.pilotSearchAliases[0];
+         let unique=base,ordinal=1;
+         while(occupied.has(unique))unique=base+' ('+(++ordinal)+')';
+         occupied.add(unique);
+         members[start+offset]=Object.freeze({...n,[key]:Object.freeze([n[key][0],unique])});
+       }
      }
      const g=Object.freeze({id:groupPrefix+key+':'+groupId,key:groupId,pilotKey:key,parentId:parent.id,kind:'group',title,
        members:Object.freeze(members.map(item=>item.id)),href:null,themeIds:parent.themeIds??[],order:number});
