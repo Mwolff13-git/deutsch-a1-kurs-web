@@ -1,0 +1,269 @@
+{
+  "id": "a1-m01-l04",
+  "title": "Wie schreibt man das?",
+  "zh": "拼写与确认",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m01-l04-read",
+      "type": "choice",
+      "prompt": "Was ist auf der Liste falsch?",
+      "options": [
+        {
+          "text": "Der Vorname.",
+          "zh": "名。",
+          "feedback": {
+            "de": "Nele steht in beiden Schreibweisen gleich. Der Fehler liegt nicht im Vornamen.",
+            "zh": "更正前后，名 Nele 的拼写相同。错误不在名。"
+          }
+        },
+        {
+          "text": "Der Nachname.",
+          "zh": "姓。"
+        },
+        {
+          "text": "Die Adresse.",
+          "zh": "地址。",
+          "feedback": {
+            "de": "Nele bittet um eine Namenskorrektur, nicht um eine Änderung der Adresse.",
+            "zh": "Nele 要求更正姓名，不是更改地址。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m01-l04-read",
+      "skill": "read",
+      "passage": "Hallo Kim, auf deiner Liste steht „Nele Kof“. Mein Name hat zwei F: Nele Koff. Kannst du das bitte ändern? Danke, Nele",
+      "feedback": {
+        "de": "Im Nachnamen Koff fehlt auf der Liste das letzte F.",
+        "zh": "Nele 指出姓氏 Koff 的最后一个 F 漏写了。"
+      },
+      "zh": "名单上的哪一项写错了？"
+    },
+    {
+      "id": "m01-l04-listen",
+      "type": "listen",
+      "prompt": "Welcher Name ist richtig?",
+      "options": [
+        {
+          "text": "Rahn."
+        },
+        {
+          "text": "Rann.",
+          "feedback": {
+            "de": "Bei „Rann“ steht nach A ein N. Hör noch einmal auf den Buchstaben direkt nach A.",
+            "zh": "“Rann”的 A 后面是 N。再听一遍，留意 A 后面的字母。"
+          }
+        },
+        {
+          "text": "Ran.",
+          "feedback": {
+            "de": "„Ran“ besteht nur aus drei Buchstaben. In der Aufnahme werden vier Buchstaben genannt.",
+            "zh": "“Ran”只有三个字母。录音中拼出了四个字母。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/13697f214c0932b58750870e26e35b32e6dcd92e068942e1a65e444992cc29d0.wav",
+        "slow": "medien/lernen/6f6de259f3a348ad2d97c3f1680218cc2053363445f3195befa33622f23f8091.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m01-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Buchstaben sind R, A, H und N. Nach dem A kommt ein H.",
+        "zh": "四个字母依次是 R、A、H、N，A 后面有 H。"
+      },
+      "transcript": [
+        "Wie ist Ihr Nachname?",
+        "Rahn.",
+        "Können Sie das bitte buchstabieren?",
+        "Ja. R, A, H, N."
+      ],
+      "zh": "哪个姓名拼写是正确的？"
+    },
+    {
+      "id": "m01-l04-review",
+      "type": "choice",
+      "prompt": "Was sagen Sie?",
+      "options": [
+        {
+          "text": "Ich schreibe eine Karte.",
+          "feedback": {
+            "de": "Der Satz sagt nur, dass Sie eine Karte schreiben. Er bittet die Person nicht, langsamer zu sprechen.",
+            "zh": "这句话只是说您在写卡片，并没有请对方说慢一点。"
+          }
+        },
+        {
+          "text": "Ich komme aus Ulm.",
+          "feedback": {
+            "de": "Der Satz nennt den eigenen Herkunftsort. Er hilft nicht dabei, den Namen des Besuchers zu verstehen.",
+            "zh": "这句话说明您来自哪里，并不能帮助您听清访客的姓名。"
+          }
+        },
+        {
+          "text": "Bitte sprechen Sie etwas langsamer."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m01-l04-review",
+      "skill": "read",
+      "passage": "Ein Besucher sagt seinen Namen sehr schnell. Sie möchten ihn aufschreiben.",
+      "feedback": {
+        "de": "Mit „bitte“ fragst du höflich. „Langsamer“ hilft dir, den Namen mitzuschreiben.",
+        "zh": "为了记下对方的名字，可以用 bitte 和 langsamer 礼貌地请对方说慢一点。"
+      },
+      "zh": "您会怎么说？"
+    },
+    {
+      "id": "m01-l04-write",
+      "type": "self",
+      "prompt": "Auf einer Liste steht „Mia Han“. Sie heißen Mia Hahn. Schreiben Sie Kim. Sagen Sie, was falsch ist, und buchstabieren Sie Ihren Namen.",
+      "solution": "Hallo Kim, mein Nachname ist falsch. Er heißt Hahn: H-A-H-N. Danke! Mia",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m01-l04-write",
+      "skill": "write",
+      "criteria": [
+        "den Fehler nennen",
+        "den richtigen Namen nennen",
+        "den Namen buchstabieren"
+      ],
+      "criteriaZh": [
+        "指出错误",
+        "写出正确姓名",
+        "拼写姓名"
+      ],
+      "zh": "名单上写的是“Mia Han”。您的姓名是 Mia Hahn。给 Kim 写一条消息：指出错误，并逐个字母拼出您的姓名。"
+    },
+    {
+      "id": "m01-l04-lh1",
+      "type": "listen",
+      "prompt": "Wie schreibt man den Namen?",
+      "options": [
+        {
+          "text": "Blum."
+        },
+        {
+          "text": "Balm.",
+          "feedback": {
+            "de": "In „Balm“ folgt auf B ein A. Hör genau auf den zweiten und dritten Buchstaben.",
+            "zh": "“Balm”的 B 后面是 A。仔细听第二和第三个字母。"
+          }
+        },
+        {
+          "text": "Blun.",
+          "feedback": {
+            "de": "„Blun“ endet mit N. Hör noch einmal auf den letzten Buchstaben.",
+            "zh": "“Blun”以 N 结尾。再听一遍最后一个字母。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/12497e333038ccc638d5abde2a810b0daf4b7d9cb63de22a77950cd9f1acbd34.wav",
+        "slow": "medien/lernen/361dc44d88db67fbc116f061a9c7231bc7c944ba875fa8b36f71f64d41be2346.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m01-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Blum. 请对照听力原文。"
+      },
+      "transcript": [
+        "Mein Nachname ist Blum. Ich buchstabiere: B, L, U, M."
+      ],
+      "zh": "这个姓名应该怎样拼写？"
+    },
+    {
+      "id": "m01-l04-lh2",
+      "type": "listen",
+      "prompt": "Wie schreibt man den Namen?",
+      "options": [
+        {
+          "text": "Kleeß.",
+          "feedback": {
+            "de": "„Kleeß“ endet mit ß. In der Aufnahme wird kein ß buchstabiert.",
+            "zh": "“Kleeß”以 ß 结尾。录音中没有拼出 ß。"
+          }
+        },
+        {
+          "text": "Klee."
+        },
+        {
+          "text": "Klein.",
+          "feedback": {
+            "de": "„Klein“ enthält I und N. Hör, ob diese Buchstaben in der Aufnahme vorkommen.",
+            "zh": "“Klein”包含 I 和 N。仔细听录音里是否拼出了这两个字母。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/e5baa2756c1f7a9792fa0d32134f4bdb81915e9a7ca1d6077be0442727ae5750.wav",
+        "slow": "medien/lernen/7c53e8e2be29e5fc8cb6d6b9b6a5f469b33b5bf304b222e0cd8cf2161a820a95.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m01-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Klee. 请对照听力原文。"
+      },
+      "transcript": [
+        "Der Name ist Klee. Ich buchstabiere: K, L, E, E."
+      ],
+      "zh": "这个姓名应该怎样拼写？"
+    },
+    {
+      "id": "m01-l04-lr2",
+      "type": "choice",
+      "prompt": "Was ist auf der Liste falsch?",
+      "options": [
+        {
+          "text": "Der Vorname.",
+          "zh": "名。",
+          "feedback": {
+            "de": "Jana steht im Ausweis und auf der Liste gleich. Vergleiche den Nachnamen.",
+            "zh": "身份证件和名单上的名 Jana 相同。请比较姓氏。"
+          }
+        },
+        {
+          "text": "Der Kursname.",
+          "zh": "课程名称。",
+          "feedback": {
+            "de": "Verglichen werden die Personennamen, nicht der Name des Kurses.",
+            "zh": "题目比较的是个人姓名，不是课程名称。"
+          }
+        },
+        {
+          "text": "Der Nachname.",
+          "zh": "姓。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m01-l04-lr2",
+      "skill": "read",
+      "passage": "Auf dem Ausweis steht: Vorname Jana, Nachname Loh. Auf der Kursliste steht: Jana Lohr.",
+      "feedback": {
+        "zh": "正确答案：Der Nachname. 请对照阅读材料。"
+      },
+      "zh": "名单上的哪一项写错了？"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "extra-m02-l01-numberCheck",
+  "title": "Stimmt die Nummer?",
+  "zh": "号码对吗？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m02-l01-numberCheck-1",
+      "type": "choice",
+      "prompt": "Was antwortest du?",
+      "zh": "你怎么回答？",
+      "options": [
+        {
+          "text": "Ja, das stimmt.",
+          "zh": "对，没错。",
+          "feedback": {
+            "de": "031 46 und 031 64 unterscheiden sich am Ende.",
+            "zh": "031 46 和 031 64 最后两位的顺序不同。"
+          }
+        },
+        {
+          "text": "Nein, am Ende kommt erst die Vier, dann die Sechs.",
+          "zh": "不对，最后两位先是四，再是六。"
+        },
+        {
+          "text": "Nein, am Anfang fehlt die Null.",
+          "zh": "不对，开头少了一个零。",
+          "feedback": {
+            "de": "Die Null am Anfang ist vorhanden. Der Fehler liegt bei der Reihenfolge von Vier und Sechs.",
+            "zh": "开头的零并没有漏掉，错误在四和六的顺序。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Stimmt die Nummer?",
+      "titleZh": "号码对吗？",
+      "sourceId": "m02-l01",
+      "skill": "read",
+      "passage": "Du sagst:\n031 46\nDein Gegenüber wiederholt:\n031 64",
+      "feedback": {
+        "de": "Am Ende sagst du vier, sechs. Dein Gegenüber sagt sechs, vier.",
+        "zh": "你说的最后两位是四、六，对方重复成了六、四。"
+      }
+    },
+    {
+      "id": "extra-m02-l01-numberCheck-2",
+      "type": "choice",
+      "prompt": "Was antwortest du?",
+      "zh": "你怎么回答？",
+      "options": [
+        {
+          "text": "Nein, am Ende kommt erst die Vier, dann die Sechs.",
+          "zh": "不对，最后两位先是四，再是六。",
+          "feedback": {
+            "de": "Die Endziffern 17 stimmen; der Fehler liegt bei der Null am Anfang.",
+            "zh": "结尾的 17 一致，问题出在开头漏掉的零。"
+          }
+        },
+        {
+          "text": "Ja, das stimmt.",
+          "zh": "对，没错。",
+          "feedback": {
+            "de": "042 17 hat fünf Ziffern; in 42 17 fehlt die erste Null.",
+            "zh": "042 17 有五位数字；42 17 漏掉开头的零。"
+          }
+        },
+        {
+          "text": "Nein, am Anfang fehlt die Null.",
+          "zh": "不对，开头少了一个零。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Stimmt die Nummer?",
+      "titleZh": "号码对吗？",
+      "sourceId": "m02-l01",
+      "skill": "read",
+      "passage": "Du sagst:\n042 17\nDein Gegenüber wiederholt:\n42 17",
+      "feedback": {
+        "de": "Die erste Ziffer ist null. Alles danach stimmt.",
+        "zh": "第一位是零，后面的数字都对。"
+      }
+    },
+    {
+      "id": "extra-m02-l01-numberCheck-3",
+      "type": "choice",
+      "prompt": "Was antwortest du?",
+      "zh": "你怎么回答？",
+      "options": [
+        {
+          "text": "Ja, das stimmt.",
+          "zh": "对，没错。"
+        },
+        {
+          "text": "Nein, am Anfang fehlt die Null.",
+          "zh": "不对，开头少了一个零。",
+          "feedback": {
+            "de": "Beide Varianten beginnen mit der Null. Nur die Gruppierung der Ziffern wurde verändert.",
+            "zh": "两种写法都以零开头，仅数字分组方式不同。"
+          }
+        },
+        {
+          "text": "Nein, am Ende kommt erst die Vier, dann die Sechs.",
+          "zh": "不对，最后两位先是四，再是六。",
+          "feedback": {
+            "de": "Die Ziffernfolge ist in beiden Fällen 01528; kein Zahlendreher liegt vor.",
+            "zh": "两种写法的数字顺序都是 01528，数字没有颠倒。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Stimmt die Nummer?",
+      "titleZh": "号码对吗？",
+      "sourceId": "m02-l01",
+      "skill": "read",
+      "passage": "Du sagst:\n015 28\nDein Gegenüber wiederholt:\n01 528",
+      "feedback": {
+        "de": "Nur die Leerzeichen stehen an anderen Stellen. Die Reihenfolge der Ziffern ist gleich.",
+        "zh": "只是空格的位置不同，数字的顺序相同。"
+      }
+    }
+  ]
+}

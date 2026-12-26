@@ -1,7 +1,7 @@
 import {createCourseVerbProgressSlot} from './course-verb-progress-view.js';
 import {resolveNumberGroups} from './course-number-groups.js';
 import {dual,node,focus,reveal} from './components.js';
-import {carryNetworkOrigin,carryCourseModule,networkReturnHref,networkSearchHref} from './network-return-route.js';
+import {carryNetworkOrigin,carryCourseModule,networkReturnHref} from './network-return-route.js';
 import {courseIcon} from './course-navigation.js';
 import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions,courseProgressReadable,courseRevisitTarget,coursePracticeHash} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
@@ -44,8 +44,10 @@ function literacyTile(){
   return group;
 }
 const wide=[
+  {id:'ueben',label:['Alle Übungsbereiche','所有练习类别'],href:'#ueben'},
   {id:'lernnetz',label:['Lernnetz','学习网络'],href:'./faehigkeiten-baum.html'},
   {id:'pruefungen',label:['Prüfungen','考试练习'],href:'#pruefungen'},
+  {id:'einstellungen',label:['Einstellungen','设置'],href:'#einstellungen'},
 ];
 const hasModuleProgress=id=>id==='verben'||id==='grammatik';
 const progressLabels={kurs:['Fortschritt im Kurskatalog','课程目录进度'],lernweg:['Lernweg','学习路径'],
@@ -172,12 +174,7 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move,focusPr
     return card;
   }),literacyTile());
   const destinations=node('div',null,'course-wide-grid');destinations.append(...wide.map(m=>tile(m,'course-wide-tile')));
-  const practiceLinks=node('div',null,'course-practice-links');
-  const search=dual('a','Thema oder Übung finden','搜索主题或练习','course-text-link');
-  search.href=networkSearchHref();
-  practiceLinks.append(makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'),search);
-  home.append(heading,hero,createCourseVerbResumeSlot(),practiceHeading,modules,practiceLinks,destinations,
-    makeLink('#einstellungen','Einstellungen','设置','course-text-link'));
+  home.append(heading,hero,createCourseVerbResumeSlot(),practiceHeading,modules,destinations);
   page.replaceChildren(home);
   if(focusPractice){
     practiceHeading.focus({preventScroll:true});

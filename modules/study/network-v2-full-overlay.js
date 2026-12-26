@@ -1,3 +1,4 @@
+import {reviewedPracticeMemberships} from './practice-memberships-reviewed.js';
 const safeId=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9:._/-]{0,319}$/u.test(v);
 const safeText=(v,max=260)=>typeof v==='string'&&v.trim()===v&&v.length>0&&v.length<=max&&!/[<>\p{Cc}]/u.test(v);
 const pair=v=>Array.isArray(v)&&v.length===2&&v.every(t=>safeText(t));
@@ -14,7 +15,7 @@ const expectedSource='f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42';
 // Only an opt-in expanded graph reads this small, compiled sidecar. It has no
 // question text, answer key, transcript, mutable progress or arbitrary route.
 // The original graph remains intact and is always available independently.
-export function prepareFullNetwork({overview,catalog,relations,data}={}){
+export function prepareFullNetwork({overview,catalog,relations,data,includePracticeReview=true}={}){
  const baseNodes=[...(overview?.nodes??[]),...(catalog?.nodes??[])];
  const baseEdges=[...(overview?.edges??[]),...(relations?.edges??[])];
  const fallback={nodes:baseNodes,edges:baseEdges,titles:new Map(),aliases:new Map(),hidden:new Set(),active:false};
@@ -46,7 +47,16 @@ export function prepareFullNetwork({overview,catalog,relations,data}={}){
  const memberships=new Map(baseEdges.filter(e=>e.kind==='v4-membership'&&e.status==='source-reviewed-membership').map(e=>[contextualKey(e.a,e.b),e.id]));
  const secondary=new Map((data.secondary??[]).filter(r=>isSub(r?.sub)&&isEntry(r?.access)&&pair(r.reason)).map(r=>[contextualKey(r.sub,r.access),r.reason]));
  const contextEdges=new Map(baseEdges.filter(e=>e.kind==='v4-context-package').map(e=>[contextualKey(e.a,e.b),e.id]));
- for(const [id,themes] of Object.entries(deep?data.themeByAccess??{}:{})){
+ // The independently reviewed catalogue uses these same three exact direct
+ // memberships. Parent-only and cross-cutting list placements never become
+ // graph nodes or relations. Context-package witnesses follow the existing
+ // derived membership path, not an extra authored association.
+ const reviewedParents=new Map(baseEdges.filter(e=>e.kind==='v4-membership'&&e.status==='source-reviewed-membership'&&
+   typesafe(e.a,'theme')&&isSub(e.b)).map(e=>[e.b,e.a]));
+ const reviewed=deep&&includePracticeReview?reviewedPracticeMemberships.filter(row=>row.type==='thematic'&&isEntry(row.id)&&
+   row.subIds.length&&row.subIds.every(id=>isSub(id)&&row.mainIds.includes(reviewedParents.get(id))))
+   .map(row=>[row.id,row.subIds]):[];
+ for(const [id,themes] of [...Object.entries(deep?data.themeByAccess??{}:{}),...reviewed]){
    if(!isEntry(id)||!Array.isArray(themes)||themes.length>36||!themes.every(isSub))continue;
    const entry=byId.get(id),packageId='package:set:'+entry.setId;
    if(!typesafe(packageId,'package')||!containment.has(contextualKey(packageId,id)))continue;

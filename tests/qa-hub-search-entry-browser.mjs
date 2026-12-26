@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Real mobile Chromium and pinned course bundles. Add --require-hub to require the integrated Start shortcut.
-// EDGE_PATH=/usr/bin/chromium node tests/qa-hub-search-entry-browser.mjs <built-course> [--require-hub]
+// Real mobile Chromium: ordinary Start → map search, plus legacy one-shot URL compatibility.
+// EDGE_PATH=/usr/bin/chromium node tests/qa-hub-search-entry-browser.mjs <built-course>
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import * as fs from 'node:fs/promises';
@@ -131,12 +131,19 @@ try{
    const scope='?netz-ursprung=all&netz-gruppen=v2-voll&netz-gesten='+variant;
    await open(scope+'#start');
    await eventually('!!document.querySelector(".course-module-grid")','Start unavailable');
-   const integrated=await ev('(async()=>{const a=[...document.querySelectorAll("a[href]")].find(a=>a.href.includes("netz-suche=1"));if(a){a.dataset.qaSearchLink="";return true;}return false})()');
-   if(!integrated){
-     assert.ok(!process.argv.includes('--require-hub'),'Real Start shortcut missing');
-     await ev('(async()=>{const {networkSearchHref}=await import('+Q(routeModule)+');const a=document.createElement("a");a.dataset.qaSearchLink="";a.href=networkSearchHref();a.textContent="Thema oder Übung finden · 搜索主题或练习";document.querySelector(".course-module-grid").after(a);})()');
-   }
-   await touch('a[data-qa-search-link]',{navigation:true});await ready(mode);
+   assert.equal(await ev('[...document.querySelectorAll("a[href]")].some(a=>a.href.includes("netz-suche="))'),false,
+     'Start must not contain the removed redundant shortcut');
+   const legacyHref=await ev('(async()=>{const {networkSearchHref}=await import('+Q(routeModule)+');return networkSearchHref();})()');
+   const integrated=await ev('!!document.querySelector(".course-wide-grid > a[data-module-accent=lernnetz]")');
+   assert.equal(integrated,true,'real Start Lernnetz tile missing');
+   await touch('.course-wide-grid > a[data-module-accent=lernnetz]',{navigation:true});await ready(mode);
+   await eventually(cleaned,'ordinary map link must not introduce a search marker');
+   if(!await ev(field+'?.getClientRects().length'))await touch('[data-v2-map-search]');
+   await touch('#search-input');await typeQuery('abfahren');
+   await eventually(active+'&&'+field+'.value==="abfahren"','normal map search did not work from Start');
+   // An older retained Start HTML can still issue the one-shot URL.
+   // Test that URL directly instead of injecting a fake shortcut in the new Start.
+   await crossing('Page.navigate',{url:new URL(legacyHref,home).href});await ready(mode);
    await eventually(cleaned+'&&'+active,'Arrival failed to restore the map and focus search',18000);
    assert.equal(await ev(focusCount),1);
    assert.deepEqual(await ev('history.state'),{qa:'keep-me'});

@@ -1,0 +1,277 @@
+{
+  "id": "a1-m07-l02",
+  "title": "Meine Wohnung einrichten",
+  "zh": "布置自己的家",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m07-l02-read",
+      "type": "choice",
+      "prompt": "Sie möchten den Tisch holen. Was sollen Sie zuerst tun?",
+      "options": [
+        {
+          "text": "Frau Becker anrufen.",
+          "zh": "给Becker女士打电话。"
+        },
+        {
+          "text": "Am Montag kommen.",
+          "zh": "星期一来。",
+          "feedback": {
+            "de": "Die Abholung ist am Dienstag ab 17 Uhr, nicht am Montag.",
+            "zh": "领取时间是星期二17点起，不是星期一。"
+          }
+        },
+        {
+          "text": "Den Tisch in den zweiten Stock tragen.",
+          "zh": "把桌子搬到地面层以上第二层（2. Stock）。",
+          "feedback": {
+            "de": "Der Tisch steht im Erdgeschoss; zuerst sollen Sie anrufen.",
+            "zh": "桌子在底层（Erdgeschoss）；您应该先打电话。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m07-l02-read",
+      "skill": "read",
+      "passage": "Kleinanzeige: Tisch zu verschenken\nKleiner Holztisch, 80 × 60 cm. Abholung am Dienstag ab 17 Uhr. Der Tisch steht bei Frau Becker im Erdgeschoss. Bitte vorher anrufen.",
+      "feedback": {
+        "de": "„Bitte vorher anrufen“ heißt, dass du vor der Abholung Frau Becker anrufst.",
+        "zh": "Bitte vorher anrufen 要求取桌子之前先打电话。"
+      }
+    },
+    {
+      "id": "m07-l02-listen",
+      "type": "listen",
+      "prompt": "Wo steht die Lampe?",
+      "options": [
+        {
+          "text": "Im Flur.",
+          "zh": "在走廊里。",
+          "feedback": {
+            "de": "Im Flur steht der Stuhl, nicht die Lampe.",
+            "zh": "走廊里的是椅子，不是灯。"
+          }
+        },
+        {
+          "text": "Im Wohnzimmer.",
+          "zh": "在客厅里。",
+          "feedback": {
+            "de": "Im Wohnzimmer steht der kleine Tisch; die Lampe steht im Schlafzimmer neben dem Bett.",
+            "zh": "客厅里的是小桌子；灯在卧室床边。"
+          }
+        },
+        {
+          "text": "Im Schlafzimmer.",
+          "zh": "在卧室里。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/3894b30e3514ea29e26c643aac4c5c595df42e9e9d270fef34abf6ca2cb07bab.wav",
+        "slow": "medien/lernen/bafd677bf4ee850e8e01d506134b46eca4292ab5aed6489ce019f820fcf31614.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m07-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Die“ meint die Lampe. Sie steht im Schlafzimmer neben dem Bett.",
+        "zh": "Die steht im Schlafzimmer 中的 Die 指前一句的 die Lampe，所以灯在卧室里的床边。"
+      },
+      "transcript": [
+        "Wo steht jetzt der kleine Tisch?",
+        "Im Wohnzimmer, neben dem Fenster.",
+        "Und die Lampe?",
+        "Die steht im Schlafzimmer, neben dem Bett.",
+        "Gut. Dann brauche ich noch einen Stuhl fürs Wohnzimmer.",
+        "Einen Stuhl haben wir noch im Flur."
+      ]
+    },
+    {
+      "id": "m07-l02-review",
+      "type": "choice",
+      "prompt": "Wo finden Sie das Regal?",
+      "options": [
+        {
+          "text": "Im Flur.",
+          "zh": "在走廊里。",
+          "feedback": {
+            "de": "Im Flur steht der Schrank, nicht das Regal.",
+            "zh": "走廊里的是柜子，不是架子。"
+          }
+        },
+        {
+          "text": "Im Wohnzimmer.",
+          "zh": "在客厅里。"
+        },
+        {
+          "text": "Neben dem Bett.",
+          "zh": "在床边。",
+          "feedback": {
+            "de": "Neben dem Bett steht die Lampe.",
+            "zh": "床边的是灯。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m07-l02-review",
+      "skill": "read",
+      "passage": "Der Schrank steht im Flur. Das Regal steht im Wohnzimmer. Die Lampe steht neben dem Bett.",
+      "feedback": {
+        "de": "Im zweiten Satz steht, dass das Regal im Wohnzimmer steht.",
+        "zh": "第二句写着 Das Regal steht im Wohnzimmer，置物架在客厅。"
+      }
+    },
+    {
+      "id": "m07-l02-write",
+      "type": "self",
+      "prompt": "Ein Freund hilft Ihnen beim Einrichten. Schreiben Sie ihm, wohin der Tisch und die Lampe sollen. Fragen Sie, ob er am Samstag kommen kann.",
+      "solution": "Hallo Amir, der Tisch soll ins Wohnzimmer. Die Lampe soll ins Schlafzimmer, neben das Bett. Kannst du mir am Samstag helfen? Danke, Li",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m07-l02-write",
+      "skill": "write",
+      "criteria": [
+        "Nennen Sie den Platz für den Tisch.",
+        "Nennen Sie den Platz für die Lampe.",
+        "Fragen Sie nach Hilfe am Samstag."
+      ],
+      "criteriaZh": [
+        "说明桌子放在哪里。",
+        "说明灯放在哪里。",
+        "询问星期六是否可以帮忙。"
+      ]
+    },
+    {
+      "id": "m07-l02-lh1",
+      "type": "listen",
+      "prompt": "Wo steht die Lampe?",
+      "options": [
+        {
+          "text": "Neben dem Bett.",
+          "zh": "在床边。",
+          "feedback": {
+            "de": "Neben dem Bett liegt das Buch.",
+            "zh": "床边放的是书。"
+          }
+        },
+        {
+          "text": "Auf dem Tisch.",
+          "zh": "在桌子上。"
+        },
+        {
+          "text": "Über der Tür.",
+          "zh": "在门上方。",
+          "feedback": {
+            "de": "Über der Tür hängt die Uhr, nicht die Lampe.",
+            "zh": "门上方挂的是钟，不是灯。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/c54d0b1235106e2c268c42b52b01d49400fcfdff4971563ddeee9ba982efad32.wav",
+        "slow": "medien/lernen/886b91cf1ea79d439e7ef2bafb76bf8009f71faaf5948d5850b31f19352b450d.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m07-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Auf dem Tisch. 请对照听力原文。"
+      },
+      "transcript": [
+        "Die Uhr hängt über der Tür. Die neue Lampe steht auf dem kleinen Tisch. Das Buch liegt neben dem Bett."
+      ]
+    },
+    {
+      "id": "m07-l02-lh2",
+      "type": "listen",
+      "prompt": "Wo steht die Lampe?",
+      "options": [
+        {
+          "text": "Am Fenster.",
+          "zh": "在窗边。",
+          "feedback": {
+            "de": "Am Fenster steht jetzt der Stuhl; die Lampe wurde umgestellt.",
+            "zh": "窗边现在是椅子；灯已经挪走了。"
+          }
+        },
+        {
+          "text": "Neben der Tür.",
+          "zh": "在门旁。",
+          "feedback": {
+            "de": "Die neue Position wird als „neben dem Sofa“ angegeben, nicht neben der Tür.",
+            "zh": "新位置明确说是沙发旁，不是门旁。"
+          }
+        },
+        {
+          "text": "Neben dem Sofa.",
+          "zh": "在沙发旁。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/2cc98f5ce7a12b97e7e3c890e8f90d55ced06892fe743319441df32d66831762.wav",
+        "slow": "medien/lernen/ae4d1e5ebdf404aba8913632c2b65bf80b4ea3f940eef7d5ffcb8087d0a5dd7c.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m07-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Neben dem Sofa. 请对照听力原文。"
+      },
+      "transcript": [
+        "Wo steht die Lampe jetzt?",
+        "Nicht mehr am Fenster. Sie steht neben dem Sofa. Am Fenster steht jetzt der Stuhl."
+      ]
+    },
+    {
+      "id": "m07-l02-lr2",
+      "type": "choice",
+      "prompt": "Was sollen Sie zuerst tun?",
+      "options": [
+        {
+          "text": "Anrufen.",
+          "zh": "打电话。"
+        },
+        {
+          "text": "Den Tisch bezahlen.",
+          "zh": "付桌子的钱。",
+          "feedback": {
+            "de": "„Zu verschenken“ bedeutet, der Tisch ist kostenlos.",
+            "zh": "“Zu verschenken”表示桌子免费赠送。"
+          }
+        },
+        {
+          "text": "Um 19 Uhr kommen.",
+          "zh": "19点来。",
+          "feedback": {
+            "de": "Abholen ist zwischen 17 und 19 Uhr möglich; zuerst soll man anrufen.",
+            "zh": "17点至19点可以领取，但应先打电话。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m07-l02-lr2",
+      "skill": "read",
+      "passage": "Tisch zu verschenken. Bevor Sie kommen, rufen Sie mich bitte an. Abholen geht heute zwischen 17 und 19 Uhr.",
+      "feedback": {
+        "zh": "正确答案：Anrufen. 请对照阅读材料。"
+      }
+    }
+  ]
+}

@@ -22,6 +22,8 @@ const icons = {
   lesen: 'M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5',
   schreiben: 'm4 16-1 5 5-1L21 7l-4-4zM14 6l4 4',
   pruefungen: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',
+  ueben: 'm3 6 2 2 4-4m3 2h9M3 12l2 2 4-4m3 2h9m-18 6 2 2 4-4m3 2h9',
+  einstellungen: 'M4 7h16M4 12h16M4 17h16M9 4v6m6-1v6m-6-1v6',
   weiter: 'm9 6 6 6-6 6',
 };
 export function courseIcon(name){

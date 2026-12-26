@@ -1,0 +1,157 @@
+{
+  "id": "goethe-a1-schreiben-alltag",
+  "title": "Schreibtraining A1: Nachrichten und Formular",
+  "zh": "A1 写作专项：短消息与表格",
+  "area": "ueben",
+  "topic": "Schreiben",
+  "track": "schreiben",
+  "entries": [
+    {
+      "id": "r1-nachbar-rueckgabe",
+      "type": "self",
+      "skill": "write",
+      "sourceType": "eigene-a1-schreibaufgabe",
+      "prompt": "Ihr Nachbar Tom hat Ihnen eine Backform geliehen. Schreiben Sie ihm eine kurze Nachricht (etwa 30 Wörter). Begrüßen Sie Tom und verabschieden Sie sich.",
+      "zh": "邻居 Tom 借给你一个烤模。给他写一条约 30 词的短消息，记得问候和道别。",
+      "goals": [
+        {
+          "de": "Bedanken Sie sich für die Backform.",
+          "zh": "感谢 Tom 借给你烤模。"
+        },
+        {
+          "de": "Nennen Sie einen Tag und eine Uhrzeit für die Rückgabe.",
+          "zh": "说明哪天、几点归还。"
+        },
+        {
+          "de": "Fragen Sie, ob er dann zu Hause ist.",
+          "zh": "问他那时在不在家。"
+        }
+      ],
+      "solution": "Hallo Tom,\nvielen Dank für die Backform! Der Kuchen war sehr lecker. Ich möchte dir die Form am Freitag um sechs Uhr zurückbringen. Bist du dann zu Hause?\nViele Grüße\nMina",
+      "solutionZh": "你好，Tom！谢谢你借给我烤模！蛋糕很好吃。我想星期五六点把烤模还给你。你那时在家吗？祝好，Mina",
+      "criteria": [
+        {
+          "de": "Tag und Uhrzeit dürfen frei gewählt werden.",
+          "zh": "日期和时间可以自己选择。"
+        },
+        {
+          "de": "Prüfe: Kann Tom auf deine Frage mit Ja oder Nein antworten?",
+          "zh": "检查：Tom 能用“是”或“否”来回答你的问题吗？"
+        }
+      ]
+    },
+    {
+      "id": "r1-bibliothek-abholung",
+      "type": "self",
+      "skill": "write",
+      "sourceType": "eigene-a1-schreibaufgabe",
+      "prompt": "In der Stadtbibliothek liegt ein Buch für Sie bereit. Schreiben Sie der Bibliothek eine kurze E-Mail (etwa 30 Wörter). Beginnen und beenden Sie die Nachricht passend.",
+      "zh": "市立图书馆有一本书等你来取。给图书馆写一封约 30 词的邮件，注意合适的称呼和结尾。",
+      "goals": [
+        {
+          "de": "Sagen Sie, dass Sie das Buch abholen möchten.",
+          "zh": "说明你想来取书。"
+        },
+        {
+          "de": "Fragen Sie, ob die Bibliothek am Samstag geöffnet ist.",
+          "zh": "询问图书馆周六是否开放。"
+        },
+        {
+          "de": "Fragen Sie, ob Sie Ihren Ausweis mitbringen müssen.",
+          "zh": "询问是否需要带证件。"
+        }
+      ],
+      "solution": "Guten Tag,\nich möchte mein Buch bei Ihnen abholen. Ist die Bibliothek am Samstag geöffnet? Muss ich meinen Ausweis mitbringen? Vielen Dank für Ihre Hilfe.\nFreundliche Grüße\nMei Chen",
+      "solutionZh": "您好！我想来取书。图书馆周六开放吗？我需要带证件吗？谢谢您的帮助。祝好，Mei Chen",
+      "criteria": [
+        {
+          "de": "Prüfe, ob beide Fragen klar gestellt sind.",
+          "zh": "检查两项问题是否都问清楚。"
+        },
+        {
+          "de": "Bei einer Nachricht an eine Einrichtung passt die höfliche Form „Sie“.",
+          "zh": "给机构写消息时，可以使用礼貌称呼“您”。"
+        }
+      ]
+    },
+    {
+      "id": "r1-reparatur-verspaetung",
+      "type": "self",
+      "skill": "write",
+      "sourceType": "eigene-a1-schreibaufgabe",
+      "prompt": "Sie haben um 15 Uhr einen Termin bei einer Fahrradwerkstatt. Ihr Bus kommt zu spät. Schreiben Sie eine kurze Nachricht an die Werkstatt (etwa 30 Wörter).",
+      "zh": "你预约了下午 3 点去自行车维修店，但公交车晚点了。给维修店写一条约 30 词的短消息。",
+      "goals": [
+        {
+          "de": "Nennen Sie Ihren Termin um 15 Uhr.",
+          "zh": "说明你预约的是下午 3 点。"
+        },
+        {
+          "de": "Erklären Sie, warum Sie zu spät kommen.",
+          "zh": "解释为什么会迟到。"
+        },
+        {
+          "de": "Fragen Sie, ob Sie um 15:30 Uhr kommen können.",
+          "zh": "询问能否下午 3 点半到达。"
+        }
+      ],
+      "solution": "Guten Tag,\nich habe heute um 15 Uhr einen Termin für mein Fahrrad. Mein Bus hat leider Verspätung. Kann ich stattdessen um halb vier kommen? Danke für Ihre Hilfe.\nViele Grüße\nEda Demir",
+      "solutionZh": "您好！我今天下午 3 点预约修自行车。可惜公交车晚点了，我能改为下午 3 点半到吗？谢谢您的帮助。祝好，Eda Demir",
+      "criteria": [
+        {
+          "de": "Beide Uhrzeiten sind wichtig. „Halb vier“ bedeutet hier 15:30 Uhr.",
+          "zh": "两个时间都很重要。这里“halb vier”指下午 3 点半。"
+        }
+      ]
+    },
+    {
+      "id": "r1-formular-kurs-umbuchen",
+      "type": "form",
+      "skill": "write",
+      "sourceType": "eigene-a1-schreibaufgabe",
+      "prompt": "Helfen Sie Samira Yilmaz bei der Umbuchung. Lesen Sie ihre Nachricht und tragen Sie die fünf Angaben ein.",
+      "zh": "帮助 Samira Yilmaz 改约课程。阅读她的消息，然后填写五项信息。",
+      "passage": "Guten Tag, mein Name ist Samira Yilmaz. Ich bin jetzt im Deutschkurs A1-07, immer montags. Ich möchte in den Kurs A1-09 am Donnerstag wechseln. Meine E-Mail-Adresse ist samira.yilmaz@example.org. Viele Grüße, Samira Yilmaz",
+      "passageZh": "您好，我叫 Samira Yilmaz。目前我参加周一的德语班 A1-07，想换到周四的 A1-09 班。我的电子邮箱是 samira.yilmaz@example.org。祝好，Samira Yilmaz",
+      "fields": [
+        {
+          "label": "Vorname",
+          "zh": "名字",
+          "answers": [
+            "Samira"
+          ]
+        },
+        {
+          "label": "Familienname",
+          "zh": "姓氏",
+          "answers": [
+            "Yilmaz"
+          ]
+        },
+        {
+          "label": "Bisherige Kursnummer",
+          "zh": "原课程编号",
+          "answers": [
+            "A1-07",
+            "A1 07"
+          ]
+        },
+        {
+          "label": "Neue Kursnummer",
+          "zh": "新课程编号",
+          "answers": [
+            "A1-09",
+            "A1 09"
+          ]
+        },
+        {
+          "label": "E-Mail-Adresse",
+          "zh": "电子邮箱",
+          "answers": [
+            "samira.yilmaz@example.org"
+          ]
+        }
+      ]
+    }
+  ]
+}

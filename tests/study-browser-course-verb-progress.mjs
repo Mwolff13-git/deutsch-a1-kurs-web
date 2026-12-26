@@ -62,6 +62,13 @@ async function has(p,id,regex){
  catch(error){throw Error(JSON.stringify({url:p.url(),width:p.viewportSize()?.width,id,need:String(regex),
    body:(await p.locator('#inhalt').innerText()).slice(0,950),errors}),{cause:error});}
 }
+async function homeGrammar(p,done){
+  const host=metric(p,'grammatik');
+  await host.locator('progress[value="'+done+'"][max="162"]').waitFor();
+  assert.equal(await host.locator('progress').count(),1);
+  assert.equal(await host.locator('.hint:visible').count(),0);
+  assert.match(await host.locator('progress').getAttribute('aria-valuetext'),new RegExp(done+' / 162'));
+}
 const norm=p=>p.evaluate(()=>Object.fromEntries(Object.entries(localStorage).sort()));
 async function layout(p){
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'viewport overflows horizontally');
@@ -75,8 +82,7 @@ try{
  const p=await newPage(ctx);
  await p.goto(site);
  await has(p,'verben',/0 \/ 152 Verben gelernt/);
- await has(p,'grammatik',/0 abgeschlossene Runden.*0 verschiedene Vertiefungsaufgaben/s);
- assert.equal(await metric(p,'grammatik').locator('progress').count(),0);
+ await homeGrammar(p,0);
  assert.equal(await p.getByRole('link',{name:'Verben 动词',exact:true}).count(),1);
  const zero=await norm(p);
  assert.ok(!Object.keys(zero).some(k=>k.startsWith(pfx)),'opening the dashboard must not write initialized verb keys');
@@ -112,15 +118,18 @@ try{
  for(const suffix of ['', '#fortschritt']){
    await p.goto(site+suffix);
    await has(p,'verben',/1 \/ 152 Verben gelernt/);
-   await has(p,'grammatik',/1 abgeschlossene Runde.*1 Vertiefungsaufgabe/s);
-   if(suffix)await has(p,'verben',/Level 1: 1.*Level 2: 0.*Level 3: 0/s);
-   assert.equal(await metric(p,'grammatik').locator('progress').getAttribute('value'),String(classical.best));
+   if(suffix){
+     await has(p,'grammatik',/1 abgeschlossene Runde.*1 Vertiefungsaufgabe/s);
+     await has(p,'verben',/Level 1: 1.*Level 2: 0.*Level 3: 0/s);
+     assert.equal(await metric(p,'grammatik').locator('progress[aria-label^="Bestwert der klassischen Grammatikrunde"]').getAttribute('value'),String(classical.best));
+     assert.equal(await metric(p,'grammatik').locator('progress[max="162"]').getAttribute('value'),'1');
+   }else await homeGrammar(p,1);
    assert.deepEqual(await norm(p),saved,'passive routes preserve every stored record');
    await layout(p);
  }
  assert.equal(requests.filter(url=>url.endsWith('/verb-levels-v1.json')).length,requestCount,'no heavy bank for reading progress');
  await p.reload();await has(p,'verben',/1 \/ 152/);
- await p.goBack();await has(p,'grammatik',/1 Vertiefungsaufgabe/);
+ await p.goBack();await homeGrammar(p,1);
  // Warm tab retains the focused DOM handle and viewport when a second tab changes scoped bytes.
  await p.goto(site);await has(p,'verben',/1 \/ 152/);
  const verbLink=p.getByRole('link',{name:'Verben 动词',exact:true});
@@ -144,10 +153,11 @@ try{
  assert.equal(whole.verbs.format,'a1-verben-lernstand');
  await peer.evaluate(()=>localStorage.clear());await has(p,'verben',/0 \/ 152/);
  await has(p,'grammatik',/0 abgeschlossene Runden/);
+ assert.equal(await metric(p,'grammatik').locator('progress[max="162"]').getAttribute('value'),'0');
  await peer.locator('input[type=file]').setInputFiles({name:'existing-verbs-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(whole.verbs))});
  await peer.getByRole('button',{name:/Import bestätigen/}).click();
  await has(p,'verben',/1 \/ 152/);await has(p,'grammatik',/1 Vertiefungsaufgabe/);
- await peer.goto(site);await has(peer,'verben',/1 \/ 152/);await has(peer,'grammatik',/1 abgeschlossene Runde/);
+ await peer.goto(site);await has(peer,'verben',/1 \/ 152/);await homeGrammar(peer,1);
  await peer.close();
  await ctx.close();
  console.log('320: real verb and both grammar modes; reload, back, cross-tab focus/clear, existing backup import; no level bank.');

@@ -44,7 +44,32 @@ function verbMetrics(state,detail,pending){
   }
   return rows;
 }
+function grammarCoverageCopy({correct,total,truncated}){
+  return [
+    (truncated?'Mindestens ':'')+correct+' / '+total+' objektiv bewertbare Grammatikaufgaben im gespeicherten Verlauf beim ersten Versuch richtig gelöst.'+
+      (truncated?' Ältere Versuche können fehlen.':''),
+    '在保留的记录中，'+(truncated?'至少':'')+correct+' / '+total+' 道有明确答案的语法题曾首次作答正确。'+
+      (truncated?'较早的作答可能不在记录中。':''),
+  ];
+}
+function compactGrammarMetrics(practice,pending){
+  if(!practice){
+    // A missing/corrupt history is not a score of zero. Keep the same
+    // small footprint as the real meter and announce the unavailable state.
+    const copy=pending?['Grammatikfortschritt lädt …','正在加载语法学习进度…']:
+      ['Grammatikfortschritt nicht verfügbar','暂时无法读取语法学习进度'];
+    const track=node('span',null,'course-compact-meter-unknown');
+    track.setAttribute('aria-hidden','true');track.title=copy.join(' · ');
+    return [track,dual('span',...copy,'course-sr')];
+  }
+  const copy=grammarCoverageCopy(practice);
+  const bar=meter(practice.correct,practice.total,'Grammatikfortschritt','语法学习进度');
+  bar.title=copy.join(' · ');bar.setAttribute('aria-valuetext',bar.title);
+  if(practice.truncated)bar.dataset.sampleLimited='';
+  return [bar,dual('span',...copy,'course-sr')];
+}
 function grammarMetrics({baseline,practice},detail,pending){
+  if(!detail)return compactGrammarMetrics(practice,pending);
   const rows=[];
   if(baseline){
     const {attempts,best}=baseline;
@@ -56,10 +81,17 @@ function grammarMetrics({baseline,practice},detail,pending){
     if(attempts)rows.push(meter(best,GRAMMAR_ROUND_SIZE,'Bestwert der klassischen Grammatikrunde','基础语法最高分'));
   }else rows.push(metric('Klassische Grammatikrunde: Lernstand nicht verfügbar','基础语法：暂时无法读取学习进度'));
   if(practice){
-    const {correct,attempted,truncated}=practice;
+    const {correct,attempted,total,truncated}=practice;
     const objective=correct===1?'1 Vertiefungsaufgabe':correct+' verschiedene Vertiefungsaufgaben';
     rows.push(metric(objective+' im gespeicherten Verlauf beim ersten Versuch richtig gelöst.',
       '在保留的记录中，有 '+correct+' 道不同的进阶题首次作答正确。'));
+    const coverage=grammarCoverageCopy(practice);
+    const bar=meter(correct,total,'Aufgabenfortschritt der Grammatik','语法任务学习进度');
+    bar.setAttribute('aria-valuetext',coverage.join(' · '));
+    if(truncated)bar.dataset.sampleLimited='';
+    rows.push(metric(...coverage),bar,metric(
+      'Jede Aufgabe zählt höchstens einmal, auch wenn sie in späteren Runden erneut richtig gelöst wird. Die klassische Grammatikrunde und freie Schreibaufgaben werden hier nicht mitgezählt.',
+      '每道题最多计一次，即使在后续轮次再次答对也不重复计数。此项统计不包含基础语法轮次与自由写作题。'));
     if(detail){
       rows.push(metric('Im gespeicherten Verlauf bearbeitet: '+attempted+' verschiedene Aufgaben mit eindeutiger Lösung.',
         '保留的记录中，共作答过 '+attempted+' 道不同的有明确答案的题。'));
@@ -78,7 +110,9 @@ export function createCourseVerbProgressSlot(id,detail=false){
   el.dataset.moduleAccent=id;
   if(detail)el.dataset.detail='';
   else el.id='course-'+id+'-progress-description';
-  el.append(loading());
+  if(id==='grammatik'&&!detail){
+    el.classList.add('course-grammar-compact');el.append(...compactGrammarMetrics(null,true));
+  }else el.append(loading());
   return el;
 }
 export function patchCourseVerbProgress(page,state,{pending=false}={}){

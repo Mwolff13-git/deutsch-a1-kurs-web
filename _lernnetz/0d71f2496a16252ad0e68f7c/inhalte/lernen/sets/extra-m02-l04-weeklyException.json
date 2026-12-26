@@ -1,0 +1,135 @@
+{
+  "id": "extra-m02-l04-weeklyException",
+  "title": "Wie sonst oder nur diesmal?",
+  "zh": "和往常一样，还是只改这一次？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m02-l04-weeklyException-1",
+      "type": "choice",
+      "prompt": "Lies jede Situation. Was gilt diesmal?",
+      "zh": "读一读每个情境。这一次怎么安排？",
+      "options": [
+        {
+          "text": "Am Dienstag.",
+          "zh": "周二。",
+          "feedback": {
+            "de": "Dienstag ist der normale Termin. Diese Woche gilt stattdessen Donnerstag.",
+            "zh": "星期二是平时的时间，但本周改成星期四。"
+          }
+        },
+        {
+          "text": "Am Donnerstag.",
+          "zh": "周四。"
+        },
+        {
+          "text": "Am Dienstag und am Donnerstag.",
+          "zh": "周二和周四。",
+          "feedback": {
+            "de": "„Statt“ ersetzt Dienstag durch Donnerstag, es gibt nicht zwei Termine.",
+            "zh": "“statt”表示用星期四替代星期二，不是两个日期都上课。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我们每周二上德语课。只有这周改到周四，周二不上课。这周哪天上课？",
+      "title": "Wie sonst oder nur diesmal?",
+      "titleZh": "和往常一样，还是只改这一次？",
+      "sourceId": "m02-l04",
+      "skill": "read",
+      "passage": "Wir haben dienstags Deutschkurs. Nur diese Woche ist der Kurs am Donnerstag statt am Dienstag. Wann ist der Kurs diese Woche?",
+      "feedback": {
+        "de": "„Statt am Dienstag“ heißt: Donnerstag ersetzt Dienstag.",
+        "zh": "本周改到周四上课，周二不上课。"
+      }
+    },
+    {
+      "id": "extra-m02-l04-weeklyException-2",
+      "type": "choice",
+      "prompt": "Lies jede Situation. Was gilt diesmal?",
+      "zh": "读一读每个情境。这一次怎么安排？",
+      "options": [
+        {
+          "text": "Um 19 Uhr.",
+          "zh": "19点。",
+          "feedback": {
+            "de": "„Nur heute“ begrenzt die Ausnahme auf diesen Montag, nicht den nächsten.",
+            "zh": "“nur heute”表示只在今天例外，不包括下个星期一。"
+          }
+        },
+        {
+          "text": "Die Probe fällt aus.",
+          "zh": "排练取消。",
+          "feedback": {
+            "de": "Die Probe wird heute verschoben, aber keine Absage für den nächsten Montag genannt.",
+            "zh": "今天排练只是改时间，没说下个星期一取消。"
+          }
+        },
+        {
+          "text": "Um 18 Uhr.",
+          "zh": "18点。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "今天是周一。合唱团每周一18点排练。只有今天改为19点开始。下周一几点开始排练？",
+      "title": "Wie sonst oder nur diesmal?",
+      "titleZh": "和往常一样，还是只改这一次？",
+      "sourceId": "m02-l04",
+      "skill": "read",
+      "passage": "Heute ist Montag. Der Chor probt montags um 18 Uhr. Nur heute beginnt die Probe um 19 Uhr. Wann beginnt die Probe nächsten Montag?",
+      "feedback": {
+        "de": "„Nur heute“ bedeutet: Nächsten Montag gilt wieder die normale Zeit.",
+        "zh": "“只有今天”表示下周一恢复平时的时间。"
+      }
+    },
+    {
+      "id": "extra-m02-l04-weeklyException-3",
+      "type": "choice",
+      "prompt": "Lies jede Situation. Was gilt diesmal?",
+      "zh": "读一读每个情境。这一次怎么安排？",
+      "options": [
+        {
+          "text": "Wir treffen uns nicht.",
+          "zh": "这周不见面。"
+        },
+        {
+          "text": "Wir treffen uns am Freitag im Café.",
+          "zh": "周五在咖啡馆见。",
+          "feedback": {
+            "de": "Der Freitag im Café ist der normale Termin, aber das Treffen fällt diese Woche ausdrücklich aus.",
+            "zh": "星期五在咖啡馆见面是平时安排，但本周明确取消。"
+          }
+        },
+        {
+          "text": "Wir treffen uns am Freitag im Park.",
+          "zh": "周五在公园见。",
+          "feedback": {
+            "de": "Ein Ersatztreffen im Park wird nicht genannt; das Treffen fällt diese Woche aus.",
+            "zh": "没有提到改去公园见面，本周聚会已取消。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我们每周五在咖啡馆见面。这周的聚会取消了。我们下周才再见面。这周有什么安排？",
+      "title": "Wie sonst oder nur diesmal?",
+      "titleZh": "和往常一样，还是只改这一次？",
+      "sourceId": "m02-l04",
+      "skill": "read",
+      "passage": "Freitags treffen wir uns im Café. Diese Woche fällt das Treffen aus. Wir treffen uns erst nächste Woche wieder. Was machen wir diese Woche?",
+      "feedback": {
+        "de": "„Fällt aus“ heißt: Diese Woche gibt es kein Treffen.",
+        "zh": "“取消”表示这周不见面。"
+      }
+    }
+  ]
+}

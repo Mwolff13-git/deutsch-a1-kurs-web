@@ -1,0 +1,93 @@
+{
+  "id": "extra-m08-l02-hotel-nights",
+  "title": "Wie viele Nächte?",
+  "zh": "住几晚？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m08-l02-hotel-nights-1",
+      "type": "choice",
+      "prompt": "Wie viele Nächte?",
+      "zh": "住几晚？",
+      "options": [
+        {
+          "text": "2 Nächte",
+          "zh": "2晚",
+          "feedback": {
+            "de": "Die Nächte 18.–19., 19.–20. und 20.–21. liegen alle innerhalb der Buchung.",
+            "zh": "18 至 19 日、19 至 20 日、20 至 21 日的三晚都在预订内。"
+          }
+        },
+        {
+          "text": "3 Nächte",
+          "zh": "3晚"
+        },
+        {
+          "text": "4 Nächte",
+          "zh": "4晚",
+          "feedback": {
+            "de": "Am 21. Mai ist Abreise; die Nacht danach gehört nicht zur Buchung.",
+            "zh": "5 月 21 日离店，当晚不在预订内。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wie viele Nächte?",
+      "titleZh": "住几晚？",
+      "sourceId": "m08-l02",
+      "skill": "read",
+      "feedback": {
+        "de": "Vom 18. bis 21. Mai gibt es drei Nächte.",
+        "zh": "5月18日入住、21日退房，一共住三晚。"
+      },
+      "passage": "Erfundene Buchung:\nAnreise: 18. Mai.\nAbreise: 21. Mai.",
+      "passageZh": "虚构的预订：\n入住：5月18日。\n退房：5月21日。"
+    },
+    {
+      "id": "extra-m08-l02-hotel-nights-2",
+      "type": "choice",
+      "prompt": "Wie viele Nächte?",
+      "zh": "住几晚？",
+      "options": [
+        {
+          "text": "0 Nächte",
+          "zh": "0晚",
+          "feedback": {
+            "de": "Zwischen 30. April und 1. Mai liegt eine Nacht, auch wenn der Monat wechselt.",
+            "zh": "4 月 30 日到 5 月 1 日有一晚，虽然跨月也是一晚。"
+          }
+        },
+        {
+          "text": "1 Nacht",
+          "zh": "1晚"
+        },
+        {
+          "text": "2 Nächte",
+          "zh": "2晚",
+          "feedback": {
+            "de": "Am 1. Mai reist man ab. Die darauffolgende Nacht zählt nicht.",
+            "zh": "5 月 1 日离店，之后那一晚不计入。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wie viele Nächte?",
+      "titleZh": "住几晚？",
+      "sourceId": "m08-l02",
+      "skill": "read",
+      "feedback": {
+        "de": "Vom 30. April bis zum 1. Mai ist es eine Nacht.",
+        "zh": "4月30日入住，5月1日退房，住一晚。"
+      },
+      "passage": "Erfundene Buchung:\nAnreise: 30. April.\nAbreise: 1. Mai.",
+      "passageZh": "虚构的预订：\n入住：4月30日。\n退房：5月1日。"
+    }
+  ]
+}

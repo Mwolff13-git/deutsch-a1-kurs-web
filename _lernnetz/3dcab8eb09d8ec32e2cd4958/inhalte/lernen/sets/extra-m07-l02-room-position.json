@@ -1,0 +1,126 @@
+{
+  "id": "extra-m07-l02-room-position",
+  "title": "Links oder rechts?",
+  "zh": "左边还是右边？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m07-l02-room-position-1",
+      "type": "choice",
+      "prompt": "Was steht links vom Tisch?",
+      "zh": "桌子左边是什么？",
+      "options": [
+        {
+          "text": "Der Schrank",
+          "feedback": {
+            "de": "In der beschriebenen Reihe steht der Schrank rechts vom Tisch.",
+            "zh": "题中所列家具中，柜子在桌子右边。"
+          }
+        },
+        {
+          "text": "Das Bett"
+        },
+        {
+          "text": "Der Tisch",
+          "feedback": {
+            "de": "Der Tisch ist der Bezugspunkt; gesucht ist das Möbel links davon.",
+            "zh": "桌子是参照物，问的是它左边的家具。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "从正面看这一排家具。左右以你自己的视角为准。\n从左到右：床、桌子、柜子。",
+      "title": "Links oder rechts?",
+      "titleZh": "左边还是右边？",
+      "sourceId": "m07-l02",
+      "skill": "read",
+      "passage": "Du schaust von vorn auf die Reihe. Links und rechts gelten aus deiner Sicht.\nVon links nach rechts: Bett, Tisch, Schrank.",
+      "feedback": {
+        "de": "Links vom Tisch steht das Bett.",
+        "zh": "桌子左边是床。"
+      }
+    },
+    {
+      "id": "extra-m07-l02-room-position-2",
+      "type": "choice",
+      "prompt": "Was steht direkt rechts vom Bett?",
+      "zh": "紧挨着床右边的是什么？",
+      "options": [
+        {
+          "text": "Der Tisch"
+        },
+        {
+          "text": "Der Schrank",
+          "feedback": {
+            "de": "Der Schrank steht weiter rechts, hinter dem Tisch in der Reihe.",
+            "zh": "柜子在更右边，中间隔着桌子。"
+          }
+        },
+        {
+          "text": "Das Bett",
+          "feedback": {
+            "de": "Das Bett ist der Bezugspunkt; gesucht ist sein unmittelbarer rechter Nachbar.",
+            "zh": "床是参照物，问的是它紧挨着的右侧家具。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "从正面看这一排家具。左右以你自己的视角为准。\n从左到右：床、桌子、柜子。",
+      "title": "Links oder rechts?",
+      "titleZh": "左边还是右边？",
+      "sourceId": "m07-l02",
+      "skill": "read",
+      "passage": "Du schaust von vorn auf die Reihe. Links und rechts gelten aus deiner Sicht.\nVon links nach rechts: Bett, Tisch, Schrank.",
+      "feedback": {
+        "de": "Zwischen Bett und Tisch steht nichts.",
+        "zh": "床和桌子之间没有别的家具。"
+      }
+    },
+    {
+      "id": "extra-m07-l02-room-position-3",
+      "type": "choice",
+      "prompt": "Was steht rechts vom Tisch?",
+      "zh": "桌子右边是什么？",
+      "options": [
+        {
+          "text": "Der Tisch",
+          "feedback": {
+            "de": "Der Tisch ist der Bezugspunkt, nicht das Möbel rechts davon.",
+            "zh": "桌子是参照物，不是它右边的家具。"
+          }
+        },
+        {
+          "text": "Das Bett",
+          "feedback": {
+            "de": "Das Bett steht links vom Tisch, nicht rechts.",
+            "zh": "床在桌子左边，不是右边。"
+          }
+        },
+        {
+          "text": "Der Schrank"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "从正面看这一排家具。左右以你自己的视角为准。\n从左到右：床、桌子、柜子。",
+      "title": "Links oder rechts?",
+      "titleZh": "左边还是右边？",
+      "sourceId": "m07-l02",
+      "skill": "read",
+      "passage": "Du schaust von vorn auf die Reihe. Links und rechts gelten aus deiner Sicht.\nVon links nach rechts: Bett, Tisch, Schrank.",
+      "feedback": {
+        "de": "Rechts vom Tisch steht der Schrank.",
+        "zh": "桌子右边是柜子。"
+      }
+    }
+  ]
+}

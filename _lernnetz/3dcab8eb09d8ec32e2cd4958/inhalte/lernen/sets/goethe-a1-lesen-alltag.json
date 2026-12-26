@@ -1,0 +1,258 @@
+{
+  "id": "goethe-a1-lesen-alltag",
+  "title": "Lesetraining A1: Notizen, Schilder und Anzeigen",
+  "zh": "A1 阅读练习：便条、告示和广告",
+  "area": "ueben",
+  "track": "lesen",
+  "topic": "Lesen · Alltag und Prüfungsvorbereitung",
+  "entries": [
+    {
+      "id": "a1-r2-notiz-schirm",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Notiz vom Büro",
+      "titleZh": "办公室便条",
+      "prompt": "Stimmt die Aussage? Der Schirm ist noch im Büro.",
+      "zh": "读德语短文，判断这句话是否正确：雨伞还在办公室。",
+      "passage": "Mia, dein roter Schirm ist nicht mehr im Büro. Er ist jetzt bei Frau Beck im Erdgeschoss.",
+      "options": [
+        {
+          "text": "Richtig",
+          "zh": "正确",
+          "feedback": {
+            "de": "Der erste Satz enthält „nicht mehr“. Prüfe, welcher Ort im zweiten Satz steht.",
+            "zh": "第一句有“已经不再”。请看第二句提到的地点。"
+          }
+        },
+        {
+          "text": "Falsch",
+          "zh": "错误"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": {
+        "de": "„Nicht mehr im Büro“: Frau Beck hat den Schirm jetzt im Erdgeschoss.",
+        "zh": "“不在办公室了”：雨伞现在在底楼的 Beck 女士那里。"
+      }
+    },
+    {
+      "id": "a1-r2-notiz-eingang",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Nachricht zum Treffpunkt",
+      "titleZh": "见面地点留言",
+      "prompt": "Stimmt die Aussage? Tom soll am Eingang warten.",
+      "zh": "读德语短文，判断这句话是否正确：Tom 应该在入口等。",
+      "passage": "Tom, mein Zug kommt um 17 Uhr an. Warte bitte am Eingang, nicht am Gleis. Bis später! Lea",
+      "options": [
+        {
+          "text": "Richtig",
+          "zh": "正确"
+        },
+        {
+          "text": "Falsch",
+          "zh": "错误",
+          "feedback": {
+            "de": "Beide Orte kommen vor. Das „nicht“ zeigt, an welchem Ort Tom nicht warten soll.",
+            "zh": "文中提到了两个地方。请看“nicht”否定的是哪个地点。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": {
+        "de": "Lea bittet Tom: „Warte bitte am Eingang“. Am Gleis soll er nicht warten.",
+        "zh": "Lea 请 Tom 在入口等，不要在站台等。"
+      }
+    },
+    {
+      "id": "a1-r2-mitteilung-kurs",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Aushang zum Deutschkurs",
+      "titleZh": "德语课通知",
+      "prompt": "Stimmt die Aussage? Der Deutschkurs beginnt heute später als sonst.",
+      "zh": "读德语短文，判断这句话是否正确：今天的德语课比平时开始得晚。",
+      "passage": "Der Deutschkurs beginnt heute wie immer um 18 Uhr. Nur der Raum ist neu: Raum 8 statt Raum 3.",
+      "options": [
+        {
+          "text": "Richtig",
+          "zh": "正确",
+          "feedback": {
+            "de": "Die Uhrzeit und der Raum sind zwei verschiedene Angaben. Achte darauf, was sich wirklich ändert.",
+            "zh": "时间和教室是两条不同的信息。请看哪一项真的变了。"
+          }
+        },
+        {
+          "text": "Falsch",
+          "zh": "错误"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": {
+        "de": "„Wie immer um 18 Uhr“: Die Zeit bleibt gleich. Nur der Raum ändert sich.",
+        "zh": "“和往常一样，18 点开始”：时间不变，只换了教室。"
+      }
+    },
+    {
+      "id": "a1-r2-schild-buecherei",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Schild an der Bücherei",
+      "titleZh": "图书馆告示",
+      "prompt": "Stimmt die Aussage? Man kann Bücher nachts zurückgeben.",
+      "zh": "读德语短文，判断这句话是否正确：晚上也可以还书。",
+      "passage": "Bücher zurückgeben? Die Box vor der Bücherei ist auch nachts offen.",
+      "options": [
+        {
+          "text": "Richtig",
+          "zh": "正确"
+        },
+        {
+          "text": "Falsch",
+          "zh": "错误",
+          "feedback": {
+            "de": "Im Schild steht etwas über die Box vor der Tür. Es geht nicht um die Öffnungszeiten der Bücherei.",
+            "zh": "告示说的是门外的还书箱，不是图书馆的开门时间。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": {
+        "de": "Die Rückgabebox ist „auch nachts“ offen. Für die Rückgabe muss die Bücherei nicht offen sein.",
+        "zh": "还书箱“夜里也”开放。还书不需要等图书馆开门。"
+      }
+    },
+    {
+      "id": "a1-r2-schild-schwimmbad",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Schild am Schwimmbad",
+      "titleZh": "游泳馆告示",
+      "prompt": "Stimmt die Aussage? Ein Kind darf am Sonntag allein schwimmen.",
+      "zh": "读德语短文，判断这句话是否正确：小孩周日可以独自游泳。",
+      "passage": "Schwimmen am Sonntag: Kinder nur mit einer erwachsenen Person.",
+      "options": [
+        {
+          "text": "Richtig",
+          "zh": "正确",
+          "feedback": {
+            "de": "Achte auf „nur mit“: Welche Bedingung gilt für Kinder?",
+            "zh": "请注意“nur mit”：小孩要满足什么条件？"
+          }
+        },
+        {
+          "text": "Falsch",
+          "zh": "错误"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": {
+        "de": "„Nur mit“ bedeutet hier: Eine erwachsene Person muss dabei sein.",
+        "zh": "这里的“只有……才可以”表示：儿童必须由一位成年人陪同。"
+      }
+    },
+    {
+      "id": "a1-r2-anzeigen-zimmer",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Unterkunft finden",
+      "titleZh": "找住宿",
+      "prompt": "Sie möchten genau eine Nacht bleiben. Welche Anzeige passt?",
+      "zh": "您只想住一晚。 选择符合要求的广告。",
+      "passage": "A · Zimmer am Park\nAuch für eine Nacht. 45 Euro pro Nacht.\n\nB · Zimmer am See\nAb zwei Nächten. 40 Euro pro Nacht.",
+      "options": [
+        {
+          "text": "Anzeige A",
+          "zh": "广告 A"
+        },
+        {
+          "text": "Anzeige B",
+          "zh": "广告 B",
+          "feedback": {
+            "de": "Der Preis allein reicht nicht. Bei „ab zwei Nächten“ ist eine Nacht nicht möglich.",
+            "zh": "光看价格不够。“ab zwei Nächten”表示至少两晚。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": {
+        "de": "Bei A ist eine Nacht möglich. B verlangt mindestens zwei Nächte.",
+        "zh": "A 可以只住一晚。B 至少要住两晚。"
+      }
+    },
+    {
+      "id": "a1-r2-anzeigen-fahrrad",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Ein Fahrrad ausleihen",
+      "titleZh": "租自行车",
+      "prompt": "Sie möchten am Dienstag um 13 Uhr ein Fahrrad ausleihen. Welche Anzeige passt?",
+      "zh": "您想周二 13 点租一辆自行车。 选择符合要求的广告。",
+      "passage": "A · Radverleih Nord\nDienstag von 8 bis 12 Uhr offen.\n\nB · Radverleih Süd\nDienstag von 12 bis 18 Uhr offen.",
+      "options": [
+        {
+          "text": "Anzeige A",
+          "zh": "广告 A",
+          "feedback": {
+            "de": "„Bis 12 Uhr“: Um 13 Uhr ist dieses Geschäft schon geschlossen.",
+            "zh": "“bis 12 Uhr”表示营业到 12 点。13 点这家店已经关门了。"
+          }
+        },
+        {
+          "text": "Anzeige B",
+          "zh": "广告 B"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": {
+        "de": "Um 13 Uhr ist Radverleih Süd offen, denn 13 Uhr liegt zwischen 12 und 18 Uhr.",
+        "zh": "南部租车点 12 点至 18 点营业，所以 13 点营业。"
+      }
+    },
+    {
+      "id": "a1-r2-anzeigen-kochkurs",
+      "type": "choice",
+      "sourceType": "own-goethe-r2-reading",
+      "title": "Einen Kochkurs wählen",
+      "titleZh": "选烹饪课",
+      "prompt": "Sie arbeiten von Montag bis Freitag. Sie möchten am Samstag kochen lernen. Welche Anzeige passt?",
+      "zh": "您周一至周五上班，想周六学做饭。 选择符合要求的广告。",
+      "passage": "A · Kochkurs am Markt\nSamstags um 10 Uhr.\n\nB · Kochkurs im Stadtteilhaus\nMittwochs um 18 Uhr.",
+      "options": [
+        {
+          "text": "Anzeige A",
+          "zh": "广告 A"
+        },
+        {
+          "text": "Anzeige B",
+          "zh": "广告 B",
+          "feedback": {
+            "de": "„Mittwochs“ bedeutet „jeden Mittwoch“. Vergleiche den Kurstag mit der Vorgabe in der Aufgabe.",
+            "zh": "“mittwochs”表示“每周三”。请把上课日期与题目的要求对照。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": {
+        "de": "A findet samstags statt. Mittwoch gehört zu den Arbeitstagen der Person.",
+        "zh": "A 在周六上课。周三是这位学习者的工作日。"
+      }
+    }
+  ]
+}

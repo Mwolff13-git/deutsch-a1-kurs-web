@@ -1,0 +1,149 @@
+{
+  "id": "themenwortschatz-m03",
+  "title": "Familie und Alltag",
+  "zh": "家庭与日常生活",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-1a43ebbb123c2853f963",
+      "type": "card",
+      "prompt": "der Mann",
+      "zh": "男人；丈夫",
+      "words": [
+        {
+          "text": "der Mann",
+          "zh": "男人；丈夫",
+          "ipa": "dɛɾ ˈman"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/56c2e07f8e8be5f59f71e27e52c184726df1b8cd5a123d3b35d913f768d09458.wav",
+        "slow": "medien/lernen/cd79a8a5688d1d5a0f9ec4c206e565bf9eb236063f6ddadb8fead4a497136b0e.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-1a43ebbb123c2853f963",
+      "passage": "Mein Mann kocht heute für uns."
+    },
+    {
+      "id": "orig-76efbfe418ce09496398",
+      "type": "card",
+      "prompt": "allein",
+      "zh": "独自",
+      "words": [
+        {
+          "text": "allein",
+          "zh": "独自",
+          "ipa": "alˈaɪn"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/41b76169e271cf0bf0cb8d3b6cc5c5c9188f275a4c4a655ed6e3de22ee5e4796.wav",
+        "slow": "medien/lernen/3547541fe34ab13ffca363fe6d891f5bacc96e92840e3ad8d015c1503a6137ba.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-76efbfe418ce09496398",
+      "passage": "Meine Tante lebt allein in Bonn."
+    },
+    {
+      "id": "orig-12c4b923f076dfa09b2e",
+      "type": "card",
+      "prompt": "die Tante",
+      "zh": "姑妈；姨妈等",
+      "words": [
+        {
+          "text": "die Tante",
+          "zh": "姑妈；姨妈等",
+          "ipa": "diː ˈtantə"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/983f18102bf938a0e31445fd1b3468e6afbba03d5ff8534ae0dadb0931781518.wav",
+        "slow": "medien/lernen/72e7936fdbad0f40d72d3057e179b343366831ddb05067b93d37fe1f8eb827ad.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-12c4b923f076dfa09b2e",
+      "passage": "Meine Tante ist die Schwester von meinem Vater."
+    },
+    {
+      "id": "orig-84dc09f603a1c83031ab",
+      "type": "card",
+      "prompt": "der Onkel",
+      "zh": "叔叔；舅舅等",
+      "words": [
+        {
+          "text": "der Onkel",
+          "zh": "叔叔；舅舅等",
+          "ipa": "dɛɾ ˈɔnkəl"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/70f5946193e57afebf990ed194542869a1b1260c804e3c50b527d1be6d55cb3f.wav",
+        "slow": "medien/lernen/a32a762ac946e3f5eb643e465bf746641651860b961ac9cf85a7910b418f1f22.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-84dc09f603a1c83031ab",
+      "passage": "Mein Onkel holt mich vom Bahnhof ab."
+    },
+    {
+      "id": "orig-9467639b14651e9c329a",
+      "type": "card",
+      "prompt": "die Oma",
+      "zh": "奶奶；外婆",
+      "words": [
+        {
+          "text": "die Oma",
+          "zh": "奶奶；外婆",
+          "ipa": "diː ˈoːma"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/ce80fbfb76f3fa16b16d1c43851673faf0fc540d9637766a4c33d39b252b2bd8.wav",
+        "slow": "medien/lernen/86f0a3ff32660861e1de0aab2d162c05b50b779de517ece6af911fdf30751ef4.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-9467639b14651e9c329a",
+      "passage": "Am Freitag besuchen wir meine Oma."
+    },
+    {
+      "id": "orig-59cd0f6487285c136bff",
+      "type": "card",
+      "prompt": "der Opa",
+      "zh": "爷爷；外公",
+      "words": [
+        {
+          "text": "der Opa",
+          "zh": "爷爷；外公",
+          "ipa": "dɛɾ ˈoːpa"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/85d786e1a3665d505d452248fc2d66e806bd279aa8c35d2ea247ef7bd05f0654.wav",
+        "slow": "medien/lernen/808dba87b311694bbf82c9d93e976ed51c581657adf0be0c6ab44d6e10e375d1.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-59cd0f6487285c136bff",
+      "passage": "Mein Opa liest mir ein Buch vor."
+    },
+    {
+      "id": "orig-58edc38eaf9258551933",
+      "type": "card",
+      "prompt": "das Baby",
+      "zh": "婴儿",
+      "words": [
+        {
+          "text": "das Baby",
+          "zh": "婴儿",
+          "ipa": "das ˈbeːbi"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/5162d3d35944142db112fc6a89d5bb09a6a8324dfd3aee65ae275bd9a965f9de.wav",
+        "slow": "medien/lernen/23fdf256fe1000950ab587ecf30c5481f9b2e79fafc90e8b32b78a528ea5e3c0.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-58edc38eaf9258551933",
+      "passage": "Das Baby schläft im Kinderzimmer."
+    }
+  ]
+}

@@ -49,7 +49,7 @@ try{
  await call('Page.navigate',{url:home+'#start'});
  await eventually("document.querySelector('#inhalt').textContent.includes('Übersicht lädt')",'menu loading');
  await ev("location.hash='#ueben'");
- await eventually("document.querySelector('#inhalt').textContent.includes('Gezielt üben')",'unrelated route while loading');
+ await eventually("document.querySelector('#inhalt').textContent.includes('Übungsbereiche laden')||!!document.querySelector('[data-practice-catalog]')||document.querySelector('#inhalt').textContent.includes('Gezielt üben')",'unrelated route while loading');
  await ev("location.hash='#fortschritt'");
  await eventually("document.querySelector('#inhalt').textContent.includes('Übersicht lädt')",'fresh loading under progress nav');
  await eventually("Array.from(document.querySelectorAll('#inhalt button')).some(b=>b.textContent.includes('Übersicht erneut laden'))",'bounded menu deadline');

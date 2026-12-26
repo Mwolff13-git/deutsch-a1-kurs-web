@@ -83,15 +83,22 @@ try{
    assert.equal(await practiceHeading(p).evaluate(h=>h===document.activeElement),false);
    assert.ok(!requests.some(url=>url.endsWith('/verb-levels-v1.json')||url.endsWith('/verb-vertiefung-v1.json')));
    const regular=await p.locator('.course-hero .study-resume-action').getAttribute('href');
-   const smallSearch=p.getByRole('link',{name:'Thema oder Übung finden · 搜索主题或练习'});
-   assert.equal(await smallSearch.count(),1);
-   const searchHref=await smallSearch.getAttribute('href');
-   assert.ok(new URL(searchHref,base).pathname.endsWith('/faehigkeiten-baum.html'));
-   assert.equal(params(searchHref)['netz-suche'],'1');
-   assert.ok(!params(searchHref)['netz-zurueck']);
-   const practiceLinks=await p.locator('.course-practice-links a').count();
-   assert.equal(practiceLinks,2);
-   assert.equal(await p.getByRole('link',{name:/Alle Übungsbereiche/}).getAttribute('href'),'#ueben');
+   assert.equal(await p.getByRole('link',{name:'Thema oder Übung finden · 搜索主题或练习'}).count(),0);
+   assert.equal(await p.locator('a[href*="netz-suche="]').count(),0);
+   const wide=p.locator('.course-wide-grid > a');
+   assert.deepEqual(await wide.evaluateAll(links=>links.map(a=>a.dataset.moduleAccent)),
+     ['ueben','lernnetz','pruefungen','einstellungen']);
+   for(const [id,href] of [['ueben','#ueben'],['einstellungen','#einstellungen']]){
+     const card=wide.and(p.locator('[data-module-accent="'+id+'"]'));
+     assert.equal(await card.getAttribute('href'),href);
+     assert.equal(await card.locator('svg.course-icon path').count(),2);
+     assert.ok(await card.evaluate(a=>a.getBoundingClientRect().width===a.parentElement.getBoundingClientRect().width));
+     if(mobile)await card.tap();else {await card.focus();await p.keyboard.press('Enter');}
+     await p.waitForFunction(hash=>location.hash===hash,href);
+     if(id==='ueben')await p.getByRole('searchbox').waitFor();
+     else await p.getByRole('button',{name:/Lernstand exportieren/}).waitFor();
+     await p.goBack();await p.locator('.course-wide-grid').waitFor();
+   }
    for(const [route,query] of [['ueben','Essen'],['modul/wortschatz','Brot'],['modul/hoeren','Montag'],['modul/satzbau','ich'],['modul/zahlen','Uhr']]){
     await p.goto(base+'#'+route);
     const oldInput=p.getByRole('searchbox');await oldInput.fill(query);
