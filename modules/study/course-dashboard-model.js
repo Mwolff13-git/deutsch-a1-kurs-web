@@ -164,6 +164,16 @@ export function courseModuleVariants(rows){
 export function courseProgressReadable(snapshot){
   return !!snapshot&&!snapshot.warnings?.some(w=>w==='storage'||w==='damaged');
 }
+// Both dashboard surfaces use the same concrete ordinary-course suggestion.
+export function courseRevisitTarget(overview){
+  const row=overview?.revisit;
+  if(typeof row?.key!=='string')return null;
+  const [setId,entryId,extra]=row.key.split('/');
+  const area=row.set?.area;
+  if(extra!==undefined||!valid(setId)||!valid(entryId)||row.set?.id!==setId||
+     !['lernweg','ueben'].includes(area)||isExamSet(row.set))return null;
+  return row.href==='#'+area+'/'+setId+'/'+entryId?row:null;
+}
 export function courseOverview(index,snapshot,now=Date.now()){
   if(!courseProgressReadable(snapshot))return null;
   const counts=new Map([['kurs',{done:0,total:0,repeat:0}],['lernweg',{done:0,total:0,repeat:0}],

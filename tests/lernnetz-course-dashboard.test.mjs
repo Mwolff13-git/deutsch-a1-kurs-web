@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {courseEntryIndex,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from '../modules/study/course-dashboard-model.js';
+import {courseEntryIndex,courseNavPosition,courseOverview,courseRevisitTarget,courseRoute,moduleDefinitions,resolveCourseIndex} from '../modules/study/course-dashboard-model.js';
 import {navDestinations} from '../modules/study/course-navigation.js';
 import {isExamSet} from '../modules/study/exam-network-policy.js';
 import {resolveCourseEntry} from '../verben/modules/course-entry.js';
@@ -86,4 +86,31 @@ test('graph and embedded verb navigation both belong to the exam shielded conten
     assert.equal(scripts[0],'modules/study/exam-page-shield.js');
     assert.ok(scripts.includes('modules/study/course-navigation.js'));
   }
+});
+
+test('homepage reading and writing are existing ordinary sets with shared entry identities',()=>{
+  for(const [id,count] of [['goethe-a1-lesen-alltag',8],['goethe-a1-schreiben-alltag',4]]){
+    const set=catalogue.get(id), rows=index.all.filter(row=>row.set.id===id);
+    assert.equal(isExamSet(set),false);
+    assert.equal(courseRoute('#ueben/'+id).id,id);
+    assert.equal(rows.length,count);
+    assert.ok(rows.every(row=>row.href==='#ueben/'+row.key));
+  }
+});
+
+test('homepage and progress share an eligible concrete repeat target without fallback',()=>{
+  const read=index.all.find(row=>row.set.id==='goethe-a1-lesen-alltag');
+  const write=index.all.find(row=>row.set.id==='goethe-a1-schreiben-alltag');
+  const records=new Map([[read.key,{result:'correct',at:10,dueAt:100}]]);
+  assert.equal(courseRevisitTarget(courseOverview(index,{records},99)),null);
+  assert.equal(courseRevisitTarget(courseOverview(index,{records},100)).href,read.href);
+  records.set(write.key,{result:'attempted',at:30,dueAt:120});
+  assert.equal(courseRevisitTarget(courseOverview(index,{records},99)).href,write.href);
+  assert.equal(courseRevisitTarget(courseOverview(index,{records},100)).href,read.href);
+  assert.equal(courseRevisitTarget(courseOverview(index,{records,warnings:['storage']},100)),null);
+  assert.equal(courseRevisitTarget(courseOverview(index,{records,warnings:['damaged']},100)),null);
+  assert.equal(courseRevisitTarget({revisit:{...read,href:'https://example.test/'+read.href}}),null);
+  assert.equal(courseRevisitTarget({revisit:{...read,href:'#ueben/'+read.set.id}}),null);
+  const exam=sets.find(isExamSet), key=exam.id+'/item';
+  assert.equal(courseRevisitTarget({revisit:{set:exam,key,href:'#'+exam.area+'/'+key}}),null);
 });
