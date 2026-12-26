@@ -67,7 +67,7 @@
       "id": "d06-m04-l02-listen-quiz",
       "type": "listen",
       "prompt": "Wie möchte der Gast den Kaffee?",
-      "zh": "注意方式或描述。",
+      "zh": "这位顾客想要什么样的咖啡？",
       "words": [
         {
           "text": "Wie",
@@ -226,7 +226,7 @@
       "id": "d06-m04-l02-read-quiz",
       "type": "choice",
       "prompt": "Was gehört nur zum großen Frühstück?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "哪一样只有大份早餐才有？",
       "words": [
         {
           "text": "Was",
@@ -359,7 +359,7 @@
       "id": "d06-m04-l02-review-quiz",
       "type": "choice",
       "prompt": "Was soll auf dem Brötchen fehlen?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "小面包上不要加什么？",
       "words": [
         {
           "text": "Was",
@@ -512,7 +512,7 @@
       "id": "d06-m04-l03-listen-quiz",
       "type": "listen",
       "prompt": "Welches warme Essen ist vegetarisch?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "哪道热菜是素食？",
       "words": [
         {
           "text": "Welches",
@@ -653,7 +653,7 @@
       "id": "d06-m04-l03-read-quiz",
       "type": "choice",
       "prompt": "Was kostet bei einem warmen Essen nichts extra?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "点一份热餐时，什么不用另外付费？",
       "words": [
         {
           "text": "Was",
@@ -800,7 +800,7 @@
       "id": "d06-m04-l03-review-quiz",
       "type": "choice",
       "prompt": "Wie können Sie Ihr Essen heute bezahlen?",
-      "zh": "注意方式或描述。",
+      "zh": "您今天可以怎样支付餐费？",
       "words": [
         {
           "text": "Wie",

@@ -61,7 +61,7 @@
       "id": "d16-m03-l03-listen-quiz",
       "type": "listen",
       "prompt": "Was macht Tim jetzt?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Tim 现在要做什么？",
       "words": [
         {
           "text": "Was",
@@ -191,7 +191,7 @@
       "id": "d16-m03-l03-read-quiz",
       "type": "choice",
       "prompt": "Was sollen die Bewohner heute tun?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "住户们今天应该做什么？",
       "words": [
         {
           "text": "Was",
@@ -329,7 +329,7 @@
       "id": "d16-m03-l03-review-quiz",
       "type": "choice",
       "prompt": "Was möchte Ole?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Ole 希望对方做什么？",
       "words": [
         {
           "text": "Was",
@@ -445,7 +445,7 @@
       "id": "d16-m07-l03-listen-quiz",
       "type": "listen",
       "prompt": "Wohin soll die Person das Fahrrad stellen?",
-      "zh": "注意目的地，不是现在的位置。",
+      "zh": "这个人应该把自行车放到哪里？",
       "words": [
         {
           "text": "Wohin",
@@ -596,7 +596,7 @@
       "id": "d16-m07-l03-read-quiz",
       "type": "choice",
       "prompt": "Was sollen Sie um 23 Uhr vermeiden?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "23 点时，您应该避免做什么？",
       "words": [
         {
           "text": "Was",
@@ -750,7 +750,7 @@
       "id": "d16-m07-l03-review-quiz",
       "type": "choice",
       "prompt": "Wo dürfen Fahrräder stehen?",
-      "zh": "注意地点。",
+      "zh": "自行车可以停在哪里？",
       "words": [
         {
           "text": "Wo",

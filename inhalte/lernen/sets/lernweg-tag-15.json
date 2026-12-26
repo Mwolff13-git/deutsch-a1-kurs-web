@@ -61,7 +61,7 @@
       "id": "d15-m07-l01-listen-quiz",
       "type": "listen",
       "prompt": "Wann ist die Besichtigung?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "什么时候看房？",
       "words": [
         {
           "text": "Wann",
@@ -313,7 +313,7 @@
       "id": "d15-m07-l01-review-quiz",
       "type": "choice",
       "prompt": "Ab wann können Sie einziehen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您最早何时可以入住？",
       "words": [
         {
           "text": "Ab",
@@ -446,7 +446,7 @@
       "id": "d15-m07-l02-listen-quiz",
       "type": "listen",
       "prompt": "Wo steht die Lampe?",
-      "zh": "注意地点。",
+      "zh": "灯放在哪里？",
       "words": [
         {
           "text": "Wo",
@@ -580,7 +580,7 @@
       "id": "d15-m07-l02-read-quiz",
       "type": "choice",
       "prompt": "Sie möchten den Tisch holen. Was sollen Sie zuerst tun?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您想去取桌子。首先应该做什么？",
       "words": [
         {
           "text": "Sie",
@@ -750,7 +750,7 @@
       "id": "d15-m07-l02-review-quiz",
       "type": "choice",
       "prompt": "Wo finden Sie das Regal?",
-      "zh": "注意地点。",
+      "zh": "您在哪里能找到置物架？",
       "words": [
         {
           "text": "Wo",

@@ -7,7 +7,7 @@ const root = new URL(process.argv.includes('--pages-root') ? '../' : '../dist/',
 const check = process.argv.includes('--check');
 const namespace = '_lernnetz';
 // Preserve currently public and already reviewed release bytes in their immutable URLs.
-const retainedPublicReleases = new Set(['6ad09c41346eb6cb33d5e33b','4acdf89a183fa6e403116742','719f86170aba16c5265eea59','04e8152b3790f11a3f557af4','7523c28722bf0a928b9ee4f3']);
+const retainedPublicReleases = new Set(['6ad09c41346eb6cb33d5e33b','4acdf89a183fa6e403116742','719f86170aba16c5265eea59','04e8152b3790f11a3f557af4','7523c28722bf0a928b9ee4f3','8ea35f0df676e70a083e11a9']);
 const marker = /<!-- lernnetz-release:start -->[\s\S]*?<!-- lernnetz-release:end -->\n?/g;
 const releaseToken = '{{lernnetz-release}}';
 const entryPages = ['index.html', 'faehigkeiten-baum.html', 'verben/index.html','uhr/index.html'];

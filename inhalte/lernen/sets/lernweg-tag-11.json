@@ -59,7 +59,7 @@
       "id": "d11-m06-l01-listen-quiz",
       "type": "listen",
       "prompt": "Was macht die Person an der Ampel?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这个人在红绿灯处做什么？",
       "words": [
         {
           "text": "Was",
@@ -207,7 +207,7 @@
       "id": "d11-m06-l01-read-quiz",
       "type": "choice",
       "prompt": "Wo wohnt Lea?",
-      "zh": "注意地点。",
+      "zh": "Lea 住在哪里？",
       "words": [
         {
           "text": "Wo",
@@ -322,7 +322,7 @@
       "id": "d11-m06-l01-review-quiz",
       "type": "choice",
       "prompt": "Was ist gegenüber vom Rathaus?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "市政厅对面是什么地方？",
       "words": [
         {
           "text": "Was",
@@ -468,7 +468,7 @@
       "id": "d11-m06-l02-listen-quiz",
       "type": "listen",
       "prompt": "Welche Linie fährt vom Rathaus zum Bahnhof?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "哪条线路从市政厅开往火车站？",
       "words": [
         {
           "text": "Welche",
@@ -623,7 +623,7 @@
       "id": "d11-m06-l02-read-quiz",
       "type": "choice",
       "prompt": "Sie sind um 8:00 Uhr am Nordbad und möchten zum Bahnhof. Wann fährt heute der erste Bus dorthin?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您 8:00 在 Nordbad 站，想去火车站。从这时起，今天最早可以搭几点的公交车去那里？",
       "words": [
         {
           "text": "Sie",
@@ -865,7 +865,7 @@
       "id": "d11-m06-l02-review-quiz",
       "type": "choice",
       "prompt": "Wo müssen Sie für die Fahrt vom Markt zum Nordbad umsteigen?",
-      "zh": "注意地点。",
+      "zh": "从 Markt 站前往 Nordbad 站，需要在哪里换乘？",
       "words": [
         {
           "text": "Wo",

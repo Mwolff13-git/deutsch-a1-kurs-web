@@ -88,7 +88,7 @@
       "id": "d07-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Woher kommt Kim?",
-      "zh": "注意出发点或来源。",
+      "zh": "Kim 来自哪里？",
       "options": [
         {
           "text": "Aus dem Kurs.",
@@ -223,7 +223,7 @@
       "id": "d07-redaktion-02-quiz",
       "type": "choice",
       "prompt": "Was ist die Hausnummer?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "门牌号是多少？",
       "options": [
         {
           "text": "Kiel",
@@ -364,7 +364,7 @@
       "id": "d07-redaktion-03-quiz",
       "type": "choice",
       "prompt": "Was passt?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "哪一项合适？",
       "options": [
         {
           "text": "Können Sie das bitte wiederholen?",

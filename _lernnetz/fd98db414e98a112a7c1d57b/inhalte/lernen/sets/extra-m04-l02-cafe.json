@@ -1,0 +1,135 @@
+{
+  "id": "extra-m04-l02-cafe",
+  "title": "Mit oder ohne?",
+  "zh": "加还是不加？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m04-l02-cafe-1",
+      "type": "choice",
+      "prompt": "Lies jede Bestellung. Was kommt in die Tasse?",
+      "zh": "读每句点单。杯里要加什么？",
+      "options": [
+        {
+          "text": "Milch und Zucker",
+          "zh": "加牛奶和糖"
+        },
+        {
+          "text": "Nur Milch",
+          "zh": "只加牛奶",
+          "feedback": {
+            "de": "Die Bestellung nennt ausdrücklich „und Zucker“.",
+            "zh": "顾客明确说了“und Zucker”，即还要加糖。"
+          }
+        },
+        {
+          "text": "Nur Zucker",
+          "zh": "只加糖",
+          "feedback": {
+            "de": "Die Bestellung nennt ausdrücklich „mit Milch“.",
+            "zh": "顾客明确说了“mit Milch”，即要加牛奶。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请给我一杯加牛奶和糖的咖啡。",
+      "title": "Mit oder ohne?",
+      "titleZh": "加还是不加？",
+      "sourceId": "m04-l02",
+      "skill": "read",
+      "passage": "Einen Kaffee mit Milch und Zucker, bitte.",
+      "feedback": {
+        "de": "Beide Zutaten stimmen mit der Bestellung überein.",
+        "zh": "牛奶和糖都按要求处理了。"
+      }
+    },
+    {
+      "id": "extra-m04-l02-cafe-2",
+      "type": "choice",
+      "prompt": "Lies jede Bestellung. Was kommt in die Tasse?",
+      "zh": "读每句点单。杯里要加什么？",
+      "options": [
+        {
+          "text": "Milch und Zucker",
+          "zh": "加牛奶和糖",
+          "feedback": {
+            "de": "„Ohne Zucker“ schließt den Zucker aus.",
+            "zh": "“ohne Zucker”表示不加糖。"
+          }
+        },
+        {
+          "text": "Nur Milch",
+          "zh": "只加牛奶"
+        },
+        {
+          "text": "Nur Zucker",
+          "zh": "只加糖",
+          "feedback": {
+            "de": "„Aber mit Milch“ verlangt Milch, während Zucker ausgeschlossen ist.",
+            "zh": "“aber mit Milch”表示要加牛奶，但不加糖。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请给我一杯不加糖、但加牛奶的咖啡。",
+      "title": "Mit oder ohne?",
+      "titleZh": "加还是不加？",
+      "sourceId": "m04-l02",
+      "skill": "read",
+      "passage": "Einen Kaffee ohne Zucker, aber mit Milch, bitte.",
+      "feedback": {
+        "de": "Beide Zutaten stimmen mit der Bestellung überein.",
+        "zh": "牛奶和糖都按要求处理了。"
+      }
+    },
+    {
+      "id": "extra-m04-l02-cafe-3",
+      "type": "choice",
+      "prompt": "Lies jede Bestellung. Was kommt in die Tasse?",
+      "zh": "读每句点单。杯里要加什么？",
+      "options": [
+        {
+          "text": "Ohne Milch, ohne Zucker",
+          "zh": "不加牛奶，不加糖",
+          "feedback": {
+            "de": "„Mit Zucker“ verlangt ausdrücklich Zucker.",
+            "zh": "“mit Zucker”明确表示加糖。"
+          }
+        },
+        {
+          "text": "Milch und Zucker",
+          "zh": "加牛奶和糖",
+          "feedback": {
+            "de": "„Ohne Milch“ schließt Milch aus.",
+            "zh": "“ohne Milch”表示不加牛奶。"
+          }
+        },
+        {
+          "text": "Nur Zucker",
+          "zh": "只加糖"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请给我一杯加糖、但不加牛奶的茶。",
+      "title": "Mit oder ohne?",
+      "titleZh": "加还是不加？",
+      "sourceId": "m04-l02",
+      "skill": "read",
+      "passage": "Einen Tee mit Zucker, aber ohne Milch, bitte.",
+      "feedback": {
+        "de": "Beide Zutaten stimmen mit der Bestellung überein.",
+        "zh": "牛奶和糖都按要求处理了。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "special-m06-l03-walkthrough",
+  "title": "Was ändert sich am Bahnhof?",
+  "zh": "车站通知改了什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m06-l03-walkthrough-1",
+      "type": "card",
+      "prompt": "Beispiel",
+      "zh": "示例",
+      "sourceType": "a1-instruction-example",
+      "passageZh": "只改了站台，发车时间不变。",
+      "sourceId": "m06-l03",
+      "passage": "Vorher: Bonn · 14:25 Uhr · Gleis 3\nGeschriebene Durchsage: Der Zug fährt heute von Gleis 6. Er fährt pünktlich.\nNachher: Bonn · 14:25 Uhr · Gleis 6\nNur das Gleis ändert sich. Die Uhrzeit bleibt gleich."
+    }
+  ]
+}

@@ -64,7 +64,7 @@
       "id": "d20-m08-l03-listen-quiz",
       "type": "listen",
       "prompt": "Wie ist das Wetter am Nachmittag?",
-      "zh": "注意方式或描述。",
+      "zh": "下午天气怎么样？",
       "words": [
         {
           "text": "Wie",
@@ -207,7 +207,7 @@
       "id": "d20-m08-l03-read-quiz",
       "type": "choice",
       "prompt": "Sie möchten am Nachmittag bei Sonne spazieren gehen. Wann passt es?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您想下午在阳光下散步。什么时候合适？",
       "words": [
         {
           "text": "Sie",
@@ -393,7 +393,7 @@
       "id": "d20-m08-l03-review-quiz",
       "type": "choice",
       "prompt": "Wann brauchen Sie wahrscheinlich einen Regenschirm?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您什么时候可能需要雨伞？",
       "words": [
         {
           "text": "Wann",
@@ -537,7 +537,7 @@
       "id": "d20-m11-l04-listen-quiz",
       "type": "listen",
       "prompt": "Was ist neu?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "有什么新变化？",
       "words": [
         {
           "text": "Was",
@@ -666,7 +666,7 @@
       "id": "d20-m11-l04-read-quiz",
       "type": "choice",
       "prompt": "Wo ist der Treffpunkt bei Regen?",
-      "zh": "注意地点。",
+      "zh": "下雨时在哪里见面？",
       "words": [
         {
           "text": "Wo",
@@ -805,7 +805,7 @@
       "id": "d20-m11-l04-review-quiz",
       "type": "choice",
       "prompt": "Was bedeutet das?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这是什么意思？",
       "words": [
         {
           "text": "Was",

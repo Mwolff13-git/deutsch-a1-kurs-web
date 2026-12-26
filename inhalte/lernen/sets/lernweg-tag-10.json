@@ -67,7 +67,7 @@
       "id": "d10-m02-l03-listen-quiz",
       "type": "listen",
       "prompt": "Welche Uhrzeit bietet die Praxis an?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "诊所给您安排的预约时间是什么时候？",
       "words": [
         {
           "text": "Welche",
@@ -210,7 +210,7 @@
       "id": "d10-m02-l03-read-quiz",
       "type": "choice",
       "prompt": "Sie möchten am Nachmittag zur Anmeldung kommen. Wann geht das?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您想下午来办理登记。什么时候可以来？",
       "words": [
         {
           "text": "Sie",
@@ -383,7 +383,7 @@
       "id": "d10-m02-l03-review-quiz",
       "type": "choice",
       "prompt": "Wann kann Frau Chen das Buch holen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "Chen 女士什么时候能去取书？",
       "words": [
         {
           "text": "Wann",
@@ -529,7 +529,7 @@
       "id": "d10-m10-l03-listen-quiz",
       "type": "listen",
       "prompt": "Wann ist der neue Termin?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "新的预约时间是什么时候？",
       "words": [
         {
           "text": "Wann",
@@ -673,7 +673,7 @@
       "id": "d10-m10-l03-read-quiz",
       "type": "choice",
       "prompt": "Was machen Sie zuerst?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "您首先要做什么？",
       "words": [
         {
           "text": "Was",
@@ -801,7 +801,7 @@
       "id": "d10-m10-l03-review-quiz",
       "type": "choice",
       "prompt": "Was soll die Person tun?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这个人应该做什么？",
       "words": [
         {
           "text": "Was",

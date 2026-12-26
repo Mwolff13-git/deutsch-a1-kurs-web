@@ -1,0 +1,126 @@
+{
+  "id": "extra-m05-l01-market-quantity",
+  "title": "Was kommt in die Tüte?",
+  "zh": "袋子里该装什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m05-l01-market-quantity-1",
+      "type": "choice",
+      "prompt": "Drei Bestellungen auf einem Wochenmarkt in Deutschland. Welche Mengen möchten die Kunden am Ende?",
+      "zh": "在德国的露天市场，三位顾客分别买东西。他们最后各要多少？",
+      "options": [
+        {
+          "text": "1 kg Birnen, 500 g Äpfel",
+          "feedback": {
+            "de": "Ein Pfund Birnen sind hier 500 g, nicht 1 kg.",
+            "zh": "这里一个 Pfund 的梨是 500 克，不是 1 公斤。"
+          }
+        },
+        {
+          "text": "500 g Birnen, 500 g Äpfel",
+          "feedback": {
+            "de": "Die Birnenmenge stimmt, aber bei den Äpfeln ist ein ganzes Kilo gemeint.",
+            "zh": "梨的数量对了，但苹果需要整整 1 公斤。"
+          }
+        },
+        {
+          "text": "500 g Birnen, 1 kg Äpfel"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请给我500克梨和一公斤苹果。",
+      "title": "Was kommt in die Tüte?",
+      "titleZh": "袋子里该装什么？",
+      "sourceId": "m05-l01",
+      "skill": "read",
+      "passage": "Ein Pfund Birnen und ein Kilo Äpfel, bitte.",
+      "feedback": {
+        "de": "Hier auf dem Markt bedeutet ein Pfund 500 Gramm. Die Person möchte ein Kilo Äpfel.",
+        "zh": "在这里的市场上，ein Pfund 指500克。苹果要一公斤。"
+      }
+    },
+    {
+      "id": "extra-m05-l01-market-quantity-2",
+      "type": "choice",
+      "prompt": "Drei Bestellungen auf einem Wochenmarkt in Deutschland. Welche Mengen möchten die Kunden am Ende?",
+      "zh": "在德国的露天市场，三位顾客分别买东西。他们最后各要多少？",
+      "options": [
+        {
+          "text": "2 Tomaten, 1 kg Kartoffeln"
+        },
+        {
+          "text": "2 kg Tomaten, 1 kg Kartoffeln",
+          "feedback": {
+            "de": "„Zwei Tomaten“ zählt Stücke, nicht zwei Kilogramm.",
+            "zh": "“Zwei Tomaten”按个数计量，不是 2 公斤。"
+          }
+        },
+        {
+          "text": "2 Tomaten, 1 Kartoffel",
+          "feedback": {
+            "de": "„Ein Kilo Kartoffeln“ meint das Gewicht, nicht eine einzige Kartoffel.",
+            "zh": "“Ein Kilo Kartoffeln”指重量，并非一个土豆。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请给我两个番茄，再要一公斤土豆。",
+      "title": "Was kommt in die Tüte?",
+      "titleZh": "袋子里该装什么？",
+      "sourceId": "m05-l01",
+      "skill": "read",
+      "passage": "Zwei Tomaten, bitte. Und ein Kilo Kartoffeln.",
+      "feedback": {
+        "de": "Zwei Tomaten sind zwei Stück. Bei den Kartoffeln zählt das Gewicht.",
+        "zh": "番茄按个数买，要两个；土豆按重量买，要一公斤。"
+      }
+    },
+    {
+      "id": "extra-m05-l01-market-quantity-3",
+      "type": "choice",
+      "prompt": "Drei Bestellungen auf einem Wochenmarkt in Deutschland. Welche Mengen möchten die Kunden am Ende?",
+      "zh": "在德国的露天市场，三位顾客分别买东西。他们最后各要多少？",
+      "options": [
+        {
+          "text": "1 kg Äpfel, 2 Birnen",
+          "feedback": {
+            "de": "Die Kundin korrigiert ein Kilo auf ein halbes Kilo.",
+            "zh": "顾客把 1 公斤改成了半公斤。"
+          }
+        },
+        {
+          "text": "500 g Äpfel, 2 Birnen"
+        },
+        {
+          "text": "1,5 kg Äpfel, 2 Birnen",
+          "feedback": {
+            "de": "Ein halbes Kilo sind 500 g, nicht 1,5 kg.",
+            "zh": "半公斤是 500 克，不是 1.5 公斤。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "请给我一公斤苹果。不，还是只要半公斤。再要两个梨。",
+      "title": "Was kommt in die Tüte?",
+      "titleZh": "袋子里该装什么？",
+      "sourceId": "m05-l01",
+      "skill": "read",
+      "passage": "Ein Kilo Äpfel, bitte. Nein, doch nur ein halbes Kilo. Dazu zwei Birnen.",
+      "feedback": {
+        "de": "Ein halbes Kilo sind 500 Gramm. Die zwei Birnen kommen dazu.",
+        "zh": "半公斤就是500克，另外还要两个梨。"
+      }
+    }
+  ]
+}

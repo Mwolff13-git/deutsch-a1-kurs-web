@@ -67,7 +67,7 @@
       "id": "d23-m05-l02-listen-quiz",
       "type": "listen",
       "prompt": "Wann möchte Yan das Brot abholen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "Yan 想什么时候去取面包？",
       "words": [
         {
           "text": "Wann",
@@ -220,7 +220,7 @@
       "id": "d23-m05-l02-read-quiz",
       "type": "choice",
       "prompt": "Welche Bestellung kostet drei Euro?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "哪份点单一共是三欧元？",
       "words": [
         {
           "text": "Welche",
@@ -358,7 +358,7 @@
       "id": "d23-m05-l02-review-quiz",
       "type": "choice",
       "prompt": "Was können Sie heute nicht bestellen?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "您今天不能点什么？",
       "words": [
         {
           "text": "Was",
@@ -516,7 +516,7 @@
       "id": "d23-m05-l03-listen-quiz",
       "type": "listen",
       "prompt": "Welche Jacke kauft die Person?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "这个人买哪件夹克？",
       "words": [
         {
           "text": "Welche",
@@ -764,7 +764,7 @@
       "id": "d23-m05-l03-review-quiz",
       "type": "choice",
       "prompt": "Welche Größe möchte die Person probieren?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "这个人想试穿什么尺码？",
       "words": [
         {
           "text": "Welche",

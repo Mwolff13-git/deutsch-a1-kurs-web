@@ -1,0 +1,237 @@
+{
+  "id": "finder-21",
+  "title": "Schule und Elternabend",
+  "zh": "学校与家长会",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-i01",
+      "type": "choice",
+      "prompt": "Was soll das Kind mitbringen?",
+      "options": [
+        {
+          "text": "Eine Flasche Wasser.",
+          "zh": "一瓶水。"
+        },
+        {
+          "text": "Ein Mittagessen.",
+          "zh": "一份午餐。",
+          "feedback": {
+            "de": "Das Mittagessen bekommen die Kinder vor Ort.",
+            "zh": "孩子们会在当地得到午餐，不需要自带。"
+          }
+        },
+        {
+          "text": "Ein Schulbuch.",
+          "zh": "一本课本。",
+          "feedback": {
+            "de": "Ein Schulbuch wird für den Ausflug nicht verlangt.",
+            "zh": "出游通知没有要求带课本。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Eine Nachricht für die Eltern",
+      "titleZh": "给家长的通知",
+      "sourceId": "alltag-i01",
+      "skill": "read",
+      "passage": "Liebe Eltern, am Freitag hat die Klasse einen Ausflug. Bitte geben Sie Ihrem Kind eine Flasche Wasser mit. Das Mittagessen bekommen die Kinder vor Ort.",
+      "feedback": {
+        "de": "Eine Flasche Wasser soll das Kind mitbringen. Das Mittagessen gibt es vor Ort.",
+        "zh": "孩子要带一瓶水，午饭在活动地点提供。"
+      }
+    },
+    {
+      "id": "a1-alltag-i02",
+      "type": "listen",
+      "prompt": "Wo findet der Elternabend statt?",
+      "options": [
+        {
+          "text": "In Raum 18.",
+          "zh": "在18号房间。",
+          "feedback": {
+            "de": "Achtzehn Uhr ist der Beginn des Elternabends, nicht die Raumnummer.",
+            "zh": "18点是家长会开始的时间，不是教室号码。"
+          }
+        },
+        {
+          "text": "In Raum 40.",
+          "zh": "在40号房间。",
+          "feedback": {
+            "de": "Raum vierzig ist ausdrücklich nicht der Treffpunkt.",
+            "zh": "录音明确说不是在40号房间集合。"
+          }
+        },
+        {
+          "text": "In Raum 14.",
+          "zh": "在14号房间。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/f255f1c70188643e4f847de31aec2919ca0617f7afa4d1f30476814bd3ae8798.wav",
+        "slow": "medien/lernen/5c13460cf36d887d36846693bf1b1621af9e5f58e3d6d868b1cf4ce3a4822372.wav"
+      },
+      "sourceType": "finder",
+      "title": "Ein anderer Raum für den Elternabend",
+      "titleZh": "家长会换教室了",
+      "sourceId": "alltag-i02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Elternabend findet in Raum 14 statt, nicht in Raum 40. 18 Uhr ist die Uhrzeit.",
+        "zh": "家长会在十四号教室举行，不是在四十号教室。十八点是开始时间。"
+      },
+      "transcript": [
+        "Guten Abend. Der Elternabend beginnt um achtzehn Uhr. Wir treffen uns in Raum vierzehn, nicht in Raum vierzig. Danke."
+      ]
+    },
+    {
+      "id": "a1-alltag-i03",
+      "type": "choice",
+      "prompt": "An welchem Tag öffnet die Schulbücherei um 12:30 Uhr?",
+      "options": [
+        {
+          "text": "Am Montag.",
+          "zh": "星期一。",
+          "feedback": {
+            "de": "Am Montag wird keine Öffnung um 12:30 Uhr genannt.",
+            "zh": "通知没有说星期一12:30开门。"
+          }
+        },
+        {
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
+        },
+        {
+          "text": "Am Mittwoch.",
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Am Mittwoch öffnet die Schulbücherei um 14 Uhr.",
+            "zh": "星期三学校图书馆14点开门。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Die Bücherei öffnet früher",
+      "titleZh": "图书馆提前开门",
+      "sourceId": "alltag-i03",
+      "skill": "read",
+      "passage": "Die Schulbücherei öffnet am Dienstag schon um 12:30 Uhr. Am Mittwoch öffnet sie wie immer um 14 Uhr. Am Donnerstag bleibt sie geschlossen.",
+      "feedback": {
+        "de": "Am Dienstag öffnet die Schulbücherei schon um 12:30 Uhr. Am Mittwoch öffnet sie um 14 Uhr.",
+        "zh": "学校图书馆星期二十二点半开门，星期三十四点开门。"
+      }
+    },
+    {
+      "id": "a1-alltag-i04",
+      "type": "listen",
+      "prompt": "Welchen neuen Termin schlägt Frau Sommer vor?",
+      "options": [
+        {
+          "text": "Mittwoch um 17 Uhr.",
+          "zh": "星期三 17点。"
+        },
+        {
+          "text": "Montag um 16 Uhr.",
+          "zh": "星期一 16点。",
+          "feedback": {
+            "de": "Montag um 16 Uhr passt Frau Sommer nicht; das ist der alte Termin.",
+            "zh": "Sommer 女士星期一16点没有空，这是原预约时间。"
+          }
+        },
+        {
+          "text": "Mittwoch um 16 Uhr.",
+          "zh": "星期三 16点。",
+          "feedback": {
+            "de": "Mittwoch ist richtig, aber der Vorschlag lautet 17 Uhr.",
+            "zh": "星期三正确，但提议的是17点。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/0f790909a3a7515e158fa79a93f7b079eaab1a288ceca1cb24a0a1e929c5c620.wav",
+        "slow": "medien/lernen/312ecfc405c0663c9e01aad5dc4f3afa338bffc44dd769df0c1d2ceb9a999552.wav"
+      },
+      "sourceType": "finder",
+      "title": "Ein neuer Gesprächstermin",
+      "titleZh": "新的谈话时间",
+      "sourceId": "alltag-i04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Sie schlägt Mittwoch um 17 Uhr vor. Montag um 16 Uhr passt ihr nicht.",
+        "zh": "她建议星期三十七点见面，星期一十六点她没空。"
+      },
+      "transcript": [
+        "Guten Tag, hier ist Frau Sommer aus der Schule. Am Montag um sechzehn Uhr kann ich leider nicht. Können Sie am Mittwoch um siebzehn Uhr kommen?"
+      ]
+    },
+    {
+      "id": "a1-alltag-i05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Mein Kind bringt morgen das Heft ___.",
+      "answers": [
+        "mit"
+      ],
+      "sourceType": "finder",
+      "title": "Das Heft soll mit",
+      "titleZh": "别忘了带练习本",
+      "sourceId": "alltag-i05",
+      "skill": "write",
+      "passage": "Ihr Kind braucht morgen ein Heft in der Schule. Das Verb heißt „mitbringen“.",
+      "feedback": {
+        "de": "„Mitbringen“ ist trennbar: „Mein Kind bringt morgen das Heft mit.“",
+        "zh": "mitbringen 是可分动词。这句话里，mit 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-i06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wann“.",
+      "options": [
+        {
+          "text": "der Elternabend"
+        },
+        {
+          "text": "beginnt"
+        },
+        {
+          "text": "Wann"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach Beginn des Elternabends fragen",
+      "titleZh": "询问家长会什么时候开始",
+      "sourceId": "alltag-i06",
+      "skill": "write",
+      "passage": "Sie sprechen mit der Lehrerin. Sie möchten die Uhrzeit des Elternabends wissen.",
+      "feedback": {
+        "de": "„Wann beginnt der Elternabend?“ Das Verb „beginnt“ steht direkt nach „Wann“.",
+        "zh": "Wann beginnt der Elternabend?（家长会什么时候开始？）动词 beginnt 紧跟在 Wann 后面。"
+      }
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import {renderPilot} from './rail-pilot.js?v=netz35';
 import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js?v=netz11';
 import {renderSkills, skillsInvitation} from './skill-tree.js?v=netz35';
 import {chineseExerciseInstruction} from './exercise-instructions-zh.js';
+import {reviewedLearningListeningHint} from './course-listening-hints.js';
 import {canDisplayNetworkTarget, canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
@@ -230,7 +231,7 @@ function trackEntry(taskId,afterSave,topicId){
   };
   return {box,onResult,sequence,priorResult,writingDraft,allowed};
 }
-function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,taskAllowed){
+function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,taskAllowed,ordinaryLearningItem=false){
   const taskGeneration=generation;
   const allowed=taskAllowed??(()=>taskGeneration===generation&&canDisplayNetworkTarget(set??e));
   // Native disclosure controls (summary, hint) also need the fresh guard.
@@ -270,6 +271,15 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,task
   if(audio)panel.append(audio);
   if(requiresAudio&&!audio)panel.append(dual('p','Dieses Hörbeispiel ist noch nicht verfügbar.','此听力音频暂不可用。','hint'));
   if(!requiresAudio&&(e.help||e.helpZh))panel.append(reveal('Hinweis','提示',dual('p',e.help||'',e.helpZh)));
+  else if(ordinaryLearningItem&&ordinaryListening&&allowed()){
+    const hint=reviewedLearningListeningHint(set,e);
+    if(hint){
+      const content=node('p',hint);content.lang='zh-Hans';
+      const detail=reveal('Hinweis','提示',content);
+      detail.addEventListener('toggle',()=>{if(detail.open&&!allowed())detail.open=false;});
+      panel.append(detail);
+    }
+  }
   if(progress)panel.append(progress);
   const writingDraft=(e.type==='self'||e.type==='form')?taskDraft:undefined;
   unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult,writingDraft,allowed});
@@ -328,7 +338,7 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   view.append(header,h,panel);
   const {box,onResult,sequence,writingDraft,allowed}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
   panel.append(sequence.before);
-  renderEntry(panel,e,screen,box,onResult,set,writingDraft,allowed);
+  renderEntry(panel,e,screen,box,onResult,set,writingDraft,allowed,area==='lernweg');
   sequence.watchFields(panel);
   panel.append(sequence.after);
   if(!unverifiedNumbers){

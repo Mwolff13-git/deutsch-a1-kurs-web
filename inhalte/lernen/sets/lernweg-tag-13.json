@@ -59,7 +59,7 @@
       "id": "d13-m04-l01-listen-quiz",
       "type": "listen",
       "prompt": "Was kauft die Person?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这个人买了什么？",
       "words": [
         {
           "text": "Was",
@@ -191,7 +191,7 @@
       "id": "d13-m04-l01-read-quiz",
       "type": "choice",
       "prompt": "Was kosten heute zwei Kilo Äpfel?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "今天两公斤苹果多少钱？",
       "words": [
         {
           "text": "Was",
@@ -367,7 +367,7 @@
       "id": "d13-m04-l01-review-quiz",
       "type": "choice",
       "prompt": "Wie viel bezahlen Sie?",
-      "zh": "注意数量或数字。",
+      "zh": "您要付多少钱？",
       "words": [
         {
           "text": "Wie",
@@ -538,7 +538,7 @@
       "id": "d13-m05-l01-listen-quiz",
       "type": "listen",
       "prompt": "Wie viel bezahlt die Kundin insgesamt?",
-      "zh": "注意数量或数字。",
+      "zh": "这位女顾客总共付多少钱？",
       "words": [
         {
           "text": "Wie",
@@ -686,7 +686,7 @@
       "id": "d13-m05-l01-read-quiz",
       "type": "choice",
       "prompt": "Wann kosten die Birnen zwei Euro pro Kilo?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "什么时候梨每公斤卖两欧元？",
       "words": [
         {
           "text": "Wann",
@@ -852,7 +852,7 @@
       "id": "d13-m05-l01-review-quiz",
       "type": "choice",
       "prompt": "Sie möchten 500 Gramm Erdbeeren. Was bezahlen Sie?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您想买 500 克草莓，需要付多少钱？",
       "words": [
         {
           "text": "Sie",

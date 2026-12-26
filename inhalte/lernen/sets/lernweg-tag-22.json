@@ -103,7 +103,7 @@
       "id": "d22-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Was ist richtig?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "哪项说法正确？",
       "words": [
         {
           "text": "Was",
@@ -260,7 +260,7 @@
       "id": "d22-redaktion-02-quiz",
       "type": "choice",
       "prompt": "Wie viele Nächte bleiben sie?",
-      "zh": "注意数量或数字。",
+      "zh": "他们住几个晚上？",
       "words": [
         {
           "text": "Wie",
@@ -389,7 +389,7 @@
       "id": "d22-m08-l02-listen-quiz",
       "type": "listen",
       "prompt": "Wo gibt es Frühstück?",
-      "zh": "注意地点。",
+      "zh": "在哪里吃早餐？",
       "words": [
         {
           "text": "Wo",
@@ -523,7 +523,7 @@
       "id": "d22-m08-l02-read-quiz",
       "type": "choice",
       "prompt": "Bis wann müssen Sie am Abreisetag auschecken?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您在离店当天最迟什么时候必须退房？",
       "words": [
         {
           "text": "Bis",
@@ -706,7 +706,7 @@
       "id": "d22-m08-l02-review-quiz",
       "type": "choice",
       "prompt": "Sie bleiben allein eine Nacht und möchten frühstücken. Wie viel bezahlen Sie?",
-      "zh": "注意数量或数字。",
+      "zh": "您独自住一晚，并想吃早餐。要付多少钱？",
       "words": [
         {
           "text": "Sie",
@@ -904,7 +904,7 @@
       "id": "d22-m08-l04-listen-quiz",
       "type": "listen",
       "prompt": "Um wie viel Uhr treffen sich die beiden?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "两人几点见面？",
       "words": [
         {
           "text": "Um",
@@ -1074,7 +1074,7 @@
       "id": "d22-m08-l04-read-quiz",
       "type": "choice",
       "prompt": "Was hat Ben morgen vor?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Ben 明天有什么打算？",
       "words": [
         {
           "text": "Was",
@@ -1203,7 +1203,7 @@
       "id": "d22-m08-l04-review-quiz",
       "type": "choice",
       "prompt": "Wo treffen sich Kim und Le am Montag?",
-      "zh": "注意地点。",
+      "zh": "Kim 和 Le 星期一在哪里见面？",
       "words": [
         {
           "text": "Wo",
