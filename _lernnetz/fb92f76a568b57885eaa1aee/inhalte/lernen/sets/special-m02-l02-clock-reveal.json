@@ -1,0 +1,68 @@
+{
+  "id": "special-m02-l02-clock-reveal",
+  "title": "Wie wandern die Zeiger?",
+  "zh": "时针和分针怎样转动？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m02-l02-clock-reveal-1",
+      "type": "self",
+      "prompt": "Schreib die Uhrzeit als vollständigen deutschen Satz.",
+      "zh": "请用完整的德语句子写出这个时间。",
+      "solution": "Es ist sechs Uhr.",
+      "sourceType": "a1-written-self-check",
+      "sourceId": "m02-l02",
+      "skill": "write",
+      "passage": "06:00"
+    },
+    {
+      "id": "special-m02-l02-clock-reveal-2",
+      "type": "self",
+      "prompt": "Schreib die Uhrzeit als vollständigen deutschen Satz.",
+      "zh": "请用完整的德语句子写出这个时间。",
+      "solution": "Es ist Viertel nach sechs.",
+      "sourceType": "a1-written-self-check",
+      "sourceId": "m02-l02",
+      "skill": "write",
+      "passage": "06:15"
+    },
+    {
+      "id": "special-m02-l02-clock-reveal-3",
+      "type": "self",
+      "prompt": "Schreib die Uhrzeit als vollständigen deutschen Satz.",
+      "zh": "请用完整的德语句子写出这个时间。",
+      "solution": "Es ist halb sieben.",
+      "sourceType": "a1-written-self-check",
+      "sourceId": "m02-l02",
+      "skill": "write",
+      "passage": "06:30",
+      "feedback": {
+        "de": "Die nächste volle Stunde ist sieben Uhr. Der kurze Zeiger steht genau zwischen sechs und sieben.",
+        "zh": "下一个整点是七点。时针正好在六和七之间。"
+      }
+    },
+    {
+      "id": "special-m02-l02-clock-reveal-4",
+      "type": "self",
+      "prompt": "Schreib die Uhrzeit als vollständigen deutschen Satz.",
+      "zh": "请用完整的德语句子写出这个时间。",
+      "solution": "Es ist Viertel vor sieben.",
+      "sourceType": "a1-written-self-check",
+      "sourceId": "m02-l02",
+      "skill": "write",
+      "passage": "06:45"
+    },
+    {
+      "id": "special-m02-l02-clock-reveal-5",
+      "type": "self",
+      "prompt": "Schreib die Uhrzeit als vollständigen deutschen Satz.",
+      "zh": "请用完整的德语句子写出这个时间。",
+      "solution": "Es ist sieben Uhr.",
+      "sourceType": "a1-written-self-check",
+      "sourceId": "m02-l02",
+      "skill": "write",
+      "passage": "07:00"
+    }
+  ]
+}

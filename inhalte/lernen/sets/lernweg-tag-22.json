@@ -53,7 +53,7 @@
         {
           "text": "Extra",
           "zh": "额外",
-          "ipa": "ˈɛkstɾɑː",
+          "ipa": "ˈɛkstɾa",
           "start": 1
         },
         {
@@ -92,7 +92,7 @@
         {
           "text": "zusätzlich",
           "zh": "另外；额外地",
-          "ipa": "tsuːzˈɛtslɪç",
+          "ipa": "ˈt͡suːˌzɛt͡slɪç",
           "start": 33
         }
       ],
@@ -689,7 +689,7 @@
         {
           "text": "Einzelzimmer",
           "zh": "单人房",
-          "ipa": "ˈaɪntsˌɛltsɪmɜ",
+          "ipa": "ˈaɪ̯nt͡sl̩ˌt͡sɪmɐ",
           "start": 4
         }
       ],
@@ -697,7 +697,7 @@
         "normal": "medien/lernen/b191ed463b3e8ededd5384bf7011fe902b84e3aaba519d64fae836ba68afef41.wav",
         "slow": "medien/lernen/84902ed714ba58d9c41ae55ac7f376bf93ac961d626aff706a99a1c28835ffdb.wav"
       },
-      "ipa": "das ˈaɪntsˌɛltsɪmɜ",
+      "ipa": "das ˈaɪ̯nt͡sl̩ˌt͡sɪmɐ",
       "sourceType": "lernweg-karte",
       "help": "Ich brauche ein Einzelzimmer für eine Nacht.",
       "helpZh": "我需要一间单人房，住一晚。"

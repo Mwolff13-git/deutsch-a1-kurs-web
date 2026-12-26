@@ -1,0 +1,135 @@
+{
+  "id": "extra-m10-l04-repair-status",
+  "title": "Ist dein Gerät schon fertig?",
+  "zh": "你的电器修好了吗？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m10-l04-repair-status-1",
+      "type": "choice",
+      "prompt": "Vergleiche deinen Zettel mit der Liste der Werkstatt. Ist dein Gerät schon fertig?",
+      "zh": "把你的维修单和维修店的清单对照一下。你的电器修好了吗？",
+      "options": [
+        {
+          "text": "Nein, noch nicht.",
+          "zh": "还没修好。",
+          "feedback": {
+            "de": "„Noch nicht fertig“ gehört zur Auftragsnummer 63, nicht zu deinem Auftrag 36.",
+            "zh": "“尚未完成”对应订单号 63，不是你的订单 36。"
+          }
+        },
+        {
+          "text": "Ja.",
+          "zh": "修好了。"
+        },
+        {
+          "text": "Das steht hier nicht.",
+          "zh": "这里没写。",
+          "feedback": {
+            "de": "Deine Nummer 36 steht ausdrücklich in der Liste mit „fertig“.",
+            "zh": "你的订单号 36 明确列在清单中，状态为“fertig”。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "收音机 · 维修单36号；63号：还没修好。36号：已修好。",
+      "title": "Ist dein Gerät schon fertig?",
+      "titleZh": "你的电器修好了吗？",
+      "sourceId": "m10-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Dein Radio hat die Nummer 36. Bei 36 steht ‚Fertig‘. 63 ist ein anderer Auftrag.",
+        "zh": "你的收音机是36号。36号写着‘已修好’。63号是另一份维修单。"
+      },
+      "passage": "Dein Zettel: Radio · Auftrag 36.\nListe: 63 – noch nicht fertig. 36 – fertig."
+    },
+    {
+      "id": "extra-m10-l04-repair-status-2",
+      "type": "choice",
+      "prompt": "Vergleiche deinen Zettel mit der Liste der Werkstatt. Ist dein Gerät schon fertig?",
+      "zh": "把你的维修单和维修店的清单对照一下。你的电器修好了吗？",
+      "options": [
+        {
+          "text": "Das steht hier nicht.",
+          "zh": "这里没写。",
+          "feedback": {
+            "de": "Deine Auftragsnummer 24 steht in der Liste: Für diesen Auftrag wartet die Werkstatt noch auf ein Teil.",
+            "zh": "清单中明确列出了维修单号 24，并说明该维修单还在等待零件。"
+          }
+        },
+        {
+          "text": "Ja.",
+          "zh": "修好了。",
+          "feedback": {
+            "de": "„Fertig“ gehört zu Nummer 42, nicht zu deinem Auftrag 24.",
+            "zh": "“已完成”对应订单号 42，而非你的订单 24。"
+          }
+        },
+        {
+          "text": "Nein, noch nicht.",
+          "zh": "还没修好。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "烤面包机 · 维修单24号；42号：已修好。24号：我们还在等一个零件。",
+      "title": "Ist dein Gerät schon fertig?",
+      "titleZh": "你的电器修好了吗？",
+      "sourceId": "m10-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Die Werkstatt wartet bei Nummer 24 noch auf ein Teil. Fertig ist Nummer 42, nicht dein Toaster.",
+        "zh": "24号还在等零件。修好的是42号，不是你的烤面包机。"
+      },
+      "passage": "Dein Zettel: Toaster · Auftrag 24.\nListe: 42 – fertig. 24 – wir warten noch auf ein Teil."
+    },
+    {
+      "id": "extra-m10-l04-repair-status-3",
+      "type": "choice",
+      "prompt": "Vergleiche deinen Zettel mit der Liste der Werkstatt. Ist dein Gerät schon fertig?",
+      "zh": "把你的维修单和维修店的清单对照一下。你的电器修好了吗？",
+      "options": [
+        {
+          "text": "Das steht hier nicht.",
+          "zh": "这里没写。"
+        },
+        {
+          "text": "Nein, noch nicht.",
+          "zh": "还没修好。",
+          "feedback": {
+            "de": "„Noch nicht fertig“ gehört zu 56. Deine Nummer ist 57 und kommt nicht vor.",
+            "zh": "“尚未完成”对应 56；你的订单号是 57，清单中没有。"
+          }
+        },
+        {
+          "text": "Ja.",
+          "zh": "修好了。",
+          "feedback": {
+            "de": "„Fertig“ gehört zu 75. Das sagt nichts über deine Auftragsnummer 57.",
+            "zh": "“已完成”对应 75，不能说明你的订单号 57 的状态。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "灯 · 维修单57号；75号：已修好。56号：还没修好。",
+      "title": "Ist dein Gerät schon fertig?",
+      "titleZh": "你的电器修好了吗？",
+      "sourceId": "m10-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Deine Nummer 57 fehlt. Bei 75 steht ‚Fertig‘, bei 56 ‚Noch nicht fertig‘. Über deine Lampe wissen wir nichts.",
+        "zh": "清单上没有你的57号。75号已修好，56号还没修好。无法判断你的灯是否修好了。"
+      },
+      "passage": "Dein Zettel: Lampe · Auftrag 57.\nListe: 75 – fertig. 56 – noch nicht fertig."
+    }
+  ]
+}

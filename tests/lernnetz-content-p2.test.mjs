@@ -28,9 +28,13 @@ test('159 exact titles replace only the reviewed Chinese exercise labels, never 
    }
    const match=index.search(id,{limit:5}).find(n=>n.id===id||n.searchEntrances?.some(e=>e.node.id===id));assert.ok(match,id);
  }
- const p3Titles=new Map(json('./lernnetz-content-p3-title-contract.json').map(([id,,wanted])=>[id,wanted]));
+ const laterTitles=new Map(json('./lernnetz-content-p3-title-contract.json').map(([id,,wanted])=>[id,wanted]));
+ const p6Id='finder-41/a1-d-h1-02';
+ assert.deepEqual(fullNetworkData.titleByAccess[p6Id],['Wohin fährt die Person?','听懂去洗车的路线信息']);
+ assert.equal(laterTitles.has(p6Id),false);
+ laterTitles.set(p6Id,['Wohin fährt die Person?','听出目的地']);
  for(const [id,title] of Object.entries(fullNetworkData.titleByAccess)){
-   if(id!==reviewed.food)assert.deepEqual(index.get(id).title,p3Titles.get(id)??title,id);
+   if(id!==reviewed.food)assert.deepEqual(index.get(id).title,laterTitles.get(id)??title,id);
  }
  for(const status of ['active','paused']){
    const blocked=createV4Index({...opts,context:{status}});

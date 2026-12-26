@@ -1,0 +1,123 @@
+{
+  "id": "special-m08-l03-weather-take",
+  "title": "Was kommt mit?",
+  "zh": "要带什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m08-l03-weather-take-1",
+      "type": "choice",
+      "prompt": "Ich ___ eine Sonnenbrille ___.",
+      "options": [
+        {
+          "text": "nehme … mit"
+        },
+        {
+          "text": "nimmst … mit",
+          "feedback": {
+            "de": "„nimmst“ gehört zu „du“. Mit „ich“ heißt es „nehme … mit“.",
+            "zh": "nimmst 和 du 搭配。主语是 ich 时，用 nehme … mit。"
+          }
+        },
+        {
+          "text": "nimmt … mit",
+          "feedback": {
+            "de": "„nimmt“ gehört zu „er/sie/es“. Mit „ich“ lautet die Form „nehme … mit“.",
+            "zh": "nimmt 和 er/sie/es 搭配。主语是 ich 时，用 nehme … mit。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "solution": "Ich nehme eine Sonnenbrille mit.",
+      "sourceType": "a1-specialized",
+      "passageZh": "请用可分动词 mitnehmen 补全句子。",
+      "solutionZh": "我带一副太阳镜。",
+      "sourceId": "m08-l03",
+      "skill": "write",
+      "passage": "Ergänze das Verb mitnehmen.",
+      "feedback": {
+        "de": "Zu „ich“ passt „nehme“. „mit“ steht am Ende.",
+        "zh": "ich，所以用 nehme。mit 放在句末。"
+      }
+    },
+    {
+      "id": "special-m08-l03-weather-take-2",
+      "type": "choice",
+      "prompt": "Du ___ eine Jacke ___.",
+      "options": [
+        {
+          "text": "nimmt … mit",
+          "feedback": {
+            "de": "„nimmt“ passt zu „er/sie/es“, nicht zu „du“. Für „du“ ist „nimmst … mit“ richtig.",
+            "zh": "nimmt 和 er/sie/es 搭配，不和 du 搭配。du 应用 nimmst … mit。"
+          }
+        },
+        {
+          "text": "nimmst … mit"
+        },
+        {
+          "text": "nehme … mit",
+          "feedback": {
+            "de": "„nehme“ gehört zu „ich“. Mit „du“ heißt es „nimmst … mit“.",
+            "zh": "nehme 和 ich 搭配。主语是 du 时，用 nimmst … mit。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "solution": "Du nimmst eine Jacke mit.",
+      "sourceType": "a1-specialized",
+      "passageZh": "请用可分动词 mitnehmen 补全句子。",
+      "solutionZh": "你带一件外套。",
+      "sourceId": "m08-l03",
+      "skill": "write",
+      "passage": "Ergänze das Verb mitnehmen.",
+      "feedback": {
+        "de": "Zu „du“ passt „nimmst“. „mit“ steht am Ende.",
+        "zh": "du，所以用 nimmst。mit 放在句末。"
+      }
+    },
+    {
+      "id": "special-m08-l03-weather-take-3",
+      "type": "choice",
+      "prompt": "Wir ___ Wasser ___.",
+      "options": [
+        {
+          "text": "nehmt … mit",
+          "feedback": {
+            "de": "„nehmt“ gehört zu „ihr“. Mit „wir“ heißt es „nehmen … mit“.",
+            "zh": "nehmt 和 ihr 搭配。主语是 wir 时，用 nehmen … mit。"
+          }
+        },
+        {
+          "text": "nimmt … mit",
+          "feedback": {
+            "de": "„nimmt“ gehört zu „er/sie/es“. Mit „wir“ lautet die Form „nehmen … mit“.",
+            "zh": "nimmt 和 er/sie/es 搭配。主语是 wir 时，用 nehmen … mit。"
+          }
+        },
+        {
+          "text": "nehmen … mit"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "solution": "Wir nehmen Wasser mit.",
+      "sourceType": "a1-specialized",
+      "passageZh": "请用可分动词 mitnehmen 补全句子。",
+      "solutionZh": "我们带水。",
+      "sourceId": "m08-l03",
+      "skill": "write",
+      "passage": "Ergänze das Verb mitnehmen.",
+      "feedback": {
+        "de": "Zu „wir“ passt „nehmen“. „mit“ steht am Ende.",
+        "zh": "wir，所以用 nehmen。mit 放在句末。"
+      }
+    }
+  ]
+}

@@ -1554,7 +1554,7 @@
         {
           "text": "geschlossen",
           "zh": "关闭的，暂停营业的；关闭的",
-          "ipa": "ɡəʃlˈɔsən",
+          "ipa": "ɡəˈʃlɔsən",
           "audio": {
             "normal": "medien/lernen/d2c853d9d7cfcc1ceab54498322dc4f2715a3332ec074b8c54c0bdb1f47c3b89.wav",
             "slow": "medien/lernen/418208b008ad4825157d955ff68956db3d87eb529fcbb9eb13ce3f83a4dbc971.wav"
@@ -1566,7 +1566,7 @@
         "normal": "medien/lernen/d2c853d9d7cfcc1ceab54498322dc4f2715a3332ec074b8c54c0bdb1f47c3b89.wav",
         "slow": "medien/lernen/418208b008ad4825157d955ff68956db3d87eb529fcbb9eb13ce3f83a4dbc971.wav"
       },
-      "ipa": "ɡəʃlˈɔsən",
+      "ipa": "ɡəˈʃlɔsən",
       "sourceType": "lernweg-karte",
       "help": "Am Montag ist das Büro geschlossen.",
       "helpZh": "办公室星期一不开放。"

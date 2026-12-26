@@ -1,0 +1,135 @@
+{
+  "id": "extra-m11-l02-party-reply",
+  "title": "Wer kommt zur Feier?",
+  "zh": "谁会来参加聚会？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m11-l02-party-reply-1",
+      "type": "choice",
+      "prompt": "Drei erfundene Antworten auf eine Geburtstagseinladung. Was weißt du nach jeder Nachricht?",
+      "zh": "下面是三条虚构的生日聚会邀请回复。读完每条消息后，你能确定什么？",
+      "options": [
+        {
+          "text": "Kommt",
+          "zh": "会来",
+          "feedback": {
+            "de": "„Kann nicht kommen“ sagt die Teilnahme ausdrücklich ab.",
+            "zh": "“kann nicht kommen”明确表示不能参加。"
+          }
+        },
+        {
+          "text": "Kommt nicht",
+          "zh": "不会来"
+        },
+        {
+          "text": "Noch offen",
+          "zh": "还没确定",
+          "feedback": {
+            "de": "Die Nachricht ist keine offene Entscheidung: Die Person kann ausdrücklich nicht kommen.",
+            "zh": "消息并非尚未决定，而是明确表示不能来。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "谢谢你的邀请！可惜我要上班，不能来。",
+      "title": "Wer kommt zur Feier?",
+      "titleZh": "谁会来参加聚会？",
+      "sourceId": "m11-l02",
+      "skill": "read",
+      "passage": "Danke für die Einladung! Leider muss ich arbeiten und kann nicht kommen.",
+      "feedback": {
+        "de": "„Ich kann nicht kommen“ ist eine klare Absage.",
+        "zh": "“Ich kann nicht kommen”明确表示不能来。"
+      }
+    },
+    {
+      "id": "extra-m11-l02-party-reply-2",
+      "type": "choice",
+      "prompt": "Drei erfundene Antworten auf eine Geburtstagseinladung. Was weißt du nach jeder Nachricht?",
+      "zh": "下面是三条虚构的生日聚会邀请回复。读完每条消息后，你能确定什么？",
+      "options": [
+        {
+          "text": "Kommt",
+          "zh": "会来",
+          "feedback": {
+            "de": "„Ich möchte gern kommen“ ist ein Wunsch, aber die Person verspricht erst morgen eine Entscheidung.",
+            "zh": "“Ich möchte gern kommen”只是愿望，对方说明明天才确认。"
+          }
+        },
+        {
+          "text": "Kommt nicht",
+          "zh": "不会来",
+          "feedback": {
+            "de": "Die Person lehnt nicht ab, sondern will morgen klären, ob sie kommen kann.",
+            "zh": "此人没有拒绝，说明天才确认能否参加。"
+          }
+        },
+        {
+          "text": "Noch offen",
+          "zh": "还没确定"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我很想来。明天再告诉你我能不能来。",
+      "title": "Wer kommt zur Feier?",
+      "titleZh": "谁会来参加聚会？",
+      "sourceId": "m11-l02",
+      "skill": "read",
+      "passage": "Ich möchte gern kommen. Ich sage dir morgen, ob ich kann.",
+      "feedback": {
+        "de": "„Ob ich kann“ heißt: Erst morgen weißt du mehr.",
+        "zh": "“ob ich kann”说明能不能来要到明天才知道。"
+      }
+    },
+    {
+      "id": "extra-m11-l02-party-reply-3",
+      "type": "choice",
+      "prompt": "Drei erfundene Antworten auf eine Geburtstagseinladung. Was weißt du nach jeder Nachricht?",
+      "zh": "下面是三条虚构的生日聚会邀请回复。读完每条消息后，你能确定什么？",
+      "options": [
+        {
+          "text": "Kommt",
+          "zh": "会来"
+        },
+        {
+          "text": "Kommt nicht",
+          "zh": "不会来",
+          "feedback": {
+            "de": "Die Person sagt nur den Kuchen ab; sie kommt ausdrücklich zur Feier.",
+            "zh": "此人只说不能带蛋糕，但明确表示会参加聚会。"
+          }
+        },
+        {
+          "text": "Noch offen",
+          "zh": "还没确定",
+          "feedback": {
+            "de": "„Ja, ich komme!“ ist bereits eine feste Zusage zur Teilnahme.",
+            "zh": "“Ja, ich komme!”已经明确确认参加。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "好，我会来！不过我不能带蛋糕。",
+      "title": "Wer kommt zur Feier?",
+      "titleZh": "谁会来参加聚会？",
+      "sourceId": "m11-l02",
+      "skill": "read",
+      "passage": "Ja, ich komme! Ich kann aber keinen Kuchen mitbringen.",
+      "feedback": {
+        "de": "„Ja, ich komme!“ ist eine klare Zusage.",
+        "zh": "“Ja, ich komme!”明确表示会来。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "a1-m11-l01",
+  "title": "Was machst du gern?",
+  "zh": "你有什么爱好？",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m11-l01-read",
+      "type": "choice",
+      "prompt": "Sie möchten zeichnen. Wann gehen Sie hin?",
+      "options": [
+        {
+          "text": "Am Mittwoch.",
+          "zh": "星期三。",
+          "feedback": {
+            "de": "Am Mittwoch hört die Gruppe Musik und tanzt.",
+            "zh": "星期三小组听音乐、跳舞。"
+          }
+        },
+        {
+          "text": "Am Freitag.",
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Am Freitag fährt die Gruppe Rad.",
+            "zh": "星期五小组骑自行车。"
+          }
+        },
+        {
+          "text": "Am Dienstag.",
+          "zh": "星期二。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m11-l01-read",
+      "skill": "read",
+      "passage": "Hobbytreff am Markt • Dienstag: zusammen zeichnen • Mittwoch: Musik hören und tanzen • Freitag: mit dem Rad durch die Stadt. Alle Treffen beginnen um 18 Uhr.",
+      "feedback": {
+        "de": "Der Kurs zum Zeichnen findet am Dienstag statt.",
+        "zh": "zeichnen 指画素描或画线条画，这项活动在周二。"
+      }
+    },
+    {
+      "id": "m11-l01-listen",
+      "type": "listen",
+      "prompt": "Was macht die Person am Samstag?",
+      "options": [
+        {
+          "text": "Sie fährt Rad.",
+          "zh": "对方骑自行车。"
+        },
+        {
+          "text": "Sie liest zu Hause.",
+          "zh": "对方在家看书。",
+          "feedback": {
+            "de": "Zu Hause lesen will die Person erst am Sonntag.",
+            "zh": "对方打算星期日才在家看书。"
+          }
+        },
+        {
+          "text": "Sie schwimmt.",
+          "zh": "对方游泳。",
+          "feedback": {
+            "de": "Das Schwimmbad ist geschlossen; am Samstag fährt die Person stattdessen Rad.",
+            "zh": "游泳馆关闭；对方星期六改为骑自行车。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/a713290e92de4fe32dfc46824146ed93fb813dd055952ab0a7de3c873d6707a3.wav",
+        "slow": "medien/lernen/7e29a5506d8182fe3fc0ef94c047454a1d23df814d57f16995fb16bed3e8eda5.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m11-l01-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Am Samstag ist das Schwimmbad geschlossen. Die Person fährt dann Rad. Lesen will sie erst am Sonntag.",
+        "zh": "周六游泳池关门，所以改去骑车。读书是周日的安排。"
+      },
+      "transcript": [
+        "Gehst du am Samstag wieder schwimmen?",
+        "Nein, das Bad ist zu. Ich fahre mit Lea Rad.",
+        "Schön! Und am Sonntag?",
+        "Da bleibe ich zu Hause und lese."
+      ]
+    },
+    {
+      "id": "m11-l01-review",
+      "type": "choice",
+      "prompt": "Was mag Eva mehr?",
+      "options": [
+        {
+          "text": "Radfahren.",
+          "zh": "骑自行车。",
+          "feedback": {
+            "de": "Im Satz geht es um Lesen und Tanzen; Radfahren wird nicht genannt.",
+            "zh": "句子比较看书和跳舞，没有提到骑自行车。"
+          }
+        },
+        {
+          "text": "Lesen.",
+          "zh": "看书。"
+        },
+        {
+          "text": "Tanzen.",
+          "zh": "跳舞。",
+          "feedback": {
+            "de": "Eva tanzt gern, aber „lieber“ zeigt, dass sie Lesen vorzieht.",
+            "zh": "Eva喜欢跳舞，但“lieber”说明她更喜欢看书。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m11-l01-review",
+      "skill": "read",
+      "passage": "Eva tanzt gern, aber sie liest lieber.",
+      "feedback": {
+        "de": "„Lieber“ sagt, was Eva mehr mag. Sie liest lieber.",
+        "zh": "lieber 表示她在两项活动中更喜欢阅读。"
+      }
+    },
+    {
+      "id": "m11-l01-write",
+      "type": "self",
+      "prompt": "Stellen Sie sich in einer Freizeitgruppe vor. Nennen Sie zwei Hobbys und sagen Sie, wann Sie Zeit haben.",
+      "solution": "Hallo, ich bin Li. Ich schwimme gern und fotografiere oft im Park. Am Sonntagnachmittag habe ich Zeit. Viele Grüße!",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m11-l01-write",
+      "skill": "write",
+      "criteria": [
+        "Sich vorstellen",
+        "Zwei Hobbys nennen",
+        "Freie Zeit nennen"
+      ],
+      "criteriaZh": [
+        "自我介绍",
+        "说出两项爱好",
+        "说明空闲时间"
+      ]
+    },
+    {
+      "id": "m11-l01-lh1",
+      "type": "listen",
+      "prompt": "Was macht die Person am Samstag?",
+      "options": [
+        {
+          "text": "Sie liest.",
+          "zh": "对方看书。",
+          "feedback": {
+            "de": "Lesen ist für Sonntag geplant.",
+            "zh": "看书安排在星期日。"
+          }
+        },
+        {
+          "text": "Sie schwimmt.",
+          "zh": "对方游泳。"
+        },
+        {
+          "text": "Sie tanzt.",
+          "zh": "对方跳舞。",
+          "feedback": {
+            "de": "Tanzen ist für Freitag geplant.",
+            "zh": "跳舞安排在星期五。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/10d30e776a3c463158c7a353de549f2ad8e2d94087854cc26fab52c903a4c526.wav",
+        "slow": "medien/lernen/fd3a67ce445052be08a070b551254ce0c426be5db78a61e31239279c2e9d270a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m11-l01-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Sie schwimmt. 请对照听力原文。"
+      },
+      "transcript": [
+        "Am Samstag schwimme ich im Hallenbad. Am Freitag tanze ich noch. Am Sonntag lese ich zu Hause."
+      ]
+    },
+    {
+      "id": "m11-l01-lh2",
+      "type": "listen",
+      "prompt": "Was macht die Person am Samstag?",
+      "options": [
+        {
+          "text": "Sie geht spazieren.",
+          "zh": "对方散步。",
+          "feedback": {
+            "de": "Spazieren gehen die beiden am Sonntag.",
+            "zh": "两人星期日散步。"
+          }
+        },
+        {
+          "text": "Sie schwimmt.",
+          "zh": "对方游泳。",
+          "feedback": {
+            "de": "Am Samstag haben die beiden das gemeinsame Malen vereinbart.",
+            "zh": "两人约好星期六一起画画。"
+          }
+        },
+        {
+          "text": "Sie malt.",
+          "zh": "对方画画。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/018ddd1eec18580853b2765e423e65b602f05d648f52a2bfd1b2d8a2decad16b.wav",
+        "slow": "medien/lernen/ba7f3c3b54736430d4b8a903973444efea63a3f88fcb7281813ce25accf9f454.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m11-l01-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Sie malt. 请对照听力原文。"
+      },
+      "transcript": [
+        "Möchtest du Samstag mit mir malen?",
+        "Ja, Samstag male ich gern mit dir. Am Sonntag gehen wir spazieren."
+      ]
+    },
+    {
+      "id": "m11-l01-lr2",
+      "type": "choice",
+      "prompt": "Wann können Sie Bilder malen?",
+      "options": [
+        {
+          "text": "Mittwoch.",
+          "zh": "星期三。"
+        },
+        {
+          "text": "Donnerstag.",
+          "zh": "星期四。",
+          "feedback": {
+            "de": "Am Donnerstag ist Tanzen geplant.",
+            "zh": "星期四安排的是跳舞。"
+          }
+        },
+        {
+          "text": "Samstag.",
+          "zh": "星期六。",
+          "feedback": {
+            "de": "Am Samstag steht Schwimmen auf dem Plan.",
+            "zh": "星期六安排的是游泳。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m11-l01-lr2",
+      "skill": "read",
+      "passage": "Freizeitangebote: Mittwoch 17 Uhr Malen. Donnerstag 17 Uhr Tanzen. Samstag 10 Uhr Schwimmen.",
+      "feedback": {
+        "zh": "正确答案：Mittwoch. 请对照阅读材料。"
+      }
+    }
+  ]
+}
