@@ -1,0 +1,129 @@
+{
+  "id": "themenwortschatz-m11",
+  "title": "Freizeit und Einladungen",
+  "zh": "休闲与邀请",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-c07f1842935cbd3ac07d",
+      "type": "card",
+      "prompt": "spielen",
+      "zh": "玩；进行球类或游戏活动",
+      "words": [
+        {
+          "text": "spielen",
+          "zh": "玩；进行球类或游戏活动",
+          "ipa": "ˈʃpiːlən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c70944d44aeaf502e50f6e7daf9e6a033375c6a5b484260642875b9a1ca6957b.wav",
+        "slow": "medien/lernen/a1f3e59e2a343459e4adb051f67aaf32cc2b47c03f3589fc94b57d55a52fa62e.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-c07f1842935cbd3ac07d",
+      "passage": "Spielen wir nach dem Essen Karten?"
+    },
+    {
+      "id": "orig-f365eb174f2391a3c70c",
+      "type": "card",
+      "prompt": "der Sport",
+      "zh": "体育运动",
+      "words": [
+        {
+          "text": "der Sport",
+          "zh": "体育运动",
+          "ipa": "dɛɾ ˈʃpɔɾt"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/d37feaa2bde5446980809821bd8e0031bf9cbcab9b22a0edc7acdc4f5af5e4e4.wav",
+        "slow": "medien/lernen/619eb640d9334907d12db6d2b762575bf38243555829b37c0181f8d4542d15d7.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-f365eb174f2391a3c70c",
+      "passage": "Wir machen am Wochenende zusammen Sport."
+    },
+    {
+      "id": "orig-eb41c245c5585fe66d1e",
+      "type": "card",
+      "prompt": "der Fußball",
+      "zh": "足球",
+      "words": [
+        {
+          "text": "der Fußball",
+          "zh": "足球",
+          "ipa": "dɛɾ ˈfuːsbal"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a3acd62a9f9aa44a6d6f36cf8cfe9c6a0e73666c1d35779da4092171f0e7d5b9.wav",
+        "slow": "medien/lernen/f1283331a521c50bd8416af03fe26fe2442fc4b1c6ee788f60b9a6910babc6cd.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-eb41c245c5585fe66d1e",
+      "passage": "Mein Bruder spielt gern Fußball."
+    },
+    {
+      "id": "orig-598c672d20e16fffdc33",
+      "type": "card",
+      "prompt": "das Konzert",
+      "zh": "音乐会",
+      "words": [
+        {
+          "text": "das Konzert",
+          "zh": "音乐会",
+          "ipa": "das kɔnˈt͡sɛʁt"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/34784f0a5660610e1addeef3084ba7a55c92bb99c0a67a5297b80c940509b7ce.wav",
+        "slow": "medien/lernen/568be2c35c485eb6662d5387be6e92702d2e5d94383b432cfe14fec26363eaad.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-598c672d20e16fffdc33",
+      "passage": "Das Konzert beginnt am Freitag um acht."
+    },
+    {
+      "id": "orig-b14f92fd98bce8fbdbd3",
+      "type": "card",
+      "prompt": "die Musik",
+      "zh": "音乐",
+      "words": [
+        {
+          "text": "die Musik",
+          "zh": "音乐",
+          "ipa": "diː muˈziːk"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/b602ba5e314475c5c26cde28c5091879334806f51e49febe3fb49eb4d15b8117.wav",
+        "slow": "medien/lernen/e29e8b2efc65815127100c4e8ba6895d4423b7c8daafbd692aafe2ae0125551a.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-b14f92fd98bce8fbdbd3",
+      "passage": "Die Musik auf der Party war sehr gut."
+    },
+    {
+      "id": "orig-9e2369e9c44477dee0e9",
+      "type": "card",
+      "prompt": "der Verein",
+      "zh": "协会；俱乐部",
+      "words": [
+        {
+          "text": "der Verein",
+          "zh": "协会；俱乐部",
+          "ipa": "dɛɾ fɛrˈaɪn"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/2cf9c711270b1ddaca6fb841fdb8e2912955abf20726a36eb860318eb9421ba8.wav",
+        "slow": "medien/lernen/61cdd21886a27ae22627f8dd8b718ab342c00d44088618717fb84415db2d0e34.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-9e2369e9c44477dee0e9",
+      "passage": "Ich spiele Tennis in einem Verein."
+    }
+  ]
+}

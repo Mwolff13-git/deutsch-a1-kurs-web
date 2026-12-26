@@ -1,0 +1,276 @@
+{
+  "id": "a1-m06-l01",
+  "title": "Nach dem Weg fragen",
+  "zh": "问路与指路",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m06-l01-read",
+      "type": "choice",
+      "prompt": "Wo wohnt Lea?",
+      "options": [
+        {
+          "text": "Neben der Apotheke.",
+          "zh": "在药店旁边。"
+        },
+        {
+          "text": "Im Rathaus.",
+          "zh": "在市政厅里。",
+          "feedback": {
+            "de": "Das Rathaus ist der Startpunkt der Wegbeschreibung, nicht Leas Wohnung.",
+            "zh": "市政厅是路线的起点，不是Lea的住所。"
+          }
+        },
+        {
+          "text": "Rechts neben der Ampel.",
+          "zh": "在红绿灯右边。",
+          "feedback": {
+            "de": "An der Ampel soll Kai rechts abbiegen; das Haus liegt links neben der Apotheke.",
+            "zh": "Kai要在红绿灯处右转；房子在药店左侧。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m06-l01-read",
+      "skill": "read",
+      "passage": "Hallo Kai, vom Rathaus zu mir sind es fünf Minuten. Geh an der Ampel rechts in die Marktstraße. Mein Haus, Nummer 18, ist links neben der Apotheke. Bis gleich! Lea",
+      "feedback": {
+        "de": "Lea wohnt links neben der Apotheke, in Haus Nummer 18.",
+        "zh": "Lea 把家描述为 links neben der Apotheke，也就是药店左边的 18 号。"
+      }
+    },
+    {
+      "id": "m06-l01-listen",
+      "type": "listen",
+      "prompt": "Was macht die Person an der Ampel?",
+      "options": [
+        {
+          "text": "Sie geht geradeaus.",
+          "zh": "这个人直走。",
+          "feedback": {
+            "de": "Die Person geht zunächst geradeaus bis zur Ampel; dort ändert sich die Richtung.",
+            "zh": "此人先直走到红绿灯；到那里后改变方向。"
+          }
+        },
+        {
+          "text": "Sie geht rechts.",
+          "zh": "这个人向右转。",
+          "feedback": {
+            "de": "Das Rathaus liegt später auf der rechten Seite; an der Ampel soll man links gehen.",
+            "zh": "市政厅在后面路段的右手边；在红绿灯处应左转。"
+          }
+        },
+        {
+          "text": "Sie geht links.",
+          "zh": "这个人向左转。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/6d693947612302fb96fb4eb3621364f3b2385fda46fc4034c63529c102d7a64d.wav",
+        "slow": "medien/lernen/84fc72eb126ce3e565ea70c3ecdf138aa45fe3dbcb97a792fc8c263f945162a7.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m06-l01-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Dort“ meint die Ampel. An der Ampel geht die Person nach links.",
+        "zh": "Dort 指的是红绿灯处，Dort gehen Sie links 表示走到那里以后往左拐。"
+      },
+      "transcript": [
+        "Entschuldigung, wie komme ich zum Rathaus?",
+        "Gehen Sie zuerst geradeaus bis zur Ampel.",
+        "Und an der Ampel?",
+        "Dort gehen Sie links. Das Rathaus ist rechts, gegenüber von der Apotheke.",
+        "Vielen Dank!",
+        "Gern."
+      ]
+    },
+    {
+      "id": "m06-l01-review",
+      "type": "choice",
+      "prompt": "Was ist gegenüber vom Rathaus?",
+      "options": [
+        {
+          "text": "Die Bank.",
+          "zh": "银行。",
+          "feedback": {
+            "de": "Die Bank liegt rechts neben dem Rathaus, nicht gegenüber.",
+            "zh": "银行在市政厅右侧，不是在对面。"
+          }
+        },
+        {
+          "text": "Die Post.",
+          "zh": "邮局。"
+        },
+        {
+          "text": "Die Apotheke.",
+          "zh": "药店。",
+          "feedback": {
+            "de": "Die Apotheke wird in dieser Wegbeschreibung nicht genannt.",
+            "zh": "这段路线说明没有提到药店。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m06-l01-review",
+      "skill": "read",
+      "passage": "Die Post ist gegenüber vom Rathaus. Die Bank ist rechts neben dem Rathaus.",
+      "feedback": {
+        "de": "„Gegenüber vom Rathaus“ beschreibt, wo die Post ist.",
+        "zh": "第一句的 gegenüber vom Rathaus 指市政厅对面。Die Post 是这句话的主语。"
+      }
+    },
+    {
+      "id": "m06-l01-write",
+      "type": "self",
+      "prompt": "Sie treffen einen Freund am Rathaus. Schreiben Sie ihm. Er soll vom Park aus geradeaus gehen und an der Ampel rechts abbiegen. Nennen Sie auch die Uhrzeit.",
+      "solution": "Hallo Bo, geh vom Park geradeaus bis zur Ampel. Bieg an der Ampel rechts ab. Wir treffen uns um 16 Uhr vor dem Rathaus. Bis dann, Lina",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m06-l01-write",
+      "skill": "write",
+      "criteria": [
+        "Schreiben Sie, wo Ihr Freund startet und wie er geht.",
+        "Nennen Sie das Rathaus als Treffpunkt.",
+        "Nennen Sie eine Uhrzeit."
+      ],
+      "criteriaZh": [
+        "写出您的朋友从哪里出发以及怎么走。",
+        "指定市政厅为集合地点。",
+        "说明一个具体时间。"
+      ]
+    },
+    {
+      "id": "m06-l01-lh1",
+      "type": "listen",
+      "prompt": "Was macht man an der Ampel?",
+      "options": [
+        {
+          "text": "Rechts abbiegen.",
+          "zh": "向右转。",
+          "feedback": {
+            "de": "An der Ampel lautet die Anweisung „links“, nicht „rechts“.",
+            "zh": "红绿灯处的指示是“左转”，不是“右转”。"
+          }
+        },
+        {
+          "text": "Geradeaus gehen.",
+          "zh": "一直向前走。",
+          "feedback": {
+            "de": "Geradeaus wird nicht als Richtung an der Ampel genannt; dort soll man links abbiegen.",
+            "zh": "没有说在红绿灯处直走；而是要左转。"
+          }
+        },
+        {
+          "text": "Links abbiegen.",
+          "zh": "向左转。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/ced479e4d3de15b9f69a41a64c45eb823b62ffa3a824fc6d3fb96e1c1c17e880.wav",
+        "slow": "medien/lernen/ee7bba9198beb950dc1ddf38bcfccfeeba8c686dfce9cad5a0517b28496c445f.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m06-l01-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Links abbiegen. 请对照听力原文。"
+      },
+      "transcript": [
+        "Gehen Sie bis zur Ampel. Biegen Sie dort links ab. Das Museum ist neben der Bank."
+      ]
+    },
+    {
+      "id": "m06-l01-lh2",
+      "type": "listen",
+      "prompt": "Was macht man an der Ampel?",
+      "options": [
+        {
+          "text": "Geradeaus gehen.",
+          "zh": "一直向前走。"
+        },
+        {
+          "text": "Links abbiegen.",
+          "zh": "向左转。",
+          "feedback": {
+            "de": "An der nächsten Ampel soll man geradeaus gehen, nicht links abbiegen.",
+            "zh": "下一个红绿灯处应直走，不是左转。"
+          }
+        },
+        {
+          "text": "Rechts abbiegen.",
+          "zh": "向右转。",
+          "feedback": {
+            "de": "Rechts abbiegen soll man erst nach der Brücke.",
+            "zh": "要到过桥以后才右转。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/a1f4e1f1731b2d074654ceb6911f240d83613b9758e9de39dcd437aab7a1ed13.wav",
+        "slow": "medien/lernen/233458c6c47d28fd01cb319ee7ee15914afcf2d4e021ba3a2479a7bbaa03ec7f.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m06-l01-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Geradeaus gehen. 请对照听力原文。"
+      },
+      "transcript": [
+        "Gehen Sie zuerst zum Park. An der nächsten Ampel gehen Sie geradeaus. Erst nach der Brücke biegen Sie rechts ab."
+      ]
+    },
+    {
+      "id": "m06-l01-lr2",
+      "type": "choice",
+      "prompt": "Wo wohnt Milena?",
+      "options": [
+        {
+          "text": "In der Parkstraße.",
+          "zh": "在 Parkstraße。",
+          "feedback": {
+            "de": "In der Parkstraße liegt die Apotheke. Milena wohnt in der Rosenstraße.",
+            "zh": "药店在 Parkstraße，Milena 住在 Rosenstraße。"
+          }
+        },
+        {
+          "text": "In der Rosenstraße.",
+          "zh": "在 Rosenstraße。"
+        },
+        {
+          "text": "Am Bahnhof.",
+          "zh": "在火车站旁边。",
+          "feedback": {
+            "de": "Am Bahnhof wohnt Milenas Schwester; Milena selbst wohnt in der Rosenstraße.",
+            "zh": "住在火车站旁的是 Milena 的姐妹，Milena 自己住在 Rosenstraße。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m06-l01-lr2",
+      "skill": "read",
+      "passage": "Milena wohnt in der Rosenstraße. Ihre Schwester wohnt am Bahnhof. Die Apotheke ist in der Parkstraße.",
+      "feedback": {
+        "zh": "正确答案：In der Rosenstraße. 请对照阅读材料。"
+      }
+    }
+  ]
+}

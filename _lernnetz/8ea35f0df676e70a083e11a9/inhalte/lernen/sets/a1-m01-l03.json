@@ -1,0 +1,383 @@
+{
+  "id": "a1-m01-l03",
+  "title": "Adresse und E-Mail",
+  "zh": "留下联系方式",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m01-l03-read",
+      "type": "choice",
+      "prompt": "Wie bekommen Sie den Termin?",
+      "options": [
+        {
+          "text": "Mit der Post.",
+          "zh": "通过邮寄。",
+          "feedback": {
+            "de": "Ein Brief oder eine Postsendung wird nicht erwähnt. Achte auf den letzten Satz.",
+            "zh": "原文没有提到邮寄信件或包裹。请看最后一句。"
+          }
+        },
+        {
+          "text": "Per E-Mail.",
+          "zh": "通过电子邮件。"
+        },
+        {
+          "text": "Am Telefon.",
+          "zh": "通过电话。",
+          "feedback": {
+            "de": "Im Text wird keine Telefonnummer verlangt. Achte auf die Art der Kontaktaufnahme im letzten Satz.",
+            "zh": "原文没有要求填写电话号码。请看最后一句说明了哪种联系方式。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m01-l03-read",
+      "skill": "read",
+      "passage": "Anmeldung zum Sprachtreff. Bitte schreiben Sie Ihren Namen und Ihre E-Mail-Adresse auf. Den Termin schicken wir per E-Mail.",
+      "feedback": {
+        "de": "Die Zeit für den Termin kommt per E-Mail.",
+        "zh": "通知最后说明用电子邮件发送时间。"
+      },
+      "zh": "您会通过什么方式收到预约信息？"
+    },
+    {
+      "id": "m01-l03-listen",
+      "type": "listen",
+      "prompt": "Welche Hausnummer ist richtig?",
+      "options": [
+        {
+          "text": "80.",
+          "feedback": {
+            "de": "„Achtzig“ wird nicht als Hausnummer genannt. Achte auf die Zahl, mit der Frau Kaya die erste Angabe korrigiert.",
+            "zh": "录音里没有把“achtzig（80）”说成门牌号。留意 Kaya 女士纠正门牌号时说出的数字。"
+          }
+        },
+        {
+          "text": "8.",
+          "feedback": {
+            "de": "Acht ist nur die erste, falsche Angabe. Frau Kaya korrigiert sie.",
+            "zh": "acht（8）只是最初报出的错误号码。Kaya 女士随后纠正了它。"
+          }
+        },
+        {
+          "text": "18."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/76a5f25202136908590aae1d1bf6d3c9ee57849cd4d6f7d5234df66774822fb4.wav",
+        "slow": "medien/lernen/49efd606bda038dc1738278688596ad2de4dac7ec275e3306452f9d6ab8dbfbd.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m01-l03-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Frau Kaya korrigiert die Hausnummer. Richtig ist achtzehn.",
+        "zh": "Frau Kaya 纠正门牌号，最后说的是 achtzehn（18）。"
+      },
+      "transcript": [
+        "Frau Kaya, wohnen Sie in der Seestraße acht?",
+        "In der Seestraße, ja. Aber meine Hausnummer ist achtzehn.",
+        "Danke. Und ist Bremen richtig?",
+        "Ja, genau."
+      ],
+      "zh": "哪个门牌号是正确的？"
+    },
+    {
+      "id": "m01-l03-review",
+      "type": "choice",
+      "prompt": "Was schreibt Ana bei „Wohnort“?",
+      "options": [
+        {
+          "text": "Köln.",
+          "zh": "科隆。"
+        },
+        {
+          "text": "Parkweg.",
+          "feedback": {
+            "de": "Parkweg ist der Straßenname. „Wohnort“ fragt nach der Stadt oder Gemeinde.",
+            "zh": "Parkweg 是街道名。“Wohnort”一栏要填居住的城市或城镇。"
+          }
+        },
+        {
+          "text": "6.",
+          "feedback": {
+            "de": "6 ist die Hausnummer. Das Feld „Wohnort“ verlangt den Ort, nicht die Hausnummer.",
+            "zh": "6 是门牌号。“Wohnort”一栏要填居住地，不是门牌号。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m01-l03-review",
+      "skill": "read",
+      "passage": "Auf einem Formular steht: Wohnort ______. Ana wohnt in Köln, im Parkweg 6.",
+      "feedback": {
+        "de": "Der Wohnort ist die Stadt, in der Ana wohnt. Sie trägt Köln ein.",
+        "zh": "Wohnort 填居住的城市或镇，这里写 Köln。"
+      },
+      "zh": "Ana 应该在“Wohnort（居住地）”一栏填写什么？"
+    },
+    {
+      "id": "m01-l03-write",
+      "type": "self",
+      "prompt": "Melden Sie die Person zum Kurs an. Nutzen Sie die Angaben und füllen Sie die vier Felder aus.",
+      "solution": "Vorname: Nila. Nachname: Roth. Straße und Hausnummer: Uferweg 8. Wohnort: Kiel.",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m01-l03-write",
+      "skill": "write",
+      "passage": "Ich heiße Nila Roth und wohne im Uferweg 8 in Kiel.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Nila"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Nachname",
+          "answers": [
+            "Roth"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Uferweg 8"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Wohnort",
+          "answers": [
+            "Kiel"
+          ],
+          "zh": "居住地"
+        }
+      ],
+      "criteria": [
+        "Vor- und Nachname richtig zuordnen",
+        "Straße mit Hausnummer",
+        "Wohnort"
+      ],
+      "criteriaZh": [
+        "正确区分名和姓",
+        "街道及门牌号",
+        "居住地"
+      ],
+      "zh": "替这个人报名参加课程。根据给出的信息，填写四个栏目。"
+    },
+    {
+      "id": "m01-l03-lh1",
+      "type": "listen",
+      "prompt": "Welche Hausnummer ist richtig?",
+      "options": [
+        {
+          "text": "12.",
+          "feedback": {
+            "de": "Zwölf war die frühere Hausnummer. Gesucht ist die heutige Nummer.",
+            "zh": "zwölf（12）是以前的门牌号。题目问的是现在的号码。"
+          }
+        },
+        {
+          "text": "2.",
+          "feedback": {
+            "de": "Zwei wird nicht genannt. Hör auf die Zahl hinter „jetzt“.",
+            "zh": "录音里没有提到 zwei（2）。留意“jetzt（现在）”后面的数字。"
+          }
+        },
+        {
+          "text": "20."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/0af31c0af72c73d8456a41a606f7a0d1497fe4f6a90e09b48bc7b43883adadf0.wav",
+        "slow": "medien/lernen/aa09bcaa5f560be15992ebaeb4f0fecd8c7b34a71ff5f3be0d3b4f02916806cc.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m01-l03-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：20. 请对照听力原文。"
+      },
+      "transcript": [
+        "Das Büro ist in der Birkenstraße. Früher war es Nummer zwölf, jetzt ist es Nummer zwanzig."
+      ],
+      "zh": "哪个门牌号是正确的？"
+    },
+    {
+      "id": "m01-l03-lh2",
+      "type": "listen",
+      "prompt": "Welche Hausnummer hat die Schule?",
+      "options": [
+        {
+          "text": "47."
+        },
+        {
+          "text": "74.",
+          "feedback": {
+            "de": "Vierundsiebzig ist die Hausnummer der Apotheke, nicht der Schule.",
+            "zh": "vierundsiebzig（74）是药店的门牌号，不是学校的。"
+          }
+        },
+        {
+          "text": "17.",
+          "feedback": {
+            "de": "Siebzehn wird nicht genannt. Hör auf die Zahl direkt nach dem Straßennamen der Schule.",
+            "zh": "录音里没有提到 siebzehn（17）。留意学校街道名称后面的数字。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/c7f7570ed749fef619cb2863ca72578266b4e189e2eebcffe7025f76832f2a6b.wav",
+        "slow": "medien/lernen/27b6acfc6b1981005243886be6f32fd28fe9df0c84eec500c5b98f2656589144.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m01-l03-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：47. 请对照听力原文。"
+      },
+      "transcript": [
+        "Sie finden die Schule in der Lindenallee siebenundvierzig. Die Tür mit der Nummer vierundsiebzig ist die Apotheke."
+      ],
+      "zh": "学校的门牌号是多少？"
+    },
+    {
+      "id": "m01-l03-lr2",
+      "type": "choice",
+      "prompt": "Wie bekommen Sie einen Termin?",
+      "options": [
+        {
+          "text": "Nur per Telefon.",
+          "zh": "只能通过电话。",
+          "feedback": {
+            "de": "Der Text nennt keinen telefonischen Weg zur Terminvereinbarung. Achte auf „nur“.",
+            "zh": "原文没有说可以通过电话预约。留意“nur（只、仅）”。"
+          }
+        },
+        {
+          "text": "Per E-Mail.",
+          "zh": "通过电子邮件。"
+        },
+        {
+          "text": "Am Montag in der Praxis.",
+          "zh": "周一到诊所预约。",
+          "feedback": {
+            "de": "Montags bleibt die Praxis geschlossen. An diesem Tag kann man dort keinen Termin vereinbaren.",
+            "zh": "诊所周一不营业，因此那天不能到诊所预约。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m01-l03-lr2",
+      "skill": "read",
+      "passage": "Die Praxis nimmt Termine nur per E-Mail an. Schreiben Sie an praxis@example.org. Montags bleibt die Praxis zu.",
+      "feedback": {
+        "zh": "正确答案：Per E-Mail. 请对照阅读材料。"
+      },
+      "zh": "您可以怎样预约？"
+    },
+    {
+      "id": "m01-l03-review-write-1",
+      "type": "self",
+      "prompt": "Ich heiße Mira Roth. Meine Adresse ist Gartenweg 4 in Bonn.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m01-l03-review-write-1",
+      "skill": "write",
+      "passage": "Ich heiße Mira Roth. Meine Adresse ist Gartenweg 4 in Bonn.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Mira"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Nachname",
+          "answers": [
+            "Roth"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Gartenweg 4"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Wohnort",
+          "answers": [
+            "Bonn"
+          ],
+          "zh": "居住地"
+        }
+      ],
+      "zh": "根据上面的德语信息，分别填写名、姓、街道和门牌号，以及居住地。"
+    },
+    {
+      "id": "m01-l03-review-write-2",
+      "type": "self",
+      "prompt": "Mein Name ist Ben Koch. Ich wohne in der Parkstraße 8 in Bremen.",
+      "sourceType": "a1-repeat-write",
+      "sourceId": "m01-l03-review-write-2",
+      "skill": "write",
+      "passage": "Mein Name ist Ben Koch. Ich wohne in der Parkstraße 8 in Bremen.",
+      "fields": [
+        {
+          "label": "Vorname",
+          "answers": [
+            "Ben"
+          ],
+          "zh": "名"
+        },
+        {
+          "label": "Nachname",
+          "answers": [
+            "Koch"
+          ],
+          "zh": "姓"
+        },
+        {
+          "label": "Straße und Hausnummer",
+          "answers": [
+            "Parkstraße 8",
+            "Parkstr. 8",
+            "Parkstrasse 8"
+          ],
+          "zh": "街道和门牌号"
+        },
+        {
+          "label": "Wohnort",
+          "answers": [
+            "Bremen"
+          ],
+          "zh": "居住地"
+        }
+      ],
+      "zh": "根据上面的德语信息，分别填写名、姓、街道和门牌号，以及居住地。"
+    }
+  ]
+}

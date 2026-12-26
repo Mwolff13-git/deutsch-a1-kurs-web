@@ -1,0 +1,2824 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "Mwolff13-git/a1-verben-web",
+    "ref": "refs/heads/main",
+    "commit": "d97e2cab646f8158e2d9ba59939781ac8474d6d3",
+    "version": 21
+  },
+  "verbs": [
+    {
+      "id": "sein",
+      "de": "sein",
+      "zh": "是",
+      "group": "basis-kontakt",
+      "grammar": "irregular",
+      "forms": [
+        "bin",
+        "bist",
+        "ist",
+        "sind",
+        "seid"
+      ],
+      "aliases": [
+        "an sein",
+        "开着（电器、灯光）",
+        "auf sein",
+        "开着（门窗）",
+        "aus sein",
+        "关着；结束了",
+        "weg sein",
+        "不在；已经离开",
+        "zu sein",
+        "关着（门窗）"
+      ],
+      "expressions": [
+        {
+          "de": "an sein",
+          "zh": "开着（电器、灯光）"
+        },
+        {
+          "de": "auf sein",
+          "zh": "开着（门窗）"
+        },
+        {
+          "de": "aus sein",
+          "zh": "关着；结束了"
+        },
+        {
+          "de": "weg sein",
+          "zh": "不在；已经离开"
+        },
+        {
+          "de": "zu sein",
+          "zh": "关着（门窗）"
+        }
+      ]
+    },
+    {
+      "id": "haben",
+      "de": "haben",
+      "zh": "有",
+      "group": "basis-kontakt",
+      "grammar": "irregular",
+      "forms": [
+        "habe",
+        "hast",
+        "hat",
+        "haben",
+        "habt"
+      ]
+    },
+    {
+      "id": "heißen",
+      "de": "heißen",
+      "zh": "叫",
+      "group": "basis-kontakt",
+      "grammar": "irregular",
+      "forms": [
+        "heiße",
+        "heißt",
+        "heißen"
+      ]
+    },
+    {
+      "id": "kommen",
+      "de": "kommen",
+      "zh": "来；来自",
+      "group": "basis-kontakt",
+      "grammar": "irregular",
+      "forms": [
+        "komme",
+        "kommst",
+        "kommt",
+        "kommen"
+      ]
+    },
+    {
+      "id": "wohnen",
+      "de": "wohnen",
+      "zh": "居住",
+      "group": "basis-kontakt",
+      "grammar": "regular",
+      "forms": [
+        "wohne",
+        "wohnst",
+        "wohnt",
+        "wohnen"
+      ]
+    },
+    {
+      "id": "lernen",
+      "de": "lernen",
+      "zh": "学习",
+      "group": "basis-kontakt",
+      "grammar": "regular",
+      "forms": [
+        "lerne",
+        "lernst",
+        "lernt",
+        "lernen"
+      ]
+    },
+    {
+      "id": "sprechen",
+      "de": "sprechen",
+      "zh": "说",
+      "group": "basis-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "spreche",
+        "sprichst",
+        "spricht",
+        "sprechen",
+        "sprecht"
+      ]
+    },
+    {
+      "id": "machen",
+      "de": "machen",
+      "zh": "做",
+      "group": "basis-alltag",
+      "grammar": "regular",
+      "forms": [
+        "mache",
+        "machst",
+        "macht",
+        "machen"
+      ]
+    },
+    {
+      "id": "gehen",
+      "de": "gehen",
+      "zh": "走；去",
+      "group": "basis-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "gehe",
+        "gehst",
+        "geht",
+        "gehen"
+      ]
+    },
+    {
+      "id": "fahren",
+      "de": "fahren",
+      "zh": "乘车；驾驶",
+      "group": "basis-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "fahre",
+        "fährst",
+        "fährt",
+        "fahren",
+        "fahrt"
+      ]
+    },
+    {
+      "id": "essen",
+      "de": "essen",
+      "zh": "吃",
+      "group": "basis-bedarf",
+      "grammar": "irregular",
+      "forms": [
+        "esse",
+        "isst",
+        "essen",
+        "esst"
+      ]
+    },
+    {
+      "id": "trinken",
+      "de": "trinken",
+      "zh": "喝",
+      "group": "basis-bedarf",
+      "grammar": "irregular",
+      "forms": [
+        "trinke",
+        "trinkst",
+        "trinkt",
+        "trinken"
+      ]
+    },
+    {
+      "id": "kaufen",
+      "de": "kaufen",
+      "zh": "买",
+      "group": "basis-bedarf",
+      "grammar": "regular",
+      "forms": [
+        "kaufe",
+        "kaufst",
+        "kauft",
+        "kaufen"
+      ]
+    },
+    {
+      "id": "brauchen",
+      "de": "brauchen",
+      "zh": "需要",
+      "group": "basis-bedarf",
+      "grammar": "regular",
+      "forms": [
+        "brauche",
+        "brauchst",
+        "braucht",
+        "brauchen"
+      ]
+    },
+    {
+      "id": "möchten",
+      "de": "möchten",
+      "zh": "想要（礼貌表达）",
+      "group": "basis-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "möchte",
+        "möchtest",
+        "möchten",
+        "möchtet"
+      ]
+    },
+    {
+      "id": "können",
+      "de": "können",
+      "zh": "能够；会",
+      "group": "basis-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "kann",
+        "kannst",
+        "können",
+        "könnt"
+      ]
+    },
+    {
+      "id": "müssen",
+      "de": "müssen",
+      "zh": "必须",
+      "group": "basis-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "muss",
+        "musst",
+        "müssen",
+        "müsst"
+      ]
+    },
+    {
+      "id": "arbeiten",
+      "de": "arbeiten",
+      "zh": "工作",
+      "group": "basis-lernen",
+      "grammar": "regular",
+      "forms": [
+        "arbeite",
+        "arbeitest",
+        "arbeitet",
+        "arbeiten"
+      ]
+    },
+    {
+      "id": "lesen",
+      "de": "lesen",
+      "zh": "阅读",
+      "group": "basis-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "lese",
+        "liest",
+        "lesen",
+        "lest"
+      ]
+    },
+    {
+      "id": "schreiben",
+      "de": "schreiben",
+      "zh": "写",
+      "group": "basis-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "schreibe",
+        "schreibst",
+        "schreibt",
+        "schreiben"
+      ]
+    },
+    {
+      "id": "bestellen",
+      "de": "bestellen",
+      "zh": "点餐；订购",
+      "group": "restaurant-einkauf",
+      "grammar": "regular",
+      "forms": [
+        "bestelle",
+        "bestellst",
+        "bestellt",
+        "bestellen"
+      ],
+      "aliases": [
+        "bestelle",
+        "bestellst",
+        "bestellt",
+        "bestellen",
+        "点菜"
+      ]
+    },
+    {
+      "id": "bezahlen",
+      "de": "bezahlen",
+      "zh": "付款；支付",
+      "group": "restaurant-einkauf",
+      "grammar": "regular",
+      "forms": [
+        "bezahle",
+        "bezahlst",
+        "bezahlt",
+        "bezahlen"
+      ],
+      "aliases": [
+        "bezahle",
+        "bezahlst",
+        "bezahlt",
+        "bezahlen",
+        "付款",
+        "zahlen",
+        "结账"
+      ]
+    },
+    {
+      "id": "kosten",
+      "de": "kosten",
+      "zh": "价格是；值",
+      "group": "restaurant-einkauf",
+      "grammar": "regular",
+      "forms": [
+        "koste",
+        "kostest",
+        "kostet",
+        "kosten"
+      ],
+      "aliases": [
+        "koste",
+        "kostest",
+        "kostet",
+        "kosten",
+        "Preis",
+        "多少钱"
+      ]
+    },
+    {
+      "id": "suchen",
+      "de": "suchen",
+      "zh": "寻找",
+      "group": "restaurant-einkauf",
+      "grammar": "regular",
+      "forms": [
+        "suche",
+        "suchst",
+        "sucht",
+        "suchen"
+      ],
+      "aliases": [
+        "suche",
+        "suchst",
+        "sucht",
+        "suchen"
+      ]
+    },
+    {
+      "id": "fragen",
+      "de": "fragen",
+      "zh": "问；询问",
+      "group": "kontakte-termine",
+      "grammar": "regular",
+      "forms": [
+        "frage",
+        "fragst",
+        "fragt",
+        "fragen"
+      ],
+      "aliases": [
+        "frage",
+        "fragst",
+        "fragt",
+        "fragen",
+        "问路",
+        "eine Frage"
+      ]
+    },
+    {
+      "id": "antworten",
+      "de": "antworten",
+      "zh": "回答；回复",
+      "group": "kontakte-termine",
+      "grammar": "regular",
+      "forms": [
+        "antworte",
+        "antwortest",
+        "antwortet",
+        "antworten"
+      ],
+      "aliases": [
+        "antworte",
+        "antwortest",
+        "antwortet",
+        "antworten",
+        "E-Mail",
+        "Email",
+        "邮件",
+        "回复邮件"
+      ]
+    },
+    {
+      "id": "warten",
+      "de": "warten",
+      "zh": "等待",
+      "group": "kontakte-termine",
+      "grammar": "regular",
+      "forms": [
+        "warte",
+        "wartest",
+        "wartet",
+        "warten"
+      ],
+      "aliases": [
+        "warte",
+        "wartest",
+        "wartet",
+        "warten",
+        "auf den Bus",
+        "等车"
+      ]
+    },
+    {
+      "id": "anrufen",
+      "de": "anrufen",
+      "zh": "打电话给",
+      "group": "kontakte-termine",
+      "grammar": "irregular",
+      "forms": [
+        "rufe an",
+        "rufst an",
+        "ruft an",
+        "rufen an"
+      ],
+      "aliases": [
+        "rufe an",
+        "rufst an",
+        "ruft an",
+        "rufen an",
+        "Telefon",
+        "打电话"
+      ]
+    },
+    {
+      "id": "finden",
+      "de": "finden",
+      "zh": "找到",
+      "group": "verkehr",
+      "grammar": "irregular",
+      "forms": [
+        "finde",
+        "findest",
+        "findet",
+        "finden"
+      ],
+      "aliases": [
+        "finde",
+        "findest",
+        "findet",
+        "finden",
+        "找到入口"
+      ]
+    },
+    {
+      "id": "abfahren",
+      "de": "abfahren",
+      "zh": "发车；出发",
+      "group": "verkehr",
+      "grammar": "irregular",
+      "forms": [
+        "fahre ab",
+        "fährst ab",
+        "fährt ab",
+        "fahren ab",
+        "fahrt ab"
+      ],
+      "aliases": [
+        "fahre ab",
+        "fährst ab",
+        "fährt ab",
+        "fahren ab",
+        "fahrt ab",
+        "发车时间"
+      ]
+    },
+    {
+      "id": "einsteigen",
+      "de": "einsteigen",
+      "zh": "上车",
+      "group": "verkehr",
+      "grammar": "irregular",
+      "forms": [
+        "steige ein",
+        "steigst ein",
+        "steigt ein",
+        "steigen ein"
+      ],
+      "aliases": [
+        "steige ein",
+        "steigst ein",
+        "steigt ein",
+        "steigen ein",
+        "上公交车"
+      ]
+    },
+    {
+      "id": "aussteigen",
+      "de": "aussteigen",
+      "zh": "下车",
+      "group": "verkehr",
+      "grammar": "irregular",
+      "forms": [
+        "steige aus",
+        "steigst aus",
+        "steigt aus",
+        "steigen aus"
+      ],
+      "aliases": [
+        "steige aus",
+        "steigst aus",
+        "steigt aus",
+        "steigen aus",
+        "下公交车"
+      ]
+    },
+    {
+      "id": "helfen",
+      "de": "helfen",
+      "zh": "帮助",
+      "group": "verstaendigung",
+      "grammar": "irregular",
+      "forms": [
+        "helfe",
+        "hilfst",
+        "hilft",
+        "helfen",
+        "helft"
+      ],
+      "aliases": [
+        "helfe",
+        "hilfst",
+        "hilft",
+        "helfen",
+        "helft",
+        "求助"
+      ]
+    },
+    {
+      "id": "geben",
+      "de": "geben",
+      "zh": "给",
+      "group": "verstaendigung",
+      "grammar": "irregular",
+      "forms": [
+        "gebe",
+        "gibst",
+        "gibt",
+        "geben",
+        "gebt"
+      ],
+      "aliases": [
+        "gebe",
+        "gibst",
+        "gibt",
+        "geben",
+        "gebt",
+        "递给"
+      ]
+    },
+    {
+      "id": "nehmen",
+      "de": "nehmen",
+      "zh": "拿；选；乘坐",
+      "group": "verstaendigung",
+      "grammar": "irregular",
+      "forms": [
+        "nehme",
+        "nimmst",
+        "nimmt",
+        "nehmen",
+        "nehmt"
+      ],
+      "aliases": [
+        "nehme",
+        "nimmst",
+        "nimmt",
+        "nehmen",
+        "nehmt",
+        "乘车"
+      ]
+    },
+    {
+      "id": "verstehen",
+      "de": "verstehen",
+      "zh": "理解；听懂",
+      "group": "verstaendigung",
+      "grammar": "irregular",
+      "forms": [
+        "verstehe",
+        "verstehst",
+        "versteht",
+        "verstehen"
+      ],
+      "aliases": [
+        "verstehe",
+        "verstehst",
+        "versteht",
+        "verstehen",
+        "听懂",
+        "明白"
+      ]
+    },
+    {
+      "id": "aufstehen",
+      "de": "aufstehen",
+      "zh": "起床；站起来",
+      "group": "tagesablauf",
+      "grammar": "irregular",
+      "forms": [
+        "stehe auf",
+        "stehst auf",
+        "steht auf",
+        "stehen auf"
+      ],
+      "aliases": [
+        "stehe auf",
+        "stehst auf",
+        "steht auf",
+        "stehen auf",
+        "起床时间"
+      ]
+    },
+    {
+      "id": "öffnen",
+      "de": "öffnen",
+      "zh": "打开；开门营业",
+      "group": "tagesablauf",
+      "grammar": "regular",
+      "forms": [
+        "öffne",
+        "öffnest",
+        "öffnet",
+        "öffnen"
+      ],
+      "aliases": [
+        "öffne",
+        "öffnest",
+        "öffnet",
+        "öffnen",
+        "offen",
+        "开门"
+      ]
+    },
+    {
+      "id": "schließen",
+      "de": "schließen",
+      "zh": "关闭；关门停业",
+      "group": "tagesablauf",
+      "grammar": "irregular",
+      "forms": [
+        "schließe",
+        "schließt",
+        "schließen"
+      ],
+      "aliases": [
+        "schließe",
+        "schließt",
+        "schließen",
+        "关门"
+      ]
+    },
+    {
+      "id": "einkaufen",
+      "de": "einkaufen",
+      "zh": "购物；采购",
+      "group": "tagesablauf",
+      "grammar": "regular",
+      "forms": [
+        "kaufe ein",
+        "kaufst ein",
+        "kauft ein",
+        "kaufen ein"
+      ],
+      "aliases": [
+        "kaufe ein",
+        "kaufst ein",
+        "kauft ein",
+        "kaufen ein",
+        "买东西",
+        "Supermarkt"
+      ]
+    },
+    {
+      "id": "abfliegen",
+      "de": "abfliegen",
+      "zh": "（飞机）起飞",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "fliege ab",
+        "fliegst ab",
+        "fliegt ab",
+        "fliegen ab",
+        "fliege",
+        "fliegst",
+        "fliegt",
+        "fliegen"
+      ],
+      "aliases": [
+        "abfliegen"
+      ]
+    },
+    {
+      "id": "abgeben",
+      "de": "abgeben",
+      "zh": "交上；交还",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "gebe ab",
+        "gibst ab",
+        "gibt ab",
+        "geben ab",
+        "gebt ab",
+        "gebe",
+        "gibst",
+        "gibt",
+        "geben",
+        "gebt"
+      ],
+      "aliases": [
+        "abgeben"
+      ]
+    },
+    {
+      "id": "abholen",
+      "de": "abholen",
+      "zh": "去接；去取",
+      "group": "ausbau-wege",
+      "grammar": "regular",
+      "forms": [
+        "hole ab",
+        "holst ab",
+        "holt ab",
+        "holen ab",
+        "hole",
+        "holst",
+        "holt",
+        "holen"
+      ],
+      "aliases": [
+        "abholen"
+      ]
+    },
+    {
+      "id": "anbieten",
+      "de": "anbieten",
+      "zh": "提供",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "biete an",
+        "bietest an",
+        "bietet an",
+        "bieten an",
+        "biete",
+        "bietest",
+        "bietet",
+        "bieten"
+      ],
+      "aliases": [
+        "anbieten"
+      ]
+    },
+    {
+      "id": "anfangen",
+      "de": "anfangen",
+      "zh": "开始",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "fange an",
+        "fängst an",
+        "fängt an",
+        "fangen an",
+        "fangt an",
+        "fange",
+        "fängst",
+        "fängt",
+        "fangen",
+        "fangt"
+      ],
+      "aliases": [
+        "anfangen"
+      ]
+    },
+    {
+      "id": "anklicken",
+      "de": "anklicken",
+      "zh": "点击",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "klicke an",
+        "klickst an",
+        "klickt an",
+        "klicken an",
+        "klicke",
+        "klickst",
+        "klickt",
+        "klicken"
+      ],
+      "aliases": [
+        "anklicken"
+      ]
+    },
+    {
+      "id": "ankommen",
+      "de": "ankommen",
+      "zh": "到达",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "komme an",
+        "kommst an",
+        "kommt an",
+        "kommen an",
+        "komme",
+        "kommst",
+        "kommt",
+        "kommen"
+      ],
+      "aliases": [
+        "ankommen"
+      ]
+    },
+    {
+      "id": "ankreuzen",
+      "de": "ankreuzen",
+      "zh": "打勾",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "kreuze an",
+        "kreuzt an",
+        "kreuzen an",
+        "kreuze",
+        "kreuzt",
+        "kreuzen"
+      ],
+      "aliases": [
+        "ankreuzen"
+      ]
+    },
+    {
+      "id": "anmachen",
+      "de": "anmachen",
+      "zh": "打开（电器）",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "mache an",
+        "machst an",
+        "macht an",
+        "machen an",
+        "mache",
+        "machst",
+        "macht",
+        "machen"
+      ],
+      "aliases": [
+        "anmachen"
+      ]
+    },
+    {
+      "id": "anmelden",
+      "de": "(sich) anmelden",
+      "zh": "报名；登记",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "melde mich an",
+        "meldest dich an",
+        "meldet sich an",
+        "melden uns an",
+        "meldet euch an",
+        "melden sich an",
+        "melde",
+        "meldest",
+        "meldet",
+        "melden"
+      ],
+      "aliases": [
+        "anmelden"
+      ]
+    },
+    {
+      "id": "anziehen",
+      "de": "(sich) anziehen",
+      "zh": "穿（衣服）",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "ziehe mich an",
+        "ziehst dich an",
+        "zieht sich an",
+        "ziehen uns an",
+        "zieht euch an",
+        "ziehen sich an",
+        "ziehe",
+        "ziehst",
+        "zieht",
+        "ziehen"
+      ],
+      "aliases": [
+        "anziehen"
+      ]
+    },
+    {
+      "id": "aufhören",
+      "de": "aufhören",
+      "zh": "停止",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "höre auf",
+        "hörst auf",
+        "hört auf",
+        "hören auf",
+        "höre",
+        "hörst",
+        "hört",
+        "hören"
+      ],
+      "aliases": [
+        "aufhören"
+      ]
+    },
+    {
+      "id": "ausfüllen",
+      "de": "ausfüllen",
+      "zh": "填写",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "fülle aus",
+        "füllst aus",
+        "füllt aus",
+        "füllen aus",
+        "fülle",
+        "füllst",
+        "füllt",
+        "füllen"
+      ],
+      "aliases": [
+        "ausfüllen"
+      ]
+    },
+    {
+      "id": "ausmachen",
+      "de": "ausmachen",
+      "zh": "关掉（电器）",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "mache aus",
+        "machst aus",
+        "macht aus",
+        "machen aus",
+        "mache",
+        "machst",
+        "macht",
+        "machen"
+      ],
+      "aliases": [
+        "ausmachen"
+      ]
+    },
+    {
+      "id": "aussehen",
+      "de": "aussehen",
+      "zh": "看起来",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "sehe aus",
+        "siehst aus",
+        "sieht aus",
+        "sehen aus",
+        "seht aus",
+        "sehe",
+        "siehst",
+        "sieht",
+        "sehen",
+        "seht"
+      ],
+      "aliases": [
+        "aussehen"
+      ]
+    },
+    {
+      "id": "ausziehen",
+      "de": "(sich) ausziehen",
+      "zh": "脱（衣服）",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "ziehe mich aus",
+        "ziehst dich aus",
+        "zieht sich aus",
+        "ziehen uns aus",
+        "zieht euch aus",
+        "ziehen sich aus",
+        "ziehe",
+        "ziehst",
+        "zieht",
+        "ziehen"
+      ],
+      "aliases": [
+        "ausziehen"
+      ]
+    },
+    {
+      "id": "baden",
+      "de": "baden",
+      "zh": "洗澡；游泳",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "bade",
+        "badest",
+        "badet",
+        "baden"
+      ],
+      "aliases": [
+        "baden"
+      ]
+    },
+    {
+      "id": "bedeuten",
+      "de": "bedeuten",
+      "zh": "意思是",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "bedeute",
+        "bedeutest",
+        "bedeutet",
+        "bedeuten"
+      ],
+      "aliases": [
+        "bedeuten"
+      ]
+    },
+    {
+      "id": "beginnen",
+      "de": "beginnen",
+      "zh": "开始",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "beginne",
+        "beginnst",
+        "beginnt",
+        "beginnen"
+      ],
+      "aliases": [
+        "beginnen"
+      ]
+    },
+    {
+      "id": "bekommen",
+      "de": "bekommen",
+      "zh": "收到；得到",
+      "group": "ausbau-dienste",
+      "grammar": "irregular",
+      "forms": [
+        "bekomme",
+        "bekommst",
+        "bekommt",
+        "bekommen"
+      ],
+      "aliases": [
+        "bekommen"
+      ]
+    },
+    {
+      "id": "benutzen",
+      "de": "benutzen",
+      "zh": "使用",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "benutze",
+        "benutzt",
+        "benutzen"
+      ],
+      "aliases": [
+        "benutzen"
+      ]
+    },
+    {
+      "id": "besichtigen",
+      "de": "besichtigen",
+      "zh": "参观",
+      "group": "ausbau-wege",
+      "grammar": "regular",
+      "forms": [
+        "besichtige",
+        "besichtigst",
+        "besichtigt",
+        "besichtigen"
+      ],
+      "aliases": [
+        "besichtigen"
+      ]
+    },
+    {
+      "id": "besuchen",
+      "de": "besuchen",
+      "zh": "拜访；参观",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "besuche",
+        "besuchst",
+        "besucht",
+        "besuchen"
+      ],
+      "aliases": [
+        "besuchen"
+      ]
+    },
+    {
+      "id": "bitten",
+      "de": "bitten",
+      "zh": "请求",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "bitte",
+        "bittest",
+        "bittet",
+        "bitten"
+      ],
+      "aliases": [
+        "bitten"
+      ]
+    },
+    {
+      "id": "bleiben",
+      "de": "bleiben",
+      "zh": "留下",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "bleibe",
+        "bleibst",
+        "bleibt",
+        "bleiben"
+      ],
+      "aliases": [
+        "bleiben"
+      ]
+    },
+    {
+      "id": "bringen",
+      "de": "bringen",
+      "zh": "带来；拿来",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "bringe",
+        "bringst",
+        "bringt",
+        "bringen"
+      ],
+      "aliases": [
+        "bringen"
+      ]
+    },
+    {
+      "id": "buchstabieren",
+      "de": "buchstabieren",
+      "zh": "逐个字母拼读",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "buchstabiere",
+        "buchstabierst",
+        "buchstabiert",
+        "buchstabieren"
+      ],
+      "aliases": [
+        "buchstabieren"
+      ]
+    },
+    {
+      "id": "danken",
+      "de": "danken",
+      "zh": "感谢",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "danke",
+        "dankst",
+        "dankt",
+        "danken"
+      ],
+      "aliases": [
+        "danken"
+      ]
+    },
+    {
+      "id": "dauern",
+      "de": "dauern",
+      "zh": "持续",
+      "group": "ausbau-dienste",
+      "grammar": "regular",
+      "forms": [
+        "dauert",
+        "dauern",
+        "dauere",
+        "dauerst"
+      ],
+      "aliases": [
+        "dauern"
+      ]
+    },
+    {
+      "id": "drucken",
+      "de": "drucken",
+      "zh": "打印",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "drucke",
+        "druckst",
+        "druckt",
+        "drucken"
+      ],
+      "aliases": [
+        "drucken"
+      ]
+    },
+    {
+      "id": "drücken",
+      "de": "drücken",
+      "zh": "按；推",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "drücke",
+        "drückst",
+        "drückt",
+        "drücken"
+      ],
+      "aliases": [
+        "drücken"
+      ]
+    },
+    {
+      "id": "dürfen",
+      "de": "dürfen",
+      "zh": "获准；可以",
+      "group": "ausbau-dienste",
+      "grammar": "irregular",
+      "forms": [
+        "darf",
+        "darfst",
+        "dürfen",
+        "dürft"
+      ],
+      "aliases": [
+        "dürfen"
+      ]
+    },
+    {
+      "id": "duschen",
+      "de": "(sich) duschen",
+      "zh": "洗淋浴",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "dusche mich",
+        "duschst dich",
+        "duscht sich",
+        "duschen uns",
+        "duscht euch",
+        "duschen sich",
+        "dusche",
+        "duschst",
+        "duscht",
+        "duschen"
+      ],
+      "aliases": [
+        "duschen"
+      ]
+    },
+    {
+      "id": "einladen",
+      "de": "einladen",
+      "zh": "邀请",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "lade ein",
+        "lädst ein",
+        "lädt ein",
+        "laden ein",
+        "ladet ein",
+        "lade",
+        "lädst",
+        "lädt",
+        "laden",
+        "ladet"
+      ],
+      "aliases": [
+        "einladen"
+      ]
+    },
+    {
+      "id": "empfehlen",
+      "de": "empfehlen",
+      "zh": "推荐",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "empfehle",
+        "empfiehlst",
+        "empfiehlt",
+        "empfehlen",
+        "empfehlt"
+      ],
+      "aliases": [
+        "empfehlen"
+      ]
+    },
+    {
+      "id": "enden",
+      "de": "enden",
+      "zh": "结束",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "ende",
+        "endest",
+        "endet",
+        "enden"
+      ],
+      "aliases": [
+        "enden"
+      ]
+    },
+    {
+      "id": "entschuldigen",
+      "de": "entschuldigen",
+      "zh": "道歉；请原谅",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "entschuldige",
+        "entschuldigst",
+        "entschuldigt",
+        "entschuldigen"
+      ],
+      "aliases": [
+        "entschuldigen"
+      ]
+    },
+    {
+      "id": "erklären",
+      "de": "erklären",
+      "zh": "解释",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "erkläre",
+        "erklärst",
+        "erklärt",
+        "erklären"
+      ],
+      "aliases": [
+        "erklären"
+      ]
+    },
+    {
+      "id": "erlauben",
+      "de": "erlauben",
+      "zh": "允许",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "erlaube",
+        "erlaubst",
+        "erlaubt",
+        "erlauben"
+      ],
+      "aliases": [
+        "erlauben"
+      ]
+    },
+    {
+      "id": "erzählen",
+      "de": "erzählen",
+      "zh": "讲述",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "erzähle",
+        "erzählst",
+        "erzählt",
+        "erzählen"
+      ],
+      "aliases": [
+        "erzählen"
+      ]
+    },
+    {
+      "id": "fehlen",
+      "de": "fehlen",
+      "zh": "缺少；缺席",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "fehle",
+        "fehlst",
+        "fehlt",
+        "fehlen"
+      ],
+      "aliases": [
+        "fehlen"
+      ]
+    },
+    {
+      "id": "feiern",
+      "de": "feiern",
+      "zh": "庆祝",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "feiere",
+        "feierst",
+        "feiert",
+        "feiern"
+      ],
+      "aliases": [
+        "feiern"
+      ]
+    },
+    {
+      "id": "fernsehen",
+      "de": "fernsehen",
+      "zh": "看电视",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "sehe fern",
+        "siehst fern",
+        "sieht fern",
+        "sehen fern",
+        "seht fern",
+        "sehe",
+        "siehst",
+        "sieht",
+        "sehen",
+        "seht"
+      ],
+      "aliases": [
+        "fernsehen"
+      ]
+    },
+    {
+      "id": "fliegen",
+      "de": "fliegen",
+      "zh": "飞行；乘飞机",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "fliege",
+        "fliegst",
+        "fliegt",
+        "fliegen"
+      ],
+      "aliases": [
+        "fliegen"
+      ]
+    },
+    {
+      "id": "freuen",
+      "de": "(sich) freuen",
+      "zh": "高兴；期待",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "freue mich",
+        "freust dich",
+        "freut sich",
+        "freuen uns",
+        "freut euch",
+        "freuen sich",
+        "freue",
+        "freust",
+        "freut",
+        "freuen"
+      ],
+      "aliases": [
+        "freuen"
+      ]
+    },
+    {
+      "id": "frühstücken",
+      "de": "frühstücken",
+      "zh": "吃早餐",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "frühstücke",
+        "frühstückst",
+        "frühstückt",
+        "frühstücken"
+      ],
+      "aliases": [
+        "frühstücken"
+      ]
+    },
+    {
+      "id": "gefallen",
+      "de": "gefallen",
+      "zh": "使人喜欢",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "gefalle",
+        "gefällst",
+        "gefällt",
+        "gefallen",
+        "gefallt"
+      ],
+      "aliases": [
+        "gefallen"
+      ]
+    },
+    {
+      "id": "gehören",
+      "de": "gehören",
+      "zh": "属于",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "gehöre",
+        "gehörst",
+        "gehört",
+        "gehören"
+      ],
+      "aliases": [
+        "gehören"
+      ]
+    },
+    {
+      "id": "gewinnen",
+      "de": "gewinnen",
+      "zh": "赢",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "gewinne",
+        "gewinnst",
+        "gewinnt",
+        "gewinnen"
+      ],
+      "aliases": [
+        "gewinnen"
+      ]
+    },
+    {
+      "id": "glauben",
+      "de": "glauben",
+      "zh": "相信；认为",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "glaube",
+        "glaubst",
+        "glaubt",
+        "glauben"
+      ],
+      "aliases": [
+        "glauben"
+      ]
+    },
+    {
+      "id": "gratulieren",
+      "de": "gratulieren",
+      "zh": "祝贺",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "gratuliere",
+        "gratulierst",
+        "gratuliert",
+        "gratulieren"
+      ],
+      "aliases": [
+        "gratulieren"
+      ]
+    },
+    {
+      "id": "grillen",
+      "de": "grillen",
+      "zh": "烧烤",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "grille",
+        "grillst",
+        "grillt",
+        "grillen"
+      ],
+      "aliases": [
+        "grillen"
+      ]
+    },
+    {
+      "id": "halten",
+      "de": "halten",
+      "zh": "停；握住",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "halte",
+        "hältst",
+        "hält",
+        "halten",
+        "haltet"
+      ],
+      "aliases": [
+        "halten"
+      ]
+    },
+    {
+      "id": "heiraten",
+      "de": "heiraten",
+      "zh": "结婚",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "heirate",
+        "heiratest",
+        "heiratet",
+        "heiraten"
+      ],
+      "aliases": [
+        "heiraten"
+      ]
+    },
+    {
+      "id": "holen",
+      "de": "holen",
+      "zh": "去取；去接",
+      "group": "ausbau-wege",
+      "grammar": "regular",
+      "forms": [
+        "hole",
+        "holst",
+        "holt",
+        "holen"
+      ],
+      "aliases": [
+        "holen"
+      ]
+    },
+    {
+      "id": "hören",
+      "de": "hören",
+      "zh": "听",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "höre",
+        "hörst",
+        "hört",
+        "hören"
+      ],
+      "aliases": [
+        "hören"
+      ]
+    },
+    {
+      "id": "kennen",
+      "de": "kennen",
+      "zh": "认识；熟悉",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "kenne",
+        "kennst",
+        "kennt",
+        "kennen"
+      ],
+      "aliases": [
+        "kennen"
+      ]
+    },
+    {
+      "id": "kennenlernen",
+      "de": "kennenlernen",
+      "zh": "初次认识；了解",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "lerne kennen",
+        "lernst kennen",
+        "lernt kennen",
+        "lernen kennen",
+        "lerne",
+        "lernst",
+        "lernt",
+        "lernen"
+      ],
+      "aliases": [
+        "kennenlernen"
+      ]
+    },
+    {
+      "id": "kochen",
+      "de": "kochen",
+      "zh": "做饭；煮",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "koche",
+        "kochst",
+        "kocht",
+        "kochen"
+      ],
+      "aliases": [
+        "kochen"
+      ]
+    },
+    {
+      "id": "kriegen",
+      "de": "kriegen",
+      "zh": "得到（口语）",
+      "group": "ausbau-dienste",
+      "grammar": "regular",
+      "forms": [
+        "kriege",
+        "kriegst",
+        "kriegt",
+        "kriegen"
+      ],
+      "aliases": [
+        "kriegen"
+      ]
+    },
+    {
+      "id": "kümmern",
+      "de": "sich kümmern",
+      "zh": "照顾；处理",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "kümmere mich",
+        "kümmerst dich",
+        "kümmert sich",
+        "kümmern uns",
+        "kümmert euch",
+        "kümmern sich",
+        "kümmere",
+        "kümmerst",
+        "kümmert",
+        "kümmern"
+      ],
+      "aliases": [
+        "sich kümmern"
+      ]
+    },
+    {
+      "id": "lachen",
+      "de": "lachen",
+      "zh": "笑",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "lache",
+        "lachst",
+        "lacht",
+        "lachen"
+      ],
+      "aliases": [
+        "lachen"
+      ]
+    },
+    {
+      "id": "laufen",
+      "de": "laufen",
+      "zh": "步行；跑",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "laufe",
+        "läufst",
+        "läuft",
+        "laufen",
+        "lauft"
+      ],
+      "aliases": [
+        "laufen"
+      ]
+    },
+    {
+      "id": "leben",
+      "de": "leben",
+      "zh": "生活；活着",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "lebe",
+        "lebst",
+        "lebt",
+        "leben"
+      ],
+      "aliases": [
+        "leben"
+      ]
+    },
+    {
+      "id": "legen",
+      "de": "legen",
+      "zh": "放平；搁",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "lege",
+        "legst",
+        "legt",
+        "legen"
+      ],
+      "aliases": [
+        "legen"
+      ]
+    },
+    {
+      "id": "lieben",
+      "de": "lieben",
+      "zh": "爱",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "liebe",
+        "liebst",
+        "liebt",
+        "lieben"
+      ],
+      "aliases": [
+        "lieben"
+      ]
+    },
+    {
+      "id": "liegen",
+      "de": "liegen",
+      "zh": "躺；位于",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "liege",
+        "liegst",
+        "liegt",
+        "liegen"
+      ],
+      "aliases": [
+        "liegen"
+      ]
+    },
+    {
+      "id": "mieten",
+      "de": "mieten",
+      "zh": "租",
+      "group": "ausbau-dienste",
+      "grammar": "regular",
+      "forms": [
+        "miete",
+        "mietest",
+        "mietet",
+        "mieten"
+      ],
+      "aliases": [
+        "mieten"
+      ]
+    },
+    {
+      "id": "mitbringen",
+      "de": "mitbringen",
+      "zh": "顺便带来",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "bringe mit",
+        "bringst mit",
+        "bringt mit",
+        "bringen mit",
+        "bringe",
+        "bringst",
+        "bringt",
+        "bringen"
+      ],
+      "aliases": [
+        "mitbringen"
+      ]
+    },
+    {
+      "id": "mitkommen",
+      "de": "mitkommen",
+      "zh": "一起去；一起来",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "komme mit",
+        "kommst mit",
+        "kommt mit",
+        "kommen mit",
+        "komme",
+        "kommst",
+        "kommt",
+        "kommen"
+      ],
+      "aliases": [
+        "mitkommen"
+      ]
+    },
+    {
+      "id": "mitmachen",
+      "de": "mitmachen",
+      "zh": "参加",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "mache mit",
+        "machst mit",
+        "macht mit",
+        "machen mit",
+        "mache",
+        "machst",
+        "macht",
+        "machen"
+      ],
+      "aliases": [
+        "mitmachen"
+      ]
+    },
+    {
+      "id": "mitnehmen",
+      "de": "mitnehmen",
+      "zh": "随身带上；带走",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "nehme mit",
+        "nimmst mit",
+        "nimmt mit",
+        "nehmen mit",
+        "nehmt mit",
+        "nehme",
+        "nimmst",
+        "nimmt",
+        "nehmen",
+        "nehmt"
+      ],
+      "aliases": [
+        "mitnehmen"
+      ]
+    },
+    {
+      "id": "mögen",
+      "de": "mögen",
+      "zh": "喜欢",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "mag",
+        "magst",
+        "mögen",
+        "mögt"
+      ],
+      "aliases": [
+        "mögen"
+      ]
+    },
+    {
+      "id": "rad-fahren",
+      "de": "Rad fahren",
+      "zh": "骑自行车",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "fahre Rad",
+        "fährst Rad",
+        "fährt Rad",
+        "fahren Rad",
+        "fahrt Rad",
+        "fahre",
+        "fährst",
+        "fährt",
+        "fahren",
+        "fahrt"
+      ],
+      "aliases": [
+        "Rad fahren"
+      ]
+    },
+    {
+      "id": "rauchen",
+      "de": "rauchen",
+      "zh": "吸烟",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "rauche",
+        "rauchst",
+        "raucht",
+        "rauchen"
+      ],
+      "aliases": [
+        "rauchen"
+      ]
+    },
+    {
+      "id": "regnen",
+      "de": "regnen",
+      "zh": "下雨",
+      "group": "ausbau-dienste",
+      "grammar": "regular",
+      "forms": [
+        "regnet",
+        "regne",
+        "regnest",
+        "regnen"
+      ],
+      "aliases": [
+        "regnen"
+      ]
+    },
+    {
+      "id": "reisen",
+      "de": "reisen",
+      "zh": "旅行",
+      "group": "ausbau-wege",
+      "grammar": "regular",
+      "forms": [
+        "reise",
+        "reist",
+        "reisen"
+      ],
+      "aliases": [
+        "reisen"
+      ]
+    },
+    {
+      "id": "reparieren",
+      "de": "reparieren",
+      "zh": "修理",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "repariere",
+        "reparierst",
+        "repariert",
+        "reparieren"
+      ],
+      "aliases": [
+        "reparieren"
+      ]
+    },
+    {
+      "id": "riechen",
+      "de": "riechen",
+      "zh": "闻起来；闻",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "rieche",
+        "riechst",
+        "riecht",
+        "riechen"
+      ],
+      "aliases": [
+        "riechen"
+      ]
+    },
+    {
+      "id": "sagen",
+      "de": "sagen",
+      "zh": "说",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "sage",
+        "sagst",
+        "sagt",
+        "sagen"
+      ],
+      "aliases": [
+        "sagen"
+      ]
+    },
+    {
+      "id": "scheinen",
+      "de": "scheinen",
+      "zh": "照耀；似乎",
+      "group": "ausbau-dienste",
+      "grammar": "irregular",
+      "forms": [
+        "scheine",
+        "scheinst",
+        "scheint",
+        "scheinen"
+      ],
+      "aliases": [
+        "scheinen"
+      ]
+    },
+    {
+      "id": "schicken",
+      "de": "schicken",
+      "zh": "寄；发送",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "schicke",
+        "schickst",
+        "schickt",
+        "schicken"
+      ],
+      "aliases": [
+        "schicken"
+      ]
+    },
+    {
+      "id": "schlafen",
+      "de": "schlafen",
+      "zh": "睡觉",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "schlafe",
+        "schläfst",
+        "schläft",
+        "schlafen",
+        "schlaft"
+      ],
+      "aliases": [
+        "schlafen"
+      ]
+    },
+    {
+      "id": "schmecken",
+      "de": "schmecken",
+      "zh": "尝起来；合口味",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "schmecke",
+        "schmeckst",
+        "schmeckt",
+        "schmecken"
+      ],
+      "aliases": [
+        "schmecken"
+      ]
+    },
+    {
+      "id": "schwimmen",
+      "de": "schwimmen",
+      "zh": "游泳",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "schwimme",
+        "schwimmst",
+        "schwimmt",
+        "schwimmen"
+      ],
+      "aliases": [
+        "schwimmen"
+      ]
+    },
+    {
+      "id": "sehen",
+      "de": "sehen",
+      "zh": "看见",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "sehe",
+        "siehst",
+        "sieht",
+        "sehen",
+        "seht"
+      ],
+      "aliases": [
+        "sehen"
+      ]
+    },
+    {
+      "id": "sitzen",
+      "de": "sitzen",
+      "zh": "坐",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "sitze",
+        "sitzt",
+        "sitzen"
+      ],
+      "aliases": [
+        "sitzen"
+      ]
+    },
+    {
+      "id": "sollen",
+      "de": "sollen",
+      "zh": "应当",
+      "group": "ausbau-dienste",
+      "grammar": "irregular",
+      "forms": [
+        "soll",
+        "sollst",
+        "sollen",
+        "sollt"
+      ],
+      "aliases": [
+        "sollen"
+      ]
+    },
+    {
+      "id": "spielen",
+      "de": "spielen",
+      "zh": "玩；演奏",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "spiele",
+        "spielst",
+        "spielt",
+        "spielen"
+      ],
+      "aliases": [
+        "spielen"
+      ]
+    },
+    {
+      "id": "stehen",
+      "de": "stehen",
+      "zh": "站；写着",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "stehe",
+        "stehst",
+        "steht",
+        "stehen"
+      ],
+      "aliases": [
+        "stehen"
+      ]
+    },
+    {
+      "id": "stellen",
+      "de": "stellen",
+      "zh": "竖放；放置",
+      "group": "ausbau-alltag",
+      "grammar": "regular",
+      "forms": [
+        "stelle",
+        "stellst",
+        "stellt",
+        "stellen"
+      ],
+      "aliases": [
+        "stellen"
+      ]
+    },
+    {
+      "id": "studieren",
+      "de": "studieren",
+      "zh": "上大学；学习",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "studiere",
+        "studierst",
+        "studiert",
+        "studieren"
+      ],
+      "aliases": [
+        "studieren"
+      ]
+    },
+    {
+      "id": "tanzen",
+      "de": "tanzen",
+      "zh": "跳舞",
+      "group": "ausbau-wege",
+      "grammar": "regular",
+      "forms": [
+        "tanze",
+        "tanzt",
+        "tanzen"
+      ],
+      "aliases": [
+        "tanzen"
+      ]
+    },
+    {
+      "id": "telefonieren",
+      "de": "telefonieren",
+      "zh": "打电话",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "telefoniere",
+        "telefonierst",
+        "telefoniert",
+        "telefonieren"
+      ],
+      "aliases": [
+        "telefonieren"
+      ]
+    },
+    {
+      "id": "treffen",
+      "de": "(sich) treffen",
+      "zh": "见面；遇到",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "treffe mich",
+        "triffst dich",
+        "trifft sich",
+        "treffen uns",
+        "trefft euch",
+        "treffen sich",
+        "treffe",
+        "triffst",
+        "trifft",
+        "treffen",
+        "trefft"
+      ],
+      "aliases": [
+        "treffen"
+      ]
+    },
+    {
+      "id": "tun",
+      "de": "tun",
+      "zh": "做",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "tue",
+        "tust",
+        "tut",
+        "tun"
+      ],
+      "aliases": [
+        "tun"
+      ]
+    },
+    {
+      "id": "übernachten",
+      "de": "übernachten",
+      "zh": "过夜",
+      "group": "ausbau-wege",
+      "grammar": "regular",
+      "forms": [
+        "übernachte",
+        "übernachtest",
+        "übernachtet",
+        "übernachten"
+      ],
+      "aliases": [
+        "übernachten"
+      ]
+    },
+    {
+      "id": "überweisen",
+      "de": "überweisen",
+      "zh": "转账",
+      "group": "ausbau-dienste",
+      "grammar": "irregular",
+      "forms": [
+        "überweise",
+        "überweist",
+        "überweisen"
+      ],
+      "aliases": [
+        "überweisen"
+      ]
+    },
+    {
+      "id": "umziehen",
+      "de": "umziehen",
+      "zh": "搬家",
+      "group": "ausbau-wege",
+      "grammar": "irregular",
+      "forms": [
+        "ziehe um",
+        "ziehst um",
+        "zieht um",
+        "ziehen um",
+        "ziehe",
+        "ziehst",
+        "zieht",
+        "ziehen"
+      ],
+      "aliases": [
+        "umziehen"
+      ]
+    },
+    {
+      "id": "unterschreiben",
+      "de": "unterschreiben",
+      "zh": "签字",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "unterschreibe",
+        "unterschreibst",
+        "unterschreibt",
+        "unterschreiben"
+      ],
+      "aliases": [
+        "unterschreiben"
+      ]
+    },
+    {
+      "id": "verdienen",
+      "de": "verdienen",
+      "zh": "挣钱",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "verdiene",
+        "verdienst",
+        "verdient",
+        "verdienen"
+      ],
+      "aliases": [
+        "verdienen"
+      ]
+    },
+    {
+      "id": "verkaufen",
+      "de": "verkaufen",
+      "zh": "卖",
+      "group": "ausbau-dienste",
+      "grammar": "regular",
+      "forms": [
+        "verkaufe",
+        "verkaufst",
+        "verkauft",
+        "verkaufen"
+      ],
+      "aliases": [
+        "verkaufen"
+      ]
+    },
+    {
+      "id": "vermieten",
+      "de": "vermieten",
+      "zh": "出租",
+      "group": "ausbau-dienste",
+      "grammar": "regular",
+      "forms": [
+        "vermiete",
+        "vermietest",
+        "vermietet",
+        "vermieten"
+      ],
+      "aliases": [
+        "vermieten"
+      ]
+    },
+    {
+      "id": "vorstellen",
+      "de": "(sich) vorstellen",
+      "zh": "介绍（自己）",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "stelle mich vor",
+        "stellst dich vor",
+        "stellt sich vor",
+        "stellen uns vor",
+        "stellt euch vor",
+        "stellen sich vor",
+        "stelle",
+        "stellst",
+        "stellt",
+        "stellen"
+      ],
+      "aliases": [
+        "vorstellen"
+      ]
+    },
+    {
+      "id": "wandern",
+      "de": "wandern",
+      "zh": "徒步",
+      "group": "ausbau-wege",
+      "grammar": "regular",
+      "forms": [
+        "wandere",
+        "wanderst",
+        "wandert",
+        "wandern"
+      ],
+      "aliases": [
+        "wandern"
+      ]
+    },
+    {
+      "id": "waschen",
+      "de": "(sich) waschen",
+      "zh": "洗（自己）",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "wasche mich",
+        "wäschst dich",
+        "wäscht sich",
+        "waschen uns",
+        "wascht euch",
+        "waschen sich",
+        "wasche",
+        "wäschst",
+        "wäscht",
+        "waschen",
+        "wascht"
+      ],
+      "aliases": [
+        "waschen"
+      ]
+    },
+    {
+      "id": "weh-tun",
+      "de": "weh tun",
+      "zh": "疼",
+      "group": "ausbau-alltag",
+      "grammar": "irregular",
+      "forms": [
+        "tut weh",
+        "tun weh",
+        "tue",
+        "tust",
+        "tut",
+        "tun"
+      ],
+      "aliases": [
+        "weh tun"
+      ]
+    },
+    {
+      "id": "werden",
+      "de": "werden",
+      "zh": "成为",
+      "group": "ausbau-dienste",
+      "grammar": "irregular",
+      "forms": [
+        "werde",
+        "wirst",
+        "wird",
+        "werden",
+        "werdet"
+      ],
+      "aliases": [
+        "werden"
+      ]
+    },
+    {
+      "id": "wiederholen",
+      "de": "wiederholen",
+      "zh": "重复；复习",
+      "group": "ausbau-lernen",
+      "grammar": "regular",
+      "forms": [
+        "wiederhole",
+        "wiederholst",
+        "wiederholt",
+        "wiederholen"
+      ],
+      "aliases": [
+        "wiederholen"
+      ]
+    },
+    {
+      "id": "wissen",
+      "de": "wissen",
+      "zh": "知道",
+      "group": "ausbau-lernen",
+      "grammar": "irregular",
+      "forms": [
+        "weiß",
+        "weißt",
+        "wissen",
+        "wisst"
+      ],
+      "aliases": [
+        "wissen"
+      ]
+    },
+    {
+      "id": "wollen",
+      "de": "wollen",
+      "zh": "想；打算",
+      "group": "ausbau-dienste",
+      "grammar": "irregular",
+      "forms": [
+        "will",
+        "willst",
+        "wollen",
+        "wollt"
+      ],
+      "aliases": [
+        "wollen"
+      ]
+    },
+    {
+      "id": "zahlen",
+      "de": "zahlen",
+      "zh": "付钱",
+      "group": "ausbau-dienste",
+      "grammar": "regular",
+      "forms": [
+        "zahle",
+        "zahlst",
+        "zahlt",
+        "zahlen"
+      ],
+      "aliases": [
+        "zahlen"
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "aussage",
+      "de": "Aussagesatz",
+      "zh": "陈述句"
+    },
+    {
+      "id": "ja-nein",
+      "de": "Ja/Nein-Frage",
+      "zh": "一般疑问句"
+    },
+    {
+      "id": "w-fragen",
+      "de": "W-Frage",
+      "zh": "特殊疑问句"
+    },
+    {
+      "id": "ort-zeit",
+      "de": "Ort, Richtung und Zeit",
+      "zh": "地点、方向与时间"
+    },
+    {
+      "id": "artikel",
+      "de": "Artikel: Nominativ und Akkusativ",
+      "zh": "冠词：第一格与第四格"
+    },
+    {
+      "id": "pronomen",
+      "de": "Pronomen: Wer? Wessen? dich oder dir?",
+      "zh": "代词：谁？谁的？dich 还是 dir？"
+    },
+    {
+      "id": "regelmaessig",
+      "de": "Regelmäßige Verben im Präsens",
+      "zh": "规则动词的现在时"
+    },
+    {
+      "id": "unregelmaessig",
+      "de": "Unregelmäßige Verben im Präsens",
+      "zh": "不规则动词的现在时"
+    },
+    {
+      "id": "negation",
+      "de": "Verneinung: nicht oder kein?",
+      "zh": "否定：nicht 还是 kein？"
+    },
+    {
+      "id": "modal",
+      "de": "Modalverben: können und müssen",
+      "zh": "情态动词：können 和 müssen"
+    },
+    {
+      "id": "bitten",
+      "de": "Bitten und Imperativ: du und Sie",
+      "zh": "请求与祈使句：du 和 Sie"
+    },
+    {
+      "id": "wuensche",
+      "de": "Höfliche Wünsche und Bitten",
+      "zh": "礼貌表达愿望与请求"
+    },
+    {
+      "id": "personalpronomen",
+      "de": "Personalpronomen: ich, mich, mir",
+      "zh": "人称代词：第一格、第四格和第三格",
+      "aliases": ["Nominativ", "Akkusativ", "Dativ", "Reflexivpronomen", "反身代词"]
+    },
+    {
+      "id": "trennbare-verben",
+      "de": "Trennbare Verben",
+      "zh": "可分动词",
+      "aliases": ["Präfix", "Vorsilbe", "Satzklammer", "前缀"]
+    },
+    {
+      "id": "zeitformen",
+      "de": "Zeitformen und ihre Verwendung",
+      "zh": "德语时态及其用法",
+      "aliases": ["Tempus", "Präsens", "Perfekt", "Präteritum", "Futur", "Plusquamperfekt", "现在时", "过去时", "完成时", "将来时"]
+    }
+  ],
+  "groups": [
+    {
+      "id": "basis-kontakt",
+      "de": "Kontakt und Einstieg",
+      "zh": "初次交流"
+    },
+    {
+      "id": "basis-alltag",
+      "de": "Alltag und Bewegung",
+      "zh": "日常与出行"
+    },
+    {
+      "id": "basis-bedarf",
+      "de": "Essen und Bedürfnisse",
+      "zh": "饮食与需求"
+    },
+    {
+      "id": "basis-lernen",
+      "de": "Lernen, Arbeit und Wünsche",
+      "zh": "学习、工作与愿望"
+    },
+    {
+      "id": "restaurant-einkauf",
+      "de": "Restaurant und Einkauf",
+      "zh": "餐厅与购物"
+    },
+    {
+      "id": "kontakte-termine",
+      "de": "Kontakte und Termine",
+      "zh": "联系与约时间"
+    },
+    {
+      "id": "verkehr",
+      "de": "Unterwegs und Verkehr",
+      "zh": "出行与交通"
+    },
+    {
+      "id": "verstaendigung",
+      "de": "Hilfe und Verständigung",
+      "zh": "求助与沟通"
+    },
+    {
+      "id": "tagesablauf",
+      "de": "Tagesablauf und Besorgungen",
+      "zh": "日常安排与采购"
+    },
+    {
+      "id": "ausbau-wege",
+      "de": "Wege, Reise und Bewegung",
+      "zh": "交通、旅行与出行"
+    },
+    {
+      "id": "ausbau-lernen",
+      "de": "Lernen, Kommunikation und Arbeit",
+      "zh": "学习、沟通与工作"
+    },
+    {
+      "id": "ausbau-alltag",
+      "de": "Wohnen, Essen und Freizeit",
+      "zh": "居住、饮食与休闲"
+    },
+    {
+      "id": "ausbau-dienste",
+      "de": "Einkauf, Termine und Weitere",
+      "zh": "购物、预约与其他"
+    }
+  ]
+}

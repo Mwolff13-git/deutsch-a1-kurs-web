@@ -1,0 +1,270 @@
+{
+  "id": "a1-m09-l01",
+  "title": "Mein Arbeitsplatz",
+  "zh": "我的工作地点",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m09-l01-read",
+      "type": "choice",
+      "prompt": "Was macht Ada jetzt?",
+      "options": [
+        {
+          "text": "Sie arbeitet im Büro.",
+          "zh": "她在办公室工作。"
+        },
+        {
+          "text": "Sie verkauft Kleidung.",
+          "zh": "她卖衣服。",
+          "feedback": {
+            "de": "Ada war vorher Verkäuferin. Jetzt arbeitet sie im Büro.",
+            "zh": "Ada以前是售货员，现在在办公室工作。"
+          }
+        },
+        {
+          "text": "Sie arbeitet als Köchin.",
+          "zh": "她当厨师。",
+          "feedback": {
+            "de": "Ada stellt sich als neue Kollegin im Büro vor.",
+            "zh": "Ada介绍自己是办公室的新同事。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m09-l01-read",
+      "skill": "read",
+      "passage": "Hallo zusammen! Ich bin Ada, die neue Kollegin im Büro. Vorher war ich Verkäuferin. Kommt gern heute um zehn zu mir ins Büro. Ada",
+      "feedback": {
+        "de": "Ada arbeitet jetzt im Büro. „Vorher“ bezieht sich auf ihren alten Beruf als Verkäuferin.",
+        "zh": "Ada 先介绍现在的工作。vorher 指以前，她以前是售货员。"
+      }
+    },
+    {
+      "id": "m09-l01-listen",
+      "type": "listen",
+      "prompt": "Wo arbeitet Ben im Hotel?",
+      "options": [
+        {
+          "text": "Im Büro.",
+          "zh": "在办公室。",
+          "feedback": {
+            "de": "Im Büro arbeitet die andere Person, nicht Ben.",
+            "zh": "在办公室工作的是另一位对话者，不是Ben。"
+          }
+        },
+        {
+          "text": "In der Küche.",
+          "zh": "在厨房。"
+        },
+        {
+          "text": "Am Eingang.",
+          "zh": "在入口处。",
+          "feedback": {
+            "de": "Ben sagt, er sei Koch; damit ist die Küche gemeint.",
+            "zh": "Ben说自己是厨师，因此指的是厨房。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/cd116ec5d99d96c07451eab822fb22df993b37a6328277c7896f876ce60cdb4f.wav",
+        "slow": "medien/lernen/be4dd32b00151c57a2665c45dd08b8ca410e2df69654760d0eb5c64c914fd951.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m09-l01-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Ben ist Koch und arbeitet in der Küche. Die andere Person arbeitet im Büro.",
+        "zh": "Ben 说自己是厨师，后面提到在办公室工作的是另一个人。"
+      },
+      "transcript": [
+        "Arbeitest du auch im Hotel, Ben?",
+        "Ja, ich bin Koch. Und du?",
+        "Ich arbeite oben im Büro."
+      ]
+    },
+    {
+      "id": "m09-l01-review",
+      "type": "choice",
+      "prompt": "Wie stellt sich die Frau vor?",
+      "options": [
+        {
+          "text": "Ich bin Koch.",
+          "feedback": {
+            "de": "„Koch“ bezeichnet die männliche Berufsform; die Frau verwendet „Köchin“.",
+            "zh": "“Koch”是男性职业形式；这位女士使用“Köchin”。"
+          }
+        },
+        {
+          "text": "Ich arbeite als Verkäuferin.",
+          "feedback": {
+            "de": "Sie sagt, sie arbeitet in der Küche als Köchin, nicht als Verkäuferin.",
+            "zh": "她说自己是在厨房工作的女厨师，不是女售货员。"
+          }
+        },
+        {
+          "text": "Ich bin Köchin."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m09-l01-review",
+      "skill": "read",
+      "passage": "Ich bin Köchin. Mein Kollege ist auch in der Küche.",
+      "feedback": {
+        "de": "„Köchin“ ist die weibliche Form von „Koch“.",
+        "zh": "说话人用的是女性职业名称 Köchin。"
+      }
+    },
+    {
+      "id": "m09-l01-write",
+      "type": "self",
+      "prompt": "Schreiben Sie der neuen Kollegin. Nennen Sie Ihren Namen, Ihren Beruf und Ihren Arbeitsplatz.",
+      "solution": "Hallo Ada, ich heiße Mika. Ich bin Koch und arbeite in der Küche im Hotel Park. Viele Grüße, Mika",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m09-l01-write",
+      "skill": "write",
+      "criteria": [
+        "Name nennen",
+        "Beruf nennen",
+        "Arbeitsplatz nennen"
+      ],
+      "criteriaZh": [
+        "写出姓名",
+        "说明职业",
+        "说明工作地点"
+      ]
+    },
+    {
+      "id": "m09-l01-lh1",
+      "type": "listen",
+      "prompt": "Wo arbeitet die Person im Hotel?",
+      "options": [
+        {
+          "text": "In der Küche.",
+          "zh": "在厨房。",
+          "feedback": {
+            "de": "In der Küche arbeitete die Person früher; jetzt ist sie an der Rezeption.",
+            "zh": "对方以前在厨房工作，现在在前台。"
+          }
+        },
+        {
+          "text": "Im Restaurant.",
+          "zh": "在餐厅。",
+          "feedback": {
+            "de": "Als aktueller Arbeitsort wird die Rezeption genannt.",
+            "zh": "现在的工作地点明确说是前台。"
+          }
+        },
+        {
+          "text": "An der Rezeption.",
+          "zh": "在前台。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/b71bfa3fe7b08db5cde3bf8f06fa55e3c4ea4eb44b440ca37608ceb7451e3e3b.wav",
+        "slow": "medien/lernen/07347c14cca6aba4011210edb37de96cfd76106d93b8f72796aa8919a14947cc.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l01-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：An der Rezeption. 请对照听力原文。"
+      },
+      "transcript": [
+        "Ich arbeite im Hotel am Bahnhof. Früher war ich in der Küche. Jetzt sitze ich an der Rezeption."
+      ]
+    },
+    {
+      "id": "m09-l01-lh2",
+      "type": "listen",
+      "prompt": "Wo arbeitet die Person im Hotel?",
+      "options": [
+        {
+          "text": "Im Restaurant.",
+          "zh": "在餐厅。"
+        },
+        {
+          "text": "In den Zimmern.",
+          "zh": "在客房。",
+          "feedback": {
+            "de": "In den Zimmern arbeitet die Schwester, nicht die sprechende Person.",
+            "zh": "在客房工作的是妹妹或姐姐，不是说话者。"
+          }
+        },
+        {
+          "text": "An der Rezeption.",
+          "zh": "在前台。",
+          "feedback": {
+            "de": "Die sprechende Person arbeitet unten im Restaurant.",
+            "zh": "说话者在楼下的餐厅工作。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/9b0208495ec6079ab2769944f30a03ae62bf82870bc00c3d99a4b44ec709ee4f.wav",
+        "slow": "medien/lernen/f324494ca32101347945b1da9f0bbea9950236c1d552e9593e25332367978920.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l01-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Im Restaurant. 请对照听力原文。"
+      },
+      "transcript": [
+        "Wir sind beide im Hotel. Meine Schwester arbeitet oben in den Zimmern. Ich arbeite unten im Restaurant."
+      ]
+    },
+    {
+      "id": "m09-l01-lr2",
+      "type": "choice",
+      "prompt": "Was macht Rami jetzt?",
+      "options": [
+        {
+          "text": "Er kocht.",
+          "zh": "他在做饭。",
+          "feedback": {
+            "de": "Rami arbeitet im Büro; er beantwortet gerade eine E-Mail.",
+            "zh": "Rami在办公室工作，正在回复电子邮件。"
+          }
+        },
+        {
+          "text": "Er schreibt eine Antwort.",
+          "zh": "他在写回复。"
+        },
+        {
+          "text": "Er macht Pause.",
+          "zh": "他在休息。",
+          "feedback": {
+            "de": "Die Pause ist erst um 13 Uhr.",
+            "zh": "休息时间在13点才开始。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m09-l01-lr2",
+      "skill": "read",
+      "passage": "Rami arbeitet im Büro. Jetzt beantwortet er eine Kunden-E-Mail. Um 13 Uhr hat er Pause.",
+      "feedback": {
+        "zh": "正确答案：Er schreibt eine Antwort. 请对照阅读材料。"
+      }
+    }
+  ]
+}

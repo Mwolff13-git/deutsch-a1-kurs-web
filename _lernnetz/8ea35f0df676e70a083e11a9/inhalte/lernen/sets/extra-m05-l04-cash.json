@@ -1,0 +1,135 @@
+{
+  "id": "extra-m05-l04-cash",
+  "title": "An der Kasse: Was stimmt?",
+  "zh": "在收银台：哪句话对？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m05-l04-cash-1",
+      "type": "choice",
+      "prompt": "Du kaufst ein und bezahlst bar.",
+      "zh": "你买东西，用现金付款。",
+      "options": [
+        {
+          "text": "Ich bekomme 2 € zurück.",
+          "zh": "收银员要找给我2欧元。"
+        },
+        {
+          "text": "Es passt genau.",
+          "zh": "钱正好。",
+          "feedback": {
+            "de": "20 € sind mehr als 18 €, der gegebene Betrag passt also nicht genau.",
+            "zh": "20 欧元大于 18 欧元，并非恰好付清。"
+          }
+        },
+        {
+          "text": "Ich muss noch 2 € bezahlen.",
+          "zh": "我还要付2欧元。",
+          "feedback": {
+            "de": "Du gibst zwei Euro mehr als nötig, nicht weniger.",
+            "zh": "你多付了两欧元，而不是少付。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "夹克要18欧元。你付了20欧元。",
+      "title": "An der Kasse: Was stimmt?",
+      "titleZh": "在收银台：哪句话对？",
+      "sourceId": "m05-l04",
+      "skill": "read",
+      "passage": "Die Jacke kostet 18 €. Du gibst 20 €.",
+      "feedback": {
+        "de": "20 € − 18 € = 2 €. Du hast 2 € zu viel gegeben.",
+        "zh": "20欧元减18欧元等于2欧元。你多付了2欧元。"
+      }
+    },
+    {
+      "id": "extra-m05-l04-cash-2",
+      "type": "choice",
+      "prompt": "Du kaufst ein und bezahlst bar.",
+      "zh": "你买东西，用现金付款。",
+      "options": [
+        {
+          "text": "Es passt genau.",
+          "zh": "钱正好。",
+          "feedback": {
+            "de": "10 € sind weniger als der Preis von 12 €.",
+            "zh": "10 欧元低于 12 欧元的价格。"
+          }
+        },
+        {
+          "text": "Ich muss noch 2 € bezahlen.",
+          "zh": "我还要付2欧元。"
+        },
+        {
+          "text": "Ich bekomme 2 € zurück.",
+          "zh": "收银员要找给我2欧元。",
+          "feedback": {
+            "de": "Der Kunde hat zu wenig Geld gegeben; Rückgeld bekommt man bei einem zu hohen Betrag.",
+            "zh": "顾客少付了钱；多付时才会找零。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "T恤要12欧元。你付了10欧元。",
+      "title": "An der Kasse: Was stimmt?",
+      "titleZh": "在收银台：哪句话对？",
+      "sourceId": "m05-l04",
+      "skill": "read",
+      "passage": "Das T-Shirt kostet 12 €. Du gibst 10 €.",
+      "feedback": {
+        "de": "12 € − 10 € = 2 €. Es fehlen 2 €.",
+        "zh": "12欧元减10欧元等于2欧元。还差2欧元。"
+      }
+    },
+    {
+      "id": "extra-m05-l04-cash-3",
+      "type": "choice",
+      "prompt": "Du kaufst ein und bezahlst bar.",
+      "zh": "你买东西，用现金付款。",
+      "options": [
+        {
+          "text": "Ich muss noch 2 € bezahlen.",
+          "zh": "我还要付2欧元。",
+          "feedback": {
+            "de": "10 € und 2 € ergeben den vollständigen Preis von 12 €.",
+            "zh": "10 欧元加 2 欧元正好等于 12 欧元的全价。"
+          }
+        },
+        {
+          "text": "Ich bekomme 2 € zurück.",
+          "zh": "收银员要找给我2欧元。",
+          "feedback": {
+            "de": "Der gegebene Betrag übersteigt den Preis nicht.",
+            "zh": "支付的金额没有超过价格。"
+          }
+        },
+        {
+          "text": "Es passt genau.",
+          "zh": "钱正好。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "书要12欧元。你给了一张10欧元纸币和一枚2欧元硬币。",
+      "title": "An der Kasse: Was stimmt?",
+      "titleZh": "在收银台：哪句话对？",
+      "sourceId": "m05-l04",
+      "skill": "read",
+      "passage": "Das Buch kostet 12 €. Du gibst einen 10-Euro-Schein und eine 2-Euro-Münze.",
+      "feedback": {
+        "de": "10 € + 2 € = 12 €. Du musst nichts mehr bezahlen und bekommst nichts zurück.",
+        "zh": "10欧元加2欧元正好是12欧元。不用再付钱，也不用找零。"
+      }
+    }
+  ]
+}

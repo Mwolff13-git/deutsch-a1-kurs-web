@@ -295,9 +295,13 @@ export async function boot(legacy){
     const r=displayedLevelRound(), task=levelTask(r);
     if(!r||!task||r.feedback)return;
     if(!skip&&!listeningGate.complete(r,task)){syncLevelListening(r,task);return;}
-    let outcome=skip?'skip':gradeLevelAnswer(task,raw,r.objective,r.level);
+    const outcome=skip?'skip':gradeLevelAnswer(task,raw,r.objective,r.level);
     if(outcome===null)return;
-    if(outcome==='format'){
+    // A not-yet-assessable listening alternative is not an attempt.
+    // Keep the learner on this task with no model revealed. The existing
+    // explicit skip action remains the only way to finish it unscored.
+    const retry=outcome==='unclear'&&r.objective&&r.level===3&&task.kind==='listen';
+    if(outcome==='format'||retry){
       const form=mount.querySelector('[data-level-form]'),input=form?.querySelector('#gv-level-answer');
       if(!form||!input)return;
       let hint=form.querySelector('[data-level-format-error]');
@@ -305,8 +309,11 @@ export async function boot(legacy){
         hint=document.createElement('p');hint.id='gv-level-format-error';hint.dataset.levelFormatError='';
         hint.className='hint';hint.setAttribute('role','alert');form.append(hint);
       }
-      hint.innerHTML=words('请按题目顺序填写所有信息，用 | 分隔各项，并保留要求的姓名冒号。','Fülle alle Angaben in der geforderten Reihenfolge aus; trenne die Felder mit | und verwende die geforderten Namens-Doppelpunkte.');
-      input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',hint.id);
+      hint.innerHTML=retry?
+        words('暂时无法判断这种写法。请检查录音顺序，并试着写得更明确；也可跳过此题，不评分。','Diese Formulierung ist nicht eindeutig bewertbar. Prüfe die Reihenfolge der Aufnahmen und formuliere genauer, oder überspringe die Aufgabe ohne Wertung.'):
+        words('请按题目顺序填写所有信息，用 | 分隔各项，并保留要求的姓名冒号。','Fülle alle Angaben in der geforderten Reihenfolge aus; trenne die Felder mit | und verwende die geforderten Namens-Doppelpunkte.');
+      if(retry)input.removeAttribute('aria-invalid');else input.setAttribute('aria-invalid','true');
+      input.setAttribute('aria-describedby',hint.id);
       input.focus({preventScroll:true});return;
     }
     // Unknown free-form answers can still earn evidence through a different,

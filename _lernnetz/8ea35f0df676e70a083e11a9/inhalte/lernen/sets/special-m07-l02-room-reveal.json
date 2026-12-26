@@ -1,0 +1,41 @@
+{
+  "id": "special-m07-l02-room-reveal",
+  "title": "Wo steht was?",
+  "zh": "家具在哪里？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m07-l02-room-reveal-1",
+      "type": "self",
+      "prompt": "Beschreibe schriftlich, wo Bett und Tisch stehen.",
+      "zh": "用德语写出床和桌子的位置。",
+      "solution": "Das Bett steht am Fenster.\nDer Tisch steht neben der Tür.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "床在窗边，桌子在门旁。",
+      "examples": [
+        "Das Bett steht am Fenster.",
+        "Der Tisch steht neben der Tür."
+      ],
+      "sourceId": "m07-l02",
+      "skill": "write",
+      "passage": "Bett am Fenster, Tisch neben der Tür."
+    },
+    {
+      "id": "special-m07-l02-room-reveal-2",
+      "type": "self",
+      "prompt": "Beschreibe schriftlich, wo Bett und Tisch stehen.",
+      "zh": "用德语写出床和桌子的位置。",
+      "solution": "Der Tisch steht am Fenster.\nDas Bett steht neben der Tür.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "桌子在窗边，床在门旁。",
+      "examples": [
+        "Der Tisch steht am Fenster.",
+        "Das Bett steht neben der Tür."
+      ],
+      "sourceId": "m07-l02",
+      "skill": "write",
+      "passage": "Tisch am Fenster, Bett neben der Tür."
+    }
+  ]
+}

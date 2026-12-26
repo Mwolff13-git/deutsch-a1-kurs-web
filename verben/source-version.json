@@ -4120,7 +4120,7 @@
     },
     {
       "path": "modules/learning-ui.js",
-      "sha256": "f840480c6325d94d237df60002016eeb21e49295b2167447b5cbaee394efa70d",
+      "sha256": "75b5502c6c067b0ee12c8813657870ce1a841168abda768f7d0f5539cf8c19e2",
       "source": "overlay"
     },
     {
@@ -4355,7 +4355,7 @@
     },
     {
       "path": "modules/verb-level-model.js",
-      "sha256": "98d9892e5821b5f4f2f8c17ea0f53e96afd3b3a5939653ed8b8ecd1231e247d2",
+      "sha256": "a1224ce0668d206e0217ecabb50c05b4b1f1d0557e22735e70730b1797ae4dd0",
       "source": "overlay"
     },
     {
