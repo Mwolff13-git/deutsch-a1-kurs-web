@@ -1,0 +1,129 @@
+{
+  "id": "themenwortschatz-m01",
+  "title": "Erste Kontakte",
+  "zh": "初次交往",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-3d6b7bf8c30728d94c4f",
+      "type": "card",
+      "prompt": "der Freund",
+      "zh": "朋友（男）；男朋友",
+      "words": [
+        {
+          "text": "der Freund",
+          "zh": "朋友（男）；男朋友",
+          "ipa": "dɛɾ ˈfrɔʏnt"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c037b1a1c0f6a3a2a9f96702db34f949c1d228b23b9a3dfb71537cf4a609df62.wav",
+        "slow": "medien/lernen/441f424f739dae0b2a09490f31aa52e2744d0c7399744eaeff60b6b6f7d77a1d.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-3d6b7bf8c30728d94c4f",
+      "passage": "Mein Freund Leo wohnt in Mainz."
+    },
+    {
+      "id": "orig-65e06e90ccfbeaae1769",
+      "type": "card",
+      "prompt": "die Freundin",
+      "zh": "朋友（女）；女朋友",
+      "words": [
+        {
+          "text": "die Freundin",
+          "zh": "朋友（女）；女朋友",
+          "ipa": "diː ˈfrɔʏndɪn"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/28937a0fd28d7da968e4c84e9bd823ac57ac29ebb846dc251e99a61336d72245.wav",
+        "slow": "medien/lernen/ce50ff1c0d1cdf3c40b85543906ad2f6bc2940d816fc11c8eed0e34d0c1c0fc1.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-65e06e90ccfbeaae1769",
+      "passage": "Das ist meine Freundin Ida."
+    },
+    {
+      "id": "orig-35db25d4fcb139b73016",
+      "type": "card",
+      "prompt": "der Mensch",
+      "zh": "人",
+      "words": [
+        {
+          "text": "der Mensch",
+          "zh": "人",
+          "ipa": "dɛɾ ˈmɛnʃ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/50059a809dfd50538e101db2630d91413f6ebade9546b80b3bef4d357adde9b0.wav",
+        "slow": "medien/lernen/6d7c680922d9737c8d88f74f00ddf5c42866d102590979409854118852bf3e0f.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-35db25d4fcb139b73016",
+      "passage": "Hier arbeiten Menschen aus vielen Ländern."
+    },
+    {
+      "id": "orig-a37fee567f7a812c5060",
+      "type": "card",
+      "prompt": "beide",
+      "zh": "两者都",
+      "words": [
+        {
+          "text": "beide",
+          "zh": "两者都",
+          "ipa": "ˈbaɪdə"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a81cb9ee0f924c3bfa9b38336ba17da52c6ce5860a8bfc26684a4aedd4127cc7.wav",
+        "slow": "medien/lernen/1a4ae1aa9daa1cdc0de01c08092288b277c0f8f812d614911367a1a56cb9764b.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-a37fee567f7a812c5060",
+      "passage": "Wir beide sprechen Deutsch."
+    },
+    {
+      "id": "orig-1ba5f4266a0def13cfc1",
+      "type": "card",
+      "prompt": "wer",
+      "zh": "谁",
+      "words": [
+        {
+          "text": "wer",
+          "zh": "谁",
+          "ipa": "ˈveːɾ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/877f759456d809d54bad6319af1b113c207a6cb71bb5252d7f14a70192c6a3a1.wav",
+        "slow": "medien/lernen/84848a07991775eda89c70f34b80b37ff4cef251ec5ecb7138d22ad316cef6df.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-1ba5f4266a0def13cfc1",
+      "passage": "Wer ist das auf dem Foto?"
+    },
+    {
+      "id": "orig-feae18668a26e3973d1a",
+      "type": "card",
+      "prompt": "kennen",
+      "zh": "认识；熟悉",
+      "words": [
+        {
+          "text": "kennen",
+          "zh": "认识；熟悉",
+          "ipa": "ˈkɛnən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/5e01493b964ec628cbf2a81174b176d772ddfc0b7709b6a2070d37fbeedad0e1.wav",
+        "slow": "medien/lernen/f59b99357cf640b13cca9e342451de38803edd71ecd18b3311e7c09c1217c061.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-feae18668a26e3973d1a",
+      "passage": "Kennen Sie Frau Lang?"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import {canDisplayNetwork,canDisplayNetworkTarget,canOpenNetworkTarget,canShowNe
 import {watchExamState} from './exam-attempts.js';
 import {readReleaseFile} from './release-files.js';
 import {readNetworkState,writeNetworkState,resolveNetworkSwitch,resolveNetworkRestore,cleanNetworkViewUI} from './network-v4-session.js';
-import {markNetworkDeparture} from './network-return-route.js';
+import {focusNetworkSearch,markNetworkDeparture,networkWithoutSearchHref} from './network-return-route.js';
 import {readPilotInteraction,readZoomGesturePreference,writeZoomGesturePreference,opticalZoomState,pilotCanvasHeight,orderedBranchRows,orderNetworkMarks,pilotTargetGrid,squaredPilotHit} from './network-v2-interaction.js';
 import {fullStepPairBundles,fullLessonActionId,refreshFullEdge} from './network-v2-full-bundles.js';
 import {readingPilot,meetingPilot} from './network-v2-pilot-keys.js';
@@ -70,7 +70,7 @@ const sv=(parent,tag,attrs={})=>{
 const hrefFor=n=>{
  if(!n?.href||!permit(n))return null;
  try{
-   const u=new URL(n.href.startsWith('#')&&!n.href.startsWith('#faehigkeiten')?'./'+n.href:n.href,location.href);
+   const u=new URL(n.href.startsWith('#')&&!n.href.startsWith('#faehigkeiten')?'./'+n.href:n.href,networkWithoutSearchHref(location.href));
    return u.origin===location.origin&&/^https?:$/.test(u.protocol)&&canOpenNetworkTarget({...n,href:u.href})?u.href:null;
  }catch{return null;}
 };
@@ -189,8 +189,12 @@ export function networkScopeLimitations({semanticPreview=false,semanticAvailable
  return reasons;
 }
 
-export async function mountNetworkV4(scope){
- if(!allowed())return;
+export async function mountNetworkV4(scope,{afterInitialRestore=null}={}){
+ const finishInitialRestore=ready=>{
+   const finish=afterInitialRestore;afterInitialRestore=null;
+   finish?.(ready);
+ };
+ if(!allowed()){finishInitialRestore(false);return;}
  const graph=$('graph'),svg=graph.querySelector(':scope > svg'),detail=$('selection'),quick=$('map-quick-step'),
    note=$('direct-node-cross-links'),edgeNote=$('skill-related-notes'),status=$('graph-zoom-level'),
    list=$('zoom-course'),form=$('graph-search'),query=$('search-input'),results=$('search-results'),
@@ -202,9 +206,9 @@ export async function mountNetworkV4(scope){
  const semanticPreview=fullPreview||markup.get('netz-gruppen')==='v2';
  const semanticModule=semanticPreview?await import('./network-v2-pilot.js').then(m=>
    ['createSemanticPilot','expandSemanticBranches','semanticBranchKey','semanticPilotPage'].every(key=>typeof m[key]==='function')?m:null).catch(()=>null):null;
- if(!allowed())return;
+ if(!allowed()){finishInitialRestore(false);return;}
  const fullData=fullPreview?await import('./network-v2-full-data.js').then(m=>m.fullNetworkData?.schema==='lernnetz-v2-full/v1'&&m.fullNetworkData.sourceCommit==='f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42'?m.fullNetworkData:null).catch(()=>null):null;
- if(!allowed())return;
+ if(!allowed()){finishInitialRestore(false);return;}
  const pilot=scope==='pilot', opts={pilot}, sessionScope=requestedExpansion?'all-v2-full-v3':semanticPreview?scope+(fullPreview?'-v2-full':'-v2'):scope;
  const state=readNetworkState(sessionScope), saved=state.views;
  const modes=['themes','steps'];let mode=requestedExpansion&&!saved.themes&&!saved.steps?'steps':state.mode,focusId=null,level=1,camera=null,geometry=null,index=null,packageSubtopicId=null,packageThemeId=null,groupKey=null,stepGroupKey=null,wholeBranch=false;
@@ -296,10 +300,10 @@ export async function mountNetworkV4(scope){
  },{'data-v2-map-back':'','aria-label':'Eine Kartenebene zurück · 返回地图的上一级',title:'Zurück · 返回','aria-controls':'graph'});
  mapBack.disabled=true;
  const mapSearch=button(controls,['⌕'],()=>{
-   query.focus({preventScroll:true});query.scrollIntoView({block:'nearest'});
+   if(allowed())focusNetworkSearch(query);
  },{'data-v2-map-search':'','aria-label':'Im Lernnetz suchen · 搜索学习网络',title:'Suche · 搜索','aria-controls':'graph-search'});
  mapSearch.classList.add('map-search-shortcut');
- const legacy=new URL(location.href);legacy.searchParams.set('netz-v4','legacy');legacy.searchParams.delete('netz-schritte');legacy.searchParams.delete('netz-zurueck');
+ const legacy=new URL(networkWithoutSearchHref(location.href));legacy.searchParams.set('netz-v4','legacy');legacy.searchParams.delete('netz-schritte');legacy.searchParams.delete('netz-zurueck');
  const mapInfo=document.createElement('details');mapInfo.className='map-help v4-map-info';mapInfo.dataset.v4MapInfo='';
  graph.querySelector(':scope > .map-help')?.before(mapInfo);
  dual(mapInfo,'summary',['Karteninfo','地图信息']);
@@ -307,13 +311,13 @@ export async function mountNetworkV4(scope){
  const fallback=dual(add(mapInfo,'p'),'a',['Bisheriges Netz','原网络']);fallback.href=legacy.href;
  fallback.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
  if(semanticModule){
-   const compare=new URL(location.href);
+   const compare=new URL(networkWithoutSearchHref(location.href));
    compare.searchParams.delete('netz-schritte');compare.searchParams.delete('netz-gruppen');compare.searchParams.delete('netz-zurueck');
    const previous=dual(add(mapInfo,'p'),'a',['Gleiche Karte ohne Pilotgruppierung','关闭试学分组，查看同一地图']);
    previous.href=compare.href;previous.dataset.pilotCompare='';
  }
  if(requestedExpansion){
-   const old=new URL(location.href);old.searchParams.delete('netz-schritte');old.searchParams.delete('netz-zurueck');
+   const old=new URL(networkWithoutSearchHref(location.href));old.searchParams.delete('netz-schritte');old.searchParams.delete('netz-zurueck');
    const oldLink=dual(add(mapInfo,'p'),'a',['Bisherige Lernschritte (V2)','原学习步骤（V2）']);oldLink.href=old.href;oldLink.dataset.stepExpansionPrevious='';oldLink.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
  }
  const previewScope=dual(mapInfo,'p',['',''],'v4-preview-scope');
@@ -348,7 +352,7 @@ export async function mountNetworkV4(scope){
    if(partialReasons.includes('expansion'))dual(partialStatus,'p',['Nicht alle erweiterten Lernschritte sind verfügbar.','部分扩展学习步骤暂不可用。']);
    button(partialStatus,['Erneut laden','重新加载'],()=>location.reload(),{'data-v4-retry-reload':''});
    if(partialReasons.includes('metadata')){
-     const prior=new URL(location.href);prior.searchParams.set('netz-gruppen','v2');prior.searchParams.delete('netz-schritte');
+     const prior=new URL(networkWithoutSearchHref(location.href));prior.searchParams.set('netz-gruppen','v2');prior.searchParams.delete('netz-schritte');
      const link=dual(partialStatus,'a',['Bisherige Pilotansicht','原试用视图']);link.href=prior.href;
      link.addEventListener('click',e=>{if(!allowed())e.preventDefault();});
    }
@@ -1963,8 +1967,8 @@ export async function mountNetworkV4(scope){
    };
    motion.raf=requestAnimationFrame(tick);paint();return true;
  }
- function restore(s,{write=true,viewUI=false,returnFocus=false}={}){
-   if(!allowed()||!index)return;
+ function restore(s,{write=true,viewUI=false,returnFocus=false,afterRestore=null}={}){
+   if(!allowed()||!index){afterRestore?.(false);return;}
    stopFocusMotion();
    if(fullPreview){activePointers.clear();gesture=null;}
    const {focus,frame:v,history,missing}=resolveNetworkRestore(s,id=>permit(viewNode(id)),rootFor());
@@ -1999,17 +2003,17 @@ export async function mountNetworkV4(scope){
        returnFocus&&!s?.frame?['Der frühere Kartenausschnitt ist nicht verfügbar. Die Übersicht wurde geöffnet.','原来的地图位置不可用，已打开总览。']:null;
      returnNotice(copy);
    }
-   if(viewUI)void restoreViewUI(ui,{v,returnFocus,write});
+   if(viewUI)void restoreViewUI(ui,{v,returnFocus,write,afterRestore});
    else if(write)save();
  }
- async function restoreViewUI(ui,{v,returnFocus,write}){
+ async function restoreViewUI(ui,{v,returnFocus,write,afterRestore}){
    const ticket=uiTicket,token=frameToken,originalMode=mode;
    // Do not put old results back after a newer query, mode change, navigation,
    // or the start of a protected exam while the index is being loaded.
    if(query.value.trim())await search({saveState:false,viewTicket:ticket});
-   if(!allowed()||ticket!==uiTicket||token!==frameToken||mode!==originalMode)return;
+   if(!allowed()||ticket!==uiTicket||token!==frameToken||mode!==originalMode){afterRestore?.(false);return;}
    requestAnimationFrame(()=>{
-     if(!allowed()||ticket!==uiTicket||token!==frameToken||mode!==originalMode)return;
+     if(!allowed()||ticket!==uiTicket||token!==frameToken||mode!==originalMode){afterRestore?.(false);return;}
      if(ui&&returnFocus){
        const exact=(container,selector,key,value)=>[...container.querySelectorAll(selector)].find(node=>node.dataset[key]===value);
        const target=ui.focus==='search'?exact(results,'[data-v4-search-id]','v4SearchId',ui.searchId)??query:
@@ -2023,6 +2027,7 @@ export async function mountNetworkV4(scope){
        target?.focus({preventScroll:true});
      }
      if(write)save();
+     afterRestore?.(true);
    });
  }
  function focusPaintedNode({reveal=false,listOrigin=false}={}){
@@ -2593,10 +2598,16 @@ export async function mountNetworkV4(scope){
    ?readGraphContext(new Map(legacyNetwork.nodes.map(n=>[n.id,n])))?.selected:null;
  const wanted=prior?.frame?.focus??legacyFocus;
  const willRestore=Boolean(wanted&&wanted!=='a1-root');
- const initial=()=>withData(false,()=>{
-   restore(willRestore?{list:prior?.list}:prior,{write:!willRestore,viewUI:!willRestore,returnFocus:returning});
-   if(willRestore)void withData(true,()=>restore(prior??{focus:legacyFocus},{viewUI:true,returnFocus:returning}),
-     {groups:mode==='themes'&&isPackageId(wanted)});
- },{retry:initial});
+ const initial=async()=>{
+   const loaded=await withData(false,()=>{
+     restore(willRestore?{list:prior?.list}:prior,{write:!willRestore,viewUI:!willRestore,returnFocus:returning,
+       afterRestore:willRestore?null:finishInitialRestore});
+     if(willRestore)void withData(true,()=>restore(prior??{focus:legacyFocus},{viewUI:true,returnFocus:returning,
+       afterRestore:finishInitialRestore}),{groups:mode==='themes'&&isPackageId(wanted)}).then(ok=>{
+         if(!ok)finishInitialRestore(false);
+       });
+   },{retry:initial});
+   if(!loaded)finishInitialRestore(false);
+ };
  await initial();
 }

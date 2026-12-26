@@ -1,0 +1,123 @@
+{
+  "id": "extra-m05-l03-size",
+  "title": "Welche Größe jetzt?",
+  "zh": "现在选哪个尺码？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m05-l03-size-1",
+      "type": "choice",
+      "prompt": "Es geht immer um dieselbe Jacke: gleicher Schnitt, gleiche Farbe. Wähle, welche Größe du als Nächstes probierst oder behältst.",
+      "zh": "三个情景都是同一款、同一颜色的外套。选出接下来要试穿或保留的尺码。",
+      "options": [
+        {
+          "text": "S"
+        },
+        {
+          "text": "M",
+          "feedback": {
+            "de": "M ist dir schon zu groß; mit derselben Größe ändert sich nichts.",
+            "zh": "M 码已经太大，再试同一个尺码没有变化。"
+          }
+        },
+        {
+          "text": "L",
+          "feedback": {
+            "de": "L ist größer als M, also nicht passend, wenn M schon zu groß ist.",
+            "zh": "L 比 M 大，M 已经太大就不能换更大的。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Größe jetzt?",
+      "titleZh": "现在选哪个尺码？",
+      "sourceId": "m05-l03",
+      "skill": "read",
+      "passage": "Die Jacke in M ist mir zu groß.",
+      "feedback": {
+        "de": "S ist kleiner als M. Probiere die Jacke in S.",
+        "zh": "S 码比 M 码小，可以试试 S 码。"
+      }
+    },
+    {
+      "id": "extra-m05-l03-size-2",
+      "type": "choice",
+      "prompt": "Es geht immer um dieselbe Jacke: gleicher Schnitt, gleiche Farbe. Wähle, welche Größe du als Nächstes probierst oder behältst.",
+      "zh": "三个情景都是同一款、同一颜色的外套。选出接下来要试穿或保留的尺码。",
+      "options": [
+        {
+          "text": "S",
+          "feedback": {
+            "de": "S ist kleiner als M, obwohl M schon zu klein ist.",
+            "zh": "S 比 M 小，而 M 已经太小。"
+          }
+        },
+        {
+          "text": "M",
+          "feedback": {
+            "de": "M bleibt zu klein, wenn du dieselbe Größe erneut probierst.",
+            "zh": "再试 M 码仍然太小。"
+          }
+        },
+        {
+          "text": "L"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Größe jetzt?",
+      "titleZh": "现在选哪个尺码？",
+      "sourceId": "m05-l03",
+      "skill": "read",
+      "passage": "Die Jacke in M ist mir zu klein.",
+      "feedback": {
+        "de": "L ist größer als M. Probiere die Jacke in L.",
+        "zh": "L 码比 M 码大，可以试试 L 码。"
+      }
+    },
+    {
+      "id": "extra-m05-l03-size-3",
+      "type": "choice",
+      "prompt": "Es geht immer um dieselbe Jacke: gleicher Schnitt, gleiche Farbe. Wähle, welche Größe du als Nächstes probierst oder behältst.",
+      "zh": "三个情景都是同一款、同一颜色的外套。选出接下来要试穿或保留的尺码。",
+      "options": [
+        {
+          "text": "S",
+          "feedback": {
+            "de": "S ist kleiner, aber M passt bereits.",
+            "zh": "S 更小，但 M 已经合身。"
+          }
+        },
+        {
+          "text": "M"
+        },
+        {
+          "text": "L",
+          "feedback": {
+            "de": "L ist größer, aber M passt bereits.",
+            "zh": "L 更大，但 M 已经合身。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Welche Größe jetzt?",
+      "titleZh": "现在选哪个尺码？",
+      "sourceId": "m05-l03",
+      "skill": "read",
+      "passage": "Die Jacke in M passt mir gut.",
+      "feedback": {
+        "de": "M passt dir schon. Du kannst bei M bleiben.",
+        "zh": "M 码已经合身，可以保留这个尺码。"
+      }
+    }
+  ]
+}

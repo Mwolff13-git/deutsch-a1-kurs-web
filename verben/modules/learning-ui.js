@@ -1,12 +1,14 @@
+import {earnedL1Evidence,readPassiveVerbProgress} from './verb-passive-progress.js';
 import {ordinaryProgressReadable} from './v18-progress-store.js';
 import {readExamState} from '../../modules/study/exam-attempts.js';
 import {examStorageCoordinator} from '../../modules/study/exam-storage-coordination.js';
 import {createLevelListeningGate} from './verb-level-listening.js';
 import {accuracyCopy,answerResultCopy} from '../../modules/study/course-learning-ui.js';
-import {resolveCourseEntry,restorableCourseRoute} from './course-entry.js?v=1';
+import {clearCourseResume,hasCourseResume,resolveCourseEntry,resolveCourseResume,restorableCourseRoute} from './course-entry.js?v=1';
+import {captureVerbResume,findVerbResume,sameVerbResume,snapshotVerbResume,verbResumeHref} from './verb-resume-model.js';
 import {readReleaseFile} from '../../modules/study/release-files.js';
 import {exactTableAudio} from './v21-conjugation.js?v=21';
-import {createLevelBank,assessedL1History,canStartLevel,gradeLevelAnswer,isBankRound,levelAudioPath,pickLevelRows,planVerbDay,matchesDailyCompletion} from './verb-level-model.js?v=1';
+import {createLevelBank,canStartLevel,gradeLevelAnswer,isBankRound,levelAudioPath,pickLevelRows,planVerbDay,matchesDailyCompletion} from './verb-level-model.js?v=1';
 import {createLevelStore,LEVELS_KEY} from './verb-level-store.js?v=1';
 import {levelBadge,levelFilters,levelName,levelOptionMatch,levelResultMarkup,levelsPracticeMarkup,levelsProgressMarkup,levelTaskMarkup,verbLevelMenu} from './verb-level-view.js?v=1';
 import {scoreParts,verbScore} from './verb-eleven-score.js';
@@ -57,6 +59,13 @@ const scrollToTop=()=>window.scrollTo(0,0);
 function translations(mount,zh) {mount.querySelectorAll('.gv-translation').forEach(el=>{el.hidden=!zh;});}
 function read(k=key){try{return JSON.parse(window.A1CourseVerbsStorage.getItem(k)||'null');}catch{return null;}}
 export async function boot(legacy){
+  const storage=window.A1CourseVerbsStorage;
+  const freshAllowed=()=>{const current=readExamState();return storage.allowed?.()!==false&&current.ok&&current.current===null;};
+  const entrySearch=window.location.search, explicitResume=hasCourseResume(entrySearch);
+  const priorResume=window.history.state?.[ROUTE_HISTORY_SLOT]?.snapshot;
+  const storedResume=!!(priorResume?.courseResume||priorResume?.resumeNotice);
+  const openingResume=explicitResume||storedResume;
+  const earlyResume=openingResume&&freshAllowed()?snapshotVerbResume(storage):null;
   const getPlus=()=>readReleaseFile(new URL('../data/verb-vertiefung-v1.json',import.meta.url),'json',{recover:false});
   const firstPlusLoad=getPlus().catch(()=>null);
   const names=['verb-expansion.json','v16-practice.json','v17-catalogue.json',...[1,2,3,4].map(i=>'v17-source/batch-'+i+'.txt')];
@@ -118,26 +127,12 @@ export async function boot(legacy){
   function newMixedCard(){
     return nextMixed(mixed,mixedIds,{review:reviewVerbIds(s),latestScores:s.performance,scheduledDue:insightSummary().due.map(row=>row.id),freshPriority:verbs.filter(v=>status(s,v.id)==='new').map(v=>v.id)});
   }
-  const storage=window.A1CourseVerbsStorage;
-  const freshAllowed=()=>{const current=readExamState();return storage.allowed?.()!==false&&current.ok&&current.current===null;};
   // Validate the exact bytes used during boot, not a later recovered read.
   let ordinaryLocked=!ordinaryProgressReadable({getItem:k=>{if(!initialRaw.has(k))throw Error('Unreadable progress');return initialRaw.get(k);}},verbs,groups,exercises);
   const insights=createVerbInsights({storage,verbs,groups,exercises,grammarTopics:newGrammar});
   const unknownProgress=()=>note('学习进度不可用。请在设置中检查或导入有效备份。','Lernstand nicht verfügbar. Prüfe deine Sicherung in den Einstellungen.');
   function passiveProgress(){
-    try{
-      if(ordinaryLocked)return null;
-      const values=new Map(), snapshot={getItem:k=>{if(!values.has(k))values.set(k,storage.getItem(k));return values.get(k);}};
-      if(!ordinaryProgressReadable(snapshot,verbs,groups,exercises))return null;
-      const parsed=k=>JSON.parse(snapshot.getItem(k)??'null');
-      const legacyState=parsed('a1-verben-v2');
-      if(snapshot.getItem('a1-verben-v2')!==null&&(!legacyState||typeof legacyState!=='object'||Array.isArray(legacyState)||
-         Object.entries(legacyState).some(([id,v])=>typeof v!=='boolean'||!mixedIds.includes(id)&&!verbs.some(x=>x.de===id))))return null;
-      const state=normalizeState(parsed(key),legacyState??{},verbs);
-      useRepeatPins(state,readRepeatPins(snapshot,mixedIds,{strict:true}));
-      const mix=validateMixed(parsed(MIXED_KEY),mixedIds)??blankMixed();
-      return {state,mix};
-    }catch{return null;}
+    return ordinaryLocked?null:readPassiveVerbProgress(storage,{verbs,groups,exercises});
   }
   function analyticsReadable(){try{insights.read({strict:true});return true;}catch{return false;}}
   const insightSummary=()=>{const data=passiveProgress();return insights.summary(id=>data?status(data.state,id):'unknown');};
@@ -201,12 +196,8 @@ export async function boot(legacy){
     return levelLoadingPromise;
   }
   function rememberedL1(){
-    const scored=mixedIds.filter(id=>[s.performance?.[id],mixed.scores?.[id]].some(raw=>{
-      const score=scoreParts(raw);
-      return score&&Math.round(5*score.correct/score.total)===5;
-    }));
-    const historical=assessedL1History(insights.read());
-    if(scored.length||historical.size){const saved=levelStore.earnL1([...scored,...historical]);storage.report?.('levels',saved);}
+    const earned=earnedL1Evidence(mixedIds,{state:s,mix:mixed},insights.read());
+    if(earned.size){const saved=levelStore.earnL1(earned);storage.report?.('levels',saved);}
   }
   function captureL1(id,first){
     const raw=verbScore(first),score=scoreParts(raw);
@@ -633,9 +624,64 @@ export async function boot(legacy){
   const exerciseMedia=createExerciseMedia(exerciseRecordings,ui.hasAudio,window.A1_VERBEN_GOOGLE_AUDIO);
   ui.exercise=createExerciseMarkup(ui,exerciseMedia,(id,recording)=>exercisePlaybacks.set(id,recording));
   function clearExerciseMedia(){stopCourseLevelAudio();tips.close();exercisePlaybacks.clear();legacy.stop();}
+  if(explicitResume)clearCourseResume(window);
+  const resumeMetadata={verbs,groups,exercises};
+  const resumeAssets=()=>({plus,levelBank:levelLoad==='ready'?levelBank:null});
+  const currentResume=()=>{
+    const snapshot=snapshotVerbResume(storage);
+    return {...captureVerbResume(snapshot,resumeMetadata),snapshot};
+  };
+  let courseResume=null, courseResumeEvidence=null, resumeNotice=false, awaitingResume=openingResume;
+  const resumePermitted=()=>freshAllowed()&&!document.body.hasAttribute?.('data-exam-blocked');
+  function fallbackCourseResume(focus=true){
+    courseResume=courseResumeEvidence=null;resumeNotice=true;
+    view='home';manual=null;mixedRoute=false;levelToken=null;levelVerb='';
+    if(resumePermitted())render(focus);
+  }
+  function installCourseResume(request,latest){
+    if(!resumePermitted()||latest.epoch!==epoch||!ordinaryReadable()||
+       (request?.mode==='level'&&!levelGuard()))return false;
+    const claim=findVerbResume(latest,request,resumeAssets());
+    if(!claim)return false;
+    // Bind user actions to the observed authoritative state. These baselines
+    // are page-local; no save, score, migration or new round occurs on entry.
+    const raw=latest.snapshot;
+    if(!raw)return false;
+    const next=readPassiveVerbProgress(raw,resumeMetadata);
+    if(!next)return false;
+    s=next.state;guided=roundModes.has(s.cursor?.kind)?sanitizePracticeRound(JSON.parse(raw.getItem(roundKey)),s.cursor.id,pendingCard(s.cursor)):null;
+    guidedResumable=!!guided&&matchesPracticeSnapshot(JSON.parse(raw.getItem(roundKey)),guided);
+    mixed=next.mix;
+    lastLocal=new Map(localSlots());lastPersisted=new Map([...lastLocal.keys()].map(k=>[k,raw.getItem(k)]));
+    peerSlots.clear();
+    manual=null;lastVerb=claim.id;resumeNotice=false;
+    courseResume={mode:claim.mode,id:claim.id,...(claim.level===undefined?{}:{level:claim.level})};
+    // Save an immutable comparison, not the mutable in-memory task object.
+    courseResumeEvidence=latest;
+    mixedRoute=claim.mode==='mixed';
+    if(claim.mode==='level'){levelVerb=claim.id;levelToken=claim.round.token;levelError=null;view='levelSession';}
+    else view='flow';
+    return true;
+  }
+  function stillCurrentResume(){
+    if(!courseResume)return true;
+    if(!resumePermitted())return false;
+    if(sameVerbResume(courseResumeEvidence,currentResume(),courseResume))return true;
+    fallbackCourseResume();
+    rh.replace(snapshot());
+    return false;
+  }
+  function updateCourseResume(){
+    if(!courseResume)return;
+    const latest=currentResume();
+    if(findVerbResume(latest,courseResume,resumeAssets()))courseResumeEvidence=latest;
+    else {courseResume=courseResumeEvidence=null;rh.replace(snapshot());}
+  }
   const rh=createRouteHistory(window,{onRestore:restore});
   function snapshot(){
     const k=manual?.cursor?.kind??s.cursor?.kind;
+    if(courseResume)return {view,epoch,courseResume,routeKey:'course-resume:'+verbResumeHref(courseResume)};
+    if(view==='home'&&resumeNotice)return {view,epoch,resumeNotice:true,routeKey:'home'};
     return {view,manual,epoch,levelVerb,levelToken,applicationToken:view==='applicationSession'?applicationSession:null,coaching:view==='insight'?coaching:null,routeKey:view==='levelMenu'?'level-menu:'+levelVerb:view==='levelSession'?'level-session:'+levelToken:view==='applicationSession'?'application:'+applicationSession:view==='legacy'?'legacy:'+exerciseView:view==='flow'?
       (mixedRoute?'mixed':manual?'free:'+manual.cursor.id+':'+(k==='card'?'card':'task'):'guided'):view,
       query,listScroll,focusVerb:lastVerb,exerciseView,grammarFocus,grammarQuery};
@@ -645,7 +691,18 @@ export async function boot(legacy){
     clearLevelSubmitted();listeningGate.reset();
     clearTimeout(pendingBack);pendingBack=0;
     if(!['home','overview','practice','progress','legacy','flow','insight','application','applicationSession',...levelViews].includes(data?.view))return;
+    if(!resumePermitted()||(Number(read(epochKey))||0)!==epoch)return;
     legacy.stop();
+    courseResume=courseResumeEvidence=null;resumeNotice=false;
+    if(data.resumeNotice===true&&data.view==='home'&&data.routeKey==='home'){fallbackCourseResume();return;}
+    if(data.courseResume){
+      const request=data.courseResume;
+      if(data.epoch!==epoch||!verbResumeHref(request)||data.routeKey!=='course-resume:'+verbResumeHref(request)||
+         data.view!==(request.mode==='level'?'levelSession':'flow')||
+         !installCourseResume(request,currentResume()))fallbackCourseResume();
+      else render(true);
+      return;
+    }
     if(data.epoch!==epoch){resetDay();view='home';mixedRoute=false;manual=null;exerciseView=null;render(true);return;}
     view=data.view;coaching=null;
     if(levelViews.has(view)){
@@ -790,6 +847,7 @@ export async function boot(legacy){
     return s;
   }
   function go(next,focus=false,mode='push'){
+    courseResume=courseResumeEvidence=null;resumeNotice=false;
     routeRevision++;
     clearLevelSubmitted();
     if(pendingBack){clearTimeout(pendingBack);pendingBack=0;}
@@ -1166,13 +1224,13 @@ export async function boot(legacy){
   insightWarning.innerHTML=words('答案已记录，但未能保存学习统计。','Antwort erfasst, Lernstatistik konnte nicht gespeichert werden.');
   mount.before(insightWarning);
   const runCoordinated=(operation,{readOnly=false,resetRequested=false}={})=>coordinate(()=>{
-    if(!freshAllowed()||(Number(read(epochKey))||0)!==epoch)return {ok:false};
+    if(!freshAllowed()||(Number(read(epochKey))||0)!==epoch||!stillCurrentResume())return {ok:false};
     const readable=ordinaryReadable();
     corruptWarning.hidden=readable;
     if(!readable&&!readOnly&&!resetRequested)return {ok:false,reason:'invalid-progress'};
-    coordinatedDepth++;try{operation();return {ok:true};}finally{coordinatedDepth--;}
+    coordinatedDepth++;try{operation();updateCourseResume();return {ok:true};}finally{coordinatedDepth--;}
   }).then(result=>{if(!result?.ok&&result?.reason!=='invalid-progress')coordinationWarning.hidden=false;return result?.ok===true;});
-  if(Object.keys(s.performance??{}).length||Object.keys(mixed.scores??{}).length||insights.read().rounds.length)void runCoordinated(()=>rememberedL1());
+  if(!openingResume&&(Object.keys(s.performance??{}).length||Object.keys(mixed.scores??{}).length||insights.read().rounds.length))void runCoordinated(()=>rememberedL1());
   const dispatch=(root,event)=>{
     const button=event.target.closest('button[data-action]');if(!button||!root.contains(button))return;
     if(/audio|word/i.test(button.dataset.action)){clicked(root,event);return;}
@@ -1380,6 +1438,7 @@ export async function boot(legacy){
     if(e.key!==null&&!e.key?.startsWith(verbStoragePrefix))return;
     if(!freshAllowed())return;
     const name=e.key===null?null:e.key.slice(verbStoragePrefix.length);
+    if(courseResume&&[null,key,roundKey,MIXED_KEY,LEVELS_KEY,epochKey].includes(name)&&!stillCurrentResume())return;
     if(name===LEVELS_KEY){
       clearLevelSubmitted();
       if(view==='overview')overviewRows();
@@ -1392,7 +1451,7 @@ export async function boot(legacy){
     const id=pinKeys.get(name);
     if(id&&refreshPinFromStorage(id))updatePinView();
   });
-  window.addEventListener('pageshow',e=>{if(e.persisted){syncAllPins();refreshOrdinaryViews();}});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&stillCurrentResume()){syncAllPins();refreshOrdinaryViews();}});
   function performanceMarkup(id,data=passiveProgress()){
     if(!data)return '<small class="gv-performance">'+words('学习进度不可用','Lernstand nicht verfügbar')+'</small>';
     const {correct,total,stars}=verbPerformance(data.state,id,data.mix.scores);
@@ -1448,7 +1507,8 @@ export async function boot(legacy){
     const c=s.cursor, currentVerb=byId.get(c?.id);
     const liveExtra=c?.kind.startsWith('contrast')||c?.kind.startsWith('dialogue');
     const resume=liveExtra&&!availableExtras(s,groups).some(e=>e.key===c.extra)?null:resumeInfo(currentVerb,c,guided);
-    return homeMarkup({resume,mixedVerb:byId.get(mixed.cursor?.id),learned:counts().learned,total:verbs.length,dueMarkup:(analyticsReadable()&&passiveProgress()?homeDueMarkup(insightSummary().due):unknownProgress())+tile('levelDay','mixed','Tagesrunde','今日练习','verb')});
+    return (resumeNotice?'<p class="hint" role="status" data-verb-resume-unavailable>'+words(
+      '这轮练习无法继续，未开始新一轮。','Diese Übungsrunde lässt sich nicht fortsetzen. Es wurde keine neue Runde gestartet.')+'</p>':'')+homeMarkup({resume,mixedVerb:byId.get(mixed.cursor?.id),learned:counts().learned,total:verbs.length,dueMarkup:(analyticsReadable()&&passiveProgress()?homeDueMarkup(insightSummary().due):unknownProgress())+tile('levelDay','mixed','Tagesrunde','今日练习','verb')});
   }
   function overview(){
     const opts=groups.map(g=>'<option value="'+esc(g.id)+'"'+selected(query.group,g.id)+'>'+esc(g.zh+' · '+g.de)+'</option>').join('');
@@ -1610,12 +1670,27 @@ export async function boot(legacy){
       if(v&&freshAllowed()){insights.recordLegacy(token,{...answer,verbId:v.id});if(insights.storageFailed())insightWarning.hidden=false;}
     },
     audioInventory:()=>spokenTexts(verbs,groups,true)};
-  const refreshImportedProgress=()=>{if((Number(read(epochKey))||0)!==epoch)window.location.reload();};
+  const refreshImportedProgress=()=>{if(!awaitingResume&&(Number(read(epochKey))||0)!==epoch)window.location.reload();};
   window.addEventListener('storage',e=>{if(e.key===verbStoragePrefix+epochKey)refreshImportedProgress();});
   window.addEventListener('pageshow',e=>{if(e.persisted)refreshImportedProgress();});
   const previous=rh.current();
-  const linked=resolveCourseEntry(window.location.search,byId,grammarById);
-  if(restorableCourseRoute(previous,{epoch,verbs:byId,grammar:grammarById,guided:s.cursor,mixed:mixed.cursor,levels:levelState()}))restore(previous);
+  const linked=resolveCourseEntry(entrySearch,byId,grammarById);
+  if(previous?.resumeNotice===true&&previous.view==='home'&&previous.routeKey==='home')fallbackCourseResume();
+  else if(previous?.courseResume||(explicitResume&&!previous)){
+    const request=previous?.courseResume??resolveCourseResume(entrySearch,byId);
+    const encoded=verbResumeHref(request??{});
+    const validMarker=!previous||previous.epoch===epoch&&previous.routeKey==='course-resume:'+encoded&&
+      previous.view===(request?.mode==='level'?'levelSession':'flow');
+    if(encoded&&validMarker&&earlyResume&&resumePermitted()){
+      const early=captureVerbResume(earlyResume,resumeMetadata);
+      const before=currentResume();
+      if(request.mode==='level'&&sameVerbResume(early,before,request))await fetchLevels();
+      const latest=currentResume();
+      if(sameVerbResume(early,latest,request)&&installCourseResume(request,latest))render(true);
+      else fallbackCourseResume();
+    }else fallbackCourseResume();
+  }else if(restorableCourseRoute(previous,{epoch,verbs:byId,grammar:grammarById,guided:s.cursor,mixed:mixed.cursor,levels:levelState()}))restore(previous);
+  else if(explicitResume)fallbackCourseResume();
   else if(linked?.type==='verb'){
     // Explicit course entry opens the card directly until Level 1 was mastered.
     if(levelState().verbs[linked.id]?.l1){levelVerb=linked.id;view='levelMenu';void fetchLevels();render(true);}
@@ -1628,6 +1703,7 @@ export async function boot(legacy){
   }else if(linked?.type==='basics'){
     exerciseView='grammar';view='legacy';render(true);
   }else render(false);
+  awaitingResume=false;
   rh.init(snapshot());
   window.addEventListener('pagehide',()=>{clearLevelSubmitted();stopCourseLevelAudio();listeningGate.reset();});
   document.addEventListener?.('visibilitychange',()=>{if(document.hidden){stopCourseLevelAudio();legacy.stop();}});

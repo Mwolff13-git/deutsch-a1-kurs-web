@@ -22,7 +22,9 @@ export const courseRepeatHref=(href,repeating)=>repeating?href+'?wiederholen=1':
 export function courseFinishReady(priorResult,{repeating=false,sequenceContext=false}={}){
   return priorResult==='reviewed'&&!repeating&&!sequenceContext;
 }
+export const coursePracticeHash='#start/freies-ueben';
 export function courseRoute(hash){
+  if(hash===coursePracticeHash)return {page:'start',area:'lernweg',practice:true};
   const repeated=/^(#lernweg\/(?:faehigkeiten\/[a-z0-9._-]+(?:\/[a-z0-9._-]+)?|pilot-zug\/[a-z0-9._-]+))\?wiederholen=1$/.exec(hash);
   const moduleHash=/^(#(?:ueben|lernweg)\/[a-z0-9._-]+\/[a-z0-9._-]+)\?modul=[a-z]+$/i.exec(hash);
   const [route,id,key,stepId]=(repeated?.[1]??moduleHash?.[1]??hash).replace(/^#/,'').split('/');

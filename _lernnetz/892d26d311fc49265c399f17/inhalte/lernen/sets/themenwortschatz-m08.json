@@ -1,0 +1,149 @@
+{
+  "id": "themenwortschatz-m08",
+  "title": "Reisen und Wetter",
+  "zh": "旅行与天气",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-d978f8816c7deee0aa1c",
+      "type": "card",
+      "prompt": "heiß",
+      "zh": "热的",
+      "words": [
+        {
+          "text": "heiß",
+          "zh": "热的",
+          "ipa": "ˈhaɪs"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/1ac2640ef5050a6c554d193bd8968851bcc2734bbcf0dbd0758ffb9fbecdda22.wav",
+        "slow": "medien/lernen/9615993f7afa412f3bec8d7dd6d72656abc20acfc85bdec650b4b65de2acc7b4.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-d978f8816c7deee0aa1c",
+      "passage": "Am Nachmittag wird es sehr heiß."
+    },
+    {
+      "id": "orig-f63e1997e87a1dff75d6",
+      "type": "card",
+      "prompt": "der Sommer",
+      "zh": "夏天",
+      "words": [
+        {
+          "text": "der Sommer",
+          "zh": "夏天",
+          "ipa": "dɛɾ ˈzɔmɜ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c5fba1ea9db1b34e73bae79a0cb855ce0ecd5649971fe54d1b68905149c3dac0.wav",
+        "slow": "medien/lernen/dc29d2be663fac0d83e99e64282c4945dbcb5bbdd1f1b01f1fa3d9f5f1e8cec3.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-f63e1997e87a1dff75d6",
+      "passage": "Im Sommer fahren wir an die Ostsee."
+    },
+    {
+      "id": "orig-36c6881ec4573fd117d0",
+      "type": "card",
+      "prompt": "der Winter",
+      "zh": "冬天",
+      "words": [
+        {
+          "text": "der Winter",
+          "zh": "冬天",
+          "ipa": "dɛɾ ˈvɪntɜ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/63df03e847e984da2afe1c9404efc652027a3dc9c55f9f3d8d521fd9bc0596ca.wav",
+        "slow": "medien/lernen/537435edfaf277138655ef35d902c4fc37f3501dd88655ffb4ad1917fc1040f9.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-36c6881ec4573fd117d0",
+      "passage": "Im Winter ist es hier oft kalt."
+    },
+    {
+      "id": "orig-c894fe1f8835154769d7",
+      "type": "card",
+      "prompt": "der Frühling",
+      "zh": "春天",
+      "words": [
+        {
+          "text": "der Frühling",
+          "zh": "春天",
+          "ipa": "dɛɾ ˈfryːlɪŋ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/b0af71b203a757ab58de3874b2958085c153018ac09e347e095cbc2081fc9357.wav",
+        "slow": "medien/lernen/e1729cce237c515454e8ad67dccc569944f4066d249c214f246c990476f4ae61.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-c894fe1f8835154769d7",
+      "passage": "Im Frühling sitzen wir gern im Garten."
+    },
+    {
+      "id": "orig-2a31c66e1d604cb0ec6e",
+      "type": "card",
+      "prompt": "der Herbst",
+      "zh": "秋天",
+      "words": [
+        {
+          "text": "der Herbst",
+          "zh": "秋天",
+          "ipa": "dɛɾ ˈhɛɾpst"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/1636c5f2f974b7c620481b0646701d29cca35ccce4cda290cf899ed41a02bd1b.wav",
+        "slow": "medien/lernen/e2c8bc390d0f2740e324ab931c703da8828d0577526f8de6afa3e5371bf932c2.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-2a31c66e1d604cb0ec6e",
+      "passage": "Im Herbst fahren wir in die Berge."
+    },
+    {
+      "id": "orig-4a51698dd1a6d1603b62",
+      "type": "card",
+      "prompt": "das Meer",
+      "zh": "海",
+      "words": [
+        {
+          "text": "das Meer",
+          "zh": "海",
+          "ipa": "das ˈmeːɾ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/5a996999ffd1ff15767e41b0832a13f02714e7284268a193409c3e028806b1b0.wav",
+        "slow": "medien/lernen/040103b3692385ada022fdb8959b05e0767e209ca1a99e94f23b7395a5bbf8bd.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-4a51698dd1a6d1603b62",
+      "passage": "Das Hotel liegt am Meer."
+    },
+    {
+      "id": "orig-d48a459f464835b04a77",
+      "type": "card",
+      "prompt": "der Strand",
+      "zh": "海滩",
+      "words": [
+        {
+          "text": "der Strand",
+          "zh": "海滩",
+          "ipa": "dɛɾ ˈʃtɾant"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/8c9c55d3668e6587c9cf165a9b3ef7d0534d3ce7f0d0e5e957209848197cdcfc.wav",
+        "slow": "medien/lernen/15e1d4e7d02eabb92c768bec439914f93987a436fa7308b77929f1f6f30f9330.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-d48a459f464835b04a77",
+      "passage": "Der Strand ist nur fünf Minuten vom Hotel entfernt."
+    }
+  ]
+}

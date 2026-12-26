@@ -9,17 +9,15 @@ import {examStorageCoordinator} from './exam-storage-coordination.js';
 import {readReleaseFile} from './release-files.js';
 import {createBackup as makeVerbBackup,readBackup as parseVerbBackup} from '../../verben/modules/v18-backup.js';
 import {createProgressTransfer} from '../../verben/modules/v18-progress-store.js';
-import {corpus} from '../../verben/modules/verb-data.js';
-import {practiceCorpus} from '../../verben/modules/v16-round-model.js';
-import {extendGoethe} from '../../verben/modules/v17-goethe.js';
 import {MIXED_KEY} from '../../verben/modules/v18-mixed.js';
 import {repeatPinKey} from '../../verben/modules/verb-repeat-pin.js';
+import {loadCourseVerbMetadata,COURSE_VERBS_PREFIX} from './course-verb-metadata.js';
 
 export const MAX_SITE_BACKUP_BYTES=4*1024*1024;
 const format='a1-kurs-website-lernstand', version=2, partialFormat='a1-kurs-website-lernstand-teil';
 const domainNames=['course','verbs','clock'];
 const courseFormat='a1-kurs-lernstand', verbFormat='a1-verben-lernstand';
-const prefix='a1-kurs:verben:';
+const prefix=COURSE_VERBS_PREFIX;
 const guidedKey='a1-verben-guided-v15', roundKey='a1-verben-round-v16';
 const verbRecordKeys=[guidedKey,roundKey,MIXED_KEY,'a1-verben-v2','a1-verben-errors-v3',
   'a1-verben-success-v1','a1-grammar-history-v1',INSIGHTS_KEY,LEVELS_KEY];
@@ -35,19 +33,10 @@ function readStoredVerbRecord(storage,key){
 const fail=reason=>({ok:false,reason});
 
 export async function loadVerbBackupCorpus(read=readReleaseFile){
-  const names=['catalog-index.json','data/verb-expansion.json','data/v16-practice.json','data/v17-catalogue.json',
-    ...[1,2,3,4].map(i=>'data/v17-source/batch-'+i+'.txt')];
-  const [index,expansion,practice,meta,...batches]=await Promise.all(names.map((name,i)=>
-    read(new URL('../../verben/'+name,import.meta.url),i<4?'json':'text',{recover:false})));
-  // The original 20 identifiers and display names come from the same release
-  // catalogue as the graph. The six exact forms are already in the practice
-  // corpus. Example sentences are not needed for state validation.
-  const base=index.verbs.slice(0,20).map(verb=>[verb.de,verb.zh,
-    practice.verbs[verb.id].round.map(row=>row.answer.toLocaleLowerCase('de-DE')),[]]);
-  const original=corpus(base,expansion);
-  const {verbs,groups,entries}=extendGoethe(original,meta,batches);
+  const metadata=await (read===readReleaseFile?loadCourseVerbMetadata():loadCourseVerbMetadata(read));
+  const {verbs}=metadata;
   let bank=null;try{const bankRaw=await read(new URL('../../verben/data/verb-levels-v1.json',import.meta.url),'json',{recover:false});bank=createLevelBank(bankRaw,verbs.map(v=>v.id));if(bankRaw?.version!==1||bank.size!==verbs.length||verbs.some(v=>!bank.get(v.id)?.[2]||!bank.get(v.id)?.[3]))bank=null;}catch{}
-  return {verbs,groups,grammarTopics,getLevelBank:()=>bank,exercises:new Map([...practiceCorpus(practice,original.verbs),...entries])};
+  return {...metadata,grammarTopics,getLevelBank:()=>bank};
 }
 
 function verbTransfer(store, corpusData) {

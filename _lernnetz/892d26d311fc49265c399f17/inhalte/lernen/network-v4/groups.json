@@ -1,0 +1,830 @@
+{
+  "schema": "lernnetz-v5-groups/v1",
+  "sourceCommit": "f6a65e74abbe0a5eefb4f75cf513d1040ccd2f42",
+  "packages": [
+    {
+      "packageId": "package:set:lernweg-tag-01",
+      "groups": [
+        {
+          "key": "slice:personal-contact-names",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": "sub:person:personal-contact",
+          "title": [
+            "Namen erfragen und nennen",
+            "询问和介绍姓名"
+          ],
+          "members": [
+            "lernweg-tag-01/d01-c13",
+            "lernweg-tag-01/d01-c2",
+            "lernweg-tag-01/d01-c3",
+            "lernweg-tag-01/d01-c4",
+            "lernweg-tag-01/d01-c5",
+            "lernweg-tag-01/d01-c6",
+            "lernweg-tag-01/d01-q2",
+            "lernweg-tag-01/d01-q2-transfer"
+          ]
+        },
+        {
+          "key": "slice:personal-contact-residence",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": "sub:person:personal-contact",
+          "title": [
+            "Nach dem Wohnort fragen und ihn nennen",
+            "询问和说明居住地"
+          ],
+          "members": [
+            "lernweg-tag-01/d01-c11",
+            "lernweg-tag-01/d01-c12",
+            "lernweg-tag-01/d01-c14",
+            "lernweg-tag-01/d01-q6",
+            "lernweg-tag-01/d01-q6-transfer"
+          ]
+        },
+        {
+          "key": "sub:person:origin-appearance",
+          "subtopicId": "sub:person:origin-appearance",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-01/d01-c10",
+            "lernweg-tag-01/d01-c7",
+            "lernweg-tag-01/d01-c8",
+            "lernweg-tag-01/d01-c9",
+            "lernweg-tag-01/d01-q4",
+            "lernweg-tag-01/d01-q5",
+            "lernweg-tag-01/d01-q5-transfer"
+          ]
+        },
+        {
+          "key": "sub:person:personal-contact",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-01/d01-c11",
+            "lernweg-tag-01/d01-c12",
+            "lernweg-tag-01/d01-c13",
+            "lernweg-tag-01/d01-c14",
+            "lernweg-tag-01/d01-c2",
+            "lernweg-tag-01/d01-c3",
+            "lernweg-tag-01/d01-c4",
+            "lernweg-tag-01/d01-c5",
+            "lernweg-tag-01/d01-c6",
+            "lernweg-tag-01/d01-q2",
+            "lernweg-tag-01/d01-q2-transfer",
+            "lernweg-tag-01/d01-q6",
+            "lernweg-tag-01/d01-q6-transfer"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-02",
+      "groups": [
+        {
+          "key": "slice:personal-contact-address",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": "sub:person:personal-contact",
+          "title": [
+            "Adresse und Wohnort",
+            "地址与居住地"
+          ],
+          "members": [
+            "lernweg-tag-02/d02-m01-l03-listen-quiz",
+            "lernweg-tag-02/d02-m01-l03-read-quiz",
+            "lernweg-tag-02/d02-m01-l03-read-wort1",
+            "lernweg-tag-02/d02-m01-l03-read-wort2",
+            "lernweg-tag-02/d02-m01-l03-review-quiz",
+            "lernweg-tag-02/d02-m01-l03-review-wort1"
+          ]
+        },
+        {
+          "key": "slice:personal-contact-spelling",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": "sub:person:personal-contact",
+          "title": [
+            "Namen buchstabieren",
+            "姓名拼写"
+          ],
+          "members": [
+            "lernweg-tag-02/d02-m01-l04-listen-quiz",
+            "lernweg-tag-02/d02-m01-l04-read-quiz",
+            "lernweg-tag-02/d02-m01-l04-review-quiz",
+            "lernweg-tag-02/d02-redaktion-01-a",
+            "lernweg-tag-02/d02-redaktion-01-quiz",
+            "lernweg-tag-02/d02-redaktion-02-quiz",
+            "lernweg-tag-02/d02-redaktion-03-quiz",
+            "lernweg-tag-02/d02-redaktion-03-quiz-transfer",
+            "lernweg-tag-02/d02-web-write"
+          ]
+        },
+        {
+          "key": "sub:lernen:instructions",
+          "subtopicId": "sub:lernen:instructions",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-02/d02-redaktion-04-a",
+            "lernweg-tag-02/d02-redaktion-04-b",
+            "lernweg-tag-02/d02-redaktion-04-quiz"
+          ]
+        },
+        {
+          "key": "sub:person:personal-contact",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-02/d02-m01-l03-listen-quiz",
+            "lernweg-tag-02/d02-m01-l03-read-quiz",
+            "lernweg-tag-02/d02-m01-l03-read-wort1",
+            "lernweg-tag-02/d02-m01-l03-read-wort2",
+            "lernweg-tag-02/d02-m01-l03-review-quiz",
+            "lernweg-tag-02/d02-m01-l03-review-wort1",
+            "lernweg-tag-02/d02-m01-l04-listen-quiz",
+            "lernweg-tag-02/d02-m01-l04-read-quiz",
+            "lernweg-tag-02/d02-m01-l04-review-quiz",
+            "lernweg-tag-02/d02-redaktion-01-a",
+            "lernweg-tag-02/d02-redaktion-01-quiz",
+            "lernweg-tag-02/d02-redaktion-02-quiz",
+            "lernweg-tag-02/d02-redaktion-03-quiz",
+            "lernweg-tag-02/d02-redaktion-03-quiz-transfer",
+            "lernweg-tag-02/d02-web-write"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-03",
+      "groups": [
+        {
+          "key": "sub:dienste:postal-telecom",
+          "subtopicId": "sub:dienste:postal-telecom",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-03/d03-m10-l01-listen-quiz",
+            "lernweg-tag-03/d03-m10-l01-listen-wort1",
+            "lernweg-tag-03/d03-m10-l01-read-quiz",
+            "lernweg-tag-03/d03-m10-l01-read-wort1",
+            "lernweg-tag-03/d03-m10-l01-read-wort2",
+            "lernweg-tag-03/d03-m10-l01-review-quiz"
+          ]
+        },
+        {
+          "key": "sub:person:personal-contact",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-03/d03-m02-l01-read-quiz",
+            "lernweg-tag-03/d03-m02-l01-read-wort1",
+            "lernweg-tag-03/d03-m02-l01-review-quiz",
+            "lernweg-tag-03/d03-redaktion-01-b",
+            "lernweg-tag-03/d03-redaktion-01-quiz",
+            "lernweg-tag-03/d03-redaktion-01-quiz-transfer",
+            "lernweg-tag-03/d03-web-write"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-04",
+      "groups": [
+        {
+          "key": "sub:arbeit:jobs-workplaces",
+          "subtopicId": "sub:arbeit:jobs-workplaces",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-04/d04-m09-l01-listen-frage",
+            "lernweg-tag-04/d04-m09-l01-listen-quiz",
+            "lernweg-tag-04/d04-m09-l01-listen-wort1",
+            "lernweg-tag-04/d04-m09-l01-read-quiz",
+            "lernweg-tag-04/d04-m09-l01-read-wort1",
+            "lernweg-tag-04/d04-m09-l01-read-wort2",
+            "lernweg-tag-04/d04-m09-l01-review-quiz",
+            "lernweg-tag-04/d04-m09-l01-review-wort1"
+          ]
+        },
+        {
+          "key": "sub:person:family",
+          "subtopicId": "sub:person:family",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-04/d04-m03-l01-listen-quiz",
+            "lernweg-tag-04/d04-m03-l01-listen-wort1",
+            "lernweg-tag-04/d04-m03-l01-read-quiz",
+            "lernweg-tag-04/d04-m03-l01-read-quiz-transfer",
+            "lernweg-tag-04/d04-m03-l01-read-wort1",
+            "lernweg-tag-04/d04-m03-l01-read-wort2",
+            "lernweg-tag-04/d04-m03-l01-review-frage",
+            "lernweg-tag-04/d04-m03-l01-review-quiz",
+            "lernweg-tag-04/d04-m03-l01-review-wort1",
+            "lernweg-tag-04/d04-web-write"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-05",
+      "groups": [
+        {
+          "key": "sub:freizeit:meet-invitations",
+          "subtopicId": "sub:freizeit:meet-invitations",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-05/d05-m02-l04-listen-frage",
+            "lernweg-tag-05/d05-m02-l04-listen-quiz",
+            "lernweg-tag-05/d05-m02-l04-read-quiz",
+            "lernweg-tag-05/d05-m11-l02-listen-quiz",
+            "lernweg-tag-05/d05-m11-l02-read-quiz",
+            "lernweg-tag-05/d05-m11-l02-read-wort1",
+            "lernweg-tag-05/d05-m11-l02-read-wort2",
+            "lernweg-tag-05/d05-m11-l02-review-quiz",
+            "lernweg-tag-05/d05-m11-l02-review-wort1",
+            "lernweg-tag-05/d05-redaktion-01-b",
+            "lernweg-tag-05/d05-web-write"
+          ]
+        },
+        {
+          "key": "sub:lernen:instructions",
+          "subtopicId": "sub:lernen:instructions",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-05/d05-redaktion-02-a",
+            "lernweg-tag-05/d05-redaktion-02-b",
+            "lernweg-tag-05/d05-redaktion-02-quiz"
+          ]
+        },
+        {
+          "key": "sub:person:personal-contact",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-05/d05-m11-l02-listen-wort1",
+            "lernweg-tag-05/d05-redaktion-01-quiz",
+            "lernweg-tag-05/d05-redaktion-01-quiz-transfer"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-06",
+      "groups": [
+        {
+          "key": "sub:essen:cafe-restaurant",
+          "subtopicId": "sub:essen:cafe-restaurant",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-06/d06-m04-l02-listen-quiz",
+            "lernweg-tag-06/d06-m04-l02-read-quiz",
+            "lernweg-tag-06/d06-m04-l03-listen-wort1",
+            "lernweg-tag-06/d06-m04-l03-read-quiz",
+            "lernweg-tag-06/d06-m04-l03-review-quiz"
+          ]
+        },
+        {
+          "key": "sub:essen:food-drinks",
+          "subtopicId": "sub:essen:food-drinks",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-06/d06-m04-l02-listen-wort1",
+            "lernweg-tag-06/d06-m04-l02-read-wort1",
+            "lernweg-tag-06/d06-m04-l02-read-wort2",
+            "lernweg-tag-06/d06-m04-l03-read-wort1",
+            "lernweg-tag-06/d06-m04-l03-read-wort2"
+          ]
+        },
+        {
+          "key": "sub:essen:meals",
+          "subtopicId": "sub:essen:meals",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-06/d06-m04-l03-listen-quiz",
+            "lernweg-tag-06/d06-web-write"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-09",
+      "groups": [
+        {
+          "key": "sub:arbeit:schedule-break",
+          "subtopicId": "sub:arbeit:schedule-break",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-09/d09-m09-l02-listen-quiz",
+            "lernweg-tag-09/d09-m09-l02-listen-wort1",
+            "lernweg-tag-09/d09-m09-l02-read-quiz",
+            "lernweg-tag-09/d09-m09-l02-read-wort1"
+          ]
+        },
+        {
+          "key": "sub:freizeit:media-reading",
+          "subtopicId": "sub:freizeit:media-reading",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-09/d09-m06-l04-read-quiz",
+            "lernweg-tag-09/d09-m06-l04-read-wort2"
+          ]
+        },
+        {
+          "key": "sub:freizeit:meet-invitations",
+          "subtopicId": "sub:freizeit:meet-invitations",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-09/d09-redaktion-04-quiz",
+            "lernweg-tag-09/d09-redaktion-06-quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-11",
+      "groups": [
+        {
+          "key": "slice:directions-asking",
+          "subtopicId": "sub:reisen:directions-transport",
+          "scope": "sub:reisen:directions-transport",
+          "title": [
+            "Nach dem Weg fragen",
+            "问路与指路"
+          ],
+          "members": [
+            "lernweg-tag-11/d11-m06-l01-listen-quiz",
+            "lernweg-tag-11/d11-m06-l01-read-quiz",
+            "lernweg-tag-11/d11-m06-l01-read-wort1",
+            "lernweg-tag-11/d11-m06-l01-read-wort2",
+            "lernweg-tag-11/d11-m06-l01-review-quiz",
+            "lernweg-tag-11/d11-m06-l01-review-wort1",
+            "lernweg-tag-11/d11-web-write"
+          ]
+        },
+        {
+          "key": "slice:directions-public-transit",
+          "subtopicId": "sub:reisen:directions-transport",
+          "scope": "sub:reisen:directions-transport",
+          "title": [
+            "Mit Bus und Bahn fahren",
+            "乘坐公交车和轨道交通工具"
+          ],
+          "members": [
+            "lernweg-tag-11/d11-m06-l02-listen-quiz",
+            "lernweg-tag-11/d11-m06-l02-listen-wort1",
+            "lernweg-tag-11/d11-m06-l02-read-quiz",
+            "lernweg-tag-11/d11-m06-l02-read-wort1",
+            "lernweg-tag-11/d11-m06-l02-read-wort2",
+            "lernweg-tag-11/d11-m06-l02-review-quiz",
+            "lernweg-tag-11/d11-m06-l02-review-wort1"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-12",
+      "groups": [
+        {
+          "key": "sub:reisen:train-timetable",
+          "subtopicId": "sub:reisen:train-timetable",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-12/d12-m06-l03-listen-wort1",
+            "lernweg-tag-12/d12-m06-l03-read-quiz",
+            "lernweg-tag-12/d12-m06-l03-read-wort1",
+            "lernweg-tag-12/d12-m06-l03-review-quiz",
+            "lernweg-tag-12/d12-m06-l03-review-wort1",
+            "lernweg-tag-12/d12-web-write"
+          ]
+        },
+        {
+          "key": "sub:reisen:travel-accommodation-luggage",
+          "subtopicId": "sub:reisen:travel-accommodation-luggage",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-12/d12-m06-l03-listen-quiz",
+            "lernweg-tag-12/d12-m08-l01-listen-quiz",
+            "lernweg-tag-12/d12-m08-l01-read-quiz",
+            "lernweg-tag-12/d12-m08-l01-read-wort1",
+            "lernweg-tag-12/d12-m08-l01-read-wort2",
+            "lernweg-tag-12/d12-m08-l01-review-quiz",
+            "lernweg-tag-12/d12-m08-l01-review-wort1"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-15",
+      "groups": [
+        {
+          "key": "sub:wohnen:rent-moving",
+          "subtopicId": "sub:wohnen:rent-moving",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-15/d15-m07-l01-read-quiz",
+            "lernweg-tag-15/d15-m07-l01-review-quiz",
+            "lernweg-tag-15/d15-m07-l01-review-wort1",
+            "lernweg-tag-15/d15-web-write"
+          ]
+        },
+        {
+          "key": "sub:wohnen:rooms-furniture",
+          "subtopicId": "sub:wohnen:rooms-furniture",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-15/d15-m07-l01-listen-wort1",
+            "lernweg-tag-15/d15-m07-l01-read-wort1",
+            "lernweg-tag-15/d15-m07-l01-read-wort2",
+            "lernweg-tag-15/d15-m07-l02-listen-quiz",
+            "lernweg-tag-15/d15-m07-l02-listen-wort1",
+            "lernweg-tag-15/d15-m07-l02-read-quiz",
+            "lernweg-tag-15/d15-m07-l02-read-wort1",
+            "lernweg-tag-15/d15-m07-l02-read-wort2",
+            "lernweg-tag-15/d15-m07-l02-review-quiz",
+            "lernweg-tag-15/d15-m07-l02-review-wort1"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-16",
+      "groups": [
+        {
+          "key": "sub:wohnen:household",
+          "subtopicId": "sub:wohnen:household",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-16/d16-m03-l03-read-quiz",
+            "lernweg-tag-16/d16-m03-l03-read-wort1",
+            "lernweg-tag-16/d16-m03-l03-read-wort2",
+            "lernweg-tag-16/d16-m03-l03-review-quiz",
+            "lernweg-tag-16/d16-m07-l03-read-wort2"
+          ]
+        },
+        {
+          "key": "sub:wohnen:neighbors",
+          "subtopicId": "sub:wohnen:neighbors",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-16/d16-m07-l03-read-quiz",
+            "lernweg-tag-16/d16-m07-l03-review-quiz",
+            "lernweg-tag-16/d16-web-write"
+          ]
+        },
+        {
+          "key": "sub:wohnen:rooms-furniture",
+          "subtopicId": "sub:wohnen:rooms-furniture",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-16/d16-m03-l03-listen-wort1",
+            "lernweg-tag-16/d16-m03-l03-review-wort1"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-17",
+      "groups": [
+        {
+          "key": "sub:freizeit:events",
+          "subtopicId": "sub:freizeit:events",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-17/d17-m11-l03-listen-wort1",
+            "lernweg-tag-17/d17-m11-l03-read-quiz",
+            "lernweg-tag-17/d17-m11-l03-read-wort1"
+          ]
+        },
+        {
+          "key": "sub:freizeit:interests-sport",
+          "subtopicId": "sub:freizeit:interests-sport",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-17/d17-m11-l01-listen-wort1",
+            "lernweg-tag-17/d17-m11-l01-read-quiz",
+            "lernweg-tag-17/d17-m11-l01-read-wort1",
+            "lernweg-tag-17/d17-m11-l01-review-quiz",
+            "lernweg-tag-17/d17-m11-l01-review-wort1"
+          ]
+        },
+        {
+          "key": "sub:freizeit:meet-invitations",
+          "subtopicId": "sub:freizeit:meet-invitations",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-17/d17-m11-l03-listen-quiz",
+            "lernweg-tag-17/d17-m11-l03-review-quiz",
+            "lernweg-tag-17/d17-web-write"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-19",
+      "groups": [
+        {
+          "key": "sub:dienste:publicoffice-medical",
+          "subtopicId": "sub:dienste:publicoffice-medical",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-19/d19-redaktion-01-a",
+            "lernweg-tag-19/d19-redaktion-01-b",
+            "lernweg-tag-19/d19-redaktion-01-quiz",
+            "lernweg-tag-19/d19-redaktion-02-a",
+            "lernweg-tag-19/d19-redaktion-02-quiz",
+            "lernweg-tag-19/d19-redaktion-03-quiz",
+            "lernweg-tag-19/d19-redaktion-04-quiz"
+          ]
+        },
+        {
+          "key": "sub:wohnen:household",
+          "subtopicId": "sub:wohnen:household",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-19/d19-m07-l04-listen-wort1",
+            "lernweg-tag-19/d19-m07-l04-read-quiz",
+            "lernweg-tag-19/d19-m07-l04-read-wort1",
+            "lernweg-tag-19/d19-m07-l04-read-wort2",
+            "lernweg-tag-19/d19-m07-l04-review-wort1",
+            "lernweg-tag-19/d19-m10-l04-read-quiz",
+            "lernweg-tag-19/d19-m10-l04-read-wort2"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-22",
+      "groups": [
+        {
+          "key": "sub:essen:meals",
+          "subtopicId": "sub:essen:meals",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-22/d22-m08-l02-listen-quiz",
+            "lernweg-tag-22/d22-m08-l02-read-wort1",
+            "lernweg-tag-22/d22-redaktion-01-a"
+          ]
+        },
+        {
+          "key": "sub:freizeit:meet-invitations",
+          "subtopicId": "sub:freizeit:meet-invitations",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-22/d22-m08-l04-listen-quiz",
+            "lernweg-tag-22/d22-m08-l04-review-quiz"
+          ]
+        },
+        {
+          "key": "sub:reisen:travel-accommodation-luggage",
+          "subtopicId": "sub:reisen:travel-accommodation-luggage",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-22/d22-m08-l02-listen-wort1",
+            "lernweg-tag-22/d22-m08-l02-read-quiz",
+            "lernweg-tag-22/d22-m08-l02-read-wort2",
+            "lernweg-tag-22/d22-m08-l02-review-quiz",
+            "lernweg-tag-22/d22-m08-l02-review-wort1",
+            "lernweg-tag-22/d22-m08-l04-read-wort2",
+            "lernweg-tag-22/d22-redaktion-01-quiz",
+            "lernweg-tag-22/d22-redaktion-02-quiz",
+            "lernweg-tag-22/d22-web-write"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-23",
+      "groups": [
+        {
+          "key": "sub:einkauf:clothes-returns",
+          "subtopicId": "sub:einkauf:clothes-returns",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-23/d23-m05-l03-listen-quiz",
+            "lernweg-tag-23/d23-m05-l03-read-quiz",
+            "lernweg-tag-23/d23-m05-l03-read-wort1",
+            "lernweg-tag-23/d23-m05-l03-read-wort2",
+            "lernweg-tag-23/d23-m05-l03-review-quiz",
+            "lernweg-tag-23/d23-m05-l03-review-wort1",
+            "lernweg-tag-23/d23-web-write"
+          ]
+        },
+        {
+          "key": "sub:einkauf:grocery-shopping",
+          "subtopicId": "sub:einkauf:grocery-shopping",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-23/d23-m05-l02-listen-quiz",
+            "lernweg-tag-23/d23-m05-l02-review-quiz"
+          ]
+        },
+        {
+          "key": "sub:essen:food-drinks",
+          "subtopicId": "sub:essen:food-drinks",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-23/d23-m05-l02-listen-wort1",
+            "lernweg-tag-23/d23-m05-l02-read-wort2",
+            "lernweg-tag-23/d23-m05-l02-review-wort1"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-24",
+      "groups": [
+        {
+          "key": "sub:dienste:police-lostproperty",
+          "subtopicId": "sub:dienste:police-lostproperty",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-24/d24-m10-l02-listen-wort1",
+            "lernweg-tag-24/d24-m10-l02-read-quiz",
+            "lernweg-tag-24/d24-m10-l02-review-wort1",
+            "lernweg-tag-24/d24-web-write"
+          ]
+        },
+        {
+          "key": "sub:person:personal-contact",
+          "subtopicId": "sub:person:personal-contact",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-24/d24-m12-l03-read-wort1",
+            "lernweg-tag-24/d24-m12-l03-read-wort2"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-25",
+      "groups": [
+        {
+          "key": "sub:essen:meals",
+          "subtopicId": "sub:essen:meals",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-25/d25-m04-l04-listen-wort1",
+            "lernweg-tag-25/d25-m04-l04-read-wort1",
+            "lernweg-tag-25/d25-m04-l04-review-quiz"
+          ]
+        },
+        {
+          "key": "sub:freizeit:meet-invitations",
+          "subtopicId": "sub:freizeit:meet-invitations",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-25/d25-m04-l04-read-quiz",
+            "lernweg-tag-25/d25-m04-l04-read-wort2"
+          ]
+        },
+        {
+          "key": "sub:lernen:instructions",
+          "subtopicId": "sub:lernen:instructions",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-25/d25-m12-l04-read-quiz",
+            "lernweg-tag-25/d25-redaktion-01-a",
+            "lernweg-tag-25/d25-redaktion-01-b",
+            "lernweg-tag-25/d25-redaktion-01-quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-27",
+      "groups": [
+        {
+          "key": "sub:dienste:bank-payment",
+          "subtopicId": "sub:dienste:bank-payment",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-27/d27-m05-l04-listen-quiz",
+            "lernweg-tag-27/d27-m05-l04-listen-wort1",
+            "lernweg-tag-27/d27-m05-l04-read-wort2",
+            "lernweg-tag-27/d27-m05-l04-review-quiz",
+            "lernweg-tag-27/d27-m05-l04-review-wort1"
+          ]
+        },
+        {
+          "key": "sub:einkauf:shops-goods",
+          "subtopicId": "sub:einkauf:shops-goods",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-27/d27-m05-l04-read-wort1",
+            "lernweg-tag-27/d27-m12-l02-read-quiz"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:lernweg-tag-28",
+      "groups": [
+        {
+          "key": "sub:freizeit:meet-invitations",
+          "subtopicId": "sub:freizeit:meet-invitations",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-28/d28-m03-l04-listen-quiz",
+            "lernweg-tag-28/d28-m03-l04-listen-wort1",
+            "lernweg-tag-28/d28-m03-l04-read-quiz"
+          ]
+        },
+        {
+          "key": "sub:lernen:instructions",
+          "subtopicId": "sub:lernen:instructions",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-28/d28-m12-l01-read-quiz",
+            "lernweg-tag-28/d28-m12-l01-read-wort1",
+            "lernweg-tag-28/d28-m12-l01-review-quiz",
+            "lernweg-tag-28/d28-m12-l01-review-wort1"
+          ]
+        },
+        {
+          "key": "sub:umwelt:local-environment",
+          "subtopicId": "sub:umwelt:local-environment",
+          "scope": null,
+          "title": null,
+          "members": [
+            "lernweg-tag-28/d28-m03-l04-read-wort1",
+            "lernweg-tag-28/d28-m03-l04-read-wort2"
+          ]
+        }
+      ]
+    },
+    {
+      "packageId": "package:set:themenwortschatz-abruf",
+      "groups": [
+        {
+          "key": "sub:dienste:publicoffice-medical",
+          "subtopicId": "sub:dienste:publicoffice-medical",
+          "scope": null,
+          "title": null,
+          "members": [
+            "themenwortschatz-abruf/orig-1bad0292271ec9e9441f-abruf",
+            "themenwortschatz-abruf/orig-7308520ee08b34dcd4d0-abruf"
+          ]
+        },
+        {
+          "key": "sub:person:family",
+          "subtopicId": "sub:person:family",
+          "scope": null,
+          "title": null,
+          "members": [
+            "themenwortschatz-abruf/orig-1a43ebbb123c2853f963-abruf",
+            "themenwortschatz-abruf/orig-3d6b7bf8c30728d94c4f-abruf",
+            "themenwortschatz-abruf/orig-65e06e90ccfbeaae1769-abruf"
+          ]
+        },
+        {
+          "key": "sub:reisen:directions-transport",
+          "subtopicId": "sub:reisen:directions-transport",
+          "scope": null,
+          "title": null,
+          "members": [
+            "themenwortschatz-abruf/orig-b022d530356c65718464-abruf",
+            "themenwortschatz-abruf/orig-dd939e1474898c12ddc9-abruf"
+          ]
+        }
+      ]
+    }
+  ]
+}

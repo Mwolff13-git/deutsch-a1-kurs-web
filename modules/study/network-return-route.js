@@ -1,6 +1,7 @@
 // Navigation markers contain only allowlisted view settings. Actual return
 // context remains in this browser tab; no saved node or learner data in URLs.
 const originParam='netz-ursprung', scopeParam='netz-v4', groupParam='netz-gruppen', gestureParam='netz-gesten', expansionParam='netz-schritte';
+const searchParam='netz-suche';
 const mapScopes=['all','pilot','legacy'], groups=['v2','v2-voll'], gestures=['a','b'];
 const mapPath=url=>url.pathname.endsWith('/faehigkeiten-baum.html');
 const read=(url,key,values)=>values.includes(url.searchParams.get(key))?url.searchParams.get(key):null;
@@ -75,6 +76,52 @@ export function networkReturnHref(path='./faehigkeiten-baum.html',current=global
    else to.searchParams.delete(originParam);
    return to.href;
  }catch{return path;}
+}
+
+
+// The Start shortcut opens the same map as regular navigation, without
+// requesting a return to the previously activated control. Its only new
+// parameter is an intent to focus search, never the search text itself.
+export function networkSearchHref(current=globalThis.location?.href){
+ const path='./faehigkeiten-baum.html';
+ try {
+   const from=new URL(current);
+   if(!/^https?:$/.test(from.protocol))return path;
+   const explicit=!mapPath(from)&&!originScope(from)?mapScope(from):null;
+   const destination=explicit?path+'?'+scopeParam+'='+explicit+(groupMode(from)?'&'+groupParam+'='+groupMode(from):''):path;
+   const to=new URL(networkReturnHref(destination,from.href,{restore:false}),from);
+   // No stale return or departure marker belongs on an ordinary entrance.
+   to.searchParams.delete(originParam);
+   if(explicit&&expansionMode(from))to.searchParams.set(expansionParam,'v3');
+   cleanExpansion(to);
+   to.searchParams.set(searchParam,'1');
+   return to.href;
+ }catch{return path;}
+}
+
+export function networkWithoutSearchHref(current){
+ try{
+   const url=new URL(current);
+   if(!mapPath(url)||!url.searchParams.has(searchParam))return current;
+   url.searchParams.delete(searchParam);
+   return url.href;
+ }catch{return current;}
+}
+
+export function requestsNetworkSearch(current,navigationType){
+ try{
+   const url=new URL(current), markers=url.searchParams.getAll(searchParam);
+   // A capability anchor and a verified return keep their own navigation.
+   return navigationType==='navigate'&&mapPath(url)&&!url.hash&&url.searchParams.get('netz-zurueck')!=='1'&&
+     markers.length===1&&markers[0]==='1';
+ }catch{return false;}
+}
+
+export function focusNetworkSearch(input){
+ if(!input||input.disabled||!input.getClientRects().length)return false;
+ input.focus({preventScroll:true});
+ input.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});
+ return input.ownerDocument.activeElement===input;
 }
 
 // In a sequence a fresh link can carry ?folge and otherwise drop a return

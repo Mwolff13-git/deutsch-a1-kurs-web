@@ -1,0 +1,243 @@
+{
+  "id": "finder-09",
+  "title": "Stadtbibliothek",
+  "zh": "市立图书馆",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-b01",
+      "type": "choice",
+      "prompt": "Bis wann ist der Lesesaal am Dienstag offen?",
+      "options": [
+        {
+          "text": "Bis 10 Uhr.",
+          "zh": "到十点。",
+          "feedback": {
+            "de": "10 Uhr ist die Öffnungszeit der Bibliothek, nicht die Schließzeit des Lesesaals.",
+            "zh": "10点是图书馆开门时间，不是阅览室关门时间。"
+          }
+        },
+        {
+          "text": "Bis 17 Uhr.",
+          "zh": "到十七点。"
+        },
+        {
+          "text": "Bis 18 Uhr.",
+          "zh": "到十八点。",
+          "feedback": {
+            "de": "Die Bibliothek bleibt bis 18 Uhr offen, aber der Lesesaal schließt eine Stunde früher.",
+            "zh": "图书馆营业到18点，但阅览室提前一小时关闭。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Die Bibliothek ist zu",
+      "titleZh": "图书馆闭馆",
+      "sourceId": "alltag-b01",
+      "skill": "read",
+      "passage": "Stadtbibliothek am Park: Am Montag ist die Bibliothek geschlossen. Am Dienstag ist sie von 10 bis 18 Uhr geöffnet. Der Lesesaal schließt am Dienstag schon um 17 Uhr.",
+      "feedback": {
+        "de": "Der Lesesaal schließt um 17 Uhr. Die Bibliothek ist noch bis 18 Uhr geöffnet.",
+        "zh": "阅览室十七点关闭，图书馆还开放到十八点。"
+      }
+    },
+    {
+      "id": "a1-alltag-b02",
+      "type": "listen",
+      "prompt": "Wann öffnet die Bibliothek morgen?",
+      "options": [
+        {
+          "text": "Um neun Uhr.",
+          "zh": "在9点。",
+          "feedback": {
+            "de": "Neun Uhr ist die normale Öffnungszeit heute; morgen öffnet die Bibliothek später.",
+            "zh": "9点是今天的正常开门时间，明天会晚一些。"
+          }
+        },
+        {
+          "text": "Um elf Uhr.",
+          "zh": "在11点。"
+        },
+        {
+          "text": "Um zwölf Uhr.",
+          "zh": "在12点。",
+          "feedback": {
+            "de": "Zwölf Uhr wird nicht als morgige Öffnungszeit genannt.",
+            "zh": "消息没有说图书馆明天12点开门。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/ea359fbf167c62dd7505d734afae18a03263a144a35b678687ca67683428edc3.wav",
+        "slow": "medien/lernen/cbc2e1c62dea0dedf878264f84c329ca9cdee7204339a09bf32841169d9d4b33.wav"
+      },
+      "sourceType": "finder",
+      "title": "Besondere Öffnungszeit",
+      "titleZh": "临时开放时间",
+      "sourceId": "alltag-b02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Morgen öffnet sie um elf Uhr. Neun Uhr ist die Zeit für heute.",
+        "zh": "明天十一点开门。九点是今天的开放时间。"
+      },
+      "transcript": [
+        "Guten Tag, hier ist die Stadtbibliothek am Park. Morgen öffnen wir erst um elf Uhr. Heute sind wir wie immer ab neun Uhr für Sie da."
+      ]
+    },
+    {
+      "id": "a1-alltag-b03",
+      "type": "choice",
+      "prompt": "Was soll Frau Ma mitbringen?",
+      "options": [
+        {
+          "text": "Ihren Bibliotheksausweis.",
+          "zh": "她的图书馆借阅证。"
+        },
+        {
+          "text": "Bargeld für das Buch.",
+          "zh": "买书的现金。",
+          "feedback": {
+            "de": "Frau Ma muss laut Nachricht das Buch nicht bezahlen.",
+            "zh": "消息说 Ma 女士不需要为这本书付款。"
+          }
+        },
+        {
+          "text": "Ein anderes Buch.",
+          "zh": "另一本书。",
+          "feedback": {
+            "de": "Die Nachricht bittet um den Bibliotheksausweis, nicht um ein anderes Buch.",
+            "zh": "消息要求携带图书馆借阅证，而不是另一本书。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Ein Buch abholen",
+      "titleZh": "领取预留的书",
+      "sourceId": "alltag-b03",
+      "skill": "read",
+      "passage": "Hallo Frau Ma, Ihr Buch liegt bis Freitag an der Information. Bitte bringen Sie Ihren Bibliotheksausweis mit. Sie müssen das Buch nicht bezahlen.",
+      "feedback": {
+        "de": "Frau Ma soll ihren Bibliotheksausweis mitbringen. Sie soll nichts bezahlen.",
+        "zh": "马女士需要带借书证，不用付款。"
+      }
+    },
+    {
+      "id": "a1-alltag-b04",
+      "type": "listen",
+      "prompt": "Bis zu welchem Datum muss das Buch zurück sein?",
+      "options": [
+        {
+          "text": "Bis zum 2. Mai.",
+          "zh": "到5月2日。",
+          "feedback": {
+            "de": "Zwei Wochen ist die Leihdauer, nicht der 2. Mai als Rückgabetag.",
+            "zh": "两周是借阅期限，不是说5月2日归还。"
+          }
+        },
+        {
+          "text": "Bis zum 12. Mai.",
+          "zh": "到5月12日。",
+          "feedback": {
+            "de": "Man hört „am zwanzigsten Mai“, also nicht „am zwölften Mai“.",
+            "zh": "录音说的是5月20日，不是5月12日。"
+          }
+        },
+        {
+          "text": "Bis zum 20. Mai.",
+          "zh": "到5月20日。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/4bd6e24edb525d04e38751fa0916ada5255bce28afa3e30d0e9bd507c04d9920.wav",
+        "slow": "medien/lernen/dadcf44828483fa0f5c3778e139f69e7f4df610c1837cf02689916e2303bb711.wav"
+      },
+      "sourceType": "finder",
+      "title": "Bis wann kann ich das Buch behalten?",
+      "titleZh": "这本书可以借到什么时候？",
+      "sourceId": "alltag-b04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Du hörst „am zwanzigsten Mai“. Das ist der 20. Mai, nicht der 12. Mai.",
+        "zh": "录音中说的是五月二十日，不是五月十二日。"
+      },
+      "transcript": [
+        "Sie können dieses Buch zwei Wochen behalten. Bitte bringen Sie es spätestens am zwanzigsten Mai zurück. Dann sind die zwei Wochen vorbei."
+      ]
+    },
+    {
+      "id": "a1-alltag-b05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den trennbaren Teil: Ich gebe das Buch heute ___.",
+      "answers": [
+        "zurück",
+        "zurueck"
+      ],
+      "sourceType": "finder",
+      "title": "Ein Buch zurückgeben",
+      "titleZh": "归还图书",
+      "sourceId": "alltag-b05",
+      "skill": "write",
+      "passage": "Sie möchten das Buch abgeben. Das Verb heißt „zurückgeben“.",
+      "feedback": {
+        "de": "„Zurückgeben“ ist trennbar: „Ich gebe das Buch heute zurück.“",
+        "zh": "zurückgeben 是可分动词。在这里，zurück 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-b06",
+      "type": "order",
+      "prompt": "Beginnen Sie mit „Wo“. Bilden Sie eine Frage.",
+      "options": [
+        {
+          "text": "ein Platz"
+        },
+        {
+          "text": "frei"
+        },
+        {
+          "text": "Wo"
+        },
+        {
+          "text": "ist"
+        }
+      ],
+      "correct": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ],
+      "title": "Nach einem Platz fragen",
+      "titleZh": "询问哪里有座位",
+      "sourceId": "alltag-b06",
+      "skill": "write",
+      "passage": "Sie möchten in der Bibliothek lesen. Sie suchen einen freien Platz.",
+      "feedback": {
+        "de": "„Wo ist ein Platz frei?“ Nach dem Fragewort „Wo“ steht direkt das Verb „ist“.",
+        "zh": "Wo ist ein Platz frei?（哪里有空座位？）疑问词 Wo 后面紧跟动词 ist。"
+      }
+    }
+  ]
+}

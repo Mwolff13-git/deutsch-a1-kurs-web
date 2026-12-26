@@ -1,4 +1,4 @@
-import {networkReturnHref} from './network-return-route.js';
+import {courseStudyNavigation} from './course-study-origin.js';
 import {courseFinishReady,courseRepeatHref} from './course-dashboard-model.js';
 import {saveSkillResult} from './skill-network-progress.js';
 import {node, dual, focus} from './components.js?v=skills-site3';
@@ -12,11 +12,14 @@ function link(de, zh, href, className = 'pilot-link') {
   return anchor;
 }
 
+const railNavigation=courseStudyNavigation();
+const seriesLink=(...args)=>railNavigation.carry(link(...args));
+
 function overview(repeating=false) {
   const list = node('ol', null, 'pilot-sections');
   for (const section of pilotSections) {
     const item = node('li');
-    item.append(link(...section.title, courseRepeatHref(pilotRoute(section.steps[0].id),repeating)));
+    item.append(seriesLink(...section.title, courseRepeatHref(pilotRoute(section.steps[0].id),repeating)));
     list.append(item);
   }
   return list;
@@ -29,10 +32,11 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
   const panel = node('article', null, 'panel');
   const heading = dual('h2', ...(step?.title ?? pilotTitle));
   const toolbar = node('div', null, 'study-toolbar');
-  toolbar.append(link('Lernweg', '学习路径', '#lernweg'));
-  toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', networkReturnHref()));
-  if (step || key === 'abschluss') toolbar.append(link(...(fullRailSeries?['Übersicht der Lernreihe','学习系列总览']:['Pilotübersicht','试学目录']), pilotRoute()));
-  view.append(toolbar, heading, panel);
+  const returnHref=railNavigation.returnHref();
+  if (step || key === 'abschluss') toolbar.append(seriesLink(...(fullRailSeries?['Übersicht der Lernreihe','学习系列总览']:['Pilotübersicht','试学目录']), pilotRoute()));
+  if(returnHref)toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', returnHref));
+  if(step||toolbar.childElementCount)view.append(toolbar);
+  view.append(heading,panel);
 
   if (key === 'abschluss') {
     panel.append(
@@ -46,7 +50,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       dual('h3', 'Dein Lernpfad', '你的学习路径'),
       dual('p', 'Übe erst Zahlen und Uhrzeiten. Lies dann einen Fahrplan und schreib zum Schluss eine Nachricht zu einer Durchsage.',
         '先练习数字和时间，再读时刻表，最后听广播写一条消息。'),
-      link('Mit Zahlen beginnen', '从数字开始', pilotRoute(pilotSteps[0].id), 'pilot-link pilot-primary'),
+      seriesLink('Mit Zahlen beginnen', '从数字开始', pilotRoute(pilotSteps[0].id), 'pilot-link pilot-primary'),
       overview(),
     );
   } else {
@@ -58,7 +62,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       const pilotPosition=node('details',null,'pilot-position');
       pilotPosition.append(dual('summary',...(fullRailSeries?['Position in der Lernreihe','学习系列进度']:['Zugpilot-Position','火车试学位置'])),dual('p',...position));toolbar.append(pilotPosition);
     }else toolbar.append(dual('span',...position,'counter'));
-    const previous = link('Zurück', '上一步', stepHref(pilotSteps[index - 1]?.id));
+    const previous = seriesLink('Zurück', '上一步', stepHref(pilotSteps[index - 1]?.id));
     const navigation = node('nav', null, 'pilot-actions');
     navigation.setAttribute('aria-label', fullRailSeries?'Schritte der Lernreihe · 学习系列步骤':'Schritte im Pilot · 试学步骤');
     navigation.append(previous);
@@ -80,7 +84,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       const player = audioControl(step.audio, dispose, () => enableWriting(),{allowed:progress.allowed});
       if (!player) throw Error('Invalid pilot audio');
       panel.append(player, progress.box);
-      const finish = link(...(fullRailSeries?['Lernreihe abschließen','完成学习系列']:['Pilot abschließen','完成试学']), pilotRoute('abschluss'), 'pilot-link pilot-primary');
+      const finish = seriesLink(...(fullRailSeries?['Lernreihe abschließen','完成学习系列']:['Pilot abschließen','完成试学']), pilotRoute('abschluss'), 'pilot-link pilot-primary');
       finish.hidden = !!progress.writingDraft?.isDirty()||!courseFinishReady(progress.priorResult,{repeating,sequenceContext});
       if(repeating||sequenceContext)panel.append(dual('p',
         'Prüfe deine neue Nachricht, um diesen Durchgang abzuschließen.',
@@ -104,7 +108,7 @@ export function renderPilot(page, {key, step, move, dispose, renderEntry, trackE
       navigation.append(finish);
     } else {
       renderEntry(panel, step.entry, dispose, progress.box, progress.onResult,step.source?sourceSet(step.source[0]):undefined,progress.writingDraft,progress.allowed);
-      navigation.append(link('Weiter', '下一步', stepHref(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
+      navigation.append(seriesLink('Weiter', '下一步', stepHref(pilotSteps[index + 1].id), 'pilot-link pilot-primary'));
     }
     progress.sequence.watchFields(panel);
     panel.append(progress.sequence.after);
