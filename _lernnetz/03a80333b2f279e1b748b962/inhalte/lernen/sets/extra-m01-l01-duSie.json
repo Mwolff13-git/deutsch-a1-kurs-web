@@ -1,0 +1,105 @@
+{
+  "id": "extra-m01-l01-duSie",
+  "title": "Du oder Sie?",
+  "zh": "用 du 还是 Sie？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m01-l01-duSie-1",
+      "type": "choice",
+      "prompt": "Beide Fragen sind grammatisch richtig. Welche passt in der Situation? Vergleiche die Verbendung und die Anrede. Das höfliche Sie schreibt man groß.",
+      "zh": "两种问法语法都正确。哪一句符合情境？比较动词词尾和称呼。礼貌称呼 Sie 要大写。",
+      "options": [
+        {
+          "text": "Wie heißt du?"
+        },
+        {
+          "text": "Wie heißen Sie?",
+          "feedback": {
+            "de": "„Sie“ ist höflich, aber die Teilnehmerin hat das Du angeboten und du hast zugestimmt.",
+            "zh": "“Sie”是礼貌称呼，但这里同学提出互称 du，你也同意了。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "德语课上，一位新同学说：‘我们可以互相用 du。’你同意了。问问她叫什么名字。",
+      "title": "Du oder Sie?",
+      "titleZh": "用 du 还是 Sie？",
+      "sourceId": "m01-l01",
+      "skill": "read",
+      "passage": "Im Deutschkurs sagt eine neue Teilnehmerin: ‚Wir können uns duzen.‘ Du stimmst zu. Frag nach ihrem Namen.",
+      "feedback": {
+        "de": "Hier ist du vereinbart.",
+        "zh": "这个情境中，双方已约定用 du。"
+      }
+    },
+    {
+      "id": "extra-m01-l01-duSie-2",
+      "type": "choice",
+      "prompt": "Beide Fragen sind grammatisch richtig. Welche passt in der Situation? Vergleiche die Verbendung und die Anrede. Das höfliche Sie schreibt man groß.",
+      "zh": "两种问法语法都正确。哪一句符合情境？比较动词词尾和称呼。礼貌称呼 Sie 要大写。",
+      "options": [
+        {
+          "text": "Woher kommst du?",
+          "feedback": {
+            "de": "An der Rezeption sprechen Sie und der Mitarbeiter sich mit Sie an, nicht mit du.",
+            "zh": "原文说明双方在前台互称 Sie，而不是 du。"
+          }
+        },
+        {
+          "text": "Woher kommen Sie?"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "在前台，你和工作人员互相用 Sie 称呼。问问他来自哪里。",
+      "title": "Du oder Sie?",
+      "titleZh": "用 du 还是 Sie？",
+      "sourceId": "m01-l01",
+      "skill": "read",
+      "passage": "An der Rezeption sprechen Sie und der Mitarbeiter sich mit Sie an. Fragen Sie ihn, woher er kommt.",
+      "feedback": {
+        "de": "Hier sprechen sich beide mit Sie an.",
+        "zh": "这个情境中，双方互相用 Sie 称呼。"
+      }
+    },
+    {
+      "id": "extra-m01-l01-duSie-3",
+      "type": "choice",
+      "prompt": "Beide Fragen sind grammatisch richtig. Welche passt in der Situation? Vergleiche die Verbendung und die Anrede. Das höfliche Sie schreibt man groß.",
+      "zh": "两种问法语法都正确。哪一句符合情境？比较动词词尾和称呼。礼貌称呼 Sie 要大写。",
+      "options": [
+        {
+          "text": "Wo wohnst du?"
+        },
+        {
+          "text": "Wo wohnen Sie?",
+          "feedback": {
+            "de": "Die höfliche Sie-Form ist grammatisch richtig, passt hier aber nicht zum vereinbarten Du.",
+            "zh": "礼貌称呼 Sie 的句子语法没错，但不符合这里约定的 du。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "一位熟人提议互相用 du，你接受了。问问他住在哪里。",
+      "title": "Du oder Sie?",
+      "titleZh": "用 du 还是 Sie？",
+      "sourceId": "m01-l01",
+      "skill": "read",
+      "passage": "Ein Bekannter bietet dir das Du an. Du nimmst es an. Frag ihn, wo er wohnt.",
+      "feedback": {
+        "de": "Hier ist du vereinbart.",
+        "zh": "这个情境中，双方已约定用 du。"
+      }
+    }
+  ]
+}

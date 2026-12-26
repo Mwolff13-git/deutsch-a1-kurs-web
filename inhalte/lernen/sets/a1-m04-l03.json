@@ -148,14 +148,14 @@
     {
       "id": "m04-l03-lh1",
       "type": "listen",
-      "prompt": "Welches Gericht ist vegetarisch?",
+      "prompt": "Welches Gericht ist laut Ansage ohne Fleisch?",
       "options": [
         {
           "text": "Reis mit Hähnchen.",
           "zh": "米饭配鸡肉。",
           "feedback": {
             "de": "Der Reis wird mit Hähnchen angeboten. Hähnchen ist Fleisch.",
-            "zh": "米饭配鸡肉，而鸡肉属于肉类，并非素食。"
+            "zh": "米饭配鸡肉，属于含肉菜品。"
           }
         },
         {

@@ -1,0 +1,237 @@
+{
+  "id": "finder-35",
+  "title": "Im Fundbüro",
+  "zh": "在失物招领处",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-ai01",
+      "type": "choice",
+      "prompt": "Wann kann man ins Fundbüro gehen?",
+      "options": [
+        {
+          "text": "Am Samstag um 12 Uhr.",
+          "zh": "星期六 12点。",
+          "feedback": {
+            "de": "Am Samstag ist das Fundbüro laut Schild geschlossen.",
+            "zh": "牌子说失物招领处星期六关闭。"
+          }
+        },
+        {
+          "text": "Am Freitag um 12 Uhr.",
+          "zh": "星期五 12点。"
+        },
+        {
+          "text": "Am Montag um 17 Uhr.",
+          "zh": "星期一 17点。",
+          "feedback": {
+            "de": "Montag ist zwar ein Öffnungstag, aber 17 Uhr ist nach der Schließzeit um 16 Uhr.",
+            "zh": "星期一虽然营业，但17点已经超过16点的关门时间。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Das Schild am Schalter",
+      "titleZh": "窗口的告示",
+      "sourceId": "alltag-ai01",
+      "skill": "read",
+      "passage": "Fundbüro: Montag bis Freitag von 10 bis 16 Uhr geöffnet. Am Samstag und Sonntag geschlossen.",
+      "feedback": {
+        "de": "Das Fundbüro ist am Freitag von 10 bis 16 Uhr geöffnet. Am Wochenende ist es geschlossen.",
+        "zh": "失物招领处周五十点到十六点开放，周末不开放。"
+      }
+    },
+    {
+      "id": "a1-alltag-ai02",
+      "type": "listen",
+      "prompt": "Welche Farbe hat der Regenschirm im Fundbüro?",
+      "options": [
+        {
+          "text": "Schwarz.",
+          "zh": "黑色。"
+        },
+        {
+          "text": "Blau.",
+          "zh": "蓝色。",
+          "feedback": {
+            "de": "Blau ist die Farbe des gesuchten Schirms; dieser ist nicht im Fundbüro.",
+            "zh": "蓝色是来找的伞的颜色，但招领处没有那把伞。"
+          }
+        },
+        {
+          "text": "Grau.",
+          "zh": "灰色。",
+          "feedback": {
+            "de": "Grau wird in der Nachricht nicht als Farbe des gefundenen Schirms genannt.",
+            "zh": "消息没有说找到的伞是灰色。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/fd3b20496fe85a99d40e8e243ccfbeb4f2162d60e75df268c5044f272c235ccc.wav",
+        "slow": "medien/lernen/bcae9898c6180bbb3652226c821c61405feab06a1928f43678ba8f96fb24fe42.wav"
+      },
+      "sourceType": "finder",
+      "title": "Welche Farbe hat der Schirm?",
+      "titleZh": "雨伞是什么颜色的？",
+      "sourceId": "alltag-ai02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Im Fundbüro liegt ein schwarzer Schirm. Der gesuchte blaue Schirm ist nicht dort.",
+        "zh": "失物招领处有一把黑色的伞。对方在找的蓝伞不在那里。"
+      },
+      "transcript": [
+        "Guten Tag, hier ist das Fundbüro. Wir haben einen schwarzen Regenschirm. Sie suchen einen blauen Schirm? Nein, den haben wir leider nicht."
+      ]
+    },
+    {
+      "id": "a1-alltag-ai03",
+      "type": "choice",
+      "prompt": "Was soll die Person mitbringen?",
+      "options": [
+        {
+          "text": "Den Schlüssel.",
+          "zh": "钥匙。",
+          "feedback": {
+            "de": "Der Schlüssel ist bereits im Fundbüro und soll abgeholt werden.",
+            "zh": "钥匙已经在招领处，需要去领取。"
+          }
+        },
+        {
+          "text": "Eine Fahrkarte.",
+          "zh": "一张车票。",
+          "feedback": {
+            "de": "Eine Fahrkarte wird in der Abholnachricht nicht verlangt.",
+            "zh": "领取通知没有要求带车票。"
+          }
+        },
+        {
+          "text": "Den Ausweis.",
+          "zh": "身份证件。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Eine Nachricht über den Schlüssel",
+      "titleZh": "关于钥匙的消息",
+      "sourceId": "alltag-ai03",
+      "skill": "read",
+      "passage": "Hallo, Ihr Schlüssel ist hier. Holen Sie ihn bitte bei uns in Raum 12 ab. Nehmen Sie Ihren Ausweis mit.",
+      "feedback": {
+        "de": "In der Nachricht steht: „Nehmen Sie Ihren Ausweis mit.“",
+        "zh": "消息里写着：请带上您的身份证件。"
+      }
+    },
+    {
+      "id": "a1-alltag-ai04",
+      "type": "listen",
+      "prompt": "Wo lag der Rucksack?",
+      "options": [
+        {
+          "text": "Im Bus.",
+          "zh": "在公交车里。",
+          "feedback": {
+            "de": "Die Nachricht sagt ausdrücklich „nicht im Bus“.",
+            "zh": "消息明确说不是在公交车里找到的。"
+          }
+        },
+        {
+          "text": "Auf einer Bank vor dem Museum.",
+          "zh": "在博物馆前的长椅上。"
+        },
+        {
+          "text": "Im Museum.",
+          "zh": "在博物馆里。",
+          "feedback": {
+            "de": "Der Rucksack lag auf einer Bank vor dem Museum, nicht im Gebäude selbst.",
+            "zh": "背包在博物馆前的长椅上，不是在博物馆里面。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/fb4eecf255a1cea4d9ae76107619e6546474522fd2bced7d303c54a0f84cb84b.wav",
+        "slow": "medien/lernen/4d899a65ebe26d2d23861d0d729c82426445e28d7cfe07c6486c2f02c496d2a2.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wo war der Rucksack?",
+      "titleZh": "背包是在哪里找到的？",
+      "sourceId": "alltag-ai04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Rucksack lag auf einer Bank vor dem Museum. Er war nicht im Bus.",
+        "zh": "背包在博物馆前面的一张长椅上，不在公交车里。"
+      },
+      "transcript": [
+        "Guten Tag. Wir haben Ihren Rucksack gefunden. Er lag auf einer Bank vor dem Museum, nicht im Bus. Sie können ihn morgen abholen."
+      ]
+    },
+    {
+      "id": "a1-alltag-ai05",
+      "type": "text",
+      "prompt": "Ergänzen Sie die Form im Perfekt: Ich habe meinen Schlüssel ___.",
+      "answers": [
+        "verloren"
+      ],
+      "sourceType": "finder",
+      "title": "Etwas verloren melden",
+      "titleZh": "说明自己丢了东西",
+      "sourceId": "alltag-ai05",
+      "skill": "write",
+      "passage": "Sie finden Ihren Schlüssel nicht. Benutzen Sie das Verb „verlieren“.",
+      "feedback": {
+        "de": "Das Perfekt von „verlieren“ lautet „hat verloren“.",
+        "zh": "verlieren（丢失）的现在完成时用 haben 和过去分词 verloren。"
+      }
+    },
+    {
+      "id": "a1-alltag-ai06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Haben Sie“.",
+      "options": [
+        {
+          "text": "gefunden"
+        },
+        {
+          "text": "meine Tasche"
+        },
+        {
+          "text": "Haben Sie"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach der Tasche fragen",
+      "titleZh": "询问有没有找到自己的包",
+      "sourceId": "alltag-ai06",
+      "skill": "write",
+      "passage": "Sie fragen höflich, ob der Mitarbeiter Ihre Tasche gefunden hat.",
+      "feedback": {
+        "de": "„Haben Sie meine Tasche gefunden?“ In dieser Ja/Nein-Frage steht „Haben“ am Anfang, „gefunden“ am Ende.",
+        "zh": "Haben Sie meine Tasche gefunden?（您找到我的包了吗？）Haben 在句首，gefunden 在句末。"
+      }
+    }
+  ]
+}

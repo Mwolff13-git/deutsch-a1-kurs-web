@@ -70,7 +70,7 @@
       "id": "d27-m05-l04-listen-quiz",
       "type": "listen",
       "prompt": "An welcher Kasse kann man mit Karte bezahlen?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "可以在哪个收银台刷卡付款？",
       "words": [
         {
           "text": "An",
@@ -241,7 +241,7 @@
       "id": "d27-m05-l04-read-quiz",
       "type": "choice",
       "prompt": "Wohin müssen Sie für den Umtausch gehen?",
-      "zh": "注意目的地，不是现在的位置。",
+      "zh": "您要去哪里办理换货？",
       "words": [
         {
           "text": "Wohin",
@@ -409,7 +409,7 @@
       "id": "d27-m05-l04-review-quiz",
       "type": "choice",
       "prompt": "Ihr Einkauf kostet acht Euro. Wie können Sie bezahlen?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您买的东西共八欧元。您可以怎样支付？",
       "words": [
         {
           "text": "Ihr",
@@ -577,7 +577,7 @@
       "id": "d27-m12-l02-listen-quiz",
       "type": "listen",
       "prompt": "Was möchte die Person auf dem Markt machen?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这个人想在集市上做什么？",
       "words": [
         {
           "text": "Was",
@@ -731,7 +731,7 @@
       "id": "d27-m12-l02-read-quiz",
       "type": "choice",
       "prompt": "Sie möchten am Samstag ein Fahrrad kaufen. Welche Anzeige passt?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您想星期六买一辆自行车。哪条广告符合要求？",
       "words": [
         {
           "text": "Sie",
@@ -906,7 +906,7 @@
       "id": "d27-m12-l02-review-quiz",
       "type": "choice",
       "prompt": "Wann ist das Tor geschlossen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "大门什么时候关闭？",
       "words": [
         {
           "text": "Wann",

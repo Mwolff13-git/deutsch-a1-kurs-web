@@ -1,0 +1,271 @@
+{
+  "id": "a1-m10-l04",
+  "title": "Etwas reparieren lassen",
+  "zh": "找人维修",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m10-l04-read",
+      "type": "choice",
+      "prompt": "Ihre Waschmaschine ist kaputt. Wie bekommen Sie einen Besuchstermin?",
+      "options": [
+        {
+          "text": "Mit einem Brief.",
+          "zh": "通过写信。",
+          "feedback": {
+            "de": "Termine werden laut Anzeige nur am Telefon vereinbart.",
+            "zh": "广告说只能通过电话预约。"
+          }
+        },
+        {
+          "text": "Im Supermarkt.",
+          "zh": "在超市。",
+          "feedback": {
+            "de": "In der Anzeige wird für große Geräte ein Hausbesuch nach telefonischer Terminvereinbarung angeboten.",
+            "zh": "广告说大型设备可以上门维修，需要电话预约。"
+          }
+        },
+        {
+          "text": "Mit einem Anruf.",
+          "zh": "通过打电话。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m10-l04-read",
+      "skill": "read",
+      "passage": "Reparatur Keller • Kleine Geräte bitte zu uns in den Laden bringen. Bei großen Geräten kommen wir zu Ihnen nach Hause. Termine nur am Telefon.",
+      "feedback": {
+        "de": "„Termine nur am Telefon“ heißt, dass du für einen Besuchstermin anrufen musst.",
+        "zh": "Termine nur am Telefon 指预约只能打电话。"
+      }
+    },
+    {
+      "id": "m10-l04-listen",
+      "type": "listen",
+      "prompt": "Wie meldet sich die Technikerin vor dem Haus?",
+      "options": [
+        {
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。",
+          "feedback": {
+            "de": "Die Klingel ist kaputt; deshalb ruft die Technikerin an.",
+            "zh": "门铃坏了，所以技术人员会打电话。"
+          }
+        },
+        {
+          "text": "Sie ruft an.",
+          "zh": "她打电话。"
+        },
+        {
+          "text": "Sie schreibt einen Brief.",
+          "zh": "她写信。",
+          "feedback": {
+            "de": "Die Nachricht kündigt einen Anruf an, keinen Brief.",
+            "zh": "通知说会打电话，不是写信。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/1385b7899efd6ab3fef3cbcbb03440bfb4ced9fec74dc3382a5a8efb27b81602.wav",
+        "slow": "medien/lernen/509559ba903cbc10ac96937fcac7fd57459d7598c7f10747e494adfd4c3b6cd7.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m10-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Klingel ist kaputt. Die Technikerin meldet sich deshalb telefonisch.",
+        "zh": "门铃坏了，所以技师到门口会打电话。"
+      },
+      "transcript": [
+        "Hier ist der Kundendienst. Unsere Technikerin kommt morgen zwischen neun und elf. Ihre Klingel ist kaputt. Deshalb ruft sie Sie an, wenn sie vor dem Haus ist."
+      ]
+    },
+    {
+      "id": "m10-l04-review",
+      "type": "choice",
+      "prompt": "Was bedeutet das?",
+      "options": [
+        {
+          "text": "Man kann es wieder benutzen.",
+          "zh": "又可以使用这个设备了。"
+        },
+        {
+          "text": "Der Termin fällt aus.",
+          "zh": "预约被取消了。",
+          "feedback": {
+            "de": "„Funktioniert wieder“ beschreibt den Zustand des Geräts, nicht einen abgesagten Termin.",
+            "zh": "“Funktioniert wieder”说明设备恢复正常，不是取消预约。"
+          }
+        },
+        {
+          "text": "Das Gerät ist weg.",
+          "zh": "设备不见了。",
+          "feedback": {
+            "de": "Es heißt, dass das Gerät wieder funktioniert, nicht dass es verschwunden ist.",
+            "zh": "句子说设备又能用了，不是设备不见了。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m10-l04-review",
+      "skill": "read",
+      "passage": "Nach der Reparatur funktioniert das Gerät wieder.",
+      "feedback": {
+        "de": "Wenn das Gerät wieder funktioniert, kannst du es wieder benutzen.",
+        "zh": "funktioniert wieder 表示设备修好后可以再次使用。"
+      }
+    },
+    {
+      "id": "m10-l04-write",
+      "type": "self",
+      "prompt": "Melden Sie dem Kundendienst eine kaputte Waschmaschine. Beschreiben Sie das Problem und sagen Sie, wann Sie zu Hause sind.",
+      "solution": "Guten Tag, meine Waschmaschine funktioniert nicht. Sie nimmt kein Wasser. Am Mittwoch bin ich ab 14 Uhr zu Hause. Können Sie kommen?",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m10-l04-write",
+      "skill": "write",
+      "criteria": [
+        "Gerät nennen",
+        "Problem beschreiben",
+        "Zeit für den Besuch nennen"
+      ],
+      "criteriaZh": [
+        "说明设备",
+        "描述问题",
+        "说明上门时间"
+      ]
+    },
+    {
+      "id": "m10-l04-lh1",
+      "type": "listen",
+      "prompt": "Wie meldet sich die Technikerin?",
+      "options": [
+        {
+          "text": "Sie ruft an.",
+          "zh": "她打电话。"
+        },
+        {
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。",
+          "feedback": {
+            "de": "Es heißt ausdrücklich, sie klingelt nicht.",
+            "zh": "通知明确说她不按门铃。"
+          }
+        },
+        {
+          "text": "Sie schreibt eine E-Mail.",
+          "zh": "她写电子邮件。",
+          "feedback": {
+            "de": "Die Technikerin ruft an, wenn sie vor dem Haus steht; eine E-Mail wird nicht angekündigt.",
+            "zh": "技术人员到楼前会打电话；没有说会发电子邮件。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/c6ab330cb5ef62bf173a06bcc33079fbb50d3d6534f5737c3077e53b3a2884cb.wav",
+        "slow": "medien/lernen/15733390fc2040d3b9a9723fd12f5f758e3bbe5d8e314f17553f9e6ae5252f65.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m10-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Sie ruft an. 请对照听力原文。"
+      },
+      "transcript": [
+        "Morgen kommt eine Technikerin. Sie klingelt nicht. Sie ruft Sie an, wenn sie vor dem Haus steht."
+      ]
+    },
+    {
+      "id": "m10-l04-lh2",
+      "type": "listen",
+      "prompt": "Wie meldet sich die Technikerin?",
+      "options": [
+        {
+          "text": "Sie schickt einen Brief.",
+          "zh": "她寄信。",
+          "feedback": {
+            "de": "Die Technikerin soll um vier klingeln, nicht einen Brief schicken.",
+            "zh": "技术人员将在4点按门铃，不是寄信。"
+          }
+        },
+        {
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。"
+        },
+        {
+          "text": "Sie ruft an.",
+          "zh": "她打电话。",
+          "feedback": {
+            "de": "Sie hat die Telefonnummer der Person nicht.",
+            "zh": "她没有对方的电话号码。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/61d5855868aeeb469eaf3b89f3cae34acbfea5d6302fcb428df16b75e06d9626.wav",
+        "slow": "medien/lernen/55d471faa1f3754c68fd76b2351d57d3ad6c647aac5fb2517eeb11e87d110f77.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m10-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Sie klingelt. 请对照听力原文。"
+      },
+      "transcript": [
+        "Bitte lassen Sie die Klingel an. Unsere Technikerin klingelt um vier. Sie hat Ihre Telefonnummer nicht."
+      ]
+    },
+    {
+      "id": "m10-l04-lr2",
+      "type": "choice",
+      "prompt": "Wie vereinbaren Sie einen Besuchstermin?",
+      "options": [
+        {
+          "text": "Sie rufen an.",
+          "zh": "您打电话。",
+          "feedback": {
+            "de": "Telefonisch gibt es nur Auskunft, keine Terminvereinbarung.",
+            "zh": "电话只提供咨询，不负责预约。"
+          }
+        },
+        {
+          "text": "Sie warten vor dem Haus.",
+          "zh": "您在楼前等待。",
+          "feedback": {
+            "de": "Für einen Termin verlangt der Service eine E-Mail mit Adresse und Problem.",
+            "zh": "预约要求发电子邮件，写明地址和问题。"
+          }
+        },
+        {
+          "text": "Sie schreiben eine E-Mail.",
+          "zh": "您写电子邮件。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m10-l04-lr2",
+      "skill": "read",
+      "passage": "Reparaturservice: Für einen Termin senden Sie eine E-Mail. Schreiben Sie Ihre Adresse und das Problem. Telefonisch geben wir nur Auskunft.",
+      "feedback": {
+        "zh": "正确答案：Sie schreiben eine E-Mail. 请对照阅读材料。"
+      }
+    }
+  ]
+}

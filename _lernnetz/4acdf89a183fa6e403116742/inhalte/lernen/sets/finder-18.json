@@ -1,0 +1,237 @@
+{
+  "id": "finder-18",
+  "title": "Bank und Geldautomat",
+  "zh": "银行与取款机",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-c01",
+      "type": "choice",
+      "prompt": "Wann ist der Bankschalter offen?",
+      "options": [
+        {
+          "text": "Um 8 Uhr.",
+          "zh": "在8点。",
+          "feedback": {
+            "de": "Der Bankschalter öffnet erst um 9 Uhr.",
+            "zh": "银行柜台9点才开门。"
+          }
+        },
+        {
+          "text": "Um 13 Uhr.",
+          "zh": "在13点。",
+          "feedback": {
+            "de": "Um 13 Uhr ist der Schalter zwischen den beiden Öffnungszeiten geschlossen.",
+            "zh": "13点处在两段营业时间之间，柜台关闭。"
+          }
+        },
+        {
+          "text": "Um 15 Uhr.",
+          "zh": "在15点。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Wann ist der Bankschalter offen?",
+      "titleZh": "银行柜台什么时候营业？",
+      "sourceId": "alltag-c01",
+      "skill": "read",
+      "passage": "Heute: Der Bankschalter ist von 9 bis 12 Uhr und von 14 bis 16 Uhr offen. Der Geldautomat ist den ganzen Tag in Betrieb.",
+      "feedback": {
+        "de": "Der Schalter öffnet nach der Pause um 14 Uhr. Um 13 Uhr ist nur der Automat in Betrieb.",
+        "zh": "柜台午休后十四点开放。十三点只有取款机可以使用。"
+      }
+    },
+    {
+      "id": "a1-alltag-c02",
+      "type": "listen",
+      "prompt": "Wie viel Geld möchte die Person insgesamt?",
+      "options": [
+        {
+          "text": "14 Euro.",
+          "zh": "14欧元。",
+          "feedback": {
+            "de": "Man hört „vierzig“, nicht „vierzehn“.",
+            "zh": "听到的是40，而不是14。"
+          }
+        },
+        {
+          "text": "20 Euro.",
+          "zh": "20欧元。",
+          "feedback": {
+            "de": "Zwanzig Euro ist der Wert eines Scheins; zwei Scheine sind insgesamt 40 Euro.",
+            "zh": "20欧元是一张钞票的金额，两张共40欧元。"
+          }
+        },
+        {
+          "text": "40 Euro.",
+          "zh": "40欧元。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/938ea74bcbce7d7739b1a50631c227f38616de6a7591a6dafb66e3a33e0f5cfa.wav",
+        "slow": "medien/lernen/ba7bdd8b97fc095d737f6fdd3b2c1ff677f7c24e4c0e97b46278a77734ffe671.wav"
+      },
+      "sourceType": "finder",
+      "title": "Bargeld am Schalter",
+      "titleZh": "在柜台取现金",
+      "sourceId": "alltag-c02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Zwei Scheine zu je 20 Euro sind zusammen 40 Euro.",
+        "zh": "两张二十欧元的纸币一共是四十欧元。"
+      },
+      "transcript": [
+        "Guten Tag. Ich möchte vierzig Euro in bar. Bitte geben Sie mir zwei Scheine zu je zwanzig Euro. Danke schön."
+      ]
+    },
+    {
+      "id": "a1-alltag-c03",
+      "type": "choice",
+      "prompt": "Wie hoch ist die Gebühr in diesem Beispiel?",
+      "options": [
+        {
+          "text": "2 Euro.",
+          "zh": "2欧元。"
+        },
+        {
+          "text": "30 Euro.",
+          "zh": "30欧元。",
+          "feedback": {
+            "de": "30 Euro ist der Abhebebetrag, nicht die Gebühr.",
+            "zh": "30欧元是取款金额，不是手续费。"
+          }
+        },
+        {
+          "text": "32 Euro.",
+          "zh": "32欧元。",
+          "feedback": {
+            "de": "32 Euro wären Abhebebetrag plus Gebühr; die Frage betrifft nur die Gebühr.",
+            "zh": "32欧元是取款金额加手续费，问题只问手续费。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Die Anzeige am Automaten",
+      "titleZh": "取款机上的提示",
+      "sourceId": "alltag-c03",
+      "skill": "read",
+      "passage": "Beispielanzeige: Sie möchten 30 € abheben. Die Gebühr beträgt 2 €. Möchten Sie fortfahren?",
+      "feedback": {
+        "de": "Die Gebühr beträgt 2 Euro. 30 Euro sind das Bargeld, das man abheben möchte.",
+        "zh": "手续费是两欧元。三十欧元是要取出的现金金额。"
+      }
+    },
+    {
+      "id": "a1-alltag-c04",
+      "type": "listen",
+      "prompt": "Welcher Automat funktioniert?",
+      "options": [
+        {
+          "text": "Der Automat in der Halle.",
+          "zh": "大厅里的取款机。",
+          "feedback": {
+            "de": "Der Automat in der Halle funktioniert heute ausdrücklich nicht.",
+            "zh": "大厅里的取款机今天明确不能使用。"
+          }
+        },
+        {
+          "text": "Der Automat draußen links.",
+          "zh": "外面左边的取款机。"
+        },
+        {
+          "text": "Der Automat draußen rechts.",
+          "zh": "外面右边的取款机。",
+          "feedback": {
+            "de": "Draußen stimmt, aber der funktionierende Automat steht links neben dem Eingang.",
+            "zh": "在外面正确，但能使用的取款机在入口左侧。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/7b45e6eb009fb16b8755ac3866bffa089e08d8ffbc79e1fc90ea6a398f5af80d.wav",
+        "slow": "medien/lernen/e7e348ceddd850a24a2519d52d47a385e764549d0652c2bbb31a441c56fba076.wav"
+      },
+      "sourceType": "finder",
+      "title": "Der Automat ist außer Betrieb",
+      "titleZh": "取款机暂停使用",
+      "sourceId": "alltag-c04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Automat draußen links neben dem Eingang funktioniert. Der Automat in der Halle funktioniert nicht.",
+        "zh": "入口左侧的室外取款机可以使用，大厅里的取款机不能用。"
+      },
+      "transcript": [
+        "Der Geldautomat in der Halle funktioniert heute nicht. Der Automat draußen, links neben dem Eingang, funktioniert. Sie können dort Geld abheben."
+      ]
+    },
+    {
+      "id": "a1-alltag-c05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Ich hebe am Automaten Geld ___.",
+      "answers": [
+        "ab"
+      ],
+      "sourceType": "finder",
+      "title": "Bargeld abheben",
+      "titleZh": "取现金",
+      "sourceId": "alltag-c05",
+      "skill": "write",
+      "passage": "Sie möchten Bargeld. Das Verb heißt „abheben“.",
+      "feedback": {
+        "de": "„Abheben“ ist trennbar: „Ich hebe am Automaten Geld ab.“",
+        "zh": "abheben 是可分动词。在这个句子里，ab 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-c06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wo“.",
+      "options": [
+        {
+          "text": "der nächste Geldautomat"
+        },
+        {
+          "text": "ist"
+        },
+        {
+          "text": "Wo"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach einem Geldautomaten fragen",
+      "titleZh": "询问取款机在哪里",
+      "sourceId": "alltag-c06",
+      "skill": "write",
+      "passage": "Sie brauchen Bargeld und sehen keinen Geldautomaten.",
+      "feedback": {
+        "de": "„Wo ist der nächste Geldautomat?“ Das Verb „ist“ steht direkt nach „Wo“.",
+        "zh": "Wo ist der nächste Geldautomat?（最近的取款机在哪里？）动词 ist 紧跟在 Wo 后面。"
+      }
+    }
+  ]
+}

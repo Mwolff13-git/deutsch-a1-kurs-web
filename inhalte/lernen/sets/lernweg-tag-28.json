@@ -59,7 +59,7 @@
       "id": "d28-m03-l04-listen-quiz",
       "type": "listen",
       "prompt": "Wann treffen sie sich vor dem Kino?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "他们什么时候在电影院门前见面？",
       "words": [
         {
           "text": "Wann",
@@ -224,7 +224,7 @@
       "id": "d28-m03-l04-read-quiz",
       "type": "choice",
       "prompt": "Es regnet am Samstag. Was macht die Gruppe?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "星期六下雨。这个小组会做什么？",
       "words": [
         {
           "text": "Es",
@@ -391,7 +391,7 @@
       "id": "d28-m03-l04-review-quiz",
       "type": "choice",
       "prompt": "Welcher Vorschlag passt zu Juri?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "哪个建议适合 Juri？",
       "words": [
         {
           "text": "Welcher",
@@ -514,7 +514,7 @@
       "id": "d28-m12-l01-listen-quiz",
       "type": "listen",
       "prompt": "Bis wann können Sie im kleinen Becken schwimmen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您最晚能在小泳池游到几点？",
       "words": [
         {
           "text": "Bis",
@@ -673,7 +673,7 @@
       "id": "d28-m12-l01-read-quiz",
       "type": "choice",
       "prompt": "Was machen Sie vor dem Hören?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "听之前您要做什么？",
       "words": [
         {
           "text": "Was",
@@ -817,7 +817,7 @@
       "id": "d28-m12-l01-review-quiz",
       "type": "choice",
       "prompt": "Was tun Sie?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "您要做什么？",
       "words": [
         {
           "text": "Was",

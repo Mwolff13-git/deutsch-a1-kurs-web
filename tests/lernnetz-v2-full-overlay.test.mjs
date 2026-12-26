@@ -27,8 +27,14 @@ test('full opt-in metadata only augments permitted canonical original nodes and 
  assert.equal(data.grammarNodes.length,3);
  for(const row of data.grammarNodes){assert.equal(old.get(row.id),null);assert.equal(full.get(row.id).href,'./verben/?grammatik='+row.id.slice(8));}
  assert.equal(Object.keys(data.titleByAccess).length,518);assert.equal(Object.keys(data.themeByAccess).length,137);
+ const laterTitles=new Map(JSON.parse(readFileSync(new URL('./lernnetz-content-p3-title-contract.json',import.meta.url))).map(([id,,wanted])=>[id,wanted]));
+ const p6Id='finder-41/a1-d-h1-02';
+ assert.deepEqual(data.titleByAccess[p6Id],['Wohin fährt die Person?','听懂去洗车的路线信息']);
+ assert.equal(laterTitles.has(p6Id),false);
+ laterTitles.set(p6Id,['Wohin fährt die Person?','听出目的地']);
  for(const [id,t] of Object.entries(data.titleByAccess)){
-   assert.deepEqual(full.get(id).title,t,id);
+   const reviewed=laterTitles.get(id)??(id==='a1-m04-l03/m04-l03-lh1'?['Welches Gericht ist laut Ansage ohne Fleisch?','听广播：哪道菜不含肉？']:t);
+   assert.deepEqual(full.get(id).title,reviewed,id);
    assert.ok(full.search(id,{limit:5}).some(n=>n.id===id||n.searchEntrances?.some(x=>x.node.id===id)),id);
  }
  for(const [id,themes] of Object.entries(data.themeByAccess)){

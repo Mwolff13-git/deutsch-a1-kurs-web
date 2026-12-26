@@ -1,0 +1,126 @@
+{
+  "id": "extra-m08-l01-counter",
+  "title": "Was sagst du am Schalter?",
+  "zh": "在售票窗口怎么说？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m08-l01-counter-1",
+      "type": "choice",
+      "prompt": "Drei Situationen am Fahrkartenschalter. Überlege zuerst eine Antwort und wähle dann den passenden Satz.",
+      "zh": "售票窗口的三个情景。先想一想怎么回答，再选择合适的句子。",
+      "options": [
+        {
+          "text": "Was kostet die Fahrt für eine Person?",
+          "feedback": {
+            "de": "Du möchtest den Preis für zwei Personen, nicht nur für eine, wissen.",
+            "zh": "你想问两个人的票价，不是一个人。"
+          }
+        },
+        {
+          "text": "Was kostet die Fahrt für zwei Personen?"
+        },
+        {
+          "text": "Ich möchte zwei Plätze buchen.",
+          "feedback": {
+            "de": "Mit diesem Satz bittest du darum, zwei Plätze zu buchen. Du möchtest aber erst nach dem Preis fragen.",
+            "zh": "这句话表示想预订两个座位，但你现在只是想询问票价。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "你只想问两个人的票价。",
+      "title": "Was sagst du am Schalter?",
+      "titleZh": "在售票窗口怎么说？",
+      "sourceId": "m08-l01",
+      "skill": "read",
+      "passage": "Du willst nur den Preis für zwei Personen wissen.",
+      "feedback": {
+        "de": "Du fragst nach dem Preis für beide, ohne zu buchen.",
+        "zh": "你问了两个人的票价，没有订票。"
+      }
+    },
+    {
+      "id": "extra-m08-l01-counter-2",
+      "type": "choice",
+      "prompt": "Drei Situationen am Fahrkartenschalter. Überlege zuerst eine Antwort und wähle dann den passenden Satz.",
+      "zh": "售票窗口的三个情景。先想一想怎么回答，再选择合适的句子。",
+      "options": [
+        {
+          "text": "Nur die Hinfahrt nach Bonn, bitte.",
+          "feedback": {
+            "de": "„Nur die Hinfahrt“ enthält keine Rückfahrt.",
+            "zh": "“Nur die Hinfahrt”只包含去程，不包含返程。"
+          }
+        },
+        {
+          "text": "Für zwei Personen nach Bonn und zurück, bitte.",
+          "feedback": {
+            "de": "Du fährst allein, nicht zu zweit.",
+            "zh": "你是独自出行，不是两个人。"
+          }
+        },
+        {
+          "text": "Einmal nach Bonn und zurück, bitte."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "你一个人去波恩再回来。请订往返票。",
+      "title": "Was sagst du am Schalter?",
+      "titleZh": "在售票窗口怎么说？",
+      "sourceId": "m08-l01",
+      "skill": "read",
+      "passage": "Du fährst allein nach Bonn und zurück. Buche beide Fahrten.",
+      "feedback": {
+        "de": "„Einmal“ heißt hier eine Fahrkarte. „Und zurück“ schließt die Rückfahrt ein.",
+        "zh": "这里的 einmal 指一张票，und zurück 包括回程。"
+      }
+    },
+    {
+      "id": "extra-m08-l01-counter-3",
+      "type": "choice",
+      "prompt": "Drei Situationen am Fahrkartenschalter. Überlege zuerst eine Antwort und wähle dann den passenden Satz.",
+      "zh": "售票窗口的三个情景。先想一想怎么回答，再选择合适的句子。",
+      "options": [
+        {
+          "text": "Sind noch zwei Plätze frei?"
+        },
+        {
+          "text": "Was kosten zwei Plätze?",
+          "feedback": {
+            "de": "Hier fragst du nach dem Preis, nicht danach, ob Plätze noch frei sind.",
+            "zh": "这句问的是票价，而非是否还有座位。"
+          }
+        },
+        {
+          "text": "Wann fährt der Bus ab?",
+          "feedback": {
+            "de": "Der Satz fragt nach der Abfahrtszeit des Busses, nicht nach freien Plätzen.",
+            "zh": "这句询问公交车的发车时间，不是是否有空座。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "你想知道还有没有两个空位。",
+      "title": "Was sagst du am Schalter?",
+      "titleZh": "在售票窗口怎么说？",
+      "sourceId": "m08-l01",
+      "skill": "read",
+      "passage": "Du möchtest wissen, ob es noch zwei freie Plätze gibt.",
+      "feedback": {
+        "de": "Du fragst, ob es noch zwei freie Plätze gibt.",
+        "zh": "你问的是还有没有两个空位。"
+      }
+    }
+  ]
+}

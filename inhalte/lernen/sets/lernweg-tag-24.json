@@ -64,7 +64,7 @@
       "id": "d24-m10-l02-listen-quiz",
       "type": "listen",
       "prompt": "Was kann die Person abholen?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这个人可以去取什么？",
       "words": [
         {
           "text": "Was",
@@ -206,7 +206,7 @@
       "id": "d24-m10-l02-read-quiz",
       "type": "choice",
       "prompt": "Sie suchen eine blaue Tasche. In welchem Bus hat man sie gefunden?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您在找一个蓝色的包。这个包是在哪辆公交车上找到的？",
       "words": [
         {
           "text": "Sie",
@@ -405,7 +405,7 @@
       "id": "d24-m10-l02-review-quiz",
       "type": "choice",
       "prompt": "Wessen Handy ist das?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "这是谁的手机？",
       "words": [
         {
           "text": "Wessen",
@@ -530,7 +530,7 @@
       "id": "d24-m12-l03-listen-quiz",
       "type": "listen",
       "prompt": "Was fehlt auf dem Formular?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "表格上缺少什么？",
       "words": [
         {
           "text": "Was",
@@ -668,7 +668,7 @@
       "id": "d24-m12-l03-read-quiz",
       "type": "choice",
       "prompt": "Welche Angabe braucht die Bücherei für die Lesekarte?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "图书馆办理借书证需要哪项信息？",
       "words": [
         {
           "text": "Welche",
@@ -809,7 +809,7 @@
       "id": "d24-m12-l03-review-quiz",
       "type": "choice",
       "prompt": "Was verlangt die Aufgabe?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这道题要求做什么？",
       "words": [
         {
           "text": "Was",

@@ -112,6 +112,7 @@ const vocabularyTopics = {
 const get=(map,id)=>Object.hasOwn(map,id)?map[id]:undefined;
 export function courseModuleTitle(module,setId,entryId){
   if(module==='hoeren'){
+    if(setId==='a1-m04-l03'&&entryId==='m04-l03-lh1')return ['Ein Gericht ohne Fleisch erkennen','听出哪道菜不含肉'];
     const lesson=/^a1-(m\d{2}-l\d{2})$/.exec(setId)?.[1];
     const knownLesson=lesson&&['listen','lh1','lh2'].some(suffix=>entryId===`${lesson}-${suffix}`);
     const fromTopic=(setId==='finder-41'&&entryId.startsWith('a1-d-h'))||

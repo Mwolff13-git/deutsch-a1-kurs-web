@@ -1,0 +1,546 @@
+{
+  "id": "lernweg-tag-07",
+  "title": "Tag 7 · Wochencheck 1",
+  "zh": "第一周小测",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d07-redaktion-01-a",
+      "type": "card",
+      "prompt": "Wie heißen Sie?",
+      "zh": "您叫什么名字？",
+      "words": [
+        {
+          "text": "Wie",
+          "zh": "怎么；如何；什么（问名字）",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/96854c29c1d0bdf005b24dee969d576d19e631e23b454409a53d7c8c165b6906.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "heißen",
+          "zh": "叫作",
+          "ipa": "ˈhaɪsən",
+          "audio": {
+            "normal": "medien/lernen/f581e13fdcca2a3fc019c44e47ec1a2ffa9c54b1cc8eb69ba6f972e0020b3c1b.wav",
+            "slow": "medien/lernen/6b8e16f4dce249691372199d036b3bddc482a91f1b4951c4b93716ee679403ee.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "Sie",
+          "zh": "她；他们；大写 Sie 表示您；您（正式或礼貌称呼）",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/976b2cdb4bc8c43fb1a73a7597f4d79288a8134ad26ec174bfe296aa4a9713ef.wav"
+          },
+          "start": 11
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/ba7a0d43715609b35cafc5692868f48ef9467be1c8b3adf767e33541210209e7.wav",
+        "slow": "medien/lernen/b96c9cf01a4b27eed373a10153e6a3d4b7c569b6eb84f561b1c006cb3248e116.wav"
+      },
+      "ipa": "viː ˈhaɪsən ziː",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-redaktion-01-b",
+      "type": "card",
+      "prompt": "Woher kommen Sie?",
+      "zh": "您来自哪里？",
+      "words": [
+        {
+          "text": "Woher",
+          "zh": "从哪里",
+          "ipa": "voˈheːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/abf538f0ae56c178f55ae0d9414137b3e8ff3310b886ef2612fe98057d047e3a.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "kommen",
+          "zh": "来",
+          "ipa": "ˈkɔmən",
+          "audio": {
+            "normal": "medien/lernen/6a5f83fbc23eb423cd63d1e38321d4708562567b508bb52e2cf9887c27ee2c6b.wav",
+            "slow": "medien/lernen/f5136148254f8bca00d5d9571beb40bfcbba9024dee0106976063b32080aa3e1.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "Sie",
+          "zh": "她；他们；大写 Sie 表示您；您（正式或礼貌称呼）",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/976b2cdb4bc8c43fb1a73a7597f4d79288a8134ad26ec174bfe296aa4a9713ef.wav"
+          },
+          "start": 13
+        }
+      ],
+      "ipa": "voːhˈeːɾ ˈkɔmən ziː",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-redaktion-01-quiz",
+      "type": "choice",
+      "prompt": "Woher kommt Kim?",
+      "zh": "注意出发点或来源。",
+      "options": [
+        {
+          "text": "Aus dem Kurs.",
+          "zh": "来自这个班。",
+          "feedback": {
+            "de": "Der Kurs ist der Anlass für Kims Vorstellung, nicht das Herkunftsland.",
+            "zh": "Kim是在课程开始时作自我介绍；这里的课程不是Kim来自的地方。"
+          }
+        },
+        {
+          "text": "Aus Korea.",
+          "zh": "来自韩国。"
+        },
+        {
+          "text": "Aus Bonn.",
+          "zh": "来自波恩。",
+          "feedback": {
+            "de": "Bonn ist laut Kim der Wohnort, nicht die Herkunft.",
+            "zh": "Kim说自己住在波恩，而不是来自波恩。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Beim Kursbeginn sagt Kim: „Ich heiße Kim. Ich komme aus Korea und wohne in Bonn.“",
+      "helpZh": "注意出发点或来源。",
+      "feedback": {
+        "de": "Korea ist die Herkunft; Bonn ist der Wohnort.",
+        "zh": "韩国是这个人来自的地方；波恩是现在住的地方。"
+      }
+    },
+    {
+      "id": "d07-redaktion-02-a",
+      "type": "card",
+      "prompt": "Die Hausnummer zeigt die Nummer des Gebäudes.",
+      "zh": "门牌号是建筑物的编号。",
+      "words": [
+        {
+          "text": "Die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Hausnummer",
+          "zh": "门牌号",
+          "ipa": "ˈhaʊsnˌʊmɜ",
+          "start": 4
+        },
+        {
+          "text": "zeigt",
+          "zh": "显示；指给看",
+          "ipa": "ˈtsaɪkt",
+          "start": 15
+        },
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 21
+        },
+        {
+          "text": "Nummer",
+          "zh": "号码",
+          "ipa": "ˈnʊmɜ",
+          "start": 25
+        },
+        {
+          "text": "des",
+          "zh": "定冠词（阳性或中性属格）",
+          "ipa": "dɛs",
+          "start": 32
+        },
+        {
+          "text": "Gebäudes",
+          "zh": "建筑物的（属格形式）",
+          "start": 36
+        }
+      ],
+      "ipa": "diː ˈhaʊ̯sˌnʊmɐ t͡saɪ̯kt diː ˈnʊmɐ dɛs ɡəˈbɔʏ̯dəs",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-redaktion-02-b",
+      "type": "card",
+      "prompt": "Die Postleitzahl steht vor dem Wohnort.",
+      "zh": "邮政编码写在城市名称前。",
+      "words": [
+        {
+          "text": "Die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Postleitzahl",
+          "zh": "邮政编码",
+          "ipa": "ˈpɔstlaɪtsˌɑːl",
+          "start": 4
+        },
+        {
+          "text": "steht",
+          "zh": "写着；站立",
+          "ipa": "ˈʃteːt",
+          "start": 17
+        },
+        {
+          "text": "vor",
+          "zh": "在……前；之前",
+          "ipa": "foːɐ̯",
+          "start": 23
+        },
+        {
+          "text": "dem",
+          "zh": "定冠词（与格阳性或中性）",
+          "ipa": "deːm",
+          "start": 27
+        },
+        {
+          "text": "Wohnort",
+          "zh": "居住城市；居住地",
+          "ipa": "ˈvoːnɔɾt",
+          "start": 31
+        }
+      ],
+      "ipa": "diː ˈpɔstlaɪ̯tˌt͡saːl ʃteːt foːɐ̯ deːm ˈvoːnˌʔɔʁt",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-redaktion-02-quiz",
+      "type": "choice",
+      "prompt": "Was ist die Hausnummer?",
+      "zh": "注意问题问的事物或行为。",
+      "options": [
+        {
+          "text": "Kiel",
+          "zh": "基尔",
+          "feedback": {
+            "de": "Kiel ist der Ortsname am Ende der Adresse, keine Hausnummer.",
+            "zh": "基尔是地址末尾的城市名，不是门牌号。"
+          }
+        },
+        {
+          "text": "7",
+          "zh": "7"
+        },
+        {
+          "text": "24103",
+          "zh": "24103",
+          "feedback": {
+            "de": "24103 ist die Postleitzahl vor Kiel, nicht die Nummer des Hauses.",
+            "zh": "24103是基尔的邮政编码，不是门牌号。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Formular: Lena Xu, Lindenweg 7, 24103 Kiel.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Die 7 steht hinter dem Straßennamen.",
+        "zh": "街道名后面的数字是 7。"
+      }
+    },
+    {
+      "id": "d07-redaktion-03-a",
+      "type": "card",
+      "prompt": "Können Sie das bitte wiederholen?",
+      "zh": "您能再说一遍吗？",
+      "words": [
+        {
+          "text": "Können",
+          "zh": "能；可以",
+          "ipa": "ˈkœnən",
+          "start": 0
+        },
+        {
+          "text": "Sie",
+          "zh": "她；他们；大写 Sie 表示您；您（正式或礼貌称呼）",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/976b2cdb4bc8c43fb1a73a7597f4d79288a8134ad26ec174bfe296aa4a9713ef.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "bitte",
+          "zh": "请；不客气；请",
+          "ipa": "ˈbɪtə",
+          "audio": {
+            "normal": "medien/lernen/aabcad96338b45504e90004a49fbba7a9a6167c6dedb15144ba107ec8fed8d4f.wav"
+          },
+          "start": 15
+        },
+        {
+          "text": "wiederholen",
+          "zh": "重复",
+          "ipa": "viːdɜhˈoːlən",
+          "audio": {
+            "normal": "medien/lernen/b34fd4d750418668079ba408e0431096b7ba83f2f2b4084f468cd3a467ffce01.wav",
+            "slow": "medien/lernen/738b46814a579b3981d6343f6bad4db9102c6d484d9d0a805ebdaee4cf298b1d.wav"
+          },
+          "start": 21
+        }
+      ],
+      "ipa": "ˈkœnən ziː das ˈbɪtə viːdɐˈhoːlən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-redaktion-03-b",
+      "type": "card",
+      "prompt": "Können Sie bitte langsamer sprechen?",
+      "zh": "您能说慢一点吗？",
+      "words": [
+        {
+          "text": "Können",
+          "zh": "能；可以",
+          "ipa": "ˈkœnən",
+          "start": 0
+        },
+        {
+          "text": "Sie",
+          "zh": "她；他们；大写 Sie 表示您；您（正式或礼貌称呼）",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/976b2cdb4bc8c43fb1a73a7597f4d79288a8134ad26ec174bfe296aa4a9713ef.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "bitte",
+          "zh": "请；不客气；请",
+          "ipa": "ˈbɪtə",
+          "audio": {
+            "normal": "medien/lernen/aabcad96338b45504e90004a49fbba7a9a6167c6dedb15144ba107ec8fed8d4f.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "langsamer",
+          "zh": "更慢",
+          "ipa": "ˈlaŋzɑːmɜ",
+          "start": 17
+        },
+        {
+          "text": "sprechen",
+          "zh": "说；讲话；说；讲",
+          "ipa": "ˈʃpɾɛçən",
+          "audio": {
+            "normal": "medien/lernen/25d1bbf98276299501d8c8ce77d2bca74077c7114633595f98336c3fb63eb1c0.wav",
+            "slow": "medien/lernen/7aea15cea38b64eef13f34b9d5fd89ac7603c9eb7210dc78b7ba36d5a508c4d2.wav"
+          },
+          "start": 27
+        }
+      ],
+      "ipa": "ˌkœnən ziː ˈbɪtə ˈlaŋzɑːmɜ ˈʃpɾɛçən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-redaktion-03-quiz",
+      "type": "choice",
+      "prompt": "Was passt?",
+      "zh": "注意问题问的事物或行为。",
+      "options": [
+        {
+          "text": "Können Sie das bitte wiederholen?",
+          "zh": "您能再说一遍吗？"
+        },
+        {
+          "text": "Was kostet das?",
+          "zh": "这个多少钱？",
+          "feedback": {
+            "de": "Diese Frage erkundigt sich nach dem Preis, nicht nach einer Wiederholung.",
+            "zh": "这句话是在询问价格，并不是请人重复。"
+          }
+        },
+        {
+          "text": "Wie komme ich zum Bahnhof?",
+          "zh": "去火车站怎么走？",
+          "feedback": {
+            "de": "Diese Frage bittet um eine Wegbeschreibung zum Bahnhof, nicht um eine Wiederholung des Namens.",
+            "zh": "这句话是在问去火车站的路，不是请人重复姓名。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Zeno hört den Namen nur undeutlich und möchte ihn noch einmal hören.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Wiederholen“ heißt noch einmal sagen.",
+        "zh": "「Wiederholen」意思是再说一遍。"
+      }
+    },
+    {
+      "id": "d07-transfer-audio-a",
+      "type": "card",
+      "prompt": "Mein Name ist …",
+      "zh": "我的名字是……。",
+      "words": [
+        {
+          "text": "Mein",
+          "zh": "我的",
+          "ipa": "maɪ̯n",
+          "audio": {
+            "normal": "medien/lernen/e87a0735dd430b8f44391931655c3f4db000b6e5ba753cbabecdcd753b4f8c61.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Name",
+          "zh": "名字",
+          "ipa": "ˈnaːmə",
+          "audio": {
+            "normal": "medien/lernen/9b1cfa9b6d0321901b8c95b9b18c8849bebe0957f1e7ba0925ec989d01f6156c.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "ist",
+          "zh": "是（sein 的第三人称单数）；是；在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 10
+        }
+      ],
+      "ipa": "maɪ̯n ˈnaːmə ʔɪst",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-transfer-audio-b",
+      "type": "card",
+      "prompt": "Wer sagt seinen Namen?",
+      "zh": "谁说了自己的名字？",
+      "words": [
+        {
+          "text": "Wer",
+          "zh": "谁",
+          "ipa": "ˈveːɾ",
+          "audio": {
+            "normal": "medien/lernen/877f759456d809d54bad6319af1b113c207a6cb71bb5252d7f14a70192c6a3a1.wav",
+            "slow": "medien/lernen/84848a07991775eda89c70f34b80b37ff4cef251ec5ecb7138d22ad316cef6df.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "sagt",
+          "zh": "说",
+          "ipa": "ˈzɑːkt",
+          "start": 4
+        },
+        {
+          "text": "seinen",
+          "zh": "他的（sein 的变格形式）",
+          "ipa": "ˌzaɪnən",
+          "start": 9
+        },
+        {
+          "text": "Namen",
+          "zh": "名字（Name 的变格或复数）",
+          "ipa": "ˈnɑːmən",
+          "start": 16
+        }
+      ],
+      "ipa": "veːɐ̯ zaːkt ˈzaɪ̯nən ˈnaːmən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d07-transfer-audio-quiz",
+      "type": "choice",
+      "prompt": "Welchen Namen liest du?",
+      "zh": "你读到了哪个名字？",
+      "options": [
+        {
+          "text": "Jörg.",
+          "zh": "Jörg"
+        },
+        {
+          "text": "Lea.",
+          "zh": "Lea",
+          "feedback": {
+            "de": "Im Satz steht Jörg; Lea wird nicht genannt.",
+            "zh": "句中写的是Jörg，没有提到Lea。"
+          }
+        },
+        {
+          "text": "Mia.",
+          "zh": "Mia",
+          "feedback": {
+            "de": "Im Satz wird Mia nicht genannt; der Name lautet Jörg.",
+            "zh": "句中没有提到Mia，名字是Jörg。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "你读到了哪个名字？",
+      "feedback": {
+        "de": "Die Person sagt: „Mein Name ist Jörg.“",
+        "zh": "这个人说：「我叫约尔格。」"
+      },
+      "passage": "Mein Name ist Jörg.",
+      "readingFallback": true
+    },
+    {
+      "id": "d07-web-write",
+      "type": "self",
+      "prompt": "Fülle ohne Vorbild Name, Wohnort und Telefonnummer für eine erfundene Person aus. Schreibe darunter einen kurzen Satz zum Wohnort.",
+      "zh": "不看范例，用虚构人物的信息填写姓名、居住城市和电话号码。然后写一句话说明此人住在哪里。",
+      "solution": "Mia Roth wohnt in Bonn.",
+      "sourceType": "lernweg-formular",
+      "fields": [
+        {
+          "label": "Vor- und Nachname",
+          "zh": "姓名",
+          "sample": "Mia Roth"
+        },
+        {
+          "label": "Wohnort",
+          "zh": "居住城市",
+          "sample": "Bonn"
+        },
+        {
+          "label": "Telefonnummer",
+          "zh": "电话号码",
+          "sample": "0000 123456"
+        },
+        {
+          "label": "Satz zum Wohnort der Person",
+          "zh": "说明此人居住地的句子",
+          "multiline": true
+        }
+      ]
+    }
+  ]
+}

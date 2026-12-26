@@ -6,8 +6,8 @@ import {loadRelease} from './lernnetz-release-loader.mjs';
 const root = new URL(process.argv.includes('--pages-root') ? '../' : '../dist/', import.meta.url);
 const check = process.argv.includes('--check');
 const namespace = '_lernnetz';
-// The still-public R3 predecessor keeps its immutable URL during candidate review.
-const retainedPublicRelease = '6ad09c41346eb6cb33d5e33b';
+// Preserve currently public and already reviewed release bytes in their immutable URLs.
+const retainedPublicReleases = new Set(['6ad09c41346eb6cb33d5e33b','4acdf89a183fa6e403116742','719f86170aba16c5265eea59','04e8152b3790f11a3f557af4','7523c28722bf0a928b9ee4f3','8ea35f0df676e70a083e11a9','fd98db414e98a112a7c1d57b','5e398575aa0fe9cb1ad02a16','fb92f76a568b57885eaa1aee','03a80333b2f279e1b748b962']);
 const marker = /<!-- lernnetz-release:start -->[\s\S]*?<!-- lernnetz-release:end -->\n?/g;
 const releaseToken = '{{lernnetz-release}}';
 const entryPages = ['index.html', 'faehigkeiten-baum.html', 'verben/index.html','uhr/index.html'];
@@ -119,7 +119,7 @@ for (const [file, data] of files) {
 }
 for (const file of canonical) await save(file, files.get(file));
 for (const id of existing) {
-  if (id === version || id === previous || id === retainedPublicRelease) continue;
+  if (id === version || id === previous || retainedPublicReleases.has(id)) continue;
   if (check) throw Error(`Stale release snapshot: ${id}`);
   await rm(new URL(`${namespace}/${id}/`, root), {recursive: true, force: true});
 }

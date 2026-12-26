@@ -1,15 +1,18 @@
+import {createCourseVerbProgressSlot} from './course-verb-progress-view.js';
 import {resolveNumberGroups} from './course-number-groups.js';
 import {dual,node,focus,reveal} from './components.js';
-import {carryNetworkOrigin,carryCourseModule,networkReturnHref} from './network-return-route.js';
+import {carryNetworkOrigin,carryCourseModule,networkReturnHref,networkSearchHref} from './network-return-route.js';
 import {courseIcon} from './course-navigation.js';
-import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions,courseProgressReadable,courseRevisitTarget} from './course-dashboard-model.js';
+import {courseModuleEntryHref,courseModuleEntryLabel,courseModuleVariants,findCourseModuleRows,moduleDefinitions,courseProgressReadable,courseRevisitTarget,coursePracticeHash} from './course-dashboard-model.js';
 import {courseResumeTarget} from './course-resume.js';
 import {examRoute} from './exam-attempt-ui.js';
 import {canon} from './model.js';
 import {canonicalTaskId} from './learning-progress-v2.js?v=netz35';
 import {sequenceForTask} from './learning-sequence-navigation.js';
+import {verbResumeHref} from '../../verben/modules/verb-resume-model.js';
 
 const makeLink=(href,de,zh,cls)=>{const a=dual('a',de,zh,cls);a.href=carryCourseModule(carryNetworkOrigin(href));return a;};
+export const coursePracticeBackLink=()=>makeLink(coursePracticeHash,'Zur Übungsauswahl','返回练习选择','course-text-link');
 function stackedCopy(de,zh){
   const copy=node('span',null,'course-copy');
   const detail=node('span',zh,'course-copy-zh');detail.lang='zh-Hans';
@@ -44,6 +47,7 @@ const wide=[
   {id:'lernnetz',label:['Lernnetz','学习网络'],href:'./faehigkeiten-baum.html'},
   {id:'pruefungen',label:['Prüfungen','考试练习'],href:'#pruefungen'},
 ];
+const hasModuleProgress=id=>id==='verben'||id==='grammatik';
 const progressLabels={kurs:['Fortschritt im Kurskatalog','课程目录进度'],lernweg:['Lernweg','学习路径'],
   ...Object.fromEntries(moduleDefinitions.map(({id,label})=>[id,label]))};
 
@@ -97,7 +101,38 @@ export function courseStartActions({overview,snapshot,catalogue}){
   const href=(same?active.href:latest?.href)||available?.href||'#lernweg';
   return {href,resume:available,sequence:active&&latest&&!same?active:null};
 }
-export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
+function createCourseVerbResumeSlot(){
+  const section=node('section',null,'panel course-verb-resumes');
+  section.dataset.courseVerbResumes='';section.hidden=true;
+  const heading=dashboardHeading('Offene Verbrunden','未完成的动词练习');
+  heading.id='course-verb-resume-heading';section.setAttribute('aria-labelledby',heading.id);
+  const links=node('div',null,'course-verb-resume-links');
+  section.append(heading,links);return section;
+}
+export function patchCourseVerbResumes(slot,records,nameFor=id=>id){
+  const list=slot.lastElementChild;
+  const existing=new Map([...list.children].map(link=>[link.getAttribute('href'),link]));
+  let next=list.firstElementChild;
+  for(const record of records){
+    const href=verbResumeHref(record);
+    if(!href)continue;
+    const name=nameFor(record.id);
+    const copy=record.mode==='level'?['Level '+record.level+' fortsetzen','继续第 '+record.level+' 级']:
+      record.mode==='mixed'?['Gemischte Verbrunde fortsetzen','继续动词混合练习']:['Verbtraining fortsetzen','继续动词训练'];
+    const link=existing.get(href)??node('a',null,'course-verb-resume-link');
+    if(!link.hasAttribute('href'))link.setAttribute('href',href);
+    if(link!==next)list.insertBefore(link,next);
+    next=link.nextElementSibling;existing.delete(href);
+    const count=record.answered+' / '+record.total;
+    const children=[stackedCopy(copy[0]+' · '+name,copy[1]+' · '+name),
+      dual('small',count+' beantwortet','已作答 '+count,'hint')];
+    if(link.childElementCount!==children.length||children.some((child,i)=>!child.isEqualNode(link.children[i])))
+      link.replaceChildren(...children);
+  }
+  for(const link of existing.values())link.remove();
+  slot.hidden=!list.firstElementChild;
+}
+export function renderCourseStart(page,{overview,snapshot,catalogue,move,focusPractice=false}){
   const home=node('section',null,'course-home');
   const heading=dashboardHeading('Dein Lernweg','学习路径');heading.classList.add('course-sr');
   const hero=node('section',null,'study-resume course-hero');
@@ -120,18 +155,34 @@ export function renderCourseStart(page,{overview,snapshot,catalogue,move}){
   const revisit=readable?courseRevisitTarget(overview):null;
   if(revisit)hero.append(makeLink(revisit.href,'Jetzt wiederholen','去复习','course-text-link course-start-review'));
   if(sequence)hero.append(makeLink(sequence.href,'Aktive Übungsfolge fortsetzen','继续当前练习流程','course-text-link'));
+  const practiceHeading=dashboardHeading('Freies Üben','自由练习');
+  practiceHeading.id='course-free-practice';practiceHeading.tabIndex=-1;
   const modules=node('div',null,'course-module-grid');
+  modules.setAttribute('role','group');modules.setAttribute('aria-labelledby',practiceHeading.id);
   modules.append(...moduleDefinitions.map(m=>{
     const card=tile(m),count=overview?.counts.get(m.id);
+    if(hasModuleProgress(m.id)){
+      const copy=card.querySelector('.course-copy'),description=createCourseVerbProgressSlot(m.id);
+      copy.id='course-'+m.id+'-tile-label';
+      card.setAttribute('aria-labelledby',copy.id);
+      card.setAttribute('aria-describedby',description.id);
+      card.append(description);
+    }
     if(count&&(count.done||m.id==='zahlen')){card.append(progressMeter(m.label,count));if(m.id==='zahlen')card.append(dual('small',count.done+' / '+count.total+' abgeschlossen','已完成 '+count.done+' / '+count.total,'hint'));}
     return card;
   }),literacyTile());
   const destinations=node('div',null,'course-wide-grid');destinations.append(...wide.map(m=>tile(m,'course-wide-tile')));
-  home.append(heading,hero,dashboardHeading('Freies Üben','自由练习'),modules,
-    makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'),destinations,
+  const practiceLinks=node('div',null,'course-practice-links');
+  const search=dual('a','Thema oder Übung finden','搜索主题或练习','course-text-link');
+  search.href=networkSearchHref();
+  practiceLinks.append(makeLink('#ueben','Alle Übungsbereiche','所有练习类别','course-text-link'),search);
+  home.append(heading,hero,createCourseVerbResumeSlot(),practiceHeading,modules,practiceLinks,destinations,
     makeLink('#einstellungen','Einstellungen','设置','course-text-link'));
   page.replaceChildren(home);
-  if(move)focus(heading);
+  if(focusPractice){
+    practiceHeading.focus({preventScroll:true});
+    practiceHeading.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  }else if(move)focus(heading);
 }
 export function renderCourseProgress(page,{overview,move,examState,clock=null,fullRailSeries=false}){
   const view=node('section',null,'course-home'), h=dashboardHeading('Dein Fortschritt','学习进度');
@@ -149,7 +200,9 @@ export function renderCourseProgress(page,{overview,move,examState,clock=null,fu
         'Gezählt werden nur Einträge im Kurskatalog. Zusätzliche Lernschritte und Prüfungen sind nicht enthalten.',
         '只统计课程目录中的条目，不含额外的学习步骤和考试。']:[
         'Gezählt werden nur Einträge im Kurskatalog. Eigene Lernschritte im Lernnetz, der Zugpilot und Prüfungen sind nicht enthalten.',
-        '只统计课程目录中的条目，不含学习网络中的独立学习步骤、火车试学和考试。']),'hint'));
+        '只统计课程目录中的条目，不含学习网络中的独立学习步骤、火车试学和考试。']),'hint'),
+      dual('p','Verben und Grammatik haben eigene Kennzahlen und zählen nicht zum Kurskatalog-Fortschritt.',
+        '动词和语法各有独立统计，不计入课程目录进度。','hint'));
     chart.append(ring,text);summary.append(chart);
     for(const id of ['lernweg','wortschatz','hoeren','satzbau','zahlen'])summary.append(progressLine(id,overview.counts.get(id)));
   }else summary.append(dual('p','Die Übersicht ist gerade nicht verfügbar. Deine gespeicherten Lernstände bleiben erhalten.','暂时无法显示概览，已保存的学习进度不受影响。','hint'));
@@ -160,13 +213,20 @@ export function renderCourseProgress(page,{overview,move,examState,clock=null,fu
       makeLink(r.href,r.title||r.set.title,r.titleZh||r.set.zh,'course-text-link'));
   }else if(overview) review.append(dual('p','Noch keine Wiederholung vorgeschlagen.','暂无复习建议。','hint'));
   else review.append(dual('p','Wiederholungsvorschläge gerade nicht verfügbar.','暂时无法显示复习建议。','hint'));
+  const moduleProgress=moduleDefinitions.filter(({id})=>hasModuleProgress(id)).map(m=>{
+    const card=node('section',null,'panel course-module-progress');
+    card.dataset.moduleAccent=m.id;
+    card.append(dashboardHeading(...m.label),createCourseVerbProgressSlot(m.id,true),
+      makeLink(m.href,...m.label,'course-text-link'));
+    return card;
+  });
   const other=node('section',null,'panel');
-  other.append(dual('p','Verben, Grammatik und Uhrzeit zeigen ihren Fortschritt im jeweiligen Bereich.','动词、语法与时间的进度在各自练习区查看。','hint'));
-  for(const m of moduleDefinitions.filter(({id})=>['verben','grammatik','uhrzeit'].includes(id)))other.append(makeLink(m.href,...m.label,'course-text-link'));
+  const clockModule=moduleDefinitions.find(({id})=>id==='uhrzeit');
+  other.append(makeLink(clockModule.href,...clockModule.label,'course-text-link'));
   if(clock)other.append(dual('p','Uhrzeit: '+clock.answered+' / 14 Lektionen mit mindestens einer Antwort. '+clock.correct+' / '+clock.attempts+' Antworten richtig.','时间：已作答 '+clock.answered+' / 14 课，'+clock.correct+' / '+clock.attempts+' 次回答正确。','hint'));
   else other.append(dual('p','Uhrzeit-Lernstand gerade nicht verfügbar.','时间学习进度暂不可用。','hint'));
   const examCount=examState?.ok?Object.keys(examState.completed).length:null;
-  view.append(h,summary,review,other);
+  view.append(h,summary,review,...moduleProgress,other);
   if(examCount!==null){
     const exam=node('section',null,'panel');
     exam.append(dashboardHeading('Prüfungstraining','考试练习'),dual('p',
@@ -183,7 +243,7 @@ export function renderCourseModule(page,{id,index,move,state=createCourseModuleV
   const m=moduleDefinitions.find(module=>module.id===id);
   const view=node('section',null,'study-area course-module-view');view.dataset.moduleAccent=id;
   const h=dashboardHeading(...m.label);
-  view.append(makeLink('#start','Freies Üben','自由练习','course-text-link'),h);
+  view.append(coursePracticeBackLink(),h);
   if(id==='zahlen'&&index){
     try{
       const groups=resolveNumberGroups(index);

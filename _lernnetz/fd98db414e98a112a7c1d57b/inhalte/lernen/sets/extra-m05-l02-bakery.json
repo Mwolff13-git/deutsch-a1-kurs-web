@@ -1,0 +1,123 @@
+{
+  "id": "extra-m05-l02-bakery",
+  "title": "Wie viel bestellt die Kundin?",
+  "zh": "顾客实际点了多少？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m05-l02-bakery-1",
+      "type": "choice",
+      "prompt": "Wie viele Brötchen bestellt die Kundin?",
+      "zh": "顾客点了几个小面包？",
+      "options": [
+        {
+          "text": "5",
+          "feedback": {
+            "de": "Fünf Brötchen sind noch im Laden; das ist nicht die Bestellung.",
+            "zh": "五个是店里剩下的小面包数量，并不是顾客要买的数量。"
+          }
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "3",
+          "feedback": {
+            "de": "In der Bestellung nennt die Kundin zwei, nicht drei Brötchen.",
+            "zh": "顾客点的是两个，不是三个小面包。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wie viel bestellt die Kundin?",
+      "titleZh": "顾客实际点了多少？",
+      "sourceId": "m05-l02",
+      "skill": "read",
+      "passage": "Verkäufer: „Wir haben noch fünf Brötchen.“\nKundin: „Für mich zwei Brötchen, bitte.“",
+      "feedback": {
+        "de": "Fünf Brötchen sind noch da. Die Kundin bestellt davon zwei.",
+        "zh": "店里还有五个小面包。顾客只点了其中两个。"
+      }
+    },
+    {
+      "id": "extra-m05-l02-bakery-2",
+      "type": "choice",
+      "prompt": "Wie viele Stücke Kuchen bestellt die Kundin?",
+      "zh": "顾客点了几块蛋糕？",
+      "options": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "2",
+          "feedback": {
+            "de": "Die zwei Stück gehören zu den Brezeln, nicht zum Kuchen.",
+            "zh": "两个指碱水面包，不是蛋糕。"
+          }
+        },
+        {
+          "text": "3",
+          "feedback": {
+            "de": "Ein Stück Kuchen und zwei Brezeln sind drei Teile insgesamt, aber nur eines davon ist Kuchen.",
+            "zh": "一块蛋糕加两个碱水面包共三样，但只有一块是蛋糕。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wie viel bestellt die Kundin?",
+      "titleZh": "顾客实际点了多少？",
+      "sourceId": "m05-l02",
+      "skill": "read",
+      "passage": "Verkäufer: „Was möchten Sie?“\nKundin: „Ein Stück Kuchen und zwei Brezeln, bitte.“",
+      "feedback": {
+        "de": "Die Kundin bestellt ein Stück Kuchen. Die zwei Brezeln zählen nicht zum Kuchen.",
+        "zh": "顾客点了一块蛋糕。两个碱水扭结面包不算蛋糕。"
+      }
+    },
+    {
+      "id": "extra-m05-l02-bakery-3",
+      "type": "choice",
+      "prompt": "Wie viele Brötchen bestellt die Kundin?",
+      "zh": "顾客点了几个小面包？",
+      "options": [
+        {
+          "text": "3",
+          "feedback": {
+            "de": "Drei ist die erfragte Vorratsmenge; sie bestellt am Ende nur zwei.",
+            "zh": "三个是询问的库存数量，顾客最后只买两个。"
+          }
+        },
+        {
+          "text": "1",
+          "feedback": {
+            "de": "Die Kundin sagt am Ende „nur zwei“, nicht eins.",
+            "zh": "顾客最后说“nur zwei”，不是一个。"
+          }
+        },
+        {
+          "text": "2"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wie viel bestellt die Kundin?",
+      "titleZh": "顾客实际点了多少？",
+      "sourceId": "m05-l02",
+      "skill": "read",
+      "passage": "Kundin: „Haben Sie noch drei Brötchen?“\nVerkäufer: „Ja.“\nKundin: „Dann nehme ich nur zwei.“",
+      "feedback": {
+        "de": "Die Kundin fragt zuerst nach dem Vorrat. In ihrer Bestellung nennt sie zwei.",
+        "zh": "顾客先问店里还有多少，最后说只要两个。"
+      }
+    }
+  ]
+}

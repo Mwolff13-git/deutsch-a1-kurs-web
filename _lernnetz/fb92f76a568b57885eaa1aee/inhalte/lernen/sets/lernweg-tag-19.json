@@ -1,0 +1,1600 @@
+{
+  "id": "lernweg-tag-19",
+  "title": "Tag 19 · Gesundheit, Termine und Hilfe",
+  "zh": "身体、简单不适和医生预约",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d19-redaktion-01-a",
+      "type": "card",
+      "prompt": "Mir ist schlecht.",
+      "zh": "我觉得恶心。",
+      "words": [
+        {
+          "text": "Mir",
+          "zh": "对我；给我",
+          "ipa": "miːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/d8d4910233fe0d4056a3f1e2542dabe553af17133e89335c367caa52484882ef.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是（sein 的第三人称单数）；是；在",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "schlecht",
+          "zh": "不好；不舒服（如 mir ist schlecht）",
+          "start": 8
+        }
+      ],
+      "ipa": "miːɐ̯ ʔɪst ʃlɛçt",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-01-b",
+      "type": "card",
+      "prompt": "Ich habe Bauchschmerzen.",
+      "zh": "我肚子疼。",
+      "words": [
+        {
+          "text": "Ich",
+          "zh": "我",
+          "ipa": "ɪç",
+          "audio": {
+            "normal": "medien/lernen/6dc4078af867325458b3b6940ee94dd1782c5b8b84a981166b73e6f3859a5d3d.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "habe",
+          "zh": "有（ich 使用的形式）；有",
+          "ipa": "ˈhaːbə",
+          "audio": {
+            "normal": "medien/lernen/760c3bd584f7a1fbab6f7c7d6e6145eb34677ece9d12e6f7eab35145f56cdd8d.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "Bauchschmerzen",
+          "zh": "肚子痛",
+          "start": 9
+        }
+      ],
+      "ipa": "ʔɪç ˈhaːbə ˈbaʊ̯xˌʃmɛʁt͡sən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-01-quiz",
+      "type": "choice",
+      "prompt": "Was tut weh?",
+      "zh": "哪里疼？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么；这里问哪里不舒服",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "tut",
+          "zh": "与 weh 连用表示疼",
+          "ipa": "tuːt",
+          "start": 4
+        },
+        {
+          "text": "weh",
+          "zh": "疼（tut weh：疼）",
+          "start": 8
+        }
+      ],
+      "options": [
+        {
+          "text": "Der Bauch.",
+          "zh": "肚子。"
+        },
+        {
+          "text": "Der Fuß.",
+          "zh": "脚。",
+          "feedback": {
+            "de": "Im Satz nennt der Patient seinen Bauch; der Fuß wird nicht als Schmerzstelle erwähnt.",
+            "zh": "病人说的是肚子疼，没有提到脚疼。"
+          }
+        },
+        {
+          "text": "Der Arm.",
+          "zh": "手臂。",
+          "feedback": {
+            "de": "Der Arm wird nicht genannt; der Patient sagt „Mein Bauch tut weh“.",
+            "zh": "病人没有提到胳膊，而是说肚子疼。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Ein Patient sagt: „Mir ist schlecht. Mein Bauch tut weh.“",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Mein Bauch tut weh“ sagt direkt, wo der Schmerz ist.",
+        "zh": "「我肚子疼」直接说出了疼痛的位置。"
+      }
+    },
+    {
+      "id": "d19-redaktion-02-a",
+      "type": "card",
+      "prompt": "Ich habe Kopfschmerzen.",
+      "zh": "我头疼。",
+      "words": [
+        {
+          "text": "Ich",
+          "zh": "我",
+          "ipa": "ɪç",
+          "audio": {
+            "normal": "medien/lernen/6dc4078af867325458b3b6940ee94dd1782c5b8b84a981166b73e6f3859a5d3d.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "habe",
+          "zh": "有（ich 使用的形式）；有",
+          "ipa": "ˈhaːbə",
+          "audio": {
+            "normal": "medien/lernen/760c3bd584f7a1fbab6f7c7d6e6145eb34677ece9d12e6f7eab35145f56cdd8d.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "Kopfschmerzen",
+          "zh": "头痛",
+          "start": 9
+        }
+      ],
+      "ipa": "ʔɪç ˈhaːbə ˈkɔpfˌʃmɛʁt͡sən",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-02-b",
+      "type": "card",
+      "prompt": "Mir geht es nicht gut.",
+      "zh": "我感觉不舒服。",
+      "words": [
+        {
+          "text": "Mir",
+          "zh": "对我；给我",
+          "ipa": "miːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/d8d4910233fe0d4056a3f1e2542dabe553af17133e89335c367caa52484882ef.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "geht",
+          "zh": "用于描述某人的感受或身体状况（这里指“我感觉不舒服”）",
+          "ipa": "ɡeːt",
+          "audio": {
+            "normal": "medien/lernen/c1510a3f23499499a3cbb174c51531323e502a06f4e4eb99c758f3cc587a34cc.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "es",
+          "zh": "它；也可作形式主语，具体含义由语境决定",
+          "ipa": "ɛs",
+          "audio": {
+            "normal": "medien/lernen/cf8d56ebb2408d1c5d741944d2eb79e37ebacb63b596fed0eeaf4f7ea3b3151d.wav"
+          },
+          "start": 9
+        },
+        {
+          "text": "nicht",
+          "zh": "不；没有；不",
+          "ipa": "nɪçt",
+          "audio": {
+            "normal": "medien/lernen/b4b57e74962104be0bf903578135fcb1fb44cd95326ccd29f509b78b245edac9.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "gut",
+          "zh": "好；好；合适",
+          "ipa": "ɡuːt",
+          "audio": {
+            "normal": "medien/lernen/05642a71c67ff2f47760b9f47f01d673db690caf31f48b775fa342d3c90bc635.wav"
+          },
+          "start": 18
+        }
+      ],
+      "ipa": "miːɐ̯ ɡeːt ʔɛs nɪçt ɡuːt",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-02-quiz",
+      "type": "choice",
+      "prompt": "Welche Aussage bedeutet hier dasselbe?",
+      "zh": "这里哪项说法的意思相同？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一条（修饰 Aussage）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Aussage",
+          "zh": "说法",
+          "ipa": "ˈaʊ̯sˌzaːɡə",
+          "start": 7
+        },
+        {
+          "text": "bedeutet",
+          "zh": "表示",
+          "ipa": "bəˈdɔʏ̯tət",
+          "start": 15
+        },
+        {
+          "text": "hier",
+          "zh": "这里；在当前语境中",
+          "ipa": "hiːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/f66ad2e2561baea2371e3c16fd77197d5f4cec7cd02e2bd4822a281a1579956a.wav"
+          },
+          "start": 24
+        },
+        {
+          "text": "dasselbe",
+          "zh": "同样的意思",
+          "start": 29
+        }
+      ],
+      "options": [
+        {
+          "text": "Ich habe Zahnschmerzen.",
+          "zh": "我牙疼。",
+          "feedback": {
+            "de": "Zahnschmerzen bedeuten, dass ein Zahn wehtut, nicht der Kopf.",
+            "zh": "牙疼指牙齿疼，而不是头疼。"
+          }
+        },
+        {
+          "text": "Ich habe Halsschmerzen.",
+          "zh": "我嗓子疼。",
+          "feedback": {
+            "de": "Halsschmerzen bedeuten Schmerzen im Hals; Anna spricht vom Kopf.",
+            "zh": "喉咙痛指嗓子疼，而Anna说的是头疼。"
+          }
+        },
+        {
+          "text": "Ich habe Kopfschmerzen.",
+          "zh": "我头疼。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Anna sagt: „Seit heute Morgen tut mein Kopf weh.“",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Wenn der Kopf weh tut, hat man Kopfschmerzen.",
+        "zh": "头疼就是「Kopfschmerzen」。"
+      }
+    },
+    {
+      "id": "d19-redaktion-03-a",
+      "type": "card",
+      "prompt": "Haben Sie heute einen Termin frei?",
+      "zh": "您今天还有空余的预约时间吗？",
+      "words": [
+        {
+          "text": "Haben",
+          "zh": "有",
+          "audio": {
+            "normal": "medien/lernen/635a2d669536603ee3da79504d10efd9fcd7ea27366958ae2f3d854d99d3b211.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Sie",
+          "zh": "她；他们；大写 Sie 表示您；您（正式或礼貌称呼）",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/976b2cdb4bc8c43fb1a73a7597f4d79288a8134ad26ec174bfe296aa4a9713ef.wav"
+          },
+          "start": 6
+        },
+        {
+          "text": "heute",
+          "zh": "今天",
+          "ipa": "ˈhɔʏtə",
+          "audio": {
+            "normal": "medien/lernen/58459a76b6328a4c233b55194977aba342748dd2429fb8867c5350827007df26.wav",
+            "slow": "medien/lernen/5cfcaf3f6d188c4761605a613358908820d0331c3701635470b52d80f9adf8ea.wav"
+          },
+          "start": 10
+        },
+        {
+          "text": "einen",
+          "zh": "一个（阳性宾格）；一（阳性宾格名词前）",
+          "ipa": "ˈaɪ̯nən",
+          "audio": {
+            "normal": "medien/lernen/efda34fe9573f61d7f15b77b396e140b637e5af62af6a88add9e6cfec78a79b4.wav"
+          },
+          "start": 16
+        },
+        {
+          "text": "Termin",
+          "zh": "预约；约定的时间；预约",
+          "ipa": "tɛʁˈmiːn",
+          "audio": {
+            "normal": "medien/lernen/ed2560323636f89db65f29d058fc4bd9a84de5c5acc39dfaa0f189d3ba5aa327.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "frei",
+          "zh": "空着的；可预约的；有空位的，有空档的",
+          "ipa": "fʁaɪ̯",
+          "audio": {
+            "normal": "medien/lernen/24492275eaac796c6c472e543e28de3141989bd8957790fdfb2f02ef28c7e917.wav"
+          },
+          "start": 29
+        }
+      ],
+      "ipa": "ˈhaːbən ziː ˈhɔʏ̯tə ˈʔaɪ̯nən tɛʁˈmiːn fʁaɪ̯",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-03-b",
+      "type": "card",
+      "prompt": "Morgen um neun Uhr passt mir.",
+      "zh": "明天九点我有空。",
+      "words": [
+        {
+          "text": "Morgen",
+          "zh": "明天",
+          "ipa": "ˈmɔʁɡn̩",
+          "audio": {
+            "normal": "medien/lernen/4054bbe7525b245bd9c43fc6e5ab789dc8ea5a788a6b67397df4d831c5d44e94.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "um",
+          "zh": "在……点（表示具体时间）",
+          "ipa": "ʊm",
+          "audio": {
+            "normal": "medien/lernen/a32d86f00552e8a03f1ca7c3ccfd9640f9cbd873d0f3bfeb8657f227fca97413.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "neun",
+          "zh": "九",
+          "ipa": "ˈnɔʏn",
+          "audio": {
+            "normal": "medien/lernen/215e23a1b9922faa2b2dbd13c82af263b73de3d9df4db88695cffc5e46cb93aa.wav",
+            "slow": "medien/lernen/4e9cc54717cc77a564c8d8909f1acca29d855c06af4fd15b45229f75f7984d46.wav"
+          },
+          "start": 10
+        },
+        {
+          "text": "Uhr",
+          "zh": "点（表示时间）；钟；点钟",
+          "ipa": "uːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/eec88514ab32c193b994ec09939979fcaf185ad25f6aafc4a7a8c1cd61d4744a.wav"
+          },
+          "start": 15
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 19
+        },
+        {
+          "text": "mir",
+          "zh": "对我；给我",
+          "ipa": "miːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/d8d4910233fe0d4056a3f1e2542dabe553af17133e89335c367caa52484882ef.wav"
+          },
+          "start": 25
+        }
+      ],
+      "ipa": "ˈmɔʁɡən ʊm nɔʏ̯n ʔuːɐ̯ past miːɐ̯",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-03-quiz",
+      "type": "choice",
+      "prompt": "Welche Zeit bietet die Praxis an?",
+      "zh": "诊所提供的预约时间是什么时候？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪个（修饰 Zeit）",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Zeit",
+          "zh": "时间；这里指可预约的时段",
+          "ipa": "t͡saɪ̯t",
+          "audio": {
+            "normal": "medien/lernen/b9bf77dca6c42ca4a869a6d24fba0e27165f2698525182b824f6272aa6b6a256.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "bietet",
+          "zh": "提供（bietet … an：提供）",
+          "start": 12
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Praxis",
+          "ipa": "diː",
+          "start": 19
+        },
+        {
+          "text": "Praxis",
+          "zh": "诊所",
+          "ipa": "ˈpʁaksɪs",
+          "start": 23
+        },
+        {
+          "text": "an",
+          "zh": "anbieten 的可分部分，与 bietet 连用",
+          "ipa": "an",
+          "audio": {
+            "normal": "medien/lernen/69ddee5427edf9b757d0109391d9fa643c5cae98254609d059fe78d50a4fa70f.wav"
+          },
+          "start": 30
+        }
+      ],
+      "options": [
+        {
+          "text": "Morgen um zehn.",
+          "zh": "明天 10 点。",
+          "feedback": {
+            "de": "Die Praxis bietet neun Uhr an, nicht zehn Uhr.",
+            "zh": "诊所提出的是9点，不是10点。"
+          }
+        },
+        {
+          "text": "Morgen um neun.",
+          "zh": "明天 9 点。"
+        },
+        {
+          "text": "Heute um neun.",
+          "zh": "今天 9 点。",
+          "feedback": {
+            "de": "Heute ist alles voll; die freie Zeit ist erst morgen.",
+            "zh": "今天已经约满，空闲的预约时间在明天。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Am Telefon sagt die Praxis: „Heute ist alles voll. Morgen um neun geht es.“",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Die Praxis bietet morgen und nicht heute einen Termin an.",
+        "zh": "诊所给的预约是明天，不是今天。"
+      }
+    },
+    {
+      "id": "d19-redaktion-04-a",
+      "type": "card",
+      "prompt": "Wie lange schon?",
+      "zh": "多久了？",
+      "words": [
+        {
+          "text": "Wie",
+          "zh": "怎么；如何；什么（问名字）",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/96854c29c1d0bdf005b24dee969d576d19e631e23b454409a53d7c8c165b6906.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "lange",
+          "zh": "长时间；长的",
+          "ipa": "ˈlaŋə",
+          "start": 4
+        },
+        {
+          "text": "schon",
+          "zh": "已经",
+          "audio": {
+            "normal": "medien/lernen/bc74abc1db9d69c302a739488405e4abc8f672e99c4c87f2c6558b237a239741.wav",
+            "slow": "medien/lernen/09ecbf5e36354d520db72e8926268c52a10e6c56bf6d0e27d5d77e9ae94c5be6.wav"
+          },
+          "start": 10
+        }
+      ],
+      "ipa": "viː ˈlaŋə ʃoːn",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-04-b",
+      "type": "card",
+      "prompt": "Seit gestern.",
+      "zh": "从昨天开始。",
+      "words": [
+        {
+          "text": "Seit",
+          "zh": "自从；从……以来",
+          "ipa": "zaɪt",
+          "start": 0
+        },
+        {
+          "text": "gestern",
+          "zh": "昨天",
+          "ipa": "ˈɡɛstɜn",
+          "audio": {
+            "normal": "medien/lernen/715dd49a621793bcd8ba7d406f791bf807776eb08f41efd4a0e227bafc51aba2.wav",
+            "slow": "medien/lernen/754137b09a40c0fb01de2bf4838f6f92704770c1e7e11ca7ba67f0fbbb2283fe.wav"
+          },
+          "start": 5
+        }
+      ],
+      "ipa": "zaɪ̯t ˈɡɛstɐn",
+      "sourceType": "lernweg-karte"
+    },
+    {
+      "id": "d19-redaktion-04-quiz",
+      "type": "choice",
+      "prompt": "Wie lange hat die Person schon Zahnschmerzen?",
+      "zh": "这个人牙疼已经多久了？",
+      "words": [
+        {
+          "text": "Wie",
+          "zh": "多；与 lange 连用问时长",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/2fafdc7aadf6dff6ed4a5a7e172e95772b7e7fbc344128dedb369a731b66dbad.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "lange",
+          "zh": "久（Wie lange：多久）",
+          "ipa": "ˈlaŋə",
+          "start": 4
+        },
+        {
+          "text": "hat",
+          "zh": "有",
+          "ipa": "hat",
+          "start": 10
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Person",
+          "ipa": "diː",
+          "start": 14
+        },
+        {
+          "text": "Person",
+          "zh": "这个人",
+          "ipa": "pɛʁˈzoːn",
+          "start": 18
+        },
+        {
+          "text": "schon",
+          "zh": "已经",
+          "audio": {
+            "normal": "medien/lernen/bc74abc1db9d69c302a739488405e4abc8f672e99c4c87f2c6558b237a239741.wav"
+          },
+          "start": 25
+        },
+        {
+          "text": "Zahnschmerzen",
+          "zh": "牙疼",
+          "start": 31
+        }
+      ],
+      "options": [
+        {
+          "text": "Ab morgen.",
+          "zh": "从明天起。",
+          "feedback": {
+            "de": "„Ab morgen“ gibt einen Beginn in der Zukunft an, nicht die bisherige Dauer.",
+            "zh": "“ab morgen”表示从明天开始，并非已经持续多久。"
+          }
+        },
+        {
+          "text": "Seit zwei Tagen.",
+          "zh": "已经两天了。"
+        },
+        {
+          "text": "Noch zwei Tage.",
+          "zh": "还有两天。",
+          "feedback": {
+            "de": "„Noch zwei Tage“ bezeichnet eine weitere Dauer; „seit“ fragt nach der schon vergangenen Zeit.",
+            "zh": "“noch zwei Tage”指还要两天，而“seit”指已经持续的时间。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Die Ärztin fragt: „Seit wann tut der Zahn weh?“ — „Seit zwei Tagen.“",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Seit“ bezeichnet hier die Zeit, die schon vergangen ist.",
+        "zh": "这里的「seit」表示从过去某个时候开始，一直持续到现在。"
+      }
+    },
+    {
+      "id": "d19-m07-l04-listen-frage",
+      "type": "card",
+      "prompt": "Welche Antwort passt?",
+      "zh": "哪个回答合适？",
+      "words": [
+        {
+          "text": "Welche",
+          "zh": "哪一个；哪些",
+          "ipa": "ˈvɛlçə",
+          "start": 0
+        },
+        {
+          "text": "Antwort",
+          "zh": "答案；回答",
+          "ipa": "ˈantvɔɾt",
+          "start": 7
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 15
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/274717d64ad65221a62bfb867ea86ed8350d121a624b1640101414bd4b0ecb52.wav",
+        "slow": "medien/lernen/b6ad0bdc86f581c60c5aebbbf656ff40f49b071ff22992d8889ad6811d2c8e0b.wav"
+      },
+      "ipa": "ˈvɛlçə ˈantvɔɾt ˈpast",
+      "sourceType": "lernweg-karte",
+      "help": "Wähle die passende Aussage.",
+      "helpZh": "选出合适的说法。"
+    },
+    {
+      "id": "d19-m07-l04-listen-wort1",
+      "type": "card",
+      "prompt": "das Wasser",
+      "zh": "水",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Wasser",
+          "zh": "水",
+          "ipa": "ˈvasɐ",
+          "audio": {
+            "normal": "medien/lernen/edadace1b004a92c874e65bf53b134c656ff18d13a9436f38f2f8612e3127c8b.wav"
+          },
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a0a156233a9af85e9080a9ef63577a044352a4c528b9d757545d1d9f3011c486.wav",
+        "slow": "medien/lernen/bf37ac59ddf79caa8e296a48fd6429267da812bcbce938c40d7051fecf889927.wav"
+      },
+      "ipa": "das ˈvasɜ",
+      "sourceType": "lernweg-karte",
+      "help": "In der Küche gibt es kein warmes Wasser.",
+      "helpZh": "厨房里没有热水。"
+    },
+    {
+      "id": "d19-m07-l04-listen-quiz",
+      "type": "listen",
+      "prompt": "Welches Problem meldet Wei Lin?",
+      "zh": "Wei Lin 报告了什么问题？",
+      "words": [
+        {
+          "text": "Welches",
+          "zh": "哪个（修饰 Problem，中性宾格）",
+          "ipa": "ˈvɛlçəs",
+          "start": 0
+        },
+        {
+          "text": "Problem",
+          "zh": "问题；故障",
+          "start": 8
+        },
+        {
+          "text": "meldet",
+          "zh": "报告；反映",
+          "start": 16
+        },
+        {
+          "text": "Wei",
+          "zh": "人名 Wei Lin 的第一部分",
+          "start": 23
+        },
+        {
+          "text": "Lin",
+          "zh": "人名 Wei Lin 的第二部分",
+          "start": 27
+        }
+      ],
+      "options": [
+        {
+          "text": "In der Küche gibt es kein warmes Wasser.",
+          "zh": "厨房没有热水。",
+          "feedback": {
+            "de": "Vergleiche die Aussage zum Bad mit der Aussage zur Küche.",
+            "zh": "比较关于浴室和厨房的两句话。"
+          }
+        },
+        {
+          "text": "Das Fenster im Bad geht nicht auf.",
+          "zh": "浴室的窗户打不开。",
+          "feedback": {
+            "de": "Wird im Gespräch ein Fenster erwähnt oder geht es um etwas anderes?",
+            "zh": "对话提到了窗户吗？还是在说另一个问题？"
+          }
+        },
+        {
+          "text": "Im Bad gibt es kein warmes Wasser.",
+          "zh": "浴室没有热水。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/eadcc08e08132f7e9fb33e84605a52956f5ad6c56b56c285c3d38f27eff8ab8b.wav",
+        "slow": "medien/lernen/a0b14f17e26e63506b49a525a9d57b0dfdee2c28f721a251cccbe645fbcebcbe.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "Das warme Wasser fehlt im Bad. In der Küche ist das Wasser warm.",
+        "zh": "卫生间没有热水，厨房里有热水。"
+      },
+      "transcript": "Hausservice Lorenz, guten Tag. Guten Tag, hier ist Wei Lin. Ich habe seit gestern kein warmes Wasser. In welchem Raum? Im Bad. In der Küche ist das Wasser warm. Ich kann morgen um 10 Uhr kommen. Sind Sie dann zu Hause? Ja, das passt. Danke!"
+    },
+    {
+      "id": "d19-m07-l04-read-wort1",
+      "type": "card",
+      "prompt": "die Heizung",
+      "zh": "暖气",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Heizung",
+          "zh": "暖气",
+          "ipa": "ˈhaɪtsʊŋ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/3a0ce50bd0973713a10e33e7384618a8e345dae765ee80c0d8305285318c6b54.wav",
+        "slow": "medien/lernen/d992efe184aa3ff3877ed7c72b038fdb9be5fcf1882b7cea2bffe1331ba0cd57.wav"
+      },
+      "ipa": "diː ˈhaɪtsʊŋ",
+      "sourceType": "lernweg-karte",
+      "help": "Die Heizung im Bad bleibt kalt.",
+      "helpZh": "浴室里的暖气一直是冷的。"
+    },
+    {
+      "id": "d19-m07-l04-read-wort2",
+      "type": "card",
+      "prompt": "der Hausmeister",
+      "zh": "楼宇维修管理员",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Hausmeister",
+          "zh": "楼宇维修管理员",
+          "ipa": "ˈhaʊsmˌaɪstɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/1f6a66e3b777671ffda2f8338c751ffa414b7c4cacfed4862d694d36d2f5f806.wav",
+        "slow": "medien/lernen/b1a5a094c83fa382aaff7e474ea227bf1ecfbe88759be7e50600f3b38cf9cb0a.wav"
+      },
+      "ipa": "dɛɾ ˈhaʊsmˌaɪstɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Der Hausmeister kommt am Mittwoch.",
+      "helpZh": "楼宇管理员星期三来。"
+    },
+    {
+      "id": "d19-m07-l04-read-quiz",
+      "type": "choice",
+      "prompt": "Sie haben am Mittwoch keine Zeit. Bis wann sollen Sie Herrn Weber anrufen?",
+      "zh": "您星期三没有时间。最迟什么时候应该给 Weber 先生打电话？",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "haben",
+          "zh": "有",
+          "audio": {
+            "normal": "medien/lernen/635a2d669536603ee3da79504d10efd9fcd7ea27366958ae2f3d854d99d3b211.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "am",
+          "zh": "在（am Mittwoch：在星期三）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 10
+        },
+        {
+          "text": "Mittwoch",
+          "zh": "星期三",
+          "ipa": "ˈmɪtvɔx",
+          "start": 13
+        },
+        {
+          "text": "keine",
+          "zh": "没有",
+          "ipa": "ˈkaɪ̯nə",
+          "audio": {
+            "normal": "medien/lernen/e75b0b1d4b50101fc18c3fcacf0e950df1bd803b40ea9f96616e1cab5bd636e7.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "Zeit",
+          "zh": "时间；这里指空闲时间",
+          "ipa": "t͡saɪ̯t",
+          "audio": {
+            "normal": "medien/lernen/b9bf77dca6c42ca4a869a6d24fba0e27165f2698525182b824f6272aa6b6a256.wav"
+          },
+          "start": 28
+        },
+        {
+          "text": "Bis",
+          "zh": "到……为止",
+          "ipa": "bɪs",
+          "audio": {
+            "normal": "medien/lernen/e2d794b21597c3f2a076b9258c579ee2ef9c4ea64f2c255c6dc3033c60898d05.wav",
+            "slow": "medien/lernen/cbcf0faf1bb5e6ae07d7fbe30e7409ab3826c857d4f9128b7d3adb2f81458a42.wav"
+          },
+          "start": 34
+        },
+        {
+          "text": "wann",
+          "zh": "什么时候（Bis wann：最迟什么时候）",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 38
+        },
+        {
+          "text": "sollen",
+          "zh": "应该",
+          "ipa": "ˈzɔlən",
+          "start": 43
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 50
+        },
+        {
+          "text": "Herrn",
+          "zh": "先生（Herr 的宾格形式，置于姓氏前）",
+          "start": 54
+        },
+        {
+          "text": "Weber",
+          "zh": "姓氏：Weber",
+          "start": 60
+        },
+        {
+          "text": "anrufen",
+          "zh": "打电话给",
+          "ipa": "ˈanˌʁuːfən",
+          "audio": {
+            "normal": "medien/lernen/931b4b2e9a38f68bd93574a603b347a2ea64ebcc7a41322b3342e54556316fcd.wav"
+          },
+          "start": 66
+        }
+      ],
+      "options": [
+        {
+          "text": "Bis Mittwoch um 16 Uhr.",
+          "zh": "最迟星期三 16 点。",
+          "feedback": {
+            "de": "Mittwoch zwischen 15 und 16 Uhr ist der Besuchstermin, nicht die Frist zum Anrufen.",
+            "zh": "周三15点至16点是上门时间，并非打电话的截止时间。"
+          }
+        },
+        {
+          "text": "Bis Dienstagabend.",
+          "zh": "最迟星期二晚上。"
+        },
+        {
+          "text": "Bis Donnerstagmorgen.",
+          "zh": "最迟星期四早上。",
+          "feedback": {
+            "de": "Donnerstagmorgen wäre nach dem Besuch; der Hausmeister möchte vorher informiert werden.",
+            "zh": "周四早上已经过了上门时间，管理员要求提前通知。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Nachricht vom Hausmeister\nGuten Tag, ich komme am Mittwoch zwischen 15 und 16 Uhr wegen der Heizung. Bitte bleiben Sie zu Hause. Falls Sie keine Zeit haben, rufen Sie mich bis Dienstagabend an. Paul Weber",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Wenn es am Mittwoch nicht geht, sollst du bis Dienstagabend anrufen.",
+        "zh": "如果星期三不方便，要在星期二晚上之前打电话。"
+      }
+    },
+    {
+      "id": "d19-m07-l04-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d19-m07-l04-review-wort1",
+      "type": "card",
+      "prompt": "funktioniert nicht",
+      "zh": "不能正常使用",
+      "words": [
+        {
+          "text": "funktioniert",
+          "zh": "起作用；能用",
+          "ipa": "ˌfʊŋktsɪˌoːnˈiːɾt",
+          "start": 0
+        },
+        {
+          "text": "nicht",
+          "zh": "不；没有；不",
+          "ipa": "nɪçt",
+          "audio": {
+            "normal": "medien/lernen/b4b57e74962104be0bf903578135fcb1fb44cd95326ccd29f509b78b245edac9.wav"
+          },
+          "start": 13
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/ccbc54d08524d57ee76d67253f727a4198969ae7b171c72378fbcd6b1233f6e0.wav",
+        "slow": "medien/lernen/89f03d94490b4a97bb0e2fdd5cd04df976d114bd8b9559fd8ce4fa18827855b5.wav"
+      },
+      "ipa": "ˌfʊŋktsɪˌoːnˈiːɾt ˈnɪçt",
+      "sourceType": "lernweg-karte",
+      "help": "Das Licht im Flur funktioniert nicht.",
+      "helpZh": "走廊里的灯不亮。"
+    },
+    {
+      "id": "d19-m07-l04-review-quiz",
+      "type": "choice",
+      "prompt": "Wann kann der Hausmeister die Person zu Hause erreichen?",
+      "zh": "这人什么时候在家，房屋管理员可以联系上对方？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "kann",
+          "zh": "能够",
+          "ipa": "kan",
+          "audio": {
+            "normal": "medien/lernen/988cb736417ac5e897fa9b31c063b158426e5a614efd5ee83cef3da9cb771a2d.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Hausmeister",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 10
+        },
+        {
+          "text": "Hausmeister",
+          "zh": "楼房管理员",
+          "ipa": "ˈhaʊ̯sˌmaɪ̯stɐ",
+          "start": 14
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Person",
+          "ipa": "diː",
+          "start": 26
+        },
+        {
+          "text": "Person",
+          "zh": "这个人",
+          "ipa": "pɛʁˈzoːn",
+          "start": 30
+        },
+        {
+          "text": "zu",
+          "zh": "与 Hause 连用，表示在家",
+          "ipa": "t͡suː",
+          "start": 37
+        },
+        {
+          "text": "Hause",
+          "zh": "与 zu 连用，表示在家",
+          "ipa": "ˈhaʊ̯zə",
+          "start": 40
+        },
+        {
+          "text": "erreichen",
+          "zh": "联系到；找到",
+          "ipa": "ɛʁˈʁaɪ̯çən",
+          "audio": {
+            "normal": "medien/lernen/6cf169efe7fd62e053ad649f3866564f2729777850a94e77ea8f0b9870b76ede.wav"
+          },
+          "start": 46
+        }
+      ],
+      "options": [
+        {
+          "text": "Um 12 Uhr.",
+          "zh": "12 点。",
+          "feedback": {
+            "de": "Bis zwölf ist die Person noch bei der Arbeit; erst ab 13 Uhr ist sie zu Hause.",
+            "zh": "此人一直工作到12点，从13点起才在家。"
+          }
+        },
+        {
+          "text": "Ab 13 Uhr.",
+          "zh": "从 13 点起。"
+        },
+        {
+          "text": "Um 10 Uhr.",
+          "zh": "10 点。",
+          "feedback": {
+            "de": "Um zehn Uhr liegt die Zeit noch vor 12 Uhr; dann ist die Person laut Nachricht bei der Arbeit.",
+            "zh": "10点还在12点之前，根据消息此人这时还在工作。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Ich bin morgen bis 12 Uhr bei der Arbeit. Ab 13 Uhr bin ich zu Hause.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "„Ab 13 Uhr“ heißt, dass die Person von 13 Uhr an zu Hause ist.",
+        "zh": "「Ab 13 Uhr」表示这个人从十三点起在家。"
+      }
+    },
+    {
+      "id": "d19-m10-l04-listen-frage",
+      "type": "card",
+      "prompt": "Wie?",
+      "zh": "怎样？",
+      "words": [
+        {
+          "text": "Wie",
+          "zh": "怎么；如何；什么（问名字）",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/96854c29c1d0bdf005b24dee969d576d19e631e23b454409a53d7c8c165b6906.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/403a01ba187d7988cb0619c278090fa4adde2c34a0e8bfbf1f176710632013d3.wav",
+        "slow": "medien/lernen/d2934db8993821d718df98fe214f57e2af843918a370b901899800f86db480d1.wav"
+      },
+      "ipa": "viː",
+      "sourceType": "lernweg-karte",
+      "help": "Suche, auf welche Weise etwas passiert oder wie es beschrieben wird.",
+      "helpZh": "找出事情是怎么发生的，或它是怎么被描述的。"
+    },
+    {
+      "id": "d19-m10-l04-listen-wort1",
+      "type": "card",
+      "prompt": "kaputt",
+      "zh": "坏了的",
+      "words": [
+        {
+          "text": "kaputt",
+          "zh": "坏了的",
+          "ipa": "kaˈpʊt",
+          "audio": {
+            "normal": "medien/lernen/7de1002bb499c5f6547322cfd4707e67d83ba88967bc755338f9b85dc12614b6.wav",
+            "slow": "medien/lernen/08079b0a62d52a5966ca047aa91a8498eb99d0bfbc468a2fde975c5c34618085.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7de1002bb499c5f6547322cfd4707e67d83ba88967bc755338f9b85dc12614b6.wav",
+        "slow": "medien/lernen/08079b0a62d52a5966ca047aa91a8498eb99d0bfbc468a2fde975c5c34618085.wav"
+      },
+      "ipa": "kaˈpʊt",
+      "sourceType": "lernweg-karte",
+      "help": "Das Licht ist kaputt.",
+      "helpZh": "灯坏了。"
+    },
+    {
+      "id": "d19-m10-l04-listen-quiz",
+      "type": "listen",
+      "prompt": "Wie meldet sich die Technikerin vor dem Haus?",
+      "zh": "女技术人员到房屋门前时会怎样联系您？",
+      "words": [
+        {
+          "text": "Wie",
+          "zh": "怎样；用什么方式",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/2fafdc7aadf6dff6ed4a5a7e172e95772b7e7fbc344128dedb369a731b66dbad.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "meldet",
+          "zh": "联系；报到（meldet sich：联系对方或告知自己到了）",
+          "start": 4
+        },
+        {
+          "text": "sich",
+          "zh": "与 meldet 连用，不单独翻译",
+          "ipa": "zɪç",
+          "audio": {
+            "normal": "medien/lernen/88187c51550236df562a98516d38ee541ab6a42a4b0f215d87d27ab764f3055c.wav"
+          },
+          "start": 11
+        },
+        {
+          "text": "die",
+          "zh": "定冠词，修饰 Technikerin",
+          "ipa": "diː",
+          "start": 16
+        },
+        {
+          "text": "Technikerin",
+          "zh": "女技术人员；女维修人员",
+          "start": 20
+        },
+        {
+          "text": "vor",
+          "zh": "在……前面",
+          "ipa": "foːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/35fd58a04397040bdd97ca98f9fe41e8e127c89104dd36284b649eaecd163c81.wav"
+          },
+          "start": 32
+        },
+        {
+          "text": "dem",
+          "zh": "定冠词，修饰 Haus，第三格",
+          "ipa": "deːm",
+          "start": 36
+        },
+        {
+          "text": "Haus",
+          "zh": "房子；这里指楼房",
+          "ipa": "haʊ̯s",
+          "start": 40
+        }
+      ],
+      "options": [
+        {
+          "text": "Sie schreibt einen Brief.",
+          "zh": "她写一封信。",
+          "feedback": {
+            "de": "Im Gespräch wird kein Brief angekündigt; die Technikerin ruft an.",
+            "zh": "对话并未说会写信，而是说技术人员会打电话。"
+          }
+        },
+        {
+          "text": "Sie klingelt.",
+          "zh": "她按门铃。",
+          "feedback": {
+            "de": "Die Klingel ist kaputt; deshalb kann sich die Technikerin nicht durch Klingeln melden.",
+            "zh": "门铃坏了，所以技术人员不能靠按门铃来通知。"
+          }
+        },
+        {
+          "text": "Sie ruft an.",
+          "zh": "她打电话。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/1385b7899efd6ab3fef3cbcbb03440bfb4ced9fec74dc3382a5a8efb27b81602.wav",
+        "slow": "medien/lernen/509559ba903cbc10ac96937fcac7fd57459d7598c7f10747e494adfd4c3b6cd7.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意方式或描述。",
+      "feedback": {
+        "de": "Die Klingel ist kaputt. Die Technikerin meldet sich deshalb telefonisch.",
+        "zh": "门铃坏了，所以女维修员会打电话联系。"
+      },
+      "transcript": "Hier ist der Kundendienst. Unsere Technikerin kommt morgen zwischen neun und elf. Ihre Klingel ist kaputt. Deshalb ruft sie Sie an, wenn sie vor dem Haus ist."
+    },
+    {
+      "id": "d19-m10-l04-read-wort1",
+      "type": "card",
+      "prompt": "die Reparatur",
+      "zh": "修理",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Reparatur",
+          "zh": "修理",
+          "ipa": "ʁepaʁaˈtuːɐ̯",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/8a6e69a407f4bf65d78c1b3fb9ddb06c1bbde633810ec14080e36f60b2f5aa87.wav",
+        "slow": "medien/lernen/15f438c5fe224a2e30d80e20a5d49c9c18ac5d5a4f24e3423aaba2add7605545.wav"
+      },
+      "ipa": "diː ʁepaʁaˈtuːɐ̯",
+      "sourceType": "lernweg-karte",
+      "help": "Die Reparatur dauert einen Tag.",
+      "helpZh": "维修需要一天。"
+    },
+    {
+      "id": "d19-m10-l04-read-wort2",
+      "type": "card",
+      "prompt": "die Waschmaschine",
+      "zh": "洗衣机",
+      "words": [
+        {
+          "text": "die",
+          "zh": "定冠词（阴性或复数）",
+          "ipa": "diː",
+          "start": 0
+        },
+        {
+          "text": "Waschmaschine",
+          "zh": "洗衣机",
+          "ipa": "ˈvaʃmaˌʃiːnə",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/e1eeeffebaf7c2a582568405c1d67b7ff492bd9a912767dfbc37391db0f13c5d.wav",
+        "slow": "medien/lernen/f17b212b6aee463fe554d5920290c54a602b5f91e15a7fe3fc350cc90f000ac0.wav"
+      },
+      "ipa": "diː ˈvaʃmaˌʃiːnə",
+      "sourceType": "lernweg-karte",
+      "help": "Die Waschmaschine ist laut.",
+      "helpZh": "洗衣机声音很大。"
+    },
+    {
+      "id": "d19-m10-l04-read-quiz",
+      "type": "choice",
+      "prompt": "Ihre Waschmaschine ist kaputt. Wie bekommen Sie einen Besuchstermin?",
+      "zh": "您的洗衣机坏了。怎样预约上门维修？",
+      "words": [
+        {
+          "text": "Ihre",
+          "zh": "您的",
+          "ipa": "ˈiːʁə",
+          "start": 0
+        },
+        {
+          "text": "Waschmaschine",
+          "zh": "洗衣机",
+          "start": 5
+        },
+        {
+          "text": "ist",
+          "zh": "是；与 kaputt 连用表示坏了",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 19
+        },
+        {
+          "text": "kaputt",
+          "zh": "坏了；发生故障",
+          "ipa": "kaˈpʊt",
+          "audio": {
+            "normal": "medien/lernen/7de1002bb499c5f6547322cfd4707e67d83ba88967bc755338f9b85dc12614b6.wav",
+            "slow": "medien/lernen/08079b0a62d52a5966ca047aa91a8498eb99d0bfbc468a2fde975c5c34618085.wav"
+          },
+          "start": 23
+        },
+        {
+          "text": "Wie",
+          "zh": "怎样",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/2fafdc7aadf6dff6ed4a5a7e172e95772b7e7fbc344128dedb369a731b66dbad.wav"
+          },
+          "start": 31
+        },
+        {
+          "text": "bekommen",
+          "zh": "得到；约到",
+          "ipa": "bəˈkɔmən",
+          "start": 35
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 44
+        },
+        {
+          "text": "einen",
+          "zh": "阳性宾格不定冠词，修饰 Besuchstermin",
+          "ipa": "ˈaɪ̯nən",
+          "audio": {
+            "normal": "medien/lernen/efda34fe9573f61d7f15b77b396e140b637e5af62af6a88add9e6cfec78a79b4.wav"
+          },
+          "start": 48
+        },
+        {
+          "text": "Besuchstermin",
+          "zh": "上门服务的预约",
+          "start": 54
+        }
+      ],
+      "options": [
+        {
+          "text": "Mit einem Brief.",
+          "zh": "写信。",
+          "feedback": {
+            "de": "Termine werden laut Hinweis nur am Telefon vereinbart, nicht per Brief.",
+            "zh": "通知规定只能通过电话预约，不能写信预约。"
+          }
+        },
+        {
+          "text": "Im Supermarkt.",
+          "zh": "去超市。",
+          "feedback": {
+            "de": "Der Supermarkt ist in der Anzeige kein Ort für eine Terminvereinbarung.",
+            "zh": "广告没有说可以到超市预约。"
+          }
+        },
+        {
+          "text": "Mit einem Anruf.",
+          "zh": "打电话。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Reparatur Keller • Kleine Geräte bitte zu uns in den Laden bringen. Bei großen Geräten kommen wir zu Ihnen nach Hause. Termine nur am Telefon.",
+      "helpZh": "选出符合原话的陈述。",
+      "feedback": {
+        "de": "„Termine nur am Telefon“ heißt, dass du für einen Besuchstermin anrufen musst.",
+        "zh": "「只能电话预约」表示要约上门时间，必须打电话。"
+      }
+    },
+    {
+      "id": "d19-m10-l04-review-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d19-m10-l04-review-wort1",
+      "type": "card",
+      "prompt": "das Gerät",
+      "zh": "设备；电器",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Gerät",
+          "zh": "设备；电器",
+          "ipa": "ɡərˈɛːt",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/f399d60456cd5f2fa9a6e187d39fb4ea7a2b820cb23f83bd0f5fe7d93cd9d974.wav",
+        "slow": "medien/lernen/f5c6563f1e028a2628298792f8e0d6fbd5a23aeb212b607c5d9cf2c8a6d50b72.wav"
+      },
+      "ipa": "das ɡərˈɛːt",
+      "sourceType": "lernweg-karte",
+      "help": "Wie alt ist das Gerät?",
+      "helpZh": "这台设备用了多久？"
+    },
+    {
+      "id": "d19-m10-l04-review-quiz",
+      "type": "choice",
+      "prompt": "Was bedeutet das?",
+      "zh": "这是什么意思？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "bedeutet",
+          "zh": "意思是；表示",
+          "ipa": "bəˈdɔʏ̯tət",
+          "start": 4
+        },
+        {
+          "text": "das",
+          "zh": "这；指题目里的内容",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 13
+        }
+      ],
+      "options": [
+        {
+          "text": "Der Termin fällt aus.",
+          "zh": "预约取消了。",
+          "feedback": {
+            "de": "Es geht um das Ergebnis der Reparatur, nicht um die Absage eines Termins.",
+            "zh": "这句话说的是维修结果，不是取消预约。"
+          }
+        },
+        {
+          "text": "Das Gerät ist weg.",
+          "zh": "设备不见了。",
+          "feedback": {
+            "de": "„Funktioniert wieder“ bedeutet, dass das Gerät benutzt werden kann, nicht dass es verschwunden ist.",
+            "zh": "“funktioniert wieder”表示设备又能用了，并不是设备不见了。"
+          }
+        },
+        {
+          "text": "Man kann es wieder benutzen.",
+          "zh": "设备又能用了。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Nach der Reparatur funktioniert das Gerät wieder.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Wenn das Gerät wieder funktioniert, kannst du es wieder benutzen.",
+        "zh": "如果设备恢复正常了，你就可以再次使用它。"
+      }
+    },
+    {
+      "id": "d19-web-write",
+      "type": "self",
+      "prompt": "Schreibe in einer kurzen Nachricht, welche Beschwerde du hast und wann du Zeit hast.",
+      "zh": "用简短短信说明哪里不舒服，以及什么时候有空。",
+      "solution": "Ich habe Kopfschmerzen. Morgen um neun Uhr habe ich Zeit.",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

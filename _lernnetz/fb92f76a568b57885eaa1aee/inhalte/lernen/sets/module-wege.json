@@ -1,0 +1,220 @@
+{
+  "id": "module-wege",
+  "title": "Orte und Wege",
+  "zh": "地点与问路",
+  "area": "ueben",
+  "track": "modul",
+  "entries": [
+    {
+      "id": "wege-word-1",
+      "type": "card",
+      "prompt": "geradeaus",
+      "zh": "直走",
+      "words": [
+        {
+          "text": "geradeaus",
+          "zh": "直走",
+          "ipa": "ɡəˈʁaːdəʔaʊ̯s"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Gehen Sie geradeaus."
+    },
+    {
+      "id": "wege-word-2",
+      "type": "card",
+      "prompt": "links",
+      "zh": "向左；在左边",
+      "words": [
+        {
+          "text": "links",
+          "zh": "向左；在左边",
+          "ipa": "lɪŋks"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Biegen Sie links ab.",
+      "audio": {
+        "normal": "medien/lernen/114adb936d03ce6a4165465ce39e6c284bf583c9f717399b5b8ea8c147def2f0.wav",
+        "slow": "medien/lernen/24d111e973e005bd9a168d6fe332f8be0f09e1f18755a806b3121c24fe346ddf.wav"
+      }
+    },
+    {
+      "id": "wege-word-3",
+      "type": "card",
+      "prompt": "rechts",
+      "zh": "向右；在右边",
+      "words": [
+        {
+          "text": "rechts",
+          "zh": "向右；在右边",
+          "ipa": "ʁɛçts"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "Die Post ist rechts.",
+      "audio": {
+        "normal": "medien/lernen/6e4b4b04135c3cd0a71528496f70757854bde48154f788be482745e566194533.wav",
+        "slow": "medien/lernen/d0b77a2e2ca0dd96ce6862425d7274e6c95c7eb6abf7c6c2330aa696896dbf8a.wav"
+      }
+    },
+    {
+      "id": "wege-word-4",
+      "type": "card",
+      "prompt": "die Ampel",
+      "zh": "红绿灯",
+      "words": [
+        {
+          "text": "die Ampel",
+          "zh": "红绿灯",
+          "ipa": "ˈampəl",
+          "ipaScope": "noun"
+        }
+      ],
+      "sourceType": "module-vocabulary",
+      "passage": "An der Ampel gehen Sie links."
+    },
+    {
+      "id": "wege-frame",
+      "type": "choice",
+      "prompt": "Du erklärst den Weg. An der Ampel soll die Person nach links gehen.",
+      "zh": "你在指路。请告诉对方在红绿灯处左转。",
+      "options": [
+        {
+          "text": "rechts",
+          "feedback": {
+            "de": "„Rechts“ bezeichnet die andere Richtung als in der Aufgabe.",
+            "zh": "「rechts」表示向右，和题目要求的方向相反。"
+          }
+        },
+        {
+          "text": "links"
+        },
+        {
+          "text": "geradeaus",
+          "feedback": {
+            "de": "„Geradeaus“ heißt: weitergehen, ohne abzubiegen. Hier soll die Person abbiegen.",
+            "zh": "「geradeaus」表示直走、不转弯。这里要求转弯。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "module-frame",
+      "sourceId": "wege-frame",
+      "skill": "write",
+      "passage": "Biegen Sie an der Ampel ___ ab.",
+      "feedback": {
+        "de": "„Links abbiegen“ heißt, nach links zu gehen. Geradeaus bedeutet, nicht abzubiegen.",
+        "zh": "「links abbiegen」是左转；「geradeaus」是直走，不转弯。"
+      }
+    },
+    {
+      "id": "wege-read",
+      "type": "choice",
+      "prompt": "Was ist neben der Bäckerei?",
+      "zh": "面包店旁边是什么？",
+      "options": [
+        {
+          "text": "Der Park.",
+          "zh": "公园。",
+          "feedback": {
+            "de": "Der Park ist der Ausgangspunkt der Wegbeschreibung. Gefragt ist, was direkt neben der Bäckerei ist.",
+            "zh": "公园是指路的起点；问题问的是面包店旁边是什么。"
+          }
+        },
+        {
+          "text": "Die Ampel.",
+          "zh": "红绿灯。",
+          "feedback": {
+            "de": "An der Ampel sollst du rechts gehen. Neben der Bäckerei befindet sich laut Text die Bibliothek.",
+            "zh": "指路说在红绿灯处右转；面包店旁边是图书馆。"
+          }
+        },
+        {
+          "text": "Die Bibliothek.",
+          "zh": "图书馆。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "module-read",
+      "sourceId": "wege-read",
+      "skill": "read",
+      "passage": "Vom Park: Gehen Sie geradeaus bis zur Ampel. Dort rechts. Neben der Bäckerei ist die Bibliothek.",
+      "feedback": {
+        "de": "„Neben der Bäckerei ist die Bibliothek.“",
+        "zh": "图书馆在面包店旁边。"
+      }
+    },
+    {
+      "id": "wege-write",
+      "type": "self",
+      "prompt": "Schreib einer Freundin: An der Kreuzung rechts abbiegen. Die Apotheke ist links.",
+      "zh": "写消息告诉朋友：在路口右转，药店在左边。",
+      "solution": "Bieg an der Kreuzung rechts ab. Die Apotheke ist links.",
+      "sourceType": "module-write",
+      "examples": [
+        "Bieg an der Kreuzung rechts ab. Die Apotheke ist links.",
+        "An der Kreuzung gehst du rechts. Die Apotheke ist auf der linken Seite."
+      ],
+      "criteriaZh": [
+        "在路口右转",
+        "药店在左边"
+      ],
+      "sourceId": "wege-write",
+      "skill": "write",
+      "criteria": [
+        "An der Kreuzung rechts",
+        "Apotheke links"
+      ]
+    },
+    {
+      "id": "wege-hear",
+      "type": "listen",
+      "prompt": "Wo gehen Sie links?",
+      "zh": "在哪里向左走？",
+      "options": [
+        {
+          "text": "An der Ampel.",
+          "zh": "在红绿灯处。"
+        },
+        {
+          "text": "Bei der Post.",
+          "zh": "在邮局旁。",
+          "feedback": {
+            "de": "Die Post liegt erst nach der Abzweigung rechts. Links gehst du an der Ampel.",
+            "zh": "邮局在转弯之后的右边；左转的地点是红绿灯处。"
+          }
+        },
+        {
+          "text": "Am Bahnhof.",
+          "zh": "在火车站。",
+          "feedback": {
+            "de": "Der Bahnhof wird nicht genannt. Der Hörtext nennt die Ampel als Stelle zum Linksgehen.",
+            "zh": "录音没有提到火车站；说的是在红绿灯处向左走。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/9cd1ab3a970a4bed2ab36cd095b1a0a182101abf802ad53e6017c455f470d74f.wav",
+        "slow": "medien/lernen/2bb5d1abccecdecb75222c2d3e2705af7b76a650e4b55718763bde1a2ed2028d.wav"
+      },
+      "sourceType": "module-hear",
+      "sourceId": "a1-alltag-w02",
+      "skill": "hear",
+      "feedback": {
+        "de": "„An der Ampel gehen Sie links.“ Die Post ist danach rechts.",
+        "zh": "在红绿灯处向左走，然后邮局在右边。"
+      },
+      "transcript": [
+        "Gehen Sie zuerst geradeaus. An der Ampel gehen Sie links. Die Post ist dann auf der rechten Seite."
+      ]
+    }
+  ]
+}

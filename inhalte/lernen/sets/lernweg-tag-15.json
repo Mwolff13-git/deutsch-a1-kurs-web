@@ -61,7 +61,7 @@
       "id": "d15-m07-l01-listen-quiz",
       "type": "listen",
       "prompt": "Wann ist die Besichtigung?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "什么时候看房？",
       "words": [
         {
           "text": "Wann",
@@ -108,11 +108,11 @@
           }
         },
         {
-          "text": "Am ersten Juni um 17 Uhr.",
-          "zh": "6 月 1 日 17 点。",
+          "text": "Am ersten Juni um 16 Uhr.",
+          "zh": "6 月 1 日 16 点。",
           "feedback": {
-            "de": "Einzug und Besichtigung sind zwei unterschiedliche Termine.",
-            "zh": "入住和看房是两个不同的日期。"
+            "de": "Für die Besichtigung vereinbaren beide 17 Uhr, nicht 16 Uhr. Der 1. Juni wird als frühester Einzugstermin genannt.",
+            "zh": "双方约好十七点看房，不是十六点。六月一日是最早可以入住的日期。"
           }
         }
       ],
@@ -313,7 +313,7 @@
       "id": "d15-m07-l01-review-quiz",
       "type": "choice",
       "prompt": "Ab wann können Sie einziehen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您最早何时可以入住？",
       "words": [
         {
           "text": "Ab",
@@ -446,7 +446,7 @@
       "id": "d15-m07-l02-listen-quiz",
       "type": "listen",
       "prompt": "Wo steht die Lampe?",
-      "zh": "注意地点。",
+      "zh": "灯放在哪里？",
       "words": [
         {
           "text": "Wo",
@@ -563,7 +563,7 @@
         {
           "text": "Schlafzimmer",
           "zh": "卧室",
-          "ipa": "ˈʃlaftsɪmɜ",
+          "ipa": "ˈʃlaːfˌt͡sɪmɐ",
           "start": 4
         }
       ],
@@ -571,7 +571,7 @@
         "normal": "medien/lernen/bc7cf5387c607b39fcf69db3957a3e41e9a9777c18494a5a4a39c447afb6d9ce.wav",
         "slow": "medien/lernen/067850fe49deddb5a45d36edebc0c3eaa1a7402ca7f5fe063e34222f7d4498c5.wav"
       },
-      "ipa": "das ˈʃlaftsɪmɜ",
+      "ipa": "das ˈʃlaːfˌt͡sɪmɐ",
       "sourceType": "lernweg-karte",
       "help": "Mein Schlafzimmer ist klein.",
       "helpZh": "我的卧室很小。"
@@ -580,7 +580,7 @@
       "id": "d15-m07-l02-read-quiz",
       "type": "choice",
       "prompt": "Sie möchten den Tisch holen. Was sollen Sie zuerst tun?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您想去取桌子。首先应该做什么？",
       "words": [
         {
           "text": "Sie",
@@ -750,7 +750,7 @@
       "id": "d15-m07-l02-review-quiz",
       "type": "choice",
       "prompt": "Wo finden Sie das Regal?",
-      "zh": "注意地点。",
+      "zh": "您在哪里能找到置物架？",
       "words": [
         {
           "text": "Wo",

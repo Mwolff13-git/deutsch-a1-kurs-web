@@ -71,7 +71,7 @@
       "id": "d18-m09-l03-listen-quiz",
       "type": "listen",
       "prompt": "Welche Seite brauchen alle jetzt?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "大家现在需要翻到哪一页？",
       "words": [
         {
           "text": "Welche",
@@ -208,7 +208,7 @@
       "id": "d18-m09-l03-read-quiz",
       "type": "choice",
       "prompt": "Was sollen die Teilnehmer mitbringen?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "参加者应该带什么？",
       "words": [
         {
           "text": "Was",
@@ -339,7 +339,7 @@
       "id": "d18-m09-l03-review-quiz",
       "type": "choice",
       "prompt": "Was können Sie sagen?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "您可以怎么说？",
       "words": [
         {
           "text": "Was",
@@ -460,7 +460,7 @@
       "id": "d18-m09-l04-listen-quiz",
       "type": "listen",
       "prompt": "Wohin gehen Sie zur Anmeldung?",
-      "zh": "注意目的地，不是现在的位置。",
+      "zh": "您要去哪里报名？",
       "words": [
         {
           "text": "Wohin",
@@ -599,7 +599,7 @@
       "id": "d18-m09-l04-read-quiz",
       "type": "choice",
       "prompt": "Sie haben nur abends Zeit. Welcher Kurs passt?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您只有晚上有时间。哪门课合适？",
       "words": [
         {
           "text": "Sie",

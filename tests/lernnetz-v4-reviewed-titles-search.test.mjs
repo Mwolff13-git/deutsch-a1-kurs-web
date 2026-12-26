@@ -15,9 +15,16 @@ test('exact V2-approved beginner Chinese titles are projected without changing o
  assert.equal(read('modules/study/network-v4-reviewed-titles.js'),renderReviewedV4Titles());
  const approved=new Map(reviewedV4Titles());
  assert.equal(approved.size,29);
+ const p2=JSON.parse(read('tests/lernnetz-content-p2-title-contract.json'));
+ const exactP2=new Map(p2.rows.map(([,id,[de],zh])=>[id,[de,zh]]));
+ assert.equal(exactP2.size,159);
+ for(const id of approved.keys())assert.ok(!exactP2.has(id),'P2 shadows a previously approved V2 title: '+id);
+ exactP2.set(p2.food,['Welches Gericht ist laut Ansage ohne Fleisch?','听广播：哪道菜不含肉？']);
+ exactP2.set(p2.coffee,['Im Café: Kaffee bestellen','在咖啡馆点咖啡']);
+ assert.equal(exactP2.size,161);
  for(const row of allNodes){
   const node=index.get(row.id);
-  assert.deepEqual(node?.title,correctedCourseTitle(row)??approved.get(row.id)??row.title,row.id);
+  assert.deepEqual(node?.title,exactP2.get(row.id)??correctedCourseTitle(row)??approved.get(row.id)??row.title,row.id);
   assert.equal(node?.href,row.href??null,row.id);
   assert.equal(node?.progressId,row.progressId,row.id);
  }

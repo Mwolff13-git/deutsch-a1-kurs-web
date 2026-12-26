@@ -1,9 +1,12 @@
 import {networkReturnHref} from './network-return-route.js';
+import {courseStudyNavigation} from './course-study-origin.js';
 import {courseFinishReady,courseRepeatHref} from './course-dashboard-model.js';
 import {node, dual, focus} from './components.js?v=skills-site3';
 import {pilotRoute} from './rail-pilot-data.js?v=skills-site3';
 import {railSeriesLinkTitle,railSeriesTitle} from './rail-series-labels.js';
 import {skillPaths, skillsRoute, skillsTitle} from './skill-tree-data.js?v=netz11';
+
+const skillNavigation=courseStudyNavigation();
 
 function link(de, zh, href, primary = false) {
   const anchor = dual('a', de, zh, primary ? 'pilot-link pilot-primary' : 'pilot-link');
@@ -46,12 +49,15 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
   view.dataset.skillView = step?.id ?? (path ? path.id + (stepId === 'abschluss' ? '-abschluss' : '') : 'uebersicht');
   const toolbar = node('nav', null, 'study-toolbar');
   toolbar.setAttribute('aria-label', 'Lernbereiche · 学习区域');
-  toolbar.append(link('Lernweg', '学习路径', '#lernweg'), link('Gezielt üben', '专项练习', '#ueben'));
-  if (path) toolbar.append(link('Zum Lernnetz zurück', '返回学习网络', networkReturnHref()));
-  if (path) toolbar.append(link(...skillsTitle, skillsRoute()));
-  if (step) toolbar.append(link('Abschnitt', '学习目录', stepHref(path.id)));
+  const returnHref=skillNavigation.returnHref();
+  const branchLink=(...args)=>skillNavigation.carry(link(...args));
+  const netLink=href=>link('Zum Lernnetz zurück', '返回学习网络', href);
+  if(step)toolbar.append(branchLink('Abschnitt', '学习目录', stepHref(path.id)));
+  else if(path)toolbar.append(link(...skillsTitle, skillsRoute()));
+  if(returnHref)toolbar.append(netLink(returnHref));
   const heading = dual('h2', ...(path?.title ?? skillsTitle));
-  view.append(toolbar, heading);
+  if(toolbar.childElementCount)view.append(toolbar);
+  view.append(heading);
   if (!path) {
     const [start, ...branches] = skillPaths;
     const recommended = node('section', null, 'study-area');
@@ -62,18 +68,18 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
     view.append(recommended, dual('h3', 'Vier Lernzweige', '四条学习分支'), grid);
   } else if (!step && stepId === 'abschluss') {
     view.append(dual('p', 'Wähle einen weiteren Zweig oder wiederhole diesen Abschnitt.', '选择另一条分支，或复习这一部分。'),
-      link('Abschnitt wiederholen', '复习这一部分', courseRepeatHref(skillsRoute(path.id),true), true));
+      branchLink('Abschnitt wiederholen', '复习这一部分', courseRepeatHref(skillsRoute(path.id),true), true));
     pathLinks(view, path, fullRailSeries);
   } else if (!step) {
     const panel = node('article', null, 'panel');
-    panel.append(dual('p', ...pathDescription(path,fullRailSeries)), link('Ersten Schritt öffnen', '打开第一步', stepHref(path.id, path.steps[0].id), true));
+    panel.append(dual('p', ...pathDescription(path,fullRailSeries)), branchLink('Ersten Schritt öffnen', '打开第一步', stepHref(path.id, path.steps[0].id), true));
     if (path.id === 'unterwegs') panel.append(link(...railLinkTitle(fullRailSeries), pilotRoute()));
     const transfers = path.steps.filter(item => item.transferTitle);
     if (transfers.length) {
       const extra = node('section', null, 'panel');
       extra.append(dual('h3', 'Im Alltag anwenden', '学以致用'),
         dual('p', 'Verbinde, was du aus anderen Lernzweigen schon kennst.', '把其他学习分支中学到的知识用起来。'));
-      for (const item of transfers) extra.append(link(...item.transferTitle, stepHref(path.id, item.id)));
+      for (const item of transfers) extra.append(branchLink(...item.transferTitle, stepHref(path.id, item.id)));
       view.append(panel, extra);
     } else view.append(panel);
   } else {
@@ -83,10 +89,10 @@ export function renderSkills(page, {path, step, stepId, move, dispose, renderEnt
     const footer = node('nav', null, 'pilot-actions');
     footer.setAttribute('aria-label', 'Schritte im Abschnitt · 学习步骤');
     const previous = path.steps[index - 1];
-    footer.append(link('Zurück', '上一步', stepHref(path.id, previous?.id)));
+    footer.append(branchLink('Zurück', '上一步', stepHref(path.id, previous?.id)));
     const next = following
-      ? link('Weiter', '下一步', stepHref(path.id, following.id), true)
-      : link('Abschnitt abschließen', '完成这一部分', skillsRoute(path.id, 'abschluss'), true);
+      ? branchLink('Weiter', '下一步', stepHref(path.id, following.id), true)
+      : branchLink('Abschnitt abschließen', '完成这一部分', skillsRoute(path.id, 'abschluss'), true);
     const pathPosition = dual('span', (index + 1) + ' / ' + path.steps.length, '进度', 'counter');
     toolbar.append(pathPosition);
     if (step.pilot) {

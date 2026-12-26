@@ -118,7 +118,9 @@ try{
  const explicitReturn=all('.study-toolbar a')+'.find(x=>x.textContent.startsWith("Zum Lernnetz zurück"))';
  const returnURL=new URL(await ev(explicitReturn+'.href'),home);
  assert.equal(returnURL.searchParams.get('netz-v4'),'pilot');
- assert.equal(returnURL.searchParams.get('netz-zurueck'),'1');
+ // A genuine capability origin returns to this exact sequence tab, not a map-frame restore.
+ assert.equal(returnURL.searchParams.get('netz-zurueck'),null);
+ assert.equal(returnURL.hash,'#faehigkeiten/'+skill+'/folge');
  assert.equal(await countPrimary(),0,'prior result is not earned in this sequence');
  assert.match(await ev($('.study-sequence-position')+'.textContent'),/^Schritt 1 von 3/);
  assert.ok(await ev(visible('.pilot-position')));

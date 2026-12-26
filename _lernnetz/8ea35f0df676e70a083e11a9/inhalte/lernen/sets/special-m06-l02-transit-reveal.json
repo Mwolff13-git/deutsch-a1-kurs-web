@@ -1,0 +1,60 @@
+{
+  "id": "special-m06-l02-transit-reveal",
+  "title": "Einsteigen, umsteigen, aussteigen",
+  "zh": "上车、换乘、下车",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m06-l02-transit-reveal-1",
+      "type": "self",
+      "prompt": "Was tust du an dieser Station? Schreib einen Satz.",
+      "zh": "在这一站你做什么？请写一个句子。",
+      "solution": "Ich steige in den Bus ein.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "市场\n之前：在公交站\n之后：在公交车上",
+      "solutionZh": "我上公交车。",
+      "sourceId": "m06-l02",
+      "skill": "write",
+      "passage": "Markt\nVorher: an der Haltestelle\nNachher: im Bus",
+      "feedback": {
+        "de": "Merkhilfe: Wohin? In den Bus. Wo? Im Bus. Woher? Aus der U-Bahn.",
+        "zh": "记一记：Wohin? 问去哪里：in den Bus（上公交车）。Wo? 问在哪里：im Bus（在公交车上）。Woher? 问从哪里来：aus der U-Bahn（从地铁下来）。"
+      }
+    },
+    {
+      "id": "special-m06-l02-transit-reveal-2",
+      "type": "self",
+      "prompt": "Was tust du an dieser Station? Schreib einen Satz.",
+      "zh": "在这一站你做什么？请写一个句子。",
+      "solution": "Ich steige vom Bus in die U-Bahn um.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "火车站\n之前：在公交车上\n之后：在地铁上",
+      "solutionZh": "我从公交车换乘地铁。",
+      "sourceId": "m06-l02",
+      "skill": "write",
+      "passage": "Bahnhof\nVorher: im Bus\nNachher: in der U-Bahn",
+      "feedback": {
+        "de": "Merkhilfe: Wohin? In den Bus. Wo? Im Bus. Woher? Aus der U-Bahn.",
+        "zh": "记一记：Wohin? 问去哪里：in den Bus（上公交车）。Wo? 问在哪里：im Bus（在公交车上）。Woher? 问从哪里来：aus der U-Bahn（从地铁下来）。"
+      }
+    },
+    {
+      "id": "special-m06-l02-transit-reveal-3",
+      "type": "self",
+      "prompt": "Was tust du an dieser Station? Schreib einen Satz.",
+      "zh": "在这一站你做什么？请写一个句子。",
+      "solution": "Ich steige aus der U-Bahn aus.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "博物馆\n之前：在地铁上\n之后：在站台上",
+      "solutionZh": "我下地铁。",
+      "sourceId": "m06-l02",
+      "skill": "write",
+      "passage": "Museum\nVorher: in der U-Bahn\nNachher: am Bahnsteig",
+      "feedback": {
+        "de": "Merkhilfe: Wohin? In den Bus. Wo? Im Bus. Woher? Aus der U-Bahn.",
+        "zh": "记一记：Wohin? 问去哪里：in den Bus（上公交车）。Wo? 问在哪里：im Bus（在公交车上）。Woher? 问从哪里来：aus der U-Bahn（从地铁下来）。"
+      }
+    }
+  ]
+}

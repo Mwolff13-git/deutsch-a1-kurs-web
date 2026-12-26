@@ -36,6 +36,18 @@ test('four shared bilingual nav destinations, virtual pages separate from existi
   assert.equal(resolveCourseEntry('?ansicht=grammatik&ansicht=grammatik',new Map(),new Map()),null);
 });
 
+test('the free-practice destination is exact and belongs to Start, not the exercise directory',()=>{
+  const route=courseRoute('#start/freies-ueben');
+  assert.deepEqual(route,{page:'start',area:'lernweg',practice:true});
+  assert.deepEqual(courseNavPosition(route),['start',true]);
+  for(const hash of ['#start','#ueben','#modul/wortschatz','#start/freies-ueben/','#start/freies-ueben/x',
+    '#start/Freies-Ueben','#start/freies-ueben?x=1','#start/freies%2Dueben','start/freies-ueben']){
+    assert.notEqual(courseRoute(hash).practice,true,hash);
+  }
+  assert.equal(courseRoute('#ueben').page,'directory');
+  assert.equal(courseRoute('#modul/wortschatz').moduleId,'wortschatz');
+});
+
 test('the derived menu covers every non-exam entry exactly once; module routes only use the right content type',async()=>{
   const ordinary=sets.filter(set=>!isExamSet(set));
   const entrySets=new Map(await Promise.all(ordinary.map(async set=>[set.id,(await data('inhalte/lernen/sets/'+set.file)).entries])));

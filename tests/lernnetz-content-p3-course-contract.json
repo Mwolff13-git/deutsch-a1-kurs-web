@@ -1,0 +1,304 @@
+[
+  {
+    "set": "lernweg-tag-13",
+    "id": "d13-m04-l01-review-wort1",
+    "path": [
+      "helpZh"
+    ],
+    "old": "我想要一公斤苹果。",
+    "next": "这些梨卖三欧元。"
+  },
+  {
+    "set": "lernweg-tag-13",
+    "id": "d13-m05-l01-listen-wort1",
+    "path": [
+      "helpZh"
+    ],
+    "old": "一公斤土豆够我们吃了。",
+    "next": "我想要一公斤苹果。"
+  },
+  {
+    "set": "lernweg-tag-13",
+    "id": "d13-m05-l01-read-wort1",
+    "path": [
+      "helpZh"
+    ],
+    "old": "这些西红柿一公斤多少钱？",
+    "next": "一公斤土豆够我们吃了。"
+  },
+  {
+    "set": "lernweg-tag-22",
+    "id": "d22-m08-l02-review-frage",
+    "path": [
+      "helpZh"
+    ],
+    "old": "梨要三欧元。",
+    "next": "找出一个数字或数量。"
+  },
+  {
+    "set": "lernweg-tag-03",
+    "id": "d03-redaktion-01-a",
+    "path": [
+      "words",
+      2,
+      "zh"
+    ],
+    "old": "在（星期或日期）；an dem 的缩合；在（an dem 的缩写）",
+    "next": "am Anfang 表示“在开头”；am 是 an dem 的缩合。",
+    "word": "am"
+  },
+  {
+    "set": "lernweg-tag-09",
+    "id": "d09-redaktion-06-a",
+    "path": [
+      "words",
+      2,
+      "zh"
+    ],
+    "old": "之后；去（无冠词地名）；向；往",
+    "next": "在 nach etwas fragen 中，nach 引出所问的内容。",
+    "word": "nach"
+  },
+  {
+    "set": "lernweg-tag-09",
+    "id": "d09-redaktion-06-b",
+    "path": [
+      "words",
+      2,
+      "zh"
+    ],
+    "old": "之后；去（无冠词地名）；向；往",
+    "next": "在 nach etwas fragen 中，nach 引出所问的内容。",
+    "word": "nach"
+  },
+  {
+    "set": "lernweg-tag-14",
+    "id": "d14-redaktion-02-b",
+    "path": [
+      "words",
+      5,
+      "zh"
+    ],
+    "old": "怎么；如何；什么（问名字）",
+    "next": "用于比较：dasselbe wie 表示“和……一样”。",
+    "word": "wie"
+  },
+  {
+    "set": "lernweg-tag-23",
+    "id": "d23-m05-l02-read-wort1",
+    "path": [
+      "words",
+      0,
+      "zh"
+    ],
+    "old": "到；zu dem 的缩合；到（zu dem 的缩写）",
+    "next": "表示用途：zum Mitnehmen 是“供打包带走”；zum 是 zu dem 的缩合。",
+    "word": "zum"
+  },
+  {
+    "set": "ort-4",
+    "id": "ort-sign",
+    "path": [
+      "zh"
+    ],
+    "old": "卫生间在哪里？",
+    "next": "你在底层往上一层（德国所说的第一层楼）。卫生间在哪里？"
+  },
+  {
+    "set": "lernweg-tag-30",
+    "id": "d30-redaktion-03-a",
+    "path": [
+      "zh"
+    ],
+    "old": "请用现金。",
+    "next": "用现金，谢谢。"
+  },
+  {
+    "set": "a1-m08-l04",
+    "id": "m08-l04-lr2",
+    "path": [
+      "passage"
+    ],
+    "old": "Gruß aus Lübeck! Heute war ich am Meer. Morgen besuche ich das Museum. Am Sonntag fahre ich nach Hause.",
+    "next": "Gruß aus Lübeck! Heute ist Freitag. Ich war heute am Meer. Morgen besuche ich das Museum. Am Sonntag fahre ich nach Hause."
+  },
+  {
+    "set": "a1-m08-l04",
+    "id": "m08-l04-lr2",
+    "path": [
+      "options",
+      1,
+      "feedback",
+      "de"
+    ],
+    "old": "Nach Hause fährt die Person am Sonntag, nicht morgen.",
+    "next": "Morgen ist Samstag. Erst am Sonntag fährt die Person nach Hause."
+  },
+  {
+    "set": "a1-m08-l04",
+    "id": "m08-l04-lr2",
+    "path": [
+      "options",
+      1,
+      "feedback",
+      "zh"
+    ],
+    "old": "对方星期日回家，不是明天。",
+    "next": "明天是星期六，对方星期日才回家。"
+  },
+  {
+    "set": "a1-m07-l01",
+    "id": "m07-l01-listen",
+    "path": [
+      "options",
+      2,
+      "text"
+    ],
+    "old": "Am ersten Juni um 17 Uhr.",
+    "next": "Am ersten Juni um 16 Uhr."
+  },
+  {
+    "set": "a1-m07-l01",
+    "id": "m07-l01-listen",
+    "path": [
+      "options",
+      2,
+      "feedback",
+      "de"
+    ],
+    "old": "Der 1. Juni ist der Einzugstermin, nicht die Besichtigung.",
+    "next": "Für die Besichtigung vereinbaren beide 17 Uhr, nicht 16 Uhr. Der 1. Juni wird als frühester Einzugstermin genannt."
+  },
+  {
+    "set": "a1-m07-l01",
+    "id": "m07-l01-listen",
+    "path": [
+      "options",
+      2,
+      "feedback",
+      "zh"
+    ],
+    "old": "6月1日是入住日期，不是看房日期。",
+    "next": "双方约好十七点看房，不是十六点。六月一日是最早可以入住的日期。"
+  },
+  {
+    "set": "lernweg-tag-15",
+    "id": "d15-m07-l01-listen-quiz",
+    "path": [
+      "options",
+      2,
+      "text"
+    ],
+    "old": "Am ersten Juni um 17 Uhr.",
+    "next": "Am ersten Juni um 16 Uhr."
+  },
+  {
+    "set": "lernweg-tag-15",
+    "id": "d15-m07-l01-listen-quiz",
+    "path": [
+      "options",
+      2,
+      "zh"
+    ],
+    "old": "6 月 1 日 17 点。",
+    "next": "6 月 1 日 16 点。"
+  },
+  {
+    "set": "lernweg-tag-15",
+    "id": "d15-m07-l01-listen-quiz",
+    "path": [
+      "options",
+      2,
+      "feedback",
+      "de"
+    ],
+    "old": "Einzug und Besichtigung sind zwei unterschiedliche Termine.",
+    "next": "Für die Besichtigung vereinbaren beide 17 Uhr, nicht 16 Uhr. Der 1. Juni wird als frühester Einzugstermin genannt."
+  },
+  {
+    "set": "lernweg-tag-15",
+    "id": "d15-m07-l01-listen-quiz",
+    "path": [
+      "options",
+      2,
+      "feedback",
+      "zh"
+    ],
+    "old": "入住和看房是两个不同的日期。",
+    "next": "双方约好十七点看房，不是十六点。六月一日是最早可以入住的日期。"
+  },
+  {
+    "set": "finder-04",
+    "id": "a1-alltag-h05",
+    "path": [
+      "passage"
+    ],
+    "old": "Der Briefkasten hängt links von der Haustür. Er ist also ___ der Haustür.",
+    "next": "Der Briefkasten hängt an der Wand direkt links vom Türrahmen. Er ist also ___ der Haustür."
+  },
+  {
+    "set": "finder-04",
+    "id": "a1-alltag-h05",
+    "path": [
+      "feedback",
+      "de"
+    ],
+    "old": "Links von der Tür bedeutet hier neben der Tür.",
+    "next": "Der Briefkasten hängt direkt links vom Türrahmen, also neben der Haustür."
+  },
+  {
+    "set": "finder-04",
+    "id": "a1-alltag-h05",
+    "path": [
+      "feedback",
+      "zh"
+    ],
+    "old": "门左边在这里就是门旁边，所以用 neben。",
+    "next": "信箱紧靠门框左侧，所以说它在大门旁边，用 neben。"
+  },
+  {
+    "set": "finder-31",
+    "id": "a1-alltag-ae02",
+    "path": [
+      "options",
+      1,
+      "feedback",
+      "de"
+    ],
+    "old": "Um zehn Uhr hat das Café schon den nächsten Termin.",
+    "next": "Um zehn Uhr beginnt bereits der nächste Termin."
+  },
+  {
+    "set": "finder-31",
+    "id": "a1-alltag-ae02",
+    "path": [
+      "options",
+      1,
+      "feedback",
+      "zh"
+    ],
+    "old": "10点已经安排了下一场面谈。",
+    "next": "十点是下一个预约。"
+  },
+  {
+    "set": "lernweg-tag-17",
+    "id": "d17-m11-l01-read-wort2",
+    "path": [
+      "words",
+      0,
+      "ipa"
+    ],
+    "old": "muːzˈiːk",
+    "next": "muˈziːk",
+    "word": "Musik"
+  },
+  {
+    "set": "lernweg-tag-17",
+    "id": "d17-m11-l01-read-wort2",
+    "path": [
+      "ipa"
+    ],
+    "old": "muːzˈiːk ˈhøːrən",
+    "next": "muˈziːk ˈhøːrən"
+  }
+]

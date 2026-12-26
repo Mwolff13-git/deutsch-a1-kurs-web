@@ -1,0 +1,237 @@
+{
+  "id": "finder-31",
+  "title": "Jobsuche und Bewerbung",
+  "zh": "找工作与求职",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-ae01",
+      "type": "choice",
+      "prompt": "An welchem Tag sucht das Café Hilfe?",
+      "options": [
+        {
+          "text": "Am Freitag.",
+          "zh": "星期五。",
+          "feedback": {
+            "de": "Freitag wird nicht als Arbeitstag für die Aushilfe genannt.",
+            "zh": "招聘信息没有说星期五需要临时帮工。"
+          }
+        },
+        {
+          "text": "Am Samstag.",
+          "zh": "星期六。"
+        },
+        {
+          "text": "Am Sonntag.",
+          "zh": "星期天。",
+          "feedback": {
+            "de": "Sonntags ist das Café geschlossen.",
+            "zh": "咖啡馆星期日不营业。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Eine Stellenanzeige lesen",
+      "titleZh": "阅读招聘广告",
+      "sourceId": "alltag-ae01",
+      "skill": "read",
+      "passage": "Unser Café sucht eine Aushilfe für Samstag. Die Arbeitszeit ist von 9 bis 13 Uhr. Sonntags bleibt das Café geschlossen.",
+      "feedback": {
+        "de": "Die Aushilfe soll am Samstag arbeiten. Am Sonntag ist das Café geschlossen.",
+        "zh": "咖啡馆需要星期六来帮忙的人，星期日不营业。"
+      }
+    },
+    {
+      "id": "a1-alltag-ae02",
+      "type": "listen",
+      "prompt": "Um wie viel Uhr beginnt das Gespräch?",
+      "options": [
+        {
+          "text": "Um 9:30 Uhr.",
+          "zh": "在9点30分。"
+        },
+        {
+          "text": "Um 10:00 Uhr.",
+          "zh": "在10点。",
+          "feedback": {
+            "de": "Um zehn Uhr hat das Café schon den nächsten Termin.",
+            "zh": "10点已经安排了下一场面谈。"
+          }
+        },
+        {
+          "text": "Um 10:30 Uhr.",
+          "zh": "在10点30分。",
+          "feedback": {
+            "de": "„Halb zehn“ bedeutet 9:30 Uhr, nicht 10:30 Uhr.",
+            "zh": "“halb zehn”表示9:30，不是10:30。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/07fd413d5e0f88a7e606064063e6e2c8b45b966d3bbd706744c369fcae624820.wav",
+        "slow": "medien/lernen/29daf58de12675059faba47f17f1fcd464988d0e4ff0879604329e664260fc28.wav"
+      },
+      "sourceType": "finder",
+      "title": "Die Uhrzeit für das Gespräch",
+      "titleZh": "面试的时间",
+      "sourceId": "alltag-ae02",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Halb zehn“ ist 9:30 Uhr. Um 10 Uhr beginnt der nächste Termin.",
+        "zh": "halb zehn 是九点半。十点是下一个预约。"
+      },
+      "transcript": [
+        "Guten Tag. Wir möchten Sie gern zu einem Gespräch einladen. Kommen Sie bitte am Dienstag um halb zehn. Um zehn Uhr haben wir schon den nächsten Termin."
+      ]
+    },
+    {
+      "id": "a1-alltag-ae03",
+      "type": "choice",
+      "prompt": "Was soll die Person mitbringen?",
+      "options": [
+        {
+          "text": "Einen Kalender.",
+          "zh": "一个日历。",
+          "feedback": {
+            "de": "Ein Kalender wird in der Einladung nicht verlangt.",
+            "zh": "邀请中没有要求带日历。"
+          }
+        },
+        {
+          "text": "Den Lebenslauf.",
+          "zh": "个人简历。"
+        },
+        {
+          "text": "Eine Fahrkarte.",
+          "zh": "一张车票。",
+          "feedback": {
+            "de": "Von einer Fahrkarte steht in der Einladung nichts.",
+            "zh": "邀请中没有提到车票。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Die Einladung zum Gespräch",
+      "titleZh": "面试邀请",
+      "sourceId": "alltag-ae03",
+      "skill": "read",
+      "passage": "Guten Tag, wir laden Sie am Donnerstag um 14 Uhr zu einem Gespräch ein. Melden Sie sich bitte am Empfang. Bringen Sie bitte Ihren Lebenslauf mit.",
+      "feedback": {
+        "de": "In der Einladung steht, dass die Person ihren Lebenslauf mitbringen soll.",
+        "zh": "邀请里写着需要带上简历。"
+      }
+    },
+    {
+      "id": "a1-alltag-ae04",
+      "type": "listen",
+      "prompt": "Wo findet das Gespräch heute statt?",
+      "options": [
+        {
+          "text": "In Raum 13.",
+          "zh": "在13号房间。",
+          "feedback": {
+            "de": "Raum 13 ist der alte Raum, nicht der neue.",
+            "zh": "13号房间是原来的房间，不是新房间。"
+          }
+        },
+        {
+          "text": "In Raum 3.",
+          "zh": "在3号房间。",
+          "feedback": {
+            "de": "Man hört „dreißig“, nicht „drei“.",
+            "zh": "录音说的是30，不是3。"
+          }
+        },
+        {
+          "text": "In Raum 30.",
+          "zh": "在30号房间。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/8c998e22802f35ae67ab157bdddf477cbd5903284dd66c4d7e433b84b37e51bf.wav",
+        "slow": "medien/lernen/241d4a71b84a89ab51a8586857e35f9b9513ee2b5d6324675102e63d767c7691.wav"
+      },
+      "sourceType": "finder",
+      "title": "Das Gespräch ist in einem anderen Raum",
+      "titleZh": "面试换房间了",
+      "sourceId": "alltag-ae04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Heute ist das Gespräch in Raum 30, nicht in Raum 13.",
+        "zh": "今天的面试在三十号房间，不是在十三号房间。"
+      },
+      "transcript": [
+        "Hallo. Ihr Gespräch ist heute nicht in Raum dreizehn. Gehen Sie bitte zu Raum dreißig im ersten Stock. Die Uhrzeit bleibt gleich."
+      ]
+    },
+    {
+      "id": "a1-alltag-ae05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den abtrennbaren Teil: Wir laden Sie zu einem Gespräch ___.",
+      "answers": [
+        "ein"
+      ],
+      "sourceType": "finder",
+      "title": "Zu einem Gespräch einladen",
+      "titleZh": "邀请对方来面试",
+      "sourceId": "alltag-ae05",
+      "skill": "write",
+      "passage": "Sie möchten eine Bewerberin sprechen. Das Verb heißt „einladen“.",
+      "feedback": {
+        "de": "„Einladen“ ist trennbar: „Wir laden Sie zu einem Gespräch ein.“",
+        "zh": "einladen 是可分动词。在这句话里，ein 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-ae06",
+      "type": "order",
+      "prompt": "Bilden Sie eine höfliche Frage. Beginnen Sie mit „Können Sie mir bitte“.",
+      "options": [
+        {
+          "text": "die Adresse schicken"
+        },
+        {
+          "text": "mir bitte"
+        },
+        {
+          "text": "Können Sie"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach der Adresse fragen",
+      "titleZh": "询问地址",
+      "sourceId": "alltag-ae06",
+      "skill": "write",
+      "passage": "Sie möchten zum Gespräch kommen, haben aber noch keine Adresse.",
+      "feedback": {
+        "de": "„Können Sie mir bitte die Adresse schicken?“ „Können“ steht am Anfang, „schicken“ am Ende.",
+        "zh": "Können Sie mir bitte die Adresse schicken?（您能把地址发给我吗？）Können 在句首，schicken 在句末。"
+      }
+    }
+  ]
+}

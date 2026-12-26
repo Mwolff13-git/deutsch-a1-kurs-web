@@ -88,7 +88,7 @@
       "id": "d25-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Was sollst du nach der Nachricht tun?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "看完这条消息后，你应该做什么？",
       "words": [
         {
           "text": "Was",
@@ -233,7 +233,7 @@
       "id": "d25-m04-l04-listen-quiz",
       "type": "listen",
       "prompt": "Was soll Ivo mitbringen?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Ivo 应该带什么来？",
       "words": [
         {
           "text": "Was",
@@ -361,7 +361,7 @@
       "id": "d25-m04-l04-read-quiz",
       "type": "choice",
       "prompt": "Wann soll Sara kommen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "Sara 应该什么时候来？",
       "words": [
         {
           "text": "Wann",
@@ -493,7 +493,7 @@
       "id": "d25-m04-l04-review-quiz",
       "type": "choice",
       "prompt": "Was möchte Pia?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Pia 想要什么？",
       "words": [
         {
           "text": "Was",
@@ -612,7 +612,7 @@
       "id": "d25-m12-l04-listen-quiz",
       "type": "listen",
       "prompt": "Was buchstabiert Ari?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Ari 拼写的是什么？",
       "words": [
         {
           "text": "Was",
@@ -728,7 +728,7 @@
       "id": "d25-m12-l04-read-quiz",
       "type": "choice",
       "prompt": "Was machen Sie im zweiten Teil?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "第二部分您要做什么？",
       "words": [
         {
           "text": "Was",
@@ -880,7 +880,7 @@
       "id": "d25-m12-l04-review-quiz",
       "type": "choice",
       "prompt": "Welche Antwort passt?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "哪种回答合适？",
       "words": [
         {
           "text": "Welche",

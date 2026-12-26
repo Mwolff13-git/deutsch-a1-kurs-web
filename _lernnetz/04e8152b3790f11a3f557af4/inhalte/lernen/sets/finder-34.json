@@ -1,0 +1,242 @@
+{
+  "id": "finder-34",
+  "title": "Barrierefrei unterwegs",
+  "zh": "无障碍出行",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-ah01",
+      "type": "choice",
+      "prompt": "Wo ist der Eingang ohne Stufen?",
+      "options": [
+        {
+          "text": "Rechts um die Ecke.",
+          "zh": "向右转过拐角。"
+        },
+        {
+          "text": "Links um die Ecke.",
+          "zh": "向左转过拐角。",
+          "feedback": {
+            "de": "Im Hinweis steht rechts um die Ecke, nicht links.",
+            "zh": "指示牌说向右转过拐角，不是向左。"
+          }
+        },
+        {
+          "text": "Am Haupteingang.",
+          "zh": "在主入口处。",
+          "feedback": {
+            "de": "Am Haupteingang gibt es drei Stufen.",
+            "zh": "主入口有三级台阶。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Das Schild am Eingang",
+      "titleZh": "入口的标识",
+      "sourceId": "alltag-ah01",
+      "skill": "read",
+      "passage": "Haupteingang: drei Stufen. Eingang ohne Stufen: rechts um die Ecke. Beide Türen sind bis 18 Uhr offen.",
+      "feedback": {
+        "de": "Auf dem Schild steht „rechts um die Ecke“. Am Haupteingang gibt es drei Stufen.",
+        "zh": "标识上写着往右拐。正门有三级台阶。"
+      }
+    },
+    {
+      "id": "a1-alltag-ah02",
+      "type": "listen",
+      "prompt": "Welcher Aufzug funktioniert heute?",
+      "options": [
+        {
+          "text": "Der Aufzug am Eingang Nord.",
+          "zh": "北入口的电梯。",
+          "feedback": {
+            "de": "Der Aufzug am Eingang Nord ist heute kaputt.",
+            "zh": "北入口的电梯今天坏了。"
+          }
+        },
+        {
+          "text": "Der Aufzug am Eingang Süd.",
+          "zh": "南入口的电梯。"
+        },
+        {
+          "text": "Kein Aufzug.",
+          "zh": "没有电梯可用。",
+          "feedback": {
+            "de": "Der Aufzug am Eingang Süd kann weiterhin benutzt werden.",
+            "zh": "南入口的电梯仍然可以使用。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/c3883d3602a9776b09b54a409636cf7dbb63acbfd49f5c3a6a9c4e22351fe5b5.wav",
+        "slow": "medien/lernen/0ed2d039e8d6fc6b7b984d5773c1ea45444ea1226fcbac7fd5e430eeb101df2c.wav"
+      },
+      "sourceType": "finder",
+      "title": "Eine Ansage am Bahnhof",
+      "titleZh": "车站广播",
+      "sourceId": "alltag-ah02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Aufzug am Südeingang funktioniert. Am Nordeingang ist nur die Treppe offen.",
+        "zh": "南入口的电梯可以使用。北入口只有楼梯可以通行。"
+      },
+      "transcript": [
+        "Der Aufzug am Eingang Nord ist heute kaputt. Bitte benutzen Sie den Aufzug am Eingang Süd. Die Treppe am Eingang Nord ist offen."
+      ]
+    },
+    {
+      "id": "a1-alltag-ah03",
+      "type": "choice",
+      "prompt": "Wo ist der Aufzug?",
+      "options": [
+        {
+          "text": "Geradeaus.",
+          "zh": "一直往前。",
+          "feedback": {
+            "de": "Geradeaus liegt die Treppe, nicht der Aufzug.",
+            "zh": "一直往前是楼梯，不是电梯。"
+          }
+        },
+        {
+          "text": "Rechts neben der Information.",
+          "zh": "在咨询台右边。",
+          "feedback": {
+            "de": "Der Aufzug ist links neben der Information, nicht rechts.",
+            "zh": "电梯在咨询台左侧，不是右侧。"
+          }
+        },
+        {
+          "text": "Links neben der Information.",
+          "zh": "在咨询台左边。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Der Weg zum Gleis",
+      "titleZh": "去站台的路",
+      "sourceId": "alltag-ah03",
+      "skill": "read",
+      "passage": "Zu Gleis zwei und drei: Treppe geradeaus. Aufzug links neben der Information.",
+      "feedback": {
+        "de": "Der Aufzug ist links neben der Information. Geradeaus geht es zur Treppe.",
+        "zh": "电梯在问询处左边。直走是楼梯。"
+      }
+    },
+    {
+      "id": "a1-alltag-ah04",
+      "type": "listen",
+      "prompt": "An welcher Tür soll man auf die Rampe warten?",
+      "options": [
+        {
+          "text": "An der zweiten Tür.",
+          "zh": "在第二扇门旁。"
+        },
+        {
+          "text": "An der ersten Tür.",
+          "zh": "在第一扇门旁。",
+          "feedback": {
+            "de": "An der ersten Tür gibt es ausdrücklich keine Rampe.",
+            "zh": "第一扇门明确没有坡道。"
+          }
+        },
+        {
+          "text": "An der dritten Tür.",
+          "zh": "在第三扇门旁。",
+          "feedback": {
+            "de": "Genannt wird die zweite Tür, nicht die dritte.",
+            "zh": "录音提到第二扇门，而不是第三扇。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/44bf1f0c93fcb1d6d42dd735b78b37e2ce3f4f450a2c90b4058910bb95ebd97d.wav",
+        "slow": "medien/lernen/8488182dcd62691adef88c0a09b76e308c02b94738c4ac304489d78f8691f71d.wav"
+      },
+      "sourceType": "finder",
+      "title": "Mit dem Bus fahren",
+      "titleZh": "坐公交车",
+      "sourceId": "alltag-ah04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Ansage nennt die zweite Tür. An der ersten Tür gibt es keine Rampe.",
+        "zh": "广播说的是第二扇门。第一扇门没有坡道。"
+      },
+      "transcript": [
+        "Wenn Sie eine Rampe brauchen, warten Sie bitte an der zweiten Tür. An der ersten Tür gibt es keine Rampe."
+      ]
+    },
+    {
+      "id": "a1-alltag-ah05",
+      "type": "text",
+      "prompt": "Ergänzen Sie: Gibt es hier einen Eingang ohne ___?",
+      "answers": [
+        "Stufen"
+      ],
+      "sourceType": "finder",
+      "title": "Ohne Stufen hineinkommen",
+      "titleZh": "从无台阶的入口进去",
+      "sourceId": "alltag-ah05",
+      "skill": "write",
+      "passage": "„Stufenlos“ heißt „ohne Stufen“.",
+      "feedback": {
+        "de": "„Ohne Stufen“ bedeutet, dass man keine Treppe hochgehen muss.",
+        "zh": "ohne Stufen 意思是没有台阶，不用走楼梯。"
+      }
+    },
+    {
+      "id": "a1-alltag-ah06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wo“.",
+      "options": [
+        {
+          "text": "die Rampe"
+        },
+        {
+          "text": "ich"
+        },
+        {
+          "text": "Wo"
+        },
+        {
+          "text": "finde"
+        }
+      ],
+      "correct": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          3,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach einer Rampe fragen",
+      "titleZh": "询问坡道在哪儿",
+      "sourceId": "alltag-ah06",
+      "skill": "write",
+      "passage": "Sie möchten wissen, wo die Rampe ist.",
+      "feedback": {
+        "de": "„Wo finde ich die Rampe?“ Nach „Wo“ steht das Verb „finde“.",
+        "zh": "Wo finde ich die Rampe?（坡道在哪儿？）动词 finde 紧跟 Wo。"
+      }
+    }
+  ]
+}

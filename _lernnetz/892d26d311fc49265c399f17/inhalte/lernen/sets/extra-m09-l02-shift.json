@@ -1,0 +1,135 @@
+{
+  "id": "extra-m09-l02-shift",
+  "title": "Arbeit, Pause oder Feierabend?",
+  "zh": "工作、休息还是下班？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m09-l02-shift-1",
+      "type": "choice",
+      "prompt": "Lies Mias erfundenen Schichtplan. Was macht Mia gerade?",
+      "zh": "请阅读米娅的虚构排班表。她现在在做什么？",
+      "options": [
+        {
+          "text": "Mia macht Pause.",
+          "zh": "米娅在休息。",
+          "feedback": {
+            "de": "11:45 liegt vor dem Pausenbeginn um 12 Uhr.",
+            "zh": "11:45 在 12 点休息开始之前。"
+          }
+        },
+        {
+          "text": "Mia arbeitet.",
+          "zh": "米娅在工作。"
+        },
+        {
+          "text": "Mia hat Feierabend.",
+          "zh": "米娅下班了。",
+          "feedback": {
+            "de": "Die Schicht endet erst um 16 Uhr, also noch nicht um 11:45.",
+            "zh": "工作到 16 点才结束，不是 11:45。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "米娅的班次：08:00–16:00。休息时间：12:00–12:30。\n现在是 11:45。",
+      "title": "Arbeit, Pause oder Feierabend?",
+      "titleZh": "工作、休息还是下班？",
+      "sourceId": "m09-l02",
+      "skill": "read",
+      "passage": "Mias Schicht: 08:00–16:00 Uhr. Pause: 12:00–12:30 Uhr.\nEs ist 11:45 Uhr.",
+      "feedback": {
+        "de": "Um 11:45 Uhr arbeitet Mia. Ihre Pause beginnt erst um 12:00 Uhr.",
+        "zh": "11:45米娅在工作。她的休息时间到12:00才开始。"
+      }
+    },
+    {
+      "id": "extra-m09-l02-shift-2",
+      "type": "choice",
+      "prompt": "Lies Mias erfundenen Schichtplan. Was macht Mia gerade?",
+      "zh": "请阅读米娅的虚构排班表。她现在在做什么？",
+      "options": [
+        {
+          "text": "Mia hat Feierabend.",
+          "zh": "米娅下班了。",
+          "feedback": {
+            "de": "Die Schicht endet erst um 16 Uhr. 12:15 liegt noch davor.",
+            "zh": "工作到 16 点才结束，12:15 尚未下班。"
+          }
+        },
+        {
+          "text": "Mia arbeitet.",
+          "zh": "米娅在工作。",
+          "feedback": {
+            "de": "12:15 liegt in der angegebenen Pause zwischen 12 und 12:30.",
+            "zh": "12:15 在 12 点至 12:30 的休息时段内。"
+          }
+        },
+        {
+          "text": "Mia macht Pause.",
+          "zh": "米娅在休息。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "米娅的班次：08:00–16:00。休息时间：12:00–12:30。\n现在是 12:15。",
+      "title": "Arbeit, Pause oder Feierabend?",
+      "titleZh": "工作、休息还是下班？",
+      "sourceId": "m09-l02",
+      "skill": "read",
+      "passage": "Mias Schicht: 08:00–16:00 Uhr. Pause: 12:00–12:30 Uhr.\nEs ist 12:15 Uhr.",
+      "feedback": {
+        "de": "12:15 Uhr liegt zwischen 12:00 und 12:30 Uhr. Mia macht Pause.",
+        "zh": "12:15在12:00到12:30之间，米娅在休息。"
+      }
+    },
+    {
+      "id": "extra-m09-l02-shift-3",
+      "type": "choice",
+      "prompt": "Lies Mias erfundenen Schichtplan. Was macht Mia gerade?",
+      "zh": "请阅读米娅的虚构排班表。她现在在做什么？",
+      "options": [
+        {
+          "text": "Mia hat Feierabend.",
+          "zh": "米娅下班了。"
+        },
+        {
+          "text": "Mia macht Pause.",
+          "zh": "米娅在休息。",
+          "feedback": {
+            "de": "Die Pause dauert von 12 bis 12:30; um 16:15 ist sie längst vorbei.",
+            "zh": "休息在 12 点到 12:30，16:15 时早已结束。"
+          }
+        },
+        {
+          "text": "Mia arbeitet.",
+          "zh": "米娅在工作。",
+          "feedback": {
+            "de": "16:15 liegt nach dem Schichtende um 16 Uhr.",
+            "zh": "16:15 已过 16 点的下班时间。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "米娅的班次：08:00–16:00。休息时间：12:00–12:30。\n现在是 16:15。",
+      "title": "Arbeit, Pause oder Feierabend?",
+      "titleZh": "工作、休息还是下班？",
+      "sourceId": "m09-l02",
+      "skill": "read",
+      "passage": "Mias Schicht: 08:00–16:00 Uhr. Pause: 12:00–12:30 Uhr.\nEs ist 16:15 Uhr.",
+      "feedback": {
+        "de": "16:15 Uhr ist nach 16:00 Uhr. Mia hat Feierabend.",
+        "zh": "16:15已经过了16:00，米娅下班了。"
+      }
+    }
+  ]
+}

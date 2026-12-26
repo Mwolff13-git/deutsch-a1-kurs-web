@@ -1,0 +1,237 @@
+{
+  "id": "finder-40",
+  "title": "Im Park und auf dem Spielplatz",
+  "zh": "在公园和游乐场",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-an01",
+      "type": "choice",
+      "prompt": "Was kann man heute auf dem Spielplatz benutzen?",
+      "options": [
+        {
+          "text": "Die Schaukel.",
+          "zh": "秋千。",
+          "feedback": {
+            "de": "Die Schaukel ist heute gesperrt.",
+            "zh": "秋千今天暂时关闭。"
+          }
+        },
+        {
+          "text": "Die Rutsche.",
+          "zh": "滑梯。"
+        },
+        {
+          "text": "Beides.",
+          "zh": "两种都可以。",
+          "feedback": {
+            "de": "Nicht beides ist offen: Die Schaukel ist gesperrt, die Rutsche ist offen.",
+            "zh": "不是两种都开着：秋千关闭，滑梯开放。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Das Schild auf dem Spielplatz",
+      "titleZh": "游乐场的告示",
+      "sourceId": "alltag-an01",
+      "skill": "read",
+      "passage": "Der Spielplatz ist heute bis 18 Uhr offen. Die Schaukel ist gesperrt. Die Rutsche ist offen.",
+      "feedback": {
+        "de": "Die Rutsche ist offen. Die Schaukel ist gesperrt.",
+        "zh": "滑梯可以使用。秋千暂停开放。"
+      }
+    },
+    {
+      "id": "a1-alltag-an02",
+      "type": "listen",
+      "prompt": "Wo treffen sich die Personen zuerst?",
+      "options": [
+        {
+          "text": "Am Brunnen.",
+          "zh": "在喷泉旁。"
+        },
+        {
+          "text": "Im Café.",
+          "zh": "在咖啡馆里。",
+          "feedback": {
+            "de": "Ins Café gehen sie nur später, falls es regnet.",
+            "zh": "如果下雨，大家之后才去咖啡馆。"
+          }
+        },
+        {
+          "text": "Am Parkeingang.",
+          "zh": "在公园入口处。",
+          "feedback": {
+            "de": "Der Parkeingang wird nicht als erster Treffpunkt genannt.",
+            "zh": "录音没有说先在公园入口见面。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/9184459860c578c8ba34ea6d43ec22b987d799465fb77bd7fff8d99a3d8a3f2c.wav",
+        "slow": "medien/lernen/3522ff9ad53dc4ef2b2eaa1b99aa839b785d452735972543050194b4130fe622.wav"
+      },
+      "sourceType": "finder",
+      "title": "Der Treffpunkt im Park",
+      "titleZh": "公园里的见面地点",
+      "sourceId": "alltag-an02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Treffpunkt ist am Brunnen. Das Café ist nur für später.",
+        "zh": "大家先在喷泉旁见面。咖啡馆是之后才去的地方。"
+      },
+      "transcript": [
+        "Wir treffen uns am Sonntag um drei Uhr am Brunnen. Das Café ist direkt daneben. Wenn es regnet, gehen wir später zusammen ins Café."
+      ]
+    },
+    {
+      "id": "a1-alltag-an03",
+      "type": "choice",
+      "prompt": "Wo darf man laut Hinweis Fußball spielen?",
+      "options": [
+        {
+          "text": "Auf dieser Wiese.",
+          "zh": "在这片草地上。",
+          "feedback": {
+            "de": "Auf dieser Wiese darf man sitzen, essen und lesen; zum Fußballspielen soll man auf eine andere Wiese gehen.",
+            "zh": "这片草地可以坐着、吃东西和阅读；踢足球需要去另一片草地。"
+          }
+        },
+        {
+          "text": "Auf dem Spielplatz.",
+          "zh": "在游乐场上。",
+          "feedback": {
+            "de": "Zum Fußballspielen soll man auf die Wiese hinter dem Spielplatz gehen, nicht auf den Spielplatz selbst.",
+            "zh": "踢足球要到游乐场后面的草地上，而不是在游乐场内。"
+          }
+        },
+        {
+          "text": "Auf der Wiese hinter dem Spielplatz.",
+          "zh": "在游乐场后面的草地上。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Ein Hinweis auf der Wiese",
+      "titleZh": "草坪上的提示",
+      "sourceId": "alltag-an03",
+      "skill": "read",
+      "passage": "Hier darf man sitzen, essen und lesen. Zum Fußballspielen gehen Sie bitte auf die Wiese hinter dem Spielplatz.",
+      "feedback": {
+        "de": "Man darf auf der Wiese hinter dem Spielplatz Fußball spielen.",
+        "zh": "提示写着：可以在游乐场后面的草坪上踢足球。"
+      }
+    },
+    {
+      "id": "a1-alltag-an04",
+      "type": "listen",
+      "prompt": "Wann ist das Treffen jetzt?",
+      "options": [
+        {
+          "text": "Um 2:30 Uhr.",
+          "zh": "在2点30分。",
+          "feedback": {
+            "de": "Halb drei war der alte Treffzeitpunkt; die Person kommt später.",
+            "zh": "2:30是原来的集合时间，对方会晚到。"
+          }
+        },
+        {
+          "text": "Um 3:00 Uhr.",
+          "zh": "在3点。"
+        },
+        {
+          "text": "Um 3:30 Uhr.",
+          "zh": "在3点30分。",
+          "feedback": {
+            "de": "Die neue Zeit lautet drei Uhr, nicht halb vier.",
+            "zh": "新时间是3点，不是3:30。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/6b675784794c90c5f6c58a601510138158061534c10f2e26b7a0d22286f5d2db.wav",
+        "slow": "medien/lernen/8c9270e91ce7836bf835e26712014860d5307339dab16a612fb27999ffacb1b0.wav"
+      },
+      "sourceType": "finder",
+      "title": "Eine neue Uhrzeit",
+      "titleZh": "更改后的时间",
+      "sourceId": "alltag-an04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der neue Termin ist um drei Uhr. „Halb drei“ bedeutet 2:30 Uhr und war die alte Zeit.",
+        "zh": "新的时间是三点。halb drei 表示两点半，是原定时间。"
+      },
+      "transcript": [
+        "Hallo. Wir wollten uns heute um halb drei auf dem Spielplatz treffen. Ich komme aber etwas später. Treffen wir uns bitte erst um drei Uhr."
+      ]
+    },
+    {
+      "id": "a1-alltag-an05",
+      "type": "text",
+      "prompt": "Ergänzen Sie: Der Spielplatz ist ___ der Wiese.",
+      "answers": [
+        "hinter"
+      ],
+      "sourceType": "finder",
+      "title": "Den Platz auf dem Plan beschreiben",
+      "titleZh": "描述地图上的位置",
+      "sourceId": "alltag-an05",
+      "skill": "write",
+      "passage": "Auf dem Plan liegt der Spielplatz hinter der Wiese. Benutzen Sie das Wort „hinter“.",
+      "feedback": {
+        "de": "„Hinter der Wiese“ beschreibt hier, wo der Spielplatz liegt.",
+        "zh": "hinter der Wiese 意思是“在草坪后面”，说明了游乐场的位置。"
+      }
+    },
+    {
+      "id": "a1-alltag-an06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Wo“.",
+      "options": [
+        {
+          "text": "der Spielplatz"
+        },
+        {
+          "text": "Wo"
+        },
+        {
+          "text": "ist"
+        }
+      ],
+      "correct": [
+        1,
+        2,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "title": "Nach dem Spielplatz fragen",
+      "titleZh": "问游乐场在哪儿",
+      "sourceId": "alltag-an06",
+      "skill": "write",
+      "passage": "Sie sind im Park und suchen den Spielplatz.",
+      "feedback": {
+        "de": "„Wo ist der Spielplatz?“ Nach „Wo“ steht „ist“.",
+        "zh": "Wo ist der Spielplatz?（游乐场在哪里？）动词 ist 紧跟 Wo。"
+      }
+    }
+  ]
+}

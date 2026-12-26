@@ -1,0 +1,237 @@
+{
+  "id": "finder-39",
+  "title": "An der Bushaltestelle",
+  "zh": "在公交车站",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-am01",
+      "type": "choice",
+      "prompt": "Es ist Dienstag, 7:20 Uhr. Wann fährt der nächste Bus zum Bahnhof?",
+      "options": [
+        {
+          "text": "Um 7:10 Uhr.",
+          "zh": "在7点10分。",
+          "feedback": {
+            "de": "Um 7:10 Uhr ist der Bus schon vor 7:20 Uhr abgefahren.",
+            "zh": "7:10的公交车在7:20之前已经发车。"
+          }
+        },
+        {
+          "text": "Um 7:30 Uhr.",
+          "zh": "在7点30分。"
+        },
+        {
+          "text": "Um 8:10 Uhr.",
+          "zh": "在8点10分。",
+          "feedback": {
+            "de": "8:10 Uhr ist die erste Fahrt am Samstag, nicht die nächste Dienstagsfahrt.",
+            "zh": "8:10是星期六第一班车，不是星期二的下一班车。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Der Fahrplan am Morgen",
+      "titleZh": "早上的时刻表",
+      "sourceId": "alltag-am01",
+      "skill": "read",
+      "passage": "Linie 8 zum Bahnhof: Montag bis Freitag um 7:10, 7:30 und 7:50 Uhr. Samstag: erste Fahrt um 8:10 Uhr.",
+      "feedback": {
+        "de": "Am Dienstag fährt nach 7:20 Uhr zuerst der Bus um 7:30 Uhr.",
+        "zh": "星期二七点二十之后，下一班车是七点半。"
+      }
+    },
+    {
+      "id": "a1-alltag-am02",
+      "type": "listen",
+      "prompt": "Wo hält die Linie 8 heute?",
+      "options": [
+        {
+          "text": "Vor der Apotheke.",
+          "zh": "在药店门口。"
+        },
+        {
+          "text": "Vor der Bäckerei.",
+          "zh": "在面包店门口。",
+          "feedback": {
+            "de": "Heute hält die Linie 8 ausdrücklich nicht vor der Bäckerei.",
+            "zh": "8路公交车今天明确不停在面包店门口。"
+          }
+        },
+        {
+          "text": "Vor dem Bahnhof.",
+          "zh": "在火车站前。",
+          "feedback": {
+            "de": "Der Bahnhof wird nicht als neuer Halteort genannt.",
+            "zh": "广播没有说新停靠地点是火车站。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/0076fa8578b425ef9b9ad26be4ca2095954a9515567579489cf9368e6889e6c5.wav",
+        "slow": "medien/lernen/c30e73828d912d423a58763c299341632237980b15f0701158ef8f21cd7c44d4.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wo hält der Bus heute?",
+      "titleZh": "公交车今天在哪儿停？",
+      "sourceId": "alltag-am02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Der Bus hält vor der Apotheke. Vor der Bäckerei hält er heute nicht.",
+        "zh": "八路车今天停在药店门口，不停在面包店门口。"
+      },
+      "transcript": [
+        "Achtung. Die Linie acht hält heute nicht vor der Bäckerei. Der Bus hält heute vor der Apotheke. Die Abfahrtszeit bleibt gleich."
+      ]
+    },
+    {
+      "id": "a1-alltag-am03",
+      "type": "choice",
+      "prompt": "Welche Linie fährt zum Museum?",
+      "options": [
+        {
+          "text": "Linie 8.",
+          "zh": "8路。",
+          "feedback": {
+            "de": "Linie 8 fährt zum Bahnhof.",
+            "zh": "8路车开往火车站。"
+          }
+        },
+        {
+          "text": "Linie 4.",
+          "zh": "4路。",
+          "feedback": {
+            "de": "Linie 4 fährt zum Stadtpark, nicht zum Museum.",
+            "zh": "4路车开往城市公园，而不是博物馆。"
+          }
+        },
+        {
+          "text": "Linie 6.",
+          "zh": "6路。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "finder",
+      "title": "Eine Anzeige an der Haltestelle",
+      "titleZh": "公交站的显示屏",
+      "sourceId": "alltag-am03",
+      "skill": "read",
+      "passage": "Linie 4: Stadtpark, in 2 Minuten. Linie 6: Museum, in 5 Minuten. Linie 8: Bahnhof, in 9 Minuten.",
+      "feedback": {
+        "de": "Auf der Anzeige steht „Linie 6: Museum“.",
+        "zh": "显示屏上写着：六路车开往博物馆。"
+      }
+    },
+    {
+      "id": "a1-alltag-am04",
+      "type": "listen",
+      "prompt": "Welche Linie fährt vom Rathaus zum Stadtpark?",
+      "options": [
+        {
+          "text": "Linie 4.",
+          "zh": "4路。",
+          "feedback": {
+            "de": "Linie 4 fährt vom Rathaus zum Bahnhof.",
+            "zh": "4路车从市政厅开往火车站。"
+          }
+        },
+        {
+          "text": "Linie 6.",
+          "zh": "6路。"
+        },
+        {
+          "text": "Linie 8.",
+          "zh": "8路。",
+          "feedback": {
+            "de": "Linie 8 wird für diese Fahrt nicht genannt.",
+            "zh": "录音没有说这段行程坐8路车。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/3e02d096ec8548fc7a67804201304babe59ff4fe91586e62a17d647cedc2db20.wav",
+        "slow": "medien/lernen/d5be0c42546b86cacee4c0c1d2aa6abd30d4eea4044a2b4a8888017e733ae5b3.wav"
+      },
+      "sourceType": "finder",
+      "title": "Unterwegs umsteigen",
+      "titleZh": "途中换车",
+      "sourceId": "alltag-am04",
+      "skill": "hear",
+      "feedback": {
+        "de": "Am Rathaus steigt man in die Linie 6 um. Die Linie 4 fährt zum Bahnhof.",
+        "zh": "在市政厅换乘六路车去城市公园。四路车开往火车站。"
+      },
+      "transcript": [
+        "Wenn Sie zum Stadtpark möchten, steigen Sie am Rathaus aus. Dort nehmen Sie die Linie sechs. Die Linie vier fährt von dort zum Bahnhof."
+      ]
+    },
+    {
+      "id": "a1-alltag-am05",
+      "type": "text",
+      "prompt": "Ergänzen Sie: Am Rathaus muss ich ___.",
+      "answers": [
+        "umsteigen"
+      ],
+      "sourceType": "finder",
+      "title": "Den Bus wechseln",
+      "titleZh": "换乘公交车",
+      "sourceId": "alltag-am05",
+      "skill": "write",
+      "passage": "Sie fahren zuerst mit der Linie 8. Am Rathaus nehmen Sie einen anderen Bus. Das Verb heißt „umsteigen“.",
+      "feedback": {
+        "de": "Nach „muss“ steht der Infinitiv „umsteigen“ am Ende. Das heißt, dass man den Bus wechselt.",
+        "zh": "muss 后面的动词原形 umsteigen（换乘）放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-am06",
+      "type": "order",
+      "prompt": "Bilden Sie eine Frage. Beginnen Sie mit „Welche Linie“.",
+      "options": [
+        {
+          "text": "zum Bahnhof"
+        },
+        {
+          "text": "fährt"
+        },
+        {
+          "text": "Welche Linie"
+        }
+      ],
+      "correct": [
+        2,
+        1,
+        0
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "title": "Nach dem richtigen Bus fragen",
+      "titleZh": "询问该坐哪路公交车",
+      "sourceId": "alltag-am06",
+      "skill": "write",
+      "passage": "Sie möchten wissen, welcher Bus zum Bahnhof fährt.",
+      "feedback": {
+        "de": "„Welche Linie fährt zum Bahnhof?“ Nach „Welche Linie“ steht das Verb „fährt“.",
+        "zh": "Welche Linie fährt zum Bahnhof?（哪路车去火车站？）动词 fährt 紧跟 Welche Linie。"
+      }
+    }
+  ]
+}

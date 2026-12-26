@@ -1,0 +1,135 @@
+{
+  "id": "extra-m04-l01-unitPrice",
+  "title": "Pro Stück oder pro Kilo?",
+  "zh": "按个还是按公斤？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m04-l01-unitPrice-1",
+      "type": "choice",
+      "prompt": "Lies das Preisschild und den Einkaufswunsch. Welche Antwort passt?",
+      "zh": "看看价签和顾客的要求。哪种回答合适？",
+      "options": [
+        {
+          "text": "40 Cent",
+          "zh": "40 欧分",
+          "feedback": {
+            "de": "40 Cent ist der Preis für eine Banane; gesucht ist der Preis für zwei.",
+            "zh": "40 欧分是一根香蕉的价格，题目问的是两根。"
+          }
+        },
+        {
+          "text": "80 Cent",
+          "zh": "80 欧分"
+        },
+        {
+          "text": "Bitte erst wiegen.",
+          "zh": "请先称一下。",
+          "feedback": {
+            "de": "Der Preis gilt pro Stück; bei zwei Bananen muss man nicht zuerst wiegen.",
+            "zh": "香蕉按个数计价，买两根无需先称重。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "香蕉每根40欧分。“我想买两根香蕉。”",
+      "title": "Pro Stück oder pro Kilo?",
+      "titleZh": "按个还是按公斤？",
+      "sourceId": "m04-l01",
+      "skill": "read",
+      "passage": "Bananen: 40 Cent pro Stück. „Ich hätte gern zwei Bananen.“",
+      "feedback": {
+        "de": "„Pro Stück“ heißt hier: 40 Cent für jede Banane. Zwei kosten 80 Cent.",
+        "zh": "这里的“pro Stück”是指每根40欧分。两根共80欧分。"
+      }
+    },
+    {
+      "id": "extra-m04-l01-unitPrice-2",
+      "type": "choice",
+      "prompt": "Lies das Preisschild und den Einkaufswunsch. Welche Antwort passt?",
+      "zh": "看看价签和顾客的要求。哪种回答合适？",
+      "options": [
+        {
+          "text": "2 Euro",
+          "zh": "2 欧元",
+          "feedback": {
+            "de": "2 Euro ist der Preis für ein ganzes Kilo, bestellt wird ein halbes.",
+            "zh": "2 欧元是一整公斤的价格，顾客只要半公斤。"
+          }
+        },
+        {
+          "text": "4 Euro",
+          "zh": "4 欧元",
+          "feedback": {
+            "de": "4 Euro entsprächen zwei Kilo; gefragt ist nur ein halbes Kilo.",
+            "zh": "4 欧元是两公斤的价格，题中只买半公斤。"
+          }
+        },
+        {
+          "text": "1 Euro",
+          "zh": "1 欧元"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "苹果每公斤2欧元。“我想买半公斤苹果。”",
+      "title": "Pro Stück oder pro Kilo?",
+      "titleZh": "按个还是按公斤？",
+      "sourceId": "m04-l01",
+      "skill": "read",
+      "passage": "Äpfel: 2 Euro pro Kilo. „Ich hätte gern ein halbes Kilo Äpfel.“",
+      "feedback": {
+        "de": "„Ein halbes Kilo“ kostet die Hälfte von 2 Euro, also 1 Euro.",
+        "zh": "“ein halbes Kilo”是半公斤，价格是2欧元的一半，也就是1欧元。"
+      }
+    },
+    {
+      "id": "extra-m04-l01-unitPrice-3",
+      "type": "choice",
+      "prompt": "Lies das Preisschild und den Einkaufswunsch. Welche Antwort passt?",
+      "zh": "看看价签和顾客的要求。哪种回答合适？",
+      "options": [
+        {
+          "text": "Bitte erst wiegen.",
+          "zh": "请先称一下。"
+        },
+        {
+          "text": "3 Euro",
+          "zh": "3 欧元",
+          "feedback": {
+            "de": "3 Euro wäre der Preis für ein ganzes Kilo; das Gewicht von vier Tomaten ist noch unbekannt.",
+            "zh": "3 欧元是一公斤的价格，但四个西红柿的重量尚不清楚。"
+          }
+        },
+        {
+          "text": "12 Euro",
+          "zh": "12 欧元",
+          "feedback": {
+            "de": "Man darf nicht viermal den Kilopreis rechnen, wenn vier Stück bestellt werden.",
+            "zh": "买四个西红柿，不能直接把每公斤单价乘以四。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "西红柿每公斤3欧元。“我想买四个西红柿。”",
+      "title": "Pro Stück oder pro Kilo?",
+      "titleZh": "按个还是按公斤？",
+      "sourceId": "m04-l01",
+      "skill": "read",
+      "passage": "Tomaten: 3 Euro pro Kilo. „Ich hätte gern vier Tomaten.“",
+      "feedback": {
+        "de": "„Vier Tomaten“ sagt dir die Zahl, aber nicht das Gewicht. Erst nach dem Wiegen kennst du den Preis.",
+        "zh": "“vier Tomaten”只说明数量，没有说明重量。称过才知道总价。"
+      }
+    }
+  ]
+}

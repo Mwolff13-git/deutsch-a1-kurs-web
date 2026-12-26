@@ -1,0 +1,39 @@
+{
+  "id": "special-m01-l04-spelling-illustration",
+  "title": "Ein Buchstabe macht den Unterschied",
+  "zh": "一个字母就能改变拼写",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m01-l04-spelling-illustration-1",
+      "type": "card",
+      "prompt": "Han / Hahn",
+      "zh": "姓氏拼写对比",
+      "sourceType": "a1-instruction-example",
+      "passageZh": "Hahn 这个姓氏在 A 后面多了一个 H。",
+      "sourceId": "m01-l04",
+      "passage": "Ha n / Hahn\nBei Hahn steht nach dem A noch ein H.\nSteht nach dem A noch ein H?"
+    },
+    {
+      "id": "special-m01-l04-spelling-illustration-2",
+      "type": "card",
+      "prompt": "Müller / Möller",
+      "zh": "姓氏拼写对比",
+      "sourceType": "a1-instruction-example",
+      "passageZh": "第二个字母不同：Ü 或 Ö。",
+      "sourceId": "m01-l04",
+      "passage": "Müller / Möller\nDer zweite Buchstabe ist anders: Ü oder Ö.\nSchreibt man das mit Ü oder Ö?"
+    },
+    {
+      "id": "special-m01-l04-spelling-illustration-3",
+      "type": "card",
+      "prompt": "Hofmann / Hoffmann",
+      "zh": "姓氏拼写对比",
+      "sourceType": "a1-instruction-example",
+      "passageZh": "Hofmann 有一个 F，Hoffmann 有两个 F。",
+      "sourceId": "m01-l04",
+      "passage": "Hof mann / Hoffmann\nHofmann hat ein F, Hoffmann hat zwei F.\nSchreibt man das mit Doppel-F?"
+    }
+  ]
+}

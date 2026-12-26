@@ -1,0 +1,877 @@
+{
+  "id": "lernweg-tag-20",
+  "title": "Tag 20 · Wetter und Ausflüge",
+  "zh": "天气与出游",
+  "area": "lernweg",
+  "entries": [
+    {
+      "id": "d20-m08-l03-listen-frage",
+      "type": "card",
+      "prompt": "Wie?",
+      "zh": "怎样？",
+      "words": [
+        {
+          "text": "Wie",
+          "zh": "怎么；如何；什么（问名字）",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/96854c29c1d0bdf005b24dee969d576d19e631e23b454409a53d7c8c165b6906.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/403a01ba187d7988cb0619c278090fa4adde2c34a0e8bfbf1f176710632013d3.wav",
+        "slow": "medien/lernen/d2934db8993821d718df98fe214f57e2af843918a370b901899800f86db480d1.wav"
+      },
+      "ipa": "viː",
+      "sourceType": "lernweg-karte",
+      "help": "Suche, auf welche Weise etwas passiert oder wie es beschrieben wird.",
+      "helpZh": "找出事情是怎么发生的，或它是怎么被描述的。"
+    },
+    {
+      "id": "d20-m08-l03-listen-wort1",
+      "type": "card",
+      "prompt": "das Wetter",
+      "zh": "天气",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Wetter",
+          "zh": "天气",
+          "ipa": "ˈvɛtɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/dde73c23d85486a46beb16b2617642ec334ee6a4c769d11d8c9143dc651189a9.wav",
+        "slow": "medien/lernen/48c70453f7f4a7bfe6f8278f234029a34af781428a08825bc0d22aa98b134ef6.wav"
+      },
+      "ipa": "das ˈvɛtɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Wie wird das Wetter am Sonntag?",
+      "helpZh": "星期天的天气会怎样？"
+    },
+    {
+      "id": "d20-m08-l03-listen-quiz",
+      "type": "listen",
+      "prompt": "Wie ist das Wetter am Nachmittag?",
+      "zh": "下午天气怎么样？",
+      "words": [
+        {
+          "text": "Wie",
+          "zh": "怎么样",
+          "ipa": "viː",
+          "audio": {
+            "normal": "medien/lernen/2fafdc7aadf6dff6ed4a5a7e172e95772b7e7fbc344128dedb369a731b66dbad.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是；这里问天气状况",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "das",
+          "zh": "定冠词，修饰 Wetter",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 8
+        },
+        {
+          "text": "Wetter",
+          "zh": "天气",
+          "start": 12
+        },
+        {
+          "text": "am",
+          "zh": "在（am Nachmittag：在下午）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 19
+        },
+        {
+          "text": "Nachmittag",
+          "zh": "下午",
+          "ipa": "ˈnaːxmɪtaːk",
+          "start": 22
+        }
+      ],
+      "options": [
+        {
+          "text": "Es schneit.",
+          "zh": "下雪。",
+          "feedback": {
+            "de": "Hör auf das genannte Wetterereignis, nicht nur auf die Temperatur.",
+            "zh": "听清提到的天气现象，不要只注意温度。"
+          }
+        },
+        {
+          "text": "Regnerisch und windig.",
+          "zh": "下雨刮风。"
+        },
+        {
+          "text": "Sonnig.",
+          "zh": "晴天。",
+          "feedback": {
+            "de": "Vormittag und Nachmittag haben hier unterschiedliche Wetterangaben.",
+            "zh": "这里上午和下午的天气不同。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/66f44b117e4e1291c6a8044b0d9b8ffc5b966b39fbb826bd6453d4f4caa2c272.wav",
+        "slow": "medien/lernen/c749eb082ec446e6f661057fabcee93088c86566ffdc65d4692be65232ae02ce.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意方式或描述。",
+      "feedback": {
+        "de": "Für den Nachmittag werden Regen und Wind angekündigt.",
+        "zh": "预报说下午有雨，还有风。"
+      },
+      "transcript": "Hier ist das Wetter für morgen in Linden. Am Vormittag ist es sonnig bei zwölf Grad. Am Nachmittag regnet es und es wird windig. Am Abend sind es nur noch acht Grad."
+    },
+    {
+      "id": "d20-m08-l03-read-wort1",
+      "type": "card",
+      "prompt": "sonnig",
+      "zh": "晴朗的",
+      "words": [
+        {
+          "text": "sonnig",
+          "zh": "晴朗的",
+          "ipa": "ˈzɔnɪç",
+          "audio": {
+            "normal": "medien/lernen/d06c934e834157ccea702daf85b4e9d600a0c910ab97a3590b9cc260acf6a2a0.wav",
+            "slow": "medien/lernen/27b789eaeacc62846c0c494261732ccbf9cf2e62484c9b3ee33382de21945d21.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/d06c934e834157ccea702daf85b4e9d600a0c910ab97a3590b9cc260acf6a2a0.wav",
+        "slow": "medien/lernen/27b789eaeacc62846c0c494261732ccbf9cf2e62484c9b3ee33382de21945d21.wav"
+      },
+      "ipa": "ˈzɔnɪç",
+      "sourceType": "lernweg-karte",
+      "help": "Morgen ist es sonnig und warm.",
+      "helpZh": "明天天晴，天气暖和。"
+    },
+    {
+      "id": "d20-m08-l03-read-wort2",
+      "type": "card",
+      "prompt": "trocken",
+      "zh": "不下雨的，干燥的",
+      "words": [
+        {
+          "text": "trocken",
+          "zh": "不下雨的，干燥的；干燥的；无雨的",
+          "ipa": "ˈtɾɔkən",
+          "audio": {
+            "normal": "medien/lernen/3d9606fa2397d32fe23126cc112b9202e056925fc47f6d9ce71a05b1dba1f266.wav",
+            "slow": "medien/lernen/9c810727a353128b6150c79c85caa712af0a2d26b09a2650b545ecdcc5da5266.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/3d9606fa2397d32fe23126cc112b9202e056925fc47f6d9ce71a05b1dba1f266.wav",
+        "slow": "medien/lernen/9c810727a353128b6150c79c85caa712af0a2d26b09a2650b545ecdcc5da5266.wav"
+      },
+      "ipa": "ˈtɾɔkən",
+      "sourceType": "lernweg-karte",
+      "help": "Bis zwölf Uhr bleibt es trocken.",
+      "helpZh": "十二点之前不会下雨。"
+    },
+    {
+      "id": "d20-m08-l03-read-quiz",
+      "type": "choice",
+      "prompt": "Sie möchten am Nachmittag bei Sonne spazieren gehen. Wann passt es?",
+      "zh": "您想下午在阳光下散步。什么时候合适？",
+      "words": [
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "möchten",
+          "zh": "想要",
+          "ipa": "ˈmœçtn̩",
+          "audio": {
+            "normal": "medien/lernen/942492a80b0e5fd923c0a8b3306c9429ec017132e4e0b6581ba40937886d084a.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "am",
+          "zh": "在（am Nachmittag：在下午）",
+          "ipa": "am",
+          "audio": {
+            "normal": "medien/lernen/d22bfa4a138d8467ab75b3dad8d5036f5648c7acd586e8c41325f57cde1a6a91.wav"
+          },
+          "start": 12
+        },
+        {
+          "text": "Nachmittag",
+          "zh": "下午",
+          "ipa": "ˈnaːxmɪtaːk",
+          "start": 15
+        },
+        {
+          "text": "bei",
+          "zh": "在……情况下（bei Sonne：天气晴朗时）",
+          "ipa": "baɪ̯",
+          "audio": {
+            "normal": "medien/lernen/e47e93ddef3668b7de38ac36eb3a8eb9f6db09b5101599269ca42c020ef4a205.wav"
+          },
+          "start": 26
+        },
+        {
+          "text": "Sonne",
+          "zh": "阳光；这里指晴天",
+          "start": 30
+        },
+        {
+          "text": "spazieren",
+          "zh": "与 gehen 连用，表示散步",
+          "ipa": "ʃpaˈt͡siːʁən",
+          "start": 36
+        },
+        {
+          "text": "gehen",
+          "zh": "去（spazieren gehen：去散步）",
+          "ipa": "ˈɡeːən",
+          "audio": {
+            "normal": "medien/lernen/fcffdfe77505ea1b75ca5ec985122a926c0a19ae8c483c2234f5f664ca4219f3.wav"
+          },
+          "start": 46
+        },
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 53
+        },
+        {
+          "text": "passt",
+          "zh": "合适",
+          "ipa": "past",
+          "audio": {
+            "normal": "medien/lernen/ac9debcccded956c61db94513b8b38f7791547470c6ef7fc5ccfad01c202ee0a.wav"
+          },
+          "start": 58
+        },
+        {
+          "text": "es",
+          "zh": "形式主语；这里不必单独翻译",
+          "ipa": "ɛs",
+          "audio": {
+            "normal": "medien/lernen/cf8d56ebb2408d1c5d741944d2eb79e37ebacb63b596fed0eeaf4f7ea3b3151d.wav"
+          },
+          "start": 64
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Samstagnachmittag.",
+          "zh": "星期六下午。",
+          "feedback": {
+            "de": "Am Samstagnachmittag ist Regen vorhergesagt, nicht Sonne.",
+            "zh": "周六下午预报有雨，并非晴天。"
+          }
+        },
+        {
+          "text": "Am Sonntagvormittag.",
+          "zh": "星期日上午。",
+          "feedback": {
+            "de": "Am Sonntagvormittag regnet es; erst am Nachmittag wird Sonne erwartet.",
+            "zh": "周日上午有雨，下午才预计有阳光。"
+          }
+        },
+        {
+          "text": "Am Sonntagnachmittag.",
+          "zh": "星期日下午。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Wetter für Uferstadt\nSamstag: vormittags trocken, nachmittags Regen. 16 °C.\nSonntag: vormittags Regen, nachmittags sonnig. 19 °C.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Nur für den Sonntagnachmittag sagt der Wetterbericht Sonne voraus.",
+        "zh": "天气预报只说星期天下午有太阳。"
+      }
+    },
+    {
+      "id": "d20-m08-l03-review-frage",
+      "type": "card",
+      "prompt": "Wann?",
+      "zh": "什么时候？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c56d971ab2a492f31ac1d17cf436dd083cd950bf7453d5ef7a4e82130cde03f9.wav",
+        "slow": "medien/lernen/837c8419a37621f147c6c50e2bd719e11ea586028e414debf3d9459e30ec9935.wav"
+      },
+      "ipa": "van",
+      "sourceType": "lernweg-karte",
+      "help": "Suche eine Zeit, einen Tag oder ein Datum.",
+      "helpZh": "找出一个时间、星期几或日期。"
+    },
+    {
+      "id": "d20-m08-l03-review-wort1",
+      "type": "card",
+      "prompt": "der Regenschirm",
+      "zh": "雨伞",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Regenschirm",
+          "zh": "雨伞",
+          "ipa": "ˈreːɡənʃˌɪɾm",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a51530051c62d953660bcfc5b25afdaaf387649793760b630e032ec4e8a4a53f.wav",
+        "slow": "medien/lernen/fbdfaee6dc65796b41f05936137c473125272cd8102e25af54303c3cb2240943.wav"
+      },
+      "ipa": "dɛɾ ˈreːɡənʃˌɪɾm",
+      "sourceType": "lernweg-karte",
+      "help": "Nimm bitte einen Regenschirm mit.",
+      "helpZh": "请带一把雨伞。"
+    },
+    {
+      "id": "d20-m08-l03-review-quiz",
+      "type": "choice",
+      "prompt": "Wann brauchen Sie wahrscheinlich einen Regenschirm?",
+      "zh": "您什么时候可能需要雨伞？",
+      "words": [
+        {
+          "text": "Wann",
+          "zh": "什么时候",
+          "ipa": "van",
+          "audio": {
+            "normal": "medien/lernen/83d9392df2cfb286ea2f58ce675e8f178028f3b4f464d45e5ef3890b1cf319e8.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "brauchen",
+          "zh": "需要",
+          "ipa": "ˈbʁaʊ̯xn̩",
+          "audio": {
+            "normal": "medien/lernen/96aa939b82c15e0ec330a07fffefc8b3698884a09478079dec4e11e577477a34.wav"
+          },
+          "start": 5
+        },
+        {
+          "text": "Sie",
+          "zh": "您",
+          "ipa": "ziː",
+          "audio": {
+            "normal": "medien/lernen/9ba7bb60ab72ddf728587b963400c3f767f39a5a88376253d611c01ba7ac3ce9.wav",
+            "slow": "medien/lernen/79089cf0acd1d3098026928a1ba31639afbeabeee783a29b0ee43ed7d579783f.wav"
+          },
+          "start": 14
+        },
+        {
+          "text": "wahrscheinlich",
+          "zh": "可能；很可能",
+          "start": 18
+        },
+        {
+          "text": "einen",
+          "zh": "阳性宾格不定冠词，修饰 Regenschirm",
+          "ipa": "ˈaɪ̯nən",
+          "audio": {
+            "normal": "medien/lernen/efda34fe9573f61d7f15b77b396e140b637e5af62af6a88add9e6cfec78a79b4.wav"
+          },
+          "start": 33
+        },
+        {
+          "text": "Regenschirm",
+          "zh": "雨伞",
+          "ipa": "ˈʁeːɡənˌʃɪʁm",
+          "start": 39
+        }
+      ],
+      "options": [
+        {
+          "text": "Um 14 Uhr.",
+          "zh": "14 点。"
+        },
+        {
+          "text": "Um 11 Uhr.",
+          "zh": "11 点。",
+          "feedback": {
+            "de": "Um 11 Uhr bleibt es laut Wettervorhersage noch trocken; Regen beginnt erst um 13 Uhr.",
+            "zh": "天气预报显示11点仍无雨，13点才开始下雨。"
+          }
+        },
+        {
+          "text": "Um 9 Uhr.",
+          "zh": "9 点。",
+          "feedback": {
+            "de": "Um 9 Uhr liegt die Zeit vor 13 Uhr; bis dahin soll es trocken bleiben.",
+            "zh": "9点在13点之前，预报说此前没有雨。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Heute bleibt es bis 13 Uhr trocken. Ab 13 Uhr regnet es.",
+      "helpZh": "注意时间、星期或日期。",
+      "feedback": {
+        "de": "Regen ist ab 13 Uhr vorhergesagt. 14 Uhr liegt danach.",
+        "zh": "预报说十三点起下雨，十四点在这之后。"
+      }
+    },
+    {
+      "id": "d20-m11-l04-listen-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d20-m11-l04-listen-wort1",
+      "type": "card",
+      "prompt": "der Ausflug",
+      "zh": "短途旅行",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Ausflug",
+          "zh": "短途出游；短途旅行",
+          "ipa": "ˈaʊsflˌuːk",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/52a4dc9440a6e3c709b93d8fb0daec77cd43db6806ad39249a95524172630c06.wav",
+        "slow": "medien/lernen/d830ff727787e490817a6e8b0045bae8bacb684c40c39978f2a6eab6a7224564.wav"
+      },
+      "ipa": "dɛɾ ˈaʊsflˌuːk",
+      "sourceType": "lernweg-karte",
+      "help": "Am Sonntag machen wir einen Ausflug.",
+      "helpZh": "我们星期天去短途旅行。"
+    },
+    {
+      "id": "d20-m11-l04-listen-quiz",
+      "type": "listen",
+      "prompt": "Was ist neu?",
+      "zh": "有什么新变化？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 4
+        },
+        {
+          "text": "neu",
+          "zh": "新的；有变化的",
+          "start": 8
+        }
+      ],
+      "options": [
+        {
+          "text": "Der Tag.",
+          "zh": "日期。"
+        },
+        {
+          "text": "Das Ziel.",
+          "zh": "目的地。",
+          "feedback": {
+            "de": "Das Ziel bleibt der See; geändert wird nur der Tag des Ausflugs.",
+            "zh": "目的地仍然是湖，只改变了出游的日期。"
+          }
+        },
+        {
+          "text": "Die Uhrzeit.",
+          "zh": "时间。",
+          "feedback": {
+            "de": "„Wie geplant um zehn“ sagt ausdrücklich, dass die Uhrzeit gleich bleibt.",
+            "zh": "“wie geplant um zehn”明确说明时间仍为原计划的10点。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/242ea028ba5723695b549c86a3b9a075da5874dacabcde15f81f81d3bfbf0f6b.wav",
+        "slow": "medien/lernen/4484013fa9504c6282bbf80f05d20140bc8daf24ac3eb3fbfc4a8e864bf68e47.wav"
+      },
+      "sourceType": "lernweg-hoeren",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "Ziel und Uhrzeit bleiben gleich. Neu ist der Samstag statt Sonntag.",
+        "zh": "目的地和时间不变，只是从星期天改到星期六。"
+      },
+      "transcript": "Eine Nachricht für die Wandergruppe: Am Sonntag regnet es. Unser Ausflug zum See findet deshalb am Samstag statt. Wir starten wie geplant um zehn Uhr."
+    },
+    {
+      "id": "d20-m11-l04-read-wort1",
+      "type": "card",
+      "prompt": "das Wetter",
+      "zh": "天气",
+      "words": [
+        {
+          "text": "das",
+          "zh": "这个；中性定冠词；这；这个",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Wetter",
+          "zh": "天气",
+          "ipa": "ˈvɛtɜ",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/dde73c23d85486a46beb16b2617642ec334ee6a4c769d11d8c9143dc651189a9.wav",
+        "slow": "medien/lernen/48c70453f7f4a7bfe6f8278f234029a34af781428a08825bc0d22aa98b134ef6.wav"
+      },
+      "ipa": "das ˈvɛtɜ",
+      "sourceType": "lernweg-karte",
+      "help": "Wie ist das Wetter morgen?",
+      "helpZh": "明天天气怎么样？"
+    },
+    {
+      "id": "d20-m11-l04-read-wort2",
+      "type": "card",
+      "prompt": "der Regen",
+      "zh": "雨",
+      "words": [
+        {
+          "text": "der",
+          "zh": "定冠词（常用于阳性主格）；阴性名词第三格（与格）的定冠词",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "Regen",
+          "zh": "雨",
+          "ipa": "ˈreːɡən",
+          "start": 4
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/d58017660bbd1f6aa80364090530aca3341a9f8c495fc9a790116cbf9ce523d1.wav",
+        "slow": "medien/lernen/6fee446ffab1647ace78d5a2d854955756da805e6b564f5772bc750b0076686d.wav"
+      },
+      "ipa": "dɛɾ ˈreːɡən",
+      "sourceType": "lernweg-karte",
+      "help": "Bei Regen bleiben wir hier.",
+      "helpZh": "如果下雨，我们就待在这里。"
+    },
+    {
+      "id": "d20-m11-l04-read-quiz",
+      "type": "choice",
+      "prompt": "Wo ist der Treffpunkt bei Regen?",
+      "zh": "下雨时在哪里见面？",
+      "words": [
+        {
+          "text": "Wo",
+          "zh": "在哪里",
+          "ipa": "voː",
+          "audio": {
+            "normal": "medien/lernen/1eb73d7ce401d94938893606e6236d9c5e4c6ec47992ec8fbdc8e0cdad978ff6.wav",
+            "slow": "medien/lernen/e900b3f001397d72ab9677e014037ff76bd6d072a799c324a45a1363ddb3f6ac.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "ist",
+          "zh": "是；这里问地点",
+          "ipa": "ɪst",
+          "audio": {
+            "normal": "medien/lernen/679417d99f34450e724245e9089c5882893cf7c102b667d4e7668f0418dea03d.wav"
+          },
+          "start": 3
+        },
+        {
+          "text": "der",
+          "zh": "定冠词，修饰 Treffpunkt",
+          "ipa": "deːɐ̯",
+          "audio": {
+            "normal": "medien/lernen/dc19fa42544f12425fc7f89f5527123bf11ef9e6aa4aca2e6e63716d1a7212da.wav"
+          },
+          "start": 7
+        },
+        {
+          "text": "Treffpunkt",
+          "zh": "集合地点；见面的地方",
+          "start": 11
+        },
+        {
+          "text": "bei",
+          "zh": "在……情况下",
+          "ipa": "baɪ̯",
+          "audio": {
+            "normal": "medien/lernen/e47e93ddef3668b7de38ac36eb3a8eb9f6db09b5101599269ca42c020ef4a205.wav"
+          },
+          "start": 22
+        },
+        {
+          "text": "Regen",
+          "zh": "下雨；雨天",
+          "ipa": "ˈʁeːɡən",
+          "start": 26
+        }
+      ],
+      "options": [
+        {
+          "text": "Am Museum.",
+          "zh": "在博物馆那儿。",
+          "feedback": {
+            "de": "Bei Regen besucht die Gruppe später das Museum; der Treffpunkt bleibt vor dem Rathaus.",
+            "zh": "下雨时大家稍后参观博物馆，但集合地点仍是市政厅前。"
+          }
+        },
+        {
+          "text": "Vor dem Rathaus.",
+          "zh": "在市政厅前。"
+        },
+        {
+          "text": "Im Park.",
+          "zh": "在公园里。",
+          "feedback": {
+            "de": "Der Park gehört zum Picknick bei Sonne; bei jedem Wetter trifft man sich vor dem Rathaus.",
+            "zh": "公园是晴天野餐地点，无论天气如何都在市政厅前集合。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Plan für Sonntag: Bei Sonne machen wir ein Picknick im Park. Bei Regen besuchen wir das Stadtmuseum. Wir treffen uns bei jedem Wetter um elf vor dem Rathaus.",
+      "helpZh": "注意地点。",
+      "feedback": {
+        "de": "„Bei jedem Wetter“ heißt, dass auch bei Regen alle zuerst vor dem Rathaus zusammenkommen.",
+        "zh": "「不管天气如何」表示即使下雨，大家也先在市政厅前集合。"
+      }
+    },
+    {
+      "id": "d20-m11-l04-review-frage",
+      "type": "card",
+      "prompt": "Was?",
+      "zh": "什么？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/7d3cd42747a5824f32da09165f4ba856b3b4112ee018bfb3ce6a80afc17ccd52.wav",
+        "slow": "medien/lernen/1ad18dede4a79f1cf8b329d9c3f686f999484502f094c5b15e32ddc1b94cffb7.wav"
+      },
+      "ipa": "vas",
+      "sourceType": "lernweg-karte",
+      "help": "Suche den passenden Gegenstand oder die Handlung.",
+      "helpZh": "找出题目问的是哪个东西或什么动作。"
+    },
+    {
+      "id": "d20-m11-l04-review-wort1",
+      "type": "card",
+      "prompt": "bewölkt",
+      "zh": "多云的",
+      "words": [
+        {
+          "text": "bewölkt",
+          "zh": "多云的",
+          "ipa": "bəvˈœlkt",
+          "audio": {
+            "normal": "medien/lernen/a4d22084520b3a47614eb1836596b825432a6f8f871c8be95348149a05d9a68c.wav",
+            "slow": "medien/lernen/83e8026bc2be9d0a09e6bdc1ae57693c58c321141f4b3f9df4c834eb819c5dc3.wav"
+          },
+          "start": 0
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a4d22084520b3a47614eb1836596b825432a6f8f871c8be95348149a05d9a68c.wav",
+        "slow": "medien/lernen/83e8026bc2be9d0a09e6bdc1ae57693c58c321141f4b3f9df4c834eb819c5dc3.wav"
+      },
+      "ipa": "bəvˈœlkt",
+      "sourceType": "lernweg-karte",
+      "help": "Am Morgen ist es bewölkt.",
+      "helpZh": "早上多云。"
+    },
+    {
+      "id": "d20-m11-l04-review-quiz",
+      "type": "choice",
+      "prompt": "Was bedeutet das?",
+      "zh": "这是什么意思？",
+      "words": [
+        {
+          "text": "Was",
+          "zh": "什么",
+          "ipa": "vas",
+          "audio": {
+            "normal": "medien/lernen/8eb809ec9c90ab2d6ff7919ee34c5b7a31b6a0667352b7c6e76b70497633e9d1.wav"
+          },
+          "start": 0
+        },
+        {
+          "text": "bedeutet",
+          "zh": "意思是；表示",
+          "ipa": "bəˈdɔʏ̯tət",
+          "start": 4
+        },
+        {
+          "text": "das",
+          "zh": "这；指题目里的内容",
+          "ipa": "das",
+          "audio": {
+            "normal": "medien/lernen/f294290c94e58cbeca422b4bfa01b610d2258d009f5a5faa26f74c90c624fbea.wav"
+          },
+          "start": 13
+        }
+      ],
+      "options": [
+        {
+          "text": "Es schneit.",
+          "zh": "下雪。",
+          "feedback": {
+            "de": "„Bewölkt“ bedeutet, dass Wolken da sind; von Schnee steht nichts im Satz.",
+            "zh": "“bewölkt”表示多云，句子没有说下雪。"
+          }
+        },
+        {
+          "text": "Es gibt Wolken, aber keinen Regen.",
+          "zh": "有云，但不下雨。"
+        },
+        {
+          "text": "Es regnet den ganzen Morgen.",
+          "zh": "整整一上午都下雨。",
+          "feedback": {
+            "de": "„Trocken“ heißt hier, dass es nicht regnet; Regen am ganzen Morgen widerspricht dem.",
+            "zh": "“trocken”在这里表示没有雨，与整个上午下雨相矛盾。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "lernweg-lesen",
+      "passage": "Am Morgen ist es bewölkt, aber es bleibt trocken.",
+      "helpZh": "注意问题问的事物或行为。",
+      "feedback": {
+        "de": "„Bewölkt“ bedeutet, dass es Wolken gibt. „Trocken“ heißt hier, dass es nicht regnet.",
+        "zh": "「Bewölkt」就是多云；这里的「trocken」是不下雨。"
+      }
+    },
+    {
+      "id": "d20-web-write",
+      "type": "self",
+      "prompt": "Beschreibe das Wetter und nenne passende Kleidung.",
+      "zh": "描述天气，并写出合适的衣服。",
+      "solution": "Es regnet und ist kalt. Ich nehme meine Jacke mit.",
+      "sourceType": "lernweg-schreiben"
+    }
+  ]
+}

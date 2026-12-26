@@ -1,0 +1,272 @@
+{
+  "id": "a1-m05-l04",
+  "title": "Bezahlen und umtauschen",
+  "zh": "付款和换货",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m05-l04-read",
+      "type": "choice",
+      "prompt": "Wohin müssen Sie für den Umtausch gehen?",
+      "options": [
+        {
+          "text": "Zur Kasse im ersten Stock.",
+          "zh": "到地面层上一层（德国的一楼）的收银台。",
+          "feedback": {
+            "de": "Der Text verweist zum Service im Erdgeschoss, nicht zur Kasse im ersten Stock.",
+            "zh": "通知说要到地面层的服务台，不是上一层的收银台。"
+          }
+        },
+        {
+          "text": "Zum Eingang im Untergeschoss.",
+          "zh": "到地下层的入口。",
+          "feedback": {
+            "de": "Der Eingang im Untergeschoss wird nicht als Umtauschstelle genannt.",
+            "zh": "通知没有说地下层的入口是退换货地点。"
+          }
+        },
+        {
+          "text": "Zum Service im Erdgeschoss.",
+          "zh": "到地面层的服务台。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m05-l04-read",
+      "skill": "read",
+      "passage": "Umtausch im Kaufhaus Damm\nMit Kassenbon bis 14 Tage nach dem Einkauf.\nBitte gehen Sie zum Service im Erdgeschoss.\nÖffnungszeiten: Montag bis Samstag, 10–18 Uhr.",
+      "feedback": {
+        "de": "Für einen Umtausch schickt der Hinweis die Kunden zum Service im Erdgeschoss.",
+        "zh": "告示要求顾客到 Service im Erdgeschoss，也就是地面层的服务台办理换货。"
+      }
+    },
+    {
+      "id": "m05-l04-listen",
+      "type": "listen",
+      "prompt": "An welcher Kasse kann man mit Karte bezahlen?",
+      "options": [
+        {
+          "text": "An Kasse zwei.",
+          "zh": "在2号收银台。",
+          "feedback": {
+            "de": "An Kasse zwei ist laut Ansage nur Barzahlung möglich.",
+            "zh": "广播说2号收银台今天只能用现金付款。"
+          }
+        },
+        {
+          "text": "An Kasse eins.",
+          "zh": "在1号收银台。"
+        },
+        {
+          "text": "An Kasse drei.",
+          "zh": "在3号收银台。",
+          "feedback": {
+            "de": "Kasse drei wird nicht für Kartenzahlung genannt.",
+            "zh": "广播没有说3号收银台可以刷卡。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/096d95eaa7581dc87ea9c582785deea01151ff8dfbbff3d414ddf8d7b2d43407.wav",
+        "slow": "medien/lernen/ebedcd752e5d2706bfc563838f3a870d4bf79a883d73ff94ebbf88454380d4f0.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m05-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Mit Karte bezahlt man an Kasse eins. Kasse zwei nimmt heute Bargeld.",
+        "zh": "广播说要刷卡请去 Kasse eins。2 号收银台今天只收现金。"
+      },
+      "transcript": [
+        "Liebe Kundinnen und Kunden, an Kasse zwei ist heute nur Barzahlung möglich.",
+        "Wenn Sie mit Karte bezahlen möchten, gehen Sie bitte zu Kasse eins. Vielen Dank."
+      ]
+    },
+    {
+      "id": "m05-l04-review",
+      "type": "choice",
+      "prompt": "Ihr Einkauf kostet acht Euro. Wie können Sie bezahlen?",
+      "options": [
+        {
+          "text": "Bar.",
+          "zh": "付现金。"
+        },
+        {
+          "text": "Nur mit Karte.",
+          "zh": "只能刷卡。",
+          "feedback": {
+            "de": "Kartenzahlung ist erst ab zehn Euro möglich; acht Euro liegen darunter.",
+            "zh": "至少十欧元才能刷卡；八欧元低于这个金额。"
+          }
+        },
+        {
+          "text": "Bar oder mit Karte.",
+          "zh": "现金或刷卡均可。",
+          "feedback": {
+            "de": "Unter zehn Euro gilt laut Schild nur Barzahlung.",
+            "zh": "牌子上说低于十欧元时只能用现金付款。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m05-l04-review",
+      "skill": "read",
+      "passage": "Mit Karte ab 10 €. Unter 10 € bitte bar bezahlen.",
+      "feedback": {
+        "de": "Die Kartenzahlung beginnt bei zehn Euro. Acht Euro sind weniger, deshalb musst du bar bezahlen.",
+        "zh": "ab 10 € 指 10 欧元起。8 欧元低于这个金额，需要付现金。"
+      }
+    },
+    {
+      "id": "m05-l04-write",
+      "type": "self",
+      "prompt": "Sie haben am Montag Schuhe gekauft. Die Schuhe sind zu klein. Schreiben Sie dem Geschäft. Fragen Sie, ob Sie die Schuhe am Samstag umtauschen können.",
+      "solution": "Guten Tag, ich habe am Montag Schuhe bei Ihnen gekauft. Sie sind zu klein. Kann ich sie am Samstag umtauschen? Vielen Dank, Yan Chen",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m05-l04-write",
+      "skill": "write",
+      "criteria": [
+        "Schreiben Sie, was Sie am Montag gekauft haben.",
+        "Erklären Sie den Grund für den Umtausch.",
+        "Fragen Sie, ob der Umtausch am Samstag möglich ist."
+      ],
+      "criteriaZh": [
+        "写出您星期一买了什么。",
+        "解释换货原因。",
+        "问星期六是否可以换货。"
+      ]
+    },
+    {
+      "id": "m05-l04-lh1",
+      "type": "listen",
+      "prompt": "Wo kann man mit Karte bezahlen?",
+      "options": [
+        {
+          "text": "An Kasse 2.",
+          "zh": "在2号收银台。",
+          "feedback": {
+            "de": "Kasse zwei nimmt laut Ansage heute nur Bargeld.",
+            "zh": "广播说2号收银台今天只收现金。"
+          }
+        },
+        {
+          "text": "An Kasse 3.",
+          "zh": "在3号收银台。"
+        },
+        {
+          "text": "An Kasse 1.",
+          "zh": "在1号收银台。",
+          "feedback": {
+            "de": "Auch Kasse eins nimmt heute nur Bargeld. Kartenzahlung ist an Kasse drei möglich.",
+            "zh": "1号收银台今天也只收现金，3号收银台可以刷卡。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/361eebc0b3c972e03805db3a9871a5b3da78e8cf609b514466b37907e0df1d7a.wav",
+        "slow": "medien/lernen/8d4c8e90f3354f1ebb9e6c6627eb1be0fb628f7386a46d25a49ce26c85f35a3a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m05-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：An Kasse 3. 请对照听力原文。"
+      },
+      "transcript": [
+        "An den Kassen eins und zwei zahlen Sie heute nur bar. An Kasse drei können Sie auch mit Karte zahlen."
+      ]
+    },
+    {
+      "id": "m05-l04-lh2",
+      "type": "listen",
+      "prompt": "Wo kann man mit Karte bezahlen?",
+      "options": [
+        {
+          "text": "An Kasse 5.",
+          "zh": "在5号收银台。",
+          "feedback": {
+            "de": "An Kasse fünf kannst du nur bar bezahlen.",
+            "zh": "5号收银台只能付现金。"
+          }
+        },
+        {
+          "text": "An Kasse 6.",
+          "zh": "在6号收银台。",
+          "feedback": {
+            "de": "Kasse sechs ist geschlossen. Kartenzahlung ist an Kasse vier möglich.",
+            "zh": "6号收银台关闭，4号收银台才可以刷卡。"
+          }
+        },
+        {
+          "text": "An Kasse 4.",
+          "zh": "在4号收银台。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/4392c51c83bb8cddc24f28f87eacd2ed54bffea05e9fb321ec84f0e307022c5f.wav",
+        "slow": "medien/lernen/1d560066562d80101817ebb89e7b1e7a17ee8598c82147a2ebc50f9c4530502a.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m05-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：An Kasse 4. 请对照听力原文。"
+      },
+      "transcript": [
+        "Kartenzahlung ist heute nur an Kasse vier möglich. Kasse fünf ist nur für Bargeld. Kasse sechs ist geschlossen."
+      ]
+    },
+    {
+      "id": "m05-l04-lr2",
+      "type": "choice",
+      "prompt": "Wohin gehen Sie für den Umtausch?",
+      "options": [
+        {
+          "text": "In den ersten Stock.",
+          "zh": "到地面层上一层（德国的一楼）。"
+        },
+        {
+          "text": "Ins Erdgeschoss.",
+          "zh": "到地面层。",
+          "feedback": {
+            "de": "Im Erdgeschoss ist nur Verkauf. Umtauschen kannst du im ersten Stock.",
+            "zh": "地面层只有销售服务；换货要到地面层上一层。"
+          }
+        },
+        {
+          "text": "Vor den Eingang.",
+          "zh": "到入口前。",
+          "feedback": {
+            "de": "Vor dem Eingang befindet sich die Information, nicht die Umtauschstelle.",
+            "zh": "入口前是咨询处，不是换货处。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m05-l04-lr2",
+      "skill": "read",
+      "passage": "Umtausch mit Kassenbon im ersten Stock. Im Erdgeschoss ist nur Verkauf. Die Information ist vor dem Eingang.",
+      "feedback": {
+        "zh": "正确答案：In den ersten Stock. 请对照阅读材料。"
+      }
+    }
+  ]
+}

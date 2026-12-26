@@ -1,0 +1,169 @@
+{
+  "id": "themenwortschatz-m02",
+  "title": "Zahlen und Termine",
+  "zh": "数字与预约",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-7308520ee08b34dcd4d0",
+      "type": "card",
+      "prompt": "der Arzt",
+      "zh": "医生（男）",
+      "words": [
+        {
+          "text": "der Arzt",
+          "zh": "医生（男）",
+          "ipa": "dɛɾ ˈaɾtst"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/a5e6e19e103d60d192bbcc3a2406bd0542c256a86fad801bd8165fcc24b2b088.wav",
+        "slow": "medien/lernen/655d8eb6dbc7ce36cb6d5dc7db2f84e322baa6e3e6ac7d4eb2b5e0d73334f4b9.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-7308520ee08b34dcd4d0",
+      "passage": "Ich habe morgen einen Termin beim Arzt."
+    },
+    {
+      "id": "orig-1bad0292271ec9e9441f",
+      "type": "card",
+      "prompt": "krank",
+      "zh": "生病的",
+      "words": [
+        {
+          "text": "krank",
+          "zh": "生病的",
+          "ipa": "ˈkɾaŋk"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/1e79a021878abe5b87ec79d7185d63dd28e8061f2b055155bc45edb91d7629e4.wav",
+        "slow": "medien/lernen/2cf9570c9fb90465fc467612bcec71bd85da99ad90846301626d878edefeb418.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-1bad0292271ec9e9441f",
+      "passage": "Ich bin krank und bleibe heute zu Hause."
+    },
+    {
+      "id": "orig-9f45d4c941bbc079b5d4",
+      "type": "card",
+      "prompt": "die Ärztin",
+      "zh": "医生（女）",
+      "words": [
+        {
+          "text": "die Ärztin",
+          "zh": "医生（女）",
+          "ipa": "diː ˈɛɾtstɪn"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/4fd3fc1fab0e0a775a9bc719c03f894d0362c3ba238502971b25bbaed9df6f18.wav",
+        "slow": "medien/lernen/8ff36d89c8b4d3a16b0a08c17b7b66dd908c44d9d5f95773130a7bc49a2d08a7.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-9f45d4c941bbc079b5d4",
+      "passage": "Die Ärztin hat am Freitag noch einen Termin frei."
+    },
+    {
+      "id": "orig-eeddfcdb0ad5a31ef04d",
+      "type": "card",
+      "prompt": "die Schmerzen",
+      "zh": "疼痛",
+      "words": [
+        {
+          "text": "die Schmerzen",
+          "zh": "疼痛",
+          "ipa": "diː ˈʃmɛɾtsən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/2dcafdbd5daeab6db7b5e457cd944a7a12536a72c3fdb346db217a6aa6d5d727.wav",
+        "slow": "medien/lernen/757439d78ac805ff56767cafb2fe396b542d9932e8574e5963f883863d0f005c.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-eeddfcdb0ad5a31ef04d",
+      "passage": "Ich habe Schmerzen im Rücken."
+    },
+    {
+      "id": "orig-a591c4ab9b3964582a70",
+      "type": "card",
+      "prompt": "das Fieber",
+      "zh": "发烧",
+      "words": [
+        {
+          "text": "das Fieber",
+          "zh": "发烧",
+          "ipa": "das ˈfiːbɜ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/9c7a029ac667b9048bd1e010bf2d505118b488527b05dcee35eed1100da1ff11.wav",
+        "slow": "medien/lernen/d5483b0d5a8e45113c9c8a3d5aa6cf36469e1351b97f0635bfc71f8fa2a5ee82.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-a591c4ab9b3964582a70",
+      "passage": "Mein Kind hat Fieber."
+    },
+    {
+      "id": "orig-8a61dc2b18fd4b2e1526",
+      "type": "card",
+      "prompt": "übermorgen",
+      "zh": "后天",
+      "words": [
+        {
+          "text": "übermorgen",
+          "zh": "后天",
+          "ipa": "ˈyːbɐˌmɔʁɡn̩"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c331495c1f6dc4a1b1c149db5290bd60b36171fece4737f74059867369795e15.wav",
+        "slow": "medien/lernen/7664fcfb433bc799badb7b698f1b3801341a2ed940a9d5cdf376275d31e42fc5.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-8a61dc2b18fd4b2e1526",
+      "passage": "Können Sie übermorgen um zehn kommen?"
+    },
+    {
+      "id": "orig-41a59dfed2f282bab64b",
+      "type": "card",
+      "prompt": "der Kalender",
+      "zh": "日历；日程表",
+      "words": [
+        {
+          "text": "der Kalender",
+          "zh": "日历；日程表",
+          "ipa": "dɛɾ kaˈlɛndɐ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/68b54f9c419af53bbe465387c1f8a8a7186b41a4ad3ebb0c82a3af06601e72c3.wav",
+        "slow": "medien/lernen/da1dc0deea87ba1c096644a35396091bdb2a7cb4a367aa523471c585f5f1c68d.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-41a59dfed2f282bab64b",
+      "passage": "Der Termin steht in meinem Kalender."
+    },
+    {
+      "id": "orig-62aa036a6c3ebe917c1b",
+      "type": "card",
+      "prompt": "nächste Woche",
+      "zh": "下周",
+      "words": [
+        {
+          "text": "nächste Woche",
+          "zh": "下周",
+          "ipa": "ˈnɛçstə ˈvɔxə"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/70d40f74dbf340ca4a992b07f5e9bb2ee7a93234c82b49771babd6aa8f4fee2f.wav",
+        "slow": "medien/lernen/8089680aefe711d8436ad859833cefb35422e0c90f03d7d03782de3573b32a56.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-62aa036a6c3ebe917c1b",
+      "passage": "Nächste Woche ist die Praxis wieder offen."
+    }
+  ]
+}

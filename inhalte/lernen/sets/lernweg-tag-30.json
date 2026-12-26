@@ -110,7 +110,7 @@
       "id": "d30-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Wann treffen sie sich?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "他们什么时候见面？",
       "options": [
         {
           "text": "10:00",
@@ -257,7 +257,7 @@
       "id": "d30-redaktion-02-quiz",
       "type": "choice",
       "prompt": "Was bietet Mia an?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Mia 提出了什么建议？",
       "options": [
         {
           "text": "Morgen zehn Uhr.",
@@ -295,7 +295,7 @@
       "id": "d30-redaktion-03-a",
       "type": "card",
       "prompt": "Mit Bargeld, bitte.",
-      "zh": "请用现金。",
+      "zh": "用现金，谢谢。",
       "words": [
         {
           "text": "Mit",
@@ -379,7 +379,7 @@
       "id": "d30-redaktion-03-quiz",
       "type": "choice",
       "prompt": "Wie kannst du heute bezahlen?",
-      "zh": "注意方式或描述。",
+      "zh": "今天你可以怎样付款？",
       "options": [
         {
           "text": "Mit Karte.",

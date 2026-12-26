@@ -1,0 +1,242 @@
+{
+  "id": "finder-14",
+  "title": "Wetter und Ausflüge",
+  "zh": "天气与郊游",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "a1-alltag-v01",
+      "type": "choice",
+      "prompt": "Wann regnet es am Samstag?",
+      "options": [
+        {
+          "text": "Vor 10 Uhr.",
+          "zh": "10点之前。",
+          "feedback": {
+            "de": "Am Samstagvormittag ist es sonnig; der Regen beginnt erst ab 14 Uhr.",
+            "zh": "星期六上午晴朗，14点起才下雨。"
+          }
+        },
+        {
+          "text": "Ab 14 Uhr.",
+          "zh": "14点起。"
+        },
+        {
+          "text": "Den ganzen Tag.",
+          "zh": "一整天。",
+          "feedback": {
+            "de": "Es regnet nicht den ganzen Tag: Am Vormittag scheint die Sonne.",
+            "zh": "不是一整天都下雨，上午是晴天。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "finder",
+      "title": "Wetter am Samstag",
+      "titleZh": "星期六的天气",
+      "sourceId": "alltag-v01",
+      "skill": "read",
+      "passage": "Am Samstag ist es am Vormittag sonnig. Ab 14 Uhr regnet es. Am Sonntag bleibt es den ganzen Tag trocken.",
+      "feedback": {
+        "de": "Am Samstag regnet es ab 14 Uhr. Am Vormittag scheint die Sonne.",
+        "zh": "星期六从十四点开始下雨，上午是晴天。"
+      }
+    },
+    {
+      "id": "a1-alltag-v02",
+      "type": "listen",
+      "prompt": "Wo trifft sich die Gruppe?",
+      "options": [
+        {
+          "text": "Vor dem Eingang.",
+          "zh": "在入口外。",
+          "feedback": {
+            "de": "„Nicht vor dem Eingang“ schließt den alten Treffpunkt ausdrücklich aus.",
+            "zh": "“nicht vor dem Eingang”明确排除了入口外的旧集合地点。"
+          }
+        },
+        {
+          "text": "Im Garten.",
+          "zh": "在花园里。",
+          "feedback": {
+            "de": "Im Garten wird in der Durchsage kein Treffpunkt angekündigt.",
+            "zh": "广播没有说在花园集合。"
+          }
+        },
+        {
+          "text": "In der Eingangshalle.",
+          "zh": "在入口大厅。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/b8a60dbf0cb56882b53425a1dccf2af4776060843950324e2b5a8c5a7fc1a620.wav",
+        "slow": "medien/lernen/2c47d2c7be002e07647ea06d25ab2c17342be515865b1b76bc3a1b72452dc8b3.wav"
+      },
+      "sourceType": "finder",
+      "title": "Neuer Treffpunkt bei Regen",
+      "titleZh": "下雨时的新集合点",
+      "sourceId": "alltag-v02",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die Gruppe trifft sich in der Eingangshalle. Vor dem Eingang war der alte Treffpunkt.",
+        "zh": "大家在入口大厅集合。原来的集合地点在入口外面。"
+      },
+      "transcript": [
+        "Achtung, unser Treffpunkt hat sich geändert. Wir treffen uns wegen des Regens in der Eingangshalle, nicht vor dem Eingang. Die Uhrzeit bleibt gleich."
+      ]
+    },
+    {
+      "id": "a1-alltag-v03",
+      "type": "choice",
+      "prompt": "Was wollen die beiden morgen machen?",
+      "options": [
+        {
+          "text": "Ins Museum gehen.",
+          "zh": "去博物馆。"
+        },
+        {
+          "text": "Mit dem Rad zum See fahren.",
+          "zh": "骑自行车去湖边。",
+          "feedback": {
+            "de": "Leila schreibt ausdrücklich, dass sie nicht mit dem Rad zum See fahren.",
+            "zh": "Leila 明确写道，他们不会骑自行车去湖边。"
+          }
+        },
+        {
+          "text": "Am See schwimmen.",
+          "zh": "在湖里游泳。",
+          "feedback": {
+            "de": "Die beiden wollen ins Museum; Schwimmen ist nicht geplant.",
+            "zh": "两人想去博物馆，没有安排游泳。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "finder",
+      "title": "Plan für den Sonntag",
+      "titleZh": "星期日的计划",
+      "sourceId": "alltag-v03",
+      "skill": "read",
+      "passage": "Hallo Ben, morgen ist es kalt und windig. Wir fahren nicht mit dem Rad zum See. Wir gehen ins Museum. Treffen wir uns um halb elf vor dem Museum? Viele Grüße, Leila",
+      "feedback": {
+        "de": "Sie gehen ins Museum. Die Radtour zum See findet nicht statt.",
+        "zh": "他们要去博物馆，不去骑车游湖。"
+      }
+    },
+    {
+      "id": "a1-alltag-v04",
+      "type": "listen",
+      "prompt": "Wann fährt der erste Bus?",
+      "options": [
+        {
+          "text": "Um 9:15 Uhr.",
+          "zh": "在9点15分。",
+          "feedback": {
+            "de": "„Viertel vor zehn“ ist 9:45 Uhr, nicht 9:15 Uhr.",
+            "zh": "“Viertel vor zehn”是9:45，不是9:15。"
+          }
+        },
+        {
+          "text": "Um 9:45 Uhr.",
+          "zh": "在9点45分。"
+        },
+        {
+          "text": "Um 11 Uhr.",
+          "zh": "在11点。",
+          "feedback": {
+            "de": "Um 11 Uhr fährt der nächste Bus; gefragt ist der erste.",
+            "zh": "11点是下一班车，问题问的是第一班。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/622ab465472ebb43dd55843ed1fbe60adbbe7c02483cccdaf75fd471e2db32c1.wav",
+        "slow": "medien/lernen/43e83df71339f4dd48f66efe65be81a8279984a776fd5bc9dbdbcd837d17cd2b.wav"
+      },
+      "sourceType": "finder",
+      "title": "Wann fährt der Bus?",
+      "titleZh": "公交车什么时候开？",
+      "sourceId": "alltag-v04",
+      "skill": "hear",
+      "feedback": {
+        "de": "„Viertel vor zehn“ heißt 9:45 Uhr. Elf Uhr ist die Zeit für den nächsten Bus.",
+        "zh": "Viertel vor zehn 是九点四十五分。十一点开的是下一班车。"
+      },
+      "transcript": [
+        "Der Bus zum Park fährt heute um Viertel vor zehn. Bitte kommen Sie zehn Minuten früher zur Haltestelle. Der nächste Bus fährt erst um elf."
+      ]
+    },
+    {
+      "id": "a1-alltag-v05",
+      "type": "text",
+      "prompt": "Ergänzen Sie den trennbaren Teil: Ich nehme morgen einen Regenschirm ___.",
+      "answers": [
+        "mit"
+      ],
+      "sourceType": "finder",
+      "title": "Ein Regenschirm für morgen",
+      "titleZh": "明天带把伞",
+      "sourceId": "alltag-v05",
+      "skill": "write",
+      "passage": "Morgen regnet es. Sie möchten einen Regenschirm mitnehmen.",
+      "feedback": {
+        "de": "„Mitnehmen“ ist trennbar: „Ich nehme morgen einen Regenschirm mit.“",
+        "zh": "mitnehmen 是可分动词。在这里，mit 放在句末。"
+      }
+    },
+    {
+      "id": "a1-alltag-v06",
+      "type": "order",
+      "prompt": "Bilden Sie einen Satz. Beginnen Sie mit „Bei Regen“.",
+      "options": [
+        {
+          "text": "wir"
+        },
+        {
+          "text": "Bei Regen"
+        },
+        {
+          "text": "zu Hause"
+        },
+        {
+          "text": "bleiben"
+        }
+      ],
+      "correct": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "sourceType": "finder",
+      "orders": [
+        [
+          1,
+          3,
+          0,
+          2
+        ]
+      ],
+      "title": "Bei Regen anders planen",
+      "titleZh": "下雨时改计划",
+      "sourceId": "alltag-v06",
+      "skill": "write",
+      "passage": "Sie ändern den Plan. Die Wetterangabe soll am Anfang stehen.",
+      "feedback": {
+        "de": "„Bei Regen bleiben wir zu Hause.“ Nach „Bei Regen“ steht direkt das Verb „bleiben“.",
+        "zh": "Bei Regen bleiben wir zu Hause。（下雨的话，我们就待在家里。）动词 bleiben 紧跟在 Bei Regen 后面。"
+      }
+    }
+  ]
+}

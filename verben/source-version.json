@@ -10,7 +10,7 @@
   "inventoryCounts": {
     "files": 873,
     "audio": 792,
-    "overlays": 43
+    "overlays": 46
   },
   "files": [
     {
@@ -3995,8 +3995,8 @@
     },
     {
       "path": "data/v16-practice.json",
-      "sha256": "3c45d8e71d349554ebc4c8da85551ec1b405abef4ab4a2964007fbdcea141419",
-      "source": "upstream"
+      "sha256": "8838821b4bb5688768c35a38a4622093565799983ce190282d33fb58266dae35",
+      "source": "overlay"
     },
     {
       "path": "data/v17-audio-coverage.json",
@@ -4015,8 +4015,8 @@
     },
     {
       "path": "data/v17-source/batch-2.txt",
-      "sha256": "21d9be4cd80778b733b76da629e605e3fc71e1854c80cbf1dfbcdde3e769ec6b",
-      "source": "upstream"
+      "sha256": "4685a0aea07a207e14c4d1ebaf106bfb0f711e5c4d78edd667dcee4082bf5f9e",
+      "source": "overlay"
     },
     {
       "path": "data/v17-source/batch-3.txt",
@@ -4065,12 +4065,12 @@
     },
     {
       "path": "data/verb-levels-v1.json",
-      "sha256": "b85d463921d0ca98d1ed4287986eeae752d8b8a0a174778a1d341d3590e4a97d",
+      "sha256": "80fefb94597057f75b9da1ed44cb348443d3f751f873ec43b387a3ebe7934e54",
       "source": "overlay"
     },
     {
       "path": "data/verb-vertiefung-v1.json",
-      "sha256": "a266ecb3af69daa44f706eb6ba6d804a0a3857c7f141983a44a59a66a33fbda7",
+      "sha256": "66c6b52374ddcf6db5ab077bc2de92f1e02137511ea5baf7c5e7782d36fdeb8d",
       "source": "overlay"
     },
     {
@@ -4120,7 +4120,7 @@
     },
     {
       "path": "modules/learning-ui.js",
-      "sha256": "f840480c6325d94d237df60002016eeb21e49295b2167447b5cbaee394efa70d",
+      "sha256": "75b5502c6c067b0ee12c8813657870ce1a841168abda768f7d0f5539cf8c19e2",
       "source": "overlay"
     },
     {
@@ -4315,8 +4315,8 @@
     },
     {
       "path": "modules/verb-exercise-editorial-details.js",
-      "sha256": "bfb17046f67491d6bc7d07021b48d484ea22366c2fd6b23e0bf10329adb948b9",
-      "source": "upstream"
+      "sha256": "cf18d51f2cc843b17791d3f91f808f9ede96ceaa56f2050493d3592319706c7e",
+      "source": "overlay"
     },
     {
       "path": "modules/verb-exercise-media.js",
@@ -4330,7 +4330,7 @@
     },
     {
       "path": "modules/verb-exercise-word-details.js",
-      "sha256": "8649e5e975efbe3c434efbb5f5175c1a3a868f4a754a5e7bd85cf9db66e12d7f",
+      "sha256": "a70d2c92fd57556fabe37ee59aaabcaa0b1a2d4407226519963b39f323f2c5c5",
       "source": "overlay"
     },
     {
@@ -4355,7 +4355,7 @@
     },
     {
       "path": "modules/verb-level-model.js",
-      "sha256": "98d9892e5821b5f4f2f8c17ea0f53e96afd3b3a5939653ed8b8ecd1231e247d2",
+      "sha256": "45f919333017422474d828c10cdb54d96d00afd780a0d86a3849c20b665bd688",
       "source": "overlay"
     },
     {

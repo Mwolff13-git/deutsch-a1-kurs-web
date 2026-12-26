@@ -1,0 +1,257 @@
+{
+  "id": "a1-m09-l02",
+  "title": "Mein Dienstplan",
+  "zh": "我的排班表",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m09-l02-read",
+      "type": "choice",
+      "prompt": "Wer arbeitet am Dienstag um 15 Uhr?",
+      "options": [
+        {
+          "text": "Nuri.",
+          "feedback": {
+            "de": "Nuris Schicht endet um 13 Uhr; um 15 Uhr arbeitet Eva.",
+            "zh": "Nuri的班到13点结束；15点是Eva在工作。"
+          }
+        },
+        {
+          "text": "Eva."
+        },
+        {
+          "text": "Leo.",
+          "feedback": {
+            "de": "Leo hat an diesem Dienstag frei.",
+            "zh": "Leo这个星期二休息。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m09-l02-read",
+      "skill": "read",
+      "passage": "Dienstag im Café • Nuri 7–13 Uhr • Eva 13–18 Uhr • Leo frei. Bitte kommt fünf Minuten vor eurer Schicht.",
+      "feedback": {
+        "de": "Eva arbeitet von 13 bis 18 Uhr. Um 15 Uhr ist sie also da.",
+        "zh": "十五点在 Eva 的十三点到十八点班次内。"
+      }
+    },
+    {
+      "id": "m09-l02-listen",
+      "type": "listen",
+      "prompt": "Wann beginnt Ritas Schicht am Freitag?",
+      "options": [
+        {
+          "text": "Um acht.",
+          "feedback": {
+            "de": "Acht Uhr wird ausdrücklich als zu früh genannt.",
+            "zh": "对话明确说8点来太早。"
+          }
+        },
+        {
+          "text": "Um zwölf.",
+          "feedback": {
+            "de": "Um zwölf ist Ritas Pause, nicht der Schichtbeginn.",
+            "zh": "12点是Rita的休息时间，不是上班时间。"
+          }
+        },
+        {
+          "text": "Um zehn."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/bf6d830f4d2f2813cc9ff9bec01471370f3dc632917333bccab4e2bb0ced0bb4.wav",
+        "slow": "medien/lernen/793e0c038ea01ebb47b8d518e62801abc63660fa094ee0e2a7be454d899c01e4.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m09-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Am Freitag fängt Rita erst um zehn an. Um zwölf hat sie Pause.",
+        "zh": "erst um zehn 表示十点才开始。十二点是休息时间。"
+      },
+      "transcript": [
+        "Hallo Rita, hier ist Tom. Am Freitag fängst du doch erst um zehn an. Bitte komm nicht schon um acht. Deine Pause ist um zwölf. Bis dann!"
+      ]
+    },
+    {
+      "id": "m09-l02-review",
+      "type": "choice",
+      "prompt": "Wie lange arbeitet die Person?",
+      "options": [
+        {
+          "text": "Vier Stunden."
+        },
+        {
+          "text": "Acht Stunden.",
+          "feedback": {
+            "de": "Von vier bis acht Uhr sind vier Stunden, nicht acht.",
+            "zh": "从4点到8点经过4小时，不是8小时。"
+          }
+        },
+        {
+          "text": "Zwei Stunden.",
+          "feedback": {
+            "de": "Die Differenz zwischen vier und acht Uhr beträgt vier Stunden.",
+            "zh": "4点和8点之间相差4小时。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m09-l02-review",
+      "skill": "read",
+      "passage": "Meine Schicht geht von vier bis acht Uhr.",
+      "feedback": {
+        "de": "Von vier bis acht sind es vier Stunden.",
+        "zh": "从四点到八点共四小时。"
+      }
+    },
+    {
+      "id": "m09-l02-write",
+      "type": "self",
+      "prompt": "Sie arbeiten am Montag von 8 bis 12 Uhr. Bitten Sie Tim per Nachricht um einen Tausch. Bieten Sie ihm Ihre Hilfe am Freitag an.",
+      "solution": "Hallo Tim, am Montag arbeite ich von 8 bis 12 Uhr. Kannst du mit mir tauschen? Ich kann am Freitag für dich arbeiten. Danke!",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m09-l02-write",
+      "skill": "write",
+      "criteria": [
+        "Montag und Uhrzeit nennen",
+        "Um einen Tausch bitten",
+        "Freitag anbieten"
+      ],
+      "criteriaZh": [
+        "说明星期一及具体时间",
+        "请求互换",
+        "提出星期五的安排"
+      ]
+    },
+    {
+      "id": "m09-l02-lh1",
+      "type": "listen",
+      "prompt": "Wann beginnt die Schicht am Freitag?",
+      "options": [
+        {
+          "text": "Um 14 Uhr."
+        },
+        {
+          "text": "Um 8 Uhr.",
+          "feedback": {
+            "de": "Um 8 Uhr beginnt Omars Schicht am Donnerstag.",
+            "zh": "Omar星期四8点上班。"
+          }
+        },
+        {
+          "text": "Gar nicht.",
+          "feedback": {
+            "de": "Frei hat Omar am Samstag und nicht am Freitag.",
+            "zh": "Omar休息的日期是星期六，不是星期五。"
+          },
+          "zh": "不上班。"
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/c919d2513f0a32bee034fc32d4b0f52c86bfb1f5293ba5d7ada9452bb1acd6bb.wav",
+        "slow": "medien/lernen/db6149261db9e20a2129e27eeed7b71ab771c9acffe934eeaea7f2b8d7775a3c.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Um 14 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Am Freitag arbeitet Omar ab vierzehn Uhr. Am Donnerstag kommt er schon um acht. Samstag hat er frei."
+      ]
+    },
+    {
+      "id": "m09-l02-lh2",
+      "type": "listen",
+      "prompt": "Um wie viel Uhr kommt Rita am Freitag in die Firma?",
+      "options": [
+        {
+          "text": "Um 7 Uhr.",
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Die Nachricht nennt elf Uhr als Beginn der späten Schicht.",
+            "zh": "通知说较晚的班次11点开始。"
+          }
+        },
+        {
+          "text": "Um 11 Uhr.",
+          "zh": "在11点。"
+        },
+        {
+          "text": "Um 9 Uhr.",
+          "zh": "在9点。",
+          "feedback": {
+            "de": "Neun Uhr ist ihr gewöhnlicher Beginn; diesen Freitag hat sie die späte Schicht.",
+            "zh": "9点是平时的上班时间；这个星期五她的班次较晚。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/34a45ce2f9e692cb73fc595d269f26943e090d634a381ccc0e4988ff1fba664d.wav",
+        "slow": "medien/lernen/7d7ee33f60a9f79b3cd4dcb044f7336fe89a070259d205a606532d50973a8e2e.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m09-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Um 11 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Rita kommt am Freitag um elf in die Firma. Normal beginnt sie um neun, aber diese Woche hat sie am Freitag die späte Schicht."
+      ]
+    },
+    {
+      "id": "m09-l02-lr2",
+      "type": "choice",
+      "prompt": "Wer arbeitet am Dienstag um 15 Uhr?",
+      "options": [
+        {
+          "text": "Ayla.",
+          "feedback": {
+            "de": "Aylas Schicht endet um 12 Uhr.",
+            "zh": "Ayla的班到12点结束。"
+          }
+        },
+        {
+          "text": "Fabian.",
+          "feedback": {
+            "de": "Fabians Schicht beginnt erst um 16 Uhr.",
+            "zh": "Fabian的班16点才开始。"
+          }
+        },
+        {
+          "text": "Yun."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m09-l02-lr2",
+      "skill": "read",
+      "passage": "Dienstag: Ayla 8–12 Uhr, Yun 12–16 Uhr und Fabian 16–20 Uhr.",
+      "feedback": {
+        "zh": "正确答案：Yun. 请对照阅读材料。"
+      }
+    }
+  ]
+}

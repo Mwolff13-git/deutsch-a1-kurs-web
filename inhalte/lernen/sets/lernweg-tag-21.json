@@ -119,7 +119,7 @@
       "id": "d21-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Wann ist am Samstag Schluss?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "星期六几点结束营业？",
       "options": [
         {
           "text": "Um zwölf Uhr.",
@@ -280,7 +280,7 @@
       "id": "d21-redaktion-02-quiz",
       "type": "choice",
       "prompt": "Was geschieht zuerst?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "哪件事先发生？",
       "options": [
         {
           "text": "Das Essen.",
@@ -398,7 +398,7 @@
       "id": "d21-redaktion-03-quiz",
       "type": "choice",
       "prompt": "Welches Zimmer passt?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "哪个房间合适？",
       "options": [
         {
           "text": "Zimmer B.",

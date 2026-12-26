@@ -53,7 +53,7 @@
         {
           "text": "Extra",
           "zh": "额外",
-          "ipa": "ˈɛkstɾɑː",
+          "ipa": "ˈɛkstɾa",
           "start": 1
         },
         {
@@ -92,7 +92,7 @@
         {
           "text": "zusätzlich",
           "zh": "另外；额外地",
-          "ipa": "tsuːzˈɛtslɪç",
+          "ipa": "ˈt͡suːˌzɛt͡slɪç",
           "start": 33
         }
       ],
@@ -103,7 +103,7 @@
       "id": "d22-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Was ist richtig?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "哪项说法正确？",
       "words": [
         {
           "text": "Was",
@@ -260,7 +260,7 @@
       "id": "d22-redaktion-02-quiz",
       "type": "choice",
       "prompt": "Wie viele Nächte bleiben sie?",
-      "zh": "注意数量或数字。",
+      "zh": "他们住几个晚上？",
       "words": [
         {
           "text": "Wie",
@@ -389,7 +389,7 @@
       "id": "d22-m08-l02-listen-quiz",
       "type": "listen",
       "prompt": "Wo gibt es Frühstück?",
-      "zh": "注意地点。",
+      "zh": "在哪里吃早餐？",
       "words": [
         {
           "text": "Wo",
@@ -523,7 +523,7 @@
       "id": "d22-m08-l02-read-quiz",
       "type": "choice",
       "prompt": "Bis wann müssen Sie am Abreisetag auschecken?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您在离店当天最迟什么时候必须退房？",
       "words": [
         {
           "text": "Bis",
@@ -664,7 +664,7 @@
       "ipa": "viː fiːl / viː ˈfiːlə",
       "sourceType": "lernweg-karte",
       "help": "Suche eine Zahl oder Menge.",
-      "helpZh": "梨要三欧元。",
+      "helpZh": "找出一个数字或数量。",
       "audio": {
         "normal": "medien/lernen/193520af00d5db9c47fde95ebc15cd23305a2318a4739b8bc716ad1e237190e3.wav",
         "slow": "medien/lernen/54dee302b5c23405e9fb95cc1364fedfe3eba6bf1995fc3b78ac7bbc1a4e3759.wav",
@@ -689,7 +689,7 @@
         {
           "text": "Einzelzimmer",
           "zh": "单人房",
-          "ipa": "ˈaɪntsˌɛltsɪmɜ",
+          "ipa": "ˈaɪ̯nt͡sl̩ˌt͡sɪmɐ",
           "start": 4
         }
       ],
@@ -697,7 +697,7 @@
         "normal": "medien/lernen/b191ed463b3e8ededd5384bf7011fe902b84e3aaba519d64fae836ba68afef41.wav",
         "slow": "medien/lernen/84902ed714ba58d9c41ae55ac7f376bf93ac961d626aff706a99a1c28835ffdb.wav"
       },
-      "ipa": "das ˈaɪntsˌɛltsɪmɜ",
+      "ipa": "das ˈaɪ̯nt͡sl̩ˌt͡sɪmɐ",
       "sourceType": "lernweg-karte",
       "help": "Ich brauche ein Einzelzimmer für eine Nacht.",
       "helpZh": "我需要一间单人房，住一晚。"
@@ -706,7 +706,7 @@
       "id": "d22-m08-l02-review-quiz",
       "type": "choice",
       "prompt": "Sie bleiben allein eine Nacht und möchten frühstücken. Wie viel bezahlen Sie?",
-      "zh": "注意数量或数字。",
+      "zh": "您独自住一晚，并想吃早餐。要付多少钱？",
       "words": [
         {
           "text": "Sie",
@@ -904,7 +904,7 @@
       "id": "d22-m08-l04-listen-quiz",
       "type": "listen",
       "prompt": "Um wie viel Uhr treffen sich die beiden?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "两人几点见面？",
       "words": [
         {
           "text": "Um",
@@ -1074,7 +1074,7 @@
       "id": "d22-m08-l04-read-quiz",
       "type": "choice",
       "prompt": "Was hat Ben morgen vor?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Ben 明天有什么打算？",
       "words": [
         {
           "text": "Was",
@@ -1203,7 +1203,7 @@
       "id": "d22-m08-l04-review-quiz",
       "type": "choice",
       "prompt": "Wo treffen sich Kim und Le am Montag?",
-      "zh": "注意地点。",
+      "zh": "Kim 和 Le 星期一在哪里见面？",
       "words": [
         {
           "text": "Wo",

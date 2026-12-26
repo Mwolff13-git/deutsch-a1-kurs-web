@@ -74,7 +74,7 @@
       "id": "d19-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Was tut weh?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "哪里疼？",
       "words": [
         {
           "text": "Was",
@@ -222,7 +222,7 @@
       "id": "d19-redaktion-02-quiz",
       "type": "choice",
       "prompt": "Welche Aussage bedeutet hier dasselbe?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "这里哪项说法的意思相同？",
       "words": [
         {
           "text": "Welche",
@@ -423,7 +423,7 @@
       "id": "d19-redaktion-03-quiz",
       "type": "choice",
       "prompt": "Welche Zeit bietet die Praxis an?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "诊所提供的预约时间是什么时候？",
       "words": [
         {
           "text": "Welche",
@@ -564,7 +564,7 @@
       "id": "d19-redaktion-04-quiz",
       "type": "choice",
       "prompt": "Wie lange hat die Person schon Zahnschmerzen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "这个人牙疼已经多久了？",
       "words": [
         {
           "text": "Wie",
@@ -721,7 +721,7 @@
       "id": "d19-m07-l04-listen-quiz",
       "type": "listen",
       "prompt": "Welches Problem meldet Wei Lin?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "Wei Lin 报告了什么问题？",
       "words": [
         {
           "text": "Welches",
@@ -850,7 +850,7 @@
       "id": "d19-m07-l04-read-quiz",
       "type": "choice",
       "prompt": "Sie haben am Mittwoch keine Zeit. Bis wann sollen Sie Herrn Weber anrufen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您星期三没有时间。最迟什么时候应该给 Weber 先生打电话？",
       "words": [
         {
           "text": "Sie",
@@ -1051,7 +1051,7 @@
       "id": "d19-m07-l04-review-quiz",
       "type": "choice",
       "prompt": "Wann kann der Hausmeister die Person zu Hause erreichen?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "这人什么时候在家，房屋管理员可以联系上对方？",
       "words": [
         {
           "text": "Wann",
@@ -1208,7 +1208,7 @@
       "id": "d19-m10-l04-listen-quiz",
       "type": "listen",
       "prompt": "Wie meldet sich die Technikerin vor dem Haus?",
-      "zh": "注意方式或描述。",
+      "zh": "女技术人员到房屋门前时会怎样联系您？",
       "words": [
         {
           "text": "Wie",
@@ -1346,7 +1346,7 @@
         {
           "text": "Waschmaschine",
           "zh": "洗衣机",
-          "ipa": "ˈvaʃmˌaʃɪnə",
+          "ipa": "ˈvaʃmaˌʃiːnə",
           "start": 4
         }
       ],
@@ -1363,7 +1363,7 @@
       "id": "d19-m10-l04-read-quiz",
       "type": "choice",
       "prompt": "Ihre Waschmaschine ist kaputt. Wie bekommen Sie einen Besuchstermin?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您的洗衣机坏了。怎样预约上门维修？",
       "words": [
         {
           "text": "Ihre",
@@ -1528,7 +1528,7 @@
       "id": "d19-m10-l04-review-quiz",
       "type": "choice",
       "prompt": "Was bedeutet das?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这是什么意思？",
       "words": [
         {
           "text": "Was",

@@ -1,0 +1,91 @@
+{
+  "id": "extra-m06-l03-stationNotice",
+  "title": "Was ändert sich am Bahnhof?",
+  "zh": "车站通知改了什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m06-l03-stationNotice-1",
+      "type": "choice",
+      "prompt": "Lies die Durchsage. Welcher Eintrag stimmt jetzt?",
+      "zh": "读通知。哪条发车信息现在是对的？",
+      "options": [
+        {
+          "text": "Ulm · 16:55 Uhr · Gleis 4",
+          "zh": "Ulm · 16:55 · 4 号站台",
+          "feedback": {
+            "de": "16:55 ist die alte Zeit. Die Durchsage verschiebt die Abfahrt um zehn Minuten.",
+            "zh": "16:55 是原来的时间，通知说推迟十分钟发车。"
+          }
+        },
+        {
+          "text": "Ulm · 17:05 Uhr · Gleis 4",
+          "zh": "Ulm · 17:05 · 4 号站台"
+        },
+        {
+          "text": "Ulm · 17:05 Uhr · Gleis 6",
+          "zh": "Ulm · 17:05 · 6 号站台",
+          "feedback": {
+            "de": "17:05 stimmt, aber in der Durchsage bleibt Gleis 4 unverändert.",
+            "zh": "17:05 正确，但通知说仍从 4 号站台发车。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was ändert sich am Bahnhof?",
+      "titleZh": "车站通知改了什么？",
+      "sourceId": "m06-l03",
+      "skill": "read",
+      "passage": "Fahrplan:\nUlm · 16:55 Uhr · Gleis 4\nGeschriebene Durchsage:\nDer Zug fährt zehn Minuten später. Das Gleis bleibt gleich.",
+      "feedback": {
+        "de": "16:55 Uhr plus zehn Minuten ist 17:05 Uhr. Gleis 4 bleibt gleich.",
+        "zh": "16:55加十分钟是17:05，仍从4号站台发车。"
+      }
+    },
+    {
+      "id": "extra-m06-l03-stationNotice-2",
+      "type": "choice",
+      "prompt": "Lies die Durchsage. Welcher Eintrag stimmt jetzt?",
+      "zh": "读通知。哪条发车信息现在是对的？",
+      "options": [
+        {
+          "text": "Essen · 11:30 Uhr · Gleis 2",
+          "zh": "Essen · 11:30 · 2 号站台"
+        },
+        {
+          "text": "Essen · 11:30 Uhr · Gleis 5",
+          "zh": "Essen · 11:30 · 5 号站台",
+          "feedback": {
+            "de": "11:30 stimmt, aber die Durchsage nennt Gleis 2 statt Gleis 5.",
+            "zh": "11:30 正确，但通知说改为 2 号站台，而非 5 号。"
+          }
+        },
+        {
+          "text": "Essen · 11:40 Uhr · Gleis 2",
+          "zh": "Essen · 11:40 · 2 号站台",
+          "feedback": {
+            "de": "Der neue Bahnsteig stimmt, doch der Zug fährt ausdrücklich pünktlich um 11:30.",
+            "zh": "新站台正确，但火车明确准点 11:30 发车。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was ändert sich am Bahnhof?",
+      "titleZh": "车站通知改了什么？",
+      "sourceId": "m06-l03",
+      "skill": "read",
+      "passage": "Fahrplan:\nEssen · 11:30 Uhr · Gleis 5\nGeschriebene Durchsage:\nDer Zug fährt heute von Gleis 2 statt Gleis 5. Er fährt pünktlich.",
+      "feedback": {
+        "de": "‚Von Gleis 2 statt Gleis 5‘ heißt: Gleis 2 ist neu. Die Uhrzeit bleibt 11:30 Uhr.",
+        "zh": "不是从5号站台，而是从2号站台发车。发车时间仍是11:30。"
+      }
+    }
+  ]
+}

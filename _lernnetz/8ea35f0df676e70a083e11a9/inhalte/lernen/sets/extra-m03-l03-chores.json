@@ -1,0 +1,135 @@
+{
+  "id": "extra-m03-l03-chores",
+  "title": "Wer macht was?",
+  "zh": "谁来做什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m03-l03-chores-1",
+      "type": "choice",
+      "prompt": "Worum bittet dich Nuri für heute?",
+      "zh": "努里请你今天做什么？",
+      "options": [
+        {
+          "text": "Das Bad putzen",
+          "zh": "打扫浴室",
+          "feedback": {
+            "de": "Das Bad putzt Nuri morgen selbst; gesucht ist die Bitte an dich für heute.",
+            "zh": "Nuri 明天自己打扫浴室，题目问今天请你做什么。"
+          }
+        },
+        {
+          "text": "Die Tassen waschen",
+          "zh": "洗杯子"
+        },
+        {
+          "text": "Die Küche aufräumen",
+          "zh": "收拾厨房",
+          "feedback": {
+            "de": "Die Küche wird in dieser Nachricht nicht erwähnt.",
+            "zh": "这条消息没有提到厨房。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "你今天能洗一下杯子吗？我明天打扫浴室。",
+      "title": "Wer macht was?",
+      "titleZh": "谁来做什么？",
+      "sourceId": "m03-l03",
+      "skill": "read",
+      "passage": "Kannst du heute die Tassen waschen? Morgen putze ich das Bad.",
+      "feedback": {
+        "de": "„Kannst du heute die Tassen waschen?“ ist die Bitte an dich. Du hast noch nicht zugesagt.",
+        "zh": "“Kannst du heute die Tassen waschen?”是努里向你提出的请求。你还没答应。"
+      }
+    },
+    {
+      "id": "extra-m03-l03-chores-2",
+      "type": "choice",
+      "prompt": "Was macht Nuri heute?",
+      "zh": "努里今天做什么？",
+      "options": [
+        {
+          "text": "Den Müll rausbringen",
+          "zh": "把垃圾拿出去",
+          "feedback": {
+            "de": "Den Müll sollst du morgen rausbringen, nicht Nuri heute.",
+            "zh": "明天倒垃圾是请你做的，不是 Nuri 今天做的。"
+          }
+        },
+        {
+          "text": "Die Tassen waschen",
+          "zh": "洗杯子",
+          "feedback": {
+            "de": "Die Tassen werden in dieser Nachricht nicht erwähnt.",
+            "zh": "这条消息没有提到杯子。"
+          }
+        },
+        {
+          "text": "Die Küche aufräumen",
+          "zh": "收拾厨房"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "我今天收拾厨房。你明天能把垃圾拿出去吗？",
+      "title": "Wer macht was?",
+      "titleZh": "谁来做什么？",
+      "sourceId": "m03-l03",
+      "skill": "read",
+      "passage": "Heute räume ich die Küche auf. Kannst du morgen den Müll rausbringen?",
+      "feedback": {
+        "de": "„Heute räume ich die Küche auf“ schreibt Nuri. „Ich“ steht für Nuri.",
+        "zh": "努里写道：“Heute räume ich die Küche auf”。这里的 ich 指的是努里。"
+      }
+    },
+    {
+      "id": "extra-m03-l03-chores-3",
+      "type": "choice",
+      "prompt": "Was macht Nuri morgen?",
+      "zh": "努里明天做什么？",
+      "options": [
+        {
+          "text": "Die Tassen waschen",
+          "zh": "洗杯子"
+        },
+        {
+          "text": "Das Bad putzen",
+          "zh": "打扫浴室",
+          "feedback": {
+            "de": "Das Bad sollst du heute putzen, nicht Nuri morgen.",
+            "zh": "打扫浴室是请你今天做的，不是 Nuri 明天做的。"
+          }
+        },
+        {
+          "text": "Die Küche aufräumen",
+          "zh": "收拾厨房",
+          "feedback": {
+            "de": "Die Küche wird in der Nachricht nicht erwähnt.",
+            "zh": "这条消息没有提到整理厨房。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "你今天能打扫一下浴室吗？杯子我明天洗。",
+      "title": "Wer macht was?",
+      "titleZh": "谁来做什么？",
+      "sourceId": "m03-l03",
+      "skill": "read",
+      "passage": "Kannst du heute das Bad putzen? Die Tassen wasche ich morgen.",
+      "feedback": {
+        "de": "In „Die Tassen wasche ich morgen“ stehen die Tassen vorn. „Ich“ ist trotzdem Nuri. Nuri wäscht sie morgen.",
+        "zh": "“Die Tassen wasche ich morgen”把杯子放在句首，但 ich 仍然指努里。明天洗杯子的是努里。"
+      }
+    }
+  ]
+}

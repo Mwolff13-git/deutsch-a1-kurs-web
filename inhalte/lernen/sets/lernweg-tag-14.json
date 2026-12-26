@@ -137,7 +137,7 @@
       "id": "d14-redaktion-01-quiz",
       "type": "choice",
       "prompt": "Was hat sich geändert?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "什么有了变化？",
       "options": [
         {
           "text": "Der Bahnhof.",
@@ -266,7 +266,7 @@
         },
         {
           "text": "wie",
-          "zh": "怎么；如何；什么（问名字）",
+          "zh": "用于比较：dasselbe wie 表示“和……一样”。",
           "ipa": "viː",
           "audio": {
             "normal": "medien/lernen/96854c29c1d0bdf005b24dee969d576d19e631e23b454409a53d7c8c165b6906.wav"
@@ -290,7 +290,7 @@
       "id": "d14-redaktion-02-quiz",
       "type": "choice",
       "prompt": "Welche Zahlungsart geht heute nicht?",
-      "zh": "注意题目问的是哪种付款方式。",
+      "zh": "今天不能用哪种方式付款？",
       "options": [
         {
           "text": "Karte.",
@@ -472,7 +472,7 @@
       "id": "d14-redaktion-03-quiz",
       "type": "choice",
       "prompt": "Wann kommt der Bus an?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "公交车什么时候到达？",
       "options": [
         {
           "text": "07:30",
@@ -622,7 +622,7 @@
       "id": "d14-transfer-audio-quiz",
       "type": "listen",
       "prompt": "Welche Uhrzeit wird angesagt?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "广播报出的是什么时间？",
       "options": [
         {
           "text": "09:30",

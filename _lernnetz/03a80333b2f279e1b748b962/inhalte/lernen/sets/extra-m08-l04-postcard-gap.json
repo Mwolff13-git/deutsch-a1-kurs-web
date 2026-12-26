@@ -1,0 +1,126 @@
+{
+  "id": "extra-m08-l04-postcard-gap",
+  "title": "Ein Satz fehlt auf der Postkarte",
+  "zh": "明信片还差一句话",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m08-l04-postcard-gap-1",
+      "type": "choice",
+      "prompt": "Auf jeder Karte soll stehen: Wo bin ich jetzt? Wie ist das Wetter? Was mache ich morgen? Wähle den fehlenden Satz.",
+      "zh": "每张明信片都要写清楚：我现在在哪里？天气怎么样？我明天做什么？请选择缺少的那句话。",
+      "options": [
+        {
+          "text": "Heute gehe ich schwimmen.",
+          "feedback": {
+            "de": "Die Karte braucht einen Plan für morgen; der Satz spricht von heute.",
+            "zh": "明信片缺的是明天的计划，而这句说的是今天。"
+          }
+        },
+        {
+          "text": "Morgen ist es warm.",
+          "feedback": {
+            "de": "Der Satz beschreibt das Wetter morgen. Gesucht ist Leas morgige Aktivität.",
+            "zh": "这句描述明天的天气，但缺的是 Lea 明天做什么。"
+          }
+        },
+        {
+          "text": "Morgen fahre ich mit dem Schiff."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Ein Satz fehlt auf der Postkarte",
+      "titleZh": "明信片还差一句话",
+      "sourceId": "m08-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Die Schifffahrt ist dein Plan für morgen.",
+        "zh": "你明天打算坐船。"
+      },
+      "passage": "Erfundene Postkarte:\nLiebe Anna,\nich bin in Hamburg. Heute ist es sonnig. ___\nLiebe Grüße\nLea",
+      "passageZh": "虚构的明信片：\n亲爱的安娜：\n我在汉堡。今天是晴天。___\n祝好！\n莱娅"
+    },
+    {
+      "id": "extra-m08-l04-postcard-gap-2",
+      "type": "choice",
+      "prompt": "Auf jeder Karte soll stehen: Wo bin ich jetzt? Wie ist das Wetter? Was mache ich morgen? Wähle den fehlenden Satz.",
+      "zh": "每张明信片都要写清楚：我现在在哪里？天气怎么样？我明天做什么？请选择缺少的那句话。",
+      "options": [
+        {
+          "text": "Ich bin in Bonn."
+        },
+        {
+          "text": "Ich komme aus Bonn.",
+          "feedback": {
+            "de": "„Ich komme aus Bonn“ nennt die Herkunft, nicht zwingend den aktuellen Ort.",
+            "zh": "“Ich komme aus Bonn”说明来自波恩，不一定表示现在就在波恩。"
+          }
+        },
+        {
+          "text": "Morgen fahre ich nach Bonn.",
+          "feedback": {
+            "de": "„Morgen fahre ich nach Bonn“ beschreibt einen morgigen Plan, nicht den jetzigen Ort.",
+            "zh": "“Morgen fahre ich nach Bonn”说的是明天的行程，不是现在的位置。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Ein Satz fehlt auf der Postkarte",
+      "titleZh": "明信片还差一句话",
+      "sourceId": "m08-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "Das ist dein Urlaubsort jetzt.",
+        "zh": "这是你现在度假的地方。"
+      },
+      "passage": "Erfundene Postkarte:\nLieber Tom,\n___ Heute regnet es. Morgen besuche ich ein Museum.\nLiebe Grüße\nLea",
+      "passageZh": "虚构的明信片：\n亲爱的汤姆：\n___今天下雨。明天我要参观博物馆。\n祝好！\n莱娅"
+    },
+    {
+      "id": "extra-m08-l04-postcard-gap-3",
+      "type": "choice",
+      "prompt": "Auf jeder Karte soll stehen: Wo bin ich jetzt? Wie ist das Wetter? Was mache ich morgen? Wähle den fehlenden Satz.",
+      "zh": "每张明信片都要写清楚：我现在在哪里？天气怎么样？我明天做什么？请选择缺少的那句话。",
+      "options": [
+        {
+          "text": "Heute besuche ich Tom.",
+          "feedback": {
+            "de": "Dieser Satz nennt eine Aktivität heute, nicht das Wetter.",
+            "zh": "这句说明今天做什么，并未描述天气。"
+          }
+        },
+        {
+          "text": "Heute ist es windig."
+        },
+        {
+          "text": "Der Hafen ist groß.",
+          "feedback": {
+            "de": "Die Größe des Hafens beschreibt kein Wetter.",
+            "zh": "港口的大小不是天气情况。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Ein Satz fehlt auf der Postkarte",
+      "titleZh": "明信片还差一句话",
+      "sourceId": "m08-l04",
+      "skill": "read",
+      "feedback": {
+        "de": "„Windig“ beschreibt das Wetter.",
+        "zh": "windig 说的是天气，意思是有风。"
+      },
+      "passage": "Erfundene Postkarte:\nLiebe Anna,\nich bin in Kiel. ___ Morgen gehe ich an den Strand.\nLiebe Grüße\nLea",
+      "passageZh": "虚构的明信片：\n亲爱的安娜：\n我在基尔。___明天我要去海边。\n祝好！\n莱娅"
+    }
+  ]
+}

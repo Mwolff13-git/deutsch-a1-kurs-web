@@ -2,8 +2,8 @@
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
-export const defaultCourseQaManifest=fileURLToPath(new URL('./inventories/course-qa-overlay-v9.json',import.meta.url));
-export const defaultCourseQaManifestSha256='c2d17b3e44f287c8599082b0841492d281107c99175bbb7f410bbf5ce1863db5';
+export const defaultCourseQaManifest=fileURLToPath(new URL('./inventories/course-qa-overlay-v13.json',import.meta.url));
+export const defaultCourseQaManifestSha256='7b691e0e1d4c1e04535a313128ee4b85bf57b8e39c4ca966ab50bee059c8c786';
 export function courseQaReviewPin(env=process.env){
  const path=env.COURSE_QA_REVIEWED_OVERLAY,sha=env.COURSE_QA_REVIEWED_OVERLAY_SHA256;
  if(path!==undefined||sha!==undefined){

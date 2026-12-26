@@ -1,0 +1,229 @@
+/* One visual system for the course, the existing graph, and its verb module. */
+:root{
+ color-scheme:dark;background:#080a0b;color:#f5f7fa;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+ --course-bg:#080a0b;--course-card:#181b1f;--course-raised:#252a30;
+ --course-border:#4e5662;--course-text:#f5f7fa;--course-muted:#a4acb8;
+ --course-neon:#00ef94;--course-ink:#081511;--course-focus:#fff1a8;
+ --course-vocab:#00d9ff;--course-verb:#00ef94;--course-grammar:#b66cff;
+ --course-clock:#ffe34d;--course-listening:#5295ff;--course-syntax:#ff934d;
+ --course-error:#ff5269;--course-graph:#0c0e10;--course-title:clamp(1.625rem,5vw,2rem);
+ --course-card-radius:1.25rem;--course-control-radius:.8rem;
+ --course-nav-height:calc(4.85rem + env(safe-area-inset-bottom,0px));
+ --surface:var(--course-card);--panel:var(--course-card);--border:var(--course-border);
+ --muted:var(--course-muted);--accent:var(--course-neon);--ink:var(--course-ink);
+ scroll-padding-block-end:var(--course-nav-height);
+}
+.course-site{font-size:1rem;line-height:1.5}
+.course-site .shell,.course-site.course-network>main[data-exam-content],.course-site.course-verbs>main[data-exam-content]{
+ padding-block-end:calc(var(--course-nav-height) + 1.1rem);
+ padding-inline:max(1rem,env(safe-area-inset-left,0px)) max(1rem,env(safe-area-inset-right,0px));
+}
+.course-site h1{font-family:inherit;font-size:var(--course-title);font-weight:800;letter-spacing:-.022em}
+.course-subtitle{color:var(--course-muted);margin:.25rem 0 0}
+.course-site :where(button,a,summary,select,input,textarea):focus-visible,
+.course-site [tabindex="-1"]:focus-visible{
+ outline:2px solid var(--course-focus);outline-offset:2px;
+}
+.course-site :where(button,input,select,textarea){font-family:inherit}
+.course-site :where(input:not([type=checkbox],[type=radio],[type=file]),select,textarea){
+ min-width:0;max-width:100%;font-size:max(1rem,16px);
+}
+.course-site :is(button,select,input[type=search],textarea){border-radius:var(--course-control-radius)}
+.course-site :where(button,select){min-block-size:44px}
+.course-site :where(button:not(.primary),select){background-color:var(--course-raised)}
+.course-site .primary:not(:disabled){background:var(--accent);color:var(--course-ink);border-color:var(--accent)}
+.course-site :where(a){text-underline-offset:.2em}
+.course-site :where(summary){min-block-size:44px;cursor:pointer}
+.course-site [data-module-accent]{--module-accent:var(--course-neon)}
+.course-site [data-module-accent="wortschatz"],.course-site [data-module-accent="lesen"],.course-site [data-module-accent="lernnetz"]{--module-accent:var(--course-vocab)}
+.course-site [data-module-accent="grammatik"],.course-site [data-module-accent="pruefungen"]{--module-accent:var(--course-grammar)}
+.course-site [data-module-accent="zahlen"]{--module-accent:#ffb26b}
+.course-site [data-module-accent="uhrzeit"]{--module-accent:var(--course-clock)}
+.course-site [data-module-accent="hoeren"]{--module-accent:var(--course-listening)}
+.course-site [data-module-accent="satzbau"],.course-site [data-module-accent="schreiben"]{--module-accent:var(--course-syntax)}
+.course-site .study-area[data-module-accent],.course-site.course-verb-grammar{--accent:var(--module-accent,var(--course-grammar))}
+.course-site .course-icon{
+ display:block;inline-size:1.3rem;block-size:1.3rem;flex:none;fill:none;stroke:currentColor;
+ stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;touch-action:auto;cursor:inherit;
+}
+.course-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-course-nav]{
+ position:fixed;z-index:12;inset-inline:0;bottom:0;width:min(100%,46rem);margin-inline:auto;
+ padding:.25rem max(.55rem,env(safe-area-inset-right,0px)) calc(.25rem + env(safe-area-inset-bottom,0px)) max(.55rem,env(safe-area-inset-left,0px));
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.13rem;
+ border:1px solid var(--course-border);border-bottom:0;border-radius:.9rem .9rem 0 0;
+ background:var(--course-bg);
+}
+[data-course-nav][hidden]{display:none!important}
+[data-course-nav] a{
+ min-inline-size:0;min-block-size:3.75rem;display:grid;justify-items:center;align-content:center;
+ align-items:center;gap:.08rem;text-align:center;padding:.24rem .06rem;border:1px solid transparent;
+ border-radius:.64rem;text-decoration:none;color:var(--course-muted);font-size:.72rem;
+ line-height:1.15;font-weight:640;overflow-wrap:anywhere;
+}
+[data-course-nav] a span[lang="zh-Hans"]{font-size:max(.875rem,14px);font-weight:500}
+[data-course-nav] a[aria-current]{color:var(--course-neon);background:#11251e;border-color:#27644d}
+[data-course-nav] a:focus-visible{outline-offset:-2px}
+.course-home{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.course-screen-heading{font-size:clamp(1.18rem,4.2vw,1.6rem)}
+.course-screen-heading>span{font-size:.78em;color:var(--course-muted)}
+.course-home :is(h2,h3){margin:0}
+.course-settings-status[data-pending]{padding:.55rem .7rem;border:1px solid var(--course-border);border-radius:var(--course-control-radius)}
+.course-settings-status p{margin:.3rem 0}
+.course-site .course-home .controls[aria-busy=true] button[aria-disabled=true]{opacity:.6;cursor:wait}
+.study-resume.course-hero{gap:.5rem;padding:1rem;background:#10241d;border-color:#19865e;border-radius:var(--course-card-radius)}
+.course-hero h3{font-size:clamp(1.3rem,5vw,1.75rem);line-height:1.2}
+.course-hero .course-kicker{color:var(--course-neon);font-size:.78rem;font-weight:760;letter-spacing:.045em}
+.course-hero .study-resume-action{justify-self:stretch;text-align:center;margin-top:.2rem;color:var(--course-ink);border-radius:var(--course-control-radius)}
+.course-hero .study-resume-action span{color:inherit}
+.course-hero .course-start-review{
+ border:1px solid #27644d;border-radius:var(--course-control-radius);padding-inline:.7rem;text-decoration:none;
+}
+.course-hero .course-start-review:hover{background:#183a2e}
+.course-module-grid,.course-wide-grid{display:grid;gap:.75rem}
+.course-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.course-tile,.course-wide-tile{
+ background:var(--course-card);color:var(--course-text);border:1px solid var(--course-border);
+ padding:.7rem .8rem;min-inline-size:0;min-block-size:44px;text-decoration:none;border-radius:var(--course-card-radius);
+}
+.course-tile{display:grid;gap:.3rem}
+.course-wide-tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65rem;align-items:center}
+.course-tile:hover,.course-wide-tile:hover{border-color:var(--module-accent)}
+.course-tile .course-icon,.course-wide-tile .course-icon:first-child{color:var(--module-accent)}
+.course-literacy-tile{grid-template-rows:repeat(2,minmax(44px,1fr));gap:0;padding:.23rem .45rem}
+.course-literacy-link{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.43rem;
+ min-block-size:44px;min-inline-size:0;padding:.25rem .4rem;color:inherit;text-decoration:none;
+}
+.course-literacy-link+.course-literacy-link{border-block-start:1px solid var(--course-border)}
+.course-literacy-link:hover{background:var(--course-raised)}
+.course-literacy-link:focus-visible{outline-offset:-2px}
+.course-literacy-link .course-icon{inline-size:1.1rem;block-size:1.1rem}
+.course-literacy-link .course-copy{gap:0}
+.course-literacy-link .course-copy-zh{font-size:max(.875rem,14px)}
+.course-wide-tile .course-icon:last-child{justify-self:end;color:var(--course-muted)}
+.course-copy{min-inline-size:0;display:grid;line-height:1.3;gap:.12rem;overflow-wrap:anywhere}
+.course-copy strong{font-size:1.02rem}
+.course-copy-zh{font-size:.83rem;color:var(--course-muted)}
+.course-text-link,.course-study .study-toolbar a{
+ min-block-size:44px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:.22rem;color:var(--accent);
+}
+.course-home .course-text-link{justify-self:start}
+.course-progress-line{display:grid;grid-template-columns:minmax(0,1fr);min-inline-size:0;gap:.25rem}
+:is(.course-progress-line,.course-tile) progress{-webkit-appearance:none;appearance:none;inline-size:100%;height:.48rem;overflow:hidden;border:0;border-radius:99rem;background:var(--course-raised);color:var(--module-accent)}
+:is(.course-progress-line,.course-tile) progress::-webkit-progress-bar{background:var(--course-raised)}
+:is(.course-progress-line,.course-tile) progress::-webkit-progress-value{background:var(--module-accent);border-radius:99rem}
+:is(.course-progress-line,.course-tile) progress::-moz-progress-bar{background:var(--module-accent);border-radius:99rem}
+.course-progress-line .hint{font-size:.81rem}
+.course-verb-progress-slot{gap:.32rem;overflow-wrap:anywhere}
+.course-verb-progress-slot .hint{line-height:1.4;font-size:.835rem;color:var(--course-muted)}
+.course-module-progress{display:grid;gap:.55rem;min-inline-size:0}
+.course-module-progress .course-screen-heading{margin:0}
+.course-module-statuses{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.35rem;
+ list-style:none;padding:0;margin:.2rem 0 .25rem;
+}
+.course-module-statuses li{min-inline-size:0;padding:.24rem .4rem;border:1px solid var(--course-border);border-radius:.4rem}
+.course-module-levels{display:grid;gap:.18rem}
+.course-progress-hero{display:grid;grid-template-columns:5.1rem minmax(0,1fr);align-items:center;gap:clamp(.55rem,3vw,1rem)}
+.course-progress-hero-copy{display:grid;gap:.35rem}
+.course-progress-ring{
+ display:grid;place-items:center;min-height:5.1rem;aspect-ratio:1;border-radius:50%;color:var(--course-neon);
+ background:var(--course-raised);background:conic-gradient(var(--course-neon) var(--course-done,0%),var(--course-raised) 0);
+}
+.course-progress-ring strong{
+ display:grid;place-items:center;inline-size:calc(100% - .7rem);min-height:4.4rem;aspect-ratio:1;
+ background:var(--course-card);border-radius:50%;font-size:1.12rem;
+}
+.course-progress-summary .course-progress-line+.course-progress-line{border-top:1px solid var(--course-border);padding-top:.55rem}
+.course-module-view .study-module>ul{padding:0 .6rem .6rem}
+.course-site .panel{border-radius:var(--course-card-radius)}
+.course-study :is(.study-field input,.study-field textarea,.study-field select,.study-word-tip){background:var(--course-bg)}
+.course-study .study-field :is(input,select,textarea)[aria-invalid=true]{border-color:var(--course-error)}
+.course-study .study-list a{min-block-size:44px;background:var(--course-card)}
+.course-study .study-list a:hover{border-color:var(--accent)}
+.course-study .study-rating-icons{color:var(--course-clock)}
+.course-study .study-inline-words .study-word-button{padding-inline:.3rem;min-block-size:44px}
+.course-study .study-word-button[aria-expanded=true]{border-color:var(--accent);background:#19312f}
+.course-study .study-ipa{color:var(--course-vocab)}
+.course-study .pilot-invitation{background:var(--course-card)}
+.course-site .feedback[data-correct=true]{background:#102b20;border-color:var(--course-neon);color:#b8f7d8}
+.course-site .feedback[data-correct=false]{background:#321b21;border-color:var(--course-error);color:#ffd9de}
+.study-area button[data-choice-result="correct"]{border-color:var(--course-neon);background:#102b20}
+.study-area button[data-choice-result="incorrect"]{border-color:var(--course-error);background:#321b21}
+/* Original graph coordinates, edge syntax, colours and hit targets remain authoritative. */
+.course-network header{margin:0 0 .8rem}
+.course-network .graph-search input,.course-network .course-catalog input{background:var(--course-bg)}
+.course-network #graph,.course-network .zoom-course-canvas{background:var(--course-graph)}
+.course-network .zoom-course{background:var(--course-card)}
+:where(.course-network) :is(.map-label,.course-map-label,.course-map-hint),:where(.course-network) #graph .graph-verb .graph-verb-label{
+ stroke:var(--course-graph);fill:var(--course-text);
+}
+:where(.course-network) .map-label-zh,:where(.course-network) #graph .graph-verb .graph-verb-zh{fill:var(--course-muted)}
+.course-network #graph .graph-verb .graph-verb-dot{fill:#91ff00}
+.course-network #graph .graph-verb-edge{stroke:#91ff00}
+:where(.course-network) .node-dot,:where(.course-network) #graph .graph-verb .graph-verb-dot{stroke:var(--course-graph)}
+:where(.course-network) #graph .graph-verb:focus-visible .graph-verb-dot{stroke:var(--course-focus)}
+/* Inner verb navigation is local, not another application menu. */
+.course-verbs main[data-exam-content]{padding-top:1rem}
+.course-verbs .top{gap:.55rem}
+.course-verbs .top h1{font-size:var(--course-title)}
+.course-verbs .top small,.course-verbs :is(.hint,.notice,.zh,.muted,.subtle){color:var(--course-muted)}
+.course-verbs .top .pill{flex:none;background:var(--course-raised)}
+.course-verbs :is(.toolbar,.gv-nav){background:transparent}
+.course-verbs .tabs:not([hidden]){
+ position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;
+ background:transparent;border:0;margin-block:.6rem;padding:0;
+}
+.course-verbs .tabs:not([hidden]) button{min-inline-size:0;white-space:normal}
+
+.course-verbs .toolbar{flex-wrap:wrap}
+.course-verbs .gv-nav{gap:.35rem}
+.course-verbs .gv-nav button{
+ flex:1 1 min(100%,6.1rem);padding:.35rem .5rem;font-size:.82rem;line-height:1.22;
+ background:var(--course-bg);border:1px solid var(--course-border);font-weight:650;
+}
+.course-verbs .gv-nav [aria-current=page]{outline:none;border-color:var(--accent);color:var(--accent)}
+.course-verbs .gv-nav button:focus-visible{outline:2px solid var(--course-focus)}
+.course-verbs :is(.gv-nav,.tabs:not([hidden])) [aria-current=page]>span[lang]{
+ text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.18em;
+}
+.course-verbs .card{background:var(--course-card);border-color:var(--course-border);min-inline-size:0;overflow-wrap:anywhere}
+.course-verbs .progress{background:var(--course-raised)}
+.course-verbs .progress div{background:var(--accent)}
+.course-verbs :is(input[type=search],select,textarea){background:var(--course-bg);border:1px solid var(--course-border)}
+.course-verbs .gv-word-tip{background:var(--course-card);color:var(--course-text);border-color:var(--accent)}
+.course-verbs .gv-tip-shell .word{border-color:var(--accent);background:transparent}
+.course-verbs .gv-verb-head{background:transparent;color:var(--course-text)}
+.course-verbs .gv-card h2{font-size:clamp(2rem,7vw,2.5rem);margin:.15rem 0}
+.course-verbs .gv-card .gv-audio{background:#102b20;color:var(--course-neon)}
+.course-verbs .gv-grammar-irregular{border-color:var(--course-grammar);color:#d5adff}
+.course-verbs .gv-grammar-regular{border-color:var(--course-neon);color:#b8f7d8}
+.course-verbs :is(.gv-conjugation th,.gv-conjugation td,.sentence,.test-error){border-color:var(--course-border)}
+.course-verbs .gv-conjugation td{color:var(--course-neon)}
+.course-verbs .gv-conjugation mark{background:var(--course-clock);color:var(--course-ink)}
+.course-verbs :is(.stat,.badge,.feedback,.word-help){background:var(--course-raised)}
+/* Ordinary verb test: retain the selection without revealing correctness. */
+.course-verbs #content .option[data-value][aria-pressed="true"]:disabled{
+ outline:2px dashed currentColor;outline-offset:-4px;font-weight:750;
+}
+.course-verbs .correct{background:#153d2c!important;border-color:var(--course-neon)}
+.course-verbs .wrong{background:#52232d!important;border-color:var(--course-error)}
+.course-verbs :is(.gv20-choices [data-v20-pick=true],.gv-word[aria-expanded=true]){outline-color:var(--accent)}
+@media(min-width:50rem){
+ .course-module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ .course-site :is(a,button,summary){scroll-behavior:auto!important;transition:none!important}
+}
+
+.course-site .course-variant{display:block;margin-block-start:.3rem;font-size:.82em}
+
+/* Stack only menu/card labels; keep inline words, expressions and audio unaltered. */
+.course-verbs .course-verb-title>small{display:block;font-size:.65em;margin-block-start:.18em}
+.course-verbs :is(.gv-nav button,.tabs button,.gv-actions button,.gv-home>button,[data-gv-focus],.gv-card h3,.gv-card caption,.gv-card th)>span[lang]{display:block}
+.course-verbs :is(.gv-nav button,.tabs button,.gv-actions button,.gv-home>button,[data-gv-focus],.gv-card h3,.gv-card caption,.gv-card th)>span[lang="zh-Hans"]{font-size:.88em}
+.course-verbs .gv-word-tip{display:grid;gap:.26rem}
+.course-verbs .gv-tip-audio{justify-self:start;min-block-size:44px}
+.course-site :is(.study-rating,.gv-performance)[data-scored="false"] :is(.study-rating-icons,.gv-stars){color:var(--course-muted)}

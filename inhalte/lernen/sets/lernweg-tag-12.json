@@ -64,7 +64,7 @@
       "id": "d12-m06-l03-listen-quiz",
       "type": "listen",
       "prompt": "Was müssen Reisende nach Mainz beachten?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "前往 Mainz 的旅客需要注意什么？",
       "words": [
         {
           "text": "Was",
@@ -212,7 +212,7 @@
       "id": "d12-m06-l03-read-quiz",
       "type": "choice",
       "prompt": "Welcher Zug fährt heute nach Augsburg?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "今天哪一班列车开往 Augsburg？",
       "words": [
         {
           "text": "Welcher",
@@ -352,7 +352,7 @@
       "id": "d12-m06-l03-review-quiz",
       "type": "choice",
       "prompt": "Wann fährt der Zug jetzt ungefähr?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "火车现在大约什么时候发车？",
       "words": [
         {
           "text": "Wann",
@@ -493,7 +493,7 @@
       "id": "d12-m08-l01-listen-quiz",
       "type": "listen",
       "prompt": "An welchem Tag fahren die Reisenden zurück?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "旅客们哪一天返回？",
       "words": [
         {
           "text": "An",
@@ -642,7 +642,7 @@
       "id": "d12-m08-l01-read-quiz",
       "type": "choice",
       "prompt": "Wann sollen Sie am Samstag spätestens am Nordbahnhof sein?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "星期六您最迟几点应该到 Nordbahnhof（北火车站）？",
       "words": [
         {
           "text": "Wann",
@@ -810,7 +810,7 @@
       "id": "d12-m08-l01-review-quiz",
       "type": "choice",
       "prompt": "Sie fahren zu zweit. Was kostet es insgesamt?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您和另一人一起出行。总共要多少钱？",
       "words": [
         {
           "text": "Sie",

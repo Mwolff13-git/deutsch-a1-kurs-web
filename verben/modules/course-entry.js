@@ -17,6 +17,37 @@ export function resolveCourseEntry(search, verbs, grammar) {
   return null;
 }
 
+export const resumeParameters=Object.freeze(['fortsetzen','resume-verb','resume-level']);
+export const hasCourseResume=search=>{
+  const params=new URLSearchParams(search);
+  return resumeParameters.some(key=>params.has(key));
+};
+
+// Only the embedded Verben entry calls this parser. Unknown or conflicting
+// parameters never fall through to a conventional verb/grammar launch.
+export function resolveCourseResume(search,verbs){
+  const p=new URLSearchParams(search);
+  const mode=p.get('fortsetzen'),id=p.get('resume-verb'),level=p.get('resume-level');
+  const count=mode==='level'?3:2;
+  const retry=p.getAll('lernnetz-neu');
+  if(retry.length>1||retry.length===1&&!/^\d{13}$/.test(retry[0]))return null;
+  if([...p.keys()].some(k=>k!=='lernnetz-neu'&&!resumeParameters.includes(k))||
+     [...p].length!==count+retry.length||p.getAll('fortsetzen').length!==1||
+     p.getAll('resume-verb').length!==1||!verbs.has(id)||
+     typeof id!=='string'||id.length>100||!/^[\p{L}\p{M}\p{N}-]+$/u.test(id))return null;
+  if(mode==='level'&&p.getAll('resume-level').length===1&&['2','3'].includes(level))return {mode,id,level:Number(level)};
+  if((mode==='guided'||mode==='mixed')&&level===null)return {mode,id};
+  return null;
+}
+
+export function clearCourseResume(win){
+  try{
+    const url=new URL(win.location.href);
+    for(const key of [...resumeParameters,'verb','grammatik','ansicht','lernnetz-neu'])url.searchParams.delete(key);
+    win.history.replaceState(win.history.state,'',url.href);
+  }catch{/* The same guarded entry can be retained if URL cleanup is denied. */}
+}
+
 export function restorableCourseRoute(entry,{epoch,verbs,grammar,guided,mixed,levels}) {
   if (!entry || entry.epoch!==epoch) return false;
   const {view,routeKey,exerciseView,manual,levelVerb,levelToken}=entry;

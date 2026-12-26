@@ -59,7 +59,7 @@
       "id": "d13-m04-l01-listen-quiz",
       "type": "listen",
       "prompt": "Was kauft die Person?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这个人买了什么？",
       "words": [
         {
           "text": "Was",
@@ -191,7 +191,7 @@
       "id": "d13-m04-l01-read-quiz",
       "type": "choice",
       "prompt": "Was kosten heute zwei Kilo Äpfel?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "今天两公斤苹果多少钱？",
       "words": [
         {
           "text": "Was",
@@ -322,7 +322,7 @@
       "ipa": "viː fiːl / viː ˈfiːlə",
       "sourceType": "lernweg-karte",
       "help": "Suche eine Zahl oder Menge.",
-      "helpZh": "梨要三欧元。",
+      "helpZh": "找出一个数字或数量。",
       "audio": {
         "normal": "medien/lernen/193520af00d5db9c47fde95ebc15cd23305a2318a4739b8bc716ad1e237190e3.wav",
         "slow": "medien/lernen/54dee302b5c23405e9fb95cc1364fedfe3eba6bf1995fc3b78ac7bbc1a4e3759.wav",
@@ -361,13 +361,13 @@
       "ipa": "dɛɾ ˈɔʏroː",
       "sourceType": "lernweg-karte",
       "help": "Die Birnen kosten drei Euro.",
-      "helpZh": "我想要一公斤苹果。"
+      "helpZh": "这些梨卖三欧元。"
     },
     {
       "id": "d13-m04-l01-review-quiz",
       "type": "choice",
       "prompt": "Wie viel bezahlen Sie?",
-      "zh": "注意数量或数字。",
+      "zh": "您要付多少钱？",
       "words": [
         {
           "text": "Wie",
@@ -484,7 +484,7 @@
       "ipa": "viː fiːl / viː ˈfiːlə",
       "sourceType": "lernweg-karte",
       "help": "Suche eine Zahl oder Menge.",
-      "helpZh": "梨要三欧元。",
+      "helpZh": "找出一个数字或数量。",
       "audio": {
         "normal": "medien/lernen/193520af00d5db9c47fde95ebc15cd23305a2318a4739b8bc716ad1e237190e3.wav",
         "slow": "medien/lernen/54dee302b5c23405e9fb95cc1364fedfe3eba6bf1995fc3b78ac7bbc1a4e3759.wav",
@@ -532,13 +532,13 @@
       "ipa": "ɪç ˌhɛtə ˈɡɛɾn",
       "sourceType": "lernweg-karte",
       "help": "Ich hätte gern ein Kilo Äpfel.",
-      "helpZh": "一公斤土豆够我们吃了。"
+      "helpZh": "我想要一公斤苹果。"
     },
     {
       "id": "d13-m05-l01-listen-quiz",
       "type": "listen",
       "prompt": "Wie viel bezahlt die Kundin insgesamt?",
-      "zh": "注意数量或数字。",
+      "zh": "这位女顾客总共付多少钱？",
       "words": [
         {
           "text": "Wie",
@@ -646,7 +646,7 @@
       "ipa": "das ˈkiːlo",
       "sourceType": "lernweg-karte",
       "help": "Ein Kilo Kartoffeln reicht für uns.",
-      "helpZh": "这些西红柿一公斤多少钱？"
+      "helpZh": "一公斤土豆够我们吃了。"
     },
     {
       "id": "d13-m05-l01-read-wort2",
@@ -686,7 +686,7 @@
       "id": "d13-m05-l01-read-quiz",
       "type": "choice",
       "prompt": "Wann kosten die Birnen zwei Euro pro Kilo?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "什么时候梨每公斤卖两欧元？",
       "words": [
         {
           "text": "Wann",
@@ -852,7 +852,7 @@
       "id": "d13-m05-l01-review-quiz",
       "type": "choice",
       "prompt": "Sie möchten 500 Gramm Erdbeeren. Was bezahlen Sie?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "您想买 500 克草莓，需要付多少钱？",
       "words": [
         {
           "text": "Sie",

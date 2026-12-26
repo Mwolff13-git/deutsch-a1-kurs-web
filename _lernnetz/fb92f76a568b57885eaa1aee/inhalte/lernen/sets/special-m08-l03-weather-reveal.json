@@ -1,0 +1,43 @@
+{
+  "id": "special-m08-l03-weather-reveal",
+  "title": "Mein Tag bei jedem Wetter",
+  "zh": "不同天气下的一天",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m08-l03-weather-reveal-1",
+      "type": "self",
+      "prompt": "Wann gehst du spazieren? Warum? Schreib deinen Plan.",
+      "zh": "你什么时候去散步？为什么？请写下你的安排。",
+      "solution": "Ich gehe am Nachmittag spazieren. Dann scheint die Sonne.\nIch gehe am Vormittag spazieren. Ich nehme einen Regenschirm mit.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "上午下雨。\n下午有阳光。",
+      "solutionZh": "我下午去散步。那时有阳光。\n我上午去散步。我会带一把雨伞。",
+      "examples": [
+        "Ich gehe am Nachmittag spazieren. Dann scheint die Sonne.",
+        "Ich gehe am Vormittag spazieren. Ich nehme einen Regenschirm mit."
+      ],
+      "sourceId": "m08-l03",
+      "skill": "write",
+      "passage": "Am Vormittag regnet es.\nAm Nachmittag scheint die Sonne."
+    },
+    {
+      "id": "special-m08-l03-weather-reveal-2",
+      "type": "self",
+      "prompt": "Wann gehst du spazieren? Warum? Schreib deinen Plan.",
+      "zh": "你什么时候去散步？为什么？请写下你的安排。",
+      "solution": "Ich gehe am Vormittag spazieren. Dann scheint die Sonne.\nIch gehe am Nachmittag spazieren. Ich nehme einen Regenschirm mit.",
+      "sourceType": "a1-written-self-check",
+      "passageZh": "上午有阳光。\n下午下雨。",
+      "solutionZh": "我上午去散步。那时有阳光。\n我下午去散步。我会带一把雨伞。",
+      "examples": [
+        "Ich gehe am Vormittag spazieren. Dann scheint die Sonne.",
+        "Ich gehe am Nachmittag spazieren. Ich nehme einen Regenschirm mit."
+      ],
+      "sourceId": "m08-l03",
+      "skill": "write",
+      "passage": "Am Vormittag scheint die Sonne.\nAm Nachmittag regnet es."
+    }
+  ]
+}

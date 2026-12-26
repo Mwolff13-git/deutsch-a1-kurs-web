@@ -1,3 +1,7 @@
+import {currentCourseVerbMetadata,loadCourseVerbMetadata} from './course-verb-metadata.js';
+import {captureCourseVerbStorage,isCourseVerbProgressKey,readCourseVerbProgress} from './course-verb-progress.js';
+import {captureVerbResume,loadVerbResumeAssets,selectVerbResumes} from '../../verben/modules/verb-resume-model.js';
+import {patchCourseVerbProgress} from './course-verb-progress-view.js';
 import {readClockProgress,clockSummary,resetClockProgress,CLOCK_PROGRESS_KEY} from './course-clock-progress.js';
 import {accuracyCopy} from './course-learning-ui.js';
 import {validateCatalogue,validateSet,findSets} from './model.js?v=skills-site3';
@@ -19,13 +23,14 @@ import {renderPilot} from './rail-pilot.js?v=netz35';
 import {loadSkillStep, skillPaths, skillsId, skillsRoute} from './skill-tree-data.js?v=netz11';
 import {renderSkills, skillsInvitation} from './skill-tree.js?v=netz35';
 import {chineseExerciseInstruction} from './exercise-instructions-zh.js';
+import {reviewedLearningListeningHint} from './course-listening-hints.js';
 import {canDisplayNetworkTarget, canOpenNetworkTarget, completedExam, isExamSet} from './exam-network-policy.js';
 import {clearExamAttempts, createExamAttempts, examSetFingerprint, examStateIsBlocked, watchExamState} from './exam-attempts.js';
 import {appendExamReviewLinks, examCoordinationUnavailable, examHelpBlocked, examRoute, renderExamAttempt, renderExamReview} from './exam-attempt-ui.js';
 import {isFullSequencePreview,sequenceForTask} from './learning-sequence-navigation.js';
 import {studySequenceControls} from './learning-sequence-study-ui.js';
 import {courseEntryPosition,courseModuleEntryHref,courseModuleScope,numberModuleScope,courseProgressReadable,courseNavPosition,courseOverview,courseRoute,moduleDefinitions,resolveCourseIndex} from './course-dashboard-model.js';
-import {createCourseModuleViewState,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
+import {coursePracticeBackLink,createCourseModuleViewState,patchCourseVerbResumes,renderCourseExams,renderCourseModule,renderCourseProgress,renderCourseStart} from './course-dashboard.js';
 import {numberIds} from './course-number-groups.js';
 import {networkReturnHref} from './network-return-route.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
@@ -165,7 +170,7 @@ function directory(area,move){
     screen.push(()=>window.removeEventListener('storage',observe));
   }else pane.append(dual('p','Ein Themenmodul aufklappen und die passende Aufgabe auswählen.','展开一个主题模块，再选择想做的练习。','hint'));
   pane.append(label);if(area==='ueben'&&group.options.length>2)pane.append(groupLabel);pane.append(counter,ul);
-  if(area==='ueben')pane.prepend(link('Freies Üben','自由练习','#start'));
+  if(area==='ueben')pane.prepend(coursePracticeBackLink());
   page.replaceChildren(pane);if(move)focus(h);
 }
 function mediaFig(e){
@@ -230,13 +235,17 @@ function trackEntry(taskId,afterSave,topicId){
   };
   return {box,onResult,sequence,priorResult,writingDraft,allowed};
 }
-function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,taskAllowed){
+function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,taskAllowed,ordinaryLearningItem=false){
   const taskGeneration=generation;
   const allowed=taskAllowed??(()=>taskGeneration===generation&&canDisplayNetworkTarget(set??e));
   // Native disclosure controls (summary, hint) also need the fresh guard.
   const guard=event=>{if(!allowed()){event.preventDefault();event.stopImmediatePropagation();}};
   panel.addEventListener('click',guard,true);panel.addEventListener('keydown',guard,true);
   const listenToWrite=e.listeningSelfCheck===true, requiresAudio=e.type==='listen'||listenToWrite;
+  if(set?.id==='lernweg-tag-08'&&e.type==='card'&&canOpenNetworkTarget(set)&&canOpenNetworkTarget(e)&&(
+    (e.id==='d08-transfer-audio-a'&&e.prompt==='Zuerst die Stunde, dann die Minuten.')||
+    (e.id==='d08-transfer-audio-b'&&e.prompt==='„Uhr“ steht nach der Stundenangabe.')
+  ))panel.append(dual('p','Formelle Uhrzeit','正式报时','hint'));
   const lead=node('p',e.prompt,'phrase study-answer');
   const ordinaryListening=e.type==='listen'&&canOpenNetworkTarget(set)&&canOpenNetworkTarget(e);
   const tips=!requiresAudio||ordinaryListening
@@ -266,6 +275,15 @@ function renderEntry(panel,e,dispose,progress,onResult=()=>{},set,taskDraft,task
   if(audio)panel.append(audio);
   if(requiresAudio&&!audio)panel.append(dual('p','Dieses Hörbeispiel ist noch nicht verfügbar.','此听力音频暂不可用。','hint'));
   if(!requiresAudio&&(e.help||e.helpZh))panel.append(reveal('Hinweis','提示',dual('p',e.help||'',e.helpZh)));
+  else if(ordinaryLearningItem&&ordinaryListening&&allowed()){
+    const hint=reviewedLearningListeningHint(set,e);
+    if(hint){
+      const content=node('p',hint);content.lang='zh-Hans';
+      const detail=reveal('Hinweis','提示',content);
+      detail.addEventListener('toggle',()=>{if(detail.open&&!allowed())detail.open=false;});
+      panel.append(detail);
+    }
+  }
   if(progress)panel.append(progress);
   const writingDraft=(e.type==='self'||e.type==='form')?taskDraft:undefined;
   unlock=exercise(e,panel,{unlocked:!requiresAudio,onResult,writingDraft,allowed});
@@ -324,7 +342,7 @@ function item(area,set,allEntries,hash,move,numberIndex,inSequence=false){
   view.append(header,h,panel);
   const {box,onResult,sequence,writingDraft,allowed}=trackEntry(catalogueTaskId(set.id,e.id),undefined,set.id);
   panel.append(sequence.before);
-  renderEntry(panel,e,screen,box,onResult,set,writingDraft,allowed);
+  renderEntry(panel,e,screen,box,onResult,set,writingDraft,allowed,area==='lernweg');
   sequence.watchFields(panel);
   panel.append(sequence.after);
   if(!unverifiedNumbers){
@@ -350,7 +368,68 @@ async function loadEntry(setId,entryId){
   if(!entry)throw Error('Unknown study entry');
   return entry;
 }
-async function show(move=true){
+const passive=()=>['start','fortschritt'].includes(courseRoute(location.hash).page);
+let verbMetadataRequest,verbResumeRevision=0;
+function refreshVerbProgress(n=generation,hash=location.hash){
+  const liveFrame=()=>n===generation&&hash===location.hash&&!page.hidden&&passive()&&
+    page.querySelector('[data-verb-progress]');
+  const allowed=()=>{
+    if(!liveFrame())return false;
+    const exam=examAttempts.snapshot();
+    return exam.ok&&exam.current===null;
+  };
+  const render=(metadata,pending=false)=>{
+    if(!allowed())return;
+    const snapshot=captureCourseVerbStorage(storage);
+    patchCourseVerbProgress(page,readCourseVerbProgress(storage,metadata,{snapshot}),{pending});
+    const slot=page.querySelector('[data-course-verb-resumes]');
+    if(!slot)return;
+    const revision=++verbResumeRevision;
+    const candidate=captureVerbResume(snapshot,metadata);
+    if(!candidate.options.length){patchCourseVerbResumes(slot,[]);return;}
+    // Progress and Resume used the same current bytes above. The bank and
+    // plus catalogue are immutable, but a newer tab/import can change the
+    // stored round or activate an exam while those assets are loading.
+    void loadVerbResumeAssets(candidate,metadata).then(assets=>{
+      if(!allowed()||revision!==verbResumeRevision||!page.contains(slot))return;
+      const snapshot=captureCourseVerbStorage(storage);
+      const records=selectVerbResumes(captureVerbResume(snapshot,metadata),assets);
+      patchCourseVerbProgress(page,readCourseVerbProgress(storage,metadata,{snapshot}));
+      patchCourseVerbResumes(slot,records,id=>metadata.verbs.find(verb=>verb.id===id)?.de??id);
+    },()=>{
+      if(allowed()&&revision===verbResumeRevision&&page.contains(slot))patchCourseVerbResumes(slot,[]);
+    });
+  };
+  if(!liveFrame())return;
+  const exam=examAttempts.snapshot();
+  if(!exam.ok||exam.current!==null){
+    // Inaccessible storage without a known active attempt keeps the ordinary
+    // shell, but must not show a loading or zero progress indefinitely.
+    if(!examStateIsBlocked(exam))patchCourseVerbProgress(page,{verbs:null,levels:null,baseline:null,practice:null});
+    verbResumeRevision++;
+    const slot=page.querySelector('[data-course-verb-resumes]');
+    if(slot)patchCourseVerbResumes(slot,[]);
+    return;
+  }
+  const metadata=currentCourseVerbMetadata();
+  render(metadata,!metadata);
+  if(metadata||(verbMetadataRequest?.n===n&&verbMetadataRequest.hash===hash))return;
+  const request={n,hash};verbMetadataRequest=request;
+  async function settle(){
+    let result;
+    try{result=await loadCourseVerbMetadata();}
+    catch{
+      // A new passive route can inherit an in-flight request from an old
+      // frame. If that request fails, the *current* permitted frame gets one
+      // real retry, even if no further navigation/storage event happens.
+      if(!allowed())return;
+      try{result=await loadCourseVerbMetadata();}catch{}
+    }
+    render(result);
+  }
+  void settle().finally(()=>{if(verbMetadataRequest===request)verbMetadataRequest=undefined;});
+}
+async function show(move=true,{initial=false}={}){
   const n=++generation;cleanup();
   const hash=location.hash;
   const route=courseRoute(hash);
@@ -451,13 +530,17 @@ async function show(move=true){
     }
     const snapshot=learningProgress.snapshot();
     const overview=index?courseOverview(index,snapshot):null;
-    if(route.page==='start'){renderCourseStart(page,{overview,snapshot,catalogue:catalogueById,move});if(!index)page.append(dual('p','Übersicht nicht verfügbar.','概览暂不可用。','hint'),passiveRetry());return;}
+    if(route.page==='start'){
+      renderCourseStart(page,{overview,snapshot,catalogue:catalogueById,move,focusPractice:route.practice&&(move||initial)});
+      if(!index)page.append(dual('p','Übersicht nicht verfügbar.','概览暂不可用。','hint'),passiveRetry());
+      refreshVerbProgress(n,hash);return;
+    }
     let clock=null;try{clock=clockSummary(readClockProgress(storage));}catch{}
     renderCourseProgress(page,{overview,clock,examState:examAttempts.snapshot(),move,fullRailSeries:isFullSequencePreview()});
     const settings=link('Einstellungen','设置','#einstellungen');
     settings.className='course-text-link';
     page.firstElementChild.append(settings);if(!index)page.append(passiveRetry());
-    return;
+    refreshVerbProgress(n,hash);return;
   }
   if(area==='lernweg'&&id===pilotId){
     const fullRailSeries=isFullSequencePreview();
@@ -517,24 +600,38 @@ async function show(move=true){
 try {
   catalogue=validateCatalogue(await readJSON('inhalte/lernen/katalog.json',{recover:false}));
   catalogueById=new Map(catalogue.map(set=>[set.id,set]));
-  const passive=()=>['start','fortschritt'].includes(courseRoute(location.hash).page);
   async function refreshPassive(){
     const hash=location.hash,focused=document.activeElement;
     const focusedLink=page.contains(focused)&&focused.tagName==='A'
-      ?{href:focused.getAttribute('href'),label:focused.textContent}:null;
+      ?{href:focused.getAttribute('href'),label:focused.textContent,labelId:focused.getAttribute('aria-labelledby')}:null;
+    const practiceFocus=page.contains(focused)&&focused.id==='course-free-practice';
     await show(false);
+    if(practiceFocus&&hash===location.hash&&document.activeElement===document.body){
+      page.querySelector('#course-free-practice')?.focus({preventScroll:true});
+    }
     if(focusedLink&&hash===location.hash&&document.activeElement===document.body){
-      const replacement=[...page.querySelectorAll('a')].find(a=>a.getAttribute('href')===focusedLink.href&&a.textContent===focusedLink.label);
+      const replacement=[...page.querySelectorAll('a')].find(a=>a.getAttribute('href')===focusedLink.href&&(focusedLink.labelId?a.getAttribute('aria-labelledby')===focusedLink.labelId:a.textContent===focusedLink.label));
       replacement?.focus({preventScroll:true});
     }
   }
   window.addEventListener('storage',event=>{
+    if(event.storageArea&&event.storageArea!==storage)return;
     learningProgress.observeLegacyChange(event);
-    if(passive()&&(isLearningProgressKey(event.key)||event.key===CLOCK_PROGRESS_KEY))void refreshPassive();
+    if(!passive())return;
+    if(isLearningProgressKey(event.key)||event.key===CLOCK_PROGRESS_KEY)void refreshPassive();
+    else if(isCourseVerbProgressKey(event.key))refreshVerbProgress();
   });
   window.addEventListener('hashchange',()=>show());
   window.addEventListener('pagehide',()=>{cleanup();examDraft.clear();writingDrafts.clear();page.hidden=true;navigation.hidden=true;});
-  window.addEventListener('pageshow',e=>{if(e.persisted&&!passive())void show(false);else if(passive())void refreshPassive();});
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted){if(passive())void refreshPassive();else void show(false);}
+    else if(passive())refreshVerbProgress();
+  });
+  // Same-tab embedded navigation normally reloads or restores this page. On
+  // focus, also recapture bytes after a same-tab import or a background edit.
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'&&passive())refreshVerbProgress();
+  });
   watchExamState(()=>{if(examSignature(examAttempts.snapshot())!==seenExamState)void show(false);});
-  await show(false);
+  await show(false,{initial:true});
 }catch{page.replaceChildren(dual('p','Lerninhalte konnten nicht geladen werden.','无法加载学习内容。'),btn('Erneut laden','重新加载',()=>location.reload()));}

@@ -1,0 +1,268 @@
+{
+  "id": "a1-m08-l04",
+  "title": "Ein Ausflug und eine Postkarte",
+  "zh": "短途出游和明信片",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m08-l04-read",
+      "type": "choice",
+      "prompt": "Was hat Ben morgen vor?",
+      "options": [
+        {
+          "text": "Er geht ins Museum.",
+          "zh": "他去博物馆。",
+          "feedback": {
+            "de": "Ins Museum geht Ben heute wegen des Regens.",
+            "zh": "因为下雨，Ben今天去博物馆。"
+          }
+        },
+        {
+          "text": "Er macht eine Bootsfahrt.",
+          "zh": "他去坐船游览。"
+        },
+        {
+          "text": "Er fährt nach Hause.",
+          "zh": "他回家。",
+          "feedback": {
+            "de": "Für morgen kündigt Ben eine Bootsfahrt an; eine Heimfahrt wird nicht genannt.",
+            "zh": "Ben说明天要坐船游览；没有提到回家。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m08-l04-read",
+      "skill": "read",
+      "passage": "Liebe Mei, ich bin in Lübeck. Heute regnet es, deshalb gehe ich ins Museum. Morgen soll es sonnig sein. Dann mache ich eine Bootsfahrt. Liebe Grüße, Ben",
+      "feedback": {
+        "de": "Die Bootsfahrt ist für morgen geplant. Das Museum besucht Ben heute.",
+        "zh": "Morgen 后面的 Dann 指明天，Ben 打算那时乘船游览。参观博物馆是今天的安排。"
+      }
+    },
+    {
+      "id": "m08-l04-listen",
+      "type": "listen",
+      "prompt": "Um wie viel Uhr treffen sich die beiden?",
+      "options": [
+        {
+          "text": "Um halb elf."
+        },
+        {
+          "text": "Um elf.",
+          "feedback": {
+            "de": "Um elf startet das Boot. Treffen wollen sie sich vorher um halb elf.",
+            "zh": "11点船出发；他们约在之前的10点半见面。"
+          }
+        },
+        {
+          "text": "Um halb zwölf.",
+          "feedback": {
+            "de": "„Halb elf“ bedeutet 10:30 Uhr, „halb zwölf“ wäre 11:30 Uhr.",
+            "zh": "“halb elf”是10:30；“halb zwölf”才是11:30。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/5b95bc5493ace87983b3b161bb67a8f9d7114dd88f35e77e78b5a129aea07d6b.wav",
+        "slow": "medien/lernen/6f394164fe228bf1c630eecca901110cbf14c8a6e37405f57e345e72aa247c4f.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m08-l04-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Halb elf ist 10:30 Uhr. Um elf fährt schon das Boot ab.",
+        "zh": "两人约定 halb elf（10:30）在湖边的咖啡馆前见，11 点是船的出发时间。"
+      },
+      "transcript": [
+        "Hast du am Sonntag Zeit? Wir wollen eine Bootsfahrt machen.",
+        "Gern! Wann startet das Boot?",
+        "Um elf Uhr. Treffen wir uns um halb elf am See vor dem Café?",
+        "Ja, das passt. Soll ich etwas mitbringen?",
+        "Bring bitte etwas zu trinken mit.",
+        "Gut, bis Sonntag!"
+      ]
+    },
+    {
+      "id": "m08-l04-review",
+      "type": "choice",
+      "prompt": "Wo treffen sich Kim und Le am Montag?",
+      "options": [
+        {
+          "text": "Im Museum.",
+          "zh": "在博物馆里。",
+          "feedback": {
+            "de": "Das Museum ist am Montag geschlossen.",
+            "zh": "博物馆星期一不开放。"
+          }
+        },
+        {
+          "text": "Am See.",
+          "zh": "在湖边。",
+          "feedback": {
+            "de": "Der Treffpunkt ist in der Altstadt vor dem Café, nicht am See.",
+            "zh": "集合地点在老城区咖啡馆前，不是湖边。"
+          }
+        },
+        {
+          "text": "Vor dem Café.",
+          "zh": "在咖啡馆前。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m08-l04-review",
+      "skill": "read",
+      "passage": "Hallo Kim! Das Museum ist am Montag zu. Wir treffen uns deshalb um 15 Uhr in der Altstadt vor dem Café. Bis dann, Le",
+      "feedback": {
+        "de": "Treffpunkt ist vor dem Café in der Altstadt.",
+        "zh": "约定的见面地点是 in der Altstadt vor dem Café，也就是老城区的咖啡馆前。"
+      }
+    },
+    {
+      "id": "m08-l04-write",
+      "type": "self",
+      "prompt": "Schreiben Sie eine Postkarte aus Ihrem Urlaub an eine Freundin. Sagen Sie, wo Sie sind, wie das Wetter ist und was Sie morgen machen.",
+      "solution": "Liebe Lin, ich bin am Bodensee. Heute ist es warm und sonnig. Morgen mache ich eine Bootsfahrt. Liebe Grüße vom Bodensee, Mei",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m08-l04-write",
+      "skill": "write",
+      "criteria": [
+        "Nennen Sie Ihren Urlaubsort.",
+        "Beschreiben Sie das Wetter kurz.",
+        "Schreiben Sie eine Aktivität für morgen und einen Gruß."
+      ],
+      "criteriaZh": [
+        "说明您的度假地点。",
+        "简要描述天气。",
+        "写出明天的一项活动和一句问候语。"
+      ]
+    },
+    {
+      "id": "m08-l04-lh1",
+      "type": "listen",
+      "prompt": "Wann treffen sich die beiden?",
+      "options": [
+        {
+          "text": "8:30 Uhr.",
+          "feedback": {
+            "de": "„Halb zehn“ ist 9:30 Uhr; 8:30 Uhr wäre „halb neun“.",
+            "zh": "“halb zehn”是9:30；8:30才是“halb neun”。"
+          }
+        },
+        {
+          "text": "9:30 Uhr."
+        },
+        {
+          "text": "10:00 Uhr.",
+          "feedback": {
+            "de": "Um zehn fährt der Bus; der Treffpunkt ist um halb zehn.",
+            "zh": "10点公交车出发；集合时间是9点半。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/ffa4aaffecb39df17f88bc4a84b3e4922764a7d59bbe24f8cc35c0c0150aa137.wav",
+        "slow": "medien/lernen/700c5a777676f415acdab73158998d9038c8126eeb7739762874e1f4366bd9c1.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l04-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：9:30 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Für den Ausflug treffen wir uns um halb zehn am Bahnhof. Der Bus fährt erst um zehn. Komm bitte um halb zehn."
+      ]
+    },
+    {
+      "id": "m08-l04-lh2",
+      "type": "listen",
+      "prompt": "Wann treffen sich die beiden?",
+      "options": [
+        {
+          "text": "8:00 Uhr.",
+          "feedback": {
+            "de": "Acht Uhr wird als zu früh abgelehnt.",
+            "zh": "8点被认为太早。"
+          }
+        },
+        {
+          "text": "9:45 Uhr.",
+          "feedback": {
+            "de": "„Viertel nach neun“ heißt 9:15 Uhr; 9:45 Uhr wäre „Viertel vor zehn“.",
+            "zh": "“Viertel nach neun”是9:15；9:45可以说“Viertel vor zehn”。"
+          }
+        },
+        {
+          "text": "9:15 Uhr."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/060cf7ec43bf748e82e6a3ec895d057c24e4e1b2219bc01da34f4c1cd58a8958.wav",
+        "slow": "medien/lernen/291f9f3400f974d904783839908c6f795e346f490f6dc17e36162b57b12ea33e.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m08-l04-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：9:15 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Um acht ist es zu früh. Treffen wir uns um Viertel nach neun am Museum?",
+        "Ja, ich bin um Viertel nach neun dort."
+      ]
+    },
+    {
+      "id": "m08-l04-lr2",
+      "type": "choice",
+      "prompt": "Was macht die Person morgen?",
+      "options": [
+        {
+          "text": "Sie besucht das Museum.",
+          "zh": "参观博物馆。"
+        },
+        {
+          "text": "Sie fährt nach Hause.",
+          "zh": "回家。",
+          "feedback": {
+            "de": "Nach Hause fährt die Person am Sonntag, nicht morgen.",
+            "zh": "对方星期日回家，不是明天。"
+          }
+        },
+        {
+          "text": "Sie geht ans Meer.",
+          "zh": "去海边。",
+          "feedback": {
+            "de": "Am Meer war sie heute.",
+            "zh": "对方今天去了海边。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m08-l04-lr2",
+      "skill": "read",
+      "passage": "Gruß aus Lübeck! Heute war ich am Meer. Morgen besuche ich das Museum. Am Sonntag fahre ich nach Hause.",
+      "feedback": {
+        "zh": "正确答案：Sie besucht das Museum. 请对照阅读材料。"
+      }
+    }
+  ]
+}

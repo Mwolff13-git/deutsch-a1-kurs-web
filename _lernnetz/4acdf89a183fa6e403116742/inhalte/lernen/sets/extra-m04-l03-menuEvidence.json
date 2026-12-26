@@ -1,0 +1,135 @@
+{
+  "id": "extra-m04-l03-menuEvidence",
+  "title": "Ist da Fleisch drin?",
+  "zh": "里面有肉吗？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m04-l03-menuEvidence-1",
+      "type": "choice",
+      "prompt": "Lies drei erfundene Menüzeilen. Was steht dort?",
+      "zh": "请读三条虚构的菜单说明。菜单上是怎么写的？",
+      "options": [
+        {
+          "text": "Ja",
+          "zh": "有"
+        },
+        {
+          "text": "Nein",
+          "zh": "没有",
+          "feedback": {
+            "de": "Das Menü nennt Hähnchen als Zutat; Hähnchen ist Fleisch.",
+            "zh": "菜单列出了鸡肉，鸡肉属于肉类。"
+          }
+        },
+        {
+          "text": "Das steht nicht da",
+          "zh": "菜单上没写",
+          "feedback": {
+            "de": "Hähnchen steht ausdrücklich im Menü, die Information fehlt also nicht.",
+            "zh": "菜单明确写了鸡肉，所以并非没说明。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "今日供应：蔬菜鸡肉汤。",
+      "title": "Ist da Fleisch drin?",
+      "titleZh": "里面有肉吗？",
+      "sourceId": "m04-l03",
+      "skill": "read",
+      "passage": "Heute: Suppe mit Gemüse und Hähnchen.",
+      "feedback": {
+        "de": "Hähnchen ist Fleisch.",
+        "zh": "鸡肉属于肉类。"
+      }
+    },
+    {
+      "id": "extra-m04-l03-menuEvidence-2",
+      "type": "choice",
+      "prompt": "Lies drei erfundene Menüzeilen. Was steht dort?",
+      "zh": "请读三条虚构的菜单说明。菜单上是怎么写的？",
+      "options": [
+        {
+          "text": "Ja",
+          "zh": "有",
+          "feedback": {
+            "de": "„Ohne Fleisch“ bedeutet ausdrücklich, dass die Nudeln kein Fleisch enthalten.",
+            "zh": "“ohne Fleisch”明确表示面条里没有肉。"
+          }
+        },
+        {
+          "text": "Nein",
+          "zh": "没有"
+        },
+        {
+          "text": "Das steht nicht da",
+          "zh": "菜单上没写",
+          "feedback": {
+            "de": "Die Information zu Fleisch steht ausdrücklich dort: „ohne Fleisch“.",
+            "zh": "菜单明确写了“ohne Fleisch”，有无肉的信息并没有缺失。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "不加肉的面条。",
+      "title": "Ist da Fleisch drin?",
+      "titleZh": "里面有肉吗？",
+      "sourceId": "m04-l03",
+      "skill": "read",
+      "passage": "Nudeln ohne Fleisch.",
+      "feedback": {
+        "de": "„Ohne Fleisch“ heißt: In den Nudeln ist kein Fleisch.",
+        "zh": "“ohne Fleisch”表示面条里没有肉。"
+      }
+    },
+    {
+      "id": "extra-m04-l03-menuEvidence-3",
+      "type": "choice",
+      "prompt": "Lies drei erfundene Menüzeilen. Was steht dort?",
+      "zh": "请读三条虚构的菜单说明。菜单上是怎么写的？",
+      "options": [
+        {
+          "text": "Ja",
+          "zh": "有",
+          "feedback": {
+            "de": "Kartoffelsuppe und Brot werden genannt, aber kein Fleisch als Zutat bestätigt.",
+            "zh": "菜单只提及土豆汤和面包，没有确认含肉。"
+          }
+        },
+        {
+          "text": "Nein",
+          "zh": "没有",
+          "feedback": {
+            "de": "Das Menü sagt nicht ausdrücklich „ohne Fleisch“. Aus fehlender Angabe folgt nicht, dass kein Fleisch drin ist.",
+            "zh": "菜单没有明确写不含肉；没写肉不等于没有肉。"
+          }
+        },
+        {
+          "text": "Das steht nicht da",
+          "zh": "菜单上没写"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "passageZh": "今日供应：土豆汤配面包。",
+      "title": "Ist da Fleisch drin?",
+      "titleZh": "里面有肉吗？",
+      "sourceId": "m04-l03",
+      "skill": "read",
+      "passage": "Heute: Kartoffelsuppe mit Brot.",
+      "feedback": {
+        "de": "Zum Fleisch steht hier nichts. Frag nach: „Entschuldigung, ist in der Kartoffelsuppe Fleisch?“",
+        "zh": "菜单没说明有没有肉。你可以用德语问：“Entschuldigung, ist in der Kartoffelsuppe Fleisch?”"
+      }
+    }
+  ]
+}

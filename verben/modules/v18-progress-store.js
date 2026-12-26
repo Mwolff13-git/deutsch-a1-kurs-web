@@ -10,10 +10,17 @@ import {MIXED_KEY,validateMixed} from './v18-mixed.js?v=28-insights';
 const keys=Object.freeze({guided:'a1-verben-guided-v15',round:'a1-verben-round-v16',mixed:MIXED_KEY,
   mastered:'a1-verben-v2',mistakes:'a1-verben-errors-v3',successes:'a1-verben-success-v1',grammar:'a1-grammar-history-v1'});
 const epochKey='a1-verben-navigation-epoch-v16';
+export const GRAMMAR_HISTORY_KEY=keys.grammar;
+export const GRAMMAR_ROUND_SIZE=12;
 const optional=['attempts','best'];
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const count=(x,max=1e7)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+export function validateGrammarHistory(raw){
+  return record(raw)&&Object.keys(raw).length===2&&optional.every(k=>has(raw,k)&&count(raw[k]))&&
+    raw.best<=GRAMMAR_ROUND_SIZE&&(raw.attempts>0||raw.best===0)
+    ?{attempts:raw.attempts,best:raw.best}:null;
+}
 const roundKinds=new Set(['task','feedback','review','reviewFeedback']);
 const viewKinds=new Set([...roundKinds,'card','complete','contrast','contrastFeedback','dialogue','dialogueFeedback']);
 function insist(ok){if(!ok)throw new Error('Ungültiger Lernstand');}
@@ -115,8 +122,7 @@ export function createProgressTransfer({storage,verbs,groups,exercises,live,gram
   insist(record(raw)&&Object.keys(raw).length===Object.keys(keys).length&&Object.keys(keys).every(k=>has(raw,k))&&safeShape(raw));
   const mastered=table(raw.mastered,names,v=>typeof v==='boolean');
   const mistakes=table(raw.mistakes,names,count),successes=table(raw.successes,names,count);
-  insist(record(raw.grammar)&&Object.keys(raw.grammar).length===2&&optional.every(k=>has(raw.grammar,k)&&count(raw.grammar[k]))&&raw.grammar.best<=12&&(raw.grammar.attempts>0||raw.grammar.best===0));
-  const grammar={attempts:raw.grammar.attempts,best:raw.grammar.best};
+  const grammar=validateGrammarHistory(raw.grammar);insist(grammar!==null);
   const g=raw.guided;
   if(g!==null)checkGuided(g,ids,extra);
   const guided=normalizeState(g,mastered,verbs);

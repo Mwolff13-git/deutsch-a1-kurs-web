@@ -1,0 +1,156 @@
+{
+  "schema": "course-qa-reviewed-overlay/v10",
+  "status": "approved",
+  "base": "5f1c63599778e2e41563caeddf2142bf1114de57",
+  "baseTree": "06a87ab69d9885c6c77cb87b8ccaf2bc2b771aff",
+  "priorOverlaySha256": "c2d17b3e44f287c8599082b0841492d281107c99175bbb7f410bbf5ce1863db5",
+  "review": {
+    "reviewer": "Unabhängiger Astra, Paket 2",
+    "scope": "V10-Draft a3e3119930f285159caf562e623fb518a612e2f49fb4e81454a6aa6db4b07a85: 7 Kursdateien, 7 Einträge, 9 Leaf-Pointer gegen den exakten Paket-1-Vorgänger unabhängig geprüft; keine Veröffentlichung."
+  },
+  "counts": {
+    "files": 7,
+    "entries": 7,
+    "pointers": 9
+  },
+  "files": [
+    {
+      "path": "inhalte/lernen/sets/a1-m04-l03.json",
+      "beforeSha256": "43eda76494069d90c6c4d510f1ea19eb685361ca693995e6daaad240c9fffd75",
+      "afterSha256": "6a64fb990e6077755cb8cd147030c5303f6ac46c6175c2cef69798775599a889",
+      "entries": [
+        {
+          "id": "m04-l03-lh1",
+          "pointers": [
+            {
+              "pointer": "/options/0/feedback/zh",
+              "change": "replace",
+              "oldValueSha256": "b03ad640e6bd2600036d5bc64351d948118e18b3586b2785a5cf0ff38bcc62b9",
+              "newValueSha256": "37789e0d8f732ff327b228f382994a65cb025c2fca3934a05b66fb55d584e0c9"
+            },
+            {
+              "pointer": "/prompt",
+              "change": "replace",
+              "oldValueSha256": "6d8254efd5a9af5c5ecd16bd433ac3d6053119dc26edf1e65ad2ccd013cf3e6f",
+              "newValueSha256": "c9bd1b82cf080fadb070ebf59d39a206833ca30c17910b4cf85f7c4ca711d51b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-04.json",
+      "beforeSha256": "9ab4c5106b4bc94bf12eb96d550de791be8da29536db51db0593b9b3ee487702",
+      "afterSha256": "f12a6be8808b4225e8ef67cf39996203d643eae838826c5f89433317cc6f65ba",
+      "entries": [
+        {
+          "id": "d04-m03-l01-read-wort1",
+          "pointers": [
+            {
+              "pointer": "/words/1/ipa",
+              "change": "replace",
+              "oldValueSha256": "e26a32f34cc17ded5ea65e39eda0079e619487ba17399848967e83390e180e4d",
+              "newValueSha256": "0082953bdf3c73bd912f8829bc78895764fe502d1882ec24559720195304742a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-08.json",
+      "beforeSha256": "0be5f00abeb14b0e43be6ae923fadacd6b2aa6d6af805e84801d77cca36b259f",
+      "afterSha256": "39aa811239d8249bce1f8999887de809fc5d1867440f396fbfb7eede20f98d65",
+      "entries": [
+        {
+          "id": "d08-transfer-audio-a",
+          "pointers": [
+            {
+              "pointer": "/words/5/ipa",
+              "change": "replace",
+              "oldValueSha256": "3433a799483d3725ee98cec3af8348fb4825540c9b3c4374d3dda967f43a6567",
+              "newValueSha256": "1eddf92f92426b446f1e70f84c4f6e22aac5aa0c4bfc84abd9eac3e86110c1cb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-15.json",
+      "beforeSha256": "04de9ecd28cf5198975125acf87ace36136537030aff647d769ed5ef475380e9",
+      "afterSha256": "6b5c88c997a0957731a0aaac17378dba57648e2767cf78e8d7dfa8d96ca178d7",
+      "entries": [
+        {
+          "id": "d15-m07-l02-read-wort2",
+          "pointers": [
+            {
+              "pointer": "/ipa",
+              "change": "replace",
+              "oldValueSha256": "4e855355b5f5aa0be483ec04da98c7297e9ae6298507e6f718d7ed126f87bb00",
+              "newValueSha256": "b6c28284e791d6fadc38956407e2712ef59de3fc415d9ab86a3ab1e3b922c0c5"
+            },
+            {
+              "pointer": "/words/1/ipa",
+              "change": "replace",
+              "oldValueSha256": "7f76c98a25a0013f903a6842aafa825903bdfb275ce808e3233d58c6643af627",
+              "newValueSha256": "eb0631053b5b99c8d1118c11f259a9349f930e749e8291a1c8c3a76335cce604"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-19.json",
+      "beforeSha256": "275f6fe2e19c914e6026982e945fa54cf403f2e4870f47b7f550bb1d4c7ee472",
+      "afterSha256": "59841ea225138157f02979218dd5d3f556ac4df4a676309a2b060d2a5c07c2aa",
+      "entries": [
+        {
+          "id": "d19-m10-l04-read-wort2",
+          "pointers": [
+            {
+              "pointer": "/words/1/ipa",
+              "change": "replace",
+              "oldValueSha256": "7b816e7107b75f1370ca5846947b9e4825e706f197576c3d4455d1981727627f",
+              "newValueSha256": "744a5645662753cd61887024e95dbc4549c24ac96d94adf04e1616c57f1a8c0b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-m02.json",
+      "beforeSha256": "f782a48d36d88dd205dba23674875c7d76ad210cf784de78bee30b58cdcf53c4",
+      "afterSha256": "69ad912e261b1912f96f179bd931e2d9ac11123f31e8b5ce528c9840dfaf9ea3",
+      "entries": [
+        {
+          "id": "orig-8a61dc2b18fd4b2e1526",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "a637a1a7b7ae4fdc8f3ca69195f46efef45912d4ca0d79b1916489edbc898409",
+              "newValueSha256": "f0ef83f349a025817c2783c68cffc82da08693d57749ac44a83f01ff59d6c8aa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/themenwortschatz-m06.json",
+      "beforeSha256": "59aaea8c03a3c3aa79d000ee7e75222cd98111c585451d66da3cf5ec70328bf9",
+      "afterSha256": "7bbe1c7cc070ae3cec4a34d58277dcd408e05cc193d0365563f00f71ff9dd4ca",
+      "entries": [
+        {
+          "id": "orig-b022d530356c65718464",
+          "pointers": [
+            {
+              "pointer": "/words/0/ipa",
+              "change": "replace",
+              "oldValueSha256": "2b8913ea7b81fcb600f63ed97f783ed1e9cbf4221a96f2a3a540a04ac292f946",
+              "newValueSha256": "c25a3b7fa8bf7ed7df30ef44145353ee5ab729f0b724176f02a2706739fa1d96"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

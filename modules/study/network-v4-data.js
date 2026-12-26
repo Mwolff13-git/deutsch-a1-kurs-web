@@ -1,6 +1,9 @@
 import {searchForms,searchFormsMatch as compareForms} from './skill-network-search.js';
 import {canUseNetwork,isExamCourseRoute,isExamSet} from './exam-network-policy.js';
 import {correctedCourseTitle} from './network-v4-course-corrections.js';
+import {courseNetworkP2Title} from './network-v4-course-p2-titles.js';
+import {courseNetworkP3Title} from './network-v4-course-p3-titles.js';
+import {courseNetworkP6Title} from './network-v4-course-p6-titles.js';
 import {reviewedV4EntryTitle} from './network-v4-reviewed-titles.js';
 import {prepareFullNetwork} from './network-v2-full-overlay.js';
 import {RAIL_THEME,RAIL_PORTAL,railThemeTitle,railSeriesTitle,railSeriesLinkTitle,railFamilyTitles} from './rail-series-labels.js';
@@ -48,9 +51,12 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
   if(protectedId(row.id)||isExamSet(row.setId)||isExamCourseRoute(row.href)||row.exam||row.review)continue;
   if(!allowedRoute(row.href)||nodes.has(row.id))throw Error('Invalid or duplicate V4 node: '+row.id);
   const {id,kind,href,stage,subrank,order,status,progressId,setId,entryId,themeIds,layoutThemeIds,layoutAffinity}=row;
-  const original=correctedCourseTitle(row)??reviewedV4EntryTitle(row),title=full&&id===RAIL_THEME?railThemeTitle:
+  const original=correctedCourseTitle(row)??reviewedV4EntryTitle(row),selected=full&&id===RAIL_THEME?railThemeTitle:
    full&&id===RAIL_PORTAL?railSeriesTitle:expanded?.titles.get(id)??original;
-  if(title!==original)originalTitles.set(row.id,original);
+  const p2Title=courseNetworkP2Title(row,selected),p3Title=courseNetworkP3Title(row,p2Title);
+  const title=full?courseNetworkP6Title(row,p3Title):p3Title;
+  if(selected!==original)originalTitles.set(row.id,original);
+  if(p2Title!==selected&&title===p2Title)originalTitles.set(row.id,[...new Set([...(originalTitles.get(row.id)??[]),...selected])]);
   const optional={stage,subrank,order,status,progressId,setId,entryId};
   if(layoutThemeIds!=null||layoutAffinity!=null){
    const items=Object.entries(layoutAffinity??{}),own=new Set(themeIds??[]);
@@ -184,7 +190,7 @@ export function createV4Index({overview,catalog,relations,context,full=false,ful
     let {combined,fields}=searchText.get(node.id);
     const annotation=pilotLabels?.get(node.id);
     if(annotation){
-     const aliases=[...(annotation.title??[]),...(annotation.pilotMapTitle??[])];
+     const aliases=[...(annotation.title??[]),...(annotation.pilotMapTitle??[]),...(annotation.pilotSearchAliases??[])];
      fields=[...fields,...aliases.map(searchForms)];
      const extra=searchForms(aliases.join(' '));
      combined=combined.map((v,i)=>v+' '+extra[i]);

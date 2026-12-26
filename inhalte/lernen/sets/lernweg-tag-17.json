@@ -59,7 +59,7 @@
       "id": "d17-m11-l01-listen-quiz",
       "type": "listen",
       "prompt": "Was macht die Person am Samstag?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "这个人星期六做什么？",
       "words": [
         {
           "text": "Was",
@@ -179,7 +179,7 @@
         {
           "text": "Musik",
           "zh": "音乐",
-          "ipa": "muːzˈiːk",
+          "ipa": "muˈziːk",
           "start": 0
         },
         {
@@ -197,7 +197,7 @@
         "normal": "medien/lernen/6df9f7c7baef38d13ef19700e825ce446a37a7ff16b6629706fe517c967d25ed.wav",
         "slow": "medien/lernen/67b36765dbf5f495c568a8bec6ad6e80892acfd9df14b5327d6a10dfd326439b.wav"
       },
-      "ipa": "muːzˈiːk ˈhøːrən",
+      "ipa": "muˈziːk ˈhøːrən",
       "sourceType": "lernweg-karte",
       "help": "Am Abend möchte ich Musik hören.",
       "helpZh": "我晚上想听音乐。"
@@ -206,7 +206,7 @@
       "id": "d17-m11-l01-read-quiz",
       "type": "choice",
       "prompt": "Sie möchten zeichnen. Wann gehen Sie hin?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "您想参加绘画活动。什么时候去？",
       "words": [
         {
           "text": "Sie",
@@ -357,7 +357,7 @@
       "id": "d17-m11-l01-review-quiz",
       "type": "choice",
       "prompt": "Was mag Eva mehr?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "Eva 更喜欢什么？",
       "words": [
         {
           "text": "Was",
@@ -478,7 +478,7 @@
       "id": "d17-m11-l03-listen-quiz",
       "type": "listen",
       "prompt": "Wann treffen sich die beiden?",
-      "zh": "注意时间、星期或日期。",
+      "zh": "两人什么时候见面？",
       "words": [
         {
           "text": "Wann",
@@ -618,7 +618,7 @@
       "id": "d17-m11-l03-read-quiz",
       "type": "choice",
       "prompt": "Für welchen Film gibt es keine Karten mehr?",
-      "zh": "选出符合原话的陈述。",
+      "zh": "哪部电影已经没有票了？",
       "words": [
         {
           "text": "Für",
@@ -771,7 +771,7 @@
       "id": "d17-m11-l03-review-quiz",
       "type": "choice",
       "prompt": "Was ist hier der Treffpunkt?",
-      "zh": "注意问题问的事物或行为。",
+      "zh": "约定的见面地点在哪里？",
       "words": [
         {
           "text": "Was",

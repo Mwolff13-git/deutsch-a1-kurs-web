@@ -1,0 +1,1697 @@
+{
+  "schema": "course-qa-reviewed-overlay/v12",
+  "status": "approved",
+  "base": "dfec2bc16b4203db3052bcaaa9cc78eb53613da2",
+  "baseTree": "ef3774e7df35baffccb94fe1cee26eed11dbc848",
+  "priorOverlaySha256": "a5560c4c6a8119f1775988720a635061e6cf166e40d78d750bf54de3e3b04785",
+  "review": {
+    "reviewer": "Astra, independent P5 reviewer",
+    "scope": "23 ordinary Lernweg sets, 138 independently reviewed Chinese question leaves on exact P4; original questions, hints, answers and media preserved."
+  },
+  "counts": {
+    "files": 23,
+    "entries": 138,
+    "pointers": 138
+  },
+  "files": [
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-06.json",
+      "beforeSha256": "2bda68a2f15ba20761475a724ef24ca0107cc9a5f43c56d7735576da5ac9244c",
+      "afterSha256": "818c96dd1a1fcd3e419a8a6c28e03b52145504f50f61f28af2cc843c16e86d7d",
+      "entries": [
+        {
+          "id": "d06-m04-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "30b0cd78043f983b65d73cbe961bc574281d2391da4ec8dc48902f341b76ba6d",
+              "newValueSha256": "1a82b4a9bcc4c6999765f94d46d26809e050c99e3f98e33a5748b9957e759baa"
+            }
+          ]
+        },
+        {
+          "id": "d06-m04-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "265338af2013b619a6f0208668bb6047410d07e7fe85145b15bba2fcef20c8d0"
+            }
+          ]
+        },
+        {
+          "id": "d06-m04-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "16e31bc60c8275de073147fb7dd783e9d1868d8e39ad9076b964b26c45018a03"
+            }
+          ]
+        },
+        {
+          "id": "d06-m04-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "afc3906d2c8442414f1493fce254ee1bc9756461a1ad2c12fc246356f07fa4fc"
+            }
+          ]
+        },
+        {
+          "id": "d06-m04-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "b35434e2f148fe5a5f41f9ce939ed7fb34f24015e1ccdfb24089d6480849cdb8"
+            }
+          ]
+        },
+        {
+          "id": "d06-m04-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "30b0cd78043f983b65d73cbe961bc574281d2391da4ec8dc48902f341b76ba6d",
+              "newValueSha256": "07150bf19dcf1abede91e4c9961f919393b3190da0a46643ff3b56bad01c91ad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-07.json",
+      "beforeSha256": "bb5fe33e8d4411c40a811a4bdfbb2d371c96a5103ed9a913c8f452369a4620db",
+      "afterSha256": "f996bbfc1a6168a6bd8acf450029077b9ebde6f6b6880db22927a2626743d093",
+      "entries": [
+        {
+          "id": "d07-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "fd250967f4ca4560e292cf37ff1e7422f01e9786a24c32fde85da3585b9678a8",
+              "newValueSha256": "77db0c00d0ec784c0fd0e344b37d722991d0e99da413adb5729b761f107b2bc6"
+            }
+          ]
+        },
+        {
+          "id": "d07-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "b6765c086055d63e51b80e575da4c80b5fe88c6f2c4740763afde151b1404947"
+            }
+          ]
+        },
+        {
+          "id": "d07-redaktion-03-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "69d466d5f453936d1d2ae8d55e81c9c765efaf35596e627418e759fc2115a6c2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-08.json",
+      "beforeSha256": "39aa811239d8249bce1f8999887de809fc5d1867440f396fbfb7eede20f98d65",
+      "afterSha256": "040bf0a075835a4816704d7b8c46a9d49d0349fbeb8d68bc590f215ddd306274",
+      "entries": [
+        {
+          "id": "d08-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "b23eef9bd48abe99071e79e84a1b5a88b9aceabd66ebff722e27aadc10edc33f"
+            }
+          ]
+        },
+        {
+          "id": "d08-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "5f13b0abe5f8f09a322f17ef8bc82e6de2228d6788931495164143808bc9fe49"
+            }
+          ]
+        },
+        {
+          "id": "d08-redaktion-03-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "2fa446ef142c990c4e8ebb92e93ffaf98787ad17558bb5cbf58bc6762fca75a2"
+            }
+          ]
+        },
+        {
+          "id": "d08-m02-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "aecddc48866dc11e1f64a1953bfc42f3bf193b576f40a156b7ca8cfeae2acd4e"
+            }
+          ]
+        },
+        {
+          "id": "d08-m02-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "7e4b130d7b334d54d36f7fe603813e2280295315bac51e7305c73b0bc90c847c"
+            }
+          ]
+        },
+        {
+          "id": "d08-m02-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "c35d28695d97e86eb82bbd2715944c2df1c0f235998bde739f3317dd019aa160"
+            }
+          ]
+        },
+        {
+          "id": "d08-m03-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "976dd5c866e0050e96509746d137072202a126e238457015b6e63fdc296b5406"
+            }
+          ]
+        },
+        {
+          "id": "d08-m03-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "2b3bd1db2b5613fb22bd6c7dd3afb583ced78e30422bfd46d1181d0c451f06aa"
+            }
+          ]
+        },
+        {
+          "id": "d08-m03-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "fcc422a7ffc75fb1453737b6ea3cb9a989c703369b0e4660dc1d2404676fc956"
+            }
+          ]
+        },
+        {
+          "id": "d08-transfer-audio-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "6affd71c08f388ad1a9079ea1b6b76f437adc38df940700e996c913f91d17903"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-09.json",
+      "beforeSha256": "3256271d6245aea69e99cb80970b999c6fcf64b571e9ca1ca259108d323151de",
+      "afterSha256": "f6c18dbffdb2ea09abf54e968ad338f74c616d3fd6174b441ee09fc48add703d",
+      "entries": [
+        {
+          "id": "d09-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "d2f6b4601d6590bae04256f8a8a64e615440ee670922f96403ce9a38942ae248"
+            }
+          ]
+        },
+        {
+          "id": "d09-redaktion-03-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "508ef5e0e0e33b94a7eb8e74bdf928c811de0f06667d9104a8292065b21b6f3a"
+            }
+          ]
+        },
+        {
+          "id": "d09-redaktion-04-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "842da8874b258a2f54d9b214c3e7173b9f90063ec50e700062f2313544d1085b"
+            }
+          ]
+        },
+        {
+          "id": "d09-redaktion-05-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "02da2727ee1bcc688606785bcb98f2ee587cf89b28d0718fce222bfb098cae37"
+            }
+          ]
+        },
+        {
+          "id": "d09-redaktion-06-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "68b8f09be32b60e3475a73d69a8a64797dad2d48390ac83c4a8b5e85872fbff4"
+            }
+          ]
+        },
+        {
+          "id": "d09-m09-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "354d61a8ad7b1a9e56ec5afcdd7364ef2cc2133e66f389c9d3a044e068ea8c6c"
+            }
+          ]
+        },
+        {
+          "id": "d09-m09-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "1b8bae04e344be5665f2a87a1cb995d77e48372a48a9a5fceb23e6e0f5766d68",
+              "newValueSha256": "477388813e3f16eaa94f79a1f484ae4b7738a87ae4d957dee039fb835bf5c47d"
+            }
+          ]
+        },
+        {
+          "id": "d09-m06-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "02da2727ee1bcc688606785bcb98f2ee587cf89b28d0718fce222bfb098cae37"
+            }
+          ]
+        },
+        {
+          "id": "d09-m06-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "402329c4eac0331e899a560e1f03d4ab14a81a0fc4b233805c0756c965839815"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-10.json",
+      "beforeSha256": "e5e8a28ebb1509dd518b5549b4729d5c0ba736969dc272c40863a3e6ed067a4e",
+      "afterSha256": "e002d207144dc9f8b0e9d470e311b885fb505c6033cdbe0340e70ee2c3a22f18",
+      "entries": [
+        {
+          "id": "d10-m02-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "a60db40f9fee15b7aa5a263e338c50464669ef3ae8cb79a4bc43c96bd74d60c0"
+            }
+          ]
+        },
+        {
+          "id": "d10-m02-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "794a5c315ab983a84b7349cf40d590ac9bfe146b69e86f26348b38ef24c5f367"
+            }
+          ]
+        },
+        {
+          "id": "d10-m02-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "feab401ad4aead448b13370ab052ef13fd19bcc7cbb95403da4835f9d3ab6cd1"
+            }
+          ]
+        },
+        {
+          "id": "d10-m10-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "16d245c1f865998df26de83a5ce6c0384170bc319264511e380d7fdbf102e59c"
+            }
+          ]
+        },
+        {
+          "id": "d10-m10-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "3e7e0cde2948f7c808604b62dc99be17e731d2cf9d43c4db7dfa2cc6651252f8"
+            }
+          ]
+        },
+        {
+          "id": "d10-m10-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "19b920848ac3b069736b334fc077b88b4dab77135d410d0afc7081c66ba6a40f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-11.json",
+      "beforeSha256": "3f348216c93c3ddb612fad1b6b9c51dc548555f047a6e876586b5428716603e4",
+      "afterSha256": "7460a2c455e8a782a8572bb56ed98dc64ccf2f996ce3d0ae889c69fe1db9b61b",
+      "entries": [
+        {
+          "id": "d11-m06-l01-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "dc47d9c94fca4b6325ea31ee7c589078193da1706dff9915aec8289cdf761087"
+            }
+          ]
+        },
+        {
+          "id": "d11-m06-l01-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "1e9f2c3dd1c73bc0864c90ed1c60099fd0cba853b9c0ada2c71bda184fe17ab2"
+            }
+          ]
+        },
+        {
+          "id": "d11-m06-l01-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "f1e4baf3bb924a1e485dad7ca5682cb4bfe622348b88add835dd579e005cc86f"
+            }
+          ]
+        },
+        {
+          "id": "d11-m06-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "f5ab7c5839e9d789b2da3aa3fbc98ffca8fd131a75469be8635ca3585711f145"
+            }
+          ]
+        },
+        {
+          "id": "d11-m06-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "2f663431492b8473c0ec935930f218a41a65b60d614665a9fb8fb89bff2b4ff0"
+            }
+          ]
+        },
+        {
+          "id": "d11-m06-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "20f8497018cb4bb44d945923e296d9373ca1525659fd92e8497ba1563ab83764"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-12.json",
+      "beforeSha256": "e4162bec486e99339a0d70c60e7ae8d4c358cf0fbe34cf8a6ea6484f5466950d",
+      "afterSha256": "2abc8db51d6997652030520a7e1c9191281f6a2fa927662afbba26bc8eba1d03",
+      "entries": [
+        {
+          "id": "d12-m06-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "6b7a488a49f2af66ca4e1a0976cdfb9488ef44761fe6e6cabec9a12d40eeeec4"
+            }
+          ]
+        },
+        {
+          "id": "d12-m06-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "fed06b1e167949d0efd471dfd34bde7044dac345c23e0b477f8cc1ccda5cd06b"
+            }
+          ]
+        },
+        {
+          "id": "d12-m06-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "7f1aac702a8a2f6276d0b04b409dd49a3f1d8c4cd814a476f112ceaac7e8bd82"
+            }
+          ]
+        },
+        {
+          "id": "d12-m08-l01-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "1db1f0e8bdfe4a168c7f4a2d617c9ca83e23647a125bee4b970f5ebbbdab131a"
+            }
+          ]
+        },
+        {
+          "id": "d12-m08-l01-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "60d51bc9b43d2df780d2eb93481f1b56835495391ad5e9485f9a5d2ee0d4ee12"
+            }
+          ]
+        },
+        {
+          "id": "d12-m08-l01-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "e35ffbd89cb28c6d2dd3da1cd7d35a3862aa0eb9f1ba9ab840dabd69dbc11edc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-13.json",
+      "beforeSha256": "8e5e09b6e5ad2312918381ab2ba1773a17a8c063b45e1c308b22b4729643c7e3",
+      "afterSha256": "1fe6b6c618484faf15b0ba476effb4e268ad78869247c6e1aef8e5c7ec3b26bb",
+      "entries": [
+        {
+          "id": "d13-m04-l01-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "17da77d09dbe4597fb31428257f0a3bfe3112aa60e23153fa14df4926d26456c"
+            }
+          ]
+        },
+        {
+          "id": "d13-m04-l01-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "2e5d829cae4da30df207269ab9c716f8fe8b6cb7561f90582aaa433cafbdd6ab"
+            }
+          ]
+        },
+        {
+          "id": "d13-m04-l01-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "ee545eac2651f7f4d24456255afbe31d438aa6505ae687213578ba7216af00cd",
+              "newValueSha256": "4bd6b66c76f281e79ca76f0a143df73c23aaaea28b305ddcbea8c27d5b5e4898"
+            }
+          ]
+        },
+        {
+          "id": "d13-m05-l01-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "ee545eac2651f7f4d24456255afbe31d438aa6505ae687213578ba7216af00cd",
+              "newValueSha256": "519898bd5c392d89aaf075899b2fd836d77ab44999b705324ad227410669d82c"
+            }
+          ]
+        },
+        {
+          "id": "d13-m05-l01-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "4c0188452a62b5b2d85b443f0e625303e75655305a79be4317ccce8be300a24a"
+            }
+          ]
+        },
+        {
+          "id": "d13-m05-l01-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "a8cc6e06927568fe7f248622c79942394aaa8cf851f0bb0748bc7bb6d3b94b9e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-14.json",
+      "beforeSha256": "eb094ac5f75b3472935248b670b08f38a73bb4278ef4707866aa3af31480525c",
+      "afterSha256": "1d33d73450c71c4cd6e0cdd6c1f0cf01b7050afce15440661a41e76496749361",
+      "entries": [
+        {
+          "id": "d14-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "3e098fca0534f4753c679e939839fcc2861ff7994240b69a7fe0c2f72198b6dd"
+            }
+          ]
+        },
+        {
+          "id": "d14-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "ede342cea0ecf95e8a6ba3e094a3233cd60d51ce6018d38a900918674a69fdf6",
+              "newValueSha256": "14dce73c6f267081e9694632f1c2ee9c0692a2908f473e2b2c3af4922db115d6"
+            }
+          ]
+        },
+        {
+          "id": "d14-redaktion-03-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "c01cec5e818d1e543e9d988fcd5496a650185baaab406f19edc32fcfa26476ea"
+            }
+          ]
+        },
+        {
+          "id": "d14-transfer-audio-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "abedb56a8c85998790be7951d4d74ac4a39ff315caf1e1ce5de844e4d3c5abc8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-15.json",
+      "beforeSha256": "e4c749812ca2d1dfa537d87fdc0a3dc143c38017ecb772a98c38a4e1fb2addc6",
+      "afterSha256": "64d0bff16adf05b2d896a1ab2740e736c0192500094cbfe890da2683ae53c449",
+      "entries": [
+        {
+          "id": "d15-m07-l01-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "1ac70f206d25418847f5e327b5bbb625c98741f912da0496885bb6c100f17fbf"
+            }
+          ]
+        },
+        {
+          "id": "d15-m07-l01-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "9c8128de649e64b3369ad36b4d0c15fa4043cb894ab1a9a3c74ddb0a234b0f54"
+            }
+          ]
+        },
+        {
+          "id": "d15-m07-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "75e9047b54a7b7fdee336334c6b6f10f4d5d667a0b3d0b29ac9a31ab4400abc5"
+            }
+          ]
+        },
+        {
+          "id": "d15-m07-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "8389efd989550d822823166425ca43ee5cb9dfb547f34fc5d516f9ed20a24d20"
+            }
+          ]
+        },
+        {
+          "id": "d15-m07-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "1738f6468628611a0dd2b93ef96628f88f8c4dfed92077cdf8e605f037653fab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-16.json",
+      "beforeSha256": "2a0476bf15c69e13d42ccc6476f6996ed9c6c168573a6efd869f2900431dbe4a",
+      "afterSha256": "a0ca58d9a87d3e9d8a74c12305af8770f1cdee3912010272b23a31c434be7868",
+      "entries": [
+        {
+          "id": "d16-m03-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "f2e17a8fcbf2fca20a94868da4d64b6c17bd99d4fbecf356849b441ed7210bdb"
+            }
+          ]
+        },
+        {
+          "id": "d16-m03-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "a9b1e6913fe433960d3af78980c6b6dc8b60ba5d32d1c1e3076ec536ccf15f7c"
+            }
+          ]
+        },
+        {
+          "id": "d16-m03-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "1cc0e4543762059e35f10a48a56f40bf3b44b73270f6ab2535c0ee6d2098b0c5"
+            }
+          ]
+        },
+        {
+          "id": "d16-m07-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "aee4cb629ff5245dbce3cf8b75f5c637be585bef65430743b0300005fc8792e1",
+              "newValueSha256": "3594cc21ff38468a304c1d88c598e253084b649078f493cd18dd8deebd695f53"
+            }
+          ]
+        },
+        {
+          "id": "d16-m07-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "18bc9fc5aa1e8c717c8a981dba130995bdeea84f574753801d57acb62c7b70ad"
+            }
+          ]
+        },
+        {
+          "id": "d16-m07-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "29b774e7c9aff45cbbf4913ff54544f16b52c2ebb7df176cdb29f9dd2cbcafee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-17.json",
+      "beforeSha256": "46bc947dfca1e3faf18835a79958c313c8afe31b2be6148c95136fee4f6406a7",
+      "afterSha256": "5d4dfbf0f317970e901160c00a903e4d69a1b09fbe89a8ccd9ab85e0924d7594",
+      "entries": [
+        {
+          "id": "d17-m11-l01-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "2f7dce522b5c2809d47a69ea437d175ed5d894b1a7e64468bae33d3679b97c93"
+            }
+          ]
+        },
+        {
+          "id": "d17-m11-l01-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "86e6932c5bc9cddb55a5564b09cc91ea58f15427277dab263cd3ccf7c647c3cd"
+            }
+          ]
+        },
+        {
+          "id": "d17-m11-l01-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "7d5fd4a9e5d2df1e12dcf29771687dcb73715e88d883cae9d932369a02edcebd"
+            }
+          ]
+        },
+        {
+          "id": "d17-m11-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "db3a9316b7c63ffc98f15a407a3bfc2904d2a26a6e2ddf3f8fc4b3df2e9572cd"
+            }
+          ]
+        },
+        {
+          "id": "d17-m11-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "f34763e87b322802812214d90c011bf21ca204f1cf3e673df9cd8716ba5bd8b4"
+            }
+          ]
+        },
+        {
+          "id": "d17-m11-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "eef0d4f2df6fd4c0e13958c104384759cdecaa1a8d20358db3a1b4bbeff689d9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-18.json",
+      "beforeSha256": "250674d443a48db86639587a728b8d4fa0597a44f9ebb82f4354347aa912d920",
+      "afterSha256": "d6a657712a265248356a5465981505176da7f35a7f7241bcb5df70157afd8937",
+      "entries": [
+        {
+          "id": "d18-m09-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "4339496b7b1509fb7c9fc9e6ce51f8cac04a681d89792cf4ab763be5424030fe"
+            }
+          ]
+        },
+        {
+          "id": "d18-m09-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "dde4ebe1725444609a9bbda8e65b2dcfb9236ff093011bd704537c44db4b2c16"
+            }
+          ]
+        },
+        {
+          "id": "d18-m09-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "996b0b2458634f07622dcb0be9c3bf3571c49650f2f9829bfc6592bbb7499bd6"
+            }
+          ]
+        },
+        {
+          "id": "d18-m09-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "aee4cb629ff5245dbce3cf8b75f5c637be585bef65430743b0300005fc8792e1",
+              "newValueSha256": "e004661b446d90424f9e19afb7978ea8f052f9870eaa170247afa04ee9c9e495"
+            }
+          ]
+        },
+        {
+          "id": "d18-m09-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "454786c04d7ffff092f3e26d643df3fdee2acbbb1a8e36db814c2432b9c96c32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-19.json",
+      "beforeSha256": "59841ea225138157f02979218dd5d3f556ac4df4a676309a2b060d2a5c07c2aa",
+      "afterSha256": "e107c31c5ac19f81d1b53a58648c93e8bc67a057fc2f620f829ea053c8f6bfbc",
+      "entries": [
+        {
+          "id": "d19-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "53cc5af31a087b204824877c256ad6a7b783f02ed01f51fdb9bea2872105b916"
+            }
+          ]
+        },
+        {
+          "id": "d19-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "884a1582f787a44fbd0d3f0ae4355009359256ff86d733ed32709d595b506b21"
+            }
+          ]
+        },
+        {
+          "id": "d19-redaktion-03-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "91c8476742ac8f276f6d13b40ef303b10d0bfa65962a0d28b7946176526970ab"
+            }
+          ]
+        },
+        {
+          "id": "d19-redaktion-04-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "6a94d528e6bc00adf9a3a03256238b35b2f16fe9445210715b46a492115184f7"
+            }
+          ]
+        },
+        {
+          "id": "d19-m07-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "858e2dfc495b3f281359d7317e059ad6a16a214c0fe730eb6296a344c2c53e4b"
+            }
+          ]
+        },
+        {
+          "id": "d19-m07-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "afa69261388abf6dc368db71e1dae2fca274d283aa6f6259b00845ee883a0dca"
+            }
+          ]
+        },
+        {
+          "id": "d19-m07-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "24368e3d6d76e1af8d2eb82c65717dbd7ccff19ed3dd0176b901c64481f03dba"
+            }
+          ]
+        },
+        {
+          "id": "d19-m10-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "30b0cd78043f983b65d73cbe961bc574281d2391da4ec8dc48902f341b76ba6d",
+              "newValueSha256": "65a80201f2f93f03c9235099cf693e9c9a7ea3a2fae3051ab981d650b4a0a716"
+            }
+          ]
+        },
+        {
+          "id": "d19-m10-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "7d99f1f1a6d36b092a67dbdc1b4dd44f571df1d70e3e64a342afd0ab930ceb09"
+            }
+          ]
+        },
+        {
+          "id": "d19-m10-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "8b83b6ce6b0ec7ffcd1248fa669812fa45a574afaad29351e77bfc37d2b1236d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-20.json",
+      "beforeSha256": "d525f8dcee01f02b75ed1add29710919f6cdd8c475fe3e7fcd56760ba8e9d890",
+      "afterSha256": "2352be04e9c060edbb976ad2e31f01b5b40c94788bf04e7ffa2b0d1e411e85be",
+      "entries": [
+        {
+          "id": "d20-m08-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "30b0cd78043f983b65d73cbe961bc574281d2391da4ec8dc48902f341b76ba6d",
+              "newValueSha256": "0d0406b6d8f8833c0dfd56414939ba7f4f5d5ae30c819efc628866063e6111bc"
+            }
+          ]
+        },
+        {
+          "id": "d20-m08-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "ad4262014f23712808c0ae0879a9cf486da63d0aa663294579d90b49608f71e2"
+            }
+          ]
+        },
+        {
+          "id": "d20-m08-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "3e8ae5c32769cfe0485d81c36d11fc7d78b42b009c13ba9cc574654a8e21188f"
+            }
+          ]
+        },
+        {
+          "id": "d20-m11-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "50833dbf11356ec1e2ff8b0849a5db225735e7d653110af92475dfe8bcf722bf"
+            }
+          ]
+        },
+        {
+          "id": "d20-m11-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "c66f64013505ca93a1cd6082dc71e4b212ef2335f447f2b9e58f46fa86bf0534"
+            }
+          ]
+        },
+        {
+          "id": "d20-m11-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "8b83b6ce6b0ec7ffcd1248fa669812fa45a574afaad29351e77bfc37d2b1236d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-21.json",
+      "beforeSha256": "03a796d8ef99be06da22628cfce8f083869cf74477dbaf8da5dd0d98a8390335",
+      "afterSha256": "201d6f092bc03fd7a65ed5ed774920cce55129164ac7222b3dbf1137b9bd4f6f",
+      "entries": [
+        {
+          "id": "d21-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "1aeea1a72662381d7baafb4e933e7e0e3665b3e272d1448471f553b256fb1f6b"
+            }
+          ]
+        },
+        {
+          "id": "d21-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "b1073fa9db20297417df6bce8c179421e7ba55ccf0ca5bb4d1b873377dc21d48"
+            }
+          ]
+        },
+        {
+          "id": "d21-redaktion-03-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "8532e3974425db315f86f867e284d5f48f7bd4c0b108fba8292778e851e00173"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-22.json",
+      "beforeSha256": "ca2345a8e11c9077adc9a47fca3f4071eca9bfeec13c0e26e48fbee22a9b1c96",
+      "afterSha256": "f82cf72aa6afcde902a4e172301073453400e59d55cbb11e734e4b0700eb367d",
+      "entries": [
+        {
+          "id": "d22-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "461874f9a8589b1b56d1df1ed5312e25a0d30529d7d484dbfcd82c8e6b2edae6"
+            }
+          ]
+        },
+        {
+          "id": "d22-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "ee545eac2651f7f4d24456255afbe31d438aa6505ae687213578ba7216af00cd",
+              "newValueSha256": "bd454e5951630c5e9bf56a5da8cb34b92fe3603726820fc85f8c06eb0f9e4198"
+            }
+          ]
+        },
+        {
+          "id": "d22-m08-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "880e2f9700476112ee03ce039e41facdc6c0a2fc3c4a36c94799d413c386854f"
+            }
+          ]
+        },
+        {
+          "id": "d22-m08-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "4f577b58f75b83d83e02ca94e9056040b484449043a7daa76ee582155e8b69a1"
+            }
+          ]
+        },
+        {
+          "id": "d22-m08-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "ee545eac2651f7f4d24456255afbe31d438aa6505ae687213578ba7216af00cd",
+              "newValueSha256": "a1c59469939329ea0a7923f1e919841c9e6f29fec9c615d162f8bbaa222b29f3"
+            }
+          ]
+        },
+        {
+          "id": "d22-m08-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "56ff8894ddd18110017cba0c36c284e1582a44dd4e3183b9bbfe14bf9a5a22ee"
+            }
+          ]
+        },
+        {
+          "id": "d22-m08-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "626cf4780c7e4ff5197d7c40a61b74ee9e295b082db062b7c1a094a314b7b38b"
+            }
+          ]
+        },
+        {
+          "id": "d22-m08-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f226a9d0e547fed66bf497a49bdec4c2501b0315b23bc1e40c1f6b593233d12e",
+              "newValueSha256": "ca3b1c8b9aa5a9da3ca25e8307ebb9f5ac37946fe5bcd3fb2fd85be9fdb87e72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-23.json",
+      "beforeSha256": "c13cb38cd71e5d442826972387600816d9afb5d35516d09d3cc3a26265fa8999",
+      "afterSha256": "077d405a9c7db7561a4a8cbffc32ea735492b05b4ec0a39e31b2d96a62dd704b",
+      "entries": [
+        {
+          "id": "d23-m05-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "e545a91c3212ed72f310462a2c5b2f16d1ec85faccb2e98d99f3d5695b9a7002"
+            }
+          ]
+        },
+        {
+          "id": "d23-m05-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "a94d3c5abd3dc75725cf1ddae287a94cfaa6501b00f92edacbfe172ea02411aa"
+            }
+          ]
+        },
+        {
+          "id": "d23-m05-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "d20d22c41250a6141627c50aeef4c18fbbf0addd0c2622fe5a391d8613488e41"
+            }
+          ]
+        },
+        {
+          "id": "d23-m05-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "52bfc00680770809a288786dfcc038a4a69d7f4d256d5b366713f468a555b036"
+            }
+          ]
+        },
+        {
+          "id": "d23-m05-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "468460e57b5f13ee4ed9e57b7013c5727222ed419768b79cbe40b8f9888f39ab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-24.json",
+      "beforeSha256": "54fcf7bf7a0a5c89ac1a1aa39d878a2f9314dcfca5ee9aaa25fc4cc4abd6798c",
+      "afterSha256": "6fa5c80228101a6969c4d42ba1611f6b71372f4e144818a55be143315a19e380",
+      "entries": [
+        {
+          "id": "d24-m10-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "c7f971f3a4e4679e4db85c90c447beb7825777d31f52815d52d2e50b4146728c"
+            }
+          ]
+        },
+        {
+          "id": "d24-m10-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "6285ca5916f5fd25e43491715985622ae36312ad6ccbb52a0d0b07b471f3ae04"
+            }
+          ]
+        },
+        {
+          "id": "d24-m10-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "2417081e5130154beba533372daecbef2b43463f0513b13cebff64d9cb42a42e"
+            }
+          ]
+        },
+        {
+          "id": "d24-m12-l03-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "003fae15f4432b821222342173c97087ed532ec5028867979cb4a137303e307d"
+            }
+          ]
+        },
+        {
+          "id": "d24-m12-l03-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "8d1c3942fb9a8ad79ed380d2748424beb97f2f1908122dbc36fa912c8a1aef37"
+            }
+          ]
+        },
+        {
+          "id": "d24-m12-l03-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "926cda3b3f65a8276a0351c9d74cf3b59edfcb0b0379a66b07ebfd96c73956e9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-25.json",
+      "beforeSha256": "6885b8fd1f81ebc81d6eac621a56c5500c155ba70d97f5c3f6539b44af93611c",
+      "afterSha256": "57e3b7133e59ae1e81f2e9382d3a0a3d0975f5cee94f3727fe961fc543bcb89d",
+      "entries": [
+        {
+          "id": "d25-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "44fd35d051a6fede2dcf2616c742dd9b0d3677904917274a69b66393253dd180"
+            }
+          ]
+        },
+        {
+          "id": "d25-m04-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "c08b813d917ea406d07507b06b17c3953d7427fbd25b0efe19cedbe8c40bcefd"
+            }
+          ]
+        },
+        {
+          "id": "d25-m04-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "07a8db782a16cf2a3bc87c6858a89c437bde52067afedf0a45b6578696abec4d"
+            }
+          ]
+        },
+        {
+          "id": "d25-m04-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "497771d4d6fb7d9c6e64f038dd96fa33b3e7f2654099da3141427773d1b7b24c"
+            }
+          ]
+        },
+        {
+          "id": "d25-m12-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "52eea09387dacb07409d79c8f9b72e3be88cb915944dca93a5f9352d6176c514"
+            }
+          ]
+        },
+        {
+          "id": "d25-m12-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "01d3bae3090fabdc44af6d157a0d4ef5b3b7153b09a493b160f804f3702a7301"
+            }
+          ]
+        },
+        {
+          "id": "d25-m12-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "be6a3463d34610317573e02bcf9679c64af87b3ae6bd1fa9ef953d5436abbdaa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-27.json",
+      "beforeSha256": "64f86df23ca642015e7bca9da44b6254a2e5e289b03aba243de997df954b47c9",
+      "afterSha256": "6ab50785296cc203134623293ca0d7ab89b49eb6e30a7fc5ef5c7aabe8775204",
+      "entries": [
+        {
+          "id": "d27-m05-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "d63b03f5f3c799e971b84347b5658e72ddb81971172a547665d6528cc0f2c191"
+            }
+          ]
+        },
+        {
+          "id": "d27-m05-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "aee4cb629ff5245dbce3cf8b75f5c637be585bef65430743b0300005fc8792e1",
+              "newValueSha256": "61bfac5ffe6f51273fdd93609a4c9d28f36a10f2c5da3f26e8d4a58d1ddf1989"
+            }
+          ]
+        },
+        {
+          "id": "d27-m05-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "fa54e04804794a78d98e0bb37075c5d55993af4793aeaed858f8287e37419a9a"
+            }
+          ]
+        },
+        {
+          "id": "d27-m12-l02-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "d3258449482f2fb78e1fb833a3f93eaacb293786bb19b56e93b43d03e4be7565"
+            }
+          ]
+        },
+        {
+          "id": "d27-m12-l02-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "dff9ab091dd52f53551f8d5b254018527d3fc1c510fbe5ff64cde0b6c7294c32"
+            }
+          ]
+        },
+        {
+          "id": "d27-m12-l02-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "78d974b2575cefd11e81a9bfd7e32b5a8c2dcad4a9329c0e02e09fa0e9df42db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-28.json",
+      "beforeSha256": "0735adf43618aadd22554b5c88bae71bde598ded4056ae1d8f34649d150452d9",
+      "afterSha256": "1e169e42fca5c4019087a4b53bf55f2fde04c422a56e7e07236a052485f23882",
+      "entries": [
+        {
+          "id": "d28-m03-l04-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "8bd285c4e09598807f318a6ac1a2f3798dd5a654ee3b412eb12e2420af88ff20"
+            }
+          ]
+        },
+        {
+          "id": "d28-m03-l04-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "ffd824e7d08dce9f92ac8cebe86c01b6c4be8525b4e288ac9e99dcf40dc5e971"
+            }
+          ]
+        },
+        {
+          "id": "d28-m03-l04-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "dbf7a0b3f1669903e9be05a7bd47a08351dc42c901fb1a53e154b12443e39dad",
+              "newValueSha256": "7ee7d7558a7391e9278c1597c90ee08c90115c53afa9ea8c76c075e1f33b045e"
+            }
+          ]
+        },
+        {
+          "id": "d28-m12-l01-listen-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "f2ac94b16374db6c48253b8f2d5d2ce7d31e1d7a266bc33d912151f5577ee931"
+            }
+          ]
+        },
+        {
+          "id": "d28-m12-l01-read-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "56ccbae065222cf2ae3a7559cec6ee1339bd11020b3d3d3e96b595f0d0885ae1"
+            }
+          ]
+        },
+        {
+          "id": "d28-m12-l01-review-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "dfb90b74d8e5323b4e3c6d6e20e5b06d5e9ed75a9cc633d2926323d77b2ae9db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "inhalte/lernen/sets/lernweg-tag-30.json",
+      "beforeSha256": "1373721131e5c118fbe577763c286238ec5646fe175eca87498c7a502bc19a63",
+      "afterSha256": "19d88ae885760c6ca69a20e320f9f6f469eeff7385fa5e0641e369e3d857136a",
+      "entries": [
+        {
+          "id": "d30-redaktion-01-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "d1fb936e0ffbacab4387ef127b5bf18b85097387295b7c4940a4c41caf79a2ae",
+              "newValueSha256": "beb51cee234296a4817a5968bb2acc0d41e9fa27829175c74711d5b160909443"
+            }
+          ]
+        },
+        {
+          "id": "d30-redaktion-02-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "f879323214ce3f0d91ea58b36f73e92c1409e23baac239c07d9929ece6421492",
+              "newValueSha256": "63e41fde737a22c38f54ecb7b6df5cf806bc286bcd0231360d8caecd354886e3"
+            }
+          ]
+        },
+        {
+          "id": "d30-redaktion-03-quiz",
+          "pointers": [
+            {
+              "pointer": "/zh",
+              "change": "replace",
+              "oldValueSha256": "30b0cd78043f983b65d73cbe961bc574281d2391da4ec8dc48902f341b76ba6d",
+              "newValueSha256": "44d296b87cd4d911c4864872d19a73d78bb6417586f43f30ef5082bc83d8b21b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

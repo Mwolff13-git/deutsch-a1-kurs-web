@@ -240,8 +240,8 @@
           "text": "Sie fährt nach Hause.",
           "zh": "回家。",
           "feedback": {
-            "de": "Nach Hause fährt die Person am Sonntag, nicht morgen.",
-            "zh": "对方星期日回家，不是明天。"
+            "de": "Morgen ist Samstag. Erst am Sonntag fährt die Person nach Hause.",
+            "zh": "明天是星期六，对方星期日才回家。"
           }
         },
         {
@@ -259,7 +259,7 @@
       "sourceType": "a1-repeat-read",
       "sourceId": "m08-l04-lr2",
       "skill": "read",
-      "passage": "Gruß aus Lübeck! Heute war ich am Meer. Morgen besuche ich das Museum. Am Sonntag fahre ich nach Hause.",
+      "passage": "Gruß aus Lübeck! Heute ist Freitag. Ich war heute am Meer. Morgen besuche ich das Museum. Am Sonntag fahre ich nach Hause.",
       "feedback": {
         "zh": "正确答案：Sie besucht das Museum. 请对照阅读材料。"
       }
