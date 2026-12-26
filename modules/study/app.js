@@ -34,6 +34,8 @@ import {coursePracticeBackLink,createCourseModuleViewState,patchCourseVerbResume
 import {numberIds} from './course-number-groups.js';
 import {networkReturnHref} from './network-return-route.js';
 import {setCurrentCourseNavigation} from './course-navigation.js';
+import {resolvePracticeCatalog,resolvePracticeFallback} from './course-practice-catalog-model.js';
+import {createPracticeCatalogState,practiceHistoryState,rememberPracticeCatalog,renderPracticeCatalog} from './course-practice-catalog-view.js';
 const page=document.querySelector('#inhalt'),navigation=document.querySelector('[data-course-nav]');
 document.querySelector('.skip')?.addEventListener('click',event=>{event.preventDefault();focus(page);});
 let catalogue=[], catalogueById=new Map(), storage, screen=[], generation=0;
@@ -51,6 +53,7 @@ const cache=new Map();
 const writingDrafts=createWritingDrafts();
 const practiceDirectory={query:'',group:'all',opened:new Set(),filters:new Map()};
 const courseModuleViews=new Map();
+let practiceViewState=createPracticeCatalogState();
 let learningDirectoryQuery="";
 async function loadSet(entry){
   if(!cache.has(entry.id)){
@@ -75,6 +78,22 @@ async function getMenuIndex(){
     ]).then(index=>menuIndex=index).catch(()=>null).finally(()=>{clearTimeout(timer);menuRequest=null;});
   }
   return menuRequest;
+}
+let practiceIndex,practiceRequest;
+async function getPracticeCatalog(){
+  if(practiceIndex)return practiceIndex;
+  if(!practiceRequest){
+    const controller=new AbortController();let timer;
+    practiceRequest=Promise.race([
+      // Let the already-running safe menu finish even when the new index
+      // fails first. This preserves all 1,122 direct ordinary task entries
+      // instead of falling back to a less precise package-only list.
+      Promise.all([getMenuIndex(),readJSON('inhalte/lernen/kursuebungen.json',{recover:false,signal:controller.signal}).catch(()=>null)])
+        .then(([menu,payload])=>menu&&payload?resolvePracticeCatalog(payload,menu):null),
+      new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Practice catalogue timeout'));},6500);}),
+    ]).then(index=>index?(practiceIndex=index):null).catch(()=>null).finally(()=>{clearTimeout(timer);practiceRequest=null;});
+  }
+  return practiceRequest;
 }
 function passiveRetry(){
   return btn('Übersicht erneut laden','重新加载概览',()=>show(false));
@@ -105,7 +124,7 @@ function directory(area,move){
   const label=dual('label','Thema suchen','搜索主题','study-field');const input=node('input');input.type='search';label.append(input);
   const group=node('select');const groupLabel=dual('label','Bereich','学习类别','study-field');groupLabel.append(group);
   for(const [id,[de,zh]] of Object.entries(practiceCategories)){
-    if(id==='all'||catalogue.some(s=>s.area===area&&practiceGroup(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}
+    if(id==='all'||catalogue.some(s=>s.area===area&&(area!=='ueben'||!isExamSet(s))&&practiceGroup(s)===id)){const o=dual('option',de,zh);o.value=id;group.append(o);}
   }
   if(area==='ueben'){input.value=practiceDirectory.query;group.value=practiceDirectory.group;}
   else input.value=learningDirectoryQuery;
@@ -138,7 +157,7 @@ function directory(area,move){
   function draw(){
     if(area==='ueben'){practiceDirectory.query=input.value;practiceDirectory.group=group.value;}
     else learningDirectoryQuery=input.value;
-    const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||group.value==='all'||practiceGroup(s)===group.value);
+    const found=findSets(catalogue,area,input.value).filter(s=>area==='lernweg'||(!isExamSet(s)&&(group.value==='all'||practiceGroup(s)===group.value)));
     ul.replaceChildren();ratingRows.clear();
     if(area==='lernweg'){for(const s of found)ul.append(ordinary(s));}
     else{
@@ -159,7 +178,7 @@ function directory(area,move){
         }
       }
     }
-    counter.textContent=found.length?String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
+    counter.textContent=found.length?area==='ueben'?String(found.length)+' Übungspakete · '+found.length+' 个练习包':String(found.length)+' Themen · '+found.length+' 个主题':'Keine Themen gefunden. · 未找到主题。';
   }
   input.addEventListener('input',draw);group.addEventListener('change',draw);draw();pane.append(h);
   if(learning)pane.append(skillsInvitation(isFullSequencePreview()));
@@ -541,6 +560,23 @@ async function show(move=true,{initial=false}={}){
     settings.className='course-text-link';
     page.firstElementChild.append(settings);if(!index)page.append(passiveRetry());
     refreshVerbProgress(n,hash);return;
+  }
+  if(hash==='#ueben'){
+    if(!practiceIndex)page.replaceChildren(dual('p','Übungsbereiche laden …','正在加载练习类别…'));
+    const index=await getPracticeCatalog();
+    if(!ordinaryFrame())return;
+    const usable=index??(menuIndex?resolvePracticeFallback(menuIndex):null);
+    if(usable){
+      practiceViewState=practiceHistoryState(history.state,practiceViewState);
+      const allowed=()=>n===generation&&hash===location.hash&&!page.hidden&&!examStateIsBlocked(examAttempts.snapshot());
+      renderPracticeCatalog(page,{index:usable,state:practiceViewState,move,dispose:screen,allowed,
+        remember:state=>rememberPracticeCatalog(history,state),retry:()=>show(false)});
+    }else{
+      directory('ueben',move);
+      page.firstElementChild?.prepend(dual('p','Die neue Übungsauswahl ist vorübergehend nicht verfügbar. Originalpakete sind weiterhin erreichbar.',
+        '新版练习目录暂不可用，仍可打开原练习包。','hint'),passiveRetry(),link('Prüfungen separat öffnen','单独进入考试练习','#pruefungen'));
+    }
+    return;
   }
   if(area==='lernweg'&&id===pilotId){
     const fullRailSeries=isFullSequencePreview();

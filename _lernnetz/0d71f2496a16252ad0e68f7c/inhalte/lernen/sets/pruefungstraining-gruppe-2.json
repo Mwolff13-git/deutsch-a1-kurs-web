@@ -1,0 +1,145 @@
+{
+  "id": "pruefungstraining-gruppe-2",
+  "title": "Gruppe 2 – Prüfungstraining",
+  "zh": "第 2 组 · 自主练习",
+  "area": "ueben",
+  "topic": "Prüfungstraining",
+  "track": "pruefung",
+  "entries": [
+    {
+      "id": "g2-exam-hear-tomato",
+      "type": "listen",
+      "prompt": "Wie viel kosten die 500 Gramm Tomaten?",
+      "options": [
+        {
+          "text": "Ein Euro."
+        },
+        {
+          "text": "Vier Euro."
+        },
+        {
+          "text": "Zwei Euro."
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "audio": {
+        "normal": "medien/lernen/180ef124563cfabe65200169ce6270395c99764c6ff75e1e5ebe4a29b35ded54.wav",
+        "slow": "medien/lernen/ed57d1901e68109c30f593945647e4aadb0bf87afbc6574b61dc10f72511b730.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Am Marktstand",
+      "sourceId": "a1-alltag-aa04",
+      "feedback": {
+        "de": "500 Gramm kosten zwei Euro. Vier Euro ist der Preis für ein Kilo.",
+        "zh": "500 克番茄是 2 欧元，4 欧元是一公斤的价格。"
+      },
+      "transcript": "Das sind fünfhundert Gramm Tomaten. Sie kosten zwei Euro. Ein Kilo kostet vier Euro. Möchten Sie noch etwas?"
+    },
+    {
+      "id": "g2-exam-hear-bill",
+      "type": "listen",
+      "prompt": "Zahlen die beiden zusammen oder getrennt?",
+      "options": [
+        {
+          "text": "Sie zahlen getrennt."
+        },
+        {
+          "text": "Sie zahlen zusammen."
+        },
+        {
+          "text": "Das erfährt man nicht."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/728326517294bd24fbcee4f3548400dff1bb2c8b7d1b20502a5fdf0ccf815eb0.wav",
+        "slow": "medien/lernen/d93dc2ea22dce528671016939aae3205dd662cacccbd1d3db0fd5666341735cc.wav"
+      },
+      "sourceType": "original-test-exercise",
+      "title": "Im Restaurant",
+      "sourceId": "a1-alltag-s04",
+      "feedback": {
+        "de": "„Sie zahlen getrennt? Gut.“ Danach nennt die Bedienung für jede Person einen anderen Betrag.",
+        "zh": "服务员确认分开结账，然后告诉两个人各自需要付多少钱。"
+      },
+      "transcript": "Sie zahlen getrennt? Gut. Für Sie sind es neun Euro fünfzig. Ihre Freundin bezahlt zwölf Euro. Möchten Sie mit Karte zahlen?"
+    },
+    {
+      "id": "g2-exam-read-market",
+      "type": "choice",
+      "prompt": "Was kostet am Samstag ein Kilo Äpfel?",
+      "options": [
+        {
+          "text": "2,40 Euro."
+        },
+        {
+          "text": "3,20 Euro."
+        },
+        {
+          "text": "9 Euro."
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Angebot im Supermarkt",
+      "passage": "Nur am Samstag: 1 Kilo Äpfel für 2,40 Euro. Birnen kosten 3,20 Euro pro Kilo. Wir öffnen um 9 Uhr.",
+      "feedback": {
+        "de": "Für ein Kilo Äpfel steht im Angebot 2,40 Euro. 3,20 Euro ist der Preis für Birnen.",
+        "zh": "一公斤苹果特价 2.40 欧元，3.20 欧元是梨的价格。"
+      }
+    },
+    {
+      "id": "g2-exam-read-clothes",
+      "type": "choice",
+      "prompt": "Welche Jacke gibt es in Größe L?",
+      "options": [
+        {
+          "text": "Die blaue Jacke."
+        },
+        {
+          "text": "Die schwarze Jacke."
+        },
+        {
+          "text": "Beide Jacken."
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "original-test-exercise",
+      "title": "Schild im Geschäft",
+      "passage": "Blaue Jacke: Größe S und M. Schwarze Jacke: Größe M und L. Alle Jacken kosten 39 Euro.",
+      "feedback": {
+        "de": "Nur bei der schwarzen Jacke steht Größe L.",
+        "zh": "只有黑色夹克有 L 码。"
+      }
+    },
+    {
+      "id": "pruefungstraining-gruppe-2-schreiben",
+      "type": "self",
+      "prompt": "Schreib eine kurze Bestellung für ein Café: Du möchtest zwei Brötchen ohne Butter. Frage, ob die Brötchen mit Käse belegt sind.",
+      "solution": "Ich hätte gern zwei Brötchen ohne Butter. Sind die Brötchen mit Käse belegt?",
+      "sourceType": "original-test-exercise",
+      "criteria": [
+        {
+          "de": "Ich bestelle zwei Brötchen.",
+          "zh": "我点了两个小面包。"
+        },
+        {
+          "de": "Ich sage, dass ich keine Butter möchte.",
+          "zh": "我说明不加黄油。"
+        },
+        {
+          "de": "Ich frage nach Käse.",
+          "zh": "我问了小面包里有没有奶酪。"
+        }
+      ]
+    }
+  ]
+}

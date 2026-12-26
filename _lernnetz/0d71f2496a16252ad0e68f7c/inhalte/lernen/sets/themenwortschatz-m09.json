@@ -1,0 +1,149 @@
+{
+  "id": "themenwortschatz-m09",
+  "title": "Arbeit und Lernen",
+  "zh": "工作与学习",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "orig-8b314ea277aab1910a61",
+      "type": "card",
+      "prompt": "suchen",
+      "zh": "寻找",
+      "words": [
+        {
+          "text": "suchen",
+          "zh": "寻找",
+          "ipa": "ˈzuːxən"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/4fad0f8175e93bfda98d875b8b504d342a72aae7aa3453598853d79ebac13cda.wav",
+        "slow": "medien/lernen/67644f5be1b9faa87c72e5f022db2e7e35b23ce31650d9f9a1f6dd2befcb0df8.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-8b314ea277aab1910a61",
+      "passage": "Ich suche eine Arbeit in der Stadt."
+    },
+    {
+      "id": "orig-5a9da191db07ef4a7e5f",
+      "type": "card",
+      "prompt": "der Job",
+      "zh": "工作；职位",
+      "words": [
+        {
+          "text": "der Job",
+          "zh": "工作；职位",
+          "ipa": "dɛɾ d͡ʒɔp"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/c5254be2e36d4c24f34b64a65eaac1f7e5935d1f5d9e10531f201472a152c00a.wav",
+        "slow": "medien/lernen/9ff61f16546dec9a1a57105315924335c800fc5ff9f78f506f517478a8f2f380.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-5a9da191db07ef4a7e5f",
+      "passage": "Ich suche einen Job in einem Café."
+    },
+    {
+      "id": "orig-9e622c698628f7d16594",
+      "type": "card",
+      "prompt": "der Lehrer",
+      "zh": "教师（男）",
+      "words": [
+        {
+          "text": "der Lehrer",
+          "zh": "教师（男）",
+          "ipa": "dɛɾ ˈleːrɜ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/396edbb11cfbe9528b35ec4ba848d4b25346b594246742d4edf7db1e9d57e708.wav",
+        "slow": "medien/lernen/4a54c4afe0cc5ee803c3a8255617fef543de23def39b7486a40d355076d8ca16.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-9e622c698628f7d16594",
+      "passage": "Unser Lehrer schreibt die Wörter an die Tafel."
+    },
+    {
+      "id": "orig-bde1cf61d5cd745ced3e",
+      "type": "card",
+      "prompt": "die Lehrerin",
+      "zh": "教师（女）",
+      "words": [
+        {
+          "text": "die Lehrerin",
+          "zh": "教师（女）",
+          "ipa": "diː ˈleːrərˌɪn"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/1606b3f3d0a84a2d6247e7afdd52eba1d0e67af30375e83d90acce3524f0335e.wav",
+        "slow": "medien/lernen/73ceb0d29fb39ce60753a4b01f5eedd749473e9ab7c6de77e3a77b9a51377c58.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-bde1cf61d5cd745ced3e",
+      "passage": "Die Lehrerin liest den Text vor."
+    },
+    {
+      "id": "orig-25c63c371a7813bb530b",
+      "type": "card",
+      "prompt": "der Computer",
+      "zh": "电脑",
+      "words": [
+        {
+          "text": "der Computer",
+          "zh": "电脑",
+          "ipa": "dɛɾ kɔmˈpjuːtɐ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/98575c49631cda989a61d173f8173b99c648434614701fbe5381d7ba8092b2cd.wav",
+        "slow": "medien/lernen/7d726fe213174e2d14406b9373ada1871a975d15de5eb5fb72bcaf5a47816572.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-25c63c371a7813bb530b",
+      "passage": "Im Büro arbeite ich am Computer."
+    },
+    {
+      "id": "orig-b6b94755849aec903ecf",
+      "type": "card",
+      "prompt": "der Drucker",
+      "zh": "打印机",
+      "words": [
+        {
+          "text": "der Drucker",
+          "zh": "打印机",
+          "ipa": "dɛɾ ˈdɾʊkɜ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/2b7a1250d1e26092aa9e454242efb585318610723ef87b0d89304033fc2bca90.wav",
+        "slow": "medien/lernen/69d3f00134cb5ba840190e498da75977326ada7add189f6aff6508802e05650c.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-b6b94755849aec903ecf",
+      "passage": "Der Drucker steht neben der Tür."
+    },
+    {
+      "id": "orig-6eaf9f03dd6408ac0937",
+      "type": "card",
+      "prompt": "die Ausbildung",
+      "zh": "职业培训",
+      "words": [
+        {
+          "text": "die Ausbildung",
+          "zh": "职业培训",
+          "ipa": "diː ˈaʊsbˌɪldʊŋ"
+        }
+      ],
+      "audio": {
+        "normal": "medien/lernen/e728ff4ad125cb84c45caffb5b05aa23cfc4401b2cde374b126b0755ee1e15cd.wav",
+        "slow": "medien/lernen/3a5e44e8c34db4f8a3dfa442ecfaa1ad8d98c10784bba55c05081425733cf35f.wav"
+      },
+      "sourceType": "a1-thematic-vocab",
+      "sourceId": "orig-6eaf9f03dd6408ac0937",
+      "passage": "Meine Tochter macht eine Ausbildung bei der Post."
+    }
+  ]
+}

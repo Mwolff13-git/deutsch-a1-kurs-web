@@ -1,0 +1,91 @@
+{
+  "id": "extra-m04-l04-invitePromise",
+  "title": "Was ist schon zugesagt?",
+  "zh": "已经答应了什么？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m04-l04-invitePromise-1",
+      "type": "choice",
+      "prompt": "Mia lädt zum Essen ein. Was sagen die Gäste in ihren Antworten ausdrücklich zu?",
+      "zh": "米娅请大家吃饭。客人在回复中明确答应了什么？",
+      "options": [
+        {
+          "text": "Ich komme und bringe Saft mit.",
+          "zh": "我会来，也会带果汁。",
+          "feedback": {
+            "de": "„Soll ich Saft mitbringen?“ ist eine Frage, noch keine feste Zusage für den Saft.",
+            "zh": "“Soll ich Saft mitbringen?”是询问，并未明确承诺带果汁。"
+          }
+        },
+        {
+          "text": "Ich komme. Ob ich Saft mitbringe, ist noch offen.",
+          "zh": "我会来。带不带果汁还没定。"
+        },
+        {
+          "text": "Ich komme nicht.",
+          "zh": "我不来。",
+          "feedback": {
+            "de": "„Ich komme gern“ sagt ausdrücklich zu, dass die Person kommt.",
+            "zh": "“Ich komme gern”明确表示愿意来。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was ist schon zugesagt?",
+      "titleZh": "已经答应了什么？",
+      "sourceId": "m04-l04",
+      "skill": "read",
+      "passage": "Ich komme gern. Soll ich Saft mitbringen?",
+      "feedback": {
+        "de": "„Ich komme gern“ ist die Zusage. Mit „Soll ich …?“ bietet die Person Saft an und wartet auf eine Antwort.",
+        "zh": "Ich komme gern 表示答应来。Soll ich …? 是在提议带果汁，还在等回复。"
+      }
+    },
+    {
+      "id": "extra-m04-l04-invitePromise-2",
+      "type": "choice",
+      "prompt": "Mia lädt zum Essen ein. Was sagen die Gäste in ihren Antworten ausdrücklich zu?",
+      "zh": "米娅请大家吃饭。客人在回复中明确答应了什么？",
+      "options": [
+        {
+          "text": "Ich komme und bringe Kuchen mit.",
+          "zh": "我会来，也会带蛋糕。"
+        },
+        {
+          "text": "Ich komme. Kuchen ist nur ein Angebot.",
+          "zh": "我会来。带蛋糕还只是个提议。",
+          "feedback": {
+            "de": "„Ich bringe Kuchen mit“ ist eine klare Zusage, kein bloßes Angebot.",
+            "zh": "“Ich bringe Kuchen mit”明确承诺带蛋糕，不只是提议。"
+          }
+        },
+        {
+          "text": "Ich bringe Kuchen. Ob ich komme, ist noch offen.",
+          "zh": "我会带蛋糕。来不来还没定。",
+          "feedback": {
+            "de": "„Ich komme“ sagt ausdrücklich auch die Teilnahme zu.",
+            "zh": "“Ich komme”也明确表示参加。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Was ist schon zugesagt?",
+      "titleZh": "已经答应了什么？",
+      "sourceId": "m04-l04",
+      "skill": "read",
+      "passage": "Danke, ich komme und bringe Kuchen mit.",
+      "feedback": {
+        "de": "„Ich komme“ und „bringe Kuchen mit“ sind hier zwei Zusagen. Die Person fragt nicht erst nach.",
+        "zh": "Ich komme 和 bringe Kuchen mit 在这里表示两件事都答应了，不是在征求意见。"
+      }
+    }
+  ]
+}

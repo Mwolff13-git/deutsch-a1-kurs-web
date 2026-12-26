@@ -18,6 +18,12 @@ export const isCourseVerbProgressKey=key=>key===null||observed.has(key)||key?.st
 const available=read=>{try{return read();}catch{return null;}};
 const grammar={grammarTopics};
 const grammarSchema=createInsightsSchema(grammar);
+const objectiveGrammarDrill=drill=>['choose','order'].includes(drill.kind);
+// Match the same canonical exercise identities used by the validated history.
+// Neither classic random-round aggregates nor self-checked writing supplies
+// an objective per-ID completion record.
+const grammarObjectiveIds=new Set([...grammarSchema.grammar.values()].flatMap(({entry})=>
+  entry.drills.filter(objectiveGrammarDrill).map(drill=>drill.id)));
 
 function grammarPractice(history){
   const attempted=new Set(),correct=new Set();
@@ -26,11 +32,11 @@ function grammarPractice(history){
     const entry=grammarSchema.grammar.get(subject).entry;
     for(const [position,,ok] of answers){
       const drill=entry.drills[position];
-      if(!['choose','order'].includes(drill.kind))continue;
+      if(!objectiveGrammarDrill(drill))continue;
       attempted.add(drill.id);if(ok)correct.add(drill.id);
     }
   }
-  return {attempted:attempted.size,correct:correct.size,truncated:history.cutoff!==null};
+  return {attempted:attempted.size,correct:correct.size,total:grammarObjectiveIds.size,truncated:history.cutoff!==null};
 }
 
 // Both the progress and Resume selectors read the same scoped bytes in a

@@ -1,3 +1,4 @@
+import {practiceFormLabels as moduleFilters,practiceForm as moduleMode} from './course-practice-forms.js';
 import {capabilityById, topicCapabilities} from './learning-capabilities-v1.js?v=netz35';
 import {capabilityHref} from './learning-sequence-navigation.js';
 import {searchCourse} from './skill-network-workflow.js';
@@ -53,21 +54,6 @@ export function learningRelatedInto(parent, rows, add, bilingual) {
   topicLinksInto(related, rows, bilingual);
 }
 
-const moduleFilters = new Map([
-  ['all', ['Alle Übungen', '所有练习']],
-  ['read', ['Lesen', '阅读']],
-  ['listen', ['Hören', '听力']],
-  ['choice', ['Auswahlaufgaben', '选择题']],
-  ['order', ['Satzbau', '句子结构']],
-  ['match', ['Zuordnen', '配对']],
-  ['write', ['Schreiben', '写作']],
-  ['words', ['Wortschatz', '词汇']],
-]);
-const moduleMode = entry => entry.type === 'card' ? 'words'
-  : entry.type === 'listen' || entry.listeningSelfCheck === true ? 'listen'
-  : ['self', 'text', 'form'].includes(entry.type) ? 'write'
-  : entry.type === 'choice' ? (entry.skill === 'read' || entry.readingFallback === true ? 'read' : 'choice')
-  : entry.type;
 
 export function buildTopicFilter(parent, entries, render, add, bilingual, {selected, onChange} = {}) {
   const label = bilingual(parent, 'label', ['Übungsform', '练习形式']);

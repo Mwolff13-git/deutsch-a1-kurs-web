@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/study-model.test.js tests/study-staging.test.js tests/study-module-directory.test.js tests/study-stars.test.js",
-    "check": "node tools/check-study-site.mjs && node tools/build-course-menu.mjs --check",
+    "check": "node tools/check-study-site.mjs && node tools/build-course-menu.mjs --check && node tools/build-course-practice-catalog.mjs --check",
     "test:browser": "node tests/study-browser.test.js",
     "test:lernnetz": "node tools/run-reviewed-lernnetz-tests.mjs",
     "check:lernnetz": "node tools/build-lernnetz-release.mjs --pages-root --check",

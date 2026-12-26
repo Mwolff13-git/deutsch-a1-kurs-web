@@ -29,7 +29,8 @@ const fixture=(entries={}, failures=[])=>{
 };
 const json=(k,v)=>[prefix+k,JSON.stringify(v)];
 const stash=(...entries)=>fixture(Object.fromEntries(entries));
-const token=n=>(Date.now()-60_000).toString(36).padStart(10,'0')+'-'+n.toString(16).padStart(24,'0');
+const historyTime=Date.now()-60_000;
+const token=n=>historyTime.toString(36).padStart(10,'0')+'-'+n.toString(16).padStart(24,'0');
 const round=(n,lane,id,positions,date=null)=>[token(n),lane,id,positions,date];
 const grammar=(n,id,positions)=>round(n,'grammar',id,positions);
 const history=(rounds=[],cutoff=null)=>({version:1,cutoff,rounds,schedule:{}});
@@ -39,7 +40,7 @@ const readout=(storage,meta=metadata)=>readCourseVerbProgress(storage,meta);
 test('fresh existing scope is a genuine zero, never mixes the same-origin standalone',()=>{
   const store=stash([LEGACY_MASTERED_KEY,'{"sein":true}'],[GRAMMAR_HISTORY_KEY,'{"attempts":5,"best":12}']);
   assert.deepEqual(readout(store),{verbs:{learned:0,working:0,review:0,new:152,total:152},
-    levels:{1:0,2:0,3:0},baseline:{attempts:0,best:0},practice:{attempted:0,correct:0,truncated:false}});
+    levels:{1:0,2:0,3:0},baseline:{attempts:0,best:0},practice:{attempted:0,correct:0,total:162,truncated:false}});
   assert.ok([...store.reads.values()].every(n=>n===1),'single synchronous capture per consumed key');
 });
 test('four status counts partition exactly 152 and use the existing manual-pin precedence',()=>{
@@ -76,15 +77,27 @@ test('grammar registry resolves canonical IDs across sections, counting only dis
   const store=stash(json(GRAMMAR_HISTORY_KEY,{attempts:3,best:9}),json(INSIGHTS_KEY,history([
     grammar(1,'aussage',[[0,0,true]]),grammar(2,'aussage',[[0,0,false]]),
     grammar(3,withSection.id,[[index,0,false]]),grammar(4,withSection.id,[[index,0,true]]),
-    grammar(5,withWrite.id,[[writeIndex,0,true]]),grammar(6,'aussage',[[1,0,false]])
+    grammar(5,withWrite.id,[[writeIndex,0,true]]),grammar(6,'aussage',[[1,0,false]]),
+    grammar(7,'aussage',[[0,0,true]]),grammar(8,withSection.id,[[index,0,true]])
   ],token(0))));
   const result=readout(store);
   assert.deepEqual(result.baseline,{attempts:3,best:9});
-  assert.deepEqual(result.practice,{correct:2,attempted:3,truncated:true});
+  assert.deepEqual(result.practice,{correct:2,attempted:3,total:162,truncated:true});
+});
+test('complete canonical coverage is exactly 162, not a count of attempts or classic round results',()=>{
+  const entries=[...createInsightsSchema({grammarTopics}).grammar.values()];
+  const ids=new Set(entries.flatMap(({entry})=>entry.drills.filter(d=>['choose','order'].includes(d.kind)).map(d=>d.id)));
+  assert.equal(ids.size,162);
+  const rows=entries.map(({entry},i)=>grammar(i+1,entry.id,entry.drills.map((_,pos)=>[pos,0,true])));
+  const repeated=rows.map((row,i)=>grammar(i+1+rows.length,row[2],row[3]));
+  const captured=stash(json(INSIGHTS_KEY,history([...rows,...repeated])),json(GRAMMAR_HISTORY_KEY,{attempts:9,best:12}));
+  assert.deepEqual(readout(captured).practice,{attempted:162,correct:162,total:162,truncated:false});
+  const classics=stash(json(GRAMMAR_HISTORY_KEY,{attempts:9,best:12}));
+  assert.deepEqual(readout(classics).practice,{attempted:0,correct:0,total:162,truncated:false});
 });
 test('prior cutoff with no retained objectives cannot imply no study; corrupt insights, invalid history and metadata are isolated',()=>{
   const empty=stash(json(INSIGHTS_KEY,history([],token(0))));
-  assert.deepEqual(readout(empty).practice,{correct:0,attempted:0,truncated:true});
+  assert.deepEqual(readout(empty).practice,{correct:0,attempted:0,total:162,truncated:true});
   const bad=stash(json(INSIGHTS_KEY,history([grammar(1,'aussage',[[127,0,true]])])),
     json(GRAMMAR_HISTORY_KEY,{attempts:0,best:1}),json(LEVELS_KEY,{version:1,verbs:{sein:{l1:true,2:stat(11)}}}));
   assert.deepEqual(readout(bad),{verbs:{learned:0,working:0,review:0,new:152,total:152},

@@ -1,0 +1,133 @@
+{
+  "id": "special-m09-l01-workplace-person",
+  "title": "Über Ben und Mia sprechen",
+  "zh": "介绍 Ben 和 Mia",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "special-m09-l01-workplace-person-1",
+      "type": "choice",
+      "prompt": "Ben ___ Koch.",
+      "options": [
+        {
+          "text": "ist"
+        },
+        {
+          "text": "bin",
+          "feedback": {
+            "de": "„bin“ passt zu „ich“. Du sprichst über Ben, also „Ben ist Koch“.",
+            "zh": "bin 和 ich 搭配。这里是在介绍 Ben，所以说 Ben ist Koch。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "solution": "Ben ist Koch.",
+      "sourceType": "a1-specialized",
+      "passageZh": "你来介绍 Ben 和 Mia。请选择正确的动词。",
+      "solutionZh": "Ben 是厨师。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Du stellst Ben und Mia vor. Ergänze das Verb.",
+      "feedback": {
+        "de": "Ben spricht selbst: ich bin. Du sprichst über Ben: er ist.",
+        "zh": "Ben 自己说：ich bin。你介绍 Ben 时说：er ist。"
+      }
+    },
+    {
+      "id": "special-m09-l01-workplace-person-2",
+      "type": "choice",
+      "prompt": "Mia ___ in einem Laden.",
+      "options": [
+        {
+          "text": "arbeite",
+          "feedback": {
+            "de": "„arbeite“ passt zu „ich“. Du sprichst über Mia, also „Mia arbeitet in einem Laden“.",
+            "zh": "arbeite 和 ich 搭配。这里是在介绍 Mia，所以说 Mia arbeitet in einem Laden。"
+          }
+        },
+        {
+          "text": "arbeitet"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "solution": "Mia arbeitet in einem Laden.",
+      "sourceType": "a1-specialized",
+      "passageZh": "你来介绍 Ben 和 Mia。请选择正确的动词。",
+      "solutionZh": "Mia 在商店工作。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Du stellst Ben und Mia vor. Ergänze das Verb.",
+      "feedback": {
+        "de": "Mia spricht selbst: ich arbeite. Du sprichst über Mia: sie arbeitet.",
+        "zh": "Mia 自己说：ich arbeite。你介绍 Mia 时说：sie arbeitet。"
+      }
+    },
+    {
+      "id": "special-m09-l01-workplace-person-3",
+      "type": "choice",
+      "prompt": "Mia ___ Verkäuferin.",
+      "options": [
+        {
+          "text": "bin",
+          "feedback": {
+            "de": "„bin“ passt zu „ich“. Du sprichst über Mia, also „Mia ist Verkäuferin“.",
+            "zh": "bin 和 ich 搭配。这里是在介绍 Mia，所以说 Mia ist Verkäuferin。"
+          }
+        },
+        {
+          "text": "ist"
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "solution": "Mia ist Verkäuferin.",
+      "sourceType": "a1-specialized",
+      "passageZh": "你来介绍 Ben 和 Mia。请选择正确的动词。",
+      "solutionZh": "Mia 是售货员。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Du stellst Ben und Mia vor. Ergänze das Verb.",
+      "feedback": {
+        "de": "Mia spricht selbst: ich bin. Du sprichst über Mia: sie ist.",
+        "zh": "Mia 自己说：ich bin。你介绍 Mia 时说：sie ist。"
+      }
+    },
+    {
+      "id": "special-m09-l01-workplace-person-4",
+      "type": "choice",
+      "prompt": "Ben ___ in einer Küche.",
+      "options": [
+        {
+          "text": "arbeitet"
+        },
+        {
+          "text": "arbeite",
+          "feedback": {
+            "de": "„arbeite“ passt zu „ich“. Du sprichst über Ben, also „Ben arbeitet in einer Küche“.",
+            "zh": "arbeite 和 ich 搭配。这里是在介绍 Ben，所以说 Ben arbeitet in einer Küche。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "solution": "Ben arbeitet in einer Küche.",
+      "sourceType": "a1-specialized",
+      "passageZh": "你来介绍 Ben 和 Mia。请选择正确的动词。",
+      "solutionZh": "Ben 在厨房工作。",
+      "sourceId": "m09-l01",
+      "skill": "write",
+      "passage": "Du stellst Ben und Mia vor. Ergänze das Verb.",
+      "feedback": {
+        "de": "Ben spricht selbst: ich arbeite. Du sprichst über Ben: er arbeitet.",
+        "zh": "Ben 自己说：ich arbeite。你介绍 Ben 时说：er arbeitet。"
+      }
+    }
+  ]
+}

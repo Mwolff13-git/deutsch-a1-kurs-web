@@ -216,11 +216,11 @@ try{
   await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
   await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  };
- const exerciseDirectory="location.hash==='#ueben'&&document.querySelector('a[data-course-link=start][aria-current=location]')&&document.querySelectorAll('.study-list li').length>20";
+ const exerciseDirectory="location.hash==='#ueben'&&document.querySelector('a[data-course-link=start][aria-current=location]')&&document.querySelector('[data-practice-total]')?.dataset.practiceCount==='1122'";
  await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
  await call('Page.navigate',{url:home});
- await eventually("document.querySelectorAll('.course-module-grid a').length===7",'all seven module doors');
- const moduleRoutes=['#modul/wortschatz','./verben/','./verben/?ansicht=grammatik','./uhr/','#modul/zahlen','#modul/hoeren','#modul/satzbau'];
+ await eventually("document.querySelectorAll('.course-module-grid a').length===9",'all nine module doors including reading and writing');
+ const moduleRoutes=['#modul/wortschatz','./verben/','./verben/?ansicht=grammatik','./uhr/','#modul/zahlen','#modul/hoeren','#modul/satzbau','#ueben/goethe-a1-lesen-alltag','#ueben/goethe-a1-schreiben-alltag'];
  const readModuleRoutes=()=>ev("[...document.querySelectorAll('.course-module-grid a')].map(a=>a.href)");
  assert.deepEqual(await readModuleRoutes(),moduleRoutes.map(route=>new URL(route,home).href));
  // The same doors must carry the expanded map's A/B choice and return
@@ -229,7 +229,7 @@ try{
  for(const [key,value] of Object.entries({'netz-ursprung':'all','netz-gruppen':'v2-voll','netz-schritte':'v3','netz-gesten':'b','ignored':'1'}))contextURL.searchParams.set(key,value);
  contextURL.hash='#start';
  await call('Page.navigate',{url:contextURL.href});
- await eventually("document.querySelectorAll('.course-module-grid a').length===7&&new URL(location.href).searchParams.get('netz-gesten')==='b'",'scoped module doors');
+ await eventually("document.querySelectorAll('.course-module-grid a').length===9&&new URL(location.href).searchParams.get('netz-gesten')==='b'",'scoped module doors');
  const scopedRoutes=await readModuleRoutes();
  for(const i of [1,2,3]){
    const route=new URL(scopedRoutes[i]),expected=new URL(moduleRoutes[i],home);
@@ -238,7 +238,7 @@ try{
    assert.equal(route.href,expected.href);
  }
  await call('Page.navigate',{url:home});
- await eventually("document.querySelectorAll('.course-module-grid a').length===7&&!new URL(location.href).searchParams.has('netz-gesten')",'plain module doors restored');
+ await eventually("document.querySelectorAll('.course-module-grid a').length===9&&!new URL(location.href).searchParams.has('netz-gesten')",'plain module doors restored');
  assert.deepEqual(await readModuleRoutes(),moduleRoutes.map(route=>new URL(route,home).href));
  assert.equal(await ev("document.documentElement.scrollWidth"),320);
  // Navigation remains legible and keeps its one-row touch targets.
@@ -274,26 +274,28 @@ try{
  await tap('.course-home a[href="#ueben"]');
  await eventually(exerciseDirectory,'exercise catalogue via touch');
  assert.equal(await ev('location.pathname'),prefix);
- await ev("(()=>{const s=document.querySelector('.study-field select');s.value='lesen';s.dispatchEvent(new Event('change'));})()");
- const readingSetLink='.study-list a[href="#ueben/goethe-a1-lesen-alltag"]';
- assert.ok(await ev('!!document.querySelector('+JSON.stringify(readingSetLink)+')'));
+ await ev("(()=>{const s=document.querySelector('[data-practice-form]');s.value='read';s.dispatchEvent(new Event('change'));document.querySelector('[data-practice-query]').value='goethe-a1-lesen-alltag';document.querySelector('[data-practice-query]').dispatchEvent(new Event('input'));})()");
+ const readingSetLink='.practice-catalog-entry-link[href^="#ueben/goethe-a1-lesen-alltag/"]';
+ await eventually('!!document.querySelector('+JSON.stringify(readingSetLink)+')','reading tasks match independent form/search filter');
  await tap(readingSetLink);
  await eventually("!!document.querySelector('.study-set-title')&&location.hash.startsWith('#ueben/goethe-a1-lesen-alltag')",'reading set from filter via touch');
  await tap('a[data-course-link=lernweg]');
  await eventually("location.hash==='#lernweg'&&document.querySelector('a[data-course-link=lernweg][aria-current=page]')&&document.querySelectorAll('.study-list li').length>20",'learning catalogue via touch');
  await call('Page.navigate',{url:home+'#ueben'});
- await eventually("location.hash==='#ueben'&&document.querySelector('a[data-course-link=start][aria-current=location]')",'exercise catalogue via direct link');
- await ev("(()=>{const s=document.querySelector('.study-field select');s.value='all';s.dispatchEvent(new Event('change'));})()");
+ await eventually("location.hash==='#ueben'&&document.querySelector('[data-practice-catalog]')",'exercise catalogue via direct link');
+ await ev("(()=>{const s=document.querySelector('[data-practice-form]');s.value='all';s.dispatchEvent(new Event('change'));const q=document.querySelector('[data-practice-query]');q.value='';q.dispatchEvent(new Event('input'));document.querySelector('[data-practice-view=themes]').click();})()");
  await eventually(exerciseDirectory,'all exercise areas after clearing filter');
- assert.equal(await ev("document.querySelectorAll('.study-module').length"),14);
- const moduleLink='.study-module a[href="#ueben/module-wege/wege-hear"]';
- await tap('.study-module[data-module=module-wege] summary');
- await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','module tasks loaded on open');
+ assert.equal(await ev("document.querySelectorAll('[data-practice-theme]').length"),10);
+ const moduleLink='.practice-catalog-entry-link[href="#ueben/module-wege/wege-hear"]';
+ await tap('[data-practice-theme="t:reisen"] > summary');
+ await tap('[data-practice-subtopic="sub:reisen:directions-transport"] > summary');
+ await tap('[data-practice-subtopic="sub:reisen:directions-transport"] .practice-catalog-more');
+ await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','real topic entry from graph branch');
  await tap(moduleLink);
  await eventually("!!document.querySelector('.study-set-title')&&location.hash==='#ueben/module-wege/wege-hear'",'direct module hearing entry');
  await tap('.study-toolbar a[href="#ueben"]');
  await eventually(exerciseDirectory,'exercise catalogue via local back link');
- await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','module restored on return');
+ await eventually('!!document.querySelector('+JSON.stringify(moduleLink)+')','topic remains open on return');
  await tap('a[data-course-link=fortschritt]');
  await eventually("document.querySelector('.course-progress-line progress')?.value>0",'real local results');
  assert.equal(await ev("document.querySelectorAll('.course-progress-hero').length"),1);

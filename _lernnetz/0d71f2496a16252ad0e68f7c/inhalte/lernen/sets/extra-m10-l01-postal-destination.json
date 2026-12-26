@@ -1,0 +1,126 @@
+{
+  "id": "extra-m10-l01-postal-destination",
+  "title": "Wohin geht das Paket?",
+  "zh": "包裹寄往哪里？",
+  "area": "ueben",
+  "track": "extra",
+  "entries": [
+    {
+      "id": "extra-m10-l01-postal-destination-1",
+      "type": "choice",
+      "prompt": "Lies drei kurze Gespräche. Wohin geht das Paket in jedem Gespräch?",
+      "zh": "读三段简短对话。每段对话中的包裹寄往哪里？",
+      "options": [
+        {
+          "text": "Berlin",
+          "feedback": {
+            "de": "Berlin wird zuerst vorgeschlagen, aber die Kundin verneint diese Stadt.",
+            "zh": "工作人员先提出柏林，但顾客否认了这个目的地。"
+          }
+        },
+        {
+          "text": "Bonn"
+        },
+        {
+          "text": "Hamburg",
+          "feedback": {
+            "de": "Hamburg wird in diesem Gespräch nicht als Ziel genannt.",
+            "zh": "这段对话中没有把汉堡作为寄达地。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wohin geht das Paket?",
+      "titleZh": "包裹寄往哪里？",
+      "sourceId": "m10-l01",
+      "skill": "read",
+      "feedback": {
+        "de": "Die Person nennt Bonn als neues Ziel.",
+        "zh": "对方改为寄往波恩。"
+      },
+      "passage": "Erfundenes Gespräch:\nPost: Geht das Paket nach Berlin?\nKundin: Nein, nach Bonn, bitte.",
+      "passageZh": "虚构的对话：\n邮局工作人员：包裹寄到柏林吗？\n顾客：不，请寄到波恩。"
+    },
+    {
+      "id": "extra-m10-l01-postal-destination-2",
+      "type": "choice",
+      "prompt": "Lies drei kurze Gespräche. Wohin geht das Paket in jedem Gespräch?",
+      "zh": "读三段简短对话。每段对话中的包裹寄往哪里？",
+      "options": [
+        {
+          "text": "Berlin",
+          "feedback": {
+            "de": "Hamburg wird ausdrücklich bestätigt; Berlin kommt in diesem Gespräch nicht als Ziel vor.",
+            "zh": "对话中明确确认了汉堡，并未提及柏林作为目的地。"
+          }
+        },
+        {
+          "text": "Bonn",
+          "feedback": {
+            "de": "Bonn wird in dieser Unterhaltung nicht als Ziel genannt.",
+            "zh": "这段对话没有提到波恩是寄达地。"
+          }
+        },
+        {
+          "text": "Hamburg"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wohin geht das Paket?",
+      "titleZh": "包裹寄往哪里？",
+      "sourceId": "m10-l01",
+      "skill": "read",
+      "feedback": {
+        "de": "Das Ja bestätigt Hamburg.",
+        "zh": "对方确认了汉堡。"
+      },
+      "passage": "Erfundenes Gespräch:\nKunde: Ich möchte dieses Paket schicken.\nPost: Nach Hamburg?\nKunde: Ja, bitte.",
+      "passageZh": "虚构的对话：\n顾客：我想寄这个包裹。\n邮局工作人员：寄到汉堡吗？\n顾客：是的。"
+    },
+    {
+      "id": "extra-m10-l01-postal-destination-3",
+      "type": "choice",
+      "prompt": "Lies drei kurze Gespräche. Wohin geht das Paket in jedem Gespräch?",
+      "zh": "读三段简短对话。每段对话中的包裹寄往哪里？",
+      "options": [
+        {
+          "text": "Berlin"
+        },
+        {
+          "text": "Bonn",
+          "feedback": {
+            "de": "Bonn wird in dieser Unterhaltung nicht genannt.",
+            "zh": "这段对话没有提到波恩。"
+          }
+        },
+        {
+          "text": "Hamburg",
+          "feedback": {
+            "de": "Hamburg ist das Ziel des Briefes, nicht des Pakets.",
+            "zh": "汉堡是信件的寄达地，不是包裹的寄达地。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "sourceType": "a1-supplemental",
+      "title": "Wohin geht das Paket?",
+      "titleZh": "包裹寄往哪里？",
+      "sourceId": "m10-l01",
+      "skill": "read",
+      "feedback": {
+        "de": "Das Ja bestätigt Berlin für das Paket.",
+        "zh": "对方确认包裹寄往柏林。"
+      },
+      "passage": "Erfundenes Gespräch:\nKundin: Der Brief geht nach Hamburg. Und hier ist ein Paket.\nPost: Geht das Paket nach Berlin?\nKundin: Ja, genau.",
+      "passageZh": "虚构的对话：\n顾客：信寄到汉堡。这里还有一个包裹。\n邮局工作人员：包裹寄到柏林吗？\n顾客：是的，没错。"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "id": "a1-m03-l02",
+  "title": "Mein Tag beginnt früh",
+  "zh": "我的一天",
+  "area": "ueben",
+  "track": "kurs",
+  "entries": [
+    {
+      "id": "m03-l02-read",
+      "type": "choice",
+      "prompt": "Was macht Ines direkt vor dem Heimweg?",
+      "options": [
+        {
+          "text": "Sie steht auf.",
+          "zh": "她起床。",
+          "feedback": {
+            "de": "Aufstehen steht schon um sieben Uhr auf dem Plan, vor den anderen Aktivitäten.",
+            "zh": "起床安排在早上七点，早于其他活动。"
+          }
+        },
+        {
+          "text": "Sie kauft ein.",
+          "zh": "她去购物。"
+        },
+        {
+          "text": "Sie isst mit Emma.",
+          "zh": "她和 Emma 一起吃饭。",
+          "feedback": {
+            "de": "Das Essen mit Emma ist um 13 Uhr; danach geht Ines noch einkaufen.",
+            "zh": "Ines在13点和Emma吃饭，之后还去购物。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "sourceType": "a1-lesson-read",
+      "sourceId": "m03-l02-read",
+      "skill": "read",
+      "passage": "Tagesplan von Ines: 7 Uhr aufstehen. 8 Uhr zur Arbeit fahren. 13 Uhr mit Emma essen. 18 Uhr einkaufen. 19 Uhr nach Hause kommen.",
+      "feedback": {
+        "de": "Um 18 Uhr geht Ines einkaufen. Danach geht sie nach Hause.",
+        "zh": "回家前的上一项活动是 18 Uhr einkaufen。"
+      }
+    },
+    {
+      "id": "m03-l02-listen",
+      "type": "listen",
+      "prompt": "Wann frühstücken die beiden?",
+      "options": [
+        {
+          "text": "Um 7:30 Uhr.",
+          "zh": "在7点30分。"
+        },
+        {
+          "text": "Um 7:00 Uhr.",
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Um sieben steht Ben auf; zum Frühstück treffen sie sich später.",
+            "zh": "七点是Ben起床的时间；两人稍后一起吃早餐。"
+          }
+        },
+        {
+          "text": "Um 9:00 Uhr.",
+          "zh": "在9点。",
+          "feedback": {
+            "de": "Neun Uhr ist Bens Arbeitsbeginn, nicht die Frühstückszeit.",
+            "zh": "九点是Ben开始工作的时间，不是早餐时间。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/d009a6a9020551ad0160e20ea2559aac72e27e45fb41ec9ccb24ea13a4d238dd.wav",
+        "slow": "medien/lernen/5683d9cc21d4b96d94010d28f14ff6909c8f90f79e66bbcf7487e28546a3a423.wav"
+      },
+      "sourceType": "a1-lesson-listen",
+      "sourceId": "m03-l02-listen",
+      "skill": "hear",
+      "feedback": {
+        "de": "Die beiden essen um halb acht Frühstück. Das ist 7:30 Uhr.",
+        "zh": "七点起床，九点开始工作。两人约好 halb acht，也就是七点半吃早餐。"
+      },
+      "transcript": [
+        "Fängst du heute um acht an, Ben?",
+        "Nein, heute arbeite ich erst ab neun. Ich stehe um sieben auf.",
+        "Frühstücken wir um halb acht zusammen?",
+        "Gern, dann habe ich noch Zeit."
+      ]
+    },
+    {
+      "id": "m03-l02-review",
+      "type": "choice",
+      "prompt": "Was macht Mara zuerst?",
+      "options": [
+        {
+          "text": "Sie fährt mit dem Bus.",
+          "zh": "她坐公交车。",
+          "feedback": {
+            "de": "Der Bus fährt erst um acht; das Frühstück ist schon um halb acht.",
+            "zh": "公交车八点才发车，早餐在七点半。"
+          }
+        },
+        {
+          "text": "Sie arbeitet im Büro.",
+          "zh": "她在办公室工作。",
+          "feedback": {
+            "de": "Mara muss erst um halb neun im Büro sein; das Frühstück ist um halb acht.",
+            "zh": "Mara八点半才需要到办公室，七点半就吃早餐了。"
+          }
+        },
+        {
+          "text": "Sie frühstückt.",
+          "zh": "她吃早餐。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-lesson-review",
+      "sourceId": "m03-l02-review",
+      "skill": "read",
+      "passage": "Mara sagt: „Um halb neun muss ich im Büro sein. Mein Bus fährt um acht. Ich frühstücke um halb acht.“",
+      "feedback": {
+        "de": "Mara frühstückt um 7:30 Uhr. Danach nimmt sie den Bus und fährt zur Arbeit.",
+        "zh": "早餐是 7:30，在 8:00 乘车和 8:30 到办公室之前。"
+      }
+    },
+    {
+      "id": "m03-l02-write",
+      "type": "self",
+      "prompt": "Ihr neuer Kurspartner fragt nach Ihrem Tag. Schreiben Sie, wann Sie aufstehen, was Sie mittags machen und wann Sie schlafen gehen.",
+      "solution": "Ich stehe um sieben Uhr auf. Mittags esse ich mit meiner Familie. Um elf Uhr gehe ich schlafen.",
+      "sourceType": "a1-lesson-write",
+      "sourceId": "m03-l02-write",
+      "skill": "write",
+      "criteria": [
+        "Uhrzeit am Morgen",
+        "eine Aktivität am Mittag",
+        "Schlafenszeit"
+      ],
+      "criteriaZh": [
+        "早上的时间",
+        "中午的一项活动",
+        "睡觉时间"
+      ]
+    },
+    {
+      "id": "m03-l02-lh1",
+      "type": "listen",
+      "prompt": "Wann frühstückt die Person?",
+      "options": [
+        {
+          "text": "Um 6:30 Uhr.",
+          "zh": "在6点30分。"
+        },
+        {
+          "text": "Um 6 Uhr.",
+          "zh": "在6点。",
+          "feedback": {
+            "de": "Um sechs steht die Person auf; gefrühstückt wird eine halbe Stunde später.",
+            "zh": "六点是起床时间；半小时后才吃早餐。"
+          }
+        },
+        {
+          "text": "Um 8 Uhr.",
+          "zh": "在8点。",
+          "feedback": {
+            "de": "Um acht geht die Person zur Arbeit, nicht zum Frühstück.",
+            "zh": "八点是去上班的时间，不是早餐时间。"
+          }
+        }
+      ],
+      "correct": [
+        0
+      ],
+      "audio": {
+        "normal": "medien/lernen/52977d3c2bf286ac448a57223c6b090670c887b4af06d4e98fa3a4802d31cff0.wav",
+        "slow": "medien/lernen/910cc0e76d3c4bd528d83e6166a3f6424f393db8664724e699f13902025b7490.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m03-l02-lh1",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Um 6:30 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Ich stehe um sechs auf. Um halb sieben frühstücke ich. Zur Arbeit gehe ich um acht."
+      ],
+      "zh": "这个人几点吃早餐？"
+    },
+    {
+      "id": "m03-l02-lh2",
+      "type": "listen",
+      "prompt": "Wann frühstückt die Person?",
+      "options": [
+        {
+          "text": "Um 10 Uhr.",
+          "zh": "在10点。",
+          "feedback": {
+            "de": "Um zehn beginnt die Arbeit, nicht das Frühstück.",
+            "zh": "十点开始工作，不是吃早餐。"
+          }
+        },
+        {
+          "text": "Um 9 Uhr.",
+          "zh": "在9点。"
+        },
+        {
+          "text": "Um 7 Uhr.",
+          "zh": "在7点。",
+          "feedback": {
+            "de": "Um sieben geht Leo mit dem Hund raus.",
+            "zh": "七点Leo出去遛狗。"
+          }
+        }
+      ],
+      "correct": [
+        1
+      ],
+      "audio": {
+        "normal": "medien/lernen/89bbc58948ef08cef02b5e52babb3a6b65bcf1ba2af8c338fed6655b2ed8ea39.wav",
+        "slow": "medien/lernen/18682abc2c028e331f5397b2656d71f1afbcd4405717e3c00209516b22b73a64.wav"
+      },
+      "sourceType": "a1-repeat-listen",
+      "sourceId": "m03-l02-lh2",
+      "skill": "hear",
+      "feedback": {
+        "zh": "正确答案：Um 9 Uhr. 请对照听力原文。"
+      },
+      "transcript": [
+        "Leo, wann frühstückst du?",
+        "Heute erst um neun. Um sieben gehe ich mit dem Hund raus. Um zehn arbeite ich."
+      ]
+    },
+    {
+      "id": "m03-l02-lr2",
+      "type": "choice",
+      "prompt": "Was macht Dana direkt vor dem Heimweg?",
+      "options": [
+        {
+          "text": "Sie arbeitet.",
+          "zh": "她工作。",
+          "feedback": {
+            "de": "Dana arbeitet zwar bis 17 Uhr, kauft danach aber noch Brot, bevor sie nach Hause geht.",
+            "zh": "Dana 工作到17点，但回家前还去买面包。"
+          }
+        },
+        {
+          "text": "Sie frühstückt.",
+          "zh": "她吃早餐。",
+          "feedback": {
+            "de": "Frühstück wird hier nicht erwähnt. Vor dem Heimweg kauft Dana Brot.",
+            "zh": "文中没有提到吃早餐，Dana 回家前买了面包。"
+          }
+        },
+        {
+          "text": "Sie kauft Brot.",
+          "zh": "她买面包。"
+        }
+      ],
+      "correct": [
+        2
+      ],
+      "sourceType": "a1-repeat-read",
+      "sourceId": "m03-l02-lr2",
+      "skill": "read",
+      "passage": "Dana arbeitet bis 17 Uhr. Danach kauft sie Brot. Anschließend geht sie nach Hause.",
+      "feedback": {
+        "zh": "正确答案：Sie kauft Brot. 请对照阅读材料。"
+      }
+    }
+  ]
+}
